@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>a26 · Como criar o seu Jarvis com o Claude — Ficha de documentação</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · ficha de documentação</span><span class="badge warn">Estilo provisório</span></header><h1>Como criar o seu Jarvis com o Claude</h1><p class="lead">Duas partes: a central de comando (tela feita no Claude Design) e três agentes: o espião junta os números do negócio, o operador cuida do trabalho repetitivo (e-mails e redes) e o conselheiro lê tudo e diz onde focar. Conectores são as &#x27;tomadas&#x27; para e-mail, anúncios e vendas, sempre com o seu login. Conferido em 16/10/2026.</p><div class="grid"><dl class="card"><dt>Guia</dt><dd>a26</dd></dl><dl class="card"><dt>Tema</dt><dd>Central de comando estilo Homem de Ferro (Claude Design) + 3 agentes (espião, operador, conselheiro) com conectores, voz e rotinas</dd></dl><dl class="card"><dt>Dados da fonte conferidos em</dt><dd>16/10/2026</dd></dl><dl class="card"><dt>Lido em</dt><dd>12/11/2026</dd></dl></div><h2>Resumo</h2><p>Dez passos: desenhar a tela, levá-la ao Claude Code, voz, voz britânica (opcional), conectores, agente espião, FAQ, operador, ajudantes (subagentes) e o conselheiro rodando na nuvem. O Jarvis aconselha, você decide.</p><div class="note"><b>Atenção:</b> Claude Code, Claude in Chrome e rotinas exigem plano pago (Pro, Max, Team ou Enterprise); Claude Design e modo de voz funcionam em todos os planos mas gastam do mesmo limite. ElevenLabs, Buffer e Wispr Flow têm plano grátis com limites.</div><div class="note"><b>Atenção:</b> claude.ai/design (endereço separado) fecha em 14/12/2026: use o Claude Design pela conversa.</div><div class="note"><b>Atenção:</b> Conector da Meta cria, pausa e altera campanhas com as suas permissões: mantenha &#x27;só leia&#x27; nos prompts; mudança de verba é você. Conector da Meta está em beta aberto.</div><div class="note"><b>Atenção:</b> Operador: só rascunhos no início; o Gmail pede aprovação para enviar. Dinheiro, reclamação e dado pessoal ficam sempre com você.</div><div class="note"><b>Atenção:</b> Guarde o Jarvis em repositório particular do GitHub, nunca escreva senha ou chave nos arquivos e não salve CPF, cartão ou endereço de cliente nos relatórios.</div><div class="note"><b>Atenção:</b> Rotina na nuvem usa tudo o que estiver ligado (inclusive enviar/alterar) sem pedir permissão: remova todos os conectores do conselheiro. Rotinas estão em prévia. Rotina local só roda com o computador ligado e o app aberto; intervalo mínimo na nuvem: 1 h.</div><div class="note"><b>Atenção:</b> Não imite a voz de um ator de verdade: use voz pronta da biblioteca. O &#x27;90% do atendimento&#x27; do vídeo é exemplo do autor, não garantia.</div><h2>Requisitos</h2><ul><li>Plano pago do Claude e Claude Code</li><li>Conta no GitHub (repositório particular) para o conselheiro</li><li>Contas dos serviços usados (Meta Ads, Stripe ou RevenueCat, Buffer, ElevenLabs)</li><li>Extensão Claude in Chrome para painéis sem conector</li></ul><h2>Passo a passo</h2><ol class="steps"><li><strong>Desenhar a central de comando no Claude Design</strong>claude.ai → conversa → Output &gt; Design (ou aba Artifacts); anexe imagem de referência e cole o prompt da tela (SYSTEM VITALS, núcleo JARVIS, áudio, TELEMETRY, radar PROXIMITY, cartões de faturamento/gasto/retorno e FOCO DE HOJE). Ajuste pedindo ou comentando no desenho.</li><li><strong>Levar a tela ao Claude Code</strong>Instale o Claude Code (curl no Mac; irm no PowerShell). Pasta jarvis; Export &gt; Handoff to Claude Code (ou Download as .zip). Cole o prompt de organização (central/, relatorios/, dados/). Crie repositório particular no GitHub (necessário para o conselheiro).</li><li><strong>Conversar por voz</strong>/voice no Claude Code (não gasta limite; precisa de login claude.ai e microfone); segure espaço para falar; /config → language portuguese. Alternativas: modo de voz do app e Wispr Flow.</li><li><strong>Voz britânica (opcional)</strong>ElevenLabs: conta grátis com 10 mil créditos/mês; escolha voz masculina britânica na Voice Library; ligue o conector e cole o prompt da voz (resumo.mp3 de até 1 min; visualizador de áudio).</li><li><strong>Ligar os conectores</strong>claude.ai/customize/connectors: Gmail já na lista; os demais via + &gt; Add custom connector com os endereços abaixo. Aparecem no Claude Code com a mesma conta (/mcp). RevenueCat só para assinatura dentro de app.</li><li><strong>Criar o agente espião</strong>Instale Claude in Chrome e rode /chrome; teste o prompt; para rotina: app → Code → Routines &gt; New routine &gt; Local, pasta jarvis, Daily (ex.: 7h07); Run now e &#x27;always allow&#x27;.</li><li><strong>Escrever o FAQ</strong>Crie perguntas-frequentes.md (modelo abaixo). Peça ao Claude as 15 perguntas mais repetidas nos e-mails dos últimos 30 dias; as respostas escreva você.</li><li><strong>Criar o agente operador</strong>Prompt do operador; crie conteudo/semana.md com textos, rede e horário; o Buffer agenda, publicar na hora não consta na documentação.</li><li><strong>Dar ajudantes ao operador</strong>Subagentes em .claude/agents/&lt;nome&gt;.md (name, description, tools; instruções embaixo). Exemplo: ajudante-tecnico. Campos opcionais skills e mcpServers.</li><li><strong>Conselheiro na nuvem</strong>claude.ai/code/routines → New routine &#x27;Conselheiro&#x27;, cole o prompt, repositório do Jarvis, Schedule &gt; Daily depois do espião, remova todos os Connectors, Create e Run now. /schedule cria o mesmo pelo Claude Code. Chrome não funciona nos servidores.</li></ol><h2>Os 3 agentes</h2><table><thead><tr><th>Item</th><th>O que é / para que serve</th></tr></thead><tbody><tr><td>Espião</td><td>Junta faturamento, gasto em anúncio e ROAS (retorno por real investido) via conectores e Claude in Chrome; só lê; salva relatorios/espiao/&lt;data&gt;.md e dados/espiao.json.</td></tr><tr><td>Operador</td><td>Lê e-mails de clientes, escreve rascunhos a partir de perguntas-frequentes.md, agenda posts do conteudo/semana.md pelo Buffer; lista &#x27;Precisa de você&#x27;.</td></tr><tr><td>Conselheiro</td><td>Roda como rotina nos servidores da Anthropic; lê relatórios dos últimos 7 dias, recomenda até 3 focos com número, risco e comparação com conselhos anteriores; só recomenda.</td></tr></tbody></table><h2>Comandos</h2><div class="lbl">Instalar o Claude Code</div><pre>curl -fsSL https://claude.ai/install.sh | bash
+# Windows PowerShell:
+irm https://claude.ai/install.ps1 | iex</pre><div class="lbl">Voz no Claude Code</div><pre>/voice</pre><div class="lbl">Endereços dos conectores</div><pre>Meta Ads (anúncios): https://mcp.facebook.com/ads
+Stripe (vendas): https://mcp.stripe.com
+RevenueCat (assinaturas em app): https://mcp.revenuecat.ai/mcp
+Buffer (redes sociais): https://mcp.buffer.com/mcp
+ElevenLabs (voz): https://api.elevenlabs.io/v1/mcp</pre><div class="lbl">Modelo perguntas-frequentes.md</div><pre># Perguntas frequentes da [nome do seu negócio]
+
+## Como falar
+- Tom: [simpático e direto]. Trate o cliente por &quot;você&quot;.
+- Assine como: [seu nome ou &quot;Equipe X&quot;].
+
+## O que NUNCA responder sozinho (mande para mim)
+- Reembolso, cancelamento, cobrança errada ou qualquer assunto de dinheiro.
+- Reclamação, cliente irritado ou ameaça de processo.
+- Pedido de dado pessoal (CPF, endereço, cartão).
+- Qualquer pergunta que não esteja neste arquivo.
+
+## Perguntas e respostas
+### [Pergunta 1, do jeito que o cliente escreve]
+[Resposta completa, com o link ou o passo a passo.]
+### [Pergunta 2]
+[Resposta.]
+
+## Links úteis
+- Área do cliente: [link]
+- Contato humano: [e-mail ou WhatsApp]</pre><div class="lbl">Subagente .claude/agents/ajudante-tecnico.md</div><pre>---
+name: ajudante-tecnico
+description: Cuida dos pedidos técnicos que chegam no atendimento, como site fora do ar, link quebrado, erro no pagamento ou problema de acesso. Use quando o Operador encontrar um e-mail desse tipo.
+tools: Read, Grep, Glob, Write
+---
+
+Você é o ajudante técnico do Jarvis. Quando receber um problema técnico de um cliente:
+
+1. Entenda o que aconteceu e qual página, produto ou link está envolvido.
+2. Procure em perguntas-frequentes.md se já existe uma solução.
+3. Escreva em relatorios/operador/tecnico-[data de hoje].md: o problema, a causa provável e o passo a passo para eu resolver.
+4. Proponha um rascunho de resposta para o cliente, sem prometer prazo.
+
+Nunca altere o site, nunca mexa em pagamentos e nunca responda o cliente direto.</pre><h2>Prompts do guia (o que cada um pede)</h2><table><thead><tr><th>Prompt</th><th>O que ele faz</th></tr></thead><tbody><tr><td>Central de comando (Claude Design)</td><td>Crie a tela de uma central de comando no estilo do Jarvis, do Homem de Ferro, para eu acompanhar o meu negócio. Use a imagem anexada como referência de estilo.
+
+Visual: fundo quase preto, linhas finas com brilho ciano, fonte monoespaçada, cantos chanfrados, cara de interface de filme de ficção científica e animações suaves. Tela cheia, 1920x1080.
+
+Layout:
+- Coluna da esquerda, painel SYSTEM VITALS: barras horizontais animadas para NEURAL CORE, MEMORY, LATENCY, SIGNAL, THERMAL e THROUGHPUT, com a porcentagem ao lado de cada uma.
+- Centro: um núcleo circular girando, com o nome JARVIS, a data e a hora.
+- Abaixo do núcleo: um visualizador de ÁUDIO, com barras que se mexem quando o Jarvis fala.
+- Coluna da direita, painel TELEMETRY: um registro rolando com o horário e o que cada agente fez (ESPIÃO, OPERADOR, CONSELHEIRO).
+- Canto inferior direito: um radar PROXIMITY girando, com pontos que piscam.
+- Faixa de cima: três cartões com os números do dia: FATURAMENTO, GASTO EM ANÚNCIOS e RETORNO POR REAL INVESTIDO.
+- Faixa de baixo: um cartão FOCO DE HOJE, com as recomendações do Conselheiro.
+
+Por enquanto, use dados de exemplo. Deixe cada número e cada linha do registro fáceis de trocar depois por dados reais.</td></tr><tr><td>Organizar o Jarvis (Claude Code)</td><td>Esta é a central de comando do meu Jarvis, que veio do Claude Design. Organize esta pasta assim:
+- central/ com a tela;
+- relatorios/espiao, relatorios/operador e relatorios/conselheiro, onde cada agente vai salvar um relatório por dia;
+- dados/ com um arquivo para cada agente, com os números que a tela mostra.
+
+Faça a tela ler os arquivos de dados/ e mostrar: nos cartões de cima, o faturamento, o gasto em anúncios e o retorno do arquivo do espião; no TELEMETRY, as últimas ações de cada agente; no FOCO DE HOJE, as recomendações do conselheiro. Enquanto não houver dados, mostre &quot;aguardando&quot;.
+
+No fim, me explique em uma frase como abrir a tela no navegador.</td></tr><tr><td>Pedir o repositório</td><td>Guarde esta pasta num repositório particular novo no meu GitHub e me explique como enviar as mudanças</td></tr><tr><td>Voz do Jarvis</td><td>Use o conector da ElevenLabs com a voz [nome da voz que você escolheu] para dar voz ao Jarvis.
+Toda vez que eu pedir &quot;Jarvis, resumo&quot;, transforme o resumo do dia (o relatório mais novo de relatorios/espiao) num áudio curto, de até 1 minuto, salve em central/audio/resumo.mp3 e faça a tela tocar esse áudio, com o visualizador de ÁUDIO se mexendo enquanto ele fala.
+Nunca escreva chave ou senha dentro da tela nem em nenhum arquivo do projeto.</td></tr><tr><td>Agente espião</td><td>Você é o Espião do meu Jarvis. Monte o resumo do dia do meu negócio.
+
+1. Pelo conector da Meta, puxe os números de ontem e dos últimos 7 dias de cada campanha ativa: quanto gastei, quantos resultados tive e quanto cada real voltou (ROAS).
+2. Pelo conector do [Stripe ou RevenueCat], puxe quanto faturei ontem e nos últimos 7 dias.
+3. Pelo Chrome, abra [endereço do painel da sua plataforma de vendas] e anote [os números que você quer, por exemplo: vendas e reembolsos de ontem]. Se aparecer tela de login ou de verificação, pare e me avise.
+4. Só leia. Não crie, não pause e não altere nada em nenhuma conta.
+5. Salve em relatorios/espiao/[data de hoje].md: faturamento, gasto, retorno de cada anúncio, o que mudou em relação à semana passada e até 3 alertas. Atualize dados/espiao.json para a central mostrar.
+6. Envie as mudanças para o repositório do GitHub.</td></tr><tr><td>Levantar as perguntas do FAQ</td><td>Leia os e-mails de clientes dos últimos 30 dias no Gmail e liste as 15 perguntas que mais se repetem</td></tr><tr><td>Agente operador</td><td>Você é o Operador do meu Jarvis.
+
+1. No Gmail, leia os e-mails de clientes que chegaram desde ontem e que eu ainda não respondi.
+2. Para cada um, procure a resposta em perguntas-frequentes.md. Se achar, escreva a resposta como RASCUNHO no Gmail, no tom do arquivo. Não envie nada. Se não achar, ou se for um assunto da lista &quot;O que NUNCA responder sozinho&quot;, não escreva resposta: coloque o e-mail na lista &quot;Precisa de você&quot;.
+3. Pelo Buffer, agende os posts de conteudo/semana.md nas redes e nos horários indicados no arquivo. Não publique nada que não esteja no arquivo.
+4. Salve em relatorios/operador/[data de hoje].md: quantos e-mails chegaram, quantos rascunhos você criou, a lista &quot;Precisa de você&quot; e os posts agendados. Atualize dados/operador.json.
+5. Envie as mudanças para o repositório do GitHub.</td></tr><tr><td>Agente conselheiro (rotina)</td><td>Você é o Conselheiro do meu Jarvis.
+
+1. Leia os relatórios dos últimos 7 dias em relatorios/espiao e relatorios/operador, e as suas recomendações anteriores em relatorios/conselheiro.
+2. Me diga no máximo 3 coisas para focar hoje, em ordem de impacto. Para cada uma: o que fazer, por quê (com o número do relatório que mostra isso) e o risco. Exemplo: &quot;aposte mais no anúncio X, que teve o melhor retorno da semana&quot;.
+3. Compare com o que você recomendou na semana passada: o que eu segui e o que aconteceu depois. Ajuste os próximos conselhos com isso.
+4. Não altere campanhas, não envie e-mails e não publique nada: só recomende.
+5. Salve em relatorios/conselheiro/[data de hoje].md, atualize dados/conselheiro.json e envie as mudanças direto para o ramo principal (main) do repositório.</td></tr></tbody></table><h2>Bônus: antes de soltar o Jarvis</h2><ul><li>Monte o espião, use uma semana e só então ligue o operador; depois o conselheiro (cada conector e rotina gasta do limite; acompanhe em claude.ai/settings/usage).</li><li>Nas primeiras semanas o operador só cria rascunhos; só pense em envio automático depois de semanas sem precisar corrigir nada.</li><li>Rotina local: enxerga arquivos e Chrome, exige computador ligado; rotina na nuvem: roda desligado mas só vê o repositório e os conectores.</li></ul><h2>Dica final do guia</h2><p>Não comece pela tela bonita: comece pelo espião. Quando os números baterem com seus painéis por uma semana, ligue o operador em rascunho e, por último, o conselheiro.</p><h2>Downloads e links</h2><p class="dl">Links de download</p><table><thead><tr><th>Item</th><th>Endereço</th><th>Observação</th></tr></thead><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/a26/guia.pdf">guias.avoraai.io/a26/guia.pdf</a></td><td>Caminho padrão /a26/guia.pdf</td></tr></tbody></table><p class="lbl">Todos os links</p><table><thead><tr><th>Tipo</th><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Página</td><td>Guia a26</td><td><a href="https://guias.avoraai.io/a26/obrigado">guias.avoraai.io/a26/obrigado</a></td></tr><tr><td>Doc</td><td>Como usar o Claude Design</td><td><a href="https://support.claude.com/en/articles/14604416-get-started-with-claude-design">support.claude.com/en/articles/14604416-get-started-with-claude-design</a></td></tr><tr><td>Doc</td><td>Instalar o Claude Code</td><td><a href="https://code.claude.com/docs/en/quickstart">code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Doc</td><td>Ditado por voz no Claude Code</td><td><a href="https://code.claude.com/docs/en/voice-dictation">code.claude.com/docs/en/voice-dictation</a></td></tr><tr><td>Doc</td><td>Modo de voz do app do Claude</td><td><a href="https://support.claude.com/en/articles/11101966-using-voice-mode">support.claude.com/en/articles/11101966-using-voice-mode</a></td></tr><tr><td>Site</td><td>Wispr Flow</td><td><a href="https://wisprflow.ai">wisprflow.ai</a></td></tr><tr><td>Repositório</td><td>ElevenLabs no Claude</td><td><a href="https://github.com/elevenlabs/elevenlabs-mcp">github.com/elevenlabs/elevenlabs-mcp</a></td></tr><tr><td>Doc</td><td>Conectores do claude.ai no Claude Code</td><td><a href="https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claude-ai">code.claude.com/docs/en/mcp#use-mcp-servers-from-claude-ai</a></td></tr><tr><td>Doc</td><td>Conector do Gmail</td><td><a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">support.claude.com/en/articles/10166901-use-google-workspace-connectors</a></td></tr><tr><td>Doc</td><td>Conector do Stripe</td><td><a href="https://docs.stripe.com/mcp">docs.stripe.com/mcp</a></td></tr><tr><td>Doc</td><td>Conector do RevenueCat</td><td><a href="https://www.revenuecat.com/docs/tools/mcp">www.revenuecat.com/docs/tools/mcp</a></td></tr><tr><td>Site</td><td>Buffer no Claude</td><td><a href="https://buffer.com/integrations/claude">buffer.com/integrations/claude</a></td></tr><tr><td>Doc</td><td>Claude in Chrome</td><td><a href="https://code.claude.com/docs/en/chrome">code.claude.com/docs/en/chrome</a></td></tr><tr><td>Doc</td><td>Subagentes</td><td><a href="https://code.claude.com/docs/en/sub-agents">code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Doc</td><td>Rotina no computador</td><td><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">code.claude.com/docs/en/desktop-scheduled-tasks</a></td></tr><tr><td>Doc</td><td>Rotina nos servidores do Claude</td><td><a href="https://code.claude.com/docs/en/routines">code.claude.com/docs/en/routines</a></td></tr><tr><td>Origem</td><td>Carrossel original (Instagram)</td><td><a href="https://www.instagram.com/reel/Dej-4KYgE-X/">www.instagram.com/reel/Dej-4KYgE-X/</a></td></tr><tr><td>Curso</td><td>Aula Claude Academy</td><td><a href="https://academy.avoraai.io/aula/">academy.avoraai.io/aula/</a> (utm_source: jarvis-pessoal-claude)</td></tr></tbody></table><footer>Fonte: guia a26 da Avora AI (@gut1n no Instagram), <a href="https://guias.avoraai.io/a26/obrigado">guias.avoraai.io/a26/obrigado</a>. Resumo reescrito para uso interno como referência de documentação; não é cópia do texto original. Verifique comandos e requisitos na fonte oficial antes de usar. Estilo visual provisório.</footer></div></body></html>
