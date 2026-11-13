@@ -26,3 +26,5 @@ import subprocess
 subprocess.run(['python3','-I','portfolio.py'],check=True)
 shutil.copy('data/temas.json',P+'/fonte/data/temas.json')
 for f in ['portfolio.py','portfolio_tpl.html']: shutil.copy(f,P+'/fonte/'+f)
+subprocess.run(['python3','-I','rebrand.py'],check=True)
+shutil.copy('rebrand.py',P+'/fonte/rebrand.py')
