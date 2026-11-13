@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b71 · As 24 skills pra editar e criar vídeos no Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>As 24 skills pra editar e criar vídeos no Claude</h1><p class="lead">Guia b71 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As 24 skills pra editar e criar vídeos no Claude</p>
+<p>Uma skill é um pacote de instruções e programas que ensina o Claude a fazer um trabalho do jeito certo. Estas 24 transformam o Claude Code num editor de vídeo: cortam o bruto, criam animações, fazem Shorts, legendam, corrigem a cor e montam o vídeo do roteiro ao arquivo final. O Claude Code vem nos planos pagos do Claude.</p>
+<p>O jeito mais fácil de instalar: abra o Claude Code numa pasta e peça instala essa skill pra mim: [link do repositório]. Ele lê o README e faz o resto, pedindo autorização antes de rodar cada comando. Se preferir fazer na mão, cada passo traz o comando oficial. Os que começam com /plugin você cola dentro do Claude Code; os outros, no terminal. O npx skills add precisa do Node.js instalado.</p>
+<p>Quase todas usam o FFmpeg, o programa grátis que mexe nos arquivos de vídeo. No Mac, o Claude Code instala pra você com brew install ffmpeg.</p>
+<p>Tudo foi conferido nos repositórios em 21 de outubro de 2026. São projetos de terceiros e mudam rápido, então leia o README antes de instalar. O carrossel original falava em 30, mas vários nomes não existem como repositório público; aqui ficaram só as que existem e funcionam.</p>
+<p>As 24 skills, por categoria</p>
+<h2>01 · Edição de vídeo (1 a 4)</h2>
+<p>Do bruto ao vídeo editado</p>
+<p>1. Video Use (browser-use/video-use, 29 mil estrelas). Você solta os vídeos brutos numa pasta e conversa com o Claude Code: ele tira as pausas, os &quot;éé&quot; e os erros, ajusta a cor, põe legenda, cria animações e confere o resultado antes de te mostrar. Precisa de uma chave da ElevenLabs pra transcrever a fala.</p>
+<p>2. Herk Edit Kit (nateherkai/herk-edit-kit). O kit de edição do Nate Herk: 15 skills pra Reels e YouTube, com cortes pela transcrição, legendas, B-roll, animações e música. Precisa do Node.js 22 ou mais novo, do FFmpeg e do Chrome. Os serviços pagos que ele usa (transcrição e geração de imagem) são opcionais.</p>
+<p>3. FFmpeg Skill (kajisho5/ffmpeg-skill). 42 ferramentas de edição que rodam no seu computador: cortar, juntar, legendar, converter e exportar. Sem nuvem e sem chave de API, e ele confere o arquivo depois de cada passo.</p>
+<p>4. OpenChatCut (0xsline/OpenChatCut). Um editor de vídeo com linha do tempo de verdade, com várias faixas de vídeo e áudio, que você comanda por conversa. O Claude Code se conecta a ele e edita o projeto, que continua editável depois. Tem app pra Mac, Windows e Linux.</p>
+<div class="lbl2">Instalação (1 no Claude Code; 2 e 3 no terminal)</div>
+<div class="code"># 1. Video Use: cole no Claude Code
+Set up https://github.com/browser-use/video-use for me. Read install.md first.</div>
+<p># 2. Herk Edit Kit
+git clone https://github.com/nateherkai/herk-edit-kit.git
+cd herk-edit-kit &amp;&amp; npm ci &amp;&amp; npm run setup</p>
+<p># 3. FFmpeg Skill
+npx ffmpeg-skill</p>
+<p>O OpenChatCut se instala pelo app, na página de releases do repositório (link nos recursos). Pra testar a Video Use: abra o Claude Code na pasta dos vídeos e peça edita esses vídeos num Reel de 60 segundos. Ela mostra o plano e espera o seu ok antes de cortar.</p>
+<h2>02 · Animação e motion graphics (5 a 8)</h2>
+<p>Títulos, explicações e vídeos de produto feitos em código</p>
+<p>5. HyperFrames (heygen-com/hyperframes, 68 mil estrelas, da HeyGen). O Claude escreve a animação como uma página da web e o HyperFrames transforma em vídeo: títulos animados, explicações, promos e vinhetas.</p>
+<p>6. Remotion Skills (remotion-dev/skills). As skills oficiais do Remotion, que faz vídeo com código: criar o projeto, animar textos, aberturas, mapas, legendas e renderizar. O Remotion é grátis pra pessoa física e equipe pequena; empresa maior pode precisar da licença paga.</p>
+<p>7. Video Shotcraft (Vincentwei1021/video-shotcraft, 12 mil estrelas). Você pede faz um vídeo do meu produto: ele tira prints do seu site ou app, escolhe os movimentos de câmera numa biblioteca de cenas prontas, anima no Remotion, põe som e entrega o MP4.</p>
+<p>8. Motion Skills (iart-ai/motion-skills). 18 pacotes de skills de animação, cada um pra um público: TikTok e Reels, texto animado, gráficos com dados, explicações, e-commerce e outros. Você instala só o pacote que precisa.</p>
+<div class="lbl2">No terminal</div>
+<div class="code"># 5. HyperFrames
+claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</div>
+<p># 6. Remotion Skills
+npx skills add remotion-dev/skills</p>
+<p># 7. Video Shotcraft
+npx skills add Vincentwei1021/video-shotcraft</p>
+<p># 8. Motion Skills (exemplo: o pacote de TikTok e Reels)
+npx skills add iart-ai/tiktok-video-skills</p>
+<p>Pra testar o HyperFrames, peça no Claude Code: faz um título animado de 5 segundos com o nome do meu canal, em 9:16.</p>
+<h2>03 · Shorts e YouTube (9 a 12)</h2>
+<p>Do vídeo longo ao vertical, e o canal inteiro</p>
+<p>9. Clipify (louisedesadeleer/clipify). Transcreve um vídeo longo, sugere os trechos mais fortes, corta o escolhido, deixa na vertical seguindo quem está falando e queima legendas palavra por palavra. Roda no seu computador. Feito pra Mac; precisa do FFmpeg, do Whisper (transcrição) e do Python.</p>
+<p>10. Claude Shorts (AgriciDaniel/claude-shorts). O Claude lê a transcrição, dá nota pros melhores trechos, você escolhe, e ele entrega o vídeo vertical com legenda animada, sem cortar no meio da frase. Funciona melhor com placa de vídeo NVIDIA, mas roda sem.</p>
+<p>11. Motion Graphics (Barty-Bart/motion-graphics). Skills grátis de edição. A motion-broll lê o vídeo e a transcrição e cria animações de apoio no tempo da sua fala, pra vídeo de você falando pra câmera. Tem também skills de efeitos sonoros e de vídeo de produto.</p>
+<p>12. YouTube Agent Skill (Jakeschincariol/youtube-agent-skill). 11 skills pro canal: roteiro com gancho, título e thumbnail avaliados juntos, leitura da retenção (onde as pessoas saem) e o que está funcionando no seu nicho. Grátis e sem chave de API. Ele não publica nada por você.</p>
+<div class="lbl2">9 e 10 no terminal, 11 no terminal, 12 dentro do Claude Code</div>
+<div class="code"># 9. Clipify
+git clone https://github.com/louisedesadeleer/clipify.git ~/.claude/skills/clipify</div>
+<p># 10. Claude Shorts
+git clone https://github.com/AgriciDaniel/claude-shorts.git
+cd claude-shorts &amp;&amp; bash setup.sh &amp;&amp; bash install.sh</p>
+<p># 11. Motion Graphics
+npx skills add Barty-Bart/motion-graphics</p>
+<p># 12. YouTube Agent Skill (no Claude Code)
+/plugin marketplace add Jakeschincariol/youtube-agent-skill
+/plugin install youtube-agent</p>
+<p>Depois de instalar, reinicie o Claude Code. O Clipify aparece como /clipify e o Claude Shorts como /shorts: rode o comando e passe o caminho do vídeo.</p>
+<h2>04 · Análise e legendas (13 a 16)</h2>
+<p>O Claude assistindo ao vídeo, e as legendas</p>
+<p>13. Claude Video Vision (jordanrendric/claude-video-vision). Plugin que deixa o Claude assistir a um vídeo: ele tira quadros e transcreve o áudio, e você pergunta o que quiser, até de link do YouTube. A transcrição pode ser local e grátis (Whisper), pelo Gemini (tem cota grátis) ou pela OpenAI (paga).</p>
+<p>14. Watch Video (Newuxtreme/watch-video-skill). O Claude assiste e escreve um arquivo de notas com resumo, linha do tempo, falas principais e notas do que aparece na tela. Usa a legenda do vídeo quando existe; quando não, transcreve pela Groq ou pela OpenAI (chave sua).</p>
+<p>15. Claude Watch (devinilabs/claude-watch). Transforma uma aula ou um tutorial em anotações com prints de cada cena, transcrição com tempo e os comandos que aparecem na tela. Tem versão pro Claude no navegador, como arquivo de skill.</p>
+<p>16. Omni Captions (lattifai/omni-captions-skills). Baixa ou transcreve, traduz e acerta o tempo das legendas. A tradução usa o próprio Claude; a transcrição pede uma chave do Gemini e o ajuste fino de tempo, uma chave da LattifAI (os dois são opcionais).</p>
+<div class="lbl2">13, 15 e 16 dentro do Claude Code; 14 no terminal</div>
+<div class="code"># 13. Claude Video Vision
+/plugin marketplace add https://github.com/jordanrendric/claude-video-vision
+/plugin install claude-video-vision</div>
+<p># 14. Watch Video (terminal)
+git clone https://github.com/Newuxtreme/watch-video-skill.git ~/.claude/skills/watch-video</p>
+<p># 15. Claude Watch
+/plugin marketplace add devinilabs/claude-watch
+/plugin install claude-watch@claude-watch</p>
+<p># 16. Omni Captions
+/plugin marketplace add lattifai/omni-captions-skills
+/plugin install omnicaptions@lattifai-omni-captions-skills</p>
+<p>No Claude Video Vision, rode /setup-video-vision depois de instalar pra escolher como transcrever. Pra testar: assiste esse vídeo e me diz em que segundo o gancho fica fraco: [arquivo ou link].</p>
+<h2>05 · Cor, áudio e vídeo com IA (17 a 20)</h2>
+<p>Acabamento e geração de vídeo</p>
+<p>17. Color Grade AI (isaacrowntree/color-grade-ai). Analisa um quadro do seu vídeo, diz o que está errado na cor e gera um arquivo de correção (LUT, em .cube) pra usar no DaVinci Resolve, no Premiere ou no FFmpeg. Precisa do Ruby 2.7 ou mais novo e do Python.</p>
+<p>18. ElevenLabs Skills (elevenlabs/skills, oficiais). Narração com voz de IA, transcrição, limpeza de ruído e isolamento de voz, efeitos sonoros, música e dublagem. Precisa de uma chave da ElevenLabs, que cobra pelo uso conforme o plano.</p>
+<p>19. Pexo (pexoai/pexo-skills). Você descreve o vídeo e ele escolhe o modelo de IA (Seedance, Kling e outros), escreve os prompts, gera as cenas e monta com música e legenda. Precisa de uma chave da Pexo, que funciona com créditos pagos.</p>
+<p>20. Visual Skills (smixs/visual-skills). Não gera o vídeo: escreve os prompts com linguagem de cinema (câmera, luz, ritmo) pros geradores de vídeo, como Kling, Veo e Seedance, e pros de imagem. Você cola o prompt na ferramenta que já usa.</p>
+<div class="lbl2">17 a 19 no terminal; 20 dentro do Claude Code</div>
+<div class="code"># 17. Color Grade AI
+git clone https://github.com/isaacrowntree/color-grade-ai.git ~/.claude/skills/color-grade
+pip3 install Pillow numpy PyYAML</div>
+<p># 18. ElevenLabs Skills
+npx skills add elevenlabs/skills</p>
+<p># 19. Pexo
+npx skills add https://github.com/pexoai/pexo-skills --skill pexo-agent</p>
+<p># 20. Visual Skills (no Claude Code)
+/plugin marketplace add smixs/visual-skills
+/plugin install visual-skills@visual-skills</p>
+<p>O Claude não gera vídeo nem imagem sozinho: a Pexo e a ElevenLabs geram nos servidores delas, e a Visual Skills prepara o prompt pra outra ferramenta.</p>
+<h2>06 · Fluxos completos (21 a 24)</h2>
+<p>Do roteiro ao vídeo pronto, e a sua própria skill</p>
+<p>21. Claude Code Video Toolkit (digitalsamba/claude-code-video-toolkit). Um fluxo inteiro dentro do Claude Code: roteiro, narração, imagens, música, edição e render, com modelos abertos. O /setup configura tudo e o /video cria o primeiro vídeo. Os modelos de IA rodam numa placa de vídeo na nuvem, na sua conta (o Modal, que ele recomenda, tem cota grátis por mês).</p>
+<p>22. OpenMontage (calesthio/OpenMontage, 70 mil estrelas). Você diz o tema e ele pesquisa, escreve o roteiro, narra, gera ou busca as imagens, acha música livre e monta o vídeo. As chaves de outros serviços são opcionais: quanto mais você liga, mais ferramentas ele usa.</p>
+<p>23. Superpowers (obra/superpowers). Não é só de vídeo: é um método de trabalho que faz o Claude conversar sobre a ideia, escrever um plano e conferir o resultado antes de dizer que terminou. Ajuda em projeto grande de vídeo, como os das skills acima. Está na loja oficial de plugins.</p>
+<p>24. Skill Creator (anthropics/skills, oficial da Anthropic). A skill que cria skills: você explica como edita os seus vídeos e ela monta, testa e melhora uma skill só sua.</p>
+<div class="lbl2">21 e 22 no terminal; 23 e 24 dentro do Claude Code</div>
+<div class="code"># 21. Claude Code Video Toolkit
+git clone https://github.com/digitalsamba/claude-code-video-toolkit.git
+cd claude-code-video-toolkit &amp;&amp; claude</div>
+<p># 22. OpenMontage
+git clone https://github.com/calesthio/OpenMontage.git
+cd OpenMontage &amp;&amp; make setup</p>
+<p># 23. Superpowers (no Claude Code)
+/plugin install superpowers@claude-plugins-official</p>
+<p># 24. Skill Creator (no Claude Code)
+/plugin install skill-creator@claude-plugins-official</p>
+<p>Com o Skill Creator instalado, peça: cria uma skill que edita os meus Reels assim: corta as pausas, legenda em 2 palavras por vez, em maiúsculas, e põe a música baixinho.</p>
+<p>Bônus: antes de instalar
+Uma de cada vez</p>
+<p>Instale uma skill, teste num vídeo curto e só depois passe pra próxima. Fica fácil saber o que funcionou e o que não serve pra você.</p>
+<p>Confie antes de instalar</p>
+<p>Skill e plugin podem rodar programas no seu computador. A Anthropic avisa que não controla o que os plugins de terceiros incluem: instale só o que você confia e leia o README.</p>
+<p>O que é pago</p>
+<p>As 24 são grátis. O que pode custar: as chaves de outros serviços (ElevenLabs, Gemini, OpenAI, Groq, LattifAI, Pexo, nuvem com placa de vídeo) e o seu limite do Claude, que cada pedido usa.</p>
+<p>Comece pelo que você já faz</p>
+<p>Grava falando pra câmera? Video Use ou Herk Edit Kit. Tem vídeo longo? Clipify ou Claude Shorts. Quer animação sem gravar? HyperFrames ou Remotion.</p>
+<p>Os links
+Video Use
+1 · browser-use/video-use
+Herk Edit Kit
+2 · nateherkai/herk-edit-kit
+FFmpeg Skill
+3 · kajisho5/ffmpeg-skill
+OpenChatCut
+4 · 0xsline/OpenChatCut
+HyperFrames
+5 · heygen-com/hyperframes
+Remotion Skills
+6 · remotion-dev/skills
+Video Shotcraft
+7 · Vincentwei1021/video-shotcraft
+Motion Skills
+8 · iart-ai/motion-skills
+Clipify
+9 · louisedesadeleer/clipify
+Claude Shorts
+10 · AgriciDaniel/claude-shorts
+Motion Graphics
+11 · Barty-Bart/motion-graphics
+YouTube Agent Skill
+12 · Jakeschincariol/youtube-agent-skill
+Claude Video Vision
+13 · jordanrendric/claude-video-vision
+Watch Video
+14 · Newuxtreme/watch-video-skill
+Claude Watch
+15 · devinilabs/claude-watch
+Omni Captions
+16 · lattifai/omni-captions-skills
+Color Grade AI
+17 · isaacrowntree/color-grade-ai
+ElevenLabs Skills
+18 · elevenlabs/skills
+Pexo
+19 · pexoai/pexo-skills
+Visual Skills
+20 · smixs/visual-skills
+Claude Code Video Toolkit
+21 · digitalsamba/claude-code-video-toolkit
+OpenMontage
+22 · calesthio/OpenMontage
+Superpowers
+23 · obra/superpowers
+Skill Creator
+24 · anthropics/skills
+App do OpenChatCut
+Releases no GitHub
+Skills no Claude Code
+Documentação oficial
+Instalar plugins no Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale as 24. Escolha uma de edição e uma de animação e faça um vídeo inteiro com elas. A Video Use é a base do processo de edição dos meus Reels: ela corta, legenda e confere tudo antes de me mostrar. Quando o seu jeito de editar estiver claro, use o Skill Creator pra transformar ele numa skill só sua.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b71/guia.pdf">https://guias.avoraai.io/b71/guia.pdf</a></td><td>Caminho padrão /b71/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b71</td><td><a href="https://guias.avoraai.io/b71/obrigado">https://guias.avoraai.io/b71/obrigado</a></td></tr><tr><td>Video Use 1 · browser-use/video-use</td><td><a href="https://github.com/browser-use/video-use">https://github.com/browser-use/video-use</a></td></tr><tr><td>Herk Edit Kit 2 · nateherkai/herk-edit-kit</td><td><a href="https://github.com/nateherkai/herk-edit-kit">https://github.com/nateherkai/herk-edit-kit</a></td></tr><tr><td>FFmpeg Skill 3 · kajisho5/ffmpeg-skill</td><td><a href="https://github.com/kajisho5/ffmpeg-skill">https://github.com/kajisho5/ffmpeg-skill</a></td></tr><tr><td>OpenChatCut 4 · 0xsline/OpenChatCut</td><td><a href="https://github.com/0xsline/OpenChatCut">https://github.com/0xsline/OpenChatCut</a></td></tr><tr><td>HyperFrames 5 · heygen-com/hyperframes</td><td><a href="https://github.com/heygen-com/hyperframes">https://github.com/heygen-com/hyperframes</a></td></tr><tr><td>Remotion Skills 6 · remotion-dev/skills</td><td><a href="https://github.com/remotion-dev/skills">https://github.com/remotion-dev/skills</a></td></tr><tr><td>Video Shotcraft 7 · Vincentwei1021/video-shotcraft</td><td><a href="https://github.com/Vincentwei1021/video-shotcraft">https://github.com/Vincentwei1021/video-shotcraft</a></td></tr><tr><td>Motion Skills 8 · iart-ai/motion-skills</td><td><a href="https://github.com/iart-ai/motion-skills">https://github.com/iart-ai/motion-skills</a></td></tr><tr><td>Clipify 9 · louisedesadeleer/clipify</td><td><a href="https://github.com/louisedesadeleer/clipify">https://github.com/louisedesadeleer/clipify</a></td></tr><tr><td>Claude Shorts 10 · AgriciDaniel/claude-shorts</td><td><a href="https://github.com/AgriciDaniel/claude-shorts">https://github.com/AgriciDaniel/claude-shorts</a></td></tr><tr><td>Motion Graphics 11 · Barty-Bart/motion-graphics</td><td><a href="https://github.com/Barty-Bart/motion-graphics">https://github.com/Barty-Bart/motion-graphics</a></td></tr><tr><td>YouTube Agent Skill 12 · Jakeschincariol/youtube-agent-skill</td><td><a href="https://github.com/Jakeschincariol/youtub[TRUNCATED]">https://github.com/Jakeschincariol/youtub[TRUNCATED]</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DewQLa0FcyJ/">instagram.com/p/DewQLa0FcyJ</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: skills-claude-video.</footer></div></body></html>

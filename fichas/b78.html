@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b78 · O prompt mestre pra criar seu site de portfólio com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O prompt mestre pra criar seu site de portfólio com o Claude</h1><p class="lead">Guia b78 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O prompt mestre pra criar seu site de portfólio com o Claude</p>
+<p>Um site de portfólio é a sua vitrine: quem você é, o que você faz, os trabalhos que já fez e como falar com você. Serve pra designer, fotógrafo, advogada, social media, programador, qualquer profissão. O Claude monta a página inteira a partir de um pedido bem escrito, e você não precisa saber programar.</p>
+<p>O caminho tem 3 partes: você cola o prompt mestre no Claude, ajusta o resultado conversando com ele e, no fim, coloca o site no ar com um link que abre pra qualquer pessoa. O site aparece numa janela ao lado da conversa (o Claude chama isso de artefato), e funciona em todos os planos, inclusive no grátis.</p>
+<p>Antes de começar, confira uma coisa: no Claude, abra Settings (Configurações) e, em Capabilities, deixe ligada a opção Cloud code execution and file creation (execução de código e criação de arquivos). Sem ela, o Claude não cria a página nem o arquivo pra baixar. Tudo foi conferido na central de ajuda do Claude e da Netlify em 21 de outubro de 2026.</p>
+<p>Do prompt ao site no ar</p>
+<h2>01 · Separe as suas informações</h2>
+<p>5 minutos antes de abrir o Claude</p>
+<p>O Claude escreve bem, mas não sabe quem você é. Quanto mais coisa real você der, menos texto genérico ele inventa. Anote num bloco de notas:</p>
+<p>Nome e profissão, uma frase sobre o que você faz e pra quem; 3 a 6 trabalhos (nome, o que foi feito, resultado ou link); habilidades e ferramentas; experiência (onde trabalhou, cargo e período); contato (WhatsApp, e-mail, Instagram, LinkedIn).</p>
+<p>Depoimentos: use só frases reais de clientes ou colegas, com autorização. Se ainda não tiver nenhum, tire essa seção do prompt. Depoimento inventado num site profissional queima a sua imagem.</p>
+<h2>02 · Cole o prompt mestre</h2>
+<p>Os 5 passos do carrossel num pedido só</p>
+<p>Abra uma conversa nova no Claude (claude.ai, no app do computador ou do celular), copie o prompt abaixo, troque tudo o que está entre colchetes pelas suas informações e envie. Se não souber alguma coisa, apague a linha: o Claude se vira com o resto.</p>
+<div class="lbl2">Prompt mestre (copie, preencha os colchetes e envie)</div>
+<div class="code">Crie um site de portfólio moderno e profissional pra mim, em português, numa página só.</div>
+<p>QUEM SOU EU
+- Nome: [seu nome]
+- Profissão: [ex.: designer de interiores]
+- Em uma frase: [o que você faz e pra quem]
+- Cidade ou atendimento: [ex.: São Paulo e online]</p>
+<p>PRA QUE SERVE O SITE
+- Público: [ex.: recrutadores e possíveis clientes]
+- Objetivo: [ex.: que a pessoa veja meus trabalhos e me chame no WhatsApp]
+- Quero ele limpo, com cara premium e funcionando bem no celular.</p>
+<p>DESIGN
+- Tema escuro e minimalista, com animações sutis ao rolar a página.
+- Tipografia moderna, títulos bem destacados e uma hierarquia visual clara.
+- Cartões com efeito de vidro fosco e uma cor de destaque: [ex.: laranja].
+- Visual premium, com bastante espaço em branco. Nada de enfeite exagerado.</p>
+<p>SEÇÕES (nesta ordem)
+1. Abertura: meu nome, minha profissão, uma frase de impacto e um botão &quot;Fale comigo&quot;.
+2. Sobre mim: [2 ou 3 frases sobre você].
+3. Habilidades: [lista].
+4. Projetos: [projeto 1: o que foi feito e resultado], [projeto 2], [projeto 3]. Cada um num cartão.
+5. Experiência: [cargo, empresa, período], em linha do tempo.
+6. Depoimentos: [cole aqui só depoimentos reais; se não tiver, apague esta linha].
+7. Contato: botões pro meu WhatsApp [número com DDD] e e-mail [seu e-mail], e links pro [Instagram/LinkedIn].
+8. Rodapé: meu nome, o ano e os mesmos links.</p>
+<p>FUNÇÕES
+- Menu fixo no topo que vira um menu de celular (ícone de três linhas) em telas pequenas.
+- Rolagem suave ao clicar no menu.
+- Cartões de projeto com animação ao passar o mouse.
+- O botão de WhatsApp abre a conversa já com a mensagem &quot;Oi! Vi seu site e quero conversar.&quot;
+- Botões e textos fáceis de usar pra todo mundo: bom contraste, letras legíveis e tudo funcionando pelo teclado.
+- Onde entrar foto, deixe um espaço bonito com o nome do arquivo (foto.jpg, projeto1.jpg...) pra eu trocar depois.
+- Não invente números, clientes nem depoimentos: use só o que eu passei.</p>
+<p>REVISÃO
+Depois de criar, aja como um designer de sites experiente e revise o site inteiro: celular, acessibilidade, velocidade, consistência visual e facilidade de uso. Corrija os problemas mais importantes sem tirar nada que já funciona e me diga em 3 linhas o que mudou.</p>
+<p>Entregue tudo num arquivo só, index.html, com o visual e as funções dentro dele, pronto pra eu baixar e publicar.</p>
+<p>Em uns minutos o site aparece ao lado da conversa. Role a página, clique nos botões e abra o menu, como um visitante faria.</p>
+<h2>03 · Ajuste conversando</h2>
+<p>Um pedido por vez, sem refazer do zero</p>
+<p>Não gostou de alguma coisa? Peça a mudança na mesma conversa, do jeito que falaria com um designer. Um pedido por mensagem funciona melhor do que dez de uma vez. Alguns que costumam resolver:</p>
+<div class="lbl2">Pedidos de ajuste (use os que fizerem sentido)</div>
+<div class="code">Troca a cor de destaque por [verde-escuro] e deixa o fundo um pouco mais claro.</div>
+<p>Reescreve a abertura com uma frase mais curta e direta pro meu público: [público].</p>
+<p>No celular, o menu e os cartões estão apertados. Deixa tudo confortável numa tela pequena.</p>
+<p>Troca o tema pra claro, mantendo o mesmo estilo premium.</p>
+<p>Adiciona uma seção de perguntas frequentes com estas perguntas: [perguntas e respostas].</p>
+<p>O site está com cara de modelo pronto. Deixa ele mais com a minha cara, com base no que te contei sobre mim.</p>
+<p>Quando estiver do seu jeito, mande o pedido de revisão final, o mesmo do slide 5 do carrossel:</p>
+<h2>04 · Peça a revisão final</h2>
+<p>Criar → Revisar → Melhorar</p>
+<p>Este pedido faz o Claude olhar o site como um designer exigente e corrigir o que ficou para trás. Vale rodar de novo sempre que você fizer muitas mudanças.</p>
+<div class="lbl2">Pedido de revisão</div>
+<div class="code">Aja como um designer de sites experiente. Revise o site inteiro: celular, acessibilidade, velocidade, consistência visual e facilidade de uso. Corrija os problemas mais importantes sem tirar nada que já funciona. No fim, me entregue o index.html atualizado pra baixar e uma lista curta do que mudou.
+05
+Baixe o arquivo e junte as fotos</div>
+<p>Uma pasta com tudo o que o site usa</p>
+<p>Baixe o index.html que o Claude entregou e crie uma pasta no computador (por exemplo, meu-site). Coloque o arquivo nela.</p>
+<p>Salve as suas fotos na mesma pasta, com os nomes que o Claude usou no site (foto.jpg, projeto1.jpg e assim por diante). Não lembra os nomes? Pergunte: quais arquivos de imagem eu preciso pôr na pasta, e com que nome?</p>
+<p>Dê dois cliques no index.html pra abrir no navegador e confira se as fotos apareceram.</p>
+<h2>06 · Coloque o site no ar</h2>
+<p>Um link que abre pra qualquer pessoa · Netlify, plano grátis</p>
+<p>Por que não usar o link do próprio Claude? Dá pra compartilhar o artefato por link nos planos pagos, mas, segundo a central de ajuda do Claude, quem abre precisa estar logado numa conta do Claude. Um recrutador ou cliente sem conta não veria o seu portfólio. Por isso, o site vai pra um serviço de hospedagem.</p>
+<p>A Netlify tem plano grátis (US$ 0, sem prazo pra acabar) e publica um site só de arrastar a pasta:</p>
+<p>1. Crie uma conta grátis em netlify.com. 2. Entre em app.netlify.com/drop. 3. Arraste a pasta meu-site pra área indicada. Em segundos o site está no ar, num endereço terminado em .netlify.app. 4. Nas configurações do projeto, troque o nome pra algo como seunome.netlify.app.</p>
+<p>Pra atualizar: peça a mudança ao Claude, baixe o novo index.html, troque na pasta e arraste a pasta de novo na área de deploy, na página Deploys do seu projeto na Netlify. O link continua o mesmo.</p>
+<p>Bônus: antes de mandar o link
+Teste no celular</p>
+<p>A maioria das pessoas vai abrir o seu link pelo celular. Abra no seu, clique em todos os botões e confira se o WhatsApp abre com a mensagem certa.</p>
+<p>Só informação real</p>
+<p>Releia tudo: números, nomes de clientes, cargos e depoimentos. O Claude pode completar com exemplo quando falta informação, e o prompt pede pra ele não fazer isso, mas a palavra final é sua.</p>
+<p>Domínio próprio</p>
+<p>Quer um endereço como seunome.com.br? Registre o domínio (no Brasil, pelo registro.br) e ligue ele ao site nas configurações de domínio da Netlify. O plano grátis aceita domínio próprio com cadeado de segurança.</p>
+<p>Cuidado com dados pessoais</p>
+<p>O site é público. Coloque só o contato que você quer que qualquer pessoa veja, e nada de endereço de casa ou documento.</p>
+<p>Os links
+Claude
+claude.ai
+O que são artefatos e como usar
+Central de ajuda do Claude
+Compartilhar artefatos
+Central de ajuda do Claude
+Netlify Drop
+Publicar arrastando a pasta
+Publicar por arrastar e soltar
+Documentação da Netlify
+Planos da Netlify
+netlify.com/pricing
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O que separa um portfólio bom de um genérico é o conteúdo, não o visual. Gaste mais tempo no passo 1, contando os seus trabalhos e resultados de verdade, do que escolhendo cor. Com informação real, o Claude escreve um site que parece seu. Sem ela, ele escreve um site que parece de qualquer um.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b78/guia.pdf">https://guias.avoraai.io/b78/guia.pdf</a></td><td>Caminho padrão /b78/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b78</td><td><a href="https://guias.avoraai.io/b78/obrigado">https://guias.avoraai.io/b78/obrigado</a></td></tr><tr><td>Claude claude.ai</td><td><a href="https://claude.ai">https://claude.ai</a></td></tr><tr><td>O que são artefatos e como usar Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them</a></td></tr><tr><td>Compartilhar artefatos Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9547008">https://support.claude.com/en/articles/9547008</a></td></tr><tr><td>Netlify Drop Publicar arrastando a pasta</td><td><a href="https://app.netlify.com/drop">https://app.netlify.com/drop</a></td></tr><tr><td>Publicar por arrastar e soltar Documentação da Netlify</td><td><a href="https://docs.netlify.com/deploy/create-deploys/#drag-and-drop">https://docs.netlify.com/deploy/create-deploys/#drag-and-drop</a></td></tr><tr><td>Planos da Netlify netlify.com/pricing</td><td><a href="https://www.netlify.com/pricing/">https://www.netlify.com/pricing/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Dewpo5bAIer/">instagram.com/p/Dewpo5bAIer</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: site-portfolio-claude.</footer></div></body></html>
