@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g11 · As 5 automações com IA no n8n, com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>As 5 automações com IA no n8n, com o Claude</h1><p class="lead">Guia g11 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As 5 automações com IA no n8n, com o Claude</p>
+<p>O n8n é uma ferramenta que liga um app no outro arrastando blocos, sem programar. Cada automação aqui é uma fileira de blocos: um que começa o fluxo (chegou um e-mail, alguém preencheu um formulário, deu 8h), os que fazem alguma coisa (salvar numa planilha, mandar mensagem) e os que decidem o caminho (o bloco If, que é o &quot;sim ou não&quot; do desenho).</p>
+<p>O Claude entra onde precisaria de uma pessoa: ler um currículo, dar nota a um lead, escrever um rascunho. No n8n, você liga um bloco de IA (Information Extractor, Text Classifier ou AI Agent) e, embaixo dele, o Anthropic Chat Model, que é o Claude. Pra isso você precisa de uma chave da API do Claude: crie em platform.claude.com, em API keys, e cole no n8n quando ele pedir a credencial da Anthropic.</p>
+<p>Pra tudo que é ler e separar, o Claude Haiku dá conta e sai mais barato. Pra escrever bem (respostas e rascunhos), use o Claude Sonnet. Monte uma automação de cada vez, teste com casos reais e só depois ative.</p>
+<p>As 5 automações, uma por uma</p>
+<h2>01 · 1. Agências de recrutamento</h2>
+<p>Triagem de currículos e lista final</p>
+<p>Passo 1. Comece com o Gmail Trigger. No campo de busca, filtre só o que é currículo, por exemplo has:attachment subject:(currículo OR vaga). Nas opções, ligue Download Attachments pra trazer o PDF.</p>
+<p>Passo 2. Ligue o bloco Extract From File, na operação Extract From PDF. Ele tira o texto do currículo.</p>
+<p>Passo 3. Ligue o Information Extractor com o Anthropic Chat Model embaixo. No campo Text, use o texto do PDF ({{ $json.text }}). Em Schema Type, escolha From Attribute Descriptions e crie os campos da lista abaixo. Em System Prompt Template, cole o prompt com a descrição da vaga.</p>
+<p>Passo 4. Bloco do Google Sheets, na operação Append Row: salva nome, e-mail, nota e motivo de cada candidato numa planilha.</p>
+<p>Passo 5. Bloco If: a nota é 8 ou mais? No sim, um bloco do Gmail manda o e-mail com o link da sua página de agendamento (a do Google Agenda ou a do Calendly). No começo, troque o envio por criar rascunho e aprove você mesmo.</p>
+<p>Passo 6. Pro recrutador ver só a lista final, filtre a planilha pela nota, ou crie um segundo fluxo com o Schedule Trigger que manda, todo fim de tarde, um e-mail com os candidatos do dia que passaram.</p>
+<p>Cuidado: a nota é uma sugestão, quem decide é o recrutador. O prompt manda ignorar idade, gênero, foto, estado civil e endereço, e o currículo é dado pessoal: guarde só o necessário (LGPD).</p>
+<div class="lbl2">Prompt e campos do Information Extractor</div>
+<div class="code">PROMPT (System Prompt Template):
+Você faz a triagem de currículos para a vaga abaixo. Leia o currículo e preencha os campos pedidos, usando SOMENTE o que está escrito nele. Se uma informação não estiver no currículo, deixe em branco. Nunca invente experiência.</div>
+<p>Dê uma nota de 0 a 10 de quanto o candidato atende aos requisitos da vaga. Pese mais os requisitos obrigatórios do que os desejáveis. Ignore idade, gênero, foto, estado civil, religião e endereço: nada disso entra na nota.</p>
+<p>VAGA: [CARGO]
+OBRIGATÓRIO: [REQUISITOS QUE NÃO PODEM FALTAR]
+DESEJÁVEL: [O QUE CONTA PONTO A MAIS]
+O QUE A PESSOA VAI FAZER: [RESUMO DA VAGA]</p>
+<p>CAMPOS (Attributes):
+nome: nome completo do candidato
+email: e-mail de contato
+telefone: telefone de contato
+nota: número de 0 a 10
+motivo: em uma frase, por que essa nota
+faltando: requisitos obrigatórios que não aparecem no currículo</p>
+<h2>02 · 2. Corretores e imobiliárias</h2>
+<p>Captação de leads e resposta rápida</p>
+<p>Passo 1. Junte as entradas num lugar só. Formulário do site: bloco Webhook. Anúncios de cadastro do Facebook e do Instagram: Facebook Lead Ads Trigger. Portal que manda o lead por e-mail: Gmail Trigger com o remetente do portal no filtro. Os três fluxos podem seguir pro mesmo bloco de IA.</p>
+<p>Passo 2. Information Extractor com o Anthropic Chat Model e o prompt abaixo. Ele tira os dados do lead, dá a nota e já escreve a resposta.</p>
+<p>Passo 3. Bloco do Gmail manda a resposta sobre o imóvel na hora (comece criando rascunho) e o Google Sheets salva o lead na planilha.</p>
+<p>Passo 4. Bloco If: a temperatura é QUENTE? No sim, avise o corretor no celular: o bloco do Telegram é o caminho mais simples, ou um e-mail.</p>
+<p>Passo 5. No não, monte a sequência: um bloco Wait (por exemplo, 2 dias), um e-mail de retomada, outro Wait (5 dias) e mais um e-mail. Antes de cada envio, confira na planilha se o lead já respondeu e pare a sequência se sim.</p>
+<p>WhatsApp: pra mandar a primeira mensagem pelo WhatsApp, o n8n tem o bloco WhatsApp Business Cloud, mas a Meta só deixa a empresa puxar conversa com modelo de mensagem aprovado (operação Send Template). Por isso o guia começa pelo e-mail.</p>
+<div class="lbl2">Prompt do lead (System Prompt Template)</div>
+<div class="code">Você atende os leads de [NOME DA IMOBILIÁRIA], em [CIDADE]. Vou te mandar a mensagem de um lead. Preencha os campos usando só o que ele escreveu e a lista de imóveis abaixo. Nunca invente preço, metragem ou disponibilidade.</div>
+<p>CAMPOS:
+nome: nome do lead
+contato: e-mail ou telefone
+imovel: código do imóvel que ele citou, ou o mais parecido com o que pediu
+orcamento: valor que ele citou, ou &quot;não informado&quot;
+bairro: bairro ou região de interesse
+urgencia: quando ele quer mudar ou comprar, ou &quot;não informado&quot;
+temperatura: QUENTE se ele tem orçamento compatível e quer resolver em até 3 meses ou pediu visita; FRIO nos outros casos
+resposta: e-mail de até 90 palavras, simpático e direto, falando do imóvel certo (com 2 detalhes da lista), respondendo o que ele perguntou e terminando com uma pergunta simples, como o melhor dia pra visita</p>
+<p>IMÓVEIS DISPONÍVEIS:
+[CÓDIGO, BAIRRO, TIPO, QUARTOS, PREÇO E 2 DESTAQUES DE CADA IMÓVEL]</p>
+<h2>03 · 3. Escritórios de advocacia</h2>
+<p>Entrada de clientes e rascunho de documentos</p>
+<p>Passo 1. Comece com o n8n Form Trigger: ele cria um formulário com link próprio. Ponha nome, CPF ou CNPJ, e-mail, telefone, tipo de caso, um campo de texto pro relato e, se quiser, um campo File pra documentos.</p>
+<p>Passo 2. Cria o caso: o Google Sheets (ou o Notion) ganha uma linha por cliente e o Google Drive cria a pasta do caso. Se o sistema do escritório tiver integração, use o bloco dele.</p>
+<p>Passo 3. Bloco AI Agent com o Anthropic Chat Model (de preferência o Sonnet). No System Message, cole o prompt abaixo com o seu modelo de proposta ou de documento padrão.</p>
+<p>Passo 4. O Google Docs cria um documento novo (operação Create) e escreve o rascunho nele (Update › Insert). Guarde na pasta do caso.</p>
+<p>Passo 5. Bloco do Gmail: e-mail de boas-vindas pro cliente, dizendo que o pedido chegou e quais são os próximos passos. O rascunho do documento não vai pro cliente antes de o advogado revisar.</p>
+<p>Passo 6. As tarefas da equipe (revisar o rascunho, pedir documentos, agendar a reunião) vão pro Trello, Asana ou ClickUp, que têm bloco pronto no n8n.</p>
+<p>Cuidado: o Claude faz o rascunho; a revisão e a responsabilidade são do advogado. Os dados do cliente são sigilosos: confira quem acessa a planilha, a pasta e o n8n.</p>
+<div class="lbl2">Prompt do rascunho (System Message)</div>
+<div class="code">Você é assistente de um escritório de advocacia e prepara RASCUNHOS para o advogado revisar. Você recebe os dados do formulário de um cliente novo e preenche o modelo abaixo.</div>
+<p>Regras:
+1. Use o modelo exatamente como está e preencha só os campos entre {chaves} com os dados do formulário.
+2. Se faltar um dado, escreva [PREENCHER: o que falta]. Nunca invente nome, número, data, valor ou fato.
+3. Não mude cláusulas, valores nem prazos do modelo.
+4. No fim, escreva uma seção &quot;PARA O ADVOGADO&quot; com: um resumo do relato em 3 linhas, os documentos que faltam pedir e qualquer ponto do relato que pareça urgente (prazo, audiência, prescrição).</p>
+<p>MODELO:
+[COLE AQUI O SEU MODELO DE PROPOSTA DE HONORÁRIOS OU DOCUMENTO PADRÃO, COM OS CAMPOS ENTRE {CHAVES}, POR EXEMPLO {nome}, {cpf}, {tipo_de_caso}]</p>
+<h2>04 · 4. Clínicas e consultórios</h2>
+<p>Lembrete de consulta e recuperação de faltas</p>
+<p>Passo 1. Comece com o Schedule Trigger, todo dia às 8h. Ligue o Google Calendar na operação Get Many pra puxar as consultas de amanhã (ou a planilha de agenda, se a clínica usa uma).</p>
+<p>Passo 2. Bloco WhatsApp Business Cloud, operação Send Template: manda o lembrete pra cada paciente. Mensagem que a empresa começa precisa de modelo aprovado pela Meta, então cadastre as 3 mensagens abaixo como modelos no WhatsApp Manager antes.</p>
+<p>Passo 3. Depois da consulta, alguém precisa marcar quem veio. O jeito mais simples: uma coluna Compareceu (sim ou não) na planilha da agenda, que a recepção preenche.</p>
+<p>Passo 4. Um segundo fluxo, com o Schedule Trigger às 19h, lê a planilha do dia (Google Sheets) e passa por um If: compareceu?</p>
+<p>Passo 5. No não, manda o modelo de remarcar. No sim, manda o pedido de avaliação com o link do seu Perfil da Empresa no Google.</p>
+<p>Cuidado: na mensagem vai só o nome, o dia e o horário. Nada de exame, diagnóstico ou especialidade sensível: dado de saúde é sensível na LGPD. A Meta cobra pelas mensagens de modelo: confira a tabela de preços do WhatsApp Business antes.</p>
+<div class="lbl2">As 3 mensagens (modelos do WhatsApp)</div>
+<div class="code">LEMBRETE:
+Oi, {{1}}! Passando pra lembrar da sua consulta em [NOME DA CLÍNICA] amanhã, {{2}}, às {{3}}. Pra confirmar, responda SIM. Se precisar remarcar, é só responder aqui.</div>
+<p>REMARCAR (pra quem faltou):
+Oi, {{1}}, sentimos sua falta hoje em [NOME DA CLÍNICA]. Quer escolher um novo horário? Responda aqui com o melhor dia e período pra você que a gente encaixa.</p>
+<p>AVALIAÇÃO (pra quem veio):
+Oi, {{1}}! Obrigado por vir hoje em [NOME DA CLÍNICA]. Se puder, conta pra gente como foi: sua avaliação no Google leva 1 minuto e ajuda muito. {{2}}</p>
+<h2>05 · 5. Lojas online</h2>
+<p>Triagem do atendimento</p>
+<p>Passo 1. Comece com o Gmail Trigger no e-mail de atendimento. Pra chat no site, o n8n tem o Chat Trigger, que dá um link de chat ou um código pra pôr na loja.</p>
+<p>Passo 2. Bloco Text Classifier com o Anthropic Chat Model (o Haiku basta). Crie as categorias com a descrição de cada uma: RASTREIO, TROCA, DUVIDA e COMPLEXO (reclamação, reembolso, produto com defeito, cliente irritado ou qualquer coisa fora das outras). Nas opções, mande o que não encaixa pro ramo Other, junto com o COMPLEXO.</p>
+<p>Passo 3. Em cada ramo, um bloco do Gmail na operação Add Label etiqueta o e-mail com a categoria.</p>
+<p>Passo 4. Nos ramos simples, um AI Agent com o prompt abaixo escreve a resposta, e o Gmail responde a mensagem (Reply). Nas primeiras semanas, crie rascunho em vez de responder direto.</p>
+<p>Passo 5. No COMPLEXO, o fluxo só avisa a pessoa da equipe (Telegram ou e-mail) com o resumo. Quem responde é gente.</p>
+<div class="lbl2">Prompt da resposta (System Message)</div>
+<div class="code">Você responde o atendimento de [NOME DA LOJA], que vende [O QUE A LOJA VENDE]. Escreva como uma pessoa da equipe: simpático, curto (até 5 linhas) e direto.</div>
+<p>Regras:
+1. Responda SOMENTE com as informações abaixo. Nunca invente prazo, valor, status de pedido ou política.
+2. Rastreio: se o cliente mandou o código de rastreio ou o número do pedido, explique como acompanhar pelo link abaixo. Se não mandou, peça o número do pedido.
+3. Troca: explique o passo a passo da política de troca e o prazo.
+4. Se a resposta não estiver nas informações, diga que vai passar pra equipe e que a resposta chega em até [PRAZO].
+5. Termine perguntando se ficou alguma dúvida.</p>
+<p>INFORMAÇÕES DA LOJA:
+[LINK DE RASTREIO, PRAZOS DE ENVIO, POLÍTICA DE TROCA E DEVOLUÇÃO, FORMAS DE PAGAMENTO, PERGUNTAS FREQUENTES E RESPOSTAS]</p>
+<h2>06 · Extra · O que custa</h2>
+<p>Conferido nas páginas oficiais em 31/10/2026</p>
+<p>n8n: na nuvem é pago, a partir de 20 € por mês no plano anual (Starter), com teste grátis sem cartão. A versão Community, instalada no seu próprio servidor, é grátis.</p>
+<p>API do Claude: paga pelo uso, separada da assinatura do app do Claude. Em platform.claude.com dá pra acompanhar o gasto e pôr limite.</p>
+<p>WhatsApp Business: a Meta cobra pelas mensagens de modelo que a empresa envia. Confira a tabela de preços na página oficial do WhatsApp Business antes de ligar os lembretes.</p>
+<p>Gmail, Google Sheets, Google Agenda, Google Drive, Google Docs e Telegram têm conta grátis e bloco pronto no n8n.</p>
+<p>Bônus: pra automação não dar dor de cabeça
+Rascunho antes de envio</p>
+<p>Em toda automação que escreve pra cliente, comece criando rascunho. Quando as respostas estiverem certas por uma ou duas semanas, troque pra envio direto.</p>
+<p>Teste com casos reais</p>
+<p>Rode cada fluxo com 10 exemplos de verdade (currículos, leads, e-mails) pelo botão de teste do n8n e ajuste o prompt até acertar.</p>
+<p>Campos fixos ajudam</p>
+<p>O Information Extractor e o Text Classifier devolvem campos e categorias fixos. É isso que deixa o bloco If decidir o caminho sem erro.</p>
+<p>Dado de cliente é sério</p>
+<p>Só automatize com dados que você tem direito de usar, guarde só o necessário e diga ao cliente quando quem responde é uma automação.</p>
+<p>Links
+Chave da API do Claude
+Claude Platform
+Modelos do Claude
+Documentação do Claude
+Bloco do Claude no n8n (Anthropic Chat Model)
+Documentação do n8n
+Information Extractor
+Documentação do n8n
+Text Classifier
+Documentação do n8n
+AI Agent
+Documentação do n8n
+Gmail Trigger
+Documentação do n8n
+Extract From File (PDF)
+Documentação do n8n
+n8n Form Trigger
+Documentação do n8n
+WhatsApp Business Cloud
+Documentação do n8n
+Facebook Lead Ads Trigger
+Documentação do n8n
+Planos do n8n
+n8n
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não precisa ter um desses 5 negócios pra usar. O desenho é sempre o mesmo: chega alguma coisa, o Claude lê e decide, o n8n leva pro lugar certo. Pegue a tarefa que mais toma o seu dia, desenhe nesse formato e monte primeiro com rascunho e aprovação sua.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g11/guia.pdf">https://guias.avoraai.io/g11/guia.pdf</a></td><td>Caminho padrão /g11/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g11</td><td><a href="https://guias.avoraai.io/g11/obrigado">https://guias.avoraai.io/g11/obrigado</a></td></tr><tr><td>Chave da API do Claude Claude Platform</td><td><a href="https://platform.claude.com/settings/keys">https://platform.claude.com/settings/keys</a></td></tr><tr><td>Modelos do Claude Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/about-claude/models/overview">https://platform.claude.com/docs/en/about-claude/models/overview</a></td></tr><tr><td>Bloco do Claude no n8n (Anthropic Chat Model) Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/">https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/</a></td></tr><tr><td>Information Extractor Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.information-extractor/">https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.information-extractor/</a></td></tr><tr><td>Text Classifier Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.text-classifier/">https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.text-classifier/</a></td></tr><tr><td>AI Agent Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/</a></td></tr><tr><td>Gmail Trigger Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.gmailtrigger/">https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.gmailtrigger/</a></td></tr><tr><td>Extract From File (PDF) Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.extra[TRUNCATED]">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.extra[TRUNCATED]</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfNNTz3EU2b/">instagram.com/p/DfNNTz3EU2b</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 5-automacoes-n8n.</footer></div></body></html>

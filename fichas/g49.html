@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g49 · Não seja hackeado: o jeito certo de proteger seu app feito com Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Não seja hackeado: o jeito certo de proteger seu app feito com Claude</h1><p class="lead">Guia g49 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Não seja hackeado: o jeito certo de proteger seu app feito com Claude</p>
+<p>Pedir pro Claude “deixa meu app seguro” não confere nada: ele só promete. O jeito certo é pôr alguém pra procurar as falhas de verdade no código. É isso que o Claude Security faz: um plugin oficial da Anthropic pro Claude Code que coloca um time de agentes pra trabalhar como pesquisadores de segurança.</p>
+<p>Eles mapeiam como o seu app funciona, pensam em como alguém mal-intencionado atacaria, caçam as falhas e, no fim, outros agentes tentam derrubar cada achado. Só vai pro relatório o que passa nessa conferência. Depois, se você quiser, o plugin prepara as correções, e é você quem decide se aplica.</p>
+<p>Um aviso honesto: nenhuma ferramenta deixa um app impossível de hackear. A varredura acha falhas que passariam batido e complementa (não substitui) os outros cuidados. Rode de novo sempre que o app mudar.</p>
+<p>O passo a passo</p>
+<h2>01 · 1. O que você precisa ter</h2>
+<p>Confira antes de começar</p>
+<p>Claude Code num plano pago (Pro, Max, Team ou Enterprise) ou com acesso pela API. O plugin usa um recurso do Claude Code chamado workflows pra coordenar os agentes. No plano Pro, ligue antes: digite /config e ative a linha Dynamic workflows.</p>
+<p>Python 3.9 ou mais novo no computador. Pra conferir, rode python3 --version no terminal. O plugin não instala nada além disso.</p>
+<p>Git, se você quiser varrer só as mudanças ou gerar as correções. A varredura do projeto inteiro funciona mesmo sem Git.</p>
+<p>Use em código que é seu. Pra analisar projeto de terceiros que você não conhece, a própria Anthropic recomenda rodar numa área isolada.</p>
+<div class="lbl2">Conferir o Python</div>
+<div class="code">python3 --version
+02
+2. Abre o projeto e troca o modelo</div>
+<p>Passo 1 do carrossel</p>
+<p>No terminal, entre na pasta do seu app e abra o Claude Code com claude. Depois, digite /model e escolha o Opus 5.5.</p>
+<p>A Anthropic recomenda o Opus 5.5 ou o Fable 5.1 pra esse plugin. Os agentes que caçam e conferem as falhas usam o modelo que estiver escolhido na sessão.</p>
+<div class="lbl2">Abrir o projeto e escolher o modelo</div>
+<div class="code">cd caminho/da/pasta-do-seu-app
+claude
+/model
+03
+3. Instala o plugin Claude Security</div>
+<p>Passo 2 do carrossel</p>
+<p>Cole o comando abaixo no Claude Code. Vai abrir a tela do plugin: escolha onde instalar (só neste projeto ou em todos) e confirme.</p>
+<p>Se aparecer Run /reload-plugins to apply, rode /reload-plugins pra ativar o plugin sem fechar o Claude Code.</p>
+<p>Deu erro? Se a mensagem disser que o marketplace não foi encontrado, rode o comando de conserto 1 do bloco abaixo e tente de novo. Se disser que o plugin não foi encontrado, rode o de conserto 2. Rode um comando por vez.</p>
+<div class="lbl2">Instalar e ativar (os de conserto, só se der erro)</div>
+<div class="code">/plugin install claude-security@claude-plugins-official
+/reload-plugins</div>
+<p># conserto 1: marketplace não encontrado
+/plugin marketplace add anthropics/claude-plugins-official</p>
+<p># conserto 2: plugin não encontrado
+/plugin marketplace update claude-plugins-official</p>
+<h2>04 · 4. Roda a varredura</h2>
+<p>Passos 3 e 4 do carrossel</p>
+<p>Digite /claude-security e escolha Scan codebase (Recommended), a primeira opção.</p>
+<p>Ele lê o projeto e pergunta o que olhar: o projeto inteiro (Whole repository) ou só uma parte (Scoped scan, por exemplo a área do login ou do pagamento), já com o tamanho de cada opção. Não sabe? Escolha I don&#x27;t know que ele decide pelo tamanho do projeto.</p>
+<p>Antes de começar, ele avisa que pode demorar e gastar bastante do seu limite e que o Claude Code precisa ficar aberto. Escolha Yes. Cada varredura conta no seu uso do plano.</p>
+<p>Ele funciona melhor no modo automático, que deixa os agentes trabalharem sem pedir permissão a cada passo: aperte Shift+Tab até aparecer auto mode. Durante a varredura, o andamento aparece na tela, e o detalhe de cada etapa fica em /workflows.</p>
+<h2>05 · 5. O prompt pronto (sem passar pelo menu)</h2>
+<p>Copia, cola e deixa rodando</p>
+<p>Você pode pular o menu e pedir a varredura direto. Quando o pedido já diz que você entende que vai demorar e gastar bastante, o plugin não pergunta de novo e começa na hora. Escreva em inglês, que é a língua dos exemplos da documentação.</p>
+<p>O nível de esforço muda a profundidade: low é uma primeira olhada rápida, medium é o padrão e high procura mais a fundo no mesmo código. Em projeto grande, comece por uma parte (segunda versão do prompt).</p>
+<div class="lbl2">Prompt da varredura (projeto inteiro e só uma parte)</div>
+<div class="code">/claude-security scan the whole repository at medium. I understand this scan may take a while and may use a significant number of tokens.</div>
+<p>/claude-security scan my login and payment code at high. I understand this scan may take a while and may use a significant number of tokens.</p>
+<h2>06 · 6. Lê o relatório em português simples</h2>
+<p>O que você recebe</p>
+<p>O resultado fica numa pasta nova dentro do projeto, CLAUDE-SECURITY-&lt;data e hora&gt;/. O relatório é o arquivo CLAUDE-SECURITY-RESULTS.md: cada falha tem um número (F1, F2…), o impacto, como alguém exploraria, o nível de risco e a recomendação.</p>
+<p>Os níveis vão de CRITICAL (crítica, corrija já) a HIGH (alta), MEDIUM (média) e LOW (baixa). A pasta já vem fora dos seus commits, então o relatório não vai parar no GitHub por engano.</p>
+<p>Relatório em inglês e cheio de termo técnico? Cole o prompt abaixo no Claude Code, trocando o nome da pasta.</p>
+<div class="lbl2">Prompt pra entender o relatório</div>
+<div class="code">Lê o relatório em CLAUDE-SECURITY-[DATA]/CLAUDE-SECURITY-RESULTS.md e me explica em português simples, como se eu não fosse programador, falha por falha:
+1. O que é o problema, em uma frase.
+2. O que alguém mal-intencionado conseguiria fazer com ele.
+3. O nível de risco.
+No fim, me diz em que ordem corrigir e por quê. Não altere nenhum arquivo agora.
+07
+7. Corrige as falhas</div>
+<p>Você decide o que entra</p>
+<p>Rode /claude-security de novo e escolha Suggest patches. Escolha quais falhas corrigir. Cada correção é feita numa cópia separada do projeto e revisada por outros agentes antes de virar arquivo.</p>
+<p>As correções ficam na pasta patches/ do relatório, uma por falha (F1.patch, F2.patch…), com uma nota explicando a mudança. Nada é aplicado sozinho.</p>
+<p>Pra aplicar, use o comando abaixo, ou peça pro Claude: aplica a correção F1 e roda os testes do projeto. Depois, teste o app antes de publicar.</p>
+<div class="lbl2">Aplicar uma correção (troque a data e o número)</div>
+<div class="code">git apply CLAUDE-SECURITY-[DATA]/patches/F1.patch
+08
+8. Antes de cada publicação, varre só o que mudou</div>
+<p>Pra não deixar falha nova entrar</p>
+<p>Quando o app já foi varrido uma vez, você não precisa olhar tudo de novo a cada mudança. No menu do /claude-security, escolha Scan changes: ele confere só o que mudou no seu branch, num pull request ou num commit.</p>
+<p>Ele só olha o que já foi salvo com commit. Salve as mudanças antes de rodar.</p>
+<p>Duas varreduras do mesmo código podem achar coisas diferentes. Rodar com frequência aumenta o que é coberto.</p>
+<p>Bônus: 5 cuidados básicos antes de publicar
+Cada usuário só vê o que é dele</p>
+<p>Falha de controle de acesso (alguém ver ou mudar dados de outra pessoa) é o 1º lugar da lista OWASP Top 10 de 2025. Peça pro Claude conferir isso em cada tela e cada rota do app.</p>
+<p>Chave e senha fora do código</p>
+<p>Chaves de API e senhas ficam num arquivo .env, e o .env fica no .gitignore. Se uma chave já foi parar no GitHub, troque a chave: apagar o arquivo não basta.</p>
+<p>Regras no banco de dados</p>
+<p>Se o app usa um banco como o Supabase, ligue as regras de acesso por linha (RLS) em todas as tabelas. Sem elas, qualquer pessoa com a chave pública do app (a que vai no site) consegue ler as tabelas.</p>
+<p>Não confie no que o usuário digita</p>
+<p>Todo formulário e todo link podem receber coisa maliciosa. Peça pro Claude validar os dados no servidor, não só na tela.</p>
+<p>Atualize o que o app usa</p>
+<p>Bibliotecas velhas têm falhas conhecidas. De tempos em tempos, peça pro Claude listar as desatualizadas e atualizar com cuidado, testando depois.</p>
+<p>Links
+Claude Security no Claude Code
+Documentação do Claude Code
+Página do plugin Claude Security
+Claude
+O plugin no marketplace oficial
+GitHub da Anthropic
+OWASP Top 10:2025
+OWASP
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não espere o app ficar pronto pra rodar a primeira varredura. Comece por uma parte (o login ou o pagamento, que é onde o estrago é maior), corrija o que for CRITICAL e HIGH e só depois vá pro resto. E pegue o hábito: mudou algo importante, roda o Scan changes antes de publicar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g49/guia.pdf">https://guias.avoraai.io/g49/guia.pdf</a></td><td>Caminho padrão /g49/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g49</td><td><a href="https://guias.avoraai.io/g49/obrigado">https://guias.avoraai.io/g49/obrigado</a></td></tr><tr><td>Claude Security no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/claude-security">https://code.claude.com/docs/en/claude-security</a></td></tr><tr><td>Página do plugin Claude Security Claude</td><td><a href="https://claude.com/plugins/claude-security">https://claude.com/plugins/claude-security</a></td></tr><tr><td>O plugin no marketplace oficial GitHub da Anthropic</td><td><a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-security">https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-security</a></td></tr><tr><td>OWASP Top 10:2025 OWASP</td><td><a href="https://owasp.org/Top10/2025/">https://owasp.org/Top10/2025/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfPrImIEYih/">instagram.com/p/DfPrImIEYih</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: nao-seja-hackeado-claude.</footer></div></body></html>

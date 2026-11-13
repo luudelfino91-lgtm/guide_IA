@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g27 · O kit do cache do Claude Code — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O kit do cache do Claude Code</h1><p class="lead">Guia g27 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O kit do cache do Claude Code</p>
+<p>A cada mensagem, o Claude Code manda de novo tudo o que veio antes: as instruções dele, as ferramentas, o seu CLAUDE.md e a conversa inteira. O cache de prompt guarda esse começo por um tempo. Se o próximo pedido chega dentro do prazo, esse começo sai como leitura do cache, bem mais barata. Se chega depois, o Claude Code grava tudo de novo, a preço de gravação.</p>
+<p>Esse prazo se chama TTL (o tempo de vida do cache) e depende de onde o trabalho roda. Na assinatura, dentro do limite do plano, a conversa principal ganha 1 hora. Os subagentes ganham 5 minutos, mesmo na assinatura. Então um subagente que fica esperando um teste ou uma tarefa longa volta com o cache vencido e grava tudo de novo.</p>
+<p>Os preços deste guia são os de tabela da API, conferidos em 31 de outubro de 2026 na página oficial. Na assinatura (Pro, Max) você não paga por token, mas a documentação do Claude Code avisa que cache vencido reprocessa o contexto inteiro e gasta mais do limite do plano. As configurações pedem o Claude Code 2.1.242 ou mais novo: veja a sua versão com claude --version no Terminal.</p>
+<p>O passo a passo</p>
+<h2>01 · Saiba quem ganha quanto tempo</h2>
+<p>A tabela da documentação oficial</p>
+<p>Conversa principal, na assinatura e dentro do limite do plano: 1 hora.</p>
+<p>Conversa principal com chave de API, créditos de uso ou provedor de nuvem: 5 minutos. Quando a assinatura passa do limite e começa a usar créditos de uso, a conversa principal também cai para 5 minutos.</p>
+<p>Todo o resto (subagentes, workflows, forks, o resumo da conversa e os títulos de sessão): 5 minutos, em qualquer plano.</p>
+<p>Cada pedido que lê o cache renova o prazo. Ou seja: o cache só vence quando passa mais tempo do que o TTL entre uma chamada e a próxima.</p>
+<h2>02 · Faça a conta antes de mudar</h2>
+<p>Os preços de hoje, a fórmula e um prompt pronto</p>
+<p>Preços de tabela por milhão de tokens (MTok), no Opus 5.5: entrada US$ 4, gravação de 5 min US$ 5 (1,25x), gravação de 1 hora US$ 8 (2x) e leitura do cache US$ 0,20 (0,05x). O Sonnet 5.5 tem os mesmos multiplicadores, com entrada de US$ 2. Nos outros modelos, a leitura custa 0,1x da entrada.</p>
+<p>A fórmula: custo do começo = gravações × tamanho do começo × preço da gravação + leituras × tamanho do começo × preço da leitura. Com pausas menores que o TTL, é 1 gravação e o resto leitura. Com pausas maiores, toda chamada vira gravação.</p>
+<p>Exemplo 1, ritmo rápido (começo de 100 mil tokens, 10 chamadas, 30 s entre elas): com 5 min, 1 gravação (US$ 0,50) + 9 leituras (US$ 0,18) = US$ 0,68. Com 1 hora, US$ 0,80 + US$ 0,18 = US$ 0,98. Aqui, 5 minutos ganha.</p>
+<p>Exemplo 2, pausas longas (as mesmas 10 chamadas, 10 min entre elas): com 5 min, são 10 gravações = US$ 5,00. Com 1 hora, continua US$ 0,98, uns 80% a menos. Aqui, 1 hora ganha.</p>
+<p>A regra: escolha o tempo pelo intervalo entre as chamadas, não pela duração da tarefa. As contas valem só pro começo repetido: a resposta e o texto novo de cada chamada ficam de fora.</p>
+<div class="lbl2">Prompt pra colar no Claude e fazer a conta do seu caso</div>
+<div class="code">Me ajuda a escolher o tempo do cache de prompt dos meus subagentes no Claude Code.</div>
+<p>Preços de tabela por milhão de tokens (Opus 5.5): entrada US$ 4, gravação de 5 min US$ 5, gravação de 1 hora US$ 8, leitura do cache US$ 0,20. Cada leitura renova o prazo. Se a próxima chamada vier depois do prazo, o começo é gravado de novo.</p>
+<p>Meu caso:
+- tamanho do começo (instruções + ferramentas + contexto): [ex.: 80 mil tokens]
+- chamadas por tarefa: [ex.: 12]
+- tempo entre as chamadas: [ex.: de 2 a 15 minutos]</p>
+<p>Calcula o custo do começo com 5 min e com 1 hora, mostra a conta passo a passo numa tabela e me diz qual compensa e por quê. Não conta a resposta nem o texto novo de cada chamada.</p>
+<p>Não sabe o tamanho do começo? Rode /context dentro do Claude Code: ele mostra o que está ocupando o contexto.</p>
+<h2>03 · Ligue 1 hora pra todos os subagentes</h2>
+<p>Uma linha no settings.json · Claude Code 2.1.242 ou mais novo</p>
+<p>Onde: no arquivo ~/.claude/settings.json (vale pra todos os seus projetos) ou no .claude/settings.json da pasta do projeto (só nele). Se o arquivo já tem outras configurações, acrescente só a linha dentro das chaves, separada das outras por vírgula.</p>
+<p>O que muda: subagentes, workflows e os pedidos de bastidor do Claude Code (como o resumo da conversa e o título da sessão) passam a gravar o cache por 1 hora.</p>
+<div class="lbl2">~/.claude/settings.json</div>
+<div class="code">{
+&quot;subagentPromptCacheTtl&quot;: &quot;1h&quot;
+}</div>
+<p>Sem mexer no arquivo: a variável de ambiente CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL=1h faz o mesmo e vence a configuração do arquivo. Só os valores 5m e 1h valem: qualquer outro é ignorado.</p>
+<h2>04 · Ou ligue só num agente</h2>
+<p>No arquivo do subagente · Claude Code 2.1.248 ou mais novo</p>
+<p>Os seus subagentes ficam em .claude/agents/ (do projeto) ou em ~/.claude/agents/ (de todos os projetos), um arquivo .md por agente. No topo dele, entre os ---, acrescente o bloco experimental com o cacheTtl. Ele tem que ficar dentro do experimental, não solto.</p>
+<p>Bom saber: se o settings.json também tiver o subagentPromptCacheTtl, vale o do settings.json. E o 1h no arquivo do agente é ignorado enquanto a sua assinatura está usando créditos de uso.</p>
+<div class="lbl2">.claude/agents/pesquisador.md (o topo do arquivo)</div>
+<div class="code">---
+name: pesquisador
+description: Pesquisa a fundo e espera testes longos
+experimental:
+cacheTtl: 1h
+---
+05
+Usa chave de API? Ligue também na conversa principal</div>
+<p>promptCacheTtl · Claude Code 2.1.242 ou mais novo</p>
+<p>Com chave de API ou provedor de nuvem, até a conversa principal fica em 5 minutos. Se você costuma parar e voltar depois de alguns minutos, ponha 1 hora nela também.</p>
+<p>Na assinatura não precisa: dentro do limite do plano, ela já tem 1 hora. Se a assinatura passar do limite e usar créditos de uso, a conversa principal cai para 5 minutos, e esse mesmo ajuste mantém 1 hora.</p>
+<div class="lbl2">~/.claude/settings.json (as duas juntas)</div>
+<div class="code">{
+&quot;promptCacheTtl&quot;: &quot;1h&quot;,
+&quot;subagentPromptCacheTtl&quot;: &quot;1h&quot;
+}
+06
+Confira se funcionou (o checklist)</div>
+<p>Não chute: leia os contadores</p>
+<p>1. Versão: claude --version no Terminal mostra 2.1.242 ou mais novo (2.1.248 pro arquivo do agente e 2.1.251 pro /usage mostrar o cache).</p>
+<p>2. Conversa principal: rode /usage dentro do Claude Code. A linha Prompt cache (main) mostra quanto da entrada veio do cache, quantas vezes ele foi refeito e se está quente agora, com o TTL em uso. Ela cobre só a conversa principal, não os subagentes.</p>
+<p>3. Os contadores: cada resposta traz cache_creation_input_tokens (o que foi gravado) e cache_read_input_tokens (o que foi lido). Funcionando, a leitura é bem maior que a gravação. Uma linha de status (statusline) pode mostrar os dois ao vivo.</p>
+<p>4. Qual tempo foi usado: rode o comando abaixo no Terminal e procure usage.cache_creation. Gravação de 1 hora aparece em ephemeral_1h_input_tokens, e de 5 min, em ephemeral_5m_input_tokens.</p>
+<p>5. Os subagentes, à parte: no Pro ou no Max, o detalhamento do /usage mostra quanto do seu uso foi dos subagentes. Compare antes e depois da mudança nas tarefas com pausas longas.</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">claude --version</div>
+<p>claude -p &quot;hello&quot; --output-format json
+Bônus: o que zera o cache no meio da tarefa
+Trocar de modelo</p>
+<p>Cada modelo tem o próprio cache, então a primeira resposta depois da troca relê tudo. Escolha o modelo no começo da sessão.</p>
+<p>Ligar ou tirar um servidor MCP ou um plugin</p>
+<p>Muda a lista de ferramentas, que fica no começo de tudo. Faça isso entre uma tarefa e outra.</p>
+<p>Compactar a conversa</p>
+<p>O /compact resume a conversa e o cache recomeça. Guarde pra uma pausa natural. Se você quer começar do zero, o /clear não custa nada.</p>
+<p>Um começo que vive mudando</p>
+<p>A comparação é exata, a partir do começo. Uma hora ou uma informação que muda a cada chamada, posta no início, refaz tudo o que vem depois. O fixo vai primeiro, e o que muda, por último.</p>
+<p>Pra comparar os dois tempos</p>
+<p>A variável FORCE_PROMPT_CACHING_5M=1 força 5 minutos em tudo e vence as outras configurações. Útil pra testar e comparar.</p>
+<p>Links
+Como o Claude Code usa o cache de prompt
+Documentação oficial
+promptCacheTtl e subagentPromptCacheTtl
+Documentação oficial
+Subagentes no Claude Code
+Documentação oficial
+Custos e o /usage
+Documentação oficial
+Preços da API
+Página oficial da Anthropic
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não liga 1 hora no escuro. Se os seus subagentes trabalham rápido, uma chamada atrás da outra, os 5 minutos padrão já são o mais barato. A 1 hora compensa quando o subagente fica parado esperando um teste, uma tarefa longa ou você. Faz a conta com o prompt do passo 2 e confere no /usage depois.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g27/guia.pdf">https://guias.avoraai.io/g27/guia.pdf</a></td><td>Caminho padrão /g27/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g27</td><td><a href="https://guias.avoraai.io/g27/obrigado">https://guias.avoraai.io/g27/obrigado</a></td></tr><tr><td>Como o Claude Code usa o cache de prompt Documentação oficial</td><td><a href="https://code.claude.com/docs/en/prompt-caching">https://code.claude.com/docs/en/prompt-caching</a></td></tr><tr><td>promptCacheTtl e subagentPromptCacheTtl Documentação oficial</td><td><a href="https://code.claude.com/docs/en/settings-reference">https://code.claude.com/docs/en/settings-reference</a></td></tr><tr><td>Subagentes no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Custos e o /usage Documentação oficial</td><td><a href="https://code.claude.com/docs/en/costs">https://code.claude.com/docs/en/costs</a></td></tr><tr><td>Preços da API Página oficial da Anthropic</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfN59hgDBg5/">instagram.com/p/DfN59hgDBg5</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: perdendo-assinatura-claude.</footer></div></body></html>

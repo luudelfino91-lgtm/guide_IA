@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f81 · Monta o seu JARVIS no Claude Code em 4 passos — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Monta o seu JARVIS no Claude Code em 4 passos</h1><p class="lead">Guia f81 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Monta o seu JARVIS no Claude Code em 4 passos</p>
+<p>O Jarvis aqui é uma tela no seu navegador que te ouve, responde em voz alta e manda o trabalho pro Claude Code, o Claude que trabalha nos arquivos do seu computador. Quem faz o trabalho de verdade são as suas skills (tarefas escritas uma vez) e os seus MCPs (as conexões do Claude com os seus apps). O Jarvis só dá voz e rosto pra isso.</p>
+<p>São 4 peças: o cérebro (o Claude Code), o rosto (a tela com o reator), a ponte (um programinha que leva o seu pedido da tela pro Claude Code) e a voz. Você não precisa programar: quem escreve todo o código é o Claude Code, a partir dos prompts abaixo. É colar, ler o que ele mostra e aprovar.</p>
+<p>Você precisa de um plano pago do Claude com Claude Code (Pro, Max ou Ultra), do Google Chrome e de uma pasta vazia pro projeto, por exemplo jarvis. Faça um passo de cada vez, na ordem, e teste antes de seguir.</p>
+<p>Os 4 passos, com os prompts</p>
+<h2>01 · Instala o Claude Code</h2>
+<p>Passo 1 · O cérebro</p>
+<p>Abra o Terminal (no Mac, procure &quot;Terminal&quot; no Spotlight) e cole o comando abaixo. É o instalador oficial da Anthropic, e ele se atualiza sozinho.</p>
+<p>No Windows, abra o PowerShell e use irm https://claude.ai/install.ps1 | iex. Se preferir o npm, o comando do post original também funciona (npm install -g @anthropic-ai/claude-code), mas ele pede o Node.js 22 ou mais novo.</p>
+<p>Depois entre na pasta do projeto (cd jarvis), digite claude e faça login com a sua conta do Claude. Pronto: sem chave de API, um login só.</p>
+<div class="lbl2">Instalar no Mac ou no Linux</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+02
+Pede a interface</div>
+<p>Passo 2 · O rosto</p>
+<p>Cole este prompt no Claude Code, dentro da pasta jarvis. Ele monta a tela que você vê no carrossel: o reator azul animado (feito com React e Three.js, duas bibliotecas grátis de interface e de 3D), a palavra de ativação e a conversa por voz.</p>
+<p>O &quot;ouvir&quot; usa o reconhecimento de fala do próprio Chrome, que é grátis e entende português. No Chrome, esse reconhecimento normalmente passa por um servidor do Google. Se você quiser tudo 100% no seu computador, peça pro Claude Code trocar pelo faster-whisper, um modelo de código aberto.</p>
+<div class="lbl2">Prompt da interface</div>
+<div class="code">Monta pra mim um assistente de voz JARVIS. Reator em React + Three.js, palavra de ativação &quot;Ei, Jarvis&quot;, fala vira texto e texto vira fala. Roda no Chrome.</div>
+<p>Detalhes:
+- Tela escura, com um reator azul no centro, cheio de partículas, que pulsa quando eu falo e quando ele responde.
+- Fica esperando até ouvir &quot;Ei, Jarvis&quot; em português (pt-BR). Depois disso, o que eu falar vira o pedido.
+- Embaixo, uma caixa pra eu digitar se não quiser falar, e atalhos: espaço pra falar, Esc pra parar.
+- No canto, mostra se o microfone está ligado ou desligado.
+- Por enquanto, responde só repetindo o que eu disse. No próximo passo a gente liga no Claude Code.</p>
+<p>Roda só no meu computador (localhost). Antes de instalar qualquer coisa, me explica o que cada passo faz. No fim, me diz o endereço pra abrir no Chrome.</p>
+<h2>03 · Liga no Claude Code</h2>
+<p>Passo 3 · A ponte</p>
+<p>Agora a tela precisa de um cérebro. A ponte é um programinha em Node.js que recebe o seu pedido da tela e roda o Claude Code por trás, no modo sem tela (claude -p). Nesse modo ele carrega as suas skills e os seus MCPs, igual quando você usa no terminal.</p>
+<p>O claude -p usa o mesmo login do seu plano, então não precisa de chave de API, e o uso conta no limite do seu plano. Atenção: os pacotes do Agent SDK em Python e TypeScript pedem uma chave de API, segundo a documentação. Por isso o prompt pede o claude -p.</p>
+<p>Segurança: deixe a ponte rodando só no seu computador e libere só as ferramentas que o Jarvis precisa. Nada de pular as permissões.</p>
+<div class="lbl2">Prompt da ponte</div>
+<div class="code">Adiciona uma ponte em Node que roda o Claude Code sem tela (claude -p), com o meu login, e carrega os meus MCPs e skills.</div>
+<p>Detalhes:
+- A ponte recebe o texto do pedido que vem da tela do JARVIS e roda o Claude Code nesta pasta com claude -p.
+- Não usa a opção --bare, pra carregar as minhas skills, os meus MCPs e o CLAUDE.md.
+- Mantém a mesma conversa entre um pedido e outro (continua a sessão), pra ele lembrar do que eu falei antes.
+- Devolve a resposta pra tela em texto curto, do jeito que se fala, sem listas nem código, pra virar voz.
+- Roda só no meu computador (localhost). Libera só as ferramentas que as minhas skills precisam e me pergunta antes de apagar ou enviar qualquer coisa.</p>
+<p>No fim, testa com o pedido &quot;quais skills você tem?&quot;.</p>
+<h2>04 · Diz &quot;Ei, Jarvis&quot;</h2>
+<p>Passo 4 · A voz</p>
+<p>Pra ele responder falando, comece com o Kokoro, um modelo de voz de código aberto que roda grátis no seu computador. Ele tem vozes em português do Brasil: pf_dora (feminina), pm_alex e pm_santa (masculinas). Na primeira vez ele baixa o modelo; depois funciona sem internet.</p>
+<p>Quer uma voz mais natural? Fish Audio e ElevenLabs são serviços de voz com plano grátis e planos pagos. Pra usar, você cria uma conta e cola a chave do serviço quando o Claude Code pedir. Guarde essa chave só no seu computador.</p>
+<p>O prompt também pede pra você poder interromper o Jarvis no meio da frase: começou a falar, ele para e escuta.</p>
+<div class="lbl2">Prompt da voz</div>
+<div class="code">Dá uma voz pro JARVIS: Kokoro rodando no meu computador, com Fish Audio ou ElevenLabs como voz premium. Quero poder interromper ele no meio da frase.</div>
+<p>Detalhes:
+- Usa o Kokoro (github.com/thewh1teagle/kokoro-onnx) com a voz pf_dora, em português do Brasil, como padrão.
+- Deixa uma opção nas configurações pra trocar pela Fish Audio ou pela ElevenLabs. A chave desses serviços fica num arquivo .env, nunca no código.
+- Se eu começar a falar enquanto ele responde, ele para a voz na hora e escuta.
+- O reator pulsa no ritmo da voz dele.</p>
+<p>Antes de instalar, me explica o que cada passo faz. No fim, testa com a frase &quot;Ei, Jarvis, qual é a minha próxima tarefa?&quot;.</p>
+<h2>05 · Uma frase, teste A/B pronto</h2>
+<p>Exemplo de uso</p>
+<p>O Jarvis faz o que as suas skills e conexões fazem. No exemplo do carrossel, ele monta uma campanha de e-mail como teste A/B: dois e-mails diferentes, cada um pra metade da lista, pra ver qual funciona melhor.</p>
+<p>Pra isso você precisa de duas coisas. Primeiro, conectar o seu CRM ao Claude Code por um MCP. Muitos CRMs têm um MCP oficial: procure na documentação do seu CRM por &quot;MCP&quot; e adicione com o comando claude mcp add que ela mostrar. Depois, digite /mcp dentro do Claude Code pra conferir se conectou. Segundo, criar a skill de e-mail com o prompt abaixo.</p>
+<p>Com as duas prontas, é só falar: &quot;Ei, Jarvis, monta a próxima campanha de e-mail como teste A/B.&quot; Peça sempre pra ele montar a automação desligada, pra você revisar antes de enviar.</p>
+<div class="lbl2">Prompt da skill de e-mail</div>
+<div class="code">Cria uma skill chamada campanha-email. Quando eu pedir uma campanha, ela deve:
+1. Me perguntar o assunto e pra qual lista vai, se eu não disser.
+2. Escrever dois e-mails diferentes (A e B), com assuntos diferentes, no meu tom.
+3. Montar no meu CRM, pelo MCP dele, uma automação assim: gatilho, esperar 1 minuto, etiqueta da campanha, divisão aleatória 50/50, caminho A com o e-mail A e caminho B com o e-mail B.
+4. Deixar a automação desligada e me mostrar um resumo pra eu revisar antes de ligar.</div>
+<p>Nunca envia nada sem eu confirmar.
+Bônus: deixa o Jarvis com a sua cara
+Os seus números na tela</p>
+<p>Peça ao Claude Code: &quot;Mostra no canto da tela os meus seguidores do Instagram e os inscritos do YouTube, puxando pelos dados oficiais.&quot; O Instagram exige conta profissional e o YouTube, uma chave da API dele. O Claude Code te guia no passo a passo.</p>
+<p>Só quer falar em vez de digitar?</p>
+<p>O Claude Code já tem ditado: digite /voice e segure a barra de espaço pra falar. Pra ditar em português, mude o idioma em /config. É mais simples que o Jarvis, mas o áudio vai pros servidores da Anthropic pra virar texto.</p>
+<p>Um botão por skill</p>
+<p>Peça: &quot;Cria um botão na tela do JARVIS pra cada skill desta pasta.&quot; Assim quem não quer falar também usa.</p>
+<p>Links oficiais
+Instalar o Claude Code
+Documentação do Claude Code
+Rodar o Claude Code sem tela (claude -p)
+Documentação do Claude Code
+Skills
+Documentação do Claude Code
+Conectar MCPs
+Documentação do Claude Code
+Ditado por voz (/voice)
+Documentação do Claude Code
+kokoro-onnx (a voz grátis)
+GitHub · código aberto
+Vozes do Kokoro (pt-BR)
+Hugging Face
+Fish Audio
+Voz premium
+ElevenLabs
+Voz premium
+Node.js
+Necessário pra ponte
+Planos do Claude
+claude.com
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O Jarvis é só a porta de entrada. Antes de caprichar na voz, cria 2 ou 3 skills que você usa toda semana. Um Jarvis sem skills é um reator bonito que não faz nada; com elas, uma frase vira trabalho pronto.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/f81/guia.pdf">https://guias.avoraai.io/f81/guia.pdf</a></td><td>Caminho padrão /f81/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia f81</td><td><a href="https://guias.avoraai.io/f81/obrigado">https://guias.avoraai.io/f81/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Rodar o Claude Code sem tela (claude -p) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/headless">https://code.claude.com/docs/en/headless</a></td></tr><tr><td>Skills Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Conectar MCPs Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/mcp-quickstart">https://code.claude.com/docs/en/mcp-quickstart</a></td></tr><tr><td>Ditado por voz (/voice) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/voice-dictation">https://code.claude.com/docs/en/voice-dictation</a></td></tr><tr><td>kokoro-onnx (a voz grátis) GitHub · código aberto</td><td><a href="https://github.com/thewh1teagle/kokoro-onnx">https://github.com/thewh1teagle/kokoro-onnx</a></td></tr><tr><td>Vozes do Kokoro (pt-BR) Hugging Face</td><td><a href="https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md">https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md</a></td></tr><tr><td>Fish Audio Voz premium</td><td><a href="https://fish.audio">https://fish.audio</a></td></tr><tr><td>ElevenLabs Voz premium</td><td><a href="https://elevenlabs.io">https://elevenlabs.io</a></td></tr><tr><td>Node.js Necessário pra ponte</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Planos do Claude claude.com</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfMV8ypHEPu/">instagram.com/p/DfMV8ypHEPu</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: jarvis-claude-code-4-passos.</footer></div></body></html>

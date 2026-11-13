@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g23 · O kit de design do Claude: 4 skills grátis e como instalar — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O kit de design do Claude: 4 skills grátis e como instalar</h1><p class="lead">Guia g23 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O kit de design do Claude: 4 skills grátis e como instalar</p>
+<p>Uma skill é um pacote de instruções que o Claude carrega quando precisa. Ela ensina um jeito de trabalhar: quais regras seguir, quais erros evitar e como conferir o resultado. As quatro deste guia são grátis e de código aberto, feitas por gente de fora da Anthropic, e todas foram pensadas pro Claude Code.</p>
+<p>Taste Skill faz o Claude montar sites com cara de projeto de designer. As skills do Emil Kowalski acertam as animações e trazem as regras de design da Apple. O Archify transforma uma ideia ou um processo em diagrama interativo. O Anatomy desenha uma máquina que explica como uma ideia funciona.</p>
+<p>Os comandos abaixo foram tirados do repositório oficial de cada skill em 31/10/2026. Se algum mudar, vale o que está no link oficial, no fim do guia.</p>
+<p>Do zero às quatro skills</p>
+<h2>01 · Deixe o Claude Code e o Node prontos</h2>
+<p>Uma vez só, antes de instalar qualquer skill</p>
+<p>Claude Code é o Claude que trabalha direto nos arquivos do seu computador. Ele roda no terminal e também dentro de editores. Pra usar, você precisa de um plano Pro, Max, Ultra, Team ou Enterprise do Claude (ou de uma conta do Console): o plano grátis não inclui o Claude Code.</p>
+<p>No Mac ou no Linux, abra o Terminal e cole o comando abaixo. No Windows, a página oficial de instalação tem o comando do PowerShell. Depois, digite claude e entre com a sua conta.</p>
+<p>Três das skills são instaladas por um programinha chamado npx, que vem com o Node. Instale o Node (versão 22 ou mais nova) pelo site nodejs.org. A Taste Skill também usa um navegador instalado (Chrome, Edge ou Chromium) pra conferir as páginas que monta.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+02
+Instale a Taste Skill</div>
+<p>Sites com cara de projeto de designer</p>
+<p>Abra o Claude Code (claude no terminal) e cole as duas linhas abaixo, uma de cada vez. A primeira adiciona a loja da skill, a segunda instala.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill</div>
+<p>Pra atualizar depois: /plugin update. Prefere o terminal? O README também mostra a instalação pelo npx skills add.</p>
+<h2>03 · Peça a sua primeira página</h2>
+<p>Um briefing bem contado vale mais que um pedido curto</p>
+<p>A skill lê o seu pedido, escolhe uma direção de arte, busca fotos em acervos abertos (com os créditos na página) e confere o resultado num navegador de verdade, em três larguras de tela. Os exemplos do repositório são uma cafeteria e uma noite de techno, cada uma feita a partir de um briefing só.</p>
+<p>Atenção ao limite: segundo o próprio README, uma página leva de 30 a 45 minutos e algumas centenas de milhares de tokens. Faça num momento em que o seu limite do plano está folgado.</p>
+<div class="lbl2">Pedido pra Taste Skill</div>
+<div class="code">Usa a Taste Skill pra criar a página de [NOME DO NEGÓCIO], que [O QUE O NEGÓCIO FAZ] em [CIDADE].</div>
+<p>O que só a gente tem: [EX.: a fachada antiga, o forno a lenha, 30 anos no mesmo bairro].
+Público: [QUEM COMPRA].
+A página precisa ter: [EX.: cardápio, horários, endereço, botão pro WhatsApp].
+Tom: [EX.: acolhedor, sem exagero].</p>
+<p>Tudo em português do Brasil.</p>
+<h2>04 · Instale as skills do Emil Kowalski</h2>
+<p>Animação no ponto certo e as 17 regras de design da Apple</p>
+<p>O Emil trabalhou com design de interface em empresas como Vercel e Linear. O repositório dele tem várias skills; as duas do carrossel são a emil-design-eng (a principal, sobre animação e design) e a apple-design (as regras das palestras de design da Apple na WWDC, traduzidas pra web).</p>
+<p>Cole no terminal (fora do Claude Code). O -g deixa as skills valendo em todos os seus projetos.</p>
+<div class="lbl2">No terminal</div>
+<div class="code">npx skills@latest add emilkowalski/skills --skill emil-design-eng --skill apple-design -g -a claude-code</div>
+<p>Quer todas as skills do Emil? Troque os dois --skill por --skill &#x27;*&#x27;.</p>
+<h2>05 · Use a skill do Emil numa tela que já existe</h2>
+<p>O que ela muda: duração, curva e o jeito de aparecer</p>
+<p>Abra o Claude Code na pasta do seu site ou app e chame a skill com a barra. Exemplos das regras dela: animação de interface abaixo de 300ms, ease-out em vez de ease-in (começa rápido, então parece responder na hora) e nada surgindo do zero: o elemento entra a partir de 95% do tamanho, não de 0%.</p>
+<p>Pra seguir as regras da Apple (resposta sem atraso, gestos que podem ser interrompidos, molas, efeito elástico), use /apple-design no lugar.</p>
+<div class="lbl2">Pedido pra skill do Emil</div>
+<div class="code">/emil-design-eng Revisa as animações de [NOME DA TELA OU DO ARQUIVO]. Lista o que está fora das suas regras (duração, curva, de onde a animação começa, sombra x borda) e corrige, explicando cada mudança em uma frase simples.
+06
+Instale o Archify</div>
+<p>Qualquer processo vira um diagrama interativo</p>
+<p>O jeito mais fácil, do próprio README: cole a frase abaixo dentro do Claude Code. Ele lê as instruções oficiais, mostra o que vai rodar e pede a sua confirmação antes de instalar.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">Install Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt</div>
+<p>Prefere instalar direto pelo terminal? O README do Archify tem o comando completo, em Quick start.</p>
+<h2>07 · Desenhe o seu primeiro fluxo</h2>
+<p>Não precisa de código: dá pra começar só descrevendo</p>
+<p>O Archify faz dez tipos de diagrama (arquitetura, fluxo de trabalho, sequência, fluxo de dados, linha do tempo e outros). O resultado é um arquivo HTML só, que abre no navegador: dá pra clicar nas partes, seguir um caminho, trocar entre tema claro e escuro e exportar como imagem.</p>
+<p>Depois do primeiro diagrama, continue a conversa: destaca o caminho quando o cliente cancela, muda pro tema claro.</p>
+<div class="lbl2">Pedido pro Archify</div>
+<div class="code">Usa o Archify pra desenhar o fluxo de um pedido na minha [LOJA / EMPRESA]: [DESCREVA EM POUCAS FRASES, EX.: o cliente compra pelo site, o pagamento é aprovado, o estoque é baixado, a equipe separa e a transportadora entrega]. Escreve os nomes das etapas em português.
+08
+Instale o Anatomy</div>
+<p>Uma figura que explica como uma ideia funciona</p>
+<p>Cole no terminal. O -a claude-code instala direto pro Claude Code, sem perguntar.</p>
+<div class="lbl2">No terminal</div>
+<div class="code">npx skills add wheresryan22/anatomy -g -a claude-code</div>
+<p>O Anatomy não pede chave de API nem outra instalação: o kit dele usa só o que já vem no Node.</p>
+<h2>09 · Peça a sua primeira figura</h2>
+<p>A ideia vira uma máquina que funciona do jeito da ideia</p>
+<p>Você descreve um conceito e o Anatomy inventa um objeto físico que funciona daquele jeito, desenhado em peças com sombra, dentro de um cartão com título e uma leitura ao vivo. A figura se mexe com o mouse e o teclado. Os exemplos do repositório incluem um medidor de precisão que lê blocos e um tanque de ondas com luz e reflexo.</p>
+<div class="lbl2">Pedido pro Anatomy</div>
+<div class="code">/anatomy explica como funciona [A IDEIA, EX.: a fila de pedidos da minha loja nos dias de promoção], interativo. Textos da figura em português.
+Bônus: pra tirar o máximo das quatro
+Combine as skills</div>
+<p>Monte a página com a Taste Skill e, no fim, rode a skill do Emil pra acertar as animações dela.</p>
+<p>Comece num projeto de teste</p>
+<p>Crie uma pasta vazia só pra testar. Quando gostar do resultado, leve pro projeto de verdade.</p>
+<p>Conte do seu negócio</p>
+<p>Quanto mais coisa só sua no pedido (história, fotos, endereço, público), menos a página parece modelo pronto.</p>
+<p>Atualize de vez em quando</p>
+<p>As quatro mudam rápido. Rode de novo o comando de instalação, ou /plugin update na Taste Skill, pra pegar a versão nova.</p>
+<p>Links oficiais
+Taste Skill (Leonxlnx/taste-skill)
+GitHub
+Skills do Emil Kowalski (emilkowalski/skills)
+GitHub
+Archify (tt-a1i/archify)
+GitHub
+Anatomy (wheresryan22/anatomy)
+GitHub
+Instalar o Claude Code
+Documentação do Claude Code
+Skills no Claude Code
+Documentação do Claude Code
+Node.js
+nodejs.org
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instala as quatro e sai pedindo tudo de uma vez. Escolhe a que resolve o que você mais precisa hoje (pra quem tem negócio, quase sempre é a página com a Taste Skill ou o diagrama do processo com o Archify), testa numa pasta separada e só depois traz pro projeto de verdade. A skill não substitui o seu gosto: ela só tira o Claude do modelo pronto.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g23/guia.pdf">https://guias.avoraai.io/g23/guia.pdf</a></td><td>Caminho padrão /g23/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g23</td><td><a href="https://guias.avoraai.io/g23/obrigado">https://guias.avoraai.io/g23/obrigado</a></td></tr><tr><td>Taste Skill (Leonxlnx/taste-skill) GitHub</td><td><a href="https://github.com/Leonxlnx/taste-skill">https://github.com/Leonxlnx/taste-skill</a></td></tr><tr><td>Skills do Emil Kowalski (emilkowalski/skills) GitHub</td><td><a href="https://github.com/emilkowalski/skills">https://github.com/emilkowalski/skills</a></td></tr><tr><td>Archify (tt-a1i/archify) GitHub</td><td><a href="https://github.com/tt-a1i/archify">https://github.com/tt-a1i/archify</a></td></tr><tr><td>Anatomy (wheresryan22/anatomy) GitHub</td><td><a href="https://github.com/wheresryan22/anatomy">https://github.com/wheresryan22/anatomy</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Skills no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Node.js nodejs.org</td><td><a href="https://nodejs.org/">https://nodejs.org/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfNu1CFm2Ww/">instagram.com/p/DfNu1CFm2Ww</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: skills-design-claude.</footer></div></body></html>

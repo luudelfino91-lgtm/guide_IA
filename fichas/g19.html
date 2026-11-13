@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g19 · De vídeos a skills com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>De vídeos a skills com o Claude</h1><p class="lead">Guia g19 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>De vídeos a skills com o Claude</p>
+<p>O Claude entende imagem e texto. Quem dá olhos pra ele num vídeo é o /watch, um projeto grátis e de código aberto (bradautomates/claude-video, mais de 19 mil estrelas no GitHub): ele baixa o vídeo, tira imagens dos momentos importantes, com o horário de cada uma, pega tudo o que é falado e entrega pro Claude. Aí o Claude responde sobre o vídeo como se tivesse assistido.</p>
+<p>A parte boa vem depois: o que o Claude aprendeu num tutorial pode virar uma skill, que é um arquivo de instruções que fica salvo no seu computador. Da próxima vez que você pedir aquela tarefa, o Claude usa a skill sozinho, sem você explicar de novo.</p>
+<p>Onde funciona: no Claude Code, seja na aba Code do app do Claude, no VS Code ou no terminal. Não funciona no chat comum do Claude nem no Cowork. O Claude Code pede um plano pago (Pro, Max, Team ou Enterprise) ou uma conta do Console. Tudo aqui foi conferido no GitHub do projeto e na documentação do Claude Code em 1º de novembro de 2026.</p>
+<p>O passo a passo</p>
+<h2>01 · 1. Instale o /watch</h2>
+<p>Dentro do Claude Code, um comando de cada vez</p>
+<p>Abra o terminal, digite claude pra abrir o Claude Code e mande estes dois comandos, um de cada vez:</p>
+<div class="lbl2">Comandos no Claude Code</div>
+<div class="code">/plugin marketplace add bradautomates/claude-video
+/plugin install watch@claude-video</div>
+<p>O primeiro adiciona a loja de plugins do autor. O segundo abre o painel do plugin pra você escolher onde instalar (pra você, em todos os projetos, ou só neste) e confirmar.</p>
+<p>Sem terminal, pelo app do Claude: clique em Customize na barra do lado, entre em Plugins › Add › Add marketplace › Add from a repository, cole no campo URL o endereço do projeto no GitHub (é o primeiro link no fim deste guia) e clique em Sync. Depois ache o Watch na lista e instale (só adicionar a loja não instala). Use numa sessão da aba Code.</p>
+<p>No VS Code: no painel do Claude Code, digite /plugins, vá em Marketplaces, adicione bradautomates/claude-video, volte em Plugins, ache o watch e escolha Install for you.</p>
+<p>Se a skill não aparecer, feche e abra o Claude Code de novo.</p>
+<h2>02 · 2. A primeira configuração</h2>
+<p>Só na primeira vez</p>
+<p>Na primeira vez que você usar, o /watch confere os programas que ele precisa (Python, FFmpeg e yt-dlp). No Mac, ele instala o que faltar pelo Homebrew. Se algo der errado, peça ajuda ao próprio Claude:</p>
+<div class="lbl2">Prompt</div>
+<div class="code">Use o setup.py que vem com a skill watch pra conferir as dependências nesta sessão. Me diga quais programas estão faltando e me ajude a instalar aqui.</div>
+<p>Depois ele pergunta como você quer ver os vídeos. Escolha local: as imagens e a fala são tiradas no seu computador e é o Claude quem assiste. Não precisa de chave nenhuma.</p>
+<p>A outra opção, gemini, manda o vídeo pro modelo de vídeo do Google (pede uma chave grátis do Google AI Studio) e o Claude só repassa a resposta. Use só se quiser; dá pra trocar depois.</p>
+<p>No modo local, ele ainda pergunta o nível de detalhe (fique com balanced, o recomendado) e como transcrever vídeo sem legenda (comece com none: ele usa a legenda que o vídeo já tem).</p>
+<h2>03 · 3. Mande um vídeo e pergunte</h2>
+<p>O link e a pergunta no mesmo comando</p>
+<p>Digite /watch, escolha /watch:watch na lista, cole o link e escreva o que você quer saber. Também vale um arquivo de vídeo de uma pasta que o Claude Code esteja enxergando.</p>
+<div class="lbl2">Exemplo</div>
+<div class="code">/watch:watch https://youtu.be/seu-video
+quais passos ele segue?</div>
+<p>Funciona melhor com vídeo de até 10 minutos. Num vídeo longo, olhe só um trecho: acrescente --start 2:15 --end 2:45 depois do link.</p>
+<p>O link precisa abrir sem login, como um vídeo público do YouTube.</p>
+<h2>04 · 4. Só quer o que é falado?</h2>
+<p>Mais rápido, sem imagens</p>
+<p>Em aula, podcast ou entrevista, o que importa é a fala. Acrescente --detail transcript: ele pega só a transcrição, sem imagens, e quando o vídeo tem legenda nem baixa o vídeo.</p>
+<div class="lbl2">Exemplo</div>
+<div class="code">/watch:watch https://youtu.be/seu-video --detail transcript
+resume o que é falado em tópicos
+05
+5. Transforme o vídeo em skill (versão curta)</div>
+<p>O prompt do carrossel</p>
+<p>Achou um tutorial que ensina um jeito de fazer alguma coisa? Cole no Claude Code o prompt abaixo, trocando o final pelo link do vídeo:</p>
+<div class="lbl2">Prompt curto</div>
+<div class="code">Assiste este vídeo com o /watch:watch e transforma o método dele numa skill. Me mostra os passos antes de escrever e testa no fim: (cola o link)</div>
+<p>Ele tira o método do vídeo, te mostra os passos antes de escrever, cria a skill e testa.</p>
+<h2>06 · 6. Transforme o vídeo em skill (versão completa)</h2>
+<p>Mais controle sobre o resultado</p>
+<p>Esta versão diz exatamente o que tirar do vídeo, onde salvar e como testar. Troque o que está entre [colchetes]:</p>
+<div class="lbl2">Prompt completo</div>
+<div class="code">Assiste este vídeo com o /watch:watch: [LINK DO VÍDEO]</div>
+<p>Quero transformar o método ensinado nele numa skill do Claude Code.</p>
+<p>1. Tira do vídeo o passo a passo que a pessoa ensina, na ordem, com os detalhes que fazem diferença (ferramentas, valores, cuidados e erros comuns). Ignora propaganda, enrolação e pedidos de inscrição.
+2. Me mostra esse passo a passo em tópicos curtos e espera eu aprovar antes de escrever qualquer arquivo.
+3. Depois que eu aprovar, cria a skill em ~/.claude/skills/[nome-curto]/SKILL.md, com:
+- no topo, entre linhas ---, o name (curto, em minúsculas, com hífens) e a description: o que a skill faz e quando usar, com as palavras que eu usaria pra pedir essa tarefa;
+- embaixo, o passo a passo escrito como instruções pro Claude seguir.
+4. Testa a skill com um exemplo real: [EXEMPLO DE TAREFA]. Me mostra o resultado e ajusta o que não ficou bom.</p>
+<p>Se o vídeo não mostrar algum detalhe, peça pro Claude marcar como a conferir em vez de inventar.</p>
+<h2>07 · 7. Onde a skill fica</h2>
+<p>Pra todos os projetos ou só um</p>
+<p>~/.claude/skills/ vale em todos os seus projetos neste computador. É o lugar certo pra quase tudo.</p>
+<p>.claude/skills/ (dentro da pasta do projeto) vale só naquele projeto. Use pra skill que só faz sentido ali, como o jeito de publicar um site específico.</p>
+<p>Cada skill é uma pasta com um arquivo SKILL.md. O nome da pasta vira o comando: a pasta resumir-aula vira /resumir-aula. Mudou o arquivo, a mudança vale na hora, sem reiniciar.</p>
+<h2>08 · 8. Teste e melhore</h2>
+<p>Ela entra sozinha</p>
+<p>Teste: peça a tarefa com as suas palavras, sem citar a skill. O Claude lê a description de cada skill e usa a que combina com o pedido. Se ele não usar, chame direto com /nome-da-skill ou peça pra deixar a description mais clara.</p>
+<p>Melhore: achou outro vídeo bom sobre o mesmo assunto? Mande pro Claude atualizar a skill:</p>
+<div class="lbl2">Prompt pra melhorar a skill</div>
+<div class="code">Assiste este vídeo com o /watch:watch: [LINK DO VÍDEO]</div>
+<p>Compara o que ele ensina com a minha skill [NOME DA SKILL]. Me lista o que esse vídeo acrescenta ou faz melhor e o que contradiz a skill. Espera eu escolher o que entra e só então atualiza o SKILL.md.
+Bônus: pra skill sair boa
+Um vídeo, uma tarefa</p>
+<p>Skill boa faz uma coisa só. Se o vídeo ensina três coisas, peça três skills.</p>
+<p>Escolha vídeo curto e direto</p>
+<p>Tutorial de até 10 minutos, que mostra o passo a passo, rende melhor do que live de duas horas.</p>
+<p>Na dúvida, só a fala</p>
+<p>Em aula falada, --detail transcript é mais rápido e gasta menos. Use imagens quando o que importa aparece na tela.</p>
+<p>Respeite o autor</p>
+<p>A skill é pra você usar o método. Não publique o conteúdo do vídeo como se fosse seu.</p>
+<p>Links
+/watch (claude-video)
+GitHub
+Skills no Claude Code
+Documentação do Claude Code
+Instalar plugins
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelo tutorial que você mais revisita. Se você já assistiu três vezes o mesmo vídeo pra lembrar como faz, ele é a sua primeira skill: transforma, testa uma vez e nunca mais precisa voltar nele.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g19/guia.pdf">https://guias.avoraai.io/g19/guia.pdf</a></td><td>Caminho padrão /g19/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g19</td><td><a href="https://guias.avoraai.io/g19/obrigado">https://guias.avoraai.io/g19/obrigado</a></td></tr><tr><td>/watch (claude-video) GitHub</td><td><a href="https://github.com/bradautomates/claude-video">https://github.com/bradautomates/claude-video</a></td></tr><tr><td>Skills no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Instalar plugins Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/discover-plugins">https://code.claude.com/docs/en/discover-plugins</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfNjyE3G9Gm/">instagram.com/p/DfNjyE3G9Gm</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-ve-videos.</footer></div></body></html>

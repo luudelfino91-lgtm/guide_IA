@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g25 · As 5 skills do Claude Code pra animação — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>As 5 skills do Claude Code pra animação</h1><p class="lead">Guia g25 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As 5 skills do Claude Code pra animação</p>
+<p>Uma skill é um pacote de instruções que o Claude Code lê quando o seu pedido tem a ver com ela. Ela não muda o Claude: ela entrega pra ele o manual atualizado de uma ferramenta, as boas práticas e os erros mais comuns. Por isso a animação sai mais bonita e o código funciona de primeira com mais frequência.</p>
+<p>As 5 deste guia são gratuitas e de código aberto. Os comandos vão em dois lugares, e cada passo avisa qual é. O que começa com npx vai no Terminal, fora do Claude Code, e precisa do Node.js instalado (baixe em nodejs.org). O que começa com /plugin você digita dentro do Claude Code, na caixa onde conversa com ele.</p>
+<p>Depois de instalar, feche e abra o Claude Code. Pra ver o que está instalado, digite /skills dentro dele. Você não precisa chamar a skill pelo nome: é só pedir a animação, e o Claude usa a skill certa sozinho.</p>
+<p>As 5 skills, uma por uma</p>
+<h2>01 · 1. Three.js</h2>
+<p>Cenas 3D no navegador: objetos, luz, câmera e efeitos</p>
+<p>O que faz: ensina o Claude a usar o Three.js, a biblioteca mais usada pra 3D em sites. São 13 skills num pacote só: montar a cena, formas, materiais, luz e sombra, texturas, animação, importar modelos 3D prontos (glTF), efeitos especiais na tela, câmera que gira com o mouse, desempenho e uso com React.</p>
+<p>Por que ajuda: o Three.js mudou muito nas últimas versões, e o Claude mistura o jeito antigo com o novo. A skill traz o jeito atual e uma lista de erros comuns que ela corrige.</p>
+<p>Onde digitar: no Terminal. O assistente pergunta em qual programa instalar: escolha o Claude Code.</p>
+<p>Link: github.com/CloudAI-X/threejs-skills (3,9 mil estrelas em 01/11/2026).</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">npx skills add cloudai-x/threejs-skills
+02
+Pedido de exemplo · Three.js</div>
+<p>Abra o Claude Code numa pasta vazia e cole o pedido abaixo. Depois, abra o arquivo index.html no navegador.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Crie uma página única (index.html) com uma cena 3D em Three.js: um objeto com material metálico girando devagar no centro, luz suave de estúdio com sombra no chão e partículas leves flutuando ao fundo. Quero poder girar a câmera arrastando o mouse. Fundo escuro, sem texto. Deixe tudo funcionando abrindo o arquivo direto no navegador.
+03
+2. GSAP</div>
+<p>A skill oficial da GSAP: animação em sequência e na rolagem</p>
+<p>O que faz: é a skill oficial da equipe da GSAP, uma das bibliotecas de animação mais usadas na web (e 100% grátis, inclusive os plugins). Ensina animações em sequência (timelines), animação que acompanha a rolagem da página (ScrollTrigger), texto que aparece letra por letra (SplitText), uso com React, Vue e Svelte e cuidados de desempenho.</p>
+<p>Onde digitar: no Terminal (primeiro comando) ou, se preferir, dentro do Claude Code como plugin (os dois comandos de baixo). Use só um dos dois jeitos.</p>
+<p>Link: github.com/greensock/gsap-skills (17,6 mil estrelas em 01/11/2026).</p>
+<div class="lbl2">No Terminal (ou o plugin, dentro do Claude Code)</div>
+<div class="code">npx skills add https://github.com/greensock/gsap-skills</div>
+<p># ou, dentro do Claude Code:
+/plugin marketplace add greensock/gsap-skills
+/plugin install gsap-skills@gsap-skills</p>
+<h2>04 · Pedido de exemplo · GSAP</h2>
+<p>Numa pasta vazia, cole no Claude Code e abra o index.html no navegador. Role a página devagar pra ver cada parte entrar.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Crie uma landing page de uma página só (index.html) usando GSAP. No topo, o título aparece palavra por palavra. Ao rolar a página, três seções entram em sequência: a imagem desliza da lateral, o texto sobe suavemente e os números contam do zero até o valor final. Use ScrollTrigger e deixe as animações leves no celular.
+05
+3. Design DNA</div>
+<p>Lê o estilo de um site e aplica no seu conteúdo</p>
+<p>O que faz: você mostra prints, imagens ou o endereço de um site que admira, e a skill transforma o estilo dele numa ficha (um arquivo JSON) com cores, fontes, espaçamentos, clima visual e efeitos (3D, partículas, animação na rolagem, vidro fosco). Depois, o Claude usa essa ficha pra montar a sua página com o seu conteúdo.</p>
+<p>Cores exatas: a skill tem um modo opcional que mede as cores direto do print, em vez de &quot;chutar&quot;. No exemplo do projeto, sem medir, o rosa da marca saiu de outro tom; medindo, saiu igual.</p>
+<p>Onde digitar: no Terminal. Esse comando já instala só no Claude Code, pra todos os seus projetos, sem perguntas.</p>
+<p>Use com bom senso: pegue o estilo como inspiração; logo, textos e imagens dos outros não entram no seu site.</p>
+<p>Link: github.com/zanwei/design-dna (2 mil estrelas em 01/11/2026).</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">npx skills add zanwei/design-dna -a claude-code -g -y
+06
+Pedido de exemplo · Design DNA</div>
+<p>Troque o que está entre [colchetes]. Dá pra arrastar os prints direto pra caixa do Claude Code.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Use a skill design-dna. Analise o estilo deste site: [COLE O ENDEREÇO OU ARRASTE OS PRINTS]. Gere o Design DNA completo, medindo as cores do print. Depois, crie a página da minha [EMPRESA / SERVIÇO] com esse mesmo estilo, usando só o meu conteúdo: [SEU TEXTO, SERVIÇOS E CONTATO]. Não copie logo, textos nem imagens do site de referência.
+07
+4. Motion Design</div>
+<p>Os princípios de animação de um diretor de motion</p>
+<p>O que faz: é da LottieFiles. Em vez de uma ferramenta, ensina o Claude a pensar como um diretor de animação antes de escrever o código: o tempo certo de cada movimento, a suavidade (easing), a ordem em que as peças entram, os 12 princípios da Disney adaptados pra telas e receitas prontas de entrada, saída, carregando, sucesso e erro.</p>
+<p>Funciona com qualquer jeito de animar: CSS, Framer Motion, GSAP, Lottie. Combina muito bem com as outras skills deste guia.</p>
+<p>Onde digitar: no Terminal. Escolha o Claude Code quando o assistente perguntar.</p>
+<p>Link: github.com/LottieFiles/motion-design-skill (2,6 mil estrelas em 01/11/2026).</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">npx skills add LottieFiles/motion-design-skill
+08
+Pedido de exemplo · Motion Design</div>
+<p>Use numa página que você já tem (ou na que criou com o pedido da GSAP).</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Revise as animações desta página com base em princípios de motion design. Quero: botão que reage ao passar o mouse e ao clicar, cards que entram em sequência e não todos de uma vez, e um estado de carregando → sucesso → erro no botão de enviar do formulário. Explique em uma linha a escolha de tempo e suavidade de cada animação.
+09
+5. Genjutsu</div>
+<p>Interface com movimento caprichado, sem cara de feito por IA</p>
+<p>O que faz: antes de escrever código, ele propõe a ideia da animação e espera você aprovar. São três níveis: cast pra fazer uma parte da tela ganhar vida (um botão, um card, uma transição), paint pra criar o visual inteiro de um produto (com um guia de estilo) e bunshin, que monta um site inteiro com uma equipe de agentes.</p>
+<p>Contra o visual genérico: o projeto mantém uma lista dos vícios que a IA repete quando ninguém pede (como três cards iguais lado a lado) e corrige os que aparecem.</p>
+<p>Onde digitar: no Terminal, com o endereço do site (não o do GitHub: assim vem tudo completo). Ou como plugin, dentro do Claude Code, que libera os comandos /genjutsu:cast, /genjutsu:paint e /genjutsu:bunshin.</p>
+<p>Atenção ao gasto: o bunshin usa vários agentes e consome bem mais do seu plano. Ele avisa o custo e pergunta antes de começar.</p>
+<p>Link: github.com/AThevon/genjutsu (717 estrelas em 01/11/2026) e o site genjutsu.athevon.dev.</p>
+<div class="lbl2">No Terminal (ou o plugin, dentro do Claude Code)</div>
+<div class="code">npx skills add https://genjutsu.athevon.dev -g</div>
+<p># ou, dentro do Claude Code:
+/plugin marketplace add AThevon/genjutsu
+/plugin install genjutsu</p>
+<h2>10 · Pedido de exemplo · Genjutsu</h2>
+<p>Com o plugin instalado, abra o Claude Code na pasta do seu site e cole o pedido. Instalou pelo Terminal? Comece o pedido com /genjutsu no lugar de /genjutsu:cast. Ele mostra a ideia antes: aprove ou peça ajustes.</p>
+<div class="lbl2">Cole no Claude Code (plugin)</div>
+<div class="code">/genjutsu:cast os cards de preço da minha página estão sem vida. Quero que reajam ao mouse como se fossem objetos de verdade, com um leve brilho seguindo o ponteiro, e que o plano recomendado chame mais atenção.
+Bônus: pra animação sair bonita
+Combine as skills</div>
+<p>Peça a cena em Three.js ou a página com GSAP e diga: &quot;siga os princípios de motion design&quot;. O Claude usa as duas juntas.</p>
+<p>Mostre uma referência</p>
+<p>Um print ou um link vale mais que três parágrafos. É exatamente pra isso que existe o Design DNA.</p>
+<p>Peça uma coisa por vez</p>
+<p>Primeiro o layout, depois a animação de entrada, depois a rolagem. Fica mais fácil ajustar o que não gostou.</p>
+<p>Teste no celular</p>
+<p>Animação pesada trava no celular. Peça: &quot;deixe leve no celular e respeite quem prefere menos movimento&quot;.</p>
+<p>Links
+Three.js Skills (CloudAI-X)
+GitHub
+GSAP AI Skills (oficial)
+GitHub
+Design DNA (zanwei)
+GitHub
+Motion Design Skill (LottieFiles)
+GitHub
+Genjutsu (AThevon)
+GitHub
+Genjutsu: site e documentação
+genjutsu.athevon.dev
+Skills no Claude Code
+Documentação do Claude Code
+Node.js (precisa pro npx)
+nodejs.org
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instala as 5 de uma vez só porque são grátis. Escolhe a que combina com o que você faz hoje: site com rolagem animada, vai de GSAP; 3D, Three.js; quer copiar o clima de um site que você ama, Design DNA. Testa com o pedido de exemplo, compara com o resultado sem a skill e só depois instala a próxima.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g25/guia.pdf">https://guias.avoraai.io/g25/guia.pdf</a></td><td>Caminho padrão /g25/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g25</td><td><a href="https://guias.avoraai.io/g25/obrigado">https://guias.avoraai.io/g25/obrigado</a></td></tr><tr><td>Three.js Skills (CloudAI-X) GitHub</td><td><a href="https://github.com/CloudAI-X/threejs-skills">https://github.com/CloudAI-X/threejs-skills</a></td></tr><tr><td>GSAP AI Skills (oficial) GitHub</td><td><a href="https://github.com/greensock/gsap-skills">https://github.com/greensock/gsap-skills</a></td></tr><tr><td>Design DNA (zanwei) GitHub</td><td><a href="https://github.com/zanwei/design-dna">https://github.com/zanwei/design-dna</a></td></tr><tr><td>Motion Design Skill (LottieFiles) GitHub</td><td><a href="https://github.com/LottieFiles/motion-design-skill">https://github.com/LottieFiles/motion-design-skill</a></td></tr><tr><td>Genjutsu (AThevon) GitHub</td><td><a href="https://github.com/AThevon/genjutsu">https://github.com/AThevon/genjutsu</a></td></tr><tr><td>Genjutsu: site e documentação genjutsu.athevon.dev</td><td><a href="https://genjutsu.athevon.dev">https://genjutsu.athevon.dev</a></td></tr><tr><td>Skills no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Node.js (precisa pro npx) nodejs.org</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfN0K30jBsN/">instagram.com/p/DfN0K30jBsN</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: skills-claude-code-animacao.</footer></div></body></html>

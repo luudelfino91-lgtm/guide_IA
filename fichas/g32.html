@@ -1,0 +1,151 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g32 · Clone o formato de qualquer vídeo viral com o Hypit e o Claude Code — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Clone o formato de qualquer vídeo viral com o Hypit e o Claude Code</h1><p class="lead">Guia g32 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Clone o formato de qualquer vídeo viral com o Hypit e o Claude Code</p>
+<p>O Hypit (github.com/hypit-ai/hypit) é um projeto de código aberto que ensina o seu agente de IA a fazer vídeo. Você mostra um vídeo que está funcionando e o agente monta um modelo do vídeo inteiro: os cortes, as legendas, as imagens de apoio e os efeitos, tudo preso a cada palavra falada, e não só o roteiro. Depois é só trocar o que muda (apresentador, produto, idioma, chamada final) e gerar.</p>
+<p>Ele foi o #1 repositório do dia no Trendshift e, em 01/11/2026, tinha 27,1 mil estrelas no GitHub, num projeto criado em 29/07/2026.</p>
+<p>Aqui o agente é o Claude Code, o Claude que trabalha direto no seu computador. Você conversa com ele em português e ele roda os comandos por você. Cada passo abaixo tem o prompt pronto: troque o que está entre [colchetes].</p>
+<p>O passo a passo</p>
+<h2>01 · 1. O que você precisa</h2>
+<p>Claude Code, Node.js e um vídeo de referência</p>
+<p>Claude Code: precisa de uma assinatura do Claude (ou de uma conta do Console da Anthropic). No Mac ou no Linux, instale com o comando abaixo no Terminal; no Windows, o comando do PowerShell está na documentação (link no fim). Depois, entre numa pasta vazia e digite claude.</p>
+<p>Node.js: o comando de instalação do Hypit usa o npx, que vem com o Node.js. O README pede a versão 22.15 ou mais nova. Se não tiver, peça ao próprio Claude Code: instala o Node.js 22 no meu computador.</p>
+<p>Um vídeo de referência: o arquivo .mp4 de um vídeo que está funcionando no seu nicho. O site do Hypit diz que também aceita link de plataforma suportada; se o link não funcionar, baixe o vídeo e mande o arquivo.</p>
+<div class="lbl2">Instala o Claude Code (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+02
+2. Instala o Hypit</div>
+<p>Um comando instala a skill no Claude Code</p>
+<p>Rode o comando abaixo no Terminal, ou cole no Claude Code e peça pra ele rodar. Ele instala a skill do Hypit: o pacote de instruções que ensina o Claude a produzir vídeo. O -g deixa a skill disponível em qualquer pasta.</p>
+<p>Você não precisa baixar o repositório inteiro. Na primeira vez que usar, o Claude confere se a ferramenta do Hypit está no computador e ajuda a preparar o que faltar.</p>
+<p>Pronto: no Claude Code, o comando /hypit passa a existir.</p>
+<div class="lbl2">Instala a skill do Hypit</div>
+<div class="code">npx skills add hypit-ai/hypit -g
+03
+3. Manda o vídeo que bombou</div>
+<p>O Claude estuda por que ele funciona e monta o modelo</p>
+<p>Abra o Claude Code na pasta do seu projeto de vídeo e use o prompt abaixo. Diga o que fica igual (o gancho, o ritmo, o formato) e o que muda (você no lugar do apresentador, o seu produto, a sua chamada final).</p>
+<p>O Claude estuda o vídeo: onde entra cada legenda, cada imagem e cada efeito, palavra por palavra. Pra saber o que é falado e quando, ele usa uma transcrição com o tempo de cada palavra (o WhisperX). Antes de seguir, ele mostra o que entendeu da referência e o plano de materiais: leia e corrija o que quiser.</p>
+<p>Copie o formato, nunca o vídeo: a estrutura é sua pra usar; a fala, as imagens, a música e a marca do outro criador não entram no seu.</p>
+<div class="lbl2">Prompt pra clonar o formato</div>
+<div class="code">/hypit Usa esse vídeo como referência: [CAMINHO DO ARQUIVO, ex.: /Users/voce/Downloads/reel.mp4].</div>
+<p>Mantém: o gancho dos primeiros segundos, o ritmo dos cortes, o estilo das legendas e a estrutura.
+Troca: o apresentador por [EU / MEU MASCOTE], o assunto por [SEU ASSUNTO OU PRODUTO] e a chamada final por [SUA CHAMADA, ex.: comenta PALAVRA que eu te mando o guia].</p>
+<p>Formato: vertical 9:16, em português do Brasil. Antes de gerar qualquer coisa, me mostra o que você entendeu do vídeo, o roteiro novo e quanto vai custar cada serviço que você pretende usar.</p>
+<h2>04 · 4. Escolhe os serviços (e o gasto)</h2>
+<p>O Hypit é grátis; os modelos de IA cobram à parte</p>
+<p>O Hypit em si é grátis: sem mensalidade, sem taxa por vídeo e sem marca-d&#x27;água. O que custa são os serviços de IA que ele chama pra gerar imagem, vídeo, voz ou transcrição, cada um com a sua conta.</p>
+<p>O próprio projeto recomenda o HypiHub, um serviço deles que junta vários modelos numa conta só, mas você pode usar a chave de outro serviço ou modelos locais: diga ao Claude qual serviço é e mande o link da documentação dele.</p>
+<p>Nos três exemplos do README (um ranking, um podcast e uma entrevista de rua, de 18 a 26 segundos), o custo total ficou entre US$ 1,07 e US$ 1,15 por vídeo. Dá também pra fazer um vídeo só com legendas, gráficos e animações em código, sem chamar nenhum modelo pago.</p>
+<div class="lbl2">Prompt pra controlar o gasto</div>
+<div class="code">Antes de gerar, lista cada serviço de IA que esse vídeo vai usar, o que ele vai fazer e quanto deve custar. Quero gastar no máximo [VALOR]. Onde der, troca imagem gerada por animação em código ou pelos meus próprios materiais.
+05
+5. Sua voz: gravada ou clonada</div>
+<p>Grave o roteiro ou use um clone da sua própria voz</p>
+<p>Gravar: o jeito mais simples. Peça o roteiro final ao Claude, grave no celular num lugar silencioso e salve o áudio na pasta do projeto (por exemplo, voz.wav ou voz.m4a).</p>
+<p>Clonar: serviços como o Fish Audio criam um clone da sua voz a partir de uma gravação sua, e daí qualquer roteiro sai na sua voz. Clone só a sua voz, ou a de quem autorizou por escrito. O Claude não clona voz: isso fica com o serviço que você escolher.</p>
+<p>Depois, entregue o áudio ao Claude. Ele transcreve, acha o tempo de cada palavra e encaixa legendas e cortes na fala.</p>
+<div class="lbl2">Prompt pra usar o seu áudio</div>
+<div class="code">Usa essa faixa de áudio como narração do vídeo: [voz.wav]. Transcreve com o tempo de cada palavra, encaixa as legendas e os cortes na minha fala e me avisa se alguma parte do roteiro ficou sem áudio.
+06
+6. Tem um mascote? Ele mexe a boca</div>
+<p>Personagem em poses + Rhubarb Lip Sync</p>
+<p>O personagem: gere o seu mascote numa IA de imagem (o do carrossel foi feito no Higgsfield) em várias poses (apontando, joinha, dedo pra cima), sempre no mesmo estilo e com fundo liso pra recortar. O Claude não gera imagem.</p>
+<p>A boca: o Rhubarb Lip Sync é um programa gratuito que ouve a gravação e diz qual formato de boca usar em cada instante. Peça ao Claude pra instalar o Rhubarb e desenhar as bocas do mascote (fechada, aberta, em &quot;O&quot; e as outras) no estilo dele.</p>
+<p>O resultado é o mascote falando junto com cada palavra da sua narração.</p>
+<div class="lbl2">Prompt do mascote</div>
+<div class="code">Na pasta [mascote/] tem o meu mascote em várias poses, com fundo transparente. Usa ele como apresentador do vídeo, trocando de pose a cada frase. Instala o Rhubarb Lip Sync, roda na narração [voz.wav] e desenha as bocas do mascote no mesmo estilo dele, pra boca acompanhar cada palavra.
+07
+7. Joga os materiais e explica o vídeo falando</div>
+<p>Logo, prints e fotos + o ditado do Claude Code</p>
+<p>Coloque na pasta do projeto tudo o que pode aparecer no vídeo: o seu logo, prints, fotos do produto, ícones. Quanto mais material seu, menos imagem gerada (e menos gasto).</p>
+<p>Pra explicar o vídeo do jeito que você imagina, fale em vez de digitar: no Claude Code, o comando /voice liga o ditado. Segure a barra de espaço, fale e solte. Pra ditar em português, troque o idioma em /config. O ditado precisa de login com uma conta do Claude e não gasta a sua cota de mensagens.</p>
+<p>Fale cena por cena: como abre, o que aparece em cada frase, como termina. O Claude junta tudo e gera o vídeo.</p>
+<div class="lbl2">Prompt pra montar o vídeo</div>
+<div class="code">Usa todos os materiais da pasta [materiais/]. Abre com [EX.: o logo do GitHub], coloca um título novo a cada frase, mostra [EX.: o print do site] quando eu falar de [ASSUNTO] e termina na tela de comentário com a palavra [PALAVRA]. Quando terminar, gera o vídeo final e me diz o nome do arquivo.
+08
+8. Revisa e faz variações</div>
+<p>Um modelo, vários vídeos</p>
+<p>Assista ao vídeo inteiro antes de postar: confira as legendas palavra por palavra (nomes e termos técnicos são os que mais erram), os acentos e o tempo de cada corte. Peça os ajustes em português, do jeito que falaria com um editor.</p>
+<p>A graça do Hypit é que o modelo fica salvo: pra um vídeo novo, você troca só o que muda e reaproveita o resto. Dá pra testar vários ganchos com o mesmo corpo de vídeo.</p>
+<div class="lbl2">Prompt de variações</div>
+<div class="code">Usa esse mesmo modelo pra fazer [3] versões do vídeo, cada uma com um gancho diferente nos primeiros 3 segundos: [GANCHO 1], [GANCHO 2] e [GANCHO 3]. O resto fica igual. Gera os [3] arquivos com nomes diferentes.
+09
+Extra · E o HyperFrames?</div>
+<p>O Reel original mandava instalar; hoje o Hypit gera o vídeo sozinho</p>
+<p>O vídeo que inspirou o carrossel mandava baixar também o HyperFrames, da HeyGen, pra o Claude gerar o vídeo. Desde a versão 0.3, o Hypit monta e gera o vídeo com o próprio gerador dele, então não precisa do HyperFrames pra seguir este guia.</p>
+<p>O HyperFrames continua sendo uma boa ferramenta pra outra coisa: criar vídeo do zero, sem referência (abertura de produto, animação de texto, gráfico animado). Se quiser testar, instale como plugin do Claude Code com os dois comandos abaixo (digitados no Terminal) e peça o vídeo com /hyperframes.</p>
+<div class="lbl2">Plugin do HyperFrames no Claude Code (opcional)</div>
+<div class="code">claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes
+10
+Extra · O que a licença deixa fazer</div>
+<p>Conferido no arquivo LICENSE do repositório em 01/11/2026</p>
+<p>Pode: usar de graça no seu computador, pro seu negócio, inclusive em trabalho pago pra clientes. Os vídeos que você faz são seus, e a licença não põe condição no uso deles.</p>
+<p>Não pode sem autorização do Hypit: revender o Hypit, embutir num produto que você vende ou oferecer ele como serviço pra outras pessoas usarem (um site em que cada cliente tem a própria conta, por exemplo).</p>
+<p>Os serviços de IA que você usar (de imagem, vídeo e voz) têm as próprias regras, inclusive sobre uso comercial.</p>
+<p>Bônus: pra o vídeo clonado não dar problema
+Formato sim, conteúdo não</p>
+<p>Estrutura, ritmo e estilo de legenda podem ser reaproveitados. Fala, imagem, música e marca de outro criador, não.</p>
+<p>Voz só com autorização</p>
+<p>Clone a sua própria voz. A de outra pessoa, só com autorização por escrito, e nunca de famoso.</p>
+<p>Comece curto</p>
+<p>Primeiro um vídeo de 15 a 20 segundos. Quando o resultado estiver bom, aumente.</p>
+<p>Peça o orçamento antes</p>
+<p>Sempre peça ao Claude a lista de serviços e o custo antes de gerar. É o prompt do passo 4.</p>
+<p>Links
+Hypit no GitHub
+Repositório oficial
+Começo rápido do Hypit
+hypit.ai
+Licença do Hypit
+GitHub
+Instalar o Claude Code
+Documentação do Claude Code
+Ditado por voz (/voice)
+Documentação do Claude Code
+Rhubarb Lip Sync
+GitHub
+Fish Audio (clone de voz)
+fish.audio
+HyperFrames (opcional)
+GitHub da HeyGen
+Node.js
+nodejs.org
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Escolha um vídeo do seu nicho que você gostaria de ter feito e clone só ele, sem mudar nada além de você e do assunto. Quando sair bom, use o mesmo modelo por uma semana trocando só o tema. É assim que o formato vira rotina, e você para de começar cada vídeo do zero.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g32/guia.pdf">https://guias.avoraai.io/g32/guia.pdf</a></td><td>Caminho padrão /g32/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g32</td><td><a href="https://guias.avoraai.io/g32/obrigado">https://guias.avoraai.io/g32/obrigado</a></td></tr><tr><td>Hypit no GitHub Repositório oficial</td><td><a href="https://github.com/hypit-ai/hypit">https://github.com/hypit-ai/hypit</a></td></tr><tr><td>Começo rápido do Hypit hypit.ai</td><td><a href="https://hypit.ai/quickstart/">https://hypit.ai/quickstart/</a></td></tr><tr><td>Licença do Hypit GitHub</td><td><a href="https://github.com/hypit-ai/hypit/blob/main/LICENSE">https://github.com/hypit-ai/hypit/blob/main/LICENSE</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>Ditado por voz (/voice) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/voice-dictation">https://code.claude.com/docs/en/voice-dictation</a></td></tr><tr><td>Rhubarb Lip Sync GitHub</td><td><a href="https://github.com/DanielSWolf/rhubarb-lip-sync">https://github.com/DanielSWolf/rhubarb-lip-sync</a></td></tr><tr><td>Fish Audio (clone de voz) fish.audio</td><td><a href="https://fish.audio/">https://fish.audio/</a></td></tr><tr><td>HyperFrames (opcional) GitHub da HeyGen</td><td><a href="https://github.com/heygen-com/hyperframes">https://github.com/heygen-com/hyperframes</a></td></tr><tr><td>Node.js nodejs.org</td><td><a href="https://nodejs.org/">https://nodejs.org/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfO78u0HHtA/">instagram.com/p/DfO78u0HHtA</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: hypit-clona-video-viral.</footer></div></body></html>
