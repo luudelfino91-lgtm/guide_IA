@@ -1,0 +1,164 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d73 · Seu primeiro agente de IA com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Seu primeiro agente de IA com o Claude</h1><p class="lead">Guia d73 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Seu primeiro agente de IA com o Claude</p>
+<p>Um agente é uma IA que não para na resposta: você dá um objetivo, ela monta um plano e executa a tarefa em etapas, usando os seus arquivos e apps. No Claude, isso hoje tem nome: o Cowork, onde você descreve a tarefa, aprova o plano e deixa o Claude trabalhar, até em horário marcado.</p>
+<p>Mas agente bom depende de base boa. Por isso o caminho tem 4 partes, uma de cada vez: 1) o básico e os prompts; 2) Projetos e Cowork; 3) Skills e resultados confiáveis; 4) conectores e Claude Code.</p>
+<p>Os menus estão escritos como aparecem no Claude em inglês (por exemplo, Customize › Skills). Com o Claude em português, os nomes vêm traduzidos. Tudo foi conferido na central de ajuda do Claude em 26 de outubro de 2026.</p>
+<p>O passo a passo</p>
+<h2>01 · Parte 1: o básico do Claude</h2>
+<p>Contexto, objetivo, exemplo e formato</p>
+<p>A maior diferença entre uma resposta genérica e uma resposta útil está no pedido. Em vez de uma pergunta solta, diga quem você é, o que quer alcançar, mostre um exemplo e peça um formato. Use este molde em qualquer conversa:</p>
+<div class="lbl2">Prompt 1 · o molde</div>
+<div class="code">Contexto: [quem eu sou e em que situação estou, ex.: tenho uma loja de roupas online e atendo pelo WhatsApp]</div>
+<p>Objetivo: [o que eu quero conseguir, ex.: responder mais rápido as dúvidas de troca]</p>
+<p>Exemplo: [cole aqui um exemplo do resultado que você gosta]</p>
+<p>Formato: [como quero a resposta, ex.: 5 respostas curtas, em tom simpático, com no máximo 3 linhas cada]</p>
+<p>Uma boa resposta precisa: [o que não pode faltar]</p>
+<h2>02 · Parte 1: prompts melhores</h2>
+<p>Etapas, o que falta e a correção</p>
+<p>Em trabalho complicado, peça pro Claude quebrar em etapas e apontar o que está faltando antes de começar. Quando a resposta errar, não apague a conversa: diga exatamente o que mudar. E guarde os prompts que funcionaram num documento pra usar de novo.</p>
+<div class="lbl2">Prompt 2 · antes de começar</div>
+<div class="code">Antes de fazer a tarefa, divida ela em etapas claras e me diga quais informações estão faltando pra você fazer um bom trabalho. Me faça as perguntas que precisar, uma de cada vez. Só depois comece.</div>
+<p>Quando a primeira versão não ficar boa, use este retorno em vez de começar do zero:</p>
+<p>Prompt 3 · a correção: &quot;Mantenha [o que ficou bom]. Mude [o que não ficou], porque [o motivo]. Deixe [mais curto / mais formal / com exemplos]. Me mostre só a versão nova.&quot;</p>
+<h2>03 · Parte 2: organize com Projetos</h2>
+<p>Um projeto por objetivo</p>
+<p>Um Projeto junta conversas, arquivos de referência e instruções de um mesmo assunto, pra você não repetir o contexto toda vez. Funciona até no plano grátis, com até 5 projetos.</p>
+<p>Clique em Projects na barra da esquerda e em + New Project. Dê um nome, envie os arquivos que importam (só os relevantes) e clique em Set project instructions pra dizer como o Claude deve trabalhar ali. As instruções valem pra todas as conversas do projeto.</p>
+<div class="lbl2">Prompt 4 · instruções do projeto</div>
+<div class="code">Você é o meu assistente para [assunto do projeto, ex.: o marketing da minha loja].</div>
+<p>Sobre o negócio: [2 ou 3 frases sobre o que você faz e pra quem].</p>
+<p>Sempre: use os arquivos deste projeto como referência, escreva em português do Brasil, em tom [simples e direto], e termine com os próximos passos.</p>
+<p>Nunca: invente números, preços ou prazos que não estejam nos arquivos. Se faltar informação, pergunte.</p>
+<h2>04 · Parte 2: o seu primeiro agente no Cowork</h2>
+<p>Você descreve, aprova o plano e ele executa</p>
+<p>O Cowork é o modo em que o Claude age como agente: recebe a tarefa, mostra o plano e executa em etapas. Ele é dos planos pagos (Pro, Max, Team e Enterprise) e funciona no claude.ai, no app de computador e no celular. Pra mexer em arquivos do seu computador, use o app Claude Desktop.</p>
+<p>Como começar: na caixa de mensagem, escolha Cowork (em algumas contas a opção nem aparece, porque qualquer conversa já pode virar uma tarefa). Descreva a tarefa, leia o plano que o Claude propõe e deixe ele rodar. Você pode corrigir o rumo no meio.</p>
+<p>Quanto ele pede permissão: no seletor da caixa de mensagem tem Manual (você aprova cada ação), Auto (o Claude confere cada ação e bloqueia as inseguras) e Skip (não pede nada; só use se confia em tudo que a tarefa faz). Pra tarefa que mexe com dinheiro, mensagem em seu nome ou arquivo importante, fique no Manual.</p>
+<p>Cole este prompt pra criar o seu primeiro agente, um pesquisador semanal:</p>
+<div class="lbl2">Prompt 5 · seu primeiro agente</div>
+<div class="code">Quero um agente de pesquisa semanal.</div>
+<p>Objetivo: toda semana, pesquisar as novidades sobre [seu tema, ex.: IA para pequenos negócios] publicadas nos últimos 7 dias.</p>
+<p>Como fazer:
+1. Busque em fontes confiáveis e anote o link de cada uma.
+2. Escolha as 5 novidades mais úteis para [quem você é, ex.: dono de loja online].
+3. Para cada uma, escreva: o que aconteceu (2 frases), por que importa pra mim (1 frase) e o link.
+4. Termine com 1 ideia prática que eu posso testar nesta semana.</p>
+<p>Resultado pronto: um resumo de no máximo 1 página, em português do Brasil, em tópicos.</p>
+<p>Regras: não invente nada; se não achar 5 novidades boas, entregue menos e diga isso. Antes de começar, me mostre o plano.</p>
+<p>Pra rodar sozinho toda semana: clique em Scheduled na barra da esquerda, depois em New task › Create with Claude. Responda às perguntas, confira o nome, o horário e a descrição que o Claude propõe e clique em Schedule. Dá pra escolher de hora em hora, diário, semanal, dias úteis ou só quando você mandar. A tarefa agendada roda nos servidores do Claude, mesmo com o computador dormindo; só a que precisa de arquivo ou app do seu computador depende dele ligado.</p>
+<h2>05 · Parte 3: crie Skills</h2>
+<p>A tarefa repetida vira receita</p>
+<p>Uma Skill é uma pasta com um arquivo SKILL.md: um cabeçalho curto, com o nome (até 64 caracteres) e a descrição de quando usar (até 200 caracteres), e embaixo os passos, o formato e o padrão de qualidade. O Claude usa a Skill sozinho quando o pedido combina com a descrição. Funciona do plano Free ao Enterprise.</p>
+<p>Antes, vá em Settings › Capabilities e deixe ligada a execução de código (Code execution and file creation). Monte a pasta com o mesmo nome do campo name, compacte num .zip (a pasta dentro do .zip, não o arquivo solto) e envie em Customize › Skills. Teste com alguns pedidos e, se o Claude não usar a Skill, deixe a descrição mais clara.</p>
+<div class="lbl2">Prompt 6 · exemplo de SKILL.md</div>
+<div class="code">---
+name: resumo-de-reuniao
+description: Transforma anotações ou transcrição de reunião em resumo com decisões, responsáveis e prazos. Use quando eu colar anotações de reunião.
+---</div>
+<p># Resumo de reunião</p>
+<p>## Passo a passo
+1. Leia tudo e separe: decisões, tarefas e dúvidas abertas.
+2. Para cada tarefa, indique o responsável e o prazo, se estiverem no texto.
+3. Escreva o resumo em no máximo 10 tópicos.</p>
+<p>## Formato
+- Decisões
+- Tarefas (responsável · prazo)
+- Dúvidas abertas</p>
+<p>## Regras
+- Não invente responsável nem prazo: se não estiver no texto, escreva &quot;a definir&quot;.</p>
+<h2>06 · Parte 3: escreva com a sua voz</h2>
+<p>Mostre, não só descreva</p>
+<p>Pra o texto soar como você, mande exemplos reais do que você escreve (posts, e-mails, mensagens) e peça pro Claude descrever o seu jeito. Depois salve essa descrição nas instruções de um Projeto ou numa Skill de escrita, e use sempre.</p>
+<div class="lbl2">Prompt 7 · a sua voz</div>
+<div class="code">Abaixo estão [3 a 5] textos que eu escrevi. Analise e descreva o meu jeito de escrever: tom, tamanho das frases, palavras e expressões que eu uso, como eu começo e termino, e o que eu nunca faço. Depois escreva um guia curto de estilo que eu possa colar nas instruções para você escrever como eu.</div>
+<p>Textos:
+[cole aqui]</p>
+<p>Na hora de revisar, peça: &quot;Tire as frases genéricas e os clichês, troque por detalhes concretos e mantenha o meu tom.&quot; E leia a versão final você mesmo.</p>
+<h2>07 · Parte 3: resultados mais confiáveis</h2>
+<p>Peça o contra, não o amém</p>
+<p>O Claude tende a seguir a sua linha. Pra decisões importantes, peça o contrário: que ele questione as suas ideias e mostre os riscos. Em conversas longas, peça um resumo das decisões e comece uma conversa nova com ele. Em planilha, explique os dados e confira as fórmulas em algumas linhas antes de confiar.</p>
+<div class="lbl2">Prompt 8 · advogado do diabo</div>
+<div class="code">Não concorde comigo por educação. Sobre a ideia abaixo:
+1. Quais suposições eu estou fazendo sem provar?
+2. Onde o argumento está fraco?
+3. Quais os 3 maiores riscos?
+4. Qual o melhor argumento contra?
+5. O que eu deveria verificar antes de decidir?</div>
+<p>Ideia: [descreva]</p>
+<p>Prompt 9 · planilha: &quot;Esta planilha tem [o que cada coluna significa]. Preciso de [o resultado]. Me dê a fórmula, explique o que ela faz e mostre o resultado esperado em 3 linhas de exemplo pra eu conferir.&quot;</p>
+<h2>08 · Parte 4: conecte seus apps com cuidado</h2>
+<p>Conectores, permissões e aprovação</p>
+<p>Os conectores deixam o Claude ler e agir nos apps que você já usa, como Google Drive, Gmail, Google Agenda e Slack, sem copiar e colar. Você encontra os prontos no diretório de conectores, em Customize › Connectors, e cada pessoa faz o login na própria conta. O Claude só enxerga o que a sua conta naquele app enxerga.</p>
+<p>Antes de conectar, leia as permissões e quais dados ele vai acessar. Comece com uma tarefa pequena e só de leitura, confira o resultado e deixe as ações importantes (mandar e-mail, apagar, comprar) esperando a sua aprovação.</p>
+<div class="lbl2">Prompt 10 · primeira tarefa com conector</div>
+<div class="code">Usando o meu Google Drive, encontre os documentos sobre [assunto] dos últimos 30 dias e me faça um resumo de cada um em 3 tópicos, com o link. Só leia: não crie, não mova e não apague nada.
+09
+Parte 4: construa com o Claude Code</div>
+<p>Quando o agente vira programa</p>
+<p>O Claude Code é o Claude que trabalha direto nos arquivos de um projeto: lê tudo, planeja as mudanças, escreve e corrige o código e roda comandos. Ele funciona no terminal, no app de computador, no navegador e em editores como o VS Code, e precisa de um plano pago (Pro, Max, Team ou Enterprise) ou de uma conta do Console.</p>
+<p>Pra instalar no Mac ou no Linux, abra o terminal e cole o comando abaixo. Depois, entre na pasta do seu projeto e digite claude. No primeiro uso ele pede o login.</p>
+<div class="lbl2">Instalar (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<p>No Windows, use o PowerShell: irm https://claude.ai/install.ps1 | iex.</p>
+<p>Comece pequeno: diga o objetivo e o contexto, peça um plano, aprove e vá em passos curtos. Confira cada mudança antes de publicar qualquer coisa. Não precisa automatizar tudo: uma tarefa útil que funciona vale mais que dez pela metade.</p>
+<p>Bônus: cuidados de quem já usa agente
+Comece com tarefa de baixo risco</p>
+<p>Pesquisar, resumir e organizar antes de mandar mensagem, mexer em dinheiro ou apagar arquivo.</p>
+<p>Diga como é o pronto</p>
+<p>Agente sem critério de fim inventa trabalho. Escreva no prompt como é o resultado final e o tamanho dele.</p>
+<p>Revise as tarefas agendadas</p>
+<p>Nas primeiras semanas, leia cada resultado do agente. Ajuste o prompt até ele entregar do jeito certo.</p>
+<p>Nada de senha no prompt</p>
+<p>Nunca coloque senha, chave de acesso ou dado pessoal de cliente em prompt, Projeto ou Skill.</p>
+<p>Links
+O que são Projetos
+Central de ajuda do Claude
+Começar no Cowork
+Central de ajuda do Claude
+Tarefas agendadas no Cowork
+Central de ajuda do Claude
+Como criar uma Skill
+Central de ajuda do Claude
+Usar conectores
+Central de ajuda do Claude
+Primeiros passos no Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pelo agente mais ambicioso. Pegue a tarefa chata que você faz toda semana, escreva o prompt dela com o molde da Parte 1, rode no Cowork no modo Manual e acompanhe. Quando ela sair certa três vezes seguidas, agende. É assim que nasce um agente em que você confia.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d73/guia.pdf">https://guias.avoraai.io/d73/guia.pdf</a></td><td>Caminho padrão /d73/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d73</td><td><a href="https://guias.avoraai.io/d73/obrigado">https://guias.avoraai.io/d73/obrigado</a></td></tr><tr><td>O que são Projetos Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9517075-what-are-projects">https://support.claude.com/en/articles/9517075-what-are-projects</a></td></tr><tr><td>Começar no Cowork Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</a></td></tr><tr><td>Tarefas agendadas no Cowork Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork">https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork</a></td></tr><tr><td>Como criar uma Skill Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">https://support.claude.com/en/articles/12512198-how-to-create-custom-skills</a></td></tr><tr><td>Usar conectores Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities</a></td></tr><tr><td>Primeiros passos no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De-dxt1lZpb/">instagram.com/p/De-dxt1lZpb</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: primeiro-agente-claude.</footer></div></body></html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d66 · Os 6 sistemas de IA do corretor, montados no Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Os 6 sistemas de IA do corretor, montados no Claude</h1><p class="lead">Guia d66 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 6 sistemas de IA do corretor, montados no Claude</p>
+<p>A ideia do sistema é simples: você ensina o seu negócio pro Claude uma vez, guarda tudo numa pasta organizada e, a partir daí, cada tarefa repetida vira um pedido curto. Imóvel novo, post, ACM, mensagem pro proprietário, treino de objeção: tudo sai do mesmo lugar e no seu tom.</p>
+<p>São 7 etapas: o passo 0 (preparar o Claude e a pasta) e os 6 sistemas: cérebro da imobiliária, lançamento de imóvel, marketing do imóvel, ACM com captação, conteúdo com geração de contatos e treinador de vendas. Faça na ordem: o cérebro do passo 1 é o que faz todo o resto sair com a sua cara.</p>
+<p>Combinado importante: o Claude escreve, organiza e analisa o que você manda. Ele não publica post, não manda WhatsApp e não entra no seu CRM sozinho: você revisa e envia. Os números que aparecem nos exemplos são fictícios. E o Claude pode errar: confira preço, metragem e qualquer dado antes de mandar pro cliente.</p>
+<p>Montando o sistema, passo a passo</p>
+<h2>01 · Passo 0: prepare o Claude e a pasta</h2>
+<p>Uma vez só</p>
+<p>Baixe o app do Claude pro computador em claude.com/download (Mac ou Windows). Pra o Claude trabalhar direto numa pasta do seu computador, use o Cowork: na caixa de mensagem, escolha Cowork e conecte a pasta. O Cowork é dos planos pagos (Pro, Max, Team e Enterprise).</p>
+<p>No plano grátis dá pra seguir também: crie um Projeto no Claude (o grátis permite até 5) chamado Minha Imobiliária e suba os arquivos nele. A diferença é que, no projeto, você mesmo salva e sobe os arquivos que o Claude criar.</p>
+<p>Crie uma pasta chamada Minha Imobiliária e, dentro dela, as 10 subpastas abaixo. No Cowork, você pode pedir pro próprio Claude criar:</p>
+<div class="lbl2">Pedido pra criar as pastas (Cowork)</div>
+<div class="code">Dentro desta pasta, cria estas 10 subpastas, com exatamente estes nomes:
+01 Cérebro do Negócio
+02 Imóveis
+03 Compradores
+04 Vendedores
+05 Marketing
+06 Conteúdo
+07 Avaliação (ACM)
+08 Vendas
+09 CRM
+10 Contratos
+Depois me mostra a estrutura pronta.</div>
+<p>Essa pasta vira o espaço de trabalho do Claude: cada sistema abaixo lê e grava numa dessas subpastas.</p>
+<h2>02 · Sistema 1: o cérebro da imobiliária</h2>
+<p>Faça antes de tudo</p>
+<p>O Claude não entende direito o seu negócio se você nunca ensinar. Abra uma conversa (no Cowork, com a pasta conectada) e cole o pedido da entrevista. Responda falando: no app do Claude, toque no ícone de onda sonora (modo de voz) e explique como se fosse pra um funcionário novo.</p>
+<div class="lbl2">Prompt 1: a entrevista</div>
+<div class="code">Me entrevista, uma pergunta por vez, sobre a minha imobiliária. O seu objetivo é entender o meu negócio a fundo, a ponto de trabalhar como o meu assistente imobiliário sênior.</div>
+<p>Descubra:
+- Meu mercado
+- Cidades e bairros
+- Compradores ideais
+- Vendedores ideais
+- Tipos de imóvel
+- Preço médio
+- Meu nicho
+- Meus serviços
+- Minha oferta
+- Processo de venda
+- Processo de marketing
+- Meus pontos fortes
+- Meus pontos fracos
+- Objeções dos clientes
+- Meu tom de voz
+- Meus resultados
+- Histórias de clientes
+- Meus concorrentes
+- Minhas metas</p>
+<p>Faça uma pergunta por vez.
+Salve o que aprender em arquivos organizados dentro da pasta 01 Cérebro do Negócio.</p>
+<p>Exemplo de resposta falada: &quot;Trabalho principalmente com quem quer vender em Moema e na Vila Mariana, em São Paulo. O meu imóvel médio fica entre R$ 900 mil e R$ 1,5 milhão. Atendo famílias que querem trocar de apartamento e investidores.&quot;</p>
+<p>Depois da entrevista, suba o que você já tem: bio, textos do site, apresentação de captação, depoimentos, imóveis que já vendeu, scripts de venda, material de marketing, exportação do CRM, e-mails antigos, manual da marca, posts das redes, dúvidas dos clientes e processos internos. Antes, apague CPF, RG, renda e telefone de clientes.</p>
+<h2>03 · Sistema 1: organize o cérebro em arquivos</h2>
+<p>Os 10 arquivos que todo sistema usa</p>
+<p>Com a entrevista feita e os materiais na pasta, peça pro Claude organizar tudo:</p>
+<div class="lbl2">Prompt 2: organizar tudo</div>
+<div class="code">Analisa tudo o que eu mandei e tudo o que você aprendeu na entrevista. Cria estes arquivos dentro da pasta 01 Cérebro do Negócio:
+- sobre-o-negocio.md
+- compradores-ideais.md
+- vendedores-ideais.md
+- meu-mercado.md
+- minha-oferta.md
+- minhas-provas.md
+- tom-de-voz.md
+- processo-de-venda.md
+- processo-de-marketing.md
+- objecoes-comuns.md</div>
+<p>Não invente informação. Marque claramente tudo o que você não tiver certeza.</p>
+<p>Leia os arquivos e corrija o que estiver errado. Agora o Claude tem um cérebro: em todo pedido daqui pra frente, comece com &quot;Usa o meu Cérebro do Negócio&quot;. No plano grátis, suba esses arquivos no projeto Minha Imobiliária.</p>
+<h2>04 · Sistema 2: lançamento de imóvel</h2>
+<p>A pasta do imóvel e os modelos</p>
+<p>Pra cada imóvel novo, crie uma pasta dentro de 02 Imóveis (ex.: Rua das Palmeiras, 23) com: a pasta fotos, a pasta videos, o arquivo imovel.txt, o arquivo corretor.txt e, se tiver, o comparaveis.csv. Modelos pra copiar:</p>
+<div class="lbl2">Modelos: imovel.txt e corretor.txt</div>
+<div class="code">=== imovel.txt ===
+- Endereço:
+- Preço:
+- Quartos:
+- Banheiros:
+- Área (m²):
+- Tipo de imóvel:
+- Bairro:
+- Destaques:
+- Lazer:
+- Descrição:
+- Visita aberta:</div>
+<p>=== corretor.txt ===
+- Nome:
+- Telefone:
+- E-mail:
+- CRECI:
+- Site:
+- Instagram:
+- Cores da marca:
+- Chamada (CTA):</p>
+<p>Exemplo preenchido (fictício): Endereço: Rua das Palmeiras, 23, Reserva das Palmeiras. Preço: R$ 2.400.000. Quartos: 4 (2 suítes). Banheiros: 4. Área: 390 m². Tipo: casa em condomínio. Destaques: reformada em 2024, pé-direito duplo, cozinha com ilha. Lazer: piscina, deck e área gourmet com churrasqueira. Visita aberta: sábado, das 10h às 13h.</p>
+<h2>05 · Sistema 2: o site do imóvel</h2>
+<p>Uma página caprichada por imóvel</p>
+<p>Com a pasta do imóvel pronta, mande o pedido. O Claude entrega o site num arquivo que abre no navegador. Pra colocar no ar com endereço próprio, peça pra ele te explicar o caminho no serviço de sites que você já usa.</p>
+<div class="lbl2">Prompt 3: o site do imóvel</div>
+<div class="code">Cria um site de uma página, caprichado, pro imóvel desta pasta.
+Usa as informações e as fotos do imóvel.</div>
+<p>Inclui:
+- Foto grande no topo
+- Endereço
+- Preço
+- Quartos e banheiros
+- Área (m²)
+- Galeria de fotos pra deslizar
+- Descrição do imóvel
+- Destaques
+- Lazer
+- Seção do bairro
+- Mapa
+- Simulador de financiamento
+- Botão &quot;Agendar visita&quot;
+- Contato do corretor</p>
+<p>Usa a identidade visual do meu Cérebro do Negócio.
+Deixa ótimo no celular.
+Faz parecer um site exclusivo, não um modelo genérico de imobiliária.
+Não invente nada sobre o imóvel.</p>
+<h2>06 · Sistema 3: a máquina de marketing do imóvel</h2>
+<p>Uma campanha inteira a partir de um imóvel</p>
+<p>Com o imóvel anunciado, não crie cada material na mão. Use os 4 pedidos abaixo, um de cada vez, na mesma conversa. O Claude escreve os textos e roteiros; a gravação e a edição do vídeo continuam com você.</p>
+<div class="lbl2">Prompts 4 a 7: Reel, ganchos, carrossel e todo o material</div>
+<div class="code">PROMPT 4 (roteiro do Reel)
+Usa o meu Cérebro do Negócio e a pasta deste imóvel. Escreve o roteiro de um Reel vertical de 30 segundos, um tour pelo imóvel com as minhas fotos e vídeos:
+- 0 a 3 s: imagem forte + preço do imóvel
+- 3 a 20 s: os ambientes e diferenciais mais fortes
+- 20 a 25 s: quartos, banheiros, área e localização
+- 25 a 30 s: chamada pra agendar uma visita
+Pra cada parte, diz qual foto ou vídeo usar e o texto que aparece na tela.</div>
+<p>PROMPT 5 (10 ganchos)
+Cria 10 ganchos pra Reel desse imóvel, que façam a pessoa parar de rolar a tela. Frases curtas, de até 8 palavras, no meu tom. Nada de promessa que o imóvel não cumpre.</p>
+<p>PROMPT 6 (carrossel)
+Transforma esse imóvel num carrossel de 7 slides pro Instagram: 1 capa com o imóvel e o preço, 2 por que esse imóvel é diferente, 3 os ambientes, 4 o lazer, 5 a localização, 6 pra quem ele é ideal, 7 chamada pra agendar visita. Pra cada slide: título, texto curto e qual foto usar.</p>
+<p>PROMPT 7 (todo o material)
+Agora cria todo o material de marketing desse imóvel:
+- Descrição pro portal
+- Legenda do Instagram
+- Post do Facebook
+- Post do LinkedIn
+- Post do Threads
+- Post do X
+- E-mail pra compradores
+- Mensagem de WhatsApp
+- Convite da visita aberta
+- Texto do folheto
+- Stories da visita aberta
+- 5 Stories do imóvel
+- 5 ganchos de Reel
+Salva tudo num arquivo marketing.md dentro da pasta do imóvel. Não invente nada sobre o imóvel.</p>
+<h2>07 · Sistema 4: ACM e captação de imóveis</h2>
+<p>Os comparáveis e o imóvel do cliente</p>
+<p>ACM é a Análise Comparativa de Mercado: o valor sugerido pra um imóvel a partir de imóveis parecidos. Pegue comparáveis reais do seu CRM, dos portais ou de uma fonte confiável e salve como comparaveis.csv na pasta 07 Avaliação (ACM). Depois crie o imovel_do_cliente.txt com os dados de quem quer vender.</p>
+<div class="lbl2">Modelos: comparaveis.csv e imovel_do_cliente.txt</div>
+<div class="code">=== comparaveis.csv (primeira linha = colunas) ===
+endereco,preco_anunciado,preco_vendido,quartos,banheiros,area_m2,preco_m2,dias_anunciado,data_venda
+Rua das Acácias 80,2500000,2380000,4,4,380,6263,95,2026-08
+Rua dos Ipês 145,2200000,2150000,3,3,320,6719,60,2026-07
+Alameda das Orquídeas 12,2700000,2600000,4,5,410,6341,120,2026-09
+(linhas de exemplo, fictícias: troque pelos seus dados)</div>
+<p>=== imovel_do_cliente.txt ===
+Endereço: Rua das Palmeiras, 23
+Tipo: casa em condomínio
+Quartos: 4
+Banheiros: 4
+Área: 390 m²
+Bairro: Reserva das Palmeiras
+Destaques: piscina, jardim, reformada
+Construção: 2019</p>
+<p>Preço vendido nem sempre é público. Use o que você tem (negócios seus, da sua imobiliária, do CRM) e deixe em branco o que não tiver: o Claude trabalha com o preço anunciado e avisa.</p>
+<h2>08 · Sistema 4: a apresentação da ACM e o follow-up</h2>
+<p>Do relatório à conversa com o proprietário</p>
+<p>Peça a apresentação e, depois, a mensagem pro proprietário:</p>
+<div class="lbl2">Prompts 8 e 9: ACM e follow-up</div>
+<div class="code">PROMPT 8 (a ACM)
+Cria uma apresentação de ACM caprichada usando o meu comparaveis.csv e o arquivo imovel_do_cliente.txt. Inclui:
+- Dados do imóvel do cliente
+- Imóveis comparáveis
+- Preços de venda comparados
+- Preço por m² comparado
+- Média de dias anunciado
+- Retrato do mercado
+- Gráficos e visuais
+- Diferenças entre os imóveis
+- Faixa de preço sugerida
+- Explicação simples da lógica do preço
+- Fatos separados da sua opinião (marca o que é dado e o que é interpretação)
+Usa a identidade visual do meu Cérebro do Negócio. Não invente nenhum número.</div>
+<p>PROMPT 9 (follow-up)
+Agora escreve uma mensagem curta e personalizada de WhatsApp pro dono do imóvel, contando que fiz uma análise de mercado atualizada, com a faixa de valor que a ACM sugere, e convidando pra uma ligação rápida essa semana. Tom próximo, sem pressão.</p>
+<p>Exemplo de mensagem (fictícia): &quot;Oi, [nome do proprietário]! Acabei de fazer uma análise de mercado atualizada do seu imóvel na Rua das Palmeiras, 23. Os dados mostram boa procura no bairro e sugerem uma faixa de R$ 2,3 mi a R$ 2,5 mi. Topa uma ligação rápida essa semana pra eu te mostrar os pontos principais?&quot;</p>
+<p>O ciclo da captação: valor (mande análises de valor com frequência) → conversa (puxe conversa com o proprietário) → indicação (cliente satisfeito indica) → captação (conversas viram imóveis na carteira). A ACM é uma opinião de mercado, não um laudo de avaliação.</p>
+<h2>09 · Sistema 5: conteúdo e geração de contatos</h2>
+<p>Uma história real vira uma semana de posts</p>
+<p>Depois de um negócio interessante, abra o modo de voz do Claude e conte, em 1 a 3 minutos: o que aconteceu, o problema, o medo do cliente, o que você fez, o resultado e a lição. Sem nome nem dado do cliente. Quando terminar, mande o pedido:</p>
+<div class="lbl2">Prompt 10: o plano de conteúdo</div>
+<div class="code">Transforma essa história real de cliente em uma semana de conteúdo pra imobiliária. Cria:
+- 3 ideias de Reels
+- 3 ganchos fortes pra cada Reel
+- 1 roteiro de Reel completo
+- 1 carrossel do Instagram (texto de cada slide e ideia de imagem)
+- 1 legenda do Instagram
+- 1 post do LinkedIn
+- 3 posts do Threads
+- 3 posts do X
+- 5 Stories do Instagram
+- 1 e-mail pra minha lista
+- 1 mensagem de WhatsApp pra ex-clientes</div>
+<p>Mantém os fatos certos. Protege informação confidencial. Escreve no meu tom (usa o meu Cérebro do Negócio).</p>
+<h2>10 · Sistema 5: CTA de isca e o guia pro vendedor</h2>
+<p>Não termine o post só com &quot;me liga&quot;</p>
+<p>Contato chega quando você oferece algo útil em troca de um comentário ou de uma mensagem. Exemplos de chamada pra usar nos posts: &quot;Comenta VENDER e eu te mando o meu checklist de preço.&quot; · &quot;Manda BAIRRO no direct e recebe o relatório da região.&quot; · &quot;Comenta ACM e eu te mostro como estimo o valor do imóvel.&quot; Depois peça o material que você vai entregar:</p>
+<div class="lbl2">Prompt 11: a isca digital</div>
+<div class="code">Usa o meu Cérebro do Negócio e escreve um guia curto pra quem quer vender o imóvel: &quot;7 coisas pra conferir antes de anunciar o seu imóvel&quot;.
+- Prático e feito pro meu mercado
+- Fácil de entender, sem juridiquês
+- Que gere confiança e mostre que eu sei do que estou falando
+- Termina com um convite pra eu avaliar o imóvel da pessoa
+Não invente número nem dado de mercado: onde precisar de número, deixa um espaço pra eu preencher.</div>
+<p>O caminho: conteúdo → a pessoa interage e chama no direct → você manda a isca → começa a conversa → vira reunião ou avaliação.</p>
+<h2>11 · Sistema 6: o treinador de vendas</h2>
+<p>Treine objeção antes da reunião de verdade</p>
+<p>Escolha uma objeção que você escuta sempre (&quot;a sua comissão é alta demais&quot;, &quot;eu mesmo consigo vender&quot;, &quot;quero esperar mais um pouco&quot;, &quot;meu primo é corretor&quot;, &quot;outro corretor cobra menos&quot;, &quot;ainda não estou pronto&quot;, &quot;quero anunciar por mais&quot;). Cole o primeiro prompt e responda pelo modo de voz, como se fosse a reunião. No fim, mande o segundo.</p>
+<div class="lbl2">Prompts 12 e 13: o treino e a nota</div>
+<div class="code">PROMPT 12 (o treino)
+Faz o papel de um proprietário desconfiado da minha região.
+Você está pensando em vender a sua casa sem corretor. Acha que corretor cobra caro demais.
+Vou treinar com você a minha reunião de captação.
+Fica no personagem. Rebate de um jeito realista. Não facilita. Faz perguntas e objeções reais.
+Só me dá dicas quando eu disser FIM DO TREINO.</div>
+<p>PROMPT 13 (a nota)
+FIM DO TREINO. Me dá uma nota de 1 a 10 em:
+- Descoberta
+- Escuta
+- Confiança
+- Qualidade das perguntas
+- Resposta às objeções
+- Clareza do valor
+- Fechamento
+- Tom de voz
+Me mostra onde eu fiquei na defensiva, fraco, vago ou insistente demais. Depois reescreve as minhas respostas mais fracas em versões mais fortes.</p>
+<p>Repita com outra objeção até responder com naturalidade: outra objeção → treino com o Claude → nota e dicas → melhora as respostas → repete até ficar seguro.</p>
+<p>Bônus: o sistema na rotina
+Segunda: conteúdo</p>
+<p>Conte uma história da semana anterior no modo de voz e rode o prompt 10. A semana de posts sai de uma conversa.</p>
+<p>Imóvel novo: lançamento</p>
+<p>Pasta do imóvel + prompt 3 (site) + prompts 4 a 7 (marketing). Revise os dados do imóvel antes de publicar.</p>
+<p>Proprietário em dúvida: ACM</p>
+<p>Prompt 8 com os comparáveis do bairro e prompt 9 pra mensagem. Combine a ligação e leve a apresentação.</p>
+<p>Antes de reunião difícil: treino</p>
+<p>Dez minutos com os prompts 12 e 13 na objeção que você mais teme.</p>
+<p>Cuidados</p>
+<p>Não cole CPF, RG, renda ou telefone de clientes (LGPD). Confira todo número antes de mandar. Contrato e documentação passam por advogado e cartório; a ACM não substitui laudo de avaliação.</p>
+<p>Links úteis
+Baixar o Claude pro computador
+claude.com
+Começar no Claude Cowork
+Central de ajuda do Claude
+Usar o modo de voz
+Central de ajuda do Claude
+O que são os projetos
+Central de ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente montar os 6 sistemas no mesmo dia. Faça o passo 0 e o cérebro hoje, e um sistema por semana. Quanto melhor o cérebro, melhor sai todo o resto: sempre que mudar algo no seu negócio, peça pro Claude atualizar os arquivos da pasta 01.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d66/guia.pdf">https://guias.avoraai.io/d66/guia.pdf</a></td><td>Caminho padrão /d66/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d66</td><td><a href="https://guias.avoraai.io/d66/obrigado">https://guias.avoraai.io/d66/obrigado</a></td></tr><tr><td>Baixar o Claude pro computador claude.com</td><td><a href="https://claude.com/download">https://claude.com/download</a></td></tr><tr><td>Começar no Claude Cowork Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork</a></td></tr><tr><td>Usar o modo de voz Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11101966-use-voice-mode">https://support.claude.com/en/articles/11101966-use-voice-mode</a></td></tr><tr><td>O que são os projetos Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9517075-what-are-projects">https://support.claude.com/en/articles/9517075-what-are-projects</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De96QnjGnhm/">instagram.com/p/De96QnjGnhm</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-imobiliaria-parte-5.</footer></div></body></html>

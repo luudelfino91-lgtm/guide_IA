@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d62 · Engenharia reversa de quase tudo com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Engenharia reversa de quase tudo com o Claude</h1><p class="lead">Guia d62 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Engenharia reversa de quase tudo com o Claude</p>
+<p>Engenharia reversa é descobrir como um programa funciona olhando pra ele pronto, sem ter o código original. Antes, isso levava semanas num programa especializado ou exigia contratar alguém. O REA (Reverse Engineer Anything, em github.com/morluto/rea) faz a escavação e entrega os achados pro Claude, que explica em português e pode montar uma versão parecida no seu projeto.</p>
+<p>O REA é grátis e de código aberto (licença MIT). Ele se liga no Claude Code por MCP, que funciona como uma tomada: dá ferramentas novas pro Claude usar. A análise roda no seu computador. Cada resposta vem com a prova (o arquivo e o trecho do código), e o que não dá pra confirmar aparece como desconhecido, em vez de inventado.</p>
+<p>Use do jeito certo: o próprio REA diz que é pra pesquisa, estudo, compatibilidade entre sistemas, preservação de software antigo e análise de programas seus ou que você tem autorização pra examinar. Entender como uma função funciona e criar a sua do zero é uma coisa; copiar o código de outra empresa, furar proteção ou fazer trapaça em jogo é outra, e isso fica de fora. A lei e a licença de cada programa também podem limitar a engenharia reversa: confira antes de analisar o que não é seu.</p>
+<p>O passo a passo</p>
+<h2>01 · Instale o Node.js</h2>
+<p>É o que roda o REA</p>
+<p>Baixe a versão LTS em nodejs.org e instale como qualquer programa. O REA pede o Node.js 22 (a partir da 22.23.4), 24 (a partir da 24.22.1) ou 26 (a partir da 26.12.1). O npm vem junto.</p>
+<p>Pra conferir, abra o Terminal (no Mac) ou o PowerShell (no Windows) e digite:</p>
+<div class="lbl2">Comando pra conferir a versão</div>
+<div class="code">node -v</div>
+<p>Se aparecer um número abaixo desses, instale a versão mais nova antes de seguir.</p>
+<h2>02 · Ligue o REA no Claude Code</h2>
+<p>Um comando só</p>
+<p>No mesmo terminal, rode o comando abaixo. Ele acha os agentes de IA do seu computador e pergunta quais vão usar o REA. Marque o Claude Code, leia as mudanças que ele propõe e aprove. Ele guarda um backup da sua configuração antes de mexer.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="code">npx rea-agents setup</div>
+<p>As telas do instalador são em inglês. No fim, feche e abra o Claude Code de novo pra ele carregar as ferramentas novas. O mesmo instalador também funciona com Codex, Cursor e Gemini CLI.</p>
+<h2>03 · Faça a primeira pergunta</h2>
+<p>Em português, do jeito que você falaria</p>
+<p>Abra o Claude Code na pasta do seu projeto e peça. Troque o que está entre [colchetes]:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Use o REA pra entender como funciona [A FUNÇÃO, ex.: a busca] do [APP, ex.: nosso app de notas antigo], que está em [CAMINHO DA PASTA DO APP]. Me explique em português simples, mostre as provas de cada conclusão (arquivo e trecho) e liste o que você não conseguiu confirmar. Depois, crie uma versão parecida no meu projeto, escrita do zero.</div>
+<p>O Claude chama as ferramentas do REA sozinho, junta as provas e responde. Se ele disser que algo é desconhecido, é porque não achou a prova nos arquivos: isso é bom sinal, não erro.</p>
+<h2>04 · Prefere o terminal? Use sem agente</h2>
+<p>Pra apps JavaScript e Electron</p>
+<p>Muitos apps de computador são feitos com Electron (por dentro, são um site empacotado). O REA lê esses arquivos sem abrir o app e devolve os módulos, as ligações entre eles, as rotas e os canais internos, cada um com a prova. Troque o caminho pela pasta do app:</p>
+<div class="lbl2">Comando de análise</div>
+<div class="code">npx -y rea-agents@latest analyze-javascript-application /caminho/da/pasta/do/app --json</div>
+<p>No Windows, o caminho fica parecido com &quot;D:/apps/exemplo&quot;. O resultado sai em JSON, que você pode colar no Claude e pedir pra ele explicar.</p>
+<h2>05 · Programas nativos: precisa de um ajudante</h2>
+<p>Hopper, Ghidra ou IDA</p>
+<p>Pra abrir programas nativos (os .exe e os apps compilados do Mac e do Linux), o REA usa um desses programas de análise. O instalador pode instalar o Hopper, se você aprovar. O Ghidra e o IDA funcionam se já estiverem instalados.</p>
+<p>Apps Android pedem o JADX e o Java (JDK). Sites pedem um navegador da família do Chrome. Apps .NET e Flutter não pedem nada a mais.</p>
+<p>Licença é sua: o Hopper e o IDA são pagos. Use só cópia legal. O próprio REA proíbe versão pirata, chave roubada e burlar licença.</p>
+<h2>06 · Mantenha atualizado</h2>
+<p>O REA muda rápido</p>
+<p>Saem correções com frequência. Pra atualizar o REA e as instruções do Claude Code, rode de novo:</p>
+<div class="lbl2">Comando de atualização</div>
+<div class="code">npx rea-agents@latest setup</div>
+<p>Depois, reinicie o Claude Code. Deu erro? Atualize antes de tudo: a versão nova costuma já ter a correção.</p>
+<p>Bônus: mais 4 prompts prontos
+Recuperar um app antigo da empresa</p>
+<p>Use o REA pra analisar o app em [CAMINHO], que é nosso e não tem mais o código-fonte. Faça um mapa das partes principais, explique o que cada uma faz e mostre a prova de cada item.</p>
+<p>Estudar o seu próprio site</p>
+<p>Use o REA pra observar o meu site [ENDEREÇO]: quais scripts ele carrega, quais chamadas de rede faz e o que deixa a página lenta. Explique em português simples e sugira melhorias.</p>
+<p>Abrir um banco de dados SQLite</p>
+<p>Use o REA pra abrir o arquivo [CAMINHO DO .db ou .sqlite]. Liste as tabelas, as colunas e o que cada uma parece guardar, e me mostre alguns exemplos de linhas.</p>
+<p>Montar a sua versão de uma função</p>
+<p>Com base nos achados do REA sobre [FUNÇÃO], escreva do zero uma versão no meu projeto, sem copiar o código original. Crie testes que comparem o comportamento e me diga o que ficou diferente.</p>
+<p>Links
+REA no GitHub
+Repositório oficial (MIT)
+Site do REA
+Instalação e guias ilustrados
+Caso DX-Ball
+A função do jogo de 1996 refeita em C
+Uso responsável
+Aviso oficial do REA
+Baixar o Node.js
+Site oficial
+MCP no Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece por um app seu: um sistema antigo da empresa, um site que você fez ou um projeto que perdeu o código. É onde o REA mais brilha e não tem dor de cabeça. E peça sempre as provas: resposta com o arquivo e o trecho é resposta que você pode conferir.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d62/guia.pdf">https://guias.avoraai.io/d62/guia.pdf</a></td><td>Caminho padrão /d62/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d62</td><td><a href="https://guias.avoraai.io/d62/obrigado">https://guias.avoraai.io/d62/obrigado</a></td></tr><tr><td>REA no GitHub Repositório oficial (MIT)</td><td><a href="https://github.com/morluto/rea">https://github.com/morluto/rea</a></td></tr><tr><td>Site do REA Instalação e guias ilustrados</td><td><a href="https://rea.tools/guides/">https://rea.tools/guides/</a></td></tr><tr><td>Caso DX-Ball A função do jogo de 1996 refeita em C</td><td><a href="https://rea.tools/showcase/dx-ball/">https://rea.tools/showcase/dx-ball/</a></td></tr><tr><td>Uso responsável Aviso oficial do REA</td><td><a href="https://github.com/morluto/rea/blob/main/DISCLAIMER.md">https://github.com/morluto/rea/blob/main/DISCLAIMER.md</a></td></tr><tr><td>Baixar o Node.js Site oficial</td><td><a href="https://nodejs.org/pt-br/download">https://nodejs.org/pt-br/download</a></td></tr><tr><td>MCP no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De9mDDlFXY3/">instagram.com/p/De9mDDlFXY3</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: engenharia-reversa-ia.</footer></div></body></html>

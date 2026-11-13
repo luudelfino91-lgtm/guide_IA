@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d60 · Como criar e instalar mods no Claude Code — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Como criar e instalar mods no Claude Code</h1><p class="lead">Guia d60 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como criar e instalar mods no Claude Code</p>
+<p>Mod é o nome oficial que a Anthropic dá a um tipo de plugin do Claude Code. Ele roda por dentro do programa, então consegue o que uma skill não consegue: desenhar um painel do lado da conversa, uma faixa em cima da caixa de texto, criar um comando novo e até segurar uma ação do Claude antes de ela acontecer.</p>
+<p>Funciona no Claude Code no terminal (versão 2.1.287 ou mais nova), na aba Code do app Claude Desktop (2.1.286 ou mais nova) e na extensão do VS Code. Pra ver a sua versão, rode claude --version no terminal ou digite /status no app.</p>
+<p>Atenção: um mod roda com as mesmas permissões que você tem no computador. Ele pode ler seus arquivos, abrir programas e usar a internet. Instale só de quem você confia e confira antes (passo 7).</p>
+<p>Passo a passo</p>
+<h2>01 · 1. Adicione o repositório grátis</h2>
+<p>Uma vez só, em qualquer conversa do Claude Code</p>
+<p>Os mods 01 a 04 do carrossel estão no repositório grátis Ankitrai97/rai-claude-mods, no GitHub. Ele funciona como uma lojinha de plugins: você adiciona a lojinha uma vez e depois instala o que quiser.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">/plugin marketplace add Ankitrai97/rai-claude-mods</div>
+<p>O repositório é de um criador independente (Rapple AI), não da Anthropic. Ele traz um 5º mod, o Codex Computer Use, que depende do app Codex ou do ChatGPT da OpenAI; não entrou no carrossel porque o próprio Claude já usa o computador sozinho no Mac (computer use).</p>
+<h2>02 · 2. Instale os mods que quiser</h2>
+<p>Um comando por mod</p>
+<p>Simple Mode (/simple): um checklist simples do que o Claude está fazendo, cada ação numa linha que você abre quando quiser e um resumo de duas linhas (Done e Result) no fim de cada resposta.</p>
+<p>Usage Tally (/tally): o uso da sessão de 5 horas e da semana na linha de status, quanto falta pra zerar e um aviso em 75% e em 90%. Só aparece com assinatura do Claude (com chave de API não existe limite de plano).</p>
+<p>Context Handoff (/handoff): uma barra que mostra o quanto a conversa encheu e um botão Handoff. O Claude escreve uma nota de passagem em .claude/handoff.md, e o próximo chat na mesma pasta já começa com ela.</p>
+<p>Inbox Alerts (/alerts): Gmail, Slack e Google Agenda num painel, com aviso só das mensagens de clientes e das palavras que você escolher. Usa os seus conectores do claude.ai, e os rascunhos de resposta nunca são enviados sozinhos.</p>
+<div class="lbl2">Cole no Claude Code (só as linhas que quiser)</div>
+<div class="code">/plugin install simple-mode@rai-claude-mods
+/plugin install usage-tally@rai-claude-mods
+/plugin install context-handoff@rai-claude-mods
+/plugin install inbox-alerts-priority@rai-claude-mods
+03
+3. Carregue e confira</div>
+<p>Sem precisar fechar o Claude Code</p>
+<p>Digite /reload-plugins pra carregar os mods na conversa aberta. Depois digite /plugin: a linha clarinha embaixo das abas mostra quantos mods estão ativos e o nome de cada um.</p>
+<p>Pra desligar um mod, use a aba Installed do /plugin. Pra abrir uma sessão sem nenhum mod, use claude --safe-mode.</p>
+<h2>04 · 4. O mod da Anthropic: Blast Radius</h2>
+<p>Segura um comando arriscado e mostra o que ele ia mudar</p>
+<p>Quando o Claude vai rodar um comando perigoso, como apagar uma pasta inteira ou desfazer alterações, o Blast Radius segura o comando e abre um painel com o que ia mudar (os arquivos, quantos são e o tamanho). Você aperta Proceed pra seguir ou Cancel pra recusar, e o Claude vê a recusa e o motivo.</p>
+<p>Ele é um dos mods de exemplo que a própria Anthropic publicou. Pra usar, baixe a pasta de exemplos e abra o Claude Code com ele (no terminal):</p>
+<div class="lbl2">Cole no terminal</div>
+<div class="code">git clone https://github.com/anthropics/claude-code-playground.git
+cd claude-code-playground/claude-code/mods
+claude --plugin-dir ./blast-radius</div>
+<p>O --plugin-dir carrega o mod só naquela sessão. Pra deixar fixo, a pasta tem as instruções no README do blast-radius. Teste numa pasta de teste, nunca no seu projeto de verdade.</p>
+<h2>05 · 5. Crie o seu mod: descreva</h2>
+<p>Você não precisa programar</p>
+<p>O Claude Code já vem com uma skill chamada plugin-authoring, que ensina o Claude a escrever mods. É só pedir em português o que você quer, de preferência com o que você vê na tela, quando aparece e o que dá pra clicar ou digitar.</p>
+<p>Exemplo simples, igual ao do carrossel: Cria um mod que conta quantas ações o Claude fez e mostra o número do lado do “Pensando…”. Pra um mod mais caprichado, use o roteiro completo do próximo passo.</p>
+<h2>06 · 6. O roteiro completo pra criar o seu</h2>
+<p>Troque o que está entre [colchetes] e cole no Claude Code</p>
+<p>Este é o método do repositório grátis (BUILD-ROADMAP), traduzido: preparar, revisar, construir, testar com critérios de aprovação e fechar com um resumo.</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="code">Quero criar um mod do Claude Code chamado [NOME DO MOD].</div>
+<p>O que ele deve fazer, em palavras simples:
+[uma ou duas frases: o que eu vejo, quando aparece e o que posso clicar ou digitar]</p>
+<p>Comece de: [um repositório ou mod de exemplo pra adaptar, ou &quot;do zero&quot;]</p>
+<p>Passo 1: Prepare
+- Carregue a sua skill plugin-authoring e leia a documentação de mods em https://code.claude.com/docs/en/plugins/mods antes de mexer em qualquer coisa.
+- Confira se o meu Claude Code está na versão 2.1.287 ou mais nova (2.1.286 ou mais nova no app, pelo /status).</p>
+<p>Passo 2: Revise antes de instalar (pule se for do zero)
+- Baixe os arquivos do mod de partida e leia todos os arquivos de código.
+- Rode claude plugin validate nele. Me explique em palavras simples o que ele faz, o que ele vigia (hooks) e o que ele usa (calls), inclusive se ele chama um modelo e gasta o meu uso.
+- Pare aqui e espere o meu OK.</p>
+<p>Passo 3: Construa
+- Coloque o mod numa lojinha local em ~/meus-mods/plugins/[nome-do-mod], mantendo a licença original se partir do mod de outra pessoa. Crie ~/meus-mods/.claude-plugin/marketplace.json se não existir e adicione a lojinha.
+- Faça o mod fazer exatamente isto:
+1. [comportamento 1]
+2. [comportamento 2]
+3. [comportamento 3]
+- Escreva testes pra cada comportamento e rode claude plugin validate e claude plugin test até os dois passarem.
+- Instale e me diga pra rodar /reload-plugins, depois confirme que ele aparece ativo no /plugin.</p>
+<p>Passo 4: Teste ao vivo
+Crie uma pasta de teste com dados inventados (nada de nomes reais). Depois me dê uma tarefa pra testar com o mod ligado.
+Só passa se tudo isto for verdade:
+1. [o que eu devo ver]
+2. [o que eu devo conseguir fazer]
+3. [o que acontece quando eu desligo]
+Continue corrigindo até tudo passar.</p>
+<p>Passo 5: Feche
+- Escreva um CHANGES.md na pasta do mod com o que mudou em relação ao original e por quê.
+- Me dê um resumo de 3 linhas: como ligar e desligar, o que ele mostra e como ver os detalhes quando eu precisar.</p>
+<p>Quando o Claude salvar o primeiro arquivo, o Claude Code pergunta se pode ativar o recarregamento automático na sessão: responda Enable for this session. Aí o mod carrega no fim de cada resposta e você testa na hora.</p>
+<p>Mod criado assim fica numa pasta temporária daquela sessão. Pra guardar, copie a pasta pra um lugar seu e abra com claude --plugin-dir &lt;pasta&gt;, ou use a lojinha local do roteiro.</p>
+<h2>07 · 7. Confira se um mod é seguro</h2>
+<p>Antes de instalar qualquer mod de outra pessoa</p>
+<p>Baixe a pasta do mod e rode o comando abaixo no terminal. Ele não roda o mod: só lê o código e lista o que ele faz.</p>
+<div class="lbl2">Cole no terminal</div>
+<div class="code">claude plugin validate ./pasta-do-mod</div>
+<p>A linha hooks: diz o que o mod vigia. tool.call quer dizer que ele vê (e pode mudar) cada ação do Claude; prompt.submit, cada mensagem que você manda.</p>
+<p>A linha calls: diz o que ele usa: $.fs mexe em arquivos, $.http.fetch usa a internet, $.process abre programas, $.env.get lê variáveis (onde costumam ficar senhas e chaves) e $.model.complete gasta o seu plano de IA.</p>
+<p>Se não entender alguma linha, cole o resultado no Claude e peça: me explica em palavras simples o que esse mod pode fazer no meu computador.</p>
+<p>Bônus: comandos que você vai usar
+/plugin</p>
+<p>Mostra os mods ativos e deixa ligar, desligar e remover cada um.</p>
+<p>/reload-plugins</p>
+<p>Carrega na conversa aberta um mod novo ou alterado.</p>
+<p>claude plugin validate &lt;pasta&gt;</p>
+<p>Lista o que o mod vigia e o que ele usa, sem rodar nada.</p>
+<p>claude plugin test</p>
+<p>Roda os testes do mod sem abrir sessão, sem login e sem internet.</p>
+<p>claude --plugin-dir &lt;pasta&gt;</p>
+<p>Abre o Claude Code com um mod só naquela sessão, sem instalar.</p>
+<p>Links
+Repositório rai-claude-mods
+GitHub (grátis)
+Roteiro original (BUILD-ROADMAP)
+GitHub, em inglês
+Mods de exemplo da Anthropic
+GitHub da Anthropic
+O que é um mod
+Documentação do Claude Code
+Criar um mod
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece instalando o Simple Mode e o Usage Tally: não mexem em arquivo nenhum e já deixam o Claude Code mais fácil de acompanhar. Quando for criar o seu, comece pequeno, com uma coisa só na tela, e peça sempre o claude plugin validate antes de instalar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d60/guia.pdf">https://guias.avoraai.io/d60/guia.pdf</a></td><td>Caminho padrão /d60/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d60</td><td><a href="https://guias.avoraai.io/d60/obrigado">https://guias.avoraai.io/d60/obrigado</a></td></tr><tr><td>Repositório rai-claude-mods GitHub (grátis)</td><td><a href="https://github.com/Ankitrai97/rai-claude-mods">https://github.com/Ankitrai97/rai-claude-mods</a></td></tr><tr><td>Roteiro original (BUILD-ROADMAP) GitHub, em inglês</td><td><a href="https://github.com/Ankitrai97/rai-claude-mods/blob/main/BUILD-ROADMAP.md">https://github.com/Ankitrai97/rai-claude-mods/blob/main/BUILD-ROADMAP.md</a></td></tr><tr><td>Mods de exemplo da Anthropic GitHub da Anthropic</td><td><a href="https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods">https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods</a></td></tr><tr><td>O que é um mod Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/plugins/mods/overview">https://code.claude.com/docs/en/plugins/mods/overview</a></td></tr><tr><td>Criar um mod Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/plugins/mods/create">https://code.claude.com/docs/en/plugins/mods/create</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De9b9TfFdiZ/">instagram.com/p/De9b9TfFdiZ</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: criar-mods-claude.</footer></div></body></html>

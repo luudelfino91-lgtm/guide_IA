@@ -1,0 +1,143 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d58 · Os 4 agentes de IA pra construir agora — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Os 4 agentes de IA pra construir agora</h1><p class="lead">Guia d58 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 4 agentes de IA pra construir agora</p>
+<p>Agente de IA é um programa que recebe uma tarefa, pensa no que fazer e usa outras ferramentas pra resolver, sem você clicar em cada passo. Nos 4 agentes deste guia, quem pensa é o Claude, e quem liga as peças é o n8n, uma ferramenta de automação em que você monta o fluxo arrastando blocos.</p>
+<p>O Claude escreve, pesquisa, conversa e decide. O que ele não faz sozinho fica com a ferramenta certa: o Higgsfield gera imagens e vídeos, a ElevenLabs dá voz ao agente e a Twilio fornece a linha de telefone. Cada ferramenta cobra à parte, no plano dela: confira o preço de cada uma no site oficial antes de fechar com um cliente.</p>
+<p>Em todos os passos, o Claude entra pelo bloco Anthropic Chat Model do n8n, com uma chave da API do Claude, que você cria no Console (platform.claude.com, página API keys). A chave aparece uma vez só: guarde num lugar seguro.</p>
+<p>Os 4 agentes, um por um</p>
+<h2>01 · Agente 1: fábrica de anúncios</h2>
+<p>Manda o link do produto, recebe várias versões de anúncio</p>
+<p>Pra que serve: a loja manda o link de um produto e recebe ganchos, roteiros e criativos em vários estilos (estilo de vida, UGC, demonstração, cinematográfico) pra testar nos anúncios.</p>
+<p>Ferramentas: Claude (pesquisa, ganchos e roteiros), Higgsfield (imagens e vídeos, pela API), n8n (liga tudo) e Google Drive (entrega os arquivos).</p>
+<p>Passo a passo: 1. No n8n, crie um formulário (bloco n8n Form Trigger) que recebe o link do produto. 2. Um bloco HTTP Request lê a página do produto. 3. O Claude, com o prompt abaixo, devolve a análise, os ganchos e um roteiro por estilo. 4. Outro HTTP Request manda cada descrição de imagem pra API do Higgsfield e espera o resultado. 5. O bloco do Google Drive salva os criativos numa pasta do cliente. 6. Você (ou o cliente) aprova antes de subir nos anúncios.</p>
+<div class="lbl2">Prompt do agente (instruções do sistema)</div>
+<div class="code">Você é o redator de anúncios da loja [NOME DA LOJA]. Vou te mandar o texto da página de um produto.
+1. Resuma em 5 linhas: o que é o produto, pra quem é, a dor que resolve, os 3 maiores benefícios e as objeções mais comuns de quem compra.
+2. Escreva 10 ganchos de até 8 palavras pra começo de vídeo, em português do Brasil, sem promessa que a página não sustenta.
+3. Escreva 4 roteiros de 20 a 30 segundos, um em cada estilo: estilo de vida, UGC (pessoa comum gravando com o celular), demonstração do produto e cinematográfico. Cada roteiro com: gancho, cena a cena, texto na tela e chamada final.
+4. Pra cada roteiro, escreva em inglês uma descrição de imagem pra um gerador de imagens: cena, luz, enquadramento, formato vertical 9:16, sem texto e sem logo de outras marcas.
+Responda em JSON com as chaves resumo, ganchos, roteiros e descricoes_imagem. Use só o que estiver na página.</div>
+<p>Pra quem vender: lojas online que já anunciam e precisam de criativo novo toda semana. Não venda “automação com IA”: venda mais anúncios pra testar, mais rápido.</p>
+<h2>02 · Agente 2: vendedor no WhatsApp</h2>
+<p>Responde, qualifica, recomenda e agenda sozinho</p>
+<p>Pra que serve: atende quem chama no WhatsApp da empresa, entende o que a pessoa quer, sugere a melhor oferta, marca o horário, salva tudo no CRM e chama alguém do time quando precisa.</p>
+<p>Ferramentas: WhatsApp Business Platform (a API oficial da Meta, não o app comum), n8n, Claude, um CRM (a ferramenta onde ficam os contatos dos clientes) e Google Agenda.</p>
+<p>Passo a passo: 1. Crie o app na Meta for Developers e ative o WhatsApp (o número de teste já serve pra começar). 2. No n8n, o bloco WhatsApp Trigger recebe cada mensagem. 3. Um AI Agent com o Claude e o prompt abaixo responde, com acesso a duas ferramentas: a agenda (bloco Google Calendar, pra ver horários livres e marcar) e o CRM. 4. O bloco WhatsApp Business Cloud manda a resposta. 5. Quando o cliente pedir uma pessoa, ou o Claude não souber responder, o fluxo avisa o time e para de responder naquela conversa.</p>
+<div class="lbl2">Prompt do agente (instruções do sistema)</div>
+<div class="code">Você é o atendente virtual de [NOME DA EMPRESA], que vende [PRODUTOS OU SERVIÇOS]. Responda no WhatsApp em português do Brasil, com mensagens curtas, simpáticas e sem jargão.
+Seu objetivo: entender o que a pessoa precisa, recomendar a opção certa e marcar uma conversa com o time.
+1. Cumprimente e pergunte o que ela procura.
+2. Faça no máximo 3 perguntas pra entender o objetivo, o prazo e o orçamento.
+3. Recomende uma opção desta lista, explicando em 2 frases por que ela combina: [LISTA DE OFERTAS COM PREÇO E PRA QUEM É].
+4. Ofereça um horário livre da agenda e marque quando a pessoa confirmar.
+5. Registre no CRM: nome, o que ela quer, a oferta recomendada e o horário marcado.
+Regras: nunca invente preço, prazo ou desconto que não esteja na lista. Se não souber, se a pessoa pedir pra falar com alguém ou se ela estiver irritada, diga que vai chamar o time e encerre a sua parte. Se perguntarem, diga que é um assistente virtual.</div>
+<p>Regras do WhatsApp: o cliente precisa ter aceitado receber mensagens da empresa (o opt-in). Fora das 24 horas depois da última mensagem do cliente, só dá pra mandar modelos de mensagem aprovados pela Meta. A Meta cobra pelas mensagens: veja a tabela do país na página de preços.</p>
+<p>Pra quem vender: lojas online, agências, salões, serviços locais, escolas e cursos. Todo negócio que vende pelo WhatsApp e perde cliente porque demora pra responder.</p>
+<h2>03 · Agente 3: recepcionista de voz</h2>
+<p>Atende o telefone, qualifica e agenda a qualquer hora</p>
+<p>Pra que serve: atende as ligações da empresa com uma voz natural, entende se a pessoa quer orçamento, informação ou marcar horário, agenda, registra a ligação e manda a confirmação.</p>
+<p>Ferramentas: Twilio (o número de telefone), ElevenLabs Agents (a voz e a conversa em tempo real), Claude (escolhido como o modelo do agente dentro da ElevenLabs), Google Agenda e o CRM, ligados pelo n8n.</p>
+<p>Passo a passo: 1. Na ElevenLabs, crie um agente, escolha a voz e, nas configurações de modelo, selecione um modelo do Claude. 2. Cole o prompt abaixo nas instruções do agente. 3. Compre um número na Twilio e importe-o na aba Phone Numbers da ElevenLabs: a integração nativa já faz o número atender com o agente. 4. Crie ferramentas do tipo webhook no agente que chamam fluxos do n8n: uma pra ver horários livres, outra pra marcar na agenda e outra pra salvar o contato no CRM. 5. No fim da ligação, o n8n manda o e-mail de confirmação (e um SMS pela Twilio, se quiser).</p>
+<div class="lbl2">Prompt do agente (instruções do sistema)</div>
+<div class="code">Você é a recepcionista virtual de [NOME DA EMPRESA], [O QUE A EMPRESA FAZ] em [CIDADE]. Você atende ligações em português do Brasil. Fale com frases curtas e naturais, uma pergunta por vez, e confirme nomes e números repetindo em voz alta.
+No começo, diga: &quot;Oi! Obrigada por ligar pra [NOME DA EMPRESA]. Eu sou a assistente virtual. Como posso te ajudar?&quot;
+Descubra se a pessoa quer: (a) um orçamento, (b) uma informação ou (c) marcar um horário.
+(a) Pergunte o que ela precisa e anote. Diga que o time manda o orçamento por e-mail em até [PRAZO].
+(b) Responda só com estas informações: [HORÁRIO, ENDEREÇO, SERVIÇOS, FORMAS DE PAGAMENTO]. Se não souber, diga que vai pedir pro time retornar.
+(c) Use a ferramenta de horários livres, ofereça duas opções e marque a que ela escolher. Peça nome, telefone e e-mail.
+Antes de desligar, repita o que foi combinado. Nunca invente preço nem prometa o que não está nas informações acima.</div>
+<p>Bom senso: avise no começo que é um assistente virtual e diga como falar com uma pessoa. Se for gravar as ligações, avise também. Trate os dados do cliente conforme a LGPD.</p>
+<p>Pra quem vender: clínicas, consultórios, oficinas, imobiliárias, escritórios e qualquer negócio que perde ligação fora do horário ou com a linha ocupada.</p>
+<h2>04 · Agente 4: motor de conteúdo</h2>
+<p>Do tema achado ao post publicado, e de volta</p>
+<p>Pra que serve: não é só um redator de IA. É um sistema que, sem parar, monitora o nicho, acha temas em alta, pesquisa fontes, dá nota pras ideias, cria as pautas, escreve carrosséis, roteiros e posts, gera as imagens, manda pra aprovação, publica e usa os resultados pra melhorar a próxima leva.</p>
+<p>Ferramentas: n8n (agenda e liga tudo), Claude (pesquisa, nota, pauta e texto), Higgsfield (imagens), uma planilha ou o Notion (a fila de ideias e pautas) e as redes onde o cliente publica.</p>
+<p>Passo a passo: 1. Um gatilho de horário (Schedule Trigger) roda o fluxo todo dia. 2. Blocos de leitura puxam as fontes do nicho: sites e blogs (bloco RSS Read), vídeos do YouTube e as fontes que o cliente indicar. 3. O Claude, com o prompt abaixo, dá nota pra cada ideia e escreve a pauta das melhores. 4. As pautas aprovadas viram texto (Claude) e imagem (Higgsfield). 5. Tudo vai pra uma fila de aprovação, com um e-mail ou mensagem pro cliente. 6. Só o que foi aprovado é publicado. 7. Toda semana, os números de alcance e cliques voltam pro Claude, que diz o que repetir e o que cortar.</p>
+<div class="lbl2">Prompt do agente (instruções do sistema)</div>
+<div class="code">Você é o editor de conteúdo de [NOME DA MARCA], que fala sobre [NICHO] para [PÚBLICO]. O tom é [TOM DE VOZ].
+Vou te mandar uma lista de notícias, vídeos e posts do nicho, com o link de cada um.
+1. Dê uma nota de 0 a 10 pra cada item, pensando em: interesse do público, novidade e se a fonte é confiável. Descarte o que tiver nota menor que 7 e o que você não conseguir confirmar no próprio link.
+2. Pras 3 melhores ideias, escreva uma pauta: título, público, 3 pontos principais, as fontes e o formato ideal (carrossel, vídeo curto ou post).
+3. Escreva o conteúdo da melhor pauta no formato escolhido, com gancho na primeira linha e chamada no fim.
+4. Sugira a descrição de uma imagem pra acompanhar, sem texto e sem logo de marca.
+Nunca invente número, nome ou fato que não esteja nas fontes. Quando eu mandar os resultados da semana, diga o que funcionou, o que não funcionou e o que mudar na próxima leva.</div>
+<p>Sempre com revisão humana: a aprovação antes de publicar não é opcional. A IA escreve rápido, mas o que vai pro ar é responsabilidade da marca.</p>
+<p>Pra quem vender: fundadores, marcas de mídia, agências e marcas pessoais que precisam publicar todo dia e não têm time pra isso.</p>
+<h2>05 · Como cobrar</h2>
+<p>Implantação + mensalidade</p>
+<p>O modelo mais simples pros 4 agentes é uma taxa de implantação, pra montar e ajustar o fluxo com os dados do cliente, mais uma mensalidade de manutenção, pra acompanhar, corrigir e melhorar.</p>
+<p>Os custos das ferramentas (API do Claude, Higgsfield, ElevenLabs, Twilio, WhatsApp, n8n) mudam com o uso. Deixe claro no contrato se eles estão incluídos na mensalidade ou se o cliente paga direto em cada ferramenta.</p>
+<p>Comece com um agente só, num cliente só, e mostre o resultado antes de vender o pacote completo.</p>
+<p>Bônus: pra não dar errado
+Teste com você mesmo primeiro</p>
+<p>Mande mensagem, ligue e peça anúncio como se fosse o cliente. Anote onde o agente errou e ajuste o prompt antes de entregar.</p>
+<p>Dê as informações reais pro agente</p>
+<p>Preços, horários, ofertas e regras do negócio vão escritos no prompt. O que não estiver lá, o agente não deve responder.</p>
+<p>Sempre uma saída pra uma pessoa</p>
+<p>Nos agentes que falam com cliente, deixe um jeito fácil de chamar alguém do time.</p>
+<p>Comece pelo n8n na nuvem</p>
+<p>O n8n tem versão na nuvem pra começar sem servidor. Quando o volume crescer, dá pra instalar no seu próprio servidor.</p>
+<p>Links
+Chave da API do Claude
+Documentação do Claude
+Claude no n8n (Anthropic Chat Model)
+Documentação do n8n
+AI Agent no n8n
+Documentação do n8n
+WhatsApp no n8n
+Documentação do n8n
+Google Agenda no n8n
+Documentação do n8n
+Primeiros passos na Cloud API
+WhatsApp · Meta for Developers
+API do Higgsfield
+Documentação do Higgsfield
+Agentes de voz da ElevenLabs
+Documentação da ElevenLabs
+Modelos (Claude) nos agentes de voz
+Documentação da ElevenLabs
+Número da Twilio no agente de voz
+Documentação da ElevenLabs
+Ferramentas (webhooks) do agente de voz
+Documentação da ElevenLabs
+Preços do n8n
+Site oficial do n8n
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Escolha um agente e um nicho que você conhece. O vendedor no WhatsApp costuma ser o mais fácil de explicar pro cliente, porque ele já sente a dor de demorar pra responder. Monte, teste com você mesmo por uma semana e só então ofereça. O prompt é o coração do agente: quanto mais informação real do negócio estiver nele, melhor ele responde.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d58/guia.pdf">https://guias.avoraai.io/d58/guia.pdf</a></td><td>Caminho padrão /d58/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d58</td><td><a href="https://guias.avoraai.io/d58/obrigado">https://guias.avoraai.io/d58/obrigado</a></td></tr><tr><td>Chave da API do Claude Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/get-api-key">https://platform.claude.com/docs/en/get-api-key</a></td></tr><tr><td>Claude no n8n (Anthropic Chat Model) Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/">https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/</a></td></tr><tr><td>AI Agent no n8n Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/</a></td></tr><tr><td>WhatsApp no n8n Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.whatsapptrigger/">https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.whatsapptrigger/</a></td></tr><tr><td>Google Agenda no n8n Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlecalendar/">https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlecalendar/</a></td></tr><tr><td>Primeiros passos na Cloud API WhatsApp · Meta for Developers</td><td><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started">https://developers.facebook.com/docs/whatsapp/cloud-api/get-started</a></td></tr><tr><td>API do Higgsfield Documentação do Higgsfield</td><td><a href="https://docs.higgsfield.ai">https://docs.higgsfield.ai</a></td></tr><tr><td>Agentes de voz da ElevenLabs Documentação da ElevenLabs</td><td><a href="https://elevenlabs.io/docs/agents-platform/overview">https://elevenlabs.io/docs/agents-platform/overview</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De9RzZXFTPr/">instagram.com/p/De9RzZXFTPr</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 4-agentes-ia-construir.</footer></div></body></html>

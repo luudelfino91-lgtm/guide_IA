@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d87 · O seu próprio Jarvis, com o Claude por trás — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O seu próprio Jarvis, com o Claude por trás</h1><p class="lead">Guia d87 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O seu próprio Jarvis, com o Claude por trás</p>
+<p>O J.A.R.V.I.S. é um projeto de código aberto (licença MIT, de graça) que abre no navegador uma tela no estilo do assistente do Homem de Ferro. Você fala com ele, ele responde em voz alta e faz a tarefa. Quem pensa é o Claude Code, rodando no seu computador com a sua conta do Claude: não precisa de chave nem de conta nova, o uso sai da assinatura que você já tem.</p>
+<p>Tudo aqui foi conferido na página oficial do projeto e na documentação da ElevenLabs em 27 de outubro de 2026. Os links estão no fim.</p>
+<p>O passo a passo</p>
+<h2>01 · Instalar o que ele precisa antes</h2>
+<p>Três coisas, duas delas grátis</p>
+<p>Claude Code, instalado e logado. É o cérebro do Jarvis e a única conta que você precisa. Instale pelo site oficial (link no fim), abra uma vez e faça o login.</p>
+<p>Node.js 20 ou mais novo. É grátis, um instalador só, em nodejs.org.</p>
+<p>Google Chrome ou Microsoft Edge, numa janela normal. A prévia que abre dentro de editores e do próprio Claude Code bloqueia o microfone: a tela abre bonita, mas ele nunca te ouve.</p>
+<h2>02 · Pedir pro Claude Code instalar o Jarvis</h2>
+<p>Cole o link e o pedido</p>
+<p>Abra o Claude Code numa pasta onde você guarda projetos e mande o pedido abaixo. Ele baixa o projeto, instala e confere se falta alguma coisa.</p>
+<div class="lbl2">Pedido · instalar o Jarvis</div>
+<div class="code">Instala neste computador o projeto https://github.com/adewaskar/jarvis.
+Baixa ele numa pasta chamada jarvis, roda a instalação e o npm run setup, e me explica em português qualquer coisa que estiver faltando.
+No fim, liga o Jarvis com o npm start e me diz o endereço pra eu abrir no Chrome.</div>
+<p>Se preferir fazer na mão: dentro da pasta do projeto, npm install e depois npm start.</p>
+<h2>03 · Abrir e ligar</h2>
+<p>Iniciar e liberar o microfone</p>
+<p>Abra no Chrome o endereço que ele te der (normalmente http://localhost:5173), clique em INITIALISE e libere o microfone quando o navegador perguntar.</p>
+<p>A palavra pra acordar ele é &quot;Hey Jarvis&quot;. Se ele não acordar, segure a barra de espaço pra falar sem a palavra. A tecla D abre um painel que mostra se ele está te ouvindo e se está saindo som.</p>
+<p>Sem a ElevenLabs ele já funciona, com a voz do próprio navegador, mas só ouve em inglês e fala como um mordomo britânico. O próximo passo resolve isso.</p>
+<h2>04 · Criar a chave grátis da ElevenLabs</h2>
+<p>É ela que dá a voz bonita</p>
+<p>Crie a conta em elevenlabs.io. O plano Free custa US$ 0 e vem com 10 mil créditos por mês; pelo próprio projeto, isso basta pra testar.</p>
+<p>Pegue a chave em elevenlabs.io/app/settings/api-keys. Trate a chave como uma senha: não cole em grupo, em print nem no chat.</p>
+<p>Escolha a voz do seu Jarvis na biblioteca de vozes e adicione em My Voices. Lá, nos três pontinhos da voz, clique em Copy voice ID e guarde esse código.</p>
+<div class="lbl2">Pedido · ligar a ElevenLabs e a voz</div>
+<div class="code">Quero usar a ElevenLabs no Jarvis desta pasta.
+Cria um jeito de o npm start carregar a minha chave da ElevenLabs (variável ELEVENLABS_API_KEY) de um arquivo que não vai pro GitHub, e me diz em qual arquivo eu colo a chave. Não me peça pra colar a chave aqui no chat.
+Configura também a voz de ID [cole aqui o ID da voz] (variável JARVIS_VOICE_ID).
+Depois liga o Jarvis de novo e me diz como eu confiro se a voz da ElevenLabs está funcionando.</div>
+<p>Com a chave funcionando, ele passa a ouvir com a transcrição da ElevenLabs e a falar com a voz que você escolheu.</p>
+<h2>05 · Deixar o Jarvis em português</h2>
+<p>Um pedido pro Claude</p>
+<p>O projeto vem todo em inglês. O Claude Code consegue mudar isso no código, mas esse pedido não foi testado por nós: teste com calma e, se algo não sair em português, mostre pro Claude o que aconteceu e peça pra ele ajustar.</p>
+<div class="lbl2">Pedido · Jarvis em português</div>
+<div class="code">Deixa o Jarvis desta pasta em português do Brasil.
+Ele precisa me ouvir em português (hoje o reconhecimento de voz do navegador está em inglês, en-GB, no src/lib/voice.ts), responder sempre em português e falar com a voz da ElevenLabs que eu configurei.
+Ajusta também as instruções de personalidade dele (o SYSTEM_PROMPT do bridge/server.mjs) pra ele ser um assistente que fala português do Brasil.
+Me mostra em poucas linhas o que você mudou e liga ele de novo pra eu testar.
+06
+Três pedidos pra testar</div>
+<p>Fale em voz alta, um por vez</p>
+<p>O Jarvis usa as ferramentas que você já ligou no Claude Code (as que ficam no arquivo ~/.claude.json): busca na internet, criação de imagem, e-mail. Os conectores ligados pela sua conta no site do Claude não aparecem pra ele. Se uma ferramenta não estiver ligada, ele avisa que não consegue.</p>
+<div class="lbl2">Pedidos de exemplo · em voz alta</div>
+<div class="code">1) Pesquisa
+Hey Jarvis, o que aconteceu em IA essa semana? Me resume em três pontos.</div>
+<p>2) Imagem
+Hey Jarvis, cria uma imagem de uma mesa de escritório futurista, com luz azul, estilo filme de ficção científica.</p>
+<p>3) E-mail
+Hey Jarvis, lê os meus e-mails de hoje e me fala só os três mais importantes.
+Bônus: o modo de ações e outros cuidados
+Ele começa só olhando</p>
+<p>Por segurança, o Jarvis pesquisa, lê e cria imagem, mas não manda mensagem, não toca na tela do celular e não apaga nada. Pra liberar, ele precisa ser ligado com npm run bridge:writes. Pense bem antes: um &quot;limpa a minha pasta de downloads&quot; vira de verdade.</p>
+<p>Celular é Android</p>
+<p>Mexer no celular depende de uma ferramenta de Android ligada no Claude Code e do modo de ações. Não funciona com iPhone.</p>
+<p>A música de abertura</p>
+<p>O som de abertura que vem no projeto não é liberado pra uso comercial. Se for gravar vídeo ou vender algo com o Jarvis, tire ou troque esse som.</p>
+<p>Links e recursos
+Projeto J.A.R.V.I.S.
+Página oficial no GitHub (em inglês)
+Claude Code
+Instalação oficial
+Node.js
+Instalador grátis
+Chave da ElevenLabs
+Criar a chave da API
+Preços da ElevenLabs
+O plano Free
+ID da voz
+Como copiar o ID (em inglês)
+Reel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Faça funcionar primeiro em inglês, do jeito que ele vem, e só depois peça o português. Assim, se algo quebrar, você sabe exatamente qual mudança causou.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d87/guia.pdf">https://guias.avoraai.io/d87/guia.pdf</a></td><td>Caminho padrão /d87/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d87</td><td><a href="https://guias.avoraai.io/d87/obrigado">https://guias.avoraai.io/d87/obrigado</a></td></tr><tr><td>Projeto J.A.R.V.I.S. Página oficial no GitHub (em inglês)</td><td><a href="https://github.com/adewaskar/jarvis">https://github.com/adewaskar/jarvis</a></td></tr><tr><td>Claude Code Instalação oficial</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>Node.js Instalador grátis</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Chave da ElevenLabs Criar a chave da API</td><td><a href="https://elevenlabs.io/app/settings/api-keys">https://elevenlabs.io/app/settings/api-keys</a></td></tr><tr><td>Preços da ElevenLabs O plano Free</td><td><a href="https://elevenlabs.io/pricing">https://elevenlabs.io/pricing</a></td></tr><tr><td>ID da voz Como copiar o ID (em inglês)</td><td><a href="https://elevenlabs.io/docs/help-center/technical/how-do-i-find-the-voice-id-of-my-voices-via-the-website-and-api">https://elevenlabs.io/docs/help-center/technical/how-do-i-find-the-voice-id-of-my-voices-via-the-website-and-api</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/De_oPTDkcAG/">instagram.com/reel/De_oPTDkcAG</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: jarvis-claude.</footer></div></body></html>
