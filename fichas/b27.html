@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b27 · O kit pra montar o seu clone de IA com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O kit pra montar o seu clone de IA com o Claude</h1><p class="lead">Guia b27 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O kit pra montar o seu clone de IA com o Claude</p>
+<p>O seu clone é o Claude preparado com os seus exemplos, a sua voz e as suas regras de decisão, ligado aos apps que você já usa. Ele rascunha as respostas de e-mail e de Slack, prepara as reuniões e escreve posts pro LinkedIn do seu jeito. Quem aprova é você: por padrão, o Claude pede a sua aprovação antes de enviar, responder ou encaminhar um e-mail.</p>
+<p>O que funciona em cada plano (conferido na central de ajuda do Claude): Projetos, memória, skills e os conectores do Gmail, do Google Agenda, do Google Drive e do Slack funcionam em todos os planos, inclusive no grátis, que tem até 5 Projetos e 1 conector personalizado. O artefato que lê os seus apps e guarda dados, e as tarefas agendadas, pedem um plano pago (Pro, Max, Team ou Enterprise). O conector do Typefully pede o Pro ou o Max, segundo o próprio Typefully.</p>
+<p>Os menus estão escritos como aparecem no Claude em português, por exemplo Personalizar › Conectores. Com o Claude em inglês, procure Customize › Connectors. Os arquivos do clone ficam com o nome em inglês (voice.md, rules.md…) porque a skill post-writer procura o voice.md por esse nome. Tudo foi conferido em 19 de outubro de 2026.</p>
+<p>O kit, passo a passo</p>
+<h2>01 · Crie o Projeto Meu Clone</h2>
+<p>A casa do seu clone · claude.ai/projects</p>
+<p>Entre em claude.ai/projects, clique em + Novo Projeto e dê o nome Meu Clone. Na página do Projeto, clique em Definir instruções do projeto, cole o texto abaixo e salve. Tudo o que você subir nos arquivos do Projeto vale pra todas as conversas dentro dele, e cada Projeto tem a própria memória.</p>
+<p>Antes de seguir, abra Configurações › Capacidades e deixe ligada a execução de código e criação de arquivos (Code execution and file creation). As skills e os artefatos precisam dela.</p>
+<div class="lbl2">Instruções do Projeto</div>
+<div class="code">Você é o meu clone: um assistente que escreve e decide como eu, a partir dos arquivos deste Projeto.</div>
+<p>Antes de qualquer tarefa, leia:
+- voice.md: como eu escrevo (e-mail, chat e post)
+- context.md: quem eu atendo, o que ofereço, preços aprovados e prioridades
+- rules.md: o que eu aceito, recuso ou quero revisar, meus horários e limites
+- brand.md: meu público, meus temas, minhas opiniões e o que posso mostrar em público</p>
+<p>Regras de trabalho:
+1. Escreva sempre na minha voz, seguindo o voice.md.
+2. Nunca envie, agende, marque, publique ou apague nada sem a minha aprovação na conversa. Entregue rascunhos.
+3. Use só fatos que estão nos arquivos, na conversa ou nos apps conectados. Se faltar um fato (preço, prazo, data), pergunte ou deixe [a preencher].
+4. Aponte todo compromisso antes de eu aprovar: prazo, preço, desconto, reunião, promessa.
+5. Siga o rules.md. O que estiver em &quot;quero revisar&quot; volta pra mim com a sua sugestão e o motivo.
+6. Separe o que é regra confirmada do que é palpite seu.
+7. Quando eu corrigir um texto, proponha a correção como regra nova pro voice.md ou pro rules.md, pra eu aprovar.</p>
+<p>Formato das respostas:
+- Primeiro, o que precisa de mim (decisões e aprovações).
+- Depois, os rascunhos prontos, cada um com o link da fonte.
+- Por último, o que você não conseguiu fazer e por quê.</p>
+<h2>02 · Conecte os seus apps</h2>
+<p>Personalizar › Conectores</p>
+<p>No Claude, abra Personalizar › Conectores, clique no + e conecte, um por um, os apps que você usa. Cada um abre a tela de login do próprio app, onde você autoriza o acesso:</p>
+<p>Gmail, Google Calendar (o Google Agenda) e Google Drive: em todos os planos. O Gmail lê, rascunha e envia, e o Claude pede a sua aprovação antes de cada envio. A Agenda mostra, cria e muda eventos e acha horários livres. O Drive busca e lê os seus documentos.</p>
+<p>Slack: o conector oficial, feito pelo próprio Slack, lê e busca mensagens e canais e manda mensagens.</p>
+<p>Microsoft 365 (Outlook, Teams, OneDrive e SharePoint): só com conta de trabalho da Microsoft. Conta pessoal (@outlook.com, @hotmail.com) não conecta, e o administrador da empresa precisa liberar antes.</p>
+<p>Pra conferir se ficou tudo ligado, mande este pedido numa conversa nova:</p>
+<div class="lbl2">Teste dos conectores</div>
+<div class="code">Quais são as minhas próximas 3 reuniões e os 3 e-mails mais recentes que pedem resposta? Só me mostre, não responda nada.
+03
+Junte o kit inicial</div>
+<p>Os exemplos que ensinam o clone</p>
+<p>Suba nos arquivos do Projeto (botão +): 10 e-mails que você escreveu, 10 posts com a sua cara, a sua bio, os seus serviços e as prioridades de agora, exemplos do que você aceitou e recusou e os seus horários de trabalho e de reunião.</p>
+<p>Diga ao Claude quais exemplos são seus e tire o que ele não precisa saber: dados de clientes, senhas, números de documento. Pra pegar os e-mails enviados sem copiar um por um, use este pedido numa conversa do Projeto e depois suba o arquivo que ele criar:</p>
+<div class="lbl2">Pedido pra juntar os seus e-mails</div>
+<div class="code">Busque no meu Gmail os 20 últimos e-mails que eu mesmo escrevi e enviei, sem respostas automáticas nem encaminhamentos. Escolha os 10 que mais mostram o meu jeito de escrever, com assuntos diferentes. Crie um arquivo exemplos-email.md só com o texto deles, sem assinatura, e troque nomes de clientes e dados pessoais por [cliente], [valor] e [data].
+04
+Os seus posts do LinkedIn, pelo caminho oficial</div>
+<p>Sem robô: a cópia dos dados que o próprio LinkedIn manda</p>
+<p>O carrossel original usava um robô de coleta pra puxar os posts. Os termos do LinkedIn proíbem isso, então aqui vai o caminho oficial: no LinkedIn pelo computador, clique em Eu › Configurações e privacidade › Privacidade dos dados › Baixar seus dados, marque Compartilhamentos e clique em Solicitar arquivo.</p>
+<p>O LinkedIn manda o link por e-mail (pode levar até 48 horas) e o link vale por 72 horas. O arquivo dos Compartilhamentos traz todos os seus posts, com data, link, texto e visibilidade. Suba esse arquivo numa conversa do Projeto e mande:</p>
+<div class="lbl2">Pedido do histórico do LinkedIn</div>
+<div class="code">Este é o arquivo de Compartilhamentos que eu baixei do LinkedIn. Pegue os meus 50 posts mais recentes e monte uma tabela com data, link, texto, tema e ponto de vista. Separe o que eu escrevi do que eu só compartilhei de outras pessoas. Mapeie as histórias que se repetem e sugira ideias que valem desenvolver. No fim, crie o arquivo historico-linkedin.csv com essa tabela.</div>
+<p>Baixe o historico-linkedin.csv e suba nos arquivos do Projeto. É ele que o clone usa pra não repetir história e pra escrever no seu tom.</p>
+<h2>05 · voice.md: a sua voz</h2>
+<p>Como você abre, explica, discorda e se despede</p>
+<p>Com os exemplos no Projeto, mande o pedido abaixo. Ele já traz o modelo do arquivo, então o Claude devolve o voice.md pronto no formato certo. Revise o que vier marcado como [palpite], baixe o arquivo e suba nos arquivos do Projeto.</p>
+<div class="lbl2">Pedido + modelo do voice.md</div>
+<div class="code">Estude os meus textos de exemplo deste Projeto. Crie o voice.md com os meus padrões de frase, expressões favoritas, aberturas e despedidas. Separe o estilo de e-mail, de chat e de post público. Dê um exemplo real de cada padrão, tirado dos meus textos. Marque com [palpite] o que você deduziu sem certeza, pra eu revisar. Use esta estrutura:</div>
+<p># voice.md: como eu escrevo</p>
+<p>## O básico
+- Tom geral: [ex.: direto e próximo, sem formalidade]
+- O quanto eu sou direto: [ex.: vou ao ponto na primeira frase]
+- O quanto eu explico: [ex.: só o necessário, com um exemplo]
+- Tamanho das frases: [ex.: curtas, uma ideia por frase]</p>
+<p>## E-mail
+- Como eu abro: [ex.: &quot;Oi, Ana, tudo bem?&quot;]
+- Como eu fecho: [ex.: &quot;Abraço, Pedro&quot;]
+- Padrões, com um exemplo de cada: [...]</p>
+<p>## Chat (Slack, WhatsApp)
+- Como eu abro e fecho: [...]
+- Padrões, com exemplo: [...]</p>
+<p>## Post público (LinkedIn)
+- Como eu abro um post: [...]
+- Como eu fecho: [...]
+- Padrões, com exemplo: [...]</p>
+<p>## Como eu digo não
+- [exemplo real de uma recusa que eu escrevi]</p>
+<p>## Expressões que eu uso
+- [...]</p>
+<p>## Palavras que eu não usaria
+- [ex.: &quot;sinergia&quot;, &quot;alavancar&quot;]</p>
+<p>## Correções aprovadas
+- (aqui entram as regras novas que eu aprovar depois de cada teste)</p>
+<p>Teste numa resposta nova: peça um e-mail sobre um assunto real e compare com o que você escreveria. Corrija o que soar estranho e peça: salve essa correção como regra no voice.md.</p>
+<h2>06 · context.md, rules.md e brand.md: o que você decidiria</h2>
+<p>O seu trabalho, as suas regras e a sua marca</p>
+<p>Os três arquivos ensinam o clone a decidir como você: o context.md diz quem você atende, o que oferece, os preços aprovados e as prioridades; o rules.md diz o que você aceita, recusa ou quer revisar, os seus horários e os limites de reunião; o brand.md diz pra quem você escreve, os seus temas, as suas opiniões e as provas que pode mostrar em público.</p>
+<p>Antes de mandar o pedido, escreva na conversa umas decisões que você já tomou, como não dou desconto, me pergunte antes de prometer prazo e nunca transforme história de cliente em post público. Depois mande:</p>
+<div class="lbl2">Pedido + modelos dos 3 arquivos</div>
+<div class="code">Use as minhas decisões passadas pra rascunhar estes três arquivos. Separe regra confirmada de suposição. Me pergunte o que faltar antes de usar. Use só o que eu escrevi ou aprovei e deixe [a preencher] no que você não souber.</div>
+<p># context.md: o meu trabalho
+## Quem eu sou
+- Nome e o que eu faço: [...]
+## Quem eu atendo
+- Clientes ideais: [...]
+- Quem eu não atendo: [...]
+## O que eu ofereço
+- [serviço] · o que entrega: [...] · preço aprovado: [...] · prazo padrão: [...]
+## Prioridades de agora
+1. [...]
+2. [...]
+## Links que eu posso passar
+- [site, agenda, portfólio]</p>
+<p># rules.md: como eu decido
+## Eu aceito
+- [ex.: reunião de 30 minutos com cliente atual, nos meus horários]
+## Eu recuso
+- Não dê desconto.
+- Nunca transforme história de cliente em post público.
+- [...]
+## Quero revisar antes
+- Me pergunte antes de prometer prazo.
+- [ex.: qualquer valor acima de R$ ...]
+## Horários e limites
+- Horário de trabalho: [ex.: seg a sex, 9h às 18h, horário de Brasília]
+- Blocos de foco: [ex.: 9h às 11h, sem reunião]
+- Reuniões: [ex.: no máximo 3 por dia, 15 minutos de intervalo]
+## Regras confirmadas x suposições
+- Confirmadas: [...]
+- Suposições (me pergunte): [...]</p>
+<p># brand.md: a minha marca pessoal
+## Pra quem eu escrevo
+- [ex.: donos de pequenas empresas que querem usar IA no dia a dia]
+## Meus temas (3 a 5)
+1. [...]
+## O que eu defendo
+- [...]
+## Provas que posso mostrar em público
+- [resultados, números e histórias que eu autorizo publicar]
+## O que nunca vai pra post
+- [ex.: história de cliente sem autorização, valores de contrato]</p>
+<p>Responda as perguntas do Claude, revise, baixe os três arquivos e suba nos arquivos do Projeto.</p>
+<h2>07 · Dê skills prontas pra ele</h2>
+<p>Personalizar › Skills · todas grátis, no GitHub</p>
+<p>Skill é um pacote de instruções que ensina o Claude a fazer uma tarefa sempre do mesmo jeito. Estas quatro são de código aberto (licença MIT), estão em inglês e funcionam com textos em português:</p>
+<p>product-marketing (coreyhaines31/marketingskills): define o seu público, a sua oferta e o seu posicionamento. post-writer (charlie947/social-media-skills): escreve posts pro LinkedIn na sua voz. copywriting (coreyhaines31/marketingskills): afia ganchos, títulos e chamadas pra ação. Opcional: humanizer (blader/humanizer): tira a cara de texto de IA na revisão final.</p>
+<p>Como instalar: no GitHub, clique no botão verde Code › Download ZIP e abra o arquivo baixado. Ache a pasta da skill (por exemplo, skills/post-writer). O site do Claude aceita a descrição da skill com até 200 caracteres, e as destas skills são maiores. O jeito mais fácil: mande a pasta compactada (ou só o SKILL.md) numa conversa com o pedido abaixo, e o Claude devolve o .zip pronto.</p>
+<div class="lbl2">Pedido pra preparar cada skill</div>
+<div class="code">Prepara essa skill pra eu enviar no claude.ai: deixa no topo do SKILL.md só o name e a description, com a description em até 200 caracteres, sem mudar o resto do arquivo. Me devolve um .zip com a pasta da skill na raiz, com o mesmo nome do campo name.</div>
+<p>Com o .zip em mãos, vá em Personalizar › Skills, clique no +, depois em Criar skill, escolha a opção de enviar (Upload a skill) e mande o arquivo. A skill aparece na lista e dá pra ligar e desligar quando quiser.</p>
+<h2>08 · O about-me.md do post-writer</h2>
+<p>O segundo arquivo que a skill de posts lê</p>
+<p>O post-writer lê dois arquivos do Projeto: o voice.md, que você já tem, e o about-me.md. Crie o about-me.md com este pedido, revise, baixe e suba nos arquivos do Projeto:</p>
+<div class="lbl2">Pedido do about-me.md</div>
+<div class="code">Com base no context.md e no brand.md deste Projeto, crie o about-me.md que a skill post-writer usa: quem eu sou, o que eu faço, pra quem eu escrevo, os meus 3 a 5 temas e as histórias e provas que eu posso contar em público. Use só o que está nos arquivos e marque [a preencher] o que faltar.
+09
+Gmail: a sua caixa de entrada</div>
+<p>Recebe a conversa original, a resposta sugerida e as decisões pra você</p>
+<p>Numa conversa do Projeto, com o Gmail conectado:</p>
+<div class="lbl2">Pedido do Gmail</div>
+<div class="code">Leia as conversas de hoje que pedem resposta. Use a minha voz e as minhas regras pra rascunhar as respostas. Aponte fatos e compromissos que faltam. Mostre os rascunhos antes de enviar.
+10
+Slack: as suas mensagens</div>
+<p>Recebe as conversas pra responder e as respostas prontas pra revisar</p>
+<p>Troque [canal] e [hora] antes de mandar:</p>
+<div class="lbl2">Pedido do Slack</div>
+<div class="code">Leia as minhas menções em [canal] desde [hora]. Rascunhe respostas pros pedidos sem resposta no meu jeito de chat. Linke cada conversa e aponte os compromissos.
+11
+Google Agenda: as suas reuniões</div>
+<p>Recebe os horários livres e um convite pra você confirmar</p>
+<p>Troque a pessoa e o fuso dela:</p>
+<div class="lbl2">Pedido da Agenda</div>
+<div class="code">Ache três horários de 30 minutos na semana que vem pra uma reunião com [pessoa], que está no fuso [fuso]. Respeite o meu horário de trabalho, os blocos de foco e 15 minutos de intervalo. Mostre os dois fusos. Prepare o convite depois que eu escolher.
+12
+“Prepara o meu dia”</div>
+<p>As cinco tarefas do clone num pedido só</p>
+<p>Comece com essas cinco tarefas e acrescente outras quando elas funcionarem. Mande numa conversa do Projeto, com os apps conectados:</p>
+<div class="lbl2">Pedido do dia</div>
+<div class="code">Prepara o meu dia. Use os arquivos deste Projeto e os apps conectados:
+1. E-mails: ache as conversas de hoje que precisam de mim, leia cada uma inteira e rascunhe a resposta na minha voz. Aponte os fatos que faltam.
+2. Slack: ache as menções sem resposta desde ontem e rascunhe as respostas, com o link de cada conversa.
+3. Reuniões: liste as de hoje e de amanhã que precisam ser marcadas ou preparadas. Confira fusos, blocos de foco e intervalos.
+4. LinkedIn: com as minhas notas e o meu histórico de posts, sugira 2 rascunhos de post com as minhas ideias.
+5. Decisões: junte numa lista só tudo o que precisa da minha aprovação, com os compromissos marcados (prazo, preço, reunião).
+Não envie, não marque e não publique nada. Comece pela lista de decisões.
+13
+Posts pro LinkedIn</div>
+<p>Das suas notas pra três rascunhos</p>
+<p>Mande pro Claude as notas da semana, a transcrição de um áudio ou uma lição que você aprendeu, junto com este pedido. Depois, use o post-writer pra escrever e o copywriting pra afiar os ganchos e as chamadas.</p>
+<div class="lbl2">Pedido dos posts</div>
+<div class="code">Use o brand.md, o voice.md e o meu histórico de posts. Escreva três posts pro LinkedIn com estas notas, cada um com uma ideia diferente. Aponte histórias repetidas e afirmações que precisam de prova.</div>
+<p>[cole aqui as notas, a transcrição ou a lição]</p>
+<h2>14 · Agende com o Typefully</h2>
+<p>Pra publicar no LinkedIn com dia e hora · typefully.com</p>
+<p>O Claude não publica no LinkedIn sozinho. Quem publica é o Typefully, um agendador de posts com conector pro Claude. Crie a sua conta no typefully.com e conecte o seu LinkedIn lá. O Typefully tem planos próprios: confira os limites do seu plano no site dele.</p>
+<p>No Claude, abra Personalizar › Conectores, clique no + e escolha a opção de conector personalizado (Add custom connector). Dê o nome Typefully, cole o endereço abaixo, siga e entre na sua conta do Typefully quando ela abrir. Segundo o Typefully, o conector no Claude pede o plano Pro ou Max.</p>
+<div class="lbl2">Endereço do conector do Typefully</div>
+<div class="code">https://mcp.typefully.com/mcp</div>
+<p>Pra conferir, pergunte: quais contas estão conectadas no meu Typefully? Depois, com os posts prontos: Salve como rascunhos no Typefully, sem agendar. Revise no Typefully e, só então: Agende esses rascunhos aprovados pra [datas, horários e fuso]. O Typefully publica no horário marcado; confira a fila pra ter certeza.</p>
+<h2>15 · Painel do Clone: a tela inicial</h2>
+<p>Um artefato privado que mostra o que aconteceu de verdade</p>
+<p>Artefato é a página que o Claude cria na conversa. Nos planos pagos, ele pode ler os apps conectados e guardar dados no armazenamento pessoal, que só você vê, e todo artefato começa privado. As ações que pedem a sua aprovação a cada vez (enviar e-mail, marcar reunião, publicar) não rodam no artefato: o painel mostra o rascunho e o link, e você conclui no chat do Claude ou no app original.</p>
+<div class="lbl2">Pedido do Painel do Clone</div>
+<div class="code">Crie um artefato privado chamado Painel do Clone. Acompanhe respostas pra revisar, reuniões pra confirmar, posts escritos e agendados e tarefas esperando por mim. Inclua links das fontes, rascunhos editáveis, filtros por status e o horário da última checagem.</div>
+<p>Detalhes:
+- Use os apps conectados (Gmail, Google Agenda, Slack e Typefully) pra preencher o painel.
+- Cada item mostra o status: Rascunho → Revisado → Agendado / Enviado.
+- Guarde os dados no armazenamento pessoal, pra só eu ver.
+- Não envie, não marque e não publique nada pelo painel: mostre o rascunho e o link pra eu concluir no chat do Claude ou no app original.
+- Tenha um botão &quot;Checar agora&quot; que atualiza tudo e grava o horário da checagem.</p>
+<h2>16 · A tarefa de todo dia</h2>
+<p>O clone trabalha às 8h, mesmo com o computador desligado</p>
+<p>Tarefa agendada é um pedido que o Claude roda sozinho no horário que você escolher (nos planos pagos). Mande o pedido abaixo numa conversa: o Claude mostra o nome, o horário e as instruções da tarefa, e você confirma em Agendar. As tarefas ficam em Agendado, na barra lateral, onde dá pra pausar, editar ou rodar na hora.</p>
+<div class="lbl2">Pedido da tarefa agendada</div>
+<div class="code">Todo dia útil às 8h [fuso], use os arquivos do meu clone pra revisar e-mails, as conversas do Slack que eu escolher, as reuniões e a fila do Typefully. Prepare rascunhos, prioridades e decisões pra mim. Não envie, não marque e não publique nada.
+Bônus: o checklist de teste
+Teste a voz</div>
+<p>Peça a resposta de um e-mail antigo que você já respondeu e compare. Corrija o que soar estranho e salve a correção como regra no voice.md.</p>
+<p>Teste as regras</p>
+<p>Finja ser um cliente pedindo desconto ou um prazo apertado. O clone tem que recusar ou trazer a decisão pra você, como manda o rules.md.</p>
+<p>Teste os fatos</p>
+<p>Pergunte um preço que não está no context.md. O certo é ele perguntar ou deixar [a preencher], nunca inventar.</p>
+<p>Teste a aprovação</p>
+<p>Peça pra ele responder um e-mail de teste. O Claude tem que mostrar o rascunho e pedir a sua aprovação antes de enviar.</p>
+<p>Teste o painel</p>
+<p>Abra o Painel do Clone e confira se cada item tem o link da fonte, o status certo e o horário da última checagem.</p>
+<p>Uma semana só de rascunhos</p>
+<p>Na primeira semana, só aprove rascunhos. Quando a maioria sair sem correção, aumente o que o clone faz.</p>
+<p>Os links
+Criar e gerenciar Projetos
+Central de ajuda do Claude
+Conectores do Claude
+Central de ajuda do Claude
+Gmail, Google Agenda e Drive
+Central de ajuda do Claude
+Conector do Slack
+Diretório de conectores
+Conectar ao Microsoft 365
+Central de ajuda do Claude
+Usar skills no Claude
+Central de ajuda do Claude
+product-marketing e copywriting
+coreyhaines31/marketingskills
+post-writer
+charlie947/social-media-skills
+humanizer (opcional)
+blader/humanizer
+Baixar seus dados do LinkedIn
+Ajuda do LinkedIn
+Conector do Typefully
+Ajuda do Typefully
+Artefatos: apps conectados e armazenamento
+Central de ajuda do Claude
+Tarefas agendadas
+Central de ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não ligue tudo de uma vez. Comece pelo Projeto com o voice.md e teste uma semana só com e-mails. Quando as respostas saírem sem correção, ligue a Agenda, depois os posts, e só então a tarefa de todo dia. O clone fica bom com as suas correções: toda vez que você corrigir um texto, salve a correção como regra.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b27/guia.pdf">https://guias.avoraai.io/b27/guia.pdf</a></td><td>Caminho padrão /b27/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b27</td><td><a href="https://guias.avoraai.io/b27/obrigado">https://guias.avoraai.io/b27/obrigado</a></td></tr><tr><td>Criar e gerenciar Projetos Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/9519177-como-posso-criar-e-gerenciar-projetos">https://support.claude.com/pt/articles/9519177-como-posso-criar-e-gerenciar-projetos</a></td></tr><tr><td>Conectores do Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/11176164-use-connectors-to-extend-claude-s-capabilities">https://support.claude.com/pt/articles/11176164-use-connectors-to-extend-claude-s-capabilities</a></td></tr><tr><td>Gmail, Google Agenda e Drive Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/10166901-usar-conectores-do-google-workspace">https://support.claude.com/pt/articles/10166901-usar-conectores-do-google-workspace</a></td></tr><tr><td>Conector do Slack Diretório de conectores</td><td><a href="https://claude.com/connectors/slack">https://claude.com/connectors/slack</a></td></tr><tr><td>Conectar ao Microsoft 365 Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/15183774-conectar-ao-microsoft-365">https://support.claude.com/pt/articles/15183774-conectar-ao-microsoft-365</a></td></tr><tr><td>Usar skills no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/12512180-usar-skills-no-claude">https://support.claude.com/pt/articles/12512180-usar-skills-no-claude</a></td></tr><tr><td>product-marketing e copywriting coreyhaines31/marketingskills</td><td><a href="https://github.com/coreyhaines31/marketingskills">https://github.com/coreyhaines31/marketingskills</a></td></tr><tr><td>post-writer charlie947/social-media-skills</td><td><a href="https://github.com/charlie947/social-media-skills/tree/main/skills/post-writer">https://github.com/charlie947/social-media-skills/tree/main/skills/post-writer</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DeuINfjllOq/">instagram.com/p/DeuINfjllOq</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: clone-ia-claude.</footer></div></body></html>

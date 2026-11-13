@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b20 · O Kit da IA Local: um modelo aberto rodando no seu computador — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O Kit da IA Local: um modelo aberto rodando no seu computador</h1><p class="lead">Guia b20 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O Kit da IA Local: um modelo aberto rodando no seu computador</p>
+<p>O Colibri é um programa grátis e de código aberto (licença Apache 2.0) que roda modelos de IA enormes no computador que você já tem, sem placa de vídeo. Esses modelos são feitos de muitos “especialistas”, e cada pedaço de palavra que a IA escreve usa só uma parte deles. O Colibri deixa essa parte na memória e busca o resto no disco na hora em que a IA pede.</p>
+<p>Três palavras pra entender o resto. Parâmetros são os números que a IA aprendeu no treino: quanto mais, maior o modelo. RAM é a memória rápida do computador, e o disco é onde ficam os arquivos. Placa de vídeo (GPU) é a peça que acelera jogo e IA; no Colibri, ela é opcional. E a IA escreve em pedaços de palavra, que os programadores chamam de tokens.</p>
+<p>A verdade antes de começar: o modelo gigante do carrossel, o GLM-5.2, tem um download de 429 GB e pede pelo menos 16 GB de RAM. Num notebook com 25 GB de RAM, onde o projeto nasceu, ele escreve um pedaço de palavra a cada 10 a 20 segundos. Pra usar no dia a dia, comece por um modelo menor, que o próprio instalador recomenda. Tudo foi conferido no repositório e na documentação oficial em 20 de outubro de 2026.</p>
+<p>O kit, passo a passo</p>
+<h2>01 · Veja o que o seu computador aguenta</h2>
+<p>Antes de baixar qualquer coisa</p>
+<p>O mínimo é 8 GB de RAM (16 GB ou mais é melhor) e 22 GB livres no disco pro menor modelo, mais internet pra baixar. O instalador olha a sua máquina e recomenda o modelo mais capaz que cabe nela. Os principais, com os números do README de hoje (a velocidade é em pedaços de palavra por segundo, medida pelo projeto):</p>
+<p>Qwen3-Coder-30B, pra programar: download de 19 GB e de 8 a 18 GB de RAM. Roda direto da memória.</p>
+<p>Qwen3.6-35B, conversa com raciocínio: 23 GB e de 10 a 20 GB de RAM. Num computador de mesa, só no processador, fez 6 por segundo.</p>
+<p>DeepSeek V4 Flash (284 bilhões de parâmetros): 167 GB e de 16 a 32 GB de RAM. Perto de 1 por segundo só no processador.</p>
+<p>GLM-5.2 (744 bilhões, o do carrossel): 429 GB e de 16 a 24 GB de RAM. De 0,05 a 0,1 por segundo num notebook de 25 GB e 1,83 numa máquina com 128 GB de RAM.</p>
+<p>Abaixo do primeiro número de RAM o modelo não abre; a partir do segundo, ele roda como o projeto mediu. Os modelos grandes são lidos do disco aos pedaços, então o disco define a velocidade: um SSD rápido (NVMe) ajuda mais que tudo.</p>
+<h2>02 · Instale no Windows</h2>
+<p>Sem terminal: baixa, descompacta e dá dois cliques</p>
+<p>Abra a página do projeto, clique em Code e depois em Download ZIP. Descompacte o arquivo.</p>
+<p>Dê dois cliques no START-HERE.bat, dentro da pasta descompactada. Se faltar o Python, ele se oferece pra instalar.</p>
+<p>O instalador faz uma pergunta só, qual modelo, e o Enter aceita a recomendação. Depois ele prepara o programa pro seu computador, baixa o modelo e abre o painel no navegador. Se o download cair, rode de novo: ele continua de onde parou.</p>
+<div class="lbl2">A página pra baixar o ZIP</div>
+<div class="code">https://github.com/JustVugg/colibri
+03
+Instale no Mac</div>
+<p>Precisa do Homebrew (brew.sh)</p>
+<p>Abra o Terminal e cole os comandos abaixo, um por vez. O primeiro instala as ferramentas da Apple, o segundo instala o que o Colibri precisa pra se montar, e os outros baixam o projeto e começam a instalação.</p>
+<div class="lbl2">No Terminal, um comando por vez</div>
+<div class="code">xcode-select --install
+brew install libomp git python
+git clone https://github.com/JustVugg/colibri
+cd colibri
+./start-here.sh</div>
+<p>Responda a pergunta do modelo (o Enter aceita a recomendação) e espere o download. No fim, o painel abre no navegador.</p>
+<p>Quer ver todos os modelos comparados com a sua máquina, e por que algum não cabe? Rode ./start-here.sh --list dentro da pasta.</p>
+<h2>04 · Instale no Linux</h2>
+<p>Ubuntu e Debian (nas outras, os pacotes têm o mesmo nome ou parecido)</p>
+<p>Abra o terminal e cole os comandos, um por vez:</p>
+<div class="lbl2">No terminal, um comando por vez</div>
+<div class="code">sudo apt install git python3 build-essential
+git clone https://github.com/JustVugg/colibri
+cd colibri
+./start-here.sh</div>
+<p>No Windows com WSL, deixe o modelo no disco do Linux (o padrão, ~/colibri-models), nunca em /mnt/c: lá ele fica muitas vezes mais lento.</p>
+<h2>05 · Ou peça pro Claude Code instalar</h2>
+<p>O projeto tem um passo a passo feito pra assistentes de IA</p>
+<p>Se você usa o Claude Code (vem nos planos Pro, Max, Team e Enterprise do Claude; o plano grátis não tem), ele pode fazer tudo isso por você. O Colibri tem um arquivo de instruções feito pra assistentes de IA, o docs/AI_SETUP.md, que manda pedir a sua permissão antes de baixar um modelo ou instalar qualquer programa no sistema.</p>
+<p>Abra o Claude Code numa pasta qualquer e cole o pedido:</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Instala o colibri neste computador seguindo o docs/AI_SETUP.md de https://github.com/JustVugg/colibri. Antes de baixar qualquer modelo ou instalar qualquer programa, me mostra o que vai fazer, o tamanho e onde vai ficar, e espera eu dizer sim.</div>
+<p>É a versão em português do pedido que o próprio README sugere, com o pedido de confirmação reforçado. O Claude olha a sua máquina, mostra o modelo recomendado e as alternativas que cabem, e só segue com o seu sim.</p>
+<h2>06 · Converse com a IA</h2>
+<p>No navegador, com tudo rodando na sua máquina</p>
+<p>No fim da instalação, o Colibri abre o painel no navegador, no endereço http://127.0.0.1:8000/. É ali que você conversa com a IA. O 127.0.0.1 quer dizer “este computador”: o painel e a IA rodam na sua máquina.</p>
+<p>Das próximas vezes, é só rodar o START-HERE.bat (Windows) ou o ./start-here.sh (Mac e Linux) de novo: ele abre direto, sem baixar nem montar nada. Pra desligar, aperte Ctrl+C na janela dele.</p>
+<div class="lbl2">Na pasta do colibri, no Mac e no Linux (no Windows: c\coli.cmd status e c\coli.cmd stop)</div>
+<div class="code">c/coli status # o que está instalado, se está rodando e os endereços
+c/coli stop # desliga
+07
+Ligue seus apps no Colibri</div>
+<p>A troca de endereço: o mesmo formato da OpenAI e do Claude</p>
+<p>Com o Colibri rodando, o seu computador vira um servidor de IA no mesmo formato da API da OpenAI e da API do Claude. Qualquer app ou programa que deixa você escolher um “provedor compatível com a OpenAI” passa a usar a IA da sua máquina trocando três campos, sem pagar por uso:</p>
+<div class="lbl2">Os três campos (o Colibri mostra os endereços no fim da instalação)</div>
+<div class="code">Endereço (base URL): http://127.0.0.1:8000/v1
+Modelo: o nome que o c/coli status mostra
+Chave (API key): local</div>
+<p>A chave pode ser qualquer texto: o Colibri não pede chave, mas muitos apps não abrem sem uma. Pros apps que falam com a API do Claude, o endereço é http://127.0.0.1:8000, sem o /v1.</p>
+<p>Quando vale: pedidos curtos e diretos. A própria documentação avisa que um agente que manda muito texto a cada pedido fica lento demais com os modelos grandes lidos do disco.</p>
+<h2>08 · No Claude Code, pra testar</h2>
+<p>O programa Claude Code usando o modelo do seu computador</p>
+<p>Como o Colibri também fala a língua da API do Claude, dá pra apontar o Claude Code pra ele. Entenda o que isso é: você usa o programa Claude Code com o modelo aberto que está no seu computador (o GLM, por exemplo), não o Claude. Os modelos do Claude não são abertos: não dá pra baixar e rodar em casa.</p>
+<p>Seja realista: o Claude Code manda um texto grande de instruções antes da sua primeira palavra. Com um modelo grande lido do disco, a documentação do Colibri calcula cerca de uma hora de espera antes da primeira resposta, só pra ler esse começo. Pra testar, use um modelo pequeno e pedidos curtos.</p>
+<p>No Mac ou no Linux, abra o terminal e rode os comandos abaixo, trocando o nome do modelo pelo que o c/coli status mostra (o glm-5.2-colibri é o do GLM-5.2):</p>
+<div class="lbl2">No terminal, com o Colibri rodando</div>
+<div class="code">export ANTHROPIC_BASE_URL=http://localhost:8000
+export ANTHROPIC_API_KEY=local
+export ANTHROPIC_MODEL=glm-5.2-colibri
+claude</div>
+<p>Na primeira vez, o Claude Code pergunta se pode usar essa chave: aceite. Pra voltar ao Claude de sempre, feche esse terminal: essas configurações valem só pra ele.</p>
+<h2>09 · No Claude Code, no Windows</h2>
+<p>Os mesmos três ajustes, no PowerShell</p>
+<p>Abra o PowerShell e rode os comandos abaixo, trocando o nome do modelo pelo que o c\coli.cmd status mostra:</p>
+<div class="lbl2">No PowerShell, com o Colibri rodando</div>
+<div class="code">$env:ANTHROPIC_BASE_URL=&quot;http://localhost:8000&quot;
+$env:ANTHROPIC_API_KEY=&quot;local&quot;
+$env:ANTHROPIC_MODEL=&quot;glm-5.2-colibri&quot;
+claude</div>
+<p>Do mesmo jeito: aceite a chave na primeira vez e feche o PowerShell pra voltar ao Claude de sempre.</p>
+<p>Bônus: antes de baixar 429 GB
+Comece pequeno</p>
+<p>Instale o modelo que o Colibri recomendar pra sua máquina e teste no navegador. Quer trocar depois? Rode o instalador de novo com --reconfigure.</p>
+<p>Espaço em disco</p>
+<p>Os modelos que o instalador oferece vão de 19 GB a 1,56 TB (o Kimi K3, o maior). Se o disco principal não der, use --dir com uma pasta em outro disco. Se o download cair, ele continua de onde parou.</p>
+<p>Placa de vídeo ajuda, mas é opcional</p>
+<p>Se você tem uma, o instalador prepara o programa pra ela quando compensa (Vulkan serve pra qualquer placa; CUDA, pras NVIDIA). Nas medições do projeto, o Qwen3.6 fez 6 pedaços de palavra por segundo só no processador e 30 numa RTX 3070. No Mac, o instalador de um passo usa o processador; o modo com a placa do Mac (Metal) é manual, pela documentação.</p>
+<p>Sobre o GLM-5.2</p>
+<p>É o modelo aberto da chinesa Z.ai, lançado em junho de 2026, com licença MIT: 744 bilhões de parâmetros, uns 40 bilhões em uso por vez. Na tabela oficial, fez 62,1 no SWE-bench Pro, um teste de programação, contra 58,6 do GPT-5.5; o Claude Opus 4.8 aparece na frente, com 69,2. Os números são da própria Z.ai.</p>
+<p>Deu problema?</p>
+<p>Parou no download: rode o mesmo comando de novo. Falta de espaço: --dir com outro disco. Qualquer outra coisa: c/coli logs -n 50 mostra o registro, e as dúvidas vão nas issues do GitHub do projeto.</p>
+<p>Licenças</p>
+<p>O Colibri é Apache 2.0. Cada modelo mantém a licença dos autores: o GLM-5.2 é MIT, e o Qwen-Image-2.1, que gera imagens, é só pra uso não comercial.</p>
+<p>Os links
+Colibri
+JustVugg/colibri no GitHub
+Site do Colibri
+justvugg.github.io/colibri
+Instalação passo a passo
+docs/quickstart.md
+Instalação por assistente de IA
+docs/AI_SETUP.md
+Ligar apps e o Claude Code
+docs/api.md
+GLM-5.2
+Página oficial do modelo (Z.ai)
+Variáveis do Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pelo gigante. Instale o modelo que o Colibri recomendar pra sua máquina, converse com ele no navegador e sinta a velocidade. O GLM-5.2 é pra ver funcionando e pra perguntas curtas, sem pressa. Pro trabalho do dia a dia com agente, o Claude na nuvem continua muito mais rápido; o Colibri é pra quando você quer uma IA que roda inteira no seu computador.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b20/guia.pdf">https://guias.avoraai.io/b20/guia.pdf</a></td><td>Caminho padrão /b20/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b20</td><td><a href="https://guias.avoraai.io/b20/obrigado">https://guias.avoraai.io/b20/obrigado</a></td></tr><tr><td>Colibri JustVugg/colibri no GitHub</td><td><a href="https://github.com/JustVugg/colibri">https://github.com/JustVugg/colibri</a></td></tr><tr><td>Site do Colibri justvugg.github.io/colibri</td><td><a href="https://justvugg.github.io/colibri">https://justvugg.github.io/colibri</a></td></tr><tr><td>Instalação passo a passo docs/quickstart.md</td><td><a href="https://github.com/JustVugg/colibri/blob/main/docs/quickstart.md">https://github.com/JustVugg/colibri/blob/main/docs/quickstart.md</a></td></tr><tr><td>Instalação por assistente de IA docs/AI_SETUP.md</td><td><a href="https://github.com/JustVugg/colibri/blob/main/docs/AI_SETUP.md">https://github.com/JustVugg/colibri/blob/main/docs/AI_SETUP.md</a></td></tr><tr><td>Ligar apps e o Claude Code docs/api.md</td><td><a href="https://github.com/JustVugg/colibri/blob/main/docs/api.md">https://github.com/JustVugg/colibri/blob/main/docs/api.md</a></td></tr><tr><td>GLM-5.2 Página oficial do modelo (Z.ai)</td><td><a href="https://huggingface.co/zai-org/GLM-5.2">https://huggingface.co/zai-org/GLM-5.2</a></td></tr><tr><td>Variáveis do Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/env-vars">https://code.claude.com/docs/en/env-vars</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Det4C3fFgwS/">instagram.com/p/Det4C3fFgwS</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: modelo-gigante-no-notebook.</footer></div></body></html>
