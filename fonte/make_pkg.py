@@ -24,4 +24,5 @@ Não inclui PDFs originais nem arquivos de download.
 print(len(ids))
 import subprocess
 subprocess.run(['python3','-I','portfolio.py'],check=True)
+shutil.copy('data/temas.json',P+'/fonte/data/temas.json')
 for f in ['portfolio.py','portfolio_tpl.html']: shutil.copy(f,P+'/fonte/'+f)

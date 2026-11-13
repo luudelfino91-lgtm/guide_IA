@@ -29,16 +29,16 @@ iframe{flex:1;border:0;width:100%;background:var(--bg)}
 const D=/*DATA*/[];
 const N=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const SYN={ia:['inteligencia artificial','ai'],video:['reels','edicao','remotion'],marca:['branding','design system','identidade'],site:['pagina','landing','hospedar'],dinheiro:['renda','vendas','financas'],prompt:['prompts'],agente:['agentes'],automacao:['n8n','automatizar','fluxo']};
-const idx=D.map(([id,t,l,b])=>({id,t,l,b,nt:N(t),nl:N(l),nb:N(b)}));
-const SER={a:'a',b:'b',c:'c',d:'d',e:'e',f:'f',g:'g',h:'h',i:'i',j:'j'};let ser='';
+const idx=D.map(([id,t,l,b,tg])=>({id,t,l,b,tg,nt:N(t),nl:N(l),nb:N(b)}));
+let ser='';const TM={};D.forEach(d=>d[4].forEach(x=>TM[x]=(TM[x]||0)+1));
 document.getElementById('n').textContent=D.length;
 const ch=document.getElementById('chips');
-['Todas',...Object.keys(SER)].forEach(s=>{const c=document.createElement('span');c.className='chip'+(s==='Todas'?' on':'');c.textContent=s==='Todas'?s:'série '+s;c.onclick=()=>{ser=s==='Todas'?'':s;[...ch.children].forEach(x=>x.classList.remove('on'));c.classList.add('on');go()};ch.appendChild(c)});
+['Todos',...Object.keys(TM).sort((a,b)=>a==='Outros'?1:b==='Outros'?-1:TM[b]-TM[a])].forEach(s=>{const c=document.createElement('span');c.className='chip'+(s==='Todos'?' on':'');c.textContent=s==='Todos'?s:s+' ('+TM[s]+')';c.onclick=()=>{ser=s==='Todos'?'':s;[...ch.children].forEach(x=>x.classList.remove('on'));c.classList.add('on');go()};ch.appendChild(c)});
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function snip(txt,terms){const n=N(txt);let p=-1;for(const t of terms){p=n.indexOf(t);if(p>=0)break}if(p<0)return esc(txt.slice(0,160));const a=Math.max(0,p-60);let s=txt.slice(a,a+200);s=esc(s);for(const t of terms){s=s.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')}return (a?'…':'')+s+'…'}
 let cur=[],sel=0;
 function go(){const q=N(document.getElementById('q').value.trim());const terms=q.split(/\s+/).filter(Boolean);
- let L=idx.filter(x=>!ser||x.id[0]===ser);
+ let L=idx.filter(x=>!ser||x.tg.includes(ser));
  if(terms.length){L=L.map(x=>{let sc=0;for(const t of terms){const alts=[t,...(SYN[t]||[])];let best=0;for(const a of alts){let s=0;if(x.nt.includes(a))s+=6;if(x.nl.includes(a))s+=3;if(x.nb.includes(a))s+=1;if(x.id===a)s+=20;best=Math.max(best,a===t?s:s*.6)}if(!best){sc=0;break}sc+=best}return{x,sc}}).filter(o=>o.sc>0).sort((a,b)=>b.sc-a.sc).map(o=>o.x)}
  cur=L;sel=0;document.getElementById('m').textContent=terms.length?L.length+' resultado(s)':'Todos os guias ('+L.length+') — digite para filtrar';
  document.getElementById('r').innerHTML=L.slice(0,terms.length?60:814).map((x,i)=>`<a class="card${i?'':' sel'}" href="#${x.id}"><span class="id">${x.id}</span><b>${esc(x.t)}</b><div class="sn">${terms.length?snip(x.l||x.b,terms):esc((x.l||x.b).replace(/^Guia gratuito d[oa] \w+ do @gut1n\s*/,'').slice(0,150))+'…'}</div></a>`).join('')||'<p class="meta">Nada encontrado. Tente outra palavra.</p>'}
