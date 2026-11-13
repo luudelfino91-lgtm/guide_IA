@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i71 · As 5 aulas da Anthropic pra criar agentes que aprendem sozinhos — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>As 5 aulas da Anthropic pra criar agentes que aprendem sozinhos</h1><p class="lead">Guia i71 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As 5 aulas da Anthropic pra criar agentes que aprendem sozinhos</p>
+<p>Em maio de 2026, a Anthropic fez o Code w/ Claude, o evento dela pra quem constrói com o Claude, e publicou as gravações de graça no canal oficial do Claude no YouTube. Separei as 5 aulas que, juntas, ensinam a montar um agente e fazer ele aprender e melhorar com o uso.</p>
+<p>Todas usam o Claude Managed Agents: a Anthropic roda o agente nos servidores dela, e você só diz o que ele faz, quais ferramentas ele usa e o que é um bom resultado. As aulas são em inglês e mostram código, mas dá pra acompanhar com a legenda em português (bônus no fim).</p>
+<p>As 5 aulas, na ordem pra assistir, e como estudar cada uma</p>
+<h2>01 · Coloque seu primeiro agente no ar</h2>
+<p>Ship your first Managed Agent · 37 min</p>
+<p>O ponto de partida. Você monta do zero um agente que investiga problemas num sistema, em seis funções: define o agente (o que ele faz), o ambiente (onde ele roda) e a sessão (cada tarefa), acompanha o que ele faz em tempo real e liga ferramentas próprias.</p>
+<p>No fim você entende como o agente trabalha sozinho nos servidores da Anthropic e o que vem depois: subagentes, cofre de senhas e memória.</p>
+<div class="lbl2">Link da aula</div>
+<div class="code">https://www.youtube.com/watch?v=19HDQ9HppOA
+02
+Faça o agente lembrar do que aprendeu</div>
+<p>Agents that remember · 28 min</p>
+<p>Toda vez que a sessão fecha, o agente esquece o que aprendeu. Nesta oficina você liga uma memória que fica salva entre uma sessão e outra e usa o sonho (dreaming) pra juntar, de uma vez, o que ele viu nas conversas antigas.</p>
+<p>Sai com um agente que lembra de uma conversa pra outra e sabe montar isso nos seus.</p>
+<div class="lbl2">Link da aula</div>
+<div class="code">https://www.youtube.com/watch?v=geUv4CjPpxI
+03
+O “sonho” que deixa o agente mais esperto</div>
+<p>Memory and dreaming for self-learning agents · 24 min</p>
+<p>A aula que explica a ideia toda: como planejar a memória do agente e como o sonho confere e enriquece essa memória entre uma sessão e outra.</p>
+<p>Na prática, o sonho lê a memória e as conversas antigas e entrega uma memória nova e organizada: junta o que está repetido, troca o que ficou velho pelo valor mais recente e traz aprendizados novos. A memória original não é mexida, então você revisa antes de usar.</p>
+<div class="lbl2">Link da aula</div>
+<div class="code">https://www.youtube.com/watch?v=RtywqDFBYnQ
+04
+Meça se o agente está ficando melhor</div>
+<p>Evals for taste: Hill-climbing a slide-generation agent · 39 min</p>
+<p>Como dar nota pra uma coisa subjetiva, tipo o visual de uma apresentação. O caso é um agente que cria slides: o time montou testes com projetos reais e critérios do que é um bom resultado, que medem qualidade, custo, tempo, erros e gasto a cada mudança.</p>
+<p>Depois, a reclamação dos usuários passou a alimentar esses testes, e o agente melhora a cada rodada.</p>
+<div class="lbl2">Link da aula</div>
+<div class="code">https://www.youtube.com/watch?v=v9FTCvkV_a0
+05
+Divida o agente que ficou grande demais</div>
+<p>Tool, skill, or subagent? · 45 min</p>
+<p>Quando uma parte do trabalho deve virar ferramenta (uma ação que o agente executa), skill (um passo a passo que ele consulta quando precisa) ou subagente (um ajudante que faz uma parte)?</p>
+<p>Você aprende fazendo: pega um agente de estoque com um prompt de 402 linhas, divide ao vivo e testa depois de cada mudança pra ver o que melhorou e o que piorou.</p>
+<div class="lbl2">Link da aula</div>
+<div class="code">https://www.youtube.com/watch?v=mWvtOHlZM-I
+06
+Estude cada aula com o Claude</div>
+<p>O resumo em português, do seu jeito</p>
+<p>Embaixo do vídeo no YouTube, abra a descrição e clique em Mostrar transcrição. Copie o texto, cole numa conversa nova no claude.ai e mande este pedido junto:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="code">Essa é a transcrição de uma aula em inglês sobre agentes de IA. Me explica em português simples, sem jargão:
+1) a ideia principal em 3 frases;
+2) os passos que ela ensina, em ordem;
+3) como eu usaria isso no meu trabalho com [SEU TRABALHO];
+4) os termos técnicos que aparecem, com o que cada um quer dizer.
+Bônus: assista em português
+Legenda em português</div>
+<p>No YouTube pelo computador, clique na engrenagem do vídeo, depois em Legendas, Traduzir automaticamente e Português. É tradução automática: os termos técnicos podem sair estranhos.</p>
+<p>O que já está liberado</p>
+<p>O Managed Agents é da plataforma de desenvolvedores do Claude (API), não do app do dia a dia. O sonho ainda está em teste (research preview): é preciso pedir acesso pelo formulário da Anthropic.</p>
+<p>Links
+Playlist do Code w/ Claude 2026
+YouTube oficial do Claude
+Resumo do evento e novidades
+Blog do Claude
+Claude Managed Agents
+Documentação da Anthropic
+Sonhos (dreams)
+Documentação da Anthropic
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente assistir as 5 de uma vez. Veja a primeira, pede pro Claude o resumo pela transcrição e só passe pra próxima quando entender o que é agente, ambiente e sessão. O resto das aulas é construído em cima disso.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/i71/guia.pdf">https://guias.avoraai.io/i71/guia.pdf</a></td><td>Caminho padrão /i71/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia i71</td><td><a href="https://guias.avoraai.io/i71/obrigado">https://guias.avoraai.io/i71/obrigado</a></td></tr><tr><td>Playlist do Code w/ Claude 2026 YouTube oficial do Claude</td><td><a href="https://www.youtube.com/playlist">https://www.youtube.com/playlist</a></td></tr><tr><td>Resumo do evento e novidades Blog do Claude</td><td><a href="https://claude.com/blog/code-w-claude-sf-2026-sf">https://claude.com/blog/code-w-claude-sf-2026-sf</a></td></tr><tr><td>Claude Managed Agents Documentação da Anthropic</td><td><a href="https://platform.claude.com/docs/en/managed-agents/overview">https://platform.claude.com/docs/en/managed-agents/overview</a></td></tr><tr><td>Sonhos (dreams) Documentação da Anthropic</td><td><a href="https://platform.claude.com/docs/en/managed-agents/dreams">https://platform.claude.com/docs/en/managed-agents/dreams</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfgBheMDP3f/">https://www.instagram.com/p/DfgBheMDP3f/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfgBheMDP3f//">instagram.com/p/DfgBheMDP3f/</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: oficina-claude-1.</footer></div></body></html>

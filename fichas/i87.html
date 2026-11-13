@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i87 · Os 20 efeitos de vídeo pro Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Os 20 efeitos de vídeo pro Claude</h1><p class="lead">Guia i87 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 20 efeitos de vídeo pro Claude</p>
+<p>A ideia é simples: você grava um take só, do jeito que já grava, e o Claude Code monta o efeito por cima. Ele não usa editor nenhum: escreve um código que acha o seu rosto quadro a quadro, recorta você do fundo e monta cada camada com o FFmpeg, o programa que grava vídeo. O som original fica intacto.</p>
+<p>Cada efeito vira uma skill: um arquivo de instruções que ensina o Claude a fazer uma tarefa. Depois de criada, é só chamar pelo nome, tipo /holofote, e dizer em que segundo ela entra. As skills do criador gringo que inspirou o carrossel não são públicas, então aqui você cria as suas com um prompt só, e no último passo tem um atalho: um pacote pronto e grátis.</p>
+<p>Precisa do Claude Code, a versão do Claude que trabalha com arquivos no seu computador (pede plano pago do Claude). Os efeitos são versões iniciais: confira o resultado antes de postar e peça ajuste em palavras simples, tipo &quot;o texto está cobrindo meu rosto&quot; ou &quot;deixa mais lento&quot;.</p>
+<p>Passo a passo</p>
+<h2>01 · Prepare o computador</h2>
+<p>Uma vez só, uns 5 minutos</p>
+<p>Abra o Claude Code numa pasta onde você vai guardar os vídeos e cole o prompt abaixo. Ele confere o que já existe e instala o que falta: o FFmpeg (lê e grava vídeo), o Node e o Python com os pacotes que acham o rosto e recortam a pessoa do fundo. Tudo é grátis.</p>
+<p>Se aparecer pedido de permissão pra instalar, leia e aceite. No Windows, o Claude adapta os comandos sozinho.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Quero editar vídeos com efeitos feitos em código aqui no Claude Code. Confere se este computador tem tudo o que precisa e instala o que faltar, me explicando cada passo em palavras simples:</div>
+<p>1. FFmpeg (o programa que lê e grava vídeo).
+2. Node.js 18 ou mais novo.
+3. Python 3.10 ou mais novo, com os pacotes opencv-python, mediapipe, numpy e pillow.</p>
+<p>No fim, me diz em uma frase o que foi instalado e se está tudo pronto.</p>
+<h2>02 · Crie as 20 skills</h2>
+<p>Um prompt, 20 pastas em ~/.claude/skills</p>
+<p>Cole o prompt abaixo inteiro. O Claude cria uma pasta por efeito em ~/.claude/skills/, cada uma com o seu SKILL.md: o nome, o que o efeito faz e a receita. As skills ficam valendo em todos os seus projetos.</p>
+<p>O disable-model-invocation: true faz a skill rodar só quando você chamar pelo nome, pra o Claude não aplicar efeito sem você pedir. O $ARGUMENTS é o lugar onde entra o que você escrever depois do nome (o vídeo e o tempo). As duas coisas vêm da documentação oficial de skills do Claude Code.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Cria 20 skills pessoais de efeitos de vídeo, cada uma em ~/.claude/skills/&lt;nome&gt;/SKILL.md, com os nomes exatos da lista abaixo.</div>
+<p>Em todas, o frontmatter tem:
+- name: o nome da skill
+- description: o que o efeito faz, em uma frase
+- disable-model-invocation: true (só roda quando eu chamar com /nome)</p>
+<p>O corpo de todas segue estas regras:
+- Entrada: $ARGUMENTS traz o vídeo (arquivo arrastado ou caminho) e quando o efeito entra (&quot;de 2 a 5 segundos&quot;, &quot;quando eu falo &#x27;olha isso&#x27;&quot;). Se eu der uma frase, transcreve o áudio e acha o segundo exato. Sem tempo, usa os 3 primeiros segundos.
+- Ferramentas: Python (OpenCV pra achar o rosto quadro a quadro, MediaPipe Selfie Segmentation pra recortar a pessoa do fundo) e FFmpeg pra montar. Remotion só se o efeito pedir 3D ou interface.
+- Nada cobre o rosto: o que passaria na frente do rosto vai pra trás da cabeça, usando o recorte da pessoa por cima.
+- Entrada e saída do efeito com movimento suave (ease-in-out), nunca linear.
+- Áudio original intacto e mesma resolução, proporção e fps do vídeo.
+- Antes de entregar, tira 3 quadros do resultado (começo, meio e fim do efeito), olha e corrige o que estiver errado.
+- Salva como &lt;nome do vídeo&gt;_&lt;efeito&gt;.mp4 do lado do original e me diz onde ficou.</p>
+<p>As 20 receitas:
+1. mural: a câmera recua e o vídeo vira um quadrinho num mural inclinado de dezenas de cópias dele mesmo; depois mergulha de volta no quadrinho do centro.
+2. titulo-orbita: um texto (o título que eu passar) gira numa elipse em volta da cabeça; a metade de trás passa atrás da cabeça, a da frente na frente.
+3. lupa: um disco de vidro com borda clara desliza pelo quadro e aumenta 2x o que está embaixo, com reflexo e sombra.
+4. portal: anéis de luz azul se abrem em volta do rosto e a câmera avança através deles, como num portal.
+5. clones: cópias recortadas da pessoa, menores e um pouco mais escuras, saem de trás dela, uma de cada lado, com o fundo desfocado.
+6. zoom-infinito: o quadro encolhe e aparece dentro de uma moldura, que está dentro de outra, e a câmera atravessa as molduras.
+7. cubo: o vídeo vira a face de um cubo 3D que gira 90 graus e entra o mesmo vídeo na face seguinte.
+8. vidro-liquido: uma gota de vidro fosco cai na parte de baixo e se abre numa barra de vidro com ícones, por cima do vídeo.
+9. tela-na-tela: a câmera recua e o vídeo aparece passando na tela de um notebook num fundo claro.
+10. quebra-foto: o vídeo vira uma foto com moldura preta e a cabeça sai por cima da moldura, com cacos pretos voando.
+11. tunel: o fundo atrás da pessoa vira um túnel de azulejos que se abre em perspectiva, e a pessoa fica na frente.
+12. janelas-3d: janelas de apps (um chat, um terminal, um aviso de &quot;pronto&quot;) flutuam em volta da cabeça em 3D, algumas atrás dela.
+13. vertigem: efeito vertigo; a pessoa fica do mesmo tamanho enquanto o fundo estica e foge pra trás, com linhas em perspectiva.
+14. leque: celulares abrem em leque como cartas e o do meio mostra o vídeo.
+15. estilhaco: o quadro racha como vidro a partir de um ponto e os cacos se soltam pra revelar o próximo trecho.
+16. holofote: o quadro escurece e um círculo de luz de teatro acha o rosto e acompanha ele.
+17. bastidores: a câmera recua e o vídeo aparece dentro de um editor de vídeo, com linha do tempo e cursor andando.
+18. faixa: uma faixa colorida com uma frase minha dá a volta na pessoa, passando atrás das costas e na frente do peito.
+19. chat-voando: balões de um chat com o Claude voam pra dentro do vídeo, com rastro de movimento, e param do lado da cabeça.
+20. cabeca-pra-fora: o vídeo encolhe pra dentro de um painel colorido e a cabeça pula pra fora da borda de cima do painel.</p>
+<p>Depois de criar, lista as 20 com o comando de cada uma.</p>
+<h2>03 · Use no seu vídeo</h2>
+<p>Arraste o vídeo, chame o efeito, diga quando</p>
+<p>Arraste o vídeo pra conversa (ou ponha na pasta) e digite / com o nome do efeito, o arquivo e o momento. Dá pra marcar o tempo em segundos ou por uma frase que você fala.</p>
+<p>Na primeira vez, o Claude escreve o código do efeito e testa: demora alguns minutos. Nas próximas, ele reaproveita e vai mais rápido. O vídeo pronto aparece do lado do original, com o nome do efeito no fim.</p>
+<p>Vídeo em pé, com você no meio do quadro, dá o melhor resultado. Rosto pequeno ou cortado atrapalha o recorte.</p>
+<div class="lbl2">Exemplos</div>
+<div class="code">/cabeca-pra-fora meu-video.mp4 de 0 a 3 segundos
+/holofote meu-video.mp4 quando eu falo &quot;presta atenção&quot;
+/titulo-orbita meu-video.mp4 de 1 a 4 segundos, com o texto CLAUDE CODE
+/estilhaco meu-video.mp4 no segundo 12, como transição
+04
+Os 20 efeitos, um por um</div>
+<p>Separados pelo que fazem no vídeo</p>
+<p>Ganchos (5), pra prender nos primeiros segundos: /titulo-orbita (seu título gira em volta da cabeça), /portal (um anel de luz que você atravessa), /clones (cópias suas aparecem atrás de você), /vertigem (a sala estica, você não) e /holofote (uma luz de teatro acha o seu rosto).</p>
+<p>Transições (7), pra passar de uma parte pra outra: /mural (você vira um quadrinho num mural de vídeos), /lupa (uma lente de vidro passa por cima de você), /zoom-infinito (quadros dentro de quadros), /cubo (o vídeo gira como um cubo), /vidro-liquido (uma gota de vidro vira um painel), /tunel (um túnel de azulejos se abre atrás de você) e /estilhaco (o vídeo racha como vidro).</p>
+<p>Telas (5), pra mostrar que é tecnologia: /tela-na-tela (você passando num notebook), /janelas-3d (janelas de apps flutuam em volta de você), /leque (celulares abrem em leque), /bastidores (você dentro de um editor de vídeo) e /chat-voando (um chat do Claude voa pro vídeo).</p>
+<p>Quebras de quadro (3), pra sair da tela: /quebra-foto (sua cabeça sai de uma foto), /faixa (uma faixa com a sua frase dá a volta em você) e /cabeca-pra-fora (sua cabeça pula pra fora de um painel).</p>
+<h2>05 · Comece pelo /cabeca-pra-fora</h2>
+<p>E não empilhe os 20 no mesmo vídeo</p>
+<p>É o mais simples de acertar e funciona como gancho logo no primeiro segundo. Depois teste um gancho e uma transição no mesmo vídeo. Efeito demais cansa quem assiste: dois ou três por vídeo já mudam a cara do conteúdo.</p>
+<p>Gostou de um efeito e quer ele sempre igual? Peça: &quot;salva o código deste efeito dentro da skill, pra usar o mesmo nas próximas vezes&quot;.</p>
+<h2>06 · Atalho: um pacote pronto com 51 efeitos</h2>
+<p>Pra quem quer começar sem criar nada</p>
+<p>O Claude Video Effects é um projeto público e grátis (licença MIT) da criadora @vibha.in.progress, com 51 efeitos prontos: tem holofote, leque de celulares, túnel, órbita de reels e muitos outros. Tinha 804 estrelas no GitHub em 9 de novembro de 2026.</p>
+<p>Cole a linha abaixo no Terminal, feche e abra o Claude Code e use assim: /effects spotlight de 3 a 6 segundos. Na primeira vez ele se prepara sozinho (uns 2 minutos). Os nomes dos efeitos são em inglês: a lista completa está no link dos recursos. No Windows, troque ~/.claude/skills/effects por $HOME\.claude\skills\effects.</p>
+<div class="lbl2">Cole no Terminal (do README)</div>
+<div class="code">git clone https://github.com/Vibha-Ramprakash/claude-video-effects ~/.claude/skills/effects
+Bônus: antes de postar
+Só pelo link oficial</div>
+<p>Tem cópia de pacote de efeitos espalhada pelo GitHub. Use o link deste guia, que foi conferido, e confira o dono do projeto antes de instalar qualquer coisa.</p>
+<p>Sem som nem legenda</p>
+<p>Nem as suas 20 skills nem o pacote põem trilha ou legenda. Monte o efeito no Claude e finalize no seu editor de sempre, como o CapCut.</p>
+<p>Rascunho primeiro</p>
+<p>O Claude entrega um rascunho e você aprova. Assista inteiro antes de postar e peça ajuste do que não ficou bom: ele refaz em cima do mesmo código.</p>
+<p>Links úteis
+Claude Video Effects
+Pacote pronto com 51 efeitos (MIT)
+Skills no Claude Code
+Documentação oficial
+Claude Code
+Como instalar
+FFmpeg
+O programa que grava o vídeo
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Grave pensando no efeito: deixe um espaço acima da cabeça e fique no meio do quadro. Os efeitos que passam atrás de você (/titulo-orbita, /faixa, /tunel) dependem de um recorte limpo, então grave com luz de frente e fundo sem bagunça. E comece com um efeito por vídeo: o que prende é a sua fala, o efeito só dá o empurrão.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/i87/guia.pdf">https://guias.avoraai.io/i87/guia.pdf</a></td><td>Caminho padrão /i87/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia i87</td><td><a href="https://guias.avoraai.io/i87/obrigado">https://guias.avoraai.io/i87/obrigado</a></td></tr><tr><td>Claude Video Effects Pacote pronto com 51 efeitos (MIT)</td><td><a href="https://github.com/Vibha-Ramprakash/claude-video-effects">https://github.com/Vibha-Ramprakash/claude-video-effects</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Claude Code Como instalar</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>FFmpeg O programa que grava o vídeo</td><td><a href="https://ffmpeg.org/download.html">https://ffmpeg.org/download.html</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Dfht87HG6ot/">https://www.instagram.com/p/Dfht87HG6ot/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Dfht87HG6ot//">instagram.com/p/Dfht87HG6ot/</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 20-efeitos-video-claude.</footer></div></body></html>
