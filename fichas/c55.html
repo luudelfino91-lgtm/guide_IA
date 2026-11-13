@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c55 · Os 4 sistemas de IA que todo corretor precisa hoje — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Os 4 sistemas de IA que todo corretor precisa hoje</h1><p class="lead">Guia c55 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 4 sistemas de IA que todo corretor precisa hoje</p>
+<p>Os 4 sistemas do carrossel seguem a mesma lógica: o Claude pensa (analisa, escreve, decide o próximo passo) e uma automação leva a informação de um lugar pro outro (do formulário pro Claude, do Claude pro CRM, do CRM pro WhatsApp). Você pode começar só com o Claude, copiando e colando, e ligar a automação depois.</p>
+<p>Cada sistema vira um projeto no Claude: um espaço com as próprias conversas, arquivos e instruções. Projeto existe em todos os planos, e o plano grátis cria até 5. Pra criar: abra o Claude, clique em Projetos e depois em Novo projeto. Cole o prompt principal nas instruções do projeto, e toda conversa lá dentro já começa sabendo o que fazer.</p>
+<p>A automação deste guia usa o n8n, uma ferramenta que liga um app no outro sem programar. Ele tem conexão pronta com o Claude, o WhatsApp, o Google Agenda, o Google Sheets, o Telegram e o Gmail. O Claude não manda mensagem sozinho no WhatsApp: quem manda é o n8n, com o texto que o Claude escreveu.</p>
+<p>Os 4 sistemas, passo a passo</p>
+<h2>01 · Sistema 1: captação de leads</h2>
+<p>O prompt principal do projeto</p>
+<p>Crie o projeto Captação de Leads e cole este prompt nas instruções. É o mesmo do carrossel, com os detalhes que fazem a nota sair igual toda vez.</p>
+<div class="lbl2">Prompt principal (instruções do projeto)</div>
+<div class="code">Você é meu agente de captação de leads de imóveis.
+1. Analise cada lead que chega.
+2. Veja se quer comprar, vender ou alugar.
+3. Confira imóvel e região de interesse.
+4. Dê uma nota de 0 a 100.
+5. Explique o porquê da nota.
+6. Recomende o próximo passo.
+7. Mande só os qualificados pro CRM.</div>
+<p>80–100 = QUENTE
+60–79 = MORNO
+Abaixo de 60 = FRIO</p>
+<p>Nunca invente. Se faltar dado, diga “não informado”.</p>
+<p>Como dar a nota: some pontos quando a pessoa tem prazo curto (até 90 dias), faixa de preço compatível com a região, financiamento aprovado ou dinheiro pra entrada, e quando respondeu rápido ou pediu visita. Tire pontos quando falta telefone, quando o pedido é vago (&quot;só olhando&quot;) ou quando o prazo passa de 1 ano.</p>
+<p>Responda sempre neste formato:
+Nome:
+Objetivo: (comprar, vender ou alugar)
+Região:
+Faixa de preço:
+Prazo:
+Nota: (0 a 100)
+Classificação: (QUENTE, MORNO ou FRIO)
+Por que essa nota:
+Próximo passo:</p>
+<p>Pra testar sem automação nenhuma: cole os dados de um contato que chegou ontem (o formulário, a mensagem do portal ou o print da conversa) e mande. O Claude devolve a ficha com a nota.</p>
+<h2>02 · Sistema 1: os dados e a automação</h2>
+<p>O que cada lead precisa ter e como ligar no n8n</p>
+<p>Cada lead precisa ter: nome, telefone, e-mail, origem (site, portal, Instagram, indicação), objetivo, região, faixa de preço e prazo. Monte uma planilha no Google Sheets com essas colunas, ou use o CRM que você já tem. O HubSpot tem plano grátis e conector oficial no Claude: com ele ligado, o Claude consulta e atualiza os contatos direto na conversa.</p>
+<p>O fluxo no n8n, do jeito do slide: 1) Lead novo: o gatilho é uma linha nova na planilha ou o formulário do site. 2) Claude analisa: o nó do Claude (Anthropic) recebe os dados com o prompt abaixo. 3) Claude dá a nota. 4) Qualificado?: um nó de condição deixa passar só nota de 60 pra cima. 5) CRM: cria ou atualiza o contato com a nota, a análise e o próximo passo.</p>
+<p>Aviso de lead quente: depois do passo 4, uma segunda condição (nota de 80 pra cima) manda um aviso pra você no WhatsApp, no Telegram ou no e-mail, com nome, objetivo, nota e ação. Ligue primeiro pro quente.</p>
+<div class="lbl2">Prompt do nó do Claude no n8n</div>
+<div class="code">Analise este lead de imóvel e responda só com um JSON, sem texto antes ou depois.
+Campos: nome, objetivo (comprar, vender, alugar ou não informado), regiao, faixa_preco, prazo, nota (número de 0 a 100), classificacao (QUENTE se 80 a 100, MORNO se 60 a 79, FRIO abaixo de 60), motivo (1 frase), proximo_passo (1 frase).
+Nunca invente: se um dado não veio, escreva &quot;não informado&quot;.
+Dados do lead: {{ dados do formulário ou da planilha }}</div>
+<p>Feche o ciclo: depois de falar com o lead, marque o resultado na planilha ou no CRM (não respondeu, interessado, visita marcada, captação fechada ou negócio fechado). Uma vez por mês, mande essa lista pro projeto e peça: quais tipos de lead viraram cliente e o que eu mudo na nota?. O Claude não aprende sozinho entre as conversas: ele vê o padrão quando você mostra o histórico.</p>
+<h2>03 · Sistema 2: marketing orgânico</h2>
+<p>O time de conteúdo num projeto</p>
+<p>Crie o projeto Time de Marketing e cole o prompt do carrossel nas instruções. Suba também um arquivo com os seus dados: cidade, bairros em que você atua, tipo de imóvel e as perguntas que os clientes mais fazem. Quanto mais o projeto sabe de você, menos genérico fica o conteúdo.</p>
+<div class="lbl2">Prompt principal (instruções do projeto)</div>
+<div class="code">Você é meu time completo de marketing orgânico. Seu trabalho é fazer minha marca de corretor crescer e trazer contatos de quem quer comprar, vender ou alugar. Crie conteúdo pra Instagram, TikTok, YouTube, Facebook e LinkedIn. Atue como estrategista, pesquisador, criador de ganchos, roteirista, redator e analista. Foco em atenção, confiança e autoridade. Nunca crie conteúdo genérico de IA.</div>
+<p>O time do slide é um jeito de pedir. Peça por papel: como pesquisador, …, como roteirista, …. Os 6 papéis: pesquisador (descobre o que o público quer), estrategista (escolhe o que postar), ganchos (escreve começos que prendem), roteirista (vídeos curtos), redator (posts e legendas) e reaproveitador (faz de 1 ideia vários posts).</p>
+<h2>04 · Sistema 2: pesquisa, roteiro e a máquina do dia</h2>
+<p>Os prompts de apoio do time de conteúdo</p>
+<p>Com a busca na web ligada, o Claude pesquisa assuntos e perguntas recentes e mostra as fontes. Use o primeiro prompt uma vez por mês e os outros todo dia.</p>
+<div class="lbl2">Pesquisa: 30 ideias por mês</div>
+<div class="code">Como pesquisador do time, pesquise na web o que quem compra, vende ou aluga imóvel em [SUA CIDADE] anda perguntando agora: dúvidas, medos, objeções e assuntos em alta (financiamento, juros, documentação, bairros, lançamentos). Veja também o que outros corretores da região estão postando e o que está dando resposta. Depois me entregue 30 ideias de conteúdo pro próximo mês, cada uma com: tema, gancho de 3 segundos, formato (Reels, carrossel ou post) e a chamada pra ação. Mostre as fontes que você usou.</div>
+<p>Roteiro de um vídeo: Como roteirista, escreva um vídeo curto sobre [TEMA]: gancho de 3 segundos, roteiro de 30 a 60 segundos falado do jeito que eu falo, chamada pra ação no fim, a legenda do Instagram, a legenda do TikTok e um prompt visual em inglês pra gerar as cenas no Higgsfield.</p>
+<p>A máquina do dia: Com base nas ideias do mês, me entregue o conteúdo de hoje: 1 ideia de vídeo, 1 roteiro, 3 ganchos pra testar, 1 post pro Facebook, 1 post pro LinkedIn e 1 chamada pra ação.</p>
+<p>Um vídeo em todo lugar: Pegue este roteiro e adapte pra Reels do Instagram, vídeo do TikTok, Shorts do YouTube, post do Facebook, post do LinkedIn e post do Threads, respeitando o jeito de cada rede.</p>
+<p>Toda peça termina com uma chamada simples: me chama no direct, comenta VISITA ou agende uma conversa. E varie o assunto entre problema, explicação, prova e oferta.</p>
+<h2>05 · Sistema 2: o personagem e os vídeos</h2>
+<p>No Higgsfield, porque o Claude não gera imagem nem vídeo</p>
+<p>O Claude escreve o roteiro e o prompt visual. Quem gera a imagem e o vídeo é o Higgsfield, um site de criação com IA. Lá dá pra criar um personagem que mantém o mesmo rosto, a mesma roupa e o mesmo visual em vários lugares e cenas (a função AI Influencer), e transformar as fotos de um imóvel em vídeo.</p>
+<p>Cole o prompt visual que o Claude escreveu, gere e revise. Antes de postar, confira se nada parece promessa que o imóvel não cumpre: vídeo de IA não pode mostrar o que o imóvel não tem. Se preferir aparecer você mesmo, o mesmo roteiro serve pra gravar no celular.</p>
+<h2>06 · Sistema 3: atendente de IA + follow-up</h2>
+<p>O prompt principal e as perguntas de qualificação</p>
+<p>Crie o projeto Atendente de IA e cole o prompt do carrossel nas instruções. Suba um arquivo com os imóveis que você tem, os bairros em que atua e as respostas pras dúvidas mais comuns, pra ele não precisar adivinhar.</p>
+<div class="lbl2">Prompt principal (instruções do projeto)</div>
+<div class="code">Você é o atendente de IA de uma imobiliária. Seu trabalho é:
+1. Responder cada lead novo
+2. Fazer perguntas simples pra qualificar
+3. Entender o que a pessoa precisa
+4. Fazer o follow-up
+5. Responder as objeções comuns
+6. Marcar conversa com quem está pronto
+7. Seguir até a pessoa responder, pedir pra parar ou dizer que não quer</div>
+<p>Nunca soe como robô. Mensagens curtas e humanas. Nunca invente informação.</p>
+<p>Perguntas de qualificação, uma por mensagem:
+- Você quer comprar ou vender um imóvel?
+- Em qual bairro você tem interesse?
+- Qual é o seu prazo?
+- Qual é a sua faixa de preço?
+- Já está falando com outro corretor?</p>
+<p>Depois das respostas, classifique: QUENTE (vai decidir logo), MORNO (tem interesse, mas ainda não está pronto) ou FRIO (pouco interesse).
+Personalize cada mensagem com o que a pessoa já contou. Nunca mande “só passando pra saber”.</p>
+<p>Como tratar cada resposta: interessado, continue a conversa. Ainda não, siga com o follow-up. Sem interesse, pare o follow-up e agradeça. Qualificado, mande o link pra marcar a conversa.</p>
+<h2>07 · Sistema 3: a sequência de follow-up</h2>
+<p>Dia 1, 2, 4, 7 e 14, prontas pra adaptar</p>
+<p>Peça pro projeto adaptar cada mensagem ao lead (nome, bairro, o que ele contou). Estas são a base:</p>
+<div class="lbl2">As 5 mensagens</div>
+<div class="code">Dia 1, primeira mensagem: Oi, [NOME]! Aqui é o [SEU NOME], corretor. Vi que você pediu informação sobre [IMÓVEL OU BAIRRO]. Você quer comprar ou vender?</div>
+<p>Dia 2, lembrete curto: Oi, [NOME]! Conseguiu ver minha mensagem? Se for mais fácil, me conta só o bairro que você procura.</p>
+<p>Dia 4, mande algo útil: [NOME], separei [3 opções no bairro / um resumo de quanto custa o m² na região / o passo a passo do financiamento]. Quer que eu te mande?</p>
+<p>Dia 7, pergunte de novo: Oi, [NOME]! Ainda está pensando em [comprar/vender] este ano? Se mudou alguma coisa, me fala que eu ajusto a busca.</p>
+<p>Dia 14, último contato: [NOME], não quero encher sua caixa de mensagens. Vou parar por aqui, mas quando quiser retomar é só me chamar. Boa sorte na busca!</p>
+<p>No WhatsApp automático: mensagem automática pelo WhatsApp precisa da plataforma oficial pra empresas (WhatsApp Business Platform, da Meta), que o n8n conecta. A Meta tem regras próprias pra isso (janela de 24 horas, modelos de mensagem aprovados e cobrança por mensagem). Confira as regras e os preços do dia na página oficial antes de ligar.</p>
+<p>No n8n: um gatilho por agenda (todo dia de manhã) lê a planilha, vê quem está em cada dia da sequência, pede a mensagem personalizada pro Claude e manda. Quem respondeu sai da sequência; quem disse pare também, sempre.</p>
+<p>Atualize o CRM a cada resposta: última resposta, nota, interesse, próximo contato e se a conversa foi marcada.</p>
+<h2>08 · Sistema 4: agendamento + vendas</h2>
+<p>O prompt principal e a agenda</p>
+<p>Crie o projeto Agendamento + Vendas e cole o prompt do carrossel nas instruções.</p>
+<div class="lbl2">Prompt principal (instruções do projeto)</div>
+<div class="code">Você é meu assistente de agendamento e vendas de imóveis. Seu trabalho é:
+1. Entender o que o lead quer
+2. Qualificar o lead
+3. Recomendar o próximo passo
+4. Marcar e confirmar a visita
+5. Responder objeções simples
+6. Fazer o follow-up se não marcar</div>
+<p>Curto, humano e útil. Nunca pressione nem invente.</p>
+<p>Tipos de atendimento: quem quer vender → avaliação do imóvel; quem quer comprar → conversa inicial; quem gostou de um imóvel → visita ao imóvel; investidor → conversa sobre investimento.
+Antes de marcar, confirme: o que a pessoa procura, a região, o prazo, o orçamento e qual imóvel interessou.
+Ofereça sempre 2 horários livres, por exemplo: “Consigo marcar na terça às 14h ou na quarta às 11h. Qual fica melhor?”.
+Depois de marcar, salve: nome, telefone, e-mail, tipo de visita, imóvel, data, horário e observações.</p>
+<p>A agenda: ligue o conector do Google Agenda no Claude (Personalizar &gt; Conectores). Ele existe em todos os planos e deixa o Claude ver os horários livres e criar o evento na conversa. Pro cliente escolher o horário sozinho, crie um link de agendamento no Cal.com (tem plano grátis) ligado ao seu Google Agenda, e mande esse link na conversa.</p>
+<p>Confirmação e lembretes: assim que marcar, mande a confirmação com o tipo de visita, a data, o horário e o endereço. Depois, um lembrete 24 horas antes e outro 2 horas antes: dá pra fazer pelos Workflows do Cal.com ou por um fluxo no n8n. Lembrete ajuda a reduzir as faltas.</p>
+<h2>09 · Sistema 4: o resumo antes da reunião</h2>
+<p>Pra chegar na visita sabendo tudo</p>
+<p>Antes de cada conversa ou visita, cole no projeto o histórico do lead (a conversa, a ficha do CRM) e use este prompt.</p>
+<div class="lbl2">Prompt do resumo</div>
+<div class="code">Monte um resumo de 1 página pra minha reunião com este lead, em tópicos curtos:
+- Quem é o lead?
+- O que ele quer?
+- Orçamento
+- Prazo
+- Imóvel de interesse
+- Principal objeção (e uma resposta honesta pra ela)
+- 3 perguntas que eu devo fazer na reunião
+- O próximo passo que eu devo propor no fim
+Use só o que está no histórico. O que não estiver lá, escreva “não informado”.</div>
+<p>Histórico: [COLE A CONVERSA E A FICHA DO LEAD]
+Bônus: cuidados antes de ligar tudo
+Comece pelo Claude, depois automatize</p>
+<p>Use cada projeto copiando e colando por uma ou duas semanas. Quando as respostas estiverem do seu jeito, aí sim ligue o n8n.</p>
+<p>Só fale com quem deixou contato</p>
+<p>Mande mensagem só pra quem pediu informação ou autorizou o contato, e pare na hora quando a pessoa pedir. Dado de cliente segue a LGPD: guarde só o que precisa.</p>
+<p>Revise antes de mandar sozinho</p>
+<p>Nas primeiras semanas, deixe o n8n criar a mensagem e você aprovar antes de enviar. Preço, metragem e condição de imóvel saem sempre da sua lista, nunca da cabeça da IA.</p>
+<p>Ligue primeiro pro lead quente</p>
+<p>O aviso de nota acima de 80 serve pra você agir rápido. A IA organiza a fila; quem fecha o negócio é você.</p>
+<p>Links
+Projetos no Claude
+Central de ajuda do Claude
+Conectores do Google (Gmail, Agenda e Drive)
+Central de ajuda do Claude
+Conector do HubSpot
+Diretório do Claude
+n8n com o Claude (Anthropic)
+Integrações do n8n
+n8n com o WhatsApp Business Cloud
+Integrações do n8n
+Cal.com
+Link de agendamento
+Higgsfield
+Imagem e vídeo com IA
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não monte os 4 de uma vez. Comece pelo sistema 1: só a nota dos leads que já chegaram no último mês já mostra pra quem você devia ter ligado primeiro. Com isso rodando, o follow-up e a agenda vêm naturalmente, porque usam os mesmos dados.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c55/guia.pdf">https://guias.avoraai.io/c55/guia.pdf</a></td><td>Caminho padrão /c55/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c55</td><td><a href="https://guias.avoraai.io/c55/obrigado">https://guias.avoraai.io/c55/obrigado</a></td></tr><tr><td>Projetos no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9517075-what-are-projects">https://support.claude.com/en/articles/9517075-what-are-projects</a></td></tr><tr><td>Conectores do Google (Gmail, Agenda e Drive) Central de ajuda do Claud</td><td><a href="https://support.claude.com/en/articles/10166901-using-the-google-workspace-connectors">https://support.claude.com/en/articles/10166901-using-the-google-workspace-connectors</a></td></tr><tr><td>Conector do HubSpot Diretório do Claude</td><td><a href="https://claude.com/connectors/hubspot">https://claude.com/connectors/hubspot</a></td></tr><tr><td>n8n com o Claude (Anthropic) Integrações do n8n</td><td><a href="https://n8n.io/integrations/anthropic/">https://n8n.io/integrations/anthropic/</a></td></tr><tr><td>n8n com o WhatsApp Business Cloud Integrações do n8n</td><td><a href="https://n8n.io/integrations/whatsapp-business-cloud/">https://n8n.io/integrations/whatsapp-business-cloud/</a></td></tr><tr><td>Cal.com Link de agendamento</td><td><a href="https://cal.com">https://cal.com</a></td></tr><tr><td>Higgsfield Imagem e vídeo com IA</td><td><a href="https://higgsfield.ai">https://higgsfield.ai</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De2UOBTl8LE/">instagram.com/p/De2UOBTl8LE</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 4-sistemas-ia-corretor.</footer></div></body></html>

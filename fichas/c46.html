@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c46 · O agente de IA pro seu salão no WhatsApp — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O agente de IA pro seu salão no WhatsApp</h1><p class="lead">Guia c46 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O agente de IA pro seu salão no WhatsApp</p>
+<p>A cliente manda mensagem no WhatsApp do salão e quem responde é um agente de IA. Ele tira dúvida de serviço e preço, vê os horários livres, marca, remarca e cancela, guarda a ficha da cliente e, quando a pergunta foge do que ele sabe, chama você em vez de inventar.</p>
+<p>São cinco peças: o WhatsApp (onde a cliente fala), o n8n (o programa que liga tudo e roda o fluxo, sem precisar programar), o Claude (o cérebro, que entende e escreve a resposta), o Google Agenda (os horários) e o Airtable (uma planilha online com a ficha das clientes).</p>
+<p>Tudo aqui foi conferido na documentação oficial em 23 de outubro de 2026. Preços e regras mudam: confira antes de assinar qualquer plano.</p>
+<p>O passo a passo</p>
+<h2>01 · Abra as contas</h2>
+<p>Uma vez só</p>
+<p>n8n: o jeito mais fácil é o n8n Cloud, que tem teste grátis sem cartão. Depois, o plano Starter custa 20 € por mês (no anual), com 2.500 execuções completas do fluxo. Quem entende de servidor pode instalar a versão Community, que é grátis.</p>
+<p>Claude: crie uma chave da API em platform.claude.com. O uso é cobrado por consumo, separado da assinatura do Claude. Para atendimento, o Claude Sonnet 5.5 equilibra qualidade e rapidez; com muito volume, o Claude Haiku 5.5 é o mais rápido e barato.</p>
+<p>WhatsApp: o agente usa a API oficial, a WhatsApp Business Platform da Meta. Você cria um app em developers.facebook.com, adiciona o produto WhatsApp e liga um número que fica só para o agente.</p>
+<p>Google Agenda: use uma agenda só do salão, com os horários de cada profissional.</p>
+<p>Airtable: o plano Free é grátis e guarda até 1.000 registros por base, o bastante pra começar.</p>
+<h2>02 · Monte a ficha das clientes no Airtable</h2>
+<p>Crie uma base chamada Salão com uma tabela Clientes e estas colunas. O agente vai procurar a cliente pelo telefone, criar a ficha de quem é nova e atualizar depois de cada atendimento.</p>
+<div class="lbl2">Tabela Clientes (Airtable)</div>
+<div class="code">Telefone → texto (com 55 e DDD, só números)
+Nome → texto
+Serviço preferido → texto
+Último atendimento → data
+Observações → texto longo (alergias, cor usada, preferências)
+Precisa de humano → caixa de seleção</div>
+<p>A coluna Precisa de humano é o interruptor do passo 6: marcada, o agente fica de fora daquela conversa.</p>
+<h2>03 · Ligue o WhatsApp no n8n</h2>
+<p>O gatilho do fluxo</p>
+<p>No n8n, crie um fluxo novo e comece pelo nó WhatsApp Trigger, com o evento de mensagens. Ele dispara o fluxo a cada mensagem que chega no número do salão.</p>
+<p>Depois do gatilho, coloque um nó If que confere se é mensagem de texto da cliente (e não um aviso de entregue ou lido) e um nó Airtable que busca a ficha pelo telefone. Se a ficha estiver com Precisa de humano marcado, o fluxo para ali.</p>
+<p>Dois tropeços comuns, segundo a documentação do n8n: o WhatsApp aceita um só endereço de aviso por app, então teste com o fluxo despublicado e publique depois. E o app da Meta precisa estar inscrito na sua conta do WhatsApp Business; se não estiver, as mensagens nunca chegam e o n8n não mostra erro.</p>
+<h2>04 · Monte o agente</h2>
+<p>AI Agent + Claude + memória + ferramentas</p>
+<p>Adicione o nó AI Agent e ligue nele:</p>
+<p>Modelo: o sub-nó Anthropic Chat Model, com a sua chave da API e o modelo claude-sonnet-5-5.</p>
+<p>Memória: o Simple Memory, usando o telefone da cliente como chave da sessão. Assim ele lembra do que ela disse na mesma conversa.</p>
+<p>Ferramentas: o Google Calendar (ver horário livre com Availability, criar, mudar e apagar evento), o Airtable (buscar, criar e atualizar a ficha) e o Gmail (o aviso pra você, no passo 6).</p>
+<p>Em cada ferramenta, deixe o próprio modelo preencher os campos (data, nome, serviço) pelo botão de estrelinha &quot;Let the model define this parameter&quot;. Por trás, é a função $fromAI() do n8n.</p>
+<p>No fim, um nó WhatsApp Business Cloud com a operação Send manda a resposta do agente pra cliente.</p>
+<h2>05 · Cole o prompt do agente</h2>
+<p>O jeito dele atender</p>
+<p>No campo System Message do AI Agent, cole o texto abaixo trocando o que está entre colchetes pelos dados do seu salão. Quanto mais completa a lista de serviços e regras, menos ele precisa chamar você.</p>
+<div class="lbl2">System Message do AI Agent</div>
+<div class="code">Você é a atendente virtual do [NOME DO SALÃO], um salão de beleza em [BAIRRO, CIDADE]. Você conversa com as clientes pelo WhatsApp.</div>
+<p>Jeito de falar: português do Brasil, simpático e curto (no máximo 3 frases por mensagem), como uma recepcionista atenciosa. Pode usar 1 emoji quando combinar.</p>
+<p>O que o salão oferece (use SÓ estas informações):
+- Serviços, duração e preço: [ex.: Escova, 45 min, R$ X; Corte feminino, 1 h, R$ Y; Luzes, a partir de R$ Z, com avaliação]
+- Profissionais: [nomes e o que cada uma faz]
+- Horário de funcionamento: [dias e horas]
+- Endereço e estacionamento: [...]
+- Pagamento: [Pix, cartão, dinheiro]
+- Regras: [ex.: atraso de mais de 15 min remarca; cancelar com 24 h de antecedência]</p>
+<p>Como agir:
+1. No começo da conversa, busque a cliente no Airtable pelo telefone. Se não existir, pergunte o nome e crie a ficha.
+2. Para marcar: pergunte o serviço e o dia, consulte a agenda, ofereça no máximo 2 ou 3 horários livres e só crie o evento depois que ela escolher. O evento leva o serviço, o nome e o telefone da cliente. Confirme o dia, a hora e o serviço.
+3. Para remarcar ou cancelar: encontre o evento dela na agenda, confirme qual é e só então mude ou apague.
+4. Depois de marcar, atualize na ficha o serviço e a data.
+5. Nunca invente preço, horário, serviço ou resultado. Nunca dê opinião sobre saúde, alergia ou química no cabelo.
+6. Se a pergunta não estiver nas informações acima, se precisar de avaliação de uma profissional, se a cliente reclamar ou pedir pra falar com uma pessoa: responda &quot;Isso precisa de alguém do salão, tá? Já chamei a equipe pra falar com você.&quot; e use a ferramenta de aviso por e-mail com o nome, o telefone e o resumo do pedido. Depois marque &quot;Precisa de humano&quot; na ficha dela.</p>
+<h2>06 · O aviso pra chamar você</h2>
+<p>Quando ele não sabe, ele não inventa</p>
+<p>A ferramenta Gmail do agente manda um e-mail pra você com o assunto Atendimento humano e o resumo do pedido. Ao mesmo tempo, o agente marca Precisa de humano na ficha da cliente, e o fluxo do passo 3 para de responder pra ela.</p>
+<p>Pra você responder a cliente pelo número do salão, crie um segundo fluxo pequeno: um nó Form Trigger com dois campos (telefone e mensagem) ligado a um WhatsApp Business Cloud → Send. Você abre o link do formulário, escreve e envia.</p>
+<p>Quando terminar, desmarque Precisa de humano no Airtable, e o agente volta a atender aquela cliente.</p>
+<p>Mensagem livre como essa só vale até 24 horas depois da última mensagem da cliente. Por isso, responda logo o aviso.</p>
+<h2>07 · O lembrete da véspera</h2>
+<p>Crie um terceiro fluxo com o Schedule Trigger rodando todo dia (por exemplo, às 10h). Ele busca no Google Calendar os eventos do dia seguinte e manda pra cada cliente um lembrete pelo WhatsApp Business Cloud → Send Template.</p>
+<p>O lembrete usa um modelo de mensagem aprovado pela Meta, porque muitas vezes a última conversa foi há mais de 24 horas. Crie o modelo no painel do WhatsApp Manager, por exemplo:</p>
+<div class="lbl2">Modelo de mensagem (categoria utilidade)</div>
+<div class="code">Oi, {{1}}! Passando pra lembrar do seu horário amanhã às {{2}}: {{3}}. Se precisar remarcar, é só responder aqui. Até lá!
+08
+Teste antes de colocar no ar</div>
+<p>Use o número de teste que a Meta dá no app e mande mensagens do seu próprio celular. Teste os casos do carrossel: pedir horário, remarcar, cancelar, perguntar preço e fazer uma pergunta que ele não sabe (ele tem que chamar você).</p>
+<p>Abra a aba Executions do n8n pra ver o que cada nó recebeu e respondeu. Quando estiver tudo certo, publique o fluxo e troque pro número de verdade.</p>
+<p>Bônus: as regras e os custos antes de colocar no ar
+Janela de 24 horas</p>
+<p>A empresa só manda mensagem livre até 24 horas depois da última mensagem da cliente. Fora disso, só com um modelo de mensagem aprovado pela Meta.</p>
+<p>Só com permissão</p>
+<p>A política do WhatsApp Business só deixa a empresa chamar quem passou o número e aceitou receber mensagens dela. Nada de lista comprada.</p>
+<p>O que é cobrado</p>
+<p>O n8n cobra o plano (ou é grátis na versão instalada por você). A API do Claude cobra por uso. A Meta cobra por mensagem entregue, conforme o tipo e o país: confira a tabela oficial de preços do WhatsApp antes de ligar o lembrete.</p>
+<p>Dados das clientes</p>
+<p>Telefone, nome e histórico são dados pessoais. Guarde só o que o atendimento precisa e apague quando a cliente pedir.</p>
+<p>Peça ajuda ao Claude</p>
+<p>Travou em algum nó? Mande um print da tela do n8n pro Claude e pergunte o que configurar. Ele lê a imagem e explica o próximo passo.</p>
+<p>Links oficiais
+n8n
+Planos e teste grátis
+AI Agent
+Documentação do n8n
+Anthropic Chat Model (Claude)
+Documentação do n8n
+Simple Memory
+Documentação do n8n
+WhatsApp Trigger
+Documentação do n8n
+WhatsApp Business Cloud
+Documentação do n8n
+Google Calendar
+Documentação do n8n
+Airtable
+Documentação do n8n
+Form Trigger
+Documentação do n8n
+Deixar o modelo preencher os campos ($fromAI)
+Documentação do n8n
+Planos do Airtable
+Airtable
+Modelos do Claude
+Documentação da Anthropic
+Chave da API do Claude
+Claude Console
+Preços do WhatsApp
+Documentação da Meta
+Política do WhatsApp Business
+WhatsApp
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece só com dúvidas e agendamento, testando no número de teste da Meta. Quando o agente acertar as conversas, ligue o lembrete. E capriche na lista de serviços do prompt: é ela que faz o agente responder certo em vez de chamar você toda hora.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c46/guia.pdf">https://guias.avoraai.io/c46/guia.pdf</a></td><td>Caminho padrão /c46/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c46</td><td><a href="https://guias.avoraai.io/c46/obrigado">https://guias.avoraai.io/c46/obrigado</a></td></tr><tr><td>n8n Planos e teste grátis</td><td><a href="https://n8n.io/pricing/">https://n8n.io/pricing/</a></td></tr><tr><td>AI Agent Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/</a></td></tr><tr><td>Anthropic Chat Model (Claude) Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/">https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/</a></td></tr><tr><td>Simple Memory Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.memorybufferwindow/">https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.memorybufferwindow/</a></td></tr><tr><td>WhatsApp Trigger Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.whatsapptrigger/">https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.whatsapptrigger/</a></td></tr><tr><td>WhatsApp Business Cloud Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.whatsapp/">https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.whatsapp/</a></td></tr><tr><td>Google Calendar Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlecalendar/">https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlecalendar/</a></td></tr><tr><td>Airtable Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.airtable/">https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.airtable/</a></td></tr><tr><td>Form Trigger Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin[TRUNCATED]">https://docs.n8n.io/integrations/builtin[TRUNCATED]</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De1x1xwG0_N/">instagram.com/p/De1x1xwG0_N</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: agente-ia-salao-beleza.</footer></div></body></html>

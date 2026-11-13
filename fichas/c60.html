@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c60 · Claude Code + Codex: dois modelos, um plano — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Claude Code + Codex: dois modelos, um plano</h1><p class="lead">Guia c60 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Claude Code + Codex: dois modelos, um plano</p>
+<p>O /grill-me-codex é uma skill grátis (licença MIT) do Chase AI que junta duas IAs de empresas diferentes antes de você escrever qualquer código. Ato 1: o Claude te sabatina, uma pergunta por vez, até ficar claro o que você quer, e escreve o plano no PLAN.md. Ato 2: o Codex (o agente de código da OpenAI) lê esse plano sem poder mexer em nenhum arquivo e tenta quebrar. O Claude corrige, manda de novo, e no fim você aprova.</p>
+<p>Onde colar cada coisa: o que começa com / você escreve dentro do Claude Code. Os outros comandos você cola no terminal. Os comandos aqui são de Mac e Linux; no Windows, o README do projeto mostra a versão do PowerShell.</p>
+<p>Um aviso importante: o repositório mudou de nome. Hoje ele se chama chaseai-yt/claudex-loop, e o /grill-me-codex original continua lá, na pasta legacy. O autor recomenda a versão nova (Claudex Loop) pra quem quer o ciclo completo, e este guia mostra as duas. Tudo foi conferido no repositório e no README do Codex em 23 de outubro de 2026 (o projeto tinha 3,2 mil estrelas no GitHub). Comandos mudam, então confira no link do projeto.</p>
+<p>Passo a passo</p>
+<h2>01 · Confira o que precisa antes</h2>
+<p>Claude Code e Codex</p>
+<p>Você precisa de dois programas instalados e com login: o Claude Code (que vem nos planos pagos do Claude) e o Codex, da OpenAI, que entra pelos planos Plus, Pro, Business, Edu ou Enterprise do ChatGPT. Não precisa de chave de API.</p>
+<div class="lbl2">No terminal, pra conferir o Claude Code</div>
+<div class="code">claude --version
+02
+Instale o Codex e entre na conta</div>
+<p>O agente de código da OpenAI</p>
+<p>O Codex roda no terminal, igual ao Claude Code. Instale pelo npm (precisa do Node.js) e abra ele uma vez: na primeira tela, escolha Sign in with ChatGPT e entre com a sua conta.</p>
+<div class="lbl2">No terminal</div>
+<div class="code">npm install -g @openai/codex
+codex</div>
+<p>Pra conferir, rode codex --version e codex login status. A skill pede a versão 0.130 ou mais nova.</p>
+<p>Não fixe o modelo do Codex: a skill usa o modelo padrão da sua configuração e te mostra qual é antes da primeira rodada.</p>
+<h2>03 · Instale a skill /grill-me-codex</h2>
+<p>Copiando a pasta pro Claude Code</p>
+<p>A skill é uma pasta com instruções. Você baixa o repositório e copia a pasta dela pra pasta de skills do Claude Code. São três comandos:</p>
+<div class="lbl2">No terminal, um por vez</div>
+<div class="code">git clone https://github.com/chaseai-yt/claudex-loop.git
+mkdir -p ~/.claude/skills
+cp -R claudex-loop/legacy/grill-me-codex ~/.claude/skills/</div>
+<p># opcional: as outras skills do projeto
+cp -R claudex-loop/skills/. ~/.claude/skills/</p>
+<p>Abra uma conversa nova no Claude Code pra ele achar a skill.</p>
+<p>A última linha (opcional) copia também as skills que o /grill-me-codex chama depois: a codex-build, pro Codex construir, e a versão nova, o Claudex Loop. Elas precisam do Python 3.10 ou mais novo.</p>
+<h2>04 · Chame a skill e responda a sabatina</h2>
+<p>Ato 1: você e o Claude</p>
+<p>Abra o Claude Code na pasta do projeto, descreva o que você quer construir e chame a skill. O Claude vai te fazer uma pergunta por vez, sempre com uma resposta sugerida. Se der pra descobrir olhando o projeto, ele olha em vez de perguntar.</p>
+<p>Quando todas as decisões estiverem fechadas, ele escreve o plano no PLAN.md (objetivo, como fazer, decisões, riscos e o que fica de fora) e abre o PLAN-REVIEW-LOG.md, o registro da revisão.</p>
+<div class="lbl2">No Claude Code (o teto padrão é 5 rodadas; aqui, 3)</div>
+<div class="code">/grill-me-codex rounds=3
+05
+Deixe o Codex atacar o plano</div>
+<p>Ato 2: o Claude e o Codex</p>
+<p>Agora o Claude manda o plano pro Codex, que roda só com leitura: ele lê o plano e os arquivos do projeto, mas não grava nada. Cada rodada termina com uma linha só: VERDICT: APPROVED (aprovado) ou VERDICT: REVISE (refaz).</p>
+<p>A cada REVISE, o Claude decide o que vale a pena: aceita as críticas boas, recusa as ruins e anota o motivo no registro. Depois manda o plano corrigido de volta pra mesma conversa do Codex, que lembra o que já criticou. O ciclo para no APPROVED ou no teto de rodadas. Se bater no teto, o Claude lista o que ficou em aberto e você desempata: impasse nunca vira aprovação.</p>
+<p>Você não precisa digitar nada disso: a skill roda sozinha. Os comandos abaixo são os que ela usa, pra você entender a trava de segurança.</p>
+<div class="lbl2">O que a skill roda por baixo (resumido)</div>
+<div class="code"># rodada 1: conversa nova, só leitura
+codex exec -s read-only --json -o /tmp/codex-verdict.txt &quot;&lt;pedido de revisão&gt;&quot; &lt; /dev/null</div>
+<p># rodadas 2 em diante: mesma conversa, só leitura forçada
+codex exec resume &quot;$THREAD_ID&quot; -c sandbox_mode=&quot;read-only&quot; --json -o /tmp/codex-verdict.txt &quot;&lt;pedido da rodada&gt;&quot; &lt; /dev/null</p>
+<p>Por que forçar o sandbox_mode: o resume não aceita o -s. Sem essa trava, ele seguiria a sua configuração e poderia gravar arquivos.</p>
+<p>Por que o /dev/null no fim: sem ele, o Codex fica esperando uma entrada que nunca chega e trava pra sempre.</p>
+<h2>06 · Aprove e escolha quem constrói</h2>
+<p>Você dá o OK final</p>
+<p>No fim, o Claude mostra o PLAN.md final, um resumo do que os dois atos melhoraram e quantas rodadas foram. Nenhuma linha de código foi escrita até aqui. Aí você escolhe: o Claude constrói, o Codex constrói (pela skill codex-build) ou você para por aí.</p>
+<p>Leia o PLAN-REVIEW-LOG.md antes de aprovar: ele guarda a discussão inteira, rodada por rodada, com o que o Claude aceitou e recusou.</p>
+<h2>07 · Prompt 1: a sabatina</h2>
+<p>O Ato 1, que funciona até sem a skill</p>
+<p>É o prompt que a skill usa no Ato 1, tirado do grill-me do Matt Pocock (MIT). Dá pra usar sozinho: cole no Claude e, logo depois, explique o seu plano. Ele está em inglês, como no original, e o Claude responde em português se você escrever em português.</p>
+<div class="lbl2">Cole no Claude</div>
+<div class="code">Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.</div>
+<p>Ask the questions one at a time, waiting for my answer before continuing.</p>
+<p>If a question can be answered by exploring the codebase, explore the codebase instead.</p>
+<h2>08 · Prompt 2: o pedido de revisão</h2>
+<p>O que vai pro Codex na rodada 1</p>
+<p>É o pedido que a skill manda pro Codex. Ele manda o Codex ser do contra, caçar os furos e terminar com o veredito numa linha só.</p>
+<div class="lbl2">Pedido de revisão (rodada 1)</div>
+<div class="code">You are an adversarial reviewer for an implementation plan. Be skeptical and specific — your job is to find what breaks, not to be agreeable. Read the plan at PLAN.md and any repo files you need (you are read-only). Identify concrete flaws: security holes, race conditions, missing edge cases, schema conflicts, wrong assumptions, observability gaps, simpler alternatives. For each, give a one-line fix. Do NOT modify any files. End your reply with EXACTLY one line: VERDICT: APPROVED if the plan is sound enough to implement, or VERDICT: REVISE if it still has material problems.
+09
+Prompt 3: o pedido de cada rodada nova</div>
+<p>Na mesma conversa do Codex</p>
+<p>Depois que o Claude corrige o plano, este é o pedido que volta pro Codex, na mesma conversa, pra ele conferir se as críticas foram resolvidas.</p>
+<div class="lbl2">Pedido das rodadas 2 em diante</div>
+<div class="code">I revised the plan. Re-review PLAN.md — check whether your prior findings are addressed and flag anything new. End with VERDICT: APPROVED or VERDICT: REVISE.
+Bônus
+Quando usar (e quando não)</div>
+<p>Vale a pena em coisa que dá trabalho desfazer: login, banco de dados, pagamentos, migração de dados, tarefas que rodam ao mesmo tempo. Pule em mudança pequena. E não serve pra revisar código que já foi escrito: ela revisa o plano.</p>
+<p>A versão nova: Claudex Loop</p>
+<p>O autor hoje recomenda o Claudex Loop, que acrescenta uma pesquisa antes das perguntas e a conferência do código depois de pronto. Ela instala como plugin, pelo /plugin do Claude Code: os dois comandos estão no README do projeto (link abaixo).</p>
+<p>Os links
+Claudex Loop (antigo grill-me-codex)
+chaseai-yt/claudex-loop
+A skill /grill-me-codex
+pasta legacy do repositório
+Codex CLI
+openai/codex
+Skills no Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela sabatina, mesmo sem o Codex: só responder as perguntas do Claude, uma por vez, já evita muito retrabalho. Quando a tarefa for das grandes, deixe o Codex atacar o plano e leia o registro com calma antes de aprovar. Lembra que as duas IAs gastam o limite dos seus planos, então guarde o ciclo completo pro que vale o esforço.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c60/guia.pdf">https://guias.avoraai.io/c60/guia.pdf</a></td><td>Caminho padrão /c60/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c60</td><td><a href="https://guias.avoraai.io/c60/obrigado">https://guias.avoraai.io/c60/obrigado</a></td></tr><tr><td>Claudex Loop (antigo grill-me-codex) chaseai-yt/claudex-loop</td><td><a href="https://github.com/chaseai-yt/claudex-loop">https://github.com/chaseai-yt/claudex-loop</a></td></tr><tr><td>A skill /grill-me-codex pasta legacy do repositório</td><td><a href="https://github.com/chaseai-yt/claudex-loop/tree/main/legacy/grill-me-codex">https://github.com/chaseai-yt/claudex-loop/tree/main/legacy/grill-me-codex</a></td></tr><tr><td>Codex CLI openai/codex</td><td><a href="https://github.com/openai/codex">https://github.com/openai/codex</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De2l23IGzrE/">instagram.com/p/De2l23IGzrE</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-code-codex-plano.</footer></div></body></html>
