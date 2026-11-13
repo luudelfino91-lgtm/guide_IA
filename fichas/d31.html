@@ -1,0 +1,159 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d31 · Os 15 plugins oficiais da Anthropic pro Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Os 15 plugins oficiais da Anthropic pro Claude</h1><p class="lead">Guia d31 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 15 plugins oficiais da Anthropic pro Claude</p>
+<p>A Anthropic, a empresa que faz o Claude, deixou de graça um repositório com plugins por área de trabalho: o knowledge-work-plugins. Cada plugin é um pacote com skills (instruções do jeito certo de fazer cada tarefa daquela área) e conexões com os apps que a área usa, como CRM, e-mail e planilhas. Instalou, o Claude passa a trabalhar como um especialista daquela função.</p>
+<p>São 15 plugins de área, com 178 skills no total. O código é aberto (licença Apache-2.0) e o repositório passou de 32 mil estrelas no GitHub. Os plugins não custam nada, mas o Claude Code e o Cowork, onde eles rodam, vêm com os planos pagos do Claude.</p>
+<p>Abaixo: como instalar, e depois os 15, um por um, com o comando de cada um. Conferido no repositório e na documentação oficial em 24/10/2026.</p>
+<p>Passo a passo e os 15 plugins</p>
+<h2>01 · Antes: adicione a loja de plugins da Anthropic</h2>
+<p>Uma vez só, no terminal</p>
+<p>Com o Claude Code instalado, abra o terminal e cole o comando abaixo. Ele cadastra o catálogo (a marketplace) onde ficam os 15 plugins. Só precisa fazer isso uma vez por computador.</p>
+<p>Depois, instale os plugins que quiser com os comandos de cada um, logo abaixo. Dentro de uma conversa do Claude Code também funciona: é o mesmo comando, trocando claude plugin por /plugin.</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="code">claude plugin marketplace add anthropics/knowledge-work-plugins
+02
+Vendas (sales)</div>
+<p>36 skills · conversa com HubSpot, Salesforce, Gmail, Google Agenda, Slack, Notion e outros</p>
+<p>Pesquisa a empresa antes da call, prepara a reunião, resume e manda o follow-up, revisa o funil e escreve a previsão de vendas.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install sales@knowledge-work-plugins
+03
+Suporte (customer-support)</div>
+<p>5 skills · conversa com Intercom, HubSpot, Slack, Gmail e Notion</p>
+<p>Organiza os chamados por prioridade, escreve a resposta pro cliente, monta o caso pra escalar e transforma problema resolvido em artigo de ajuda.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install customer-support@knowledge-work-plugins
+04
+Marketing (marketing)</div>
+<p>8 skills · conversa com Canva, Figma, HubSpot, Klaviyo, Ahrefs e outros</p>
+<p>Escreve conteúdo, planeja campanha, sequência de e-mails, confere o tom da marca, analisa concorrentes e faz relatório de resultados.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install marketing@knowledge-work-plugins
+05
+Jurídico (legal)</div>
+<p>9 skills · conversa com Box, DocuSign, Gmail e Slack</p>
+<p>Revisa contratos, faz a triagem de NDAs (acordos de confidencialidade), avalia riscos e checa conformidade. A palavra final é sempre de um advogado.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install legal@knowledge-work-plugins
+06
+Finanças (finance)</div>
+<p>8 skills · conversa com Snowflake, BigQuery, Gmail e Slack</p>
+<p>Prepara lançamentos contábeis, faz conciliação, monta demonstrativos, analisa variações e organiza o fechamento do mês. Quem confere é o seu contador.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install finance@knowledge-work-plugins
+07
+RH (human-resources)</div>
+<p>9 skills · conversa com Gmail, Google Agenda, Slack e Notion</p>
+<p>Ajuda no recrutamento, na entrevista, na proposta de contratação, no onboarding, na avaliação de desempenho e nas dúvidas sobre políticas da empresa.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install human-resources@knowledge-work-plugins
+08
+Operações (operations)</div>
+<p>9 skills · conversa com Asana, Notion, Gmail e Slack</p>
+<p>Documenta processos, avalia fornecedores, planeja capacidade, cria roteiros de procedimento e acompanha relatórios de status.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install operations@knowledge-work-plugins
+09
+Dados (data)</div>
+<p>10 skills · conversa com BigQuery, Snowflake, Databricks e Amplitude</p>
+<p>Escreve o SQL (a consulta que puxa os números do banco de dados), explora planilhas e bases, faz gráficos e painéis e confere a análise antes de você mandar.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install data@knowledge-work-plugins
+10
+Engenharia (engineering)</div>
+<p>10 skills · conversa com GitHub, Linear, Slack e Datadog</p>
+<p>Revisa código, ajuda a achar bugs, documenta, planeja testes, organiza a reunião diária e a resposta a incidentes.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install engineering@knowledge-work-plugins
+11
+Design (design)</div>
+<p>7 skills · conversa com Figma, Notion e Slack</p>
+<p>Critica telas, revisa acessibilidade, escreve os textos da interface, organiza o design system e prepara a entrega pro time de desenvolvimento.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install design@knowledge-work-plugins
+12
+Produto (product-management)</div>
+<p>8 skills · conversa com ClickUp, Asana, Linear, Jira e Notion</p>
+<p>Escreve especificações, atualiza o roadmap, planeja a sprint, resume pesquisa com usuários e mantém as pessoas envolvidas informadas.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install product-management@knowledge-work-plugins
+13
+Busca (enterprise-search)</div>
+<p>5 skills · conversa com Slack, Notion, Gmail, Asana e Google Agenda</p>
+<p>Você pergunta uma vez e ele procura no chat, no e-mail, nos documentos e nas tarefas ao mesmo tempo, e responde dizendo de onde saiu cada informação.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install enterprise-search@knowledge-work-plugins
+14
+Pequenos negócios (small-business)</div>
+<p>44 skills · conversa com QuickBooks, Stripe, PayPal, Shopify, Square, HubSpot, Gmail e Google Drive</p>
+<p>O mais completo: cobrança de quem está devendo, contas a pagar, fluxo de caixa, folha, impostos, estoque, anúncios, redes sociais e atendimento. Uma skill de entrada escolhe a certa pra você, e tudo que mexe com dinheiro ou cliente pede a sua aprovação.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install small-business@knowledge-work-plugins
+15
+Produtividade (productivity)</div>
+<p>4 skills · conversa com Google Agenda, Gmail, Slack, Notion e Asana</p>
+<p>Organiza tarefas, monta o plano do dia e guarda o contexto do seu trabalho pra você não repetir tudo toda vez.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install productivity@knowledge-work-plugins
+16
+Bio (bio-research)</div>
+<p>6 skills</p>
+<p>Pra quem trabalha com pesquisa em ciências da vida: busca em artigos científicos (PubMed, bioRxiv), ensaios clínicos e bases de moléculas.</p>
+<div class="lbl2">Comando pra instalar</div>
+<div class="code">claude plugin install bio-research@knowledge-work-plugins
+Depois de instalar
+Sem terminal: pelo Cowork</div>
+<p>Os plugins foram feitos pensando no Cowork, o modo do app do Claude que executa tarefas inteiras por você. Lá não precisa de comando: entre em claude.com/plugins, escolha o plugin e instale. O Cowork vem nos planos pagos do Claude.</p>
+<p>É só pedir</p>
+<p>Depois de instalado, peça em português, do seu jeito: “prepara a minha call das 15h com a empresa X”, “revisa esse contrato”. As skills entram sozinhas quando o assunto aparece.</p>
+<p>Ou chame a skill pelo nome</p>
+<p>No Claude Code, digite / seguido do nome do plugin e da skill, como /sales:call-prep (preparar uma call). Digite /sales: e a lista aparece.</p>
+<p>Conecte os seus apps</p>
+<p>HubSpot, Gmail, Slack e os outros só entram se você conectar a sua conta. Sem eles, o plugin trabalha com o que você colar ou enviar na conversa.</p>
+<p>Quem decide é você</p>
+<p>Jurídico e finanças adiantam o trabalho, mas a palavra final é do seu advogado e do seu contador. No plugin de pequenos negócios, tudo que mexe com dinheiro ou cliente pede a sua aprovação.</p>
+<p>Links
+Repositório knowledge-work-plugins
+GitHub da Anthropic
+Instalar e gerenciar plugins
+Documentação do Claude Code
+Plugins no Cowork
+Página oficial do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale os 15 de uma vez. Comece pelo plugin da sua área e use por uma semana nas tarefas de verdade. Depois abra a pasta dele e ajuste as skills com os nomes, os processos e as ferramentas da sua empresa: é aí que o funcionário genérico vira um funcionário seu.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d31/guia.pdf">https://guias.avoraai.io/d31/guia.pdf</a></td><td>Caminho padrão /d31/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d31</td><td><a href="https://guias.avoraai.io/d31/obrigado">https://guias.avoraai.io/d31/obrigado</a></td></tr><tr><td>Repositório knowledge-work-plugins GitHub da Anthropic</td><td><a href="https://github.com/anthropics/knowledge-work-plugins">https://github.com/anthropics/knowledge-work-plugins</a></td></tr><tr><td>Instalar e gerenciar plugins Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/plugins/install">https://code.claude.com/docs/en/plugins/install</a></td></tr><tr><td>Plugins no Cowork Página oficial do Claude</td><td><a href="https://claude.com/plugins">https://claude.com/plugins</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De63JyBgA6m/">instagram.com/p/De63JyBgA6m</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: plugins-oficiais-anthropic.</footer></div></body></html>

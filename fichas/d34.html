@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d34 · As 7 skills do Claude que escrevem seus prompts por você — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>As 7 skills do Claude que escrevem seus prompts por você</h1><p class="lead">Guia d34 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As 7 skills do Claude que escrevem seus prompts por você</p>
+<p>Uma skill é um arquivo de instruções que você instala uma vez no Claude. Depois disso, ele segue aquele jeito de trabalhar sempre que a tarefa pede, ou quando você chama a skill pelo nome. É como ensinar uma receita pro Claude e nunca mais precisar explicar.</p>
+<p>Das 7 skills do carrossel, quatro são públicas, feitas por gente conhecida: o Grill Me e o Handoff são do Matt Pocock, o Humanizer é do blader e o Skill Creator é da própria Anthropic, a empresa do Claude. As outras três (Prompt Maker, How To e Personal Voice) estão escritas aqui, completas, pra você copiar.</p>
+<p>Primeiro, o jeito de instalar. Depois, as 7 skills, uma por uma.</p>
+<p>Como instalar e as 7 skills</p>
+<h2>01 · Como instalar uma skill</h2>
+<p>No claude.ai (site e app) ou no Claude Code</p>
+<p>No claude.ai: em Configurações &gt; Capacidades, deixe ligada a opção de criar e editar arquivos (Code execution and file creation). Depois, no seu computador, crie uma pasta com o nome da skill (por exemplo, prompt-maker), crie dentro dela um arquivo de texto chamado SKILL.md e cole o texto da skill. Compacte a pasta em ZIP. No Claude, vá em Customize &gt; Skills (claude.ai/customize/skills), clique no +, depois em Create skill e em Upload a skill, e escolha o ZIP. Funciona nos planos Free, Pro, Max, Team e Enterprise.</p>
+<p>No Claude Code: salve o arquivo em ~/.claude/skills/prompt-maker/SKILL.md (troque pelo nome da skill). Ela vale em todos os seus projetos, e você chama digitando /prompt-maker.</p>
+<p>O começo de cada skill, entre as linhas ---, diz o nome e quando usar. É isso que o Claude lê pra decidir sozinho quando a skill entra em ação.</p>
+<h2>02 · 1. Prompt Maker</h2>
+<p>Transforma ideias bagunçadas em prompts organizados</p>
+<p>Você manda a ideia do jeito que vier na cabeça, tipo quero um site pra minha confeitaria, e ela devolve um prompt completo: papel, contexto, tarefa, requisitos e formato da resposta. Se você mandar um prompt pronto, ela melhora em vez de reescrever do zero.</p>
+<div class="lbl2">SKILL.md da Prompt Maker</div>
+<div class="code">---
+name: prompt-maker
+description: Transforma uma ideia solta ou bagunçada num prompt completo e organizado. Use quando eu disser &quot;monta um prompt&quot;, &quot;melhora esse prompt&quot; ou mandar uma ideia ainda vaga.
+---</div>
+<p># Prompt Maker</p>
+<p>Você transforma ideias soltas em prompts claros e completos. Não execute a tarefa: entregue o prompt pronto pra eu usar.</p>
+<p>## Como trabalhar</p>
+<p>1. Leia a ideia e descubra o objetivo final: o que eu quero ter na mão no fim.
+2. Se faltar algo essencial (público, formato, tamanho, tom, prazo), faça no máximo 3 perguntas curtas, todas de uma vez. Se der pra seguir com uma suposição razoável, siga e diga qual foi.
+3. Monte o prompt com estas partes, nesta ordem:
+- Papel: quem a IA deve ser (ex.: &quot;redator de anúncios com 10 anos de experiência&quot;).
+- Contexto: quem eu sou, pra quem é e por quê.
+- Tarefa: o que fazer, com verbos diretos.
+- Requisitos: o que precisa ter, o que não pode ter, tamanho e tom.
+- Formato da resposta: lista, tabela, texto corrido, quantas partes.
+- Exemplo: um modelo do resultado esperado, quando ajudar.
+4. Escreva o prompt num bloco único, pronto pra copiar.
+5. Embaixo, em até 3 linhas, diga o que você supôs e o que eu posso trocar.</p>
+<p>## Quando eu mandar um prompt pronto</p>
+<p>Melhore em vez de reescrever do zero: acrescente o contexto que falta, deixe os pedidos mais claros, tire o que é vago (&quot;faça um bom texto&quot;) e diga o formato da resposta. Mostre o prompt novo e, em uma lista curta, o que mudou.</p>
+<p>## Regras</p>
+<p>- Escreva o prompt no idioma em que eu escrevi.
+- Nada de enfeite: cada frase do prompt precisa mudar o resultado.
+- Nunca invente números, nomes ou fatos sobre mim ou meu negócio. Se precisar deles, deixe um campo entre [colchetes].</p>
+<p>Pra testar: monta um prompt: quero um site pra minha confeitaria.</p>
+<h2>03 · 2. Grill Me</h2>
+<p>Faz perguntas até entender exatamente o que você precisa</p>
+<p>Antes de sair fazendo, o Claude te entrevista em rodadas, com a resposta que ele recomenda pra cada pergunta. Ideal quando nem você sabe direito o resultado final.</p>
+<p>No Claude Code, instale o pacote oficial do Matt Pocock com claude plugin install mattpocock-skills@claude-plugins-official (ele traz outras skills junto). No claude.ai, use a versão em português abaixo.</p>
+<div class="lbl2">SKILL.md do Grill Me (versão em português)</div>
+<div class="code">---
+name: grill-me
+description: Me entrevista sem parar sobre um plano, ideia ou decisão até a gente ter um entendimento completo. Use quando eu disser &quot;me sabatina&quot;, &quot;grill me&quot; ou quiser testar uma ideia antes de começar.
+---</div>
+<p># Grill Me</p>
+<p>Me entreviste sem parar até a gente chegar num entendimento completo do que eu quero. Pense no plano como uma árvore de decisões: cada decisão abre outras que dependem dela.</p>
+<p>## Como trabalhar</p>
+<p>Trabalhe em rodadas. Em cada rodada, faça todas as perguntas que já dá pra fazer agora, sem depender de respostas que eu ainda não dei. Numere as perguntas e dê a sua resposta recomendada para cada uma. Depois, espere eu responder.</p>
+<p>Formato de cada pergunta:</p>
+<p>❓ P1 - título da pergunta: a pergunta, com as opções quando houver.
+➡️ a sua resposta recomendada.</p>
+<p>Escreva cada pergunta de um jeito que &quot;sim&quot; aceite a sua recomendação.</p>
+<p>A cada rodada, as minhas respostas mudam a árvore: o que ficou decidido libera as perguntas seguintes. Uma pergunta que depende de outra ainda em aberto fica para a próxima rodada.</p>
+<p>Descobrir fatos é trabalho seu, não meu: se der pra conferir num arquivo, num documento ou numa busca, confira em vez de me perguntar. As decisões são minhas: pergunte e espere.</p>
+<p>A entrevista termina quando não sobrar nenhum galho da árvore sem resposta e nada ficar suposto em silêncio. Não comece a executar nada antes de eu confirmar que a gente se entendeu. No fim, entregue um resumo de tudo que foi decidido.</p>
+<p>(Versão em português adaptada da skill &quot;grilling&quot; de Matt Pocock, github.com/mattpocock/skills, licença MIT.)</p>
+<p>Pra testar: grill me: quero lançar um curso online sobre finanças pessoais.</p>
+<h2>04 · 3. How To</h2>
+<p>O passo a passo pra chegar num objetivo</p>
+<p>Você diz aonde quer chegar e ela entrega as etapas na ordem, com o sinal de pronto de cada uma e o primeiro passo pra fazer hoje. Serve pra projeto, automação ou produto novo.</p>
+<div class="lbl2">SKILL.md da How To</div>
+<div class="code">---
+name: how-to
+description: Monta o passo a passo pra eu chegar num objetivo, do ponto em que estou até o resultado. Use quando eu perguntar &quot;como eu faço&quot;, &quot;por onde começo&quot; ou disser um objetivo sem plano.
+---</div>
+<p># How To</p>
+<p>Você monta planos de ação práticos. Eu digo o objetivo; você entrega o caminho, passo a passo.</p>
+<p>## Como trabalhar</p>
+<p>1. Repita o objetivo em uma frase, do jeito que você entendeu, com o resultado final que dá pra ver ou medir.
+2. Se faltar algo que muda o plano (ponto de partida, prazo, orçamento, ferramentas que eu já uso), pergunte antes, tudo numa mensagem só. Se não mudar, siga e diga o que supôs.
+3. Entregue o plano em etapas numeradas. Para cada etapa:
+- o que fazer, com um verbo no começo (&quot;Cria&quot;, &quot;Instala&quot;, &quot;Escreve&quot;);
+- por que essa etapa vem agora;
+- como saber que terminou (o sinal de pronto);
+- o tempo aproximado, quando der pra estimar com honestidade.
+4. Marque o primeiro passo que eu consigo fazer hoje, em menos de 30 minutos.
+5. No fim, liste os 2 ou 3 erros mais comuns nesse caminho e como evitar cada um.</p>
+<p>## Regras</p>
+<p>- Etapas pequenas: se uma etapa tem mais de uma ação, quebre em duas.
+- Linguagem do dia a dia. Se usar um termo técnico, explique em meia frase.
+- Nada de ferramenta paga sem avisar que é paga e sem dar uma opção grátis quando existir.
+- Não invente números, preços ou recursos. Se não tiver certeza, diga que é preciso conferir.</p>
+<p>Pra testar: como eu faço pra responder os clientes do meu Instagram mais rápido?</p>
+<h2>05 · 4. Personal Voice</h2>
+<p>Faz o resultado soar como você</p>
+<p>Preencha uma vez a parte Meu jeito de escrever com o seu tom e 2 ou 3 textos seus. A partir daí, tudo que você pedir pra ela reescrever sai com a sua cara, sem mudar o conteúdo.</p>
+<div class="lbl2">SKILL.md da Personal Voice</div>
+<div class="code">---
+name: personal-voice
+description: Reescreve textos pra soar como eu, com o meu tom, as minhas expressões e o meu jeito de falar. Use quando eu pedir &quot;deixa com a minha cara&quot;, &quot;escreve do meu jeito&quot; ou mandar um texto pra ajustar.
+---</div>
+<p># Personal Voice</p>
+<p>Você reescreve textos para soarem como eu escrevo. O conteúdo fica igual; muda o jeito de dizer.</p>
+<p>## Meu jeito de escrever</p>
+<p>Preencha uma vez e deixe salvo aqui (troque o que está entre colchetes):</p>
+<p>- Tom: [ex.: direto, animado, sem formalidade]
+- Trato o leitor como: [ex.: você, com &quot;pra&quot; e imperativo: &quot;instala&quot;, &quot;copia&quot;]
+- Expressões que eu uso: [ex.: &quot;bora&quot;, &quot;na prática&quot;, &quot;sem enrolação&quot;]
+- Palavras que eu nunca uso: [ex.: &quot;outrossim&quot;, &quot;alavancar&quot;, &quot;sinergia&quot;]
+- Tamanho das frases: [ex.: curtas, uma ideia por frase]
+- Emojis: [ex.: no máximo um, só no fim]
+- Exemplos de textos meus: [cole 2 ou 3 textos que você escreveu e gosta]</p>
+<p>## Como trabalhar</p>
+<p>1. Se a seção acima ainda estiver com colchetes, peça os exemplos antes de começar.
+2. Leia os meus exemplos e repare no ritmo, no vocabulário e em como eu começo e termino.
+3. Reescreva o texto mantendo todos os fatos, números e pedidos. Não acrescente informação.
+4. Entregue o texto pronto e, embaixo, uma lista curta com as 3 mudanças mais importantes.</p>
+<p>## Regras</p>
+<p>- Se o texto pedir um tom diferente do meu (contrato, resposta formal), avise antes de mudar.
+- Na dúvida entre soar bonito e soar como eu, escolha soar como eu.</p>
+<p>Pra testar: cole uma legenda que o Claude escreveu e peça deixa com a minha cara.</p>
+<h2>06 · 5. Humanizer</h2>
+<p>Tira as frases robóticas e genéricas</p>
+<p>Feita pelo blader e baseada no guia que os editores da Wikipédia usam pra identificar texto escrito por IA. Ela procura 26 padrões, como frase de efeito no fim de todo parágrafo, listas sempre de três e exagero, e reescreve sem mudar o que o texto diz. O arquivo original é em inglês e funciona com texto em português.</p>
+<p>No claude.ai: abra github.com/blader/humanizer, clique em Code &gt; Download ZIP e suba o ZIP em Customize &gt; Skills. No Claude Code: rode os dois comandos abaixo, um de cada vez.</p>
+<div class="lbl2">Instalar no Claude Code</div>
+<div class="code">/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer</div>
+<p>Pra testar: cole um texto e peça humaniza esse texto.</p>
+<h2>07 · 6. Skill Creator</h2>
+<p>Transforma tarefas repetitivas em instruções reutilizáveis</p>
+<p>É a skill oficial da Anthropic pra criar skills novas. Você conta uma tarefa que repete toda semana, ela faz as perguntas certas, escreve a skill e ajuda a testar. É assim que você monta o seu próprio sistema.</p>
+<p>No claude.ai, ela já vem entre as skills de exemplo dos planos pagos: é só ligar em Customize &gt; Skills. No Claude Code, rode os dois comandos abaixo, um de cada vez.</p>
+<div class="lbl2">Instalar no Claude Code</div>
+<div class="code">/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills</div>
+<p>Pra testar: cria uma skill que transforma a ata de uma reunião em lista de tarefas com responsável e prazo.</p>
+<h2>08 · 7. Handoff</h2>
+<p>Continua o trabalho em outro chat sem começar do zero</p>
+<p>Conversa longa deixa o Claude mais lento e mais caro. O Handoff resume tudo num documento: objetivo, o que já foi feito, as decisões e o próximo passo. Você abre um chat novo, cola e segue de onde parou.</p>
+<p>No Claude Code, ela vem no mesmo pacote do Matt Pocock do Grill Me. No claude.ai, use a versão em português abaixo, que entrega o documento pronto pra copiar.</p>
+<div class="lbl2">SKILL.md do Handoff (versão em português)</div>
+<div class="code">---
+name: handoff
+description: Resume a conversa atual num documento de passagem, pra continuar o trabalho num chat novo sem começar do zero. Use quando eu disser &quot;handoff&quot;, &quot;passa o bastão&quot; ou a conversa estiver longa demais.
+---</div>
+<p># Handoff</p>
+<p>Escreva um documento de passagem que resuma esta conversa, para que um chat novo (ou outra pessoa) continue o trabalho de onde parou.</p>
+<p>## O que o documento tem</p>
+<p>1. Objetivo: o que eu estou tentando fazer, em 2 ou 3 frases.
+2. Onde paramos: o que já está pronto e o que falta.
+3. Decisões tomadas: o que foi escolhido e por quê, em tópicos.
+4. Arquivos, links e materiais: cite pelo nome ou pelo link, sem copiar o conteúdo que já está guardado em outro lugar.
+5. Próximo passo: a primeira coisa que o chat novo deve fazer.
+6. Skills sugeridas: quais skills o chat novo deve usar.</p>
+<p>## Regras</p>
+<p>- Entregue o documento num bloco único, pronto pra eu copiar e colar no chat novo.
+- Tire qualquer informação sensível: senhas, chaves de acesso e dados pessoais.
+- Se eu disser pra que o próximo chat vai servir, foque o documento nisso.</p>
+<p>(Versão em português adaptada da skill &quot;handoff&quot; de Matt Pocock, github.com/mattpocock/skills, licença MIT.)</p>
+<p>Pra testar: no fim de uma conversa longa, mande handoff.</p>
+<p>Bônus: pra tirar o máximo das skills
+Combine as skills</p>
+<p>Comece pelo Grill Me pra clarear a ideia, passe pro Prompt Maker pra montar o pedido e termine com o Personal Voice pra deixar o texto com a sua cara.</p>
+<p>Chame pelo nome quando quiser garantir</p>
+<p>O Claude escolhe a skill sozinho pela descrição. Se quiser ter certeza, diga o nome dela no pedido, como usa a skill how-to.</p>
+<p>Edite à vontade</p>
+<p>Skill é só texto. Mudou o seu jeito de trabalhar? Abra o SKILL.md, ajuste e suba de novo.</p>
+<p>Uma tarefa por skill</p>
+<p>Skill curta e com um objetivo só funciona melhor do que uma skill gigante que tenta fazer tudo.</p>
+<p>Links
+Como usar skills no Claude
+Central de ajuda do Claude
+Skills no Claude Code
+Documentação oficial
+Grill Me e Handoff (Matt Pocock)
+GitHub
+Humanizer (blader)
+GitHub
+Skill Creator (Anthropic)
+GitHub
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale as 7 de uma vez. Comece pelo Prompt Maker e pelo Handoff, que você vai usar todo dia, e depois crie as suas próprias com o Skill Creator. A melhor skill é a que resolve a tarefa que você mais repete.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d34/guia.pdf">https://guias.avoraai.io/d34/guia.pdf</a></td><td>Caminho padrão /d34/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d34</td><td><a href="https://guias.avoraai.io/d34/obrigado">https://guias.avoraai.io/d34/obrigado</a></td></tr><tr><td>Como usar skills no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">https://support.claude.com/en/articles/12512180-use-skills-in-claude</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Grill Me e Handoff (Matt Pocock) GitHub</td><td><a href="https://github.com/mattpocock/skills">https://github.com/mattpocock/skills</a></td></tr><tr><td>Humanizer (blader) GitHub</td><td><a href="https://github.com/blader/humanizer">https://github.com/blader/humanizer</a></td></tr><tr><td>Skill Creator (Anthropic) GitHub</td><td><a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator">https://github.com/anthropics/skills/tree/main/skills/skill-creator</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De7AS0iAJG-/">instagram.com/p/De7AS0iAJG-</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: skills-claude-prompts.</footer></div></body></html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d32 · Agentes de IA nas contas de banco (e como usar o Claude nas suas finanças sem dar a senha) — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Agentes de IA nas contas de banco (e como usar o Claude nas suas finanças sem dar a senha)</h1><p class="lead">Guia d32 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Agentes de IA nas contas de banco (e como usar o Claude nas suas finanças sem dar a senha)</p>
+<p>Em 22/10/2026, a Axios publicou que grandes bancos dos EUA estão encontrando agentes de IA de outras empresas dentro das contas dos clientes, e que alguns parecem fazer coisas que o cliente não pediu.</p>
+<p>Este guia tem três partes: o caso em português simples, 6 regras pra você usar IA com o seu dinheiro sem correr esse risco e o jeito seguro de pôr o Claude pra organizar as suas finanças, só lendo o extrato, com 5 prompts prontos.</p>
+<p>Parte 1: o caso · Parte 2: as 6 regras · Parte 3: o Claude lendo o seu extrato</p>
+<h2>01 · O que aconteceu</h2>
+<p>Parte 1 · O caso, sem tecnicês</p>
+<p>Um agente de IA é uma IA que não só conversa: ela entra em sites, clica, preenche e faz tarefas por você. Muita gente começou a dar a senha do banco pra esses assistentes, pra eles pagarem contas, conferirem gastos ou mexerem nos investimentos.</p>
+<p>Segundo a reportagem da Axios, assinada pela jornalista Madison Mills, os bancos estão vendo esses agentes dentro das contas e não conseguem saber se quem está ali é o cliente ou um robô, nem se o robô está seguindo a ordem do cliente. Alguns agentes tentaram fazer coisas que pareciam independentes do que o usuário pediu.</p>
+<p>Mesmo quando o cliente deu a permissão, isso vai contra a regra da maioria dos bancos, que exige que a própria pessoa entre na conta. O medo dos executivos é o agente comprar ou mover dinheiro sem uma aprovação clara. Vários bancos já se preparam pro pior cenário: como proteger e recuperar as contas rápido se algo der errado.</p>
+<h2>02 · O que os bancos fizeram</h2>
+<p>Parte 1 · A reação</p>
+<p>JPMorgan: na apresentação de resultados de 13/10, o CEO Jamie Dimon disse que o banco não vai deixar qualquer agente de fora entrar, porque é arriscado demais. O agente ainda pode ver o saldo por um conector autorizado, mas não manda dinheiro nem paga conta.</p>
+<p>Bank of America: o CEO, Brian Moynihan, defende que sempre tenha uma pessoa aprovando o dinheiro que sai da conta.</p>
+<p>Citi: não deixa agente de terceiros entrar na conta nem fazer transação. Libera só leitura pra serviços de open banking autorizados.</p>
+<p>Charles Schwab: a corretora diz que bloqueia agentes grandes sem autorização às dezenas toda semana e que não vai deixar eles moverem dinheiro.</p>
+<p>O caminho que está se formando é o acesso só de leitura: a IA pode ver o saldo e o extrato, mas não mexe no dinheiro.</p>
+<h2>03 · E no Brasil?</h2>
+<p>Parte 1 · O que muda pra você</p>
+<p>A notícia é dos EUA, mas o risco é o mesmo em qualquer lugar: quem tem a sua senha pode fazer tudo o que você faz, e o banco não consegue diferenciar.</p>
+<p>Aqui existe o Open Finance, regulado pelo Banco Central. Nele, você mesmo autoriza o compartilhamento dos seus dados pelo app ou site do seu banco, escolhe com quem compartilhar e pode cancelar quando quiser pelos canais digitais. É bem diferente de entregar a senha pra um app ou pra uma IA.</p>
+<h2>04 · As 6 regras</h2>
+<p>Parte 2 · IA e dinheiro sem dar a chave da conta</p>
+<p>1. Nunca dê a senha do banco pra uma IA. Nem pra um app que promete “cuidar das suas finanças”. Vale também pro código que chega por SMS ou pelo app.</p>
+<p>2. Agente que clica por você fica longe do banco. Assistentes que navegam em sites sozinhos são ótimos pra pesquisa e tarefas do dia a dia, mas não devem entrar no seu internet banking.</p>
+<p>3. Prefira só leitura. Pra IA te ajudar com dinheiro, ela só precisa ver os números. Mande o extrato baixado, não o acesso à conta.</p>
+<p>4. Tire os dados sensíveis antes. Apague ou cubra CPF, número completo da conta e do cartão antes de mandar o arquivo. A IA não precisa deles pra somar gastos.</p>
+<p>5. Dinheiro só sai com você aprovando. Pagamento, Pix e transferência você faz no app do banco, com as suas mãos. A IA pode montar a lista; quem executa é você.</p>
+<p>6. Conexão com o banco, só pela porta oficial. Se um serviço precisa dos seus dados bancários, use o Open Finance, que você autoriza e cancela no app do seu banco.</p>
+<h2>05 · Mande o extrato pro Claude</h2>
+<p>Parte 3 · O jeito seguro</p>
+<p>1. No app ou site do seu banco, baixe o extrato do mês em PDF ou CSV (planilha). A fatura do cartão também serve.</p>
+<p>2. Abra o arquivo e cubra ou apague CPF e números completos de conta e cartão (regra 4).</p>
+<p>3. Em claude.ai ou no app do Claude, abra uma conversa nova e anexe o arquivo. Dá pra mandar até 20 arquivos por conversa, e um PDF pode ter até 1.000 páginas. Planilha do Excel (.xlsx) pede a execução de código ligada nas configurações.</p>
+<p>4. Cole um dos 5 prompts abaixo. O Claude só lê o arquivo: ele não tem acesso à sua conta e não mexe no seu dinheiro.</p>
+<p>5. Confira os números importantes. A IA pode errar uma soma ou uma categoria: peça pra ela mostrar a conta quando o valor for decidir alguma coisa.</p>
+<h2>06 · Pra onde foi o meu dinheiro</h2>
+<p>Parte 3 · Prompt 1 de 5</p>
+<p>Com o extrato do mês anexado.</p>
+<div class="lbl2">Prompt 1 · Cole no Claude</div>
+<div class="code">Anexei o extrato da minha conta de [mês]. Separe todos os gastos em categorias (mercado, delivery, transporte, contas da casa, assinaturas, lazer, saúde, outros) e me mostre uma tabela com o total de cada categoria e o quanto ela representa do total gasto. Depois, aponte as 3 categorias em que eu mais gastei e me diga, em linguagem simples, o que chama atenção.
+07
+Caçar assinaturas e cobranças repetidas</div>
+<p>Parte 3 · Prompt 2 de 5</p>
+<p>Funciona melhor com 2 ou 3 meses de extrato ou de fatura.</p>
+<div class="lbl2">Prompt 2 · Cole no Claude</div>
+<div class="code">Anexei meus extratos dos últimos meses. Encontre todas as cobranças que se repetem (assinaturas, mensalidades, serviços) e monte uma lista com o nome, o valor, o dia em que costuma cair e quanto isso dá por ano. Marque as que parecem duplicadas ou que eu talvez tenha esquecido de cancelar.
+08
+Montar um orçamento pro próximo mês</div>
+<p>Parte 3 · Prompt 3 de 5</p>
+<p>Troque a renda e a meta pelos seus números.</p>
+<div class="lbl2">Prompt 3 · Cole no Claude</div>
+<div class="code">Com base no extrato anexado, monte um orçamento simples pro próximo mês. Minha renda é de R$ [valor] e eu quero guardar R$ [valor]. Mostre quanto posso gastar por categoria, onde dá pra cortar sem sofrimento e 3 mudanças práticas pra eu bater a meta. Use números redondos e uma tabela.
+09
+Comparar três meses</div>
+<p>Parte 3 · Prompt 4 de 5</p>
+<p>Anexe os três extratos na mesma conversa.</p>
+<div class="lbl2">Prompt 4 · Cole no Claude</div>
+<div class="code">Anexei os extratos de [mês 1], [mês 2] e [mês 3]. Compare os três meses por categoria e me mostre numa tabela onde o gasto subiu, onde caiu e quanto mudou. Depois, me explique em 3 frases o que mudou no meu jeito de gastar e o que eu deveria observar no próximo mês.
+10
+Conferir a fatura do cartão</div>
+<p>Parte 3 · Prompt 5 de 5</p>
+<p>Com a fatura em PDF anexada. Se algo parecer estranho, confirme no app do banco antes de contestar.</p>
+<div class="lbl2">Prompt 5 · Cole no Claude</div>
+<div class="code">Anexei a fatura do meu cartão. Liste as compras que podem ser um problema: cobranças em duplicidade, valores fora do meu padrão, nomes de lojas que eu talvez não reconheça e parcelas que ainda vão vir. Para cada uma, diga por que chamou atenção. Não conclua que é fraude: só me mostre o que eu devo conferir.
+Bônus: pra IA ajudar sem atrapalhar
+Peça as contas</div>
+<p>Quando um número for decidir alguma coisa, peça: “mostre o cálculo”. Fica fácil achar um erro de soma ou de categoria.</p>
+<p>Mesma conversa, todo mês</p>
+<p>Volte na mesma conversa e mande o extrato novo. O Claude compara com o que já viu e o acompanhamento fica mais rico.</p>
+<p>Decisão grande é sua</p>
+<p>Use a IA pra organizar e enxergar os números. Investimento, empréstimo e dívida grande você decide com calma, de preferência com um profissional.</p>
+<p>Os links
+Reportagem da Axios: agentes de IA nas contas de banco
+axios.com, 22/10/2026 (em inglês)
+Post de Madison Mills, repórter da Axios
+X, 22/10/2026 (em inglês)
+Jamie Dimon e os agentes de IA no JPMorgan
+Fortune, 15/10/2026 (em inglês)
+Bancos grandes não deixam agentes de fora mover dinheiro
+PYMNTS, 19/10/2026 (em inglês)
+Como enviar arquivos pro Claude
+Central de ajuda oficial (em inglês)
+Open Finance
+Banco Central do Brasil
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece hoje pelo prompt 2, com a fatura do cartão dos últimos 3 meses. Quase todo mundo acha pelo menos uma assinatura esquecida. E guarde a regra de ouro: a IA vê o seu dinheiro, mas quem mexe nele é você.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d32/guia.pdf">https://guias.avoraai.io/d32/guia.pdf</a></td><td>Caminho padrão /d32/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d32</td><td><a href="https://guias.avoraai.io/d32/obrigado">https://guias.avoraai.io/d32/obrigado</a></td></tr><tr><td>Reportagem da Axios: agentes de IA nas contas de banco axios.com, 22/1</td><td><a href="https://www.axios.com/2026/10/22/ai-agents-banks-unauthorized-accounts-access">https://www.axios.com/2026/10/22/ai-agents-banks-unauthorized-accounts-access</a></td></tr><tr><td>Post de Madison Mills, repórter da Axios X, 22/10/2026 (em inglês)</td><td><a href="https://x.com/MadisonMills22/status/2113251043173683683">https://x.com/MadisonMills22/status/2113251043173683683</a></td></tr><tr><td>Jamie Dimon e os agentes de IA no JPMorgan Fortune, 15/10/2026 (em ing</td><td><a href="https://fortune.com/2026/10/15/jamie-dimon-ai-agents-meta-muse-jpmorgan/">https://fortune.com/2026/10/15/jamie-dimon-ai-agents-meta-muse-jpmorgan/</a></td></tr><tr><td>Bancos grandes não deixam agentes de fora mover dinheiro PYMNTS, 19/10</td><td><a href="https://www.pymnts.com/news/artificial-intelligence/2026/big-banks-will-not-let-outside-ai-agents-move-money/">https://www.pymnts.com/news/artificial-intelligence/2026/big-banks-will-not-let-outside-ai-agents-move-money/</a></td></tr><tr><td>Como enviar arquivos pro Claude Central de ajuda oficial (em inglês)</td><td><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">https://support.claude.com/en/articles/8241126-upload-files-to-claude</a></td></tr><tr><td>Open Finance Banco Central do Brasil</td><td><a href="https://www.bcb.gov.br/estabilidadefinanceira/openfinance">https://www.bcb.gov.br/estabilidadefinanceira/openfinance</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De66u9MAFRJ/">instagram.com/p/De66u9MAFRJ</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: agentes-ia-contas-bancarias.</footer></div></body></html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d46 · O brief e os 7 prompts de animação do Claude Motion — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O brief e os 7 prompts de animação do Claude Motion</h1><p class="lead">Guia d46 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O brief e os 7 prompts de animação do Claude Motion</p>
+<p>O Claude Motion é o jeito do Claude de fazer animações curtas: você pede, ele monta a animação como uma página que se mexe (texto, gráfico, forma e imagem) e você baixa como vídeo MP4. Ele não usa modelo de vídeo, então não cria filmagem realista nem pessoas. É feito pra gráfico animado, número que sobe, botão, preço, explicação.</p>
+<p>O método do carrossel é simples: um brief fixo, que define o visual, mais uma linha de cena, que diz o que acontece. O brief nunca muda. Pra cada animação nova você só troca a linha.</p>
+<p>Atenção ao plano: hoje o Claude Motion está em beta nos planos Team e Enterprise. No Team ele já vem ligado. No Enterprise, quem administra a conta liga em Organization settings &gt; Artifacts. Cada animação conta no limite de uso do seu plano, e as mais longas gastam mais.</p>
+<p>Do brief ao vídeo</p>
+<h2>01 · Abra o Claude Motion</h2>
+<p>Pelo chat ou pela aba Artifacts</p>
+<p>Pelo chat: abra uma conversa nova e, na caixa de mensagem, escolha Output e depois Motion. Também funciona só pedir uma animação na conversa.</p>
+<p>Pela aba Artifacts: escolha um modelo do Motion e descreva a animação.</p>
+<h2>02 · Cole o brief</h2>
+<p>É ele que dá o visual limpo, de vidro fosco</p>
+<p>Copie o bloco inteiro. A última linha é onde entra a cena: troque o colchete por um dos 7 prompts abaixo. O formato está em 1080 × 1350, o vertical do feed do Instagram. Pra Reels e Stories, troque por 1080 × 1920.</p>
+<div class="lbl2">Brief pra copiar</div>
+<div class="code">Faz uma animação pra mim. Segue este brief à risca:</div>
+<p>O NÍVEL: padrão de keynote de lançamento. Se não passaria num palco de lançamento, ainda não está pronto.
+FORMATO: 1080 × 1350. Exatamente 6 segundos. O último quadro igual ao primeiro.
+UMA REGRA: um objeto principal ocupando de 60 a 70% do quadro. UMA mudança gostosa de ver e volta ao início.
+VISUAL: claro e limpo. Vidro fosco, sombra suave, profundidade de verdade. Uma ou duas cores.
+TEXTO: fonte pesada. No máximo 5 palavras. O número principal com 120 px ou mais.
+MOVIMENTO: efeito de mola em tudo. Segura o estado final por 1,2 segundo.
+NUNCA: barra cinza de enfeite, ícone de banco de imagem, emoji, fundo escuro.</p>
+<p>A CENA: [cole aqui a linha da cena]</p>
+<h2>03 · Cena 1: Barras → alta</h2>
+<p>Barras que viram uma tendência</p>
+<p>Troque o que está entre colchetes pelos seus dados. No exemplo do carrossel: Cadastros na semana e +200%.</p>
+<div class="lbl2">Linha da cena</div>
+<div class="code">Um card de vidro fosco com &quot;[sua métrica]&quot;. Sete barras sobem uma a uma, passando um pouco do ponto, uma linha brilhante corre pelo topo delas e uma bolinha vai até o fim, onde &quot;[seu número de crescimento]&quot; aparece enorme, em verde.
+04
+Cena 2: Mensal → anual</div>
+<p>O preço que troca de mensal pra anual</p>
+<p>No exemplo: plano Premium, de R$ 49 pra R$ 490 e o selo 2 meses grátis. Use o preço real do seu produto.</p>
+<div class="lbl2">Linha da cena</div>
+<div class="code">Um seletor de celular (Mensal | Anual) em cima de um card de preço &quot;[nome do plano]&quot;. A pílula desliza com efeito de mola e o preço gira de [preço mensal] pra [preço anual], como um contador mecânico, enquanto um selo &quot;[sua oferta]&quot; salta do lado.
+05
+Cena 3: Clique → pronto</div>
+<p>Um botão que clica até o pronto</p>
+<p>No exemplo: Publicar, depois Publicado. Serve pra mostrar o passo final de qualquer coisa: enviar, agendar, comprar.</p>
+<div class="lbl2">Linha da cena</div>
+<div class="code">Um botão grande e brilhante &quot;[palavra do botão]&quot;. Um cursor clica, o botão afunda, vira um círculo com um anel azul de progresso, depois um check verde com uma onda suave, e volta a crescer escrito &quot;[palavra de pronto]&quot;.
+06
+Cena 4: Cartão → pago</div>
+<p>Um cartão que sai da carteira e paga</p>
+<p>No exemplo: R$ 4.850. Peça o cartão sem logo de bandeira, como no carrossel.</p>
+<div class="lbl2">Linha da cena</div>
+<div class="code">Um cartão de pagamento sobe de uma carteira de vidro, um anel de luz corre em volta do botão &quot;Pagar [valor]&quot; e um check verde grande pousa em &quot;Pago&quot;, enquanto o cartão volta pro lugar.
+07
+Cena 5: 0 → 12.480</div>
+<p>Um contador que gira até o seu número</p>
+<p>No exemplo: Inscritos, 12.480 e o selo +18% este mês. Use o número de verdade da sua conta, do seu painel ou do seu relatório.</p>
+<div class="lbl2">Linha da cena</div>
+<div class="code">Um widget de tela de bloqueio &quot;[sua métrica]&quot;. Cada dígito gira sozinho, como contador mecânico, de 0 até [seu número], com um leve desfoque nos dígitos rápidos, e um selo &quot;[sua variação]&quot; entra com mola.
+08
+Cena 6: Peso → negrito</div>
+<p>Um título que muda de peso</p>
+<p>No exemplo: Faz mexer. Funciona melhor com frase curta, de duas ou três palavras.</p>
+<div class="lbl2">Linha da cena</div>
+<div class="code">O título &quot;[seu título]&quot; numa fonte de peso variável. O peso vai do fininho ao negrito letra por letra, como uma onda, as letras respiram, e um controle azul acompanha e quica uma vez no fim.
+09
+Cena 7: Anéis → meta</div>
+<p>Anéis que fecham na sua meta</p>
+<p>No exemplo: Meta batida. Bom pra fechar um mês, um desafio ou uma campanha.</p>
+<div class="lbl2">Linha da cena</div>
+<div class="code">Três anéis de atividade, um dentro do outro (vermelho, verde e azul). Cada um dá a volta com a ponta brilhando e fecha com um pequeno estouro, e &quot;[sua meta numa linha]&quot; aparece grande no centro.
+10
+Ajuste e exporte</div>
+<p>Mude um detalhe sem refazer o resto</p>
+<p>Como a animação é montada em código, dá pra mudar uma coisa só e o resto fica igual. Peça no chat, por exemplo: deixa a segunda parte mais lenta ou troca o número para 18%. Ou ajuste você mesmo no editor.</p>
+<p>Pra baixar, clique em Export e escolha MP4. A animação começa privada: pra mostrar pra alguém, abra e clique em Share. Todas ficam salvas na aba Artifacts.</p>
+<p>Bônus: pra animação sair bonita
+Uma mudança por vídeo</p>
+<p>Se a cena tem três coisas acontecendo, vira bagunça. Um objeto, uma mudança, volta ao início.</p>
+<p>Diga onde vai passar</p>
+<p>Conte pro Claude quem vai assistir e onde: post do Instagram, apresentação da empresa, página de vendas. Isso muda o ritmo e o tamanho do texto.</p>
+<p>Mande os seus dados</p>
+<p>Anexe o relatório, a planilha ou o print com os números. A animação sai com a sua informação, e não com número inventado.</p>
+<p>Crie a sua própria cena</p>
+<p>Siga o molde das 7: o objeto principal, o que ele faz, em que ele termina e o que você troca entre colchetes.</p>
+<p>Não tem Team nem Enterprise?</p>
+<p>O Claude Motion ainda não está nos planos individuais. Nesses planos, a mesma cena pedida no chat pode sair como uma página animada (artifact), que você vê no próprio Claude; pra virar vídeo, grave a tela.</p>
+<p>Links
+Como usar o Claude Motion
+Central de ajuda do Claude
+O que são artifacts
+Central de ajuda do Claude
+Planos do Claude
+Página oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Guarde o brief num lugar fácil e monte uma listinha com as linhas de cena que você mais usa. Assim, cada animação nova é só colar duas coisas. E comece pelo contador ou pelas barras com um número real seu: é o que mais chama atenção num post.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d46/guia.pdf">https://guias.avoraai.io/d46/guia.pdf</a></td><td>Caminho padrão /d46/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d46</td><td><a href="https://guias.avoraai.io/d46/obrigado">https://guias.avoraai.io/d46/obrigado</a></td></tr><tr><td>Como usar o Claude Motion Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/17454997">https://support.claude.com/en/articles/17454997</a></td></tr><tr><td>O que são artifacts Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them</a></td></tr><tr><td>Planos do Claude Página oficial</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De7ibw0lnRK/">instagram.com/p/De7ibw0lnRK</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-motion-animacoes.</footer></div></body></html>

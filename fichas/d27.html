@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d27 · O seu primeiro painel no Claude Dashboards — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O seu primeiro painel no Claude Dashboards</h1><p class="lead">Guia d27 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O seu primeiro painel no Claude Dashboards</p>
+<p>O Claude Dashboards saiu em 8 de outubro de 2026, em beta. Você liga o Claude ao lugar onde ficam os dados da empresa, faz uma pergunta do jeito que falaria com uma pessoa, e ele escreve a consulta (o SQL, a linguagem que busca os números na base), roda e entrega o painel montado.</p>
+<p>Cada gráfico mostra a consulta que fez a conta e quando os dados foram atualizados, e o painel acompanha quando os dados mudam. A própria Anthropic indica o recurso pra perguntas rápidas. Pra uma análise mais a fundo, você manda o painel pra uma ferramenta de análise.</p>
+<p>Ele não substitui o Power BI em tudo, mas resolve o painel do dia a dia sem editor e sem fórmula. Aqui embaixo está o caminho inteiro: o que você precisa, como conectar os dados e os prompts pra começar.</p>
+<p>Do zero ao primeiro painel</p>
+<h2>01 · O que você precisa</h2>
+<p>Plano pago e os dados num lugar que o Claude alcança</p>
+<p>Plano: o Dashboards está em beta nos planos Pro, Max, Team e Enterprise. No plano grátis ele não aparece. Os painéis contam no limite de uso do seu plano.</p>
+<p>No Enterprise, ele vem desligado: o dono da conta liga em Configurações da organização &gt; Artifacts (Organization settings &gt; Artifacts). No Team e no Enterprise, o dono também pode liberar só pra alguns grupos.</p>
+<p>Os dados: uma base de dados da empresa, como BigQuery, Snowflake, Databricks, Amazon Redshift ou ClickHouse, ou um app que você já ligou ao Claude, como o Salesforce.</p>
+<h2>02 · Conecte a sua base de dados</h2>
+<p>Uma vez só, pelos conectores do Claude</p>
+<p>1. No Claude, abra Personalizar &gt; Conectores (Customize &gt; Connectors).</p>
+<p>2. Clique no + ao lado de Conectores e procure o da sua base. O do BigQuery, por exemplo, se chama Google Cloud BigQuery: é feito pelo próprio Google e verificado pela Anthropic.</p>
+<p>3. Clique em Conectar e faça login com a conta que tem acesso aos dados. O Claude só enxerga o que essa conta enxerga.</p>
+<p>No Team e no Enterprise, o dono da conta adiciona o conector antes, em Configurações da organização &gt; Conectores. Depois disso, cada pessoa ainda conecta a própria conta pelo passo 1.</p>
+<p>Na conversa: clique no + no canto de baixo da caixa de mensagem (ou digite /), passe o mouse em Conectores e ligue a sua base.</p>
+<h2>03 · Peça o painel</h2>
+<p>Três jeitos de começar</p>
+<p>No chat: é só pedir um painel em qualquer conversa.</p>
+<p>Pelo botão: clique em Output na caixa de mensagem e escolha Dashboards.</p>
+<p>Pela aba Artifacts: abra a aba, escolha um modelo de Dashboards e descreva o painel que você quer.</p>
+<p>Regra de ouro: peça o que você quer saber, não o gráfico. Em vez de um gráfico de cadastros, pergunte como os cadastros deste mês por canal se comparam com os do mês passado?. E diga o nome da tabela ou do app, se souber onde o dado está.</p>
+<h2>04 · Prompt 1: o painel das 3 cafeterias</h2>
+<p>O exemplo do carrossel, completo</p>
+<p>Troque o que está entre [colchetes] pelo seu negócio. Se não souber o nome das tabelas, apague essa linha: o Claude procura na base.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Conecta no [BigQuery]. Tenho [3 cafeterias]. As vendas estão na tabela [vendas] e as metas na tabela [metas].
+Monta um painel com:
+→ faturamento x meta de cada loja, mês a mês
+→ vendas no balcão, delivery e app
+→ os 10 produtos com mais e os 10 com menos margem
+Coloca um filtro por loja e outro por período.
+05
+Prompt 2: faturamento por região</div>
+<p>O resumo do trimestre numa tela</p>
+<p>Bom pra quem vende em mais de uma cidade ou estado. Troque região por loja, vendedor ou canal, se fizer mais sentido pra você.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Monta um painel do faturamento deste trimestre por região, comparando com o trimestre passado. Mostra também as 5 regiões que mais cresceram e as 5 que mais caíram.
+06
+Prompt 3: cadastros por semana</div>
+<p>Pra quem vende assinatura ou curso</p>
+<p>Mostra se o mês está acima ou abaixo do normal sem ninguém montar planilha.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Mostra os cadastros por semana dos últimos seis meses, separados por plano. Quero ver também como os cadastros desta semana se comparam com a média do mês passado.
+07
+Prompt 4: funil do Salesforce</div>
+<p>Pra quem tem time de vendas</p>
+<p>Precisa do Salesforce conectado ao Claude, pelo mesmo caminho do passo 2.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Monta um painel das minhas oportunidades abertas no Salesforce, por etapa e por responsável. Destaca as que estão paradas na mesma etapa há mais de 30 dias.
+08
+Prompt 5: o painel da segunda-feira</div>
+<p>A reunião da semana pronta</p>
+<p>Monte uma vez e, na segunda, abra o painel: ele acompanha os dados novos.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Monta o painel da reunião de segunda: faturamento da semana passada x semana anterior, ticket médio, os 5 produtos mais vendidos e os clientes novos. Usa visão semanal e deixa os números principais em destaque no topo.
+09
+Prompt 6: ajuste e confira</div>
+<p>Depois que o painel ficou pronto</p>
+<p>Pra mudar o painel, peça na mesma conversa: adiciona um filtro por loja, troca pra visão semanal, tira o gráfico de pizza.</p>
+<p>Pra conferir um número, abra a consulta do gráfico e veja o que o Claude contou. Se estiver errado, avise, como no prompt abaixo.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Abre a consulta do gráfico [faturamento x meta] e me explica em português simples o que ela está somando e de quais tabelas. Se estiver contando pedido cancelado ou devolvido, tira e refaz o gráfico.
+10
+Compartilhe ou mande pra outra ferramenta</div>
+<p>O painel nasce só seu</p>
+<p>Todo painel começa privado. Pra mostrar pra alguém, abra o painel e clique em Compartilhar (Share).</p>
+<p>Pra ir mais a fundo, dá pra mandar o painel direto pro Amplitude, Grafana, Hex, Mixpanel, Omni, Perplexity, PostHog ou Sigma. Databricks Genie, Looker, monday.com e Tableau estão anunciados como em breve.</p>
+<p>Bônus: pra acertar de primeira
+Os dados estão numa planilha?</p>
+<p>O Dashboards puxa de base de dados e de apps conectados. Se o seu controle está num CSV ou Excel, envie o arquivo na conversa e peça os gráficos: o Claude analisa e monta, mas esse painel não se atualiza sozinho. Pra enviar Excel, a opção de execução de código e criação de arquivos precisa estar ligada.</p>
+<p>Comece por uma pergunta só</p>
+<p>Um painel com uma pergunta bem feita vale mais que dez gráficos soltos. Depois vá pedindo o resto na mesma conversa.</p>
+<p>Diga o que conta e o que não conta</p>
+<p>Pedido cancelado entra no faturamento? Frete entra? Fale no prompt e o número sai do jeito que a sua empresa calcula.</p>
+<p>Conta só com o que precisa</p>
+<p>Use uma conta da base que só lê os dados. O Claude enxerga o que essa conta enxerga, nada além.</p>
+<p>E o Power BI?</p>
+<p>O Power BI grátis não compartilha relatório, e o Pro custa US$ 14 por usuário ao mês (página oficial da Microsoft, outubro de 2026). Pra painel rápido do dia a dia, o Claude resolve no plano que você já paga. Pra relatório oficial e análise pesada, o Power BI continua firme.</p>
+<p>Links
+Get started with Claude Dashboards
+Central de ajuda do Claude
+Anúncio do Dashboards e do Motion
+Site oficial do Claude
+Como usar conectores
+Central de ajuda do Claude
+Conector do Google Cloud BigQuery
+Diretório de conectores do Claude
+Preços do Power BI
+Site oficial da Microsoft
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de montar o painel bonito, pergunte ao Claude quais tabelas existem e o que tem em cada uma. Em dois minutos você descobre se os dados estão organizados. E a vantagem fica com quem tem os dados em ordem: painel bom sai de dado limpo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d27/guia.pdf">https://guias.avoraai.io/d27/guia.pdf</a></td><td>Caminho padrão /d27/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d27</td><td><a href="https://guias.avoraai.io/d27/obrigado">https://guias.avoraai.io/d27/obrigado</a></td></tr><tr><td>Get started with Claude Dashboards Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/17454700-get-started-with-claude-dashboards">https://support.claude.com/en/articles/17454700-get-started-with-claude-dashboards</a></td></tr><tr><td>Anúncio do Dashboards e do Motion Site oficial do Claude</td><td><a href="https://claude.com/resources/articles/dashboards-and-motion">https://claude.com/resources/articles/dashboards-and-motion</a></td></tr><tr><td>Como usar conectores Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities</a></td></tr><tr><td>Conector do Google Cloud BigQuery Diretório de conectores do Claude</td><td><a href="https://claude.com/marketplace/connectors/bigquery">https://claude.com/marketplace/connectors/bigquery</a></td></tr><tr><td>Preços do Power BI Site oficial da Microsoft</td><td><a href="https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing">https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De6sHELjJ4g/">instagram.com/p/De6sHELjJ4g</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-dashboards.</footer></div></body></html>
