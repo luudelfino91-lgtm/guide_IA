@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c95 · Jev explicado: o passo a passo pra testar e usar com o Claude Code — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Jev explicado: o passo a passo pra testar e usar com o Claude Code</h1><p class="lead">Guia c95 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Jev explicado: o passo a passo pra testar e usar com o Claude Code</p>
+<p>O Jev é o modelo da TypeSafe AI, lançado em setembro de 2026. Ele é diferente de uma IA de chat: não escreve resposta, não programa e não conversa. Você manda um texto (o contexto) e perguntas fechadas, e ele devolve a resposta de cada uma na hora, com a chance de estar certa.</p>
+<p>Por isso ele é tão rápido e barato. No site oficial, a TypeSafe diz que ele é 193,6 vezes mais rápido e 444,6 vezes mais barato que as IAs de chat nas tarefas desse tipo. São números medidos pela própria empresa, então vale testar no seu caso antes de confiar.</p>
+<p>O Jev não substitui o Claude. A ideia é usar os dois juntos: o Claude faz o trabalho aberto (escrever, raciocinar, programar), e o Jev cuida das decisões pequenas que se repetem milhares de vezes, como separar pedidos, dar nota ou conferir uma resposta antes de agir.</p>
+<p>O passo a passo</p>
+<h2>01 · Entenda os 3 tipos de pergunta</h2>
+<p>O Jev só responde dentro das opções que você define</p>
+<p>Choice (escolha): escolhe uma opção de uma lista. Ex.: qual equipe deve cuidar deste chamado: cobrança, técnica ou vendas? Devolve a escolhida, a chance de cada opção e a confiança.</p>
+<p>Score (nota): dá uma nota numa escala que você descreve. Ex.: o quanto o cliente parece irritado, de calmo a muito irritado. Devolve a nota, a chance de cada nível e a confiança.</p>
+<p>Noul (sim/não): diz a chance de uma frase ser verdade. Ex.: a mensagem pede reembolso? Devolve um número de 0 a 1.</p>
+<p>Dá pra mandar várias perguntas juntas sobre o mesmo texto: ele responde todas de uma vez, e cada pergunta a mais quase não muda o tempo de resposta.</p>
+<h2>02 · Teste no navegador, sem programar</h2>
+<p>O Playground da TypeSafe</p>
+<p>Crie a sua conta no console da TypeSafe e abra o Playground (console.typesafe.ai/playground). Cole um texto no campo do contexto, por exemplo uma mensagem de cliente. Este é o exemplo da documentação oficial (em inglês, a língua em que o Jev funciona melhor):</p>
+<div class="lbl2">Texto de exemplo (contexto)</div>
+<div class="code">Our API integration started returning 500 errors on every request about 20 minutes ago, and we can&#x27;t process any customer orders until this is fixed.</div>
+<p>Tradução: a integração começou a dar erro em todo pedido há uns 20 minutos, e não conseguimos processar nenhuma compra até isso ser resolvido. Agora adicione a primeira pergunta, do tipo sim/não: a mensagem passa urgência?</p>
+<h2>03 · Cole a primeira pergunta</h2>
+<p>Uma pergunta sim/não pronta</p>
+<p>No campo das perguntas do Playground, cole o bloco abaixo. Ele cria a pergunta urgency, do tipo sim/não (noul). A resposta vem como um número entre 0 e 1: quanto mais perto de 1, maior a chance de a mensagem ser urgente.</p>
+<div class="lbl2">Pergunta pra colar</div>
+<div class="code">{
+&quot;urgency&quot;: {
+&quot;type&quot;: &quot;noul&quot;,
+&quot;instructions&quot;: &quot;Does this message express urgency?&quot;
+}
+}</div>
+<p>Depois, misture os tipos: acrescente uma escolha (qual equipe) e uma nota (o quanto o cliente está irritado) e veja as três respostas chegarem juntas.</p>
+<h2>04 · Instale a skill oficial no Claude Code</h2>
+<p>Dois comandos no terminal</p>
+<p>A TypeSafe tem uma skill pronta pro Claude Code. Ela ensina o Claude a usar o Jev do jeito certo: os tipos de pergunta, os formatos e os padrões recomendados. Abra o terminal e rode os dois comandos, um de cada vez. O primeiro adiciona a loja de plugins da TypeSafe, e o segundo instala a skill.</p>
+<div class="lbl2">Comandos pro terminal</div>
+<div class="code">claude plugin marketplace add typesafe-ai/skills
+claude plugin install typesafe@typesafe-ai</div>
+<p>Reinicie o Claude Code ou rode /reload-plugins. Pra chamar a skill direto, use /typesafe:typesafe-ai. Em qualquer pedido, também funciona escrever use a skill da TypeSafe.</p>
+<h2>05 · Peça pro Claude achar onde o Jev ajuda</h2>
+<p>Pedido 1: encontrar oportunidades no seu projeto</p>
+<p>Abra o Claude Code na pasta do seu projeto e mande o pedido abaixo. Ele procura as partes do código que tentam adivinhar coisas com regras frágeis e que ficariam melhores com uma pergunta pro Jev.</p>
+<div class="lbl2">Pedido pro Claude Code</div>
+<div class="code">Use a skill da TypeSafe. Explore este projeto e encontre os lugares onde uma decisão inteligente do Jev poderia substituir regras complicadas, buscas por palavra-chave ou código frágil que tenta interpretar texto. Me mostre as 3 melhores oportunidades, com o que mudaria em cada uma, antes de alterar qualquer arquivo.
+06
+Deixe o Claude testar com a sua chave</div>
+<p>Pedido 2: experimentos baratos antes de mudar o código</p>
+<p>Crie uma chave de acesso no console da TypeSafe (console.typesafe.ai/keys) e guarde no terminal com o comando abaixo, trocando o texto entre aspas pela sua chave. A chave é como uma senha: não cole em conversa nem em arquivo que vai para a internet.</p>
+<div class="lbl2">Guardar a chave no terminal</div>
+<div class="code">export TYPESAFE_API_KEY=&quot;sua-chave-aqui&quot;</div>
+<p>Depois, no Claude Code, peça: Use a skill da TypeSafe. Rode alguns testes baratos com a chave que está em TYPESAFE_API_KEY e me proponha mudanças com base nos resultados mais promissores.</p>
+<h2>07 · Monte uma triagem de mensagens</h2>
+<p>Pedido 3: um primeiro projeto completo</p>
+<p>Se você ainda não tem um projeto, comece por este: o Claude monta um programinha que lê mensagens e responde, pra cada uma, se é urgente, qual equipe deve cuidar e o quanto o cliente está irritado.</p>
+<div class="lbl2">Pedido pro Claude Code</div>
+<div class="code">Use a skill da TypeSafe. Crie um programa simples que lê uma lista de mensagens de clientes e, pra cada uma, pergunta ao Jev numa chamada só: 1) se é urgente (sim/não), 2) qual equipe deve cuidar (cobrança, técnica ou vendas) e 3) o quanto o cliente parece irritado (calmo, irritado, muito irritado). Coloque todas as perguntas e os limites de decisão num arquivo só, fácil de revisar. Me faça perguntas sobre o tipo de mensagem antes de começar.</div>
+<p>Revise as perguntas que o Claude escrever: a própria TypeSafe avisa que os agentes ainda não são bons em escrever perguntas pro Jev, então ajuste junto com ele.</p>
+<p>Bônus: o que saber antes de usar
+Resposta válida não é resposta certa</p>
+<p>O Jev nunca responde fora das opções que você deu, mas pode escolher a opção errada. Use a chance e a confiança pra decidir quando agir sozinho e quando chamar o Claude ou uma pessoa.</p>
+<p>Inglês funciona melhor</p>
+<p>A documentação diz que o inglês é a língua principal do treino. Português funciona, mas teste com os seus textos antes de confiar.</p>
+<p>Quanto custa</p>
+<p>Na página oficial de modelos: US$ 0,042 por milhão de tokens de entrada (o texto que você manda). A resposta não é cobrada.</p>
+<p>Perguntas pequenas e separadas</p>
+<p>Ele funciona melhor com perguntas simples, do tipo que uma pessoa responderia em poucos segundos. Uma avaliação grande vira várias perguntas, e o seu código junta as respostas.</p>
+<p>Mantenha a skill atualizada</p>
+<p>Skill velha pode fazer o Claude inventar campos que não existem. Pra atualizar: claude plugin marketplace update typesafe-ai e depois claude plugin update typesafe@typesafe-ai.</p>
+<p>Links
+TypeSafe AI (site oficial do Jev)
+Site oficial
+Introdução ao Jev
+Documentação oficial
+Primeiros passos e Playground
+Documentação oficial
+Skill da TypeSafe pro Claude Code
+Documentação oficial
+Preços e limites do Jev
+Documentação oficial
+Código da skill (typesafe-ai/skills)
+GitHub
+Como instalar plugins no Claude Code
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não troque o Claude pelo Jev: junte os dois. Deixe o Claude escrever e pensar, e use o Jev nas perguntas pequenas que se repetem o dia inteiro, como é urgente? ou qual equipe?. Comece pelo Playground com mensagens reais do seu negócio e só depois peça pro Claude Code montar o resto.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c95/guia.pdf">https://guias.avoraai.io/c95/guia.pdf</a></td><td>Caminho padrão /c95/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c95</td><td><a href="https://guias.avoraai.io/c95/obrigado">https://guias.avoraai.io/c95/obrigado</a></td></tr><tr><td>TypeSafe AI (site oficial do Jev) Site oficial</td><td><a href="https://typesafe.ai/">https://typesafe.ai/</a></td></tr><tr><td>Introdução ao Jev Documentação oficial</td><td><a href="https://docs.typesafe.ai/introduction">https://docs.typesafe.ai/introduction</a></td></tr><tr><td>Primeiros passos e Playground Documentação oficial</td><td><a href="https://docs.typesafe.ai/introduction/quickstart">https://docs.typesafe.ai/introduction/quickstart</a></td></tr><tr><td>Skill da TypeSafe pro Claude Code Documentação oficial</td><td><a href="https://docs.typesafe.ai/agent-skill">https://docs.typesafe.ai/agent-skill</a></td></tr><tr><td>Preços e limites do Jev Documentação oficial</td><td><a href="https://docs.typesafe.ai/models">https://docs.typesafe.ai/models</a></td></tr><tr><td>Código da skill (typesafe-ai/skills) GitHub</td><td><a href="https://github.com/typesafe-ai/skills">https://github.com/typesafe-ai/skills</a></td></tr><tr><td>Como instalar plugins no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/discover-plugins">https://code.claude.com/docs/en/discover-plugins</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De5bbIWFck9/">instagram.com/p/De5bbIWFck9</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: ia-200x-mais-rapida-barata.</footer></div></body></html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c74 · Monte o seu JARVIS com o Claude Code em 5 passos — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Monte o seu JARVIS com o Claude Code em 5 passos</h1><p class="lead">Guia c74 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Monte o seu JARVIS com o Claude Code em 5 passos</p>
+<p>O JARVIS aqui não é um app pronto pra baixar: é um assistente que você monta em volta do seu trabalho, com o Claude Code fazendo as tarefas e o Obsidian guardando a memória. Cada passo abaixo tem o que fazer e o prompt pra colar.</p>
+<p>O que você precisa: um plano pago do Claude (Pro ou Max, ou Team e Enterprise na empresa; o plano grátis não inclui o Claude Code), o Claude Code instalado (no terminal ou na aba Code do app do Claude no computador) e o Obsidian, que é grátis.</p>
+<p>Você não precisa saber programar. Quem escreve os arquivos é o Claude: você explica o que quer, confere o resultado e pede ajuste.</p>
+<p>Os 5 passos, um por um</p>
+<h2>01 · Passo 1: monte a base de skills</h2>
+<p>Skill é uma tarefa escrita uma vez. O Claude executa.</p>
+<p>Skill é um arquivo de instruções (SKILL.md) que ensina o Claude a fazer uma tarefa do seu jeito. Ela vira um comando com barra, como /plano-do-dia, e o Claude também usa sozinho quando o pedido combina com a descrição dela. As suas skills ficam em ~/.claude/skills/&lt;nome&gt;/SKILL.md e valem em todas as pastas do seu computador.</p>
+<p>Pra descobrir quais criar, rode /insights no Claude Code. Ele gera um relatório das suas sessões recentes neste computador: em que você trabalha, como usa o Claude Code e onde as coisas dão errado. Depois mande o prompt abaixo.</p>
+<div class="lbl2">Prompt pra achar as suas skills</div>
+<div class="code">Olhando o relatório do /insights e o que eu fiz nas últimas semanas, que tarefas eu repito e que poderiam virar skill? Monte uma tabela com: a área (ex.: agenda, clientes, finanças), a tarefa, o nome da skill (curto, com hífen) e se ela pode rodar sozinha num horário ou se eu preciso conferir antes. Comece pelas 3 que mais me economizam tempo.</div>
+<p>Escolheu uma? Peça: Cria a skill /plano-do-dia em ~/.claude/skills. Ela lê a minha agenda e as minhas notas de hoje e monta um plano com as 3 prioridades do dia. Escreve uma descrição clara pra você saber quando usar. Teste, ajuste e só depois passe pra próxima.</p>
+<p>As 3 regras da base: fez 2 vezes na mão, vira skill. Deu certo 5 vezes seguidas, pode virar automação (o app do Claude no computador tem tarefas agendadas). Se a skill manda mensagem, gasta dinheiro ou publica algo, você confere antes.</p>
+<h2>02 · Passo 2: monte a memória no Obsidian</h2>
+<p>Descreve as pastas no CLAUDE.md. O Claude segue o mapa.</p>
+<p>O Obsidian é um app grátis de notas que guarda tudo como arquivos de texto numa pasta do seu computador, o cofre. Como são arquivos comuns, o Claude Code lê e escreve neles. Crie um cofre novo no Obsidian e abra o Claude Code nessa pasta.</p>
+<p>O CLAUDE.md é um arquivo que o Claude Code lê no começo de toda conversa. É ali que fica o mapa do cofre: o que vai em cada pasta e como salvar o trabalho.</p>
+<div class="lbl2">Prompt pra montar o cofre</div>
+<div class="code">Organiza esta pasta como a memória do meu assistente. Cria as pastas: bruto/ (tudo que eu capturo: ideias, links, transcrições, sem organizar), wiki/ (artigos organizados por assunto, um arquivo por tema) e entregas/ (tudo que você produz pra mim: planos, relatórios, propostas, com a data no nome). Depois cria o CLAUDE.md com o mapa dessas pastas e estas regras: 1) antes de responder, procure na wiki/ o que já sabemos; 2) o que for entregue vai pra entregas/; 3) uma vez por semana eu peço pra você transformar o bruto/ em artigos da wiki/. Escreve tudo em português.</div>
+<p>Abra o cofre no Obsidian e confira as pastas. Daqui pra frente, cada plano e relatório que as skills fazem vira uma nota que você acha, lê e edita no Obsidian.</p>
+<h2>03 · Passo 3: coloque a voz</h2>
+<p>Você fala, o Claude escreve. O Kokoro lê a resposta.</p>
+<p>Pra ele te ouvir: o Claude Code já tem ditado por voz. Rode /voice, segure a tecla Espaço enquanto fala e solte pra terminar: o texto aparece na caixa de mensagem. Com /voice tap, você toca uma vez pra começar e outra pra enviar. Pra ditar em português, mude o idioma em /config (opção de idioma, Portuguese).</p>
+<p>Vale saber: o áudio do /voice vai pros servidores da Anthropic pra virar texto, não gasta as suas mensagens e só funciona com login de conta do Claude. Se você quer tudo sem internet, o faster-whisper é uma versão do Whisper (o modelo de transcrição de código aberto) que roda no seu computador, e o Claude Code pode instalar pra você.</p>
+<p>Pra ele te responder em voz alta: o Kokoro é um modelo de voz de código aberto que roda no seu computador, sem internet, e tem vozes em português do Brasil. O jeito de ligar é um hook: um comando que o Claude Code roda sozinho quando termina de responder.</p>
+<div class="lbl2">Prompt pra ele falar de volta</div>
+<div class="code">Quero que você leia em voz alta um resumo curto de cada resposta sua. Instala o kokoro-onnx (github.com/thewh1teagle/kokoro-onnx), baixa os arquivos do modelo e das vozes que o README indica e escolhe uma voz em português do Brasil. Depois cria um hook do tipo Stop nas minhas configurações do Claude Code que pega a sua última resposta, resume em até 2 frases e toca o áudio no meu computador. Me explica cada passo antes de rodar e testa no fim.</div>
+<p>Se a voz ficar chata em algum momento, peça pra desligar o hook. Ele fica nas configurações e sai com um pedido.</p>
+<h2>04 · Passo 4: cada pedido no modelo certo</h2>
+<p>Uma linha na skill: model: haiku</p>
+<p>Nem todo pedido precisa do modelo mais forte. Cada skill pode dizer qual modelo usar, no campo model do topo do SKILL.md. Como o Claude escolhe a skill pelo que você pediu, o pedido simples cai na skill rápida e o pesado na mais capaz.</p>
+<p>Haiku é o rápido e barato, pra perguntas curtas. Sonnet é o do dia a dia. Opus é pro raciocínio mais difícil. Usar o modelo menor no que é simples poupa o limite do seu plano.</p>
+<div class="lbl2">Modelo de skill com o modelo escolhido</div>
+<div class="code">---
+name: resumo-ia
+description: Resume as notícias de IA mais importantes do dia em 5 tópicos curtos. Use quando eu pedir as notícias de IA ou o resumo do dia.
+model: haiku
+---</div>
+<p>Procure as notícias de IA de hoje em fontes confiáveis.
+Escolha as 5 mais importantes pra quem usa IA no trabalho.
+Pra cada uma: título, o que aconteceu em 1 frase e o link.
+Salve o resultado em entregas/AAAA-MM-DD-resumo-ia.md.</p>
+<p>Pra ajustar as que você já tem, peça: Revisa as minhas skills em ~/.claude/skills e coloca model: haiku nas tarefas simples, sonnet nas do dia a dia e opus nas que exigem mais raciocínio. Me mostra a lista antes de mudar.</p>
+<h2>05 · Passo 5: monte o painel do seu jeito</h2>
+<p>Seus botões, suas abas, o Claude por trás</p>
+<p>Com as skills gerando relatórios e entregas, o painel junta tudo num lugar só: um botão pra cada skill e abas pras entregas. Por trás, cada botão chama o Claude Code sem abrir a conversa (o comando claude -p &quot;pedido&quot;). Você escolhe onde ele mora: num app no navegador ou num plugin dentro do Obsidian.</p>
+<div class="lbl2">Prompt do painel no navegador</div>
+<div class="code">Cria um painel simples que roda no meu computador e abre no navegador. Ele tem: 1) um botão pra cada skill que está em ~/.claude/skills, com o nome e a descrição; 2) ao clicar, roda a skill com o comando claude -p e mostra a resposta na tela; 3) uma aba Entregas que lista os arquivos da pasta entregas/ do meu cofre, do mais novo pro mais antigo, e abre cada um. Visual escuro e limpo, texto em português, sem login. Me explica como abrir e como desligar.</div>
+<p>Prefere dentro do Obsidian? Peça: Cria um plugin do Obsidian só pra mim chamado Painel, com uma aba lateral que mostra um botão pra cada skill e as notas mais recentes de entregas/. Cada botão roda a skill com claude -p e salva a resposta como nota. Me ensina a ativar o plugin no Obsidian.</p>
+<p>Comece com 3 botões e acrescente conforme usa. Painel cheio de botão que você não clica só atrapalha.</p>
+<p>Bônus: divida com o seu time
+Skills do projeto, pra todo mundo</p>
+<p>Skill salva em .claude/skills/ dentro da pasta de um projeto vale pra quem trabalha nele. Compartilhe a pasta e o time inteiro usa as mesmas skills.</p>
+<p>O painel de cada um</p>
+<p>Monte um painel por pessoa, só com os botões das tarefas dela. Quem nunca abriu um terminal clica no botão e o Claude Code faz o trabalho por trás.</p>
+<p>Cada pessoa com o próprio plano</p>
+<p>Cada um precisa do próprio acesso ao Claude Code. Em empresa, o plano Team junta todo mundo numa conta só.</p>
+<p>Comece pequeno</p>
+<p>Uma skill que funciona todo dia vale mais que dez que ninguém usa. Divida com o time só o que já deu certo com você.</p>
+<p>Links
+Skills no Claude Code
+Documentação oficial
+Memória e CLAUDE.md
+Documentação oficial
+Ditado por voz (/voice)
+Documentação oficial
+Escolher o modelo
+Documentação oficial
+Hooks
+Documentação oficial
+Obsidian
+Site oficial (grátis)
+kokoro-onnx
+GitHub (voz que fala)
+faster-whisper
+GitHub (voz que ouve, sem internet)
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente montar os 5 passos num dia. Faz o passo 1 e o 2 essa semana: duas ou três skills boas e o cofre organizado já mudam o seu dia. A voz e o painel são o acabamento, e ficam bem melhores quando você já sabe quais tarefas usa todo dia.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c74/guia.pdf">https://guias.avoraai.io/c74/guia.pdf</a></td><td>Caminho padrão /c74/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c74</td><td><a href="https://guias.avoraai.io/c74/obrigado">https://guias.avoraai.io/c74/obrigado</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Memória e CLAUDE.md Documentação oficial</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Ditado por voz (/voice) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/voice-dictation">https://code.claude.com/docs/en/voice-dictation</a></td></tr><tr><td>Escolher o modelo Documentação oficial</td><td><a href="https://code.claude.com/docs/en/model-config">https://code.claude.com/docs/en/model-config</a></td></tr><tr><td>Hooks Documentação oficial</td><td><a href="https://code.claude.com/docs/en/hooks-guide">https://code.claude.com/docs/en/hooks-guide</a></td></tr><tr><td>Obsidian Site oficial (grátis)</td><td><a href="https://obsidian.md">https://obsidian.md</a></td></tr><tr><td>kokoro-onnx GitHub (voz que fala)</td><td><a href="https://github.com/thewh1teagle/kokoro-onnx">https://github.com/thewh1teagle/kokoro-onnx</a></td></tr><tr><td>faster-whisper GitHub (voz que ouve, sem internet)</td><td><a href="https://github.com/SYSTRAN/faster-whisper">https://github.com/SYSTRAN/faster-whisper</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De4G0WcFftO/">instagram.com/p/De4G0WcFftO</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: jarvis-claude-code-5-passos.</footer></div></body></html>

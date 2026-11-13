@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c78 · Gemini Notebook como fábrica de skills do Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Gemini Notebook como fábrica de skills do Claude</h1><p class="lead">Guia c78 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Gemini Notebook como fábrica de skills do Claude</p>
+<p>Uma skill é um arquivo de instruções que ensina o Claude a fazer uma tarefa sempre do mesmo jeito: responder cliente, escrever e-mail, montar uma página. O arquivo se chama SKILL.md e tem duas partes: um cabeçalho curto, com o nome e quando usar, e a receita em texto.</p>
+<p>O Gemini Notebook é o antigo NotebookLM, do Google, que mudou de nome em julho de 2026. Você coloca nele os seus materiais (PDFs, sites, vídeos do YouTube, documentos) e ele responde com base no que está ali, mostrando de onde tirou cada parte. Isso faz dele um ótimo lugar pra escrever a receita da skill: ela sai do seu material, e não da cabeça da IA.</p>
+<p>O ciclo é este: junta as fontes, pede o SKILL.md, salva no Claude e testa. Depois repete pra cada tarefa nova.</p>
+<p>O passo a passo</p>
+<h2>01 · Junte as melhores fontes</h2>
+<p>Um caderno por tarefa</p>
+<p>Abra o Gemini Notebook (notebook.google.com), crie um caderno novo e clique em Adicionar fontes. Vale PDF, site, vídeo público do YouTube, Google Docs, Slides, texto colado e mais. Na conta grátis cabem até 50 fontes por caderno.</p>
+<p>Coloque só material bom e do mesmo assunto: o seu manual de atendimento, as respostas que mais funcionaram, um curso que você fez, as regras da sua marca. A skill vai ser tão boa quanto essas fontes. E use só material que você tem direito de usar.</p>
+<h2>02 · Peça o SKILL.md</h2>
+<p>O prompt da fábrica</p>
+<p>Com as fontes marcadas, cole este prompt no chat do caderno. Troque o que está entre [colchetes].</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Use somente as fontes deste caderno. Escreva um arquivo SKILL.md para o Claude que ensine a fazer esta tarefa: [DESCREVA A TAREFA, ex.: responder clientes no suporte da minha loja].</div>
+<p>Siga exatamente este formato:</p>
+<p>---
+name: [nome-curto-com-hifens]
+description: [O que a skill faz e quando usar, em uma frase de até 200 caracteres]
+---</p>
+<p># [Nome da skill]</p>
+<p>## Quando usar
+[situações em que o Claude deve usar esta skill]</p>
+<p>## Passo a passo
+[a receita em passos numerados, do jeito que as fontes ensinam]</p>
+<p>## Regras
+[o que sempre fazer e o que nunca fazer, tirado das fontes]</p>
+<p>## Exemplos
+[2 exemplos curtos de pedido e resposta ideal, baseados nas fontes]</p>
+<p>Regras para você: não invente nada que não esteja nas fontes. Se faltar informação para alguma parte, escreva [FALTA: o que falta] no lugar. Não coloque números de citação no texto. Entregue só o conteúdo do arquivo, começando pela linha ---.</p>
+<p>Leia a resposta inteira. Onde aparecer [FALTA: …], complete você ou acrescente uma fonte que cubra isso e peça de novo. Se ainda vier algum número de citação no meio do texto, apague.</p>
+<h2>03 · Salve no Claude</h2>
+<p>No app ou no Claude Code</p>
+<p>Copie a resposta e salve num arquivo de texto chamado SKILL.md, dentro de uma pasta com o mesmo nome do campo name (por exemplo, resposta-suporte/SKILL.md).</p>
+<p>No app do Claude: nas configurações, em Capabilities (Recursos), deixe ligada a opção de criar e editar arquivos (Code execution and file creation). Compacte a pasta num arquivo .zip (a pasta tem que estar dentro do .zip, não só o arquivo solto). Depois vá em Customize › Skills (Personalizar › Skills), clique no +, em Create skill e em Upload a skill, e escolha o .zip. Funciona nos planos Free, Pro e Max; no Team e no Enterprise, o administrador precisa deixar as skills ligadas.</p>
+<p>No Claude Code: salve a pasta em ~/.claude/skills/ pra valer em todos os projetos, ou em .claude/skills/ dentro do projeto pra valer só nele. O Claude Code percebe a skill nova sem reiniciar.</p>
+<div class="lbl2">Onde fica no Claude Code</div>
+<div class="code"># vale em todos os projetos
+~/.claude/skills/resposta-suporte/SKILL.md</div>
+<p># vale só neste projeto
+.claude/skills/resposta-suporte/SKILL.md</p>
+<h2>04 · Teste a skill</h2>
+<p>O Claude lê e segue a receita</p>
+<p>Faça um pedido que combine com a descrição, do jeito que você pediria no dia a dia. O Claude usa a skill sozinho quando o pedido bate com o campo description. No Claude Code, dá pra chamar direto com / e o nome da skill, por exemplo /resposta-suporte.</p>
+<p>Se o Claude não usar a skill quando devia, a descrição está vaga: deixe mais claro quando ela serve. Se a resposta sair diferente do que você quer, ajuste a receita ou as regras.</p>
+<h2>05 · Uma skill por tarefa</h2>
+<p>Repita o ciclo</p>
+<p>Cada tarefa ganha a sua skill: uma pra e-mail, uma pra landing page, uma pro FAQ, uma pra resposta de suporte. Skills pequenas e focadas funcionam melhor do que uma gigante que tenta fazer tudo, e o Claude combina mais de uma quando precisa.</p>
+<p>Pra cada nova: um caderno com as fontes daquele assunto, o mesmo prompt com a tarefa trocada, salvar e testar.</p>
+<p>Bônus: exemplo de skill pronta
+Como fica o arquivo</p>
+<p>Um SKILL.md de resposta de suporte começa assim: --- / name: resposta-suporte / description: Responde clientes da loja com o tom e as políticas da marca. Use quando pedirem uma resposta de suporte ou de atendimento. / ---, e embaixo vêm Quando usar, Passo a passo, Regras e Exemplos.</p>
+<p>Fonte boa, skill boa</p>
+<p>Se o material tem regras que se contradizem, a skill vai sair confusa. Tire as versões velhas do caderno antes de pedir o arquivo.</p>
+<p>Baseado nas fontes não é infalível</p>
+<p>O Gemini Notebook responde com base no que você colocou e mostra de onde tirou, mas ainda pode entender algo errado. Leia o arquivo antes de salvar, principalmente preços, prazos e políticas.</p>
+<p>Atualizou o material? Atualize a skill</p>
+<p>Troque a fonte no caderno, peça o arquivo de novo e substitua o antigo. No app do Claude, envie o .zip novo; no Claude Code, é só salvar por cima.</p>
+<p>Nada de senha na skill</p>
+<p>Nunca coloque senha, chave de acesso ou dado pessoal de cliente dentro do SKILL.md.</p>
+<p>Links
+Gemini Notebook
+Site oficial do Google
+Fontes aceitas no Gemini Notebook
+Central de ajuda do Google
+Usar skills no app do Claude
+Central de ajuda do Claude
+Como criar uma skill
+Central de ajuda do Claude
+Skills no Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela tarefa que você mais repete na semana. Pegue as 5 melhores respostas que você já deu sobre ela, coloque no caderno como fonte e peça a skill. Em vez de explicar tudo de novo a cada conversa, o Claude passa a fazer do seu jeito.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c78/guia.pdf">https://guias.avoraai.io/c78/guia.pdf</a></td><td>Caminho padrão /c78/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c78</td><td><a href="https://guias.avoraai.io/c78/obrigado">https://guias.avoraai.io/c78/obrigado</a></td></tr><tr><td>Gemini Notebook Site oficial do Google</td><td><a href="https://notebook.google.com">https://notebook.google.com</a></td></tr><tr><td>Fontes aceitas no Gemini Notebook Central de ajuda do Google</td><td><a href="https://support.google.com/notebooklm/answer/16215270">https://support.google.com/notebooklm/answer/16215270</a></td></tr><tr><td>Usar skills no app do Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">https://support.claude.com/en/articles/12512180-use-skills-in-claude</a></td></tr><tr><td>Como criar uma skill Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">https://support.claude.com/en/articles/12512198-how-to-create-custom-skills</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De4VgiIFYXK/">instagram.com/p/De4VgiIFYXK</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: notebooklm-fabrica-skills-claude.</footer></div></body></html>

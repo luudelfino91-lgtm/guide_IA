@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c90 · Monte o seu escritório de agentes de IA — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Monte o seu escritório de agentes de IA</h1><p class="lead">Guia c90 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Monte o seu escritório de agentes de IA</p>
+<p>O escritório do carrossel existe de verdade, só que com outra cara: é o Paperclip, um programa grátis e de código aberto que transforma as IAs que você já usa num time com chefe. Você escreve a meta, o agente CEO monta a estratégia, você aprova, e ele divide o trabalho em tarefas pros outros agentes.</p>
+<p>Na tela, ele parece um gerenciador de tarefas: um quadro com quem está em cada tarefa, o que travou, o histórico de tudo e quanto cada agente gastou. Os bonecos do carrossel são só a ilustração disso.</p>
+<p>Cada agente é uma IA que roda no seu computador: Claude Code, Codex, Gemini CLI, Cursor, OpenCode e outras. O Paperclip não cobra nada. Quem cobra é a IA de cada agente, pela sua assinatura ou pela sua chave de API. Por isso o passo do limite de gasto vem antes de soltar o time.</p>
+<p>Passo a passo</p>
+<h2>01 · Instale o Node.js 24</h2>
+<p>O motor que o Paperclip usa</p>
+<p>Baixe o instalador em nodejs.org e escolha a versão LTS. Depois, abra o Terminal (no Mac, procure Terminal; no Windows, PowerShell) e confira a versão. Tem que aparecer v24.11.0 ou mais nova.</p>
+<div class="lbl2">Comando pra conferir</div>
+<div class="code">node --version
+02
+Instale o Claude Code</div>
+<p>Ele vai ser o seu CEO</p>
+<p>O Paperclip usa o Claude Code instalado no seu computador pra rodar os agentes do Claude. Se ainda não tem, cole o comando abaixo no Terminal do Mac ou do Linux. No Windows, use irm https://claude.ai/install.ps1 | iex no PowerShell.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<p>Depois, rode claude uma vez e entre com a sua conta do Claude.</p>
+<h2>03 · Suba o Paperclip</h2>
+<p>Um comando abre o escritório</p>
+<p>Cole o comando abaixo no Terminal, como usuário normal (sem sudo). Ele baixa o Paperclip, cria um banco de dados no seu computador e abre o painel no navegador, em http://localhost:3100.</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="code">npx paperclipai onboard --yes</div>
+<p>O Terminal fica aberto enquanto o Paperclip roda: fechou a janela, o escritório para. Depois de reiniciar o computador, abra de novo com npx paperclipai run.</p>
+<h2>04 · Crie a empresa e escreva a meta</h2>
+<p>No app ela aparece como organização</p>
+<p>O painel abre num assistente. Dê um nome pra organização e clique em Continue. A meta você escreve depois, na área Goals. É ela que guia tudo o que o CEO faz.</p>
+<p>Meta boa tem um resultado claro e um prazo. Em vez de crescer o negócio, escreva o que tem que estar pronto e até quando. Tem três prontas no fim do guia.</p>
+<h2>05 · Contrate o CEO com o Claude Code</h2>
+<p>O primeiro agente é sempre o chefe</p>
+<p>Em Agents, clique em New Agent, dê o nome CEO e escolha o adaptador Claude Code. Na etapa Connect, entre com a sua assinatura do Claude ou cole uma chave de API da Anthropic. Em Configure, escolha o modelo: o mais forte pro CEO, um mais rápido e barato pros agentes de rotina.</p>
+<h2>06 · Ponha limite de gasto antes de ligar</h2>
+<p>Pra não ter susto na fatura</p>
+<p>Cada vez que um agente trabalha, a IA cobra pelo texto que lê e escreve. Em Audit › Budgets, defina um teto por mês pra empresa e pra cada agente. Quando o teto chega, o Paperclip pausa o agente sozinho.</p>
+<p>A própria documentação estima de 5 a 20 dólares pra testar e de 20 a 100 dólares por mês com uma empresa ativa. Comece com um teto baixo e aumente se precisar.</p>
+<h2>07 · Ligue o CEO e aprove a estratégia</h2>
+<p>Nada anda sem o seu ok</p>
+<p>Abra o CEO, vá em Harness / Runtime e, no cartão Run Policy, ligue Heartbeat on interval. O número é de quanto em quanto tempo ele acorda pra trabalhar (3600 segundos = uma vez por hora). Pra não esperar, clique em Run now.</p>
+<p>Na primeira rodada, ele lê a meta e manda a estratégia pra Approvals. Leia com calma: dá pra aprovar, recusar ou pedir revisão com um comentário. Depois de aprovada, as tarefas aparecem em Issues.</p>
+<h2>08 · Deixe o CEO montar o time</h2>
+<p>Você só aprova as contratações</p>
+<p>Quando precisar de ajuda, o CEO pede pra contratar um agente novo (um programador, um pesquisador, um revisor). O pedido chega em Approvals com o cargo, a IA que vai rodar e o orçamento. Abra See full request antes de aprovar.</p>
+<p>Cada agente pode usar uma IA diferente: Claude Code, Codex, Gemini CLI, Cursor, OpenCode, entre outras. Pra usar o Codex ou o Gemini, instale a ferramenta deles no mesmo computador.</p>
+<h2>09 · Meta pronta 1: página de vendas</h2>
+<p>Copie, troque os colchetes e cole em Goals</p>
+<p>Uma meta com resultado claro e prazo, do jeito que o CEO consegue transformar em tarefas.</p>
+<div class="lbl2">Meta pra copiar</div>
+<div class="code">Colocar no ar, até [DATA], uma página de vendas para [PRODUTO], com título, benefícios, perguntas frequentes e um botão de compra, testada no celular e no computador.
+10
+Meta pronta 2: conteúdo do mês</div>
+<p>Pra quem posta todo dia</p>
+<p>O time prepara o mês inteiro enquanto você grava.</p>
+<div class="lbl2">Meta pra copiar</div>
+<div class="code">Entregar, até [DATA], 20 roteiros de Reels sobre [TEMA] para [PÚBLICO], cada um com gancho, passo a passo e chamada para comentar, mais uma planilha com a data de cada post e o assunto.
+11
+Meta pronta 3: pesquisa de concorrentes</div>
+<p>Pra decidir preço e posicionamento</p>
+<p>Pedir o link de cada informação ajuda você a conferir o que o time trouxe.</p>
+<div class="lbl2">Meta pra copiar</div>
+<div class="code">Entregar, até [DATA], um relatório com os 10 principais concorrentes de [MEU NEGÓCIO], com preço, o que cada um oferece, pontos fortes e fracos e o link de onde veio cada informação, e terminar com 3 oportunidades para o meu negócio.
+Bônus: pro escritório render sem susto
+Um agente de cada vez</div>
+<p>Comece com o CEO e um agente. Só contrate o próximo quando o primeiro estiver entregando bem.</p>
+<p>Modelo certo pra cada cargo</p>
+<p>O modelo mais forte vale a pena no CEO, que pensa a estratégia. Pros agentes de rotina, um modelo mais rápido gasta menos.</p>
+<p>Acorde o time com calma</p>
+<p>Um heartbeat de hora em hora já faz o time andar. Intervalo curto demais gasta mais sem entregar mais.</p>
+<p>Confira o que chega</p>
+<p>Os agentes erram. Leia as entregas em Issues antes de publicar ou mandar pra cliente.</p>
+<p>Links
+Paperclip no GitHub
+Repositório oficial (grátis, licença MIT)
+Instalação do Paperclip
+Documentação oficial
+Custos e limites de gasto
+Documentação oficial
+Instalar o Claude Code
+Documentação da Anthropic
+Node.js
+Site oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece com um CEO e um agente só, uma meta pequena e um teto de gasto baixo. Leia a primeira estratégia com calma e peça revisão sem dó: é muito mais fácil acertar o plano ali do que corrigir o time no meio do caminho. Quando você confiar no jeito que ele trabalha, aí sim contrata mais gente.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c90/guia.pdf">https://guias.avoraai.io/c90/guia.pdf</a></td><td>Caminho padrão /c90/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c90</td><td><a href="https://guias.avoraai.io/c90/obrigado">https://guias.avoraai.io/c90/obrigado</a></td></tr><tr><td>Paperclip no GitHub Repositório oficial (grátis, licença MIT)</td><td><a href="https://github.com/paperclipai/paperclip">https://github.com/paperclipai/paperclip</a></td></tr><tr><td>Instalação do Paperclip Documentação oficial</td><td><a href="https://docs.paperclip.ing/guides/getting-started/installation/">https://docs.paperclip.ing/guides/getting-started/installation/</a></td></tr><tr><td>Custos e limites de gasto Documentação oficial</td><td><a href="https://docs.paperclip.ing/guides/day-to-day/costs/">https://docs.paperclip.ing/guides/day-to-day/costs/</a></td></tr><tr><td>Instalar o Claude Code Documentação da Anthropic</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Node.js Site oficial</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De5BqJOled7/">instagram.com/p/De5BqJOled7</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: escritorio-de-agentes-ia.</footer></div></body></html>

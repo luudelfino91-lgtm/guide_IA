@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d16 · Animações 3D com um pedido só no Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Animações 3D com um pedido só no Claude</h1><p class="lead">Guia d16 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Animações 3D com um pedido só no Claude</p>
+<p>Com um pedido bem escrito, o Claude cria uma animação 3D e mostra ela rodando dentro da própria conversa, sem você instalar programa nenhum. Ele usa o Three.js, uma ferramenta de animação 3D gratuita e aberta (licença MIT), com mais de 116 mil estrelas no GitHub.</p>
+<p>O segredo está no pedido: abaixo está o modelo completo, traduzido. Você troca só os trechos entre [colchetes], principalmente a linha do mundo, e ele monta um mundo novo. Tudo foi conferido nas páginas oficiais em 24 de outubro de 2026, e os links estão no fim.</p>
+<p>O passo a passo</p>
+<h2>01 · Abrir o Claude e escolher o Opus 5.5</h2>
+<p>O modelo mais capaz do Claude hoje</p>
+<p>Entre em claude.ai (ou abra o app do Claude), comece um chat novo e clique no nome do modelo, ao lado do botão de enviar. Na lista, escolha Opus 5.5.</p>
+<p>Atenção ao plano: o Opus 5.5 está nos planos pagos, a partir do Pro (US$ 20 por mês, ou US$ 17 por mês no plano anual). No plano grátis aparecem o Sonnet 5.5 e o Haiku 5.5: dá para testar o mesmo pedido com o Sonnet 5.5, mas o mundo tende a sair mais simples.</p>
+<h2>02 · Conferir se a prévia está ligada</h2>
+<p>É ela que mostra a animação rodando</p>
+<p>A animação aparece numa janela de prévia ao lado da conversa (o Claude chama isso de artifact). Ela funciona em todos os planos, inclusive no grátis.</p>
+<p>Se o Claude só devolver texto e a prévia não abrir, vá em Settings &gt; Capabilities (Configurações &gt; Capacidades) e ligue a opção Create and edit files (Criar e editar arquivos). Depois mande o pedido de novo num chat novo.</p>
+<h2>03 · Colar o modelo de pedido</h2>
+<p>Troque só o que está entre colchetes</p>
+<p>Copie o pedido abaixo, cole no chat e envie. Na primeira vez, mande do jeito que está, para ver a cafeteria nascer. Depois troque os trechos entre [colchetes]: a duração, o mundo, os objetos, o que se mexe, as cores e o título do cartão.</p>
+<p>Os nomes técnicos no meio do pedido (Three.js, RoundedBoxGeometry, GTAO) são instruções para o Claude: pode deixar como estão.</p>
+<div class="lbl2">Modelo de pedido · animação 3D</div>
+<div class="code">Crie um app web de um arquivo só (HTML, CSS e JS) que toca uma animação 3D em loop de [10] segundos de [uma cafeteria de esquina movimentada num quarteirão da cidade], feita para vídeo vertical 9:16.</div>
+<p>Técnica: Three.js por um CDN, usando um import map. RoundedBoxGeometry em todos os blocos, MeshStandardMaterial, um sol com sombras suaves mais uma luz hemisférica, tone mapping ACES e um passe de oclusão de ambiente (GTAO).</p>
+<p>Mundo: um diorama flutuante sobre uma base de cantos arredondados, cheio de objetos reais e fáceis de reconhecer, feitos de formas simples: [prédios com fileiras de janelas, árvores, carros, motos de entrega, pessoas, postes de luz]. Muitas pecinhas se mexendo.</p>
+<p>Movimento: o mundo se monta sozinho no primeiro segundo (as peças sobem e saltam no lugar com um leve exagero) e depois ganha vida: [clientes fazem fila, motos saem para entregar, carros dão a volta no quarteirão].</p>
+<p>Câmera: um giro lento e suave em volta do mundo, com uma leve aproximação, em loop sem pulo.</p>
+<p>Estilo: render de produto isométrico e limpo. Chão branco-gelo, [azul royal, verde-água e verde] com um único destaque laranja forte. Sem texturas, sem texto 3D.</p>
+<p>Cartão por cima: um cartão de vidro fosco com o título &quot;[Cafeteria da Esquina · Ao vivo]&quot; e três números que vão subindo.</p>
+<p>Quadro: ocupar um quadro de 1080×1920, sem barras de rolagem, e tocar sozinho ao abrir.</p>
+<h2>04 · Esperar e ver rodando</h2>
+<p>Leva de um a alguns minutos</p>
+<p>Pedido grande no Opus leva de um a alguns minutos para sair inteiro. Quando terminar, a animação começa a tocar sozinha na prévia.</p>
+<p>Não ficou do seu gosto? Peça ajustes na mesma conversa, em português mesmo: &quot;deixa a câmera mais lenta&quot;, &quot;coloca mais árvores&quot;, &quot;troca o laranja por vermelho&quot;. Se a prévia ficar em branco ou der erro, mande: &quot;a animação não abriu, corrige&quot;.</p>
+<h2>05 · Trocar o mundo numa linha só</h2>
+<p>Três exemplos pra copiar</p>
+<p>Onde está a cafeteria, escreva o seu mundo. Troque também a lista de objetos e o que se mexe, para combinar. Três exemplos prontos para colar no lugar das linhas do modelo:</p>
+<p>1. Porto com farol: mundo &quot;um porto com farol numa ilha&quot;; objetos &quot;farol listrado, casinha do faroleiro, píer de madeira, barcos, boias, árvores&quot;; movimento &quot;os barcos dão a volta na ilha, as boias balançam, a luz do farol gira&quot;.</p>
+<p>2. A sua loja: mundo &quot;a fachada da minha loja de [o seu ramo] numa rua tranquila&quot;; objetos &quot;vitrine, toldo, placa, clientes, bicicletas, vasos de planta&quot;; movimento &quot;clientes entram e saem, um entregador chega de moto&quot;. No cartão, use o nome da sua loja.</p>
+<p>3. Fábrica de foguetes: mundo &quot;uma fábrica de foguetes com plataforma de lançamento&quot;; objetos &quot;galpão com janelas, silo, guindaste, esteira com caixas, foguete, torre de lançamento&quot;; movimento &quot;as caixas andam na esteira, o guindaste gira, um caminhão passa na estrada&quot;.</p>
+<div class="lbl2">Exemplo: a linha do mundo trocada</div>
+<div class="code">...uma animação 3D em loop de [10] segundos de [um porto com farol numa ilha], feita para vídeo vertical 9:16.
+06
+Gravar a tela no celular</div>
+<p>Para virar vídeo e postar</p>
+<p>O Claude entrega a animação rodando, não um arquivo de vídeo. Para postar, grave a tela com a prévia aberta (de preferência em tela cheia).</p>
+<p>iPhone: deslize de cima para baixo no canto superior direito para abrir a Central de Controle, toque no botão Gravar e espere a contagem. Para parar, toque no ícone vermelho no topo e em Parar. O vídeo vai para o app Fotos. Se o botão não aparecer, adicione-o à Central de Controle.</p>
+<p>Android: deslize duas vezes de cima para baixo, toque em Gravação de tela, escolha o que gravar e toque em Iniciar. Para parar, toque na notificação do Gravador de tela. O nome dos botões pode mudar um pouco de uma marca de celular para outra.</p>
+<h2>07 · Gravar a tela no computador</h2>
+<p>Mac e Windows, sem instalar nada</p>
+<p>Mac: aperte Shift + Command + 5, escolha gravar a tela inteira, uma janela ou uma parte selecionada e clique em Gravar. Para parar, clique no botão de parar na barra de menus. O vídeo vai para a área de trabalho.</p>
+<p>Windows 11: aperte Windows + Shift + R (ou abra a Ferramenta de Captura e clique em Gravar &gt; Novo), selecione a área da animação e clique em Iniciar. Para terminar, clique em Parar e salve.</p>
+<p>Dica: grave só a área da animação, já em pé (9:16), e deixe rodar uma volta inteira do loop. Assim o vídeo fica pronto para Reels e TikTok sem precisar cortar.</p>
+<p>Bônus: para o vídeo ficar com cara de profissional
+Um mundo por pedido</p>
+<p>Para cada mundo novo, comece um chat novo com o modelo inteiro. Ajuste fino (cor, velocidade, quantidade de coisas) é na mesma conversa.</p>
+<p>Use o seu negócio</p>
+<p>O mundo pode ser a sua loja, o seu escritório ou o seu produto. É um post que ninguém mais tem, e serve de fundo para vídeo explicativo.</p>
+<p>Cuidado com marca dos outros</p>
+<p>Não peça logo ou personagem de outras empresas na animação. Use o seu nome e as suas cores.</p>
+<p>Links e recursos
+Claude
+Onde você cola o pedido
+Planos do Claude
+Em qual plano está o Opus
+O que são artifacts
+Central de ajuda do Claude (em inglês)
+Three.js
+A ferramenta de animação 3D, grátis
+Gravar a tela no iPhone
+Suporte da Apple
+Gravar a tela no Android
+Ajuda do Android
+Gravar a tela no Mac
+Suporte da Apple
+Gravar a tela no Windows
+Suporte da Microsoft
+Reel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Mande o modelo do jeito que está na primeira vez, só para ver funcionando. Depois troque uma linha de cada vez: assim você descobre o que muda o resultado e monta o seu próprio estilo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d16/guia.pdf">https://guias.avoraai.io/d16/guia.pdf</a></td><td>Caminho padrão /d16/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d16</td><td><a href="https://guias.avoraai.io/d16/obrigado">https://guias.avoraai.io/d16/obrigado</a></td></tr><tr><td>Claude Onde você cola o pedido</td><td><a href="https://claude.ai">https://claude.ai</a></td></tr><tr><td>Planos do Claude Em qual plano está o Opus</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>O que são artifacts Central de ajuda do Claude (em inglês)</td><td><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them</a></td></tr><tr><td>Three.js A ferramenta de animação 3D, grátis</td><td><a href="https://threejs.org">https://threejs.org</a></td></tr><tr><td>Gravar a tela no iPhone Suporte da Apple</td><td><a href="https://support.apple.com/pt-br/102653">https://support.apple.com/pt-br/102653</a></td></tr><tr><td>Gravar a tela no Android Ajuda do Android</td><td><a href="https://support.google.com/android/answer/9075928">https://support.google.com/android/answer/9075928</a></td></tr><tr><td>Gravar a tela no Mac Suporte da Apple</td><td><a href="https://support.apple.com/pt-br/102618">https://support.apple.com/pt-br/102618</a></td></tr><tr><td>Gravar a tela no Windows Suporte da Microsoft</td><td><a href="https://support.microsoft.com/pt-br/windows/use-a-ferramenta-de-captura-para-capturar-capturas-de-tela-00246869-1843-655f-f220-97299b865f6b">https://support.microsoft.com/pt-br/windows/use-a-ferramenta-de-captura-para-capturar-capturas-de-tela-00246869-1843-655f-f220-97299b865f6b</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/De79riZjQHw/">instagram.com/reel/De79riZjQHw</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: animacoes-3d-claude.</footer></div></body></html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d15 · O seu negócio num mundo 3D que você clica — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O seu negócio num mundo 3D que você clica</h1><p class="lead">Guia d15 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O seu negócio num mundo 3D que você clica</p>
+<p>A ideia é simples: o Claude lê os dados da sua loja e monta um painel em 3D, com o galpão, as prateleiras, os clientes e as vans de entrega. Você clica em cada coisa e abre um cartão com os números dela. Tudo sai de três pedidos, que estão prontos aqui embaixo.</p>
+<p>O segredo está no terceiro pedido: falar pro Claude usar o Three.js, uma ferramenta grátis de animação 3D (código aberto, licença MIT). Sem isso, ele tende a entregar o painel comum de gráficos. Tudo foi conferido nas páginas oficiais em 24 de outubro de 2026, e os links estão no fim.</p>
+<p>O passo a passo</p>
+<h2>01 · Ligar os seus dados no Claude</h2>
+<p>Pela lista de conectores</p>
+<p>No Claude, vá em Customize &gt; Connectors e clique no + ao lado de Connectors. Dentro de uma conversa, também dá: clique no + (ou digite /), passe o mouse em Connectors e escolha Manage connectors.</p>
+<p>Escolha o conector, clique em Connect (ou Add to Claude) e faça o login na conta da ferramenta. Ao autorizar, dê só o acesso que o painel precisa.</p>
+<p>Vende online? Ligue a Stripe (pagamentos) ou a Shopify (pedidos, clientes e estoque da loja).</p>
+<p>Tem loja física? Deixe a sua planilha de vendas no Google Drive e ligue o conector do Google Drive: o Claude lê planilhas do Google, documentos e PDFs.</p>
+<h2>02 · Pedido 1: ler os dados</h2>
+<p>Pra conferir se o Claude achou tudo</p>
+<p>Comece uma conversa nova e cole o pedido. Troque o nome da ferramenta pela que você ligou.</p>
+<div class="lbl2">Pedido 1</div>
+<div class="code">Usa o conector da Shopify e lê os dados da minha loja: vendas, pedidos, clientes, produtos, estoque e entregas. Me mostra um resumo curto do que você encontrou e do que está faltando, antes de montar qualquer coisa.</div>
+<p>Com a planilha do Google Drive, diga o nome do arquivo: &quot;Usa o Google Drive e lê a planilha Vendas 2026…&quot;.</p>
+<h2>03 · Pedido 2: desenhar o negócio em 3D</h2>
+<p>Por descrição ou por foto</p>
+<p>Descreva como é o seu negócio, ou mande uma foto do lugar junto com o pedido. Troque o exemplo da loja de roupas pelo seu.</p>
+<div class="lbl2">Pedido 2</div>
+<div class="code">Desenha o meu negócio como um mundo 3D. É uma loja de roupas online, com um galpão azul de três portas, um prédio verde de escritório e vans de entrega na frente. Cada parte dos meus dados vira uma coisa que dá pra clicar: os clientes viram bonequinhos, os produtos viram caixas nas prateleiras e as entregas viram vans na rua.</div>
+<p>Com foto: anexe a imagem e troque a descrição por &quot;Usa esta foto do meu galpão como base&quot;.</p>
+<h2>04 · Pedido 3: montar com o Three.js</h2>
+<p>A parte que quase todo mundo esquece</p>
+<p>É este pedido que faz tudo se mexer e abrir os números no clique.</p>
+<div class="lbl2">Pedido 3</div>
+<div class="code">Faz usando o Three.js. Anima tudo (as vans andando, a câmera girando devagar) e deixa cada coisa clicável: ao clicar, abre um cartão de vidro fosco com os meus números de verdade daquele cliente, produto ou entrega. Usa só os dados que você leu, sem inventar nenhum número.
+05
+Abrir, clicar e ajustar</div>
+<p>Peça mudanças em português mesmo</p>
+<p>O Claude entrega o painel pronto na própria conversa. Clique nas coisas para ver os cartões.</p>
+<p>Quer mudar? Peça direto: &quot;deixa as vans mais devagar&quot;, &quot;põe o nome dos produtos nas caixas&quot;, &quot;usa as cores da minha marca&quot;. Se algo não abrir, mande: &quot;o clique na van não abre o cartão, conserta&quot;.</p>
+<h2>06 · Atualizar os números</h2>
+<p>O painel mostra o momento em que foi feito</p>
+<p>O painel usa os números que o Claude leu na hora em que montou. Ele não se atualiza sozinho.</p>
+<p>Para ver os números de hoje, volte na mesma conversa e peça: &quot;lê os dados de novo e atualiza o painel com os números de hoje&quot;.</p>
+<p>Bônus: cuidados antes de mostrar pra alguém
+Confira os números</p>
+<p>Compare dois ou três números do painel com a sua ferramenta antes de confiar. Se algo não bater, peça pro Claude mostrar de onde tirou.</p>
+<p>Cuidado com dado de cliente</p>
+<p>O painel pode mostrar nome e pedido de cliente. Não publique nem compartilhe o link com quem não deve ver esses dados.</p>
+<p>Comece com acesso de leitura</p>
+<p>Na primeira vez, peça só pra ler. Assim o Claude não muda nada na sua loja enquanto você testa.</p>
+<p>Links e recursos
+Lista de conectores do Claude
+Central de ajuda (em inglês)
+Conector da Stripe
+Página oficial
+Conector da Shopify
+Página oficial
+Conector do Google Drive
+Página oficial
+Three.js
+A ferramenta grátis de animação 3D
+Three.js no GitHub
+Código aberto, licença MIT
+Reel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Mande os três pedidos um de cada vez e confira cada resposta antes do próximo. Se você pular o terceiro, ele te entrega o painel sem graça de sempre: o Three.js é o que faz tudo virar um mundo que você clica.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d15/guia.pdf">https://guias.avoraai.io/d15/guia.pdf</a></td><td>Caminho padrão /d15/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d15</td><td><a href="https://guias.avoraai.io/d15/obrigado">https://guias.avoraai.io/d15/obrigado</a></td></tr><tr><td>Lista de conectores do Claude Central de ajuda (em inglês)</td><td><a href="https://support.claude.com/en/articles/11724452-use-the-connectors-directory-to-extend-claude-s-capabilities">https://support.claude.com/en/articles/11724452-use-the-connectors-directory-to-extend-claude-s-capabilities</a></td></tr><tr><td>Conector da Stripe Página oficial</td><td><a href="https://claude.com/connectors/stripe">https://claude.com/connectors/stripe</a></td></tr><tr><td>Conector da Shopify Página oficial</td><td><a href="https://claude.com/connectors/shopify">https://claude.com/connectors/shopify</a></td></tr><tr><td>Conector do Google Drive Página oficial</td><td><a href="https://claude.com/connectors/google-drive">https://claude.com/connectors/google-drive</a></td></tr><tr><td>Three.js A ferramenta grátis de animação 3D</td><td><a href="https://threejs.org">https://threejs.org</a></td></tr><tr><td>Three.js no GitHub Código aberto, licença MIT</td><td><a href="https://github.com/mrdoob/three.js">https://github.com/mrdoob/three.js</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/De7tyyijfTN/">instagram.com/reel/De7tyyijfTN</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: dashboard-3d-claude.</footer></div></body></html>
