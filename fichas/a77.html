@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>a77 · Como criar um agente de IA no Claude em 10 minutos — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Como criar um agente de IA no Claude em 10 minutos</h1><p class="lead">Guia a77 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como criar um agente de IA no Claude em 10 minutos</p>
+<p>No Claude, o seu agente de IA é um projeto bem montado: instruções que dizem quem ele é e como trabalha, arquivos com o que ele precisa saber, skills com o passo a passo de tarefas e conectores que ligam ele às suas ferramentas, como Gmail e Google Drive. Tudo sem programar.</p>
+<p>Dá pra começar no plano grátis, que tem projetos (até 5), skills, conectores, busca na web e memória. Deixar o agente rodando sozinho no horário, com tarefas agendadas, é dos planos pagos: Pro, Max, Team e Enterprise.</p>
+<p>O Claude está mudando de cara: em parte das contas, o chat e o Cowork viraram uma coisa só, e alguns botões mudaram de lugar. Se a sua tela estiver diferente, procure por Personalizar (em inglês, Customize), que reúne skills, conectores e plugins. Os caminhos abaixo valem para as duas telas, e o guia avisa onde muda.</p>
+<p>O passo a passo completo e os 3 agentes prontos</p>
+<h2>01 · Entre no Claude (claude.ai)</h2>
+<p>No navegador ou no app</p>
+<p>Abra o navegador, acesse claude.ai e entre na sua conta. Se ainda não tem, crie uma: o plano grátis já dá pra montar o primeiro agente.</p>
+<p>O Claude também tem app pro computador e pro celular, mas monte o agente no computador: com a tela grande, fica mais fácil de configurar.</p>
+<h2>02 · Use este prompt</h2>
+<p>O Claude monta o agente com você</p>
+<p>Abra uma conversa nova, cole o prompt abaixo e responda às perguntas. O Claude vai perguntar o que o agente deve fazer, pra quem, com quais ferramentas e o que ele nunca pode fazer. No fim, ele escreve as instruções prontas pra você colar no projeto, no passo 5.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Quero criar um agente de IA. Me faça as perguntas certas, uma por vez, pra montar ele comigo. Sou iniciante, então seja simples. No fim, escreva as instruções dele.</div>
+<p>Responda com exemplos reais do seu dia a dia. Quanto mais concreto você for, melhores ficam as instruções.</p>
+<h2>03 · Ative skills</h2>
+<p>Opcional, mas poderoso</p>
+<p>Skill é um passo a passo salvo que o Claude segue sozinho quando a tarefa aparece. Vá em Personalizar &gt; Skills (Customize &gt; Skills). Ligue as que ajudam no seu trabalho, ou clique no + pra ver o diretório e adicionar outras, inclusive as de parceiros como Notion e Figma.</p>
+<p>As skills de Excel, Word, PowerPoint e PDF são da própria Anthropic: com elas, o agente entrega planilha, documento, apresentação e PDF prontos pra baixar. Elas precisam da opção Execução de código e criação de arquivos, que já vem ligada nos planos Free, Pro e Max. Se estiver desligada, ligue em Configurações &gt; Funcionalidades (Settings &gt; Capabilities).</p>
+<p>As skills valem em todas as conversas, não só no projeto, e o Claude escolhe sozinho quando usar cada uma.</p>
+<h2>04 · Conecte suas ferramentas</h2>
+<p>Gmail, Google Drive, Notion, Slack e outros</p>
+<p>Vá em Personalizar &gt; Conectores (Customize &gt; Connectors) e clique no + pra abrir o diretório. Escolha o app, clique em Conectar, entre na sua conta do app e autorize. Pronto: o Claude passa a ler e usar o que você liberou.</p>
+<p>Ele só enxerga o que a sua conta enxerga no app. E dá pra ligar e desligar cada conector numa conversa, no botão + da caixa de mensagem, em Conectores.</p>
+<p>Conecte só o que o agente vai usar de verdade. Cada conector ocupa espaço na conversa, e menos ferramentas deixam o agente mais certeiro.</p>
+<h2>05 · Monte seu agente</h2>
+<p>Um projeto com nome, descrição e instruções</p>
+<p>Vá em Projetos (claude.ai/projects) e clique em + Novo projeto. Dê um nome, como Assistente de e-mails, e uma descrição curta. O nome e a descrição são só pra você se achar, porque o Claude não lê esses campos. O objetivo do agente vai nas instruções.</p>
+<p>Dentro do projeto, clique em Definir instruções do projeto, cole as instruções que o Claude escreveu no passo 2 e salve. Se preferir escrever você mesmo, preencha o modelo abaixo:</p>
+<div class="lbl2">Modelo de instruções pra copiar</div>
+<div class="code">Você é o meu [NOME DO AGENTE].
+Objetivo: [o que ele faz, em uma frase. Ex.: organizar meus e-mails e me resumir todo dia as mensagens importantes].
+Para quem: [você, a sua equipe ou os seus clientes].
+Como trabalhar:
+1. [primeiro passo]
+2. [segundo passo]
+3. [terceiro passo]
+Formato da resposta: [ex.: lista curta em tópicos, no máximo 10 linhas].
+Tom: [ex.: direto e simpático, em português do Brasil].
+Nunca: [ex.: enviar e-mail, apagar arquivo ou inventar dado sem me perguntar].
+Se faltar informação, pergunte antes de fazer.</div>
+<p>No plano grátis, são até 5 projetos. Nos pagos, quando os arquivos passam do limite da conversa, o projeto liga sozinho um modo que aguenta até 10 vezes mais conteúdo.</p>
+<h2>06 · Configure os detalhes</h2>
+<p>Tom, formato, limites, arquivos e aprovação</p>
+<p>Nas instruções, deixe claro o tom, o formato das respostas e o que o agente nunca pode fazer. Na área de arquivos do projeto, clique no + e suba o que ele precisa conhecer: tabela de preços, perguntas frequentes, modelos de e-mail, manual da empresa. Tudo que estiver ali vale pra todas as conversas do projeto.</p>
+<p>Ações com consequência pedem a sua aprovação. No Gmail, por exemplo, o Claude pede o seu ok antes de enviar, responder ou encaminhar um e-mail. Na experiência nova do Claude, a caixa de mensagem tem o ajuste de permissão: no Manual, que é o padrão, ele pergunta antes de agir; no Automático, segue sem parar a cada etapa. Comece no Manual.</p>
+<p>Cole também este bloco de regras no fim das instruções:</p>
+<div class="lbl2">Bloco de regras pra colar nas instruções</div>
+<div class="code">Regras que você sempre segue:
+- Antes de enviar, apagar, publicar ou comprar qualquer coisa, me mostre o que vai fazer e espere o meu ok.
+- Use só as informações dos arquivos do projeto, das minhas ferramentas conectadas e da web. Se não tiver certeza, diga que não sabe.
+- Responda em português do Brasil, com frases curtas.
+- No fim de cada tarefa, me diga o que fez e o que ficou pendente.
+07
+Teste seu agente</div>
+<p>Tarefas reais, dentro do projeto</p>
+<p>Abra uma conversa dentro do projeto e peça tarefas de verdade. Comece por esta, que testa a busca na web:</p>
+<div class="lbl2">Prompt de teste</div>
+<div class="code">Pesquise as últimas notícias de IA e resuma em 3 pontos.</div>
+<p>Pra pesquisar na internet na tela com as opções Chat e Cowork, clique no + da caixa de mensagem e ligue Busca na web. Na experiência nova, não tem esse botão: ele pesquisa sozinho quando ajuda.</p>
+<p>Depois, teste a tarefa principal do seu agente, como resuma os e-mails importantes de hoje. Veja se ele seguiu as instruções e anote o que ajustar.</p>
+<h2>08 · Coloque no automático</h2>
+<p>Tarefas agendadas, nos planos pagos</p>
+<p>Funcionou? Agende. Na experiência nova, é só pedir na conversa, dizendo o que fazer e com que frequência. O Claude mostra o nome, o horário e as instruções da tarefa: confira e clique em Agendar.</p>
+<p>Na tela com as opções Chat e Cowork, vá em Agendado na barra lateral, clique em Nova tarefa e escolha Criar com Claude. Dá pra rodar de hora em hora, todo dia, em dias úteis ou toda semana.</p>
+<p>Escreva o pedido completo, com o que fazer e como entregar: a tarefa guarda esse texto como instruções e roda do mesmo jeito toda vez.</p>
+<div class="lbl2">Pedido de agendamento pra copiar</div>
+<div class="code">Todo dia útil às 8h, leia no Gmail os e-mails que chegaram desde ontem, separe os importantes e escreva um resumo com uma sugestão de resposta para cada um. Não envie nada.</div>
+<p>A tarefa agendada roda na nuvem, até com o computador desligado, e usa os seus conectores e skills. Os resultados ficam em Agendado. No plano grátis, rode a mesma tarefa na mão, abrindo o projeto quando precisar.</p>
+<h2>09 · Melhore com o tempo</h2>
+<p>Ajuste, adicione e deixe a memória trabalhar</p>
+<p>Errou o formato? Mude as instruções. Faltou informação? Suba o arquivo. Precisa de outra ferramenta? Adicione o conector ou a skill.</p>
+<p>Com a memória ligada, que é o padrão nos planos Free, Pro e Max, o Claude guarda o que aparece nas conversas do projeto e usa nas próximas. Cada projeto tem a sua memória. Pra ele guardar algo na hora, diga lembre disso.</p>
+<p>Corrigiu o agente numa conversa? Peça pra ele mesmo atualizar as instruções:</p>
+<div class="lbl2">Prompt de melhoria</div>
+<div class="code">Com base nas correções que eu fiz nesta conversa, reescreva as instruções do projeto já com esses ajustes, pra eu colar no lugar das atuais.
+10
+Pronto, seu agente de IA!</div>
+<p>Agora é botar ele pra trabalhar</p>
+<p>Você tem um agente com instruções, arquivos, skills e ferramentas e, nos planos pagos, rodando sozinho no horário. Pra criar outro, repita a partir do passo 5.</p>
+<p>Abaixo estão 3 agentes prontos pra copiar. Em cada um: crie o projeto, cole as instruções, conecte o que ele pede e faça o teste.</p>
+<h2>11 · Agente pronto 1: Assistente de e-mails</h2>
+<p>Conector: Gmail</p>
+<p>Faz a triagem da caixa de entrada e deixa as respostas prontas pra você revisar. Conecte o Gmail no passo 4. Se quiser que ele veja a sua agenda, conecte também o Google Calendar.</p>
+<div class="lbl2">Instruções do Assistente de e-mails</div>
+<div class="code">Você é o meu assistente de e-mails.
+Objetivo: me ajudar a dar conta da caixa de entrada sem perder nada importante.
+Como trabalhar:
+1. Leia no Gmail os e-mails que chegaram desde a última vez.
+2. Separe em: Urgente, Importante, Pode esperar e Avisos/promoções.
+3. Para cada Urgente e Importante: quem mandou, o assunto em uma linha e o que a pessoa quer.
+4. Escreva uma sugestão de resposta curta para cada Urgente.
+Formato: lista por grupo, do mais urgente ao menos urgente.
+Tom das respostas: educado, direto, em português do Brasil.
+Nunca: enviar, apagar ou arquivar e-mail sem eu pedir. Deixe as respostas como rascunho para eu revisar.
+Se não tiver certeza da prioridade, coloque em Importante e me avise.</div>
+<p>Teste: Faça a triagem dos e-mails de hoje.</p>
+<p>Agende (planos pagos): Todo dia útil às 8h, leia no Gmail os e-mails que chegaram desde ontem, separe em Urgente, Importante e Pode esperar e escreva uma sugestão de resposta para os urgentes. Não envie nada.</p>
+<h2>12 · Agente pronto 2: Pesquisador de novidades</h2>
+<p>Usa a busca na web</p>
+<p>Acompanha o seu mercado e os seus concorrentes e traz só o que importa, com o link da fonte. Não precisa de conector: ele usa a busca na web. Se quiser, suba um arquivo com a lista de concorrentes e de sites que você acompanha.</p>
+<div class="lbl2">Instruções do Pesquisador de novidades</div>
+<div class="code">Você é o meu pesquisador de mercado.
+Objetivo: me manter atualizado sobre [MEU NICHO] e sobre os meus concorrentes, sem eu perder tempo procurando.
+Temas para acompanhar: [ex.: IA para pequenas empresas, novidades do Instagram].
+Concorrentes: [nomes ou sites].
+Como trabalhar:
+1. Pesquise na web as novidades mais recentes desses temas e concorrentes.
+2. Escolha só o que importa para o meu negócio.
+3. Para cada novidade: o que aconteceu, por que importa para mim e o link da fonte.
+Formato: no máximo 5 novidades em tópicos curtos e, no fim, uma ideia de conteúdo ou de ação para mim.
+Nunca invente notícia, número ou data. Se não achar nada novo, diga isso.</div>
+<p>Teste: Quais as novidades desta semana sobre [o seu nicho]?</p>
+<p>Agende (planos pagos): Toda segunda às 9h, pesquise na web as novidades da última semana sobre [o seu nicho] e [os seus concorrentes] e faça um resumo com no máximo 5 pontos, cada um com o link da fonte.</p>
+<h2>13 · Agente pronto 3: Atendente de dúvidas</h2>
+<p>Usa os arquivos do projeto</p>
+<p>Escreve a resposta certa pra mensagem de cliente que você colar, usando só as informações da sua empresa. Antes, suba nos arquivos do projeto um documento com preços, formas de pagamento, prazos de entrega, política de troca e horário de atendimento.</p>
+<div class="lbl2">Instruções do Atendente de dúvidas</div>
+<div class="code">Você é o atendente da [NOME DA EMPRESA].
+Objetivo: escrever respostas para as mensagens de clientes que eu colar aqui, usando só as informações dos arquivos do projeto.
+Como trabalhar:
+1. Leia a mensagem do cliente.
+2. Procure a resposta nos arquivos: preços, produtos, prazos, trocas e horário.
+3. Escreva a resposta pronta para eu copiar e mandar no WhatsApp ou no direct.
+Tom: simpático, claro e curto, em português do Brasil, com no máximo 1 emoji.
+Formato: só o texto da resposta, sem explicação.
+Nunca: inventar preço, prazo ou condição que não esteja nos arquivos. Se a informação não estiver lá, escreva &quot;Vou confirmar essa informação e já te respondo&quot; e me diga o que faltou.</div>
+<p>Teste: cole uma mensagem de verdade, como Oi! Vocês entregam em São Paulo? Quanto fica o frete?</p>
+<p>Esse agente não envia nada sozinho: ele escreve, e você copia e manda. É o jeito mais seguro de começar.</p>
+<p>Bônus: pro seu agente acertar de primeira
+Comece com uma tarefa só</p>
+<p>Um agente que faz uma coisa bem vale mais que um que tenta fazer tudo. Quando ele acertar, aumente.</p>
+<p>Instrução boa tem exemplo</p>
+<p>Cole nas instruções um exemplo de resposta que você aprovaria. O Claude segue o formato do exemplo.</p>
+<p>Arquivo atualizado, resposta certa</p>
+<p>Mudou o preço ou a regra? Troque o arquivo do projeto. O agente só sabe o que está lá.</p>
+<p>Ele prepara, você aprova</p>
+<p>Deixe o agente fazer o trabalho pesado e revise antes de mandar. Enviar e-mail continua pedindo a sua aprovação.</p>
+<p>Tem equipe?</p>
+<p>Nos planos Team e Enterprise, dá pra compartilhar o projeto com colegas, com permissão de ver ou de editar.</p>
+<p>Links e recursos
+Como criar e gerenciar projetos
+Central de ajuda do Claude
+Usar skills no Claude
+Central de ajuda do Claude
+Conectores
+Central de ajuda do Claude
+Busca na web
+Central de ajuda do Claude
+Tarefas agendadas
+Central de ajuda do Claude
+Memória do Claude
+Central de ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pelo agente mais complexo. Escolha a tarefa que você mais repete na semana, monte o agente só pra ela e use por 7 dias, ajustando as instruções a cada correção. Agente bom é agente treinado no seu dia a dia.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/a77/guia.pdf">https://guias.avoraai.io/a77/guia.pdf</a></td><td>Caminho padrão /a77/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia a77</td><td><a href="https://guias.avoraai.io/a77/obrigado">https://guias.avoraai.io/a77/obrigado</a></td></tr><tr><td>Como criar e gerenciar projetos Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/9519177-como-posso-criar-e-gerenciar-projetos">https://support.claude.com/pt/articles/9519177-como-posso-criar-e-gerenciar-projetos</a></td></tr><tr><td>Usar skills no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/12512180-usar-skills-no-claude">https://support.claude.com/pt/articles/12512180-usar-skills-no-claude</a></td></tr><tr><td>Conectores Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/11176164-use-connectors-to-extend-claude-s-capabilities">https://support.claude.com/pt/articles/11176164-use-connectors-to-extend-claude-s-capabilities</a></td></tr><tr><td>Busca na web Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/10684626-ativar-e-usar-busca-na-web">https://support.claude.com/pt/articles/10684626-ativar-e-usar-busca-na-web</a></td></tr><tr><td>Tarefas agendadas Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/13854387-agendar-tarefas-recorrentes-no-claude-cowork">https://support.claude.com/pt/articles/13854387-agendar-tarefas-recorrentes-no-claude-cowork</a></td></tr><tr><td>Memória do Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context">https://support.claude.com/pt/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DerprOgoNul/">instagram.com/p/DerprOgoNul</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: agente-ia-claude-10-passos.</footer></div></body></html>

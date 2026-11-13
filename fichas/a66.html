@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>a66 · A skill da Cloudflare que acha as falhas do seu app — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>A skill da Cloudflare que acha as falhas do seu app</h1><p class="lead">Guia a66 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>A skill da Cloudflare que acha as falhas do seu app</p>
+<p>A skill se chama security-audit e é da própria Cloudflare. Ela é grátis (licença MIT) e transforma o Claude Code num auditor de segurança: lê o código do seu app, manda agentes procurarem falhas em partes diferentes dele, passa cada suspeita para outro agente, que tenta provar que ela não existe, e no fim entrega um relatório só com o que foi confirmado, com a correção sugerida.</p>
+<p>Ela nasceu dentro da Cloudflare. Segundo o blog da empresa, o sistema montado a partir dela chegou a 7.245 falhas que valia corrigir num banco de 145 repositórios internos (em testes isolados, não em falhas abertas em produção). Aqui vai o passo a passo para usar no app que você criou com IA. Tudo foi conferido nas páginas oficiais em 18 de outubro de 2026, e os links estão no fim.</p>
+<p>O passo a passo em 7 passos</p>
+<h2>01 · Tenha o Claude Code instalado</h2>
+<p>Pule se você já usa</p>
+<p>A skill roda dentro do Claude Code, que não vem no plano grátis do Claude. O plano mais barato que dá acesso é o Pro. Também funciona no Max, no Team e no Enterprise, ou com créditos no Claude Console.</p>
+<p>No Mac, abra o Terminal (Cmd + Espaço, digite Terminal e aperte Enter), cole o comando abaixo e espere terminar. Ele não mostra o progresso enquanto baixa: é normal.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<p>No Windows, abra o PowerShell e use irm https://claude.ai/install.ps1 | iex. Depois, abra uma janela nova do Terminal e digite claude --version: se aparecer um número de versão, deu certo. Nunca usou o Terminal? A documentação do Claude Code tem um guia só para isso (link no fim).</p>
+<h2>02 · Instale o Node.js</h2>
+<p>A skill usa ele para conferir o relatório</p>
+<p>A skill traz dois pequenos programas que conferem se o relatório saiu no formato certo, e eles precisam do Node.js. O comando que instala a skill também usa ele. Baixe a versão LTS no site oficial (link no fim), instale como qualquer programa e, numa janela nova do Terminal, confira:</p>
+<div class="lbl2">Conferir o Node.js (no Terminal)</div>
+<div class="code">node --version</div>
+<p>Se aparecer um número de versão, está pronto.</p>
+<h2>03 · Instale a skill</h2>
+<p>Um comando só</p>
+<p>Cole no Terminal o comando abaixo, que é o do repositório oficial da Cloudflare. O --global deixa a skill disponível em todos os seus projetos.</p>
+<div class="lbl2">Instalar a skill (no Terminal)</div>
+<div class="code">npx skills add https://github.com/cloudflare/security-audit-skill --skill security-audit --global</div>
+<p>Se o instalador perguntar em qual programa instalar, escolha o Claude Code. Prefere não mexer no Terminal? Abra o Claude Code e peça: &quot;Instale a skill security-audit da Cloudflare (github.com/cloudflare/security-audit-skill) para eu usar em todos os projetos&quot;. Ele roda o comando e pede para você aprovar.</p>
+<h2>04 · Abra o Claude Code na pasta do seu app</h2>
+<p>O código precisa estar no seu computador</p>
+<p>A skill lê o código do app, então ele precisa estar numa pasta do seu computador. Se você criou o app numa ferramenta online, use a opção dela de baixar o código ou de enviar o projeto para o GitHub, e baixe de lá.</p>
+<p>No Terminal, entre na pasta do app e abra o Claude Code:</p>
+<div class="lbl2">Comandos (no Terminal)</div>
+<div class="code">cd caminho/da/pasta-do-seu-app
+claude</div>
+<p>Troque caminho/da/pasta-do-seu-app pelo caminho da pasta. Dica: no Mac, digite cd com um espaço depois e arraste a pasta para a janela do Terminal; o caminho aparece sozinho.</p>
+<h2>05 · Peça a auditoria</h2>
+<p>Comece pelo modo rápido</p>
+<p>Cole o pedido abaixo no Claude Code. Na primeira vez, use o modo quick: é uma passada mais curta, feita para um primeiro olhar, e gasta menos do seu limite. O modo padrão é o standard, e o deep é para projetos grandes ou muito sensíveis.</p>
+<div class="lbl2">Pedido para o Claude</div>
+<div class="code">Use a skill security-audit para fazer uma auditoria de segurança completa deste projeto, no perfil quick. Salve o relatório na pasta padrão da skill e me avise quando terminar.</div>
+<p>A auditoria leva um tempo: o Claude chama vários agentes, cada um olhando uma parte do app, e depois outros para tentar desmentir cada suspeita. Durante o trabalho, ele pode pedir licença para ler arquivos e rodar comandos: leia e aprove.</p>
+<h2>06 · Leia o relatório</h2>
+<p>Peça a explicação em português</p>
+<p>A skill não grava nada dentro do seu app. O relatório fica numa pasta separada, que por padrão é ~/security-audit-skill/, depois o nome do projeto e run-1. Lá dentro estão três arquivos: REPORT.md (o resumo), FINDINGS-DETAIL.md (cada falha confirmada, com a prova, a gravidade e a correção sugerida) e NEEDS-VALIDATION.md (o que ainda precisa ser conferido).</p>
+<p>Para entender sem ler tudo, peça:</p>
+<div class="lbl2">Pedido para o Claude</div>
+<div class="code">Leia o relatório da auditoria e me explique em português simples cada falha confirmada, da mais grave para a menos grave: o que ela é, o que alguém mal-intencionado conseguiria fazer e qual é a correção sugerida.</div>
+<p>O que está no NEEDS-VALIDATION.md não é falha confirmada: é uma suspeita que depende de algo que a skill não conseguiu conferir sozinha. Trate com atenção, mas sem pânico.</p>
+<h2>07 · Corrija uma falha por vez</h2>
+<p>A skill sugere, o Claude aplica</p>
+<p>A skill só descreve a correção: ela não mexe no código do seu app. Quem corrige é você, pedindo para o Claude Code. Faça uma falha por vez, começando pela mais grave, e teste o app depois de cada uma.</p>
+<div class="lbl2">Pedido para o Claude</div>
+<div class="code">Corrija a falha mais grave do relatório seguindo a correção sugerida. Antes de mudar, me explique o que vai alterar. Depois, me diga como testar se o app continua funcionando.</div>
+<p>Quando terminar as correções, rode a auditoria de novo. Nos testes da Cloudflare, uma rodada achou mais ou menos metade das falhas que várias rodadas acharam juntas, e cada rodada nova aproveita o que a anterior já fez.</p>
+<p>Bônus: cuidados antes de rodar
+Ela gasta bastante do seu limite</p>
+<p>A auditoria chama muitos agentes, e cada um conta no uso do seu plano. Comece pelo modo quick. Se quiser um teto, diga no pedido, por exemplo: &quot;use no máximo 20 agentes&quot;. A própria skill tem essa opção de orçamento e avisa se o valor for pequeno demais para fazer o mínimo.</p>
+<p>Use só no seu próprio código</p>
+<p>A skill foi feita para o dono do código. Ela trabalha lendo os arquivos do seu computador e não ataca sites no ar: as regras dela proíbem testar endereços publicados, serviços de terceiros e dados de outras pessoas.</p>
+<p>Ela não roda o seu app sem proteção</p>
+<p>Para testar uma suspeita rodando o código, a skill exige um ambiente isolado, sem internet e com limites. Se o seu computador não tiver isso configurado, ela não executa nada: a suspeita fica no NEEDS-VALIDATION.md em vez de virar falha confirmada.</p>
+<p>Cuidado com quem vê o relatório</p>
+<p>A skill manda usar dados de teste e nunca copiar senhas e chaves de verdade para os registros. Mesmo assim, o relatório mostra onde estão os pontos fracos do seu app: guarde com você e não publique.</p>
+<p>Rode de novo depois de mudanças grandes</p>
+<p>Mexeu no login, nos pagamentos ou numa parte nova do app? Rode a auditoria de novo. A skill lê as rodadas anteriores e confere outra vez o que mudou no código.</p>
+<p>Links e recursos
+security-audit-skill
+Repositório oficial da Cloudflare
+Build your own vulnerability harness
+Blog da Cloudflare, em inglês
+Reel original do Nick Saraev
+@nick_saraev no Instagram
+Instalar o Claude Code
+Documentação oficial
+Primeira vez no Terminal
+Documentação oficial
+Planos do Claude
+Preços oficiais
+Node.js
+Baixe a versão LTS
+Reel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Rode a auditoria antes de divulgar o app, não depois. Comece pelo modo quick, corrija primeiro as falhas mais graves e só então chame os primeiros usuários. Falha que você acha custa uma tarde; falha que outra pessoa acha pode custar o seu negócio.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/a66/guia.pdf">https://guias.avoraai.io/a66/guia.pdf</a></td><td>Caminho padrão /a66/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia a66</td><td><a href="https://guias.avoraai.io/a66/obrigado">https://guias.avoraai.io/a66/obrigado</a></td></tr><tr><td>security-audit-skill Repositório oficial da Cloudflare</td><td><a href="https://github.com/cloudflare/security-audit-skill">https://github.com/cloudflare/security-audit-skill</a></td></tr><tr><td>Build your own vulnerability harness Blog da Cloudflare, em inglês</td><td><a href="https://blog.cloudflare.com/build-your-own-vulnerability-harness">https://blog.cloudflare.com/build-your-own-vulnerability-harness</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Primeira vez no Terminal Documentação oficial</td><td><a href="https://code.claude.com/docs/en/terminal-guide">https://code.claude.com/docs/en/terminal-guide</a></td></tr><tr><td>Planos do Claude Preços oficiais</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Node.js Baixe a versão LTS</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/DepgJOYDUKZ/">instagram.com/reel/DepgJOYDUKZ</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: falhas-seguranca-cloudflare.</footer></div></body></html>
