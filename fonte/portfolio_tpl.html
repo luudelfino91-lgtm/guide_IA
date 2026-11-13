@@ -1,27 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lucas Delfino · Biblioteca de IA</title>
-<style>
-:root{--bg:#0f1115;--s:#171a21;--s2:#1e222b;--line:#2a2f3a;--tx:#e8eaf0;--mu:#9aa3b2;--ac:#4cc2a8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:900px;margin:0 auto;padding:28px 18px 80px}
-h1{font-size:clamp(24px,5vw,34px);margin:6px 0 4px}.sub{color:var(--mu);margin:0 0 18px}
-#q{width:100%;padding:16px 18px;font-size:18px;background:var(--s);color:var(--tx);border:1px solid var(--line);border-radius:14px;outline:none}
-#q:focus{border-color:var(--ac);box-shadow:0 0 0 3px #4cc2a822}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chip{border:1px solid var(--line);background:var(--s);color:var(--mu);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer}
-.chip:hover,.chip.on{color:var(--ac);border-color:var(--ac)}
-.meta{color:var(--mu);font-size:13px;margin:8px 2px}
-.res{display:grid;gap:10px}.card{display:block;text-decoration:none;color:inherit;background:var(--s);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-.card:hover,.card.sel{border-color:var(--ac);background:var(--s2)}
-.card b{color:var(--tx);font-size:16px}.id{color:var(--ac);font-size:12px;margin-right:8px;font-weight:600}
-.sn{color:var(--mu);font-size:13.5px;margin-top:4px}mark{background:#4cc2a833;color:var(--tx);border-radius:3px;padding:0 1px}
-#v{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:9}
-#v.on{display:flex}#bar{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--s)}
-#bar button,#bar a{background:var(--s2);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer;text-decoration:none}
-#bar span{color:var(--mu);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-iframe{flex:1;border:0;width:100%;background:var(--bg)}
-.ft{color:var(--mu);font-size:12px;margin-top:28px;text-align:center}
-</style></head><body><div class="wrap">
-<h1>Biblioteca de IA · Lucas Delfino</h1><p class="sub">Arquivo pessoal offline · conteúdo de Avora AI / @gut1n · <span id="n"></span> guias. Digite um tema e abra a ficha.</p>
-<input id="q" type="search" placeholder="Ex.: n8n, vídeo, Claude Code, marca, prompts, Instagram…" autofocus autocomplete="off">
+<link rel="stylesheet" href="assets/theme.css"></head><body><div class="wrap">
+<header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA</span></header>
+<div class="hero"><div><h1>Biblioteca de guias de IA</h1><p class="sub">Arquivo pessoal offline · conteúdo de Avora AI / @gut1n · Digite um tema e abra a ficha.</p></div><div class="stat"><b id="n"></b><span>guias</span></div></div>
+<div class="search"><input id="q" aria-label="Buscar guia por tema" type="search" placeholder="Ex.: n8n, vídeo, Claude Code, marca, prompts, Instagram…" autofocus autocomplete="off"></div>
 <div class="chips" id="chips"></div><div class="meta" id="m"></div><div class="res" id="r"></div>
 <p class="ft">Atalhos: <b>/</b> busca · <b>↑ ↓</b> navega · <b>Enter</b> abre · <b>Esc</b> volta. Conteúdo original: Avora AI / @gut1n. Uso pessoal de arquivo.</p></div>
 <div id="v"><div id="bar"><button id="back">← Voltar</button><span id="vt"></span><a id="vo" target="_blank" rel="noopener">Abrir ficha</a></div><iframe id="f"></iframe></div>
@@ -41,7 +22,7 @@ function go(){const q=N(document.getElementById('q').value.trim());const terms=q
  let L=idx.filter(x=>!ser||x.tg.includes(ser));
  if(terms.length){L=L.map(x=>{let sc=0;for(const t of terms){const alts=[t,...(SYN[t]||[])];let best=0;for(const a of alts){let s=0;if(x.nt.includes(a))s+=6;if(x.nl.includes(a))s+=3;if(x.nb.includes(a))s+=1;if(x.id===a)s+=20;best=Math.max(best,a===t?s:s*.6)}if(!best){sc=0;break}sc+=best}return{x,sc}}).filter(o=>o.sc>0).sort((a,b)=>b.sc-a.sc).map(o=>o.x)}
  cur=L;sel=0;document.getElementById('m').textContent=terms.length?L.length+' resultado(s)':'Todos os guias ('+L.length+') — digite para filtrar';
- document.getElementById('r').innerHTML=L.slice(0,terms.length?60:814).map((x,i)=>`<a class="card${i?'':' sel'}" href="#${x.id}"><span class="id">${x.id}</span><b>${esc(x.t)}</b><div class="sn">${terms.length?snip(x.l||x.b,terms):esc((x.l||x.b).replace(/^Guia gratuito d[oa] \w+ do @gut1n\s*/,'').slice(0,150))+'…'}</div></a>`).join('')||'<p class="meta">Nada encontrado. Tente outra palavra.</p>'}
+ document.getElementById('r').innerHTML=L.slice(0,terms.length?60:814).map((x,i)=>`<a class="rc${i?'':' sel'}" href="#${x.id}"><span class="id">${x.id}</span><b>${esc(x.t)}</b><div class="sn">${terms.length?snip(x.l||x.b,terms):esc((x.l||x.b).replace(/^Guia gratuito d[oa] \w+ do @gut1n\s*/,'').slice(0,150))+'…'}</div></a>`).join('')||'<div class="empty">Nada encontrado. Tente outra palavra ou escolha um assunto.</div>'}
 function open_(id){if(!id)return;const x=idx.find(o=>o.id===id);if(!x)return;document.getElementById('f').src='fichas/'+id+'.html';document.getElementById('vt').textContent=id+' · '+x.t;document.getElementById('vo').href='fichas/'+id+'.html';document.getElementById('v').classList.add('on')}
 function close_(){document.getElementById('v').classList.remove('on');document.getElementById('f').src='about:blank';if(location.hash)history.replaceState(null,'',location.pathname)}
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);h?open_(h):close_()});
@@ -49,7 +30,7 @@ document.getElementById('back').onclick=()=>{history.back?(location.hash?history
 document.getElementById('q').addEventListener('input',go);
 addEventListener('keydown',e=>{const v=document.getElementById('v').classList.contains('on');if(e.key==='Escape'&&v){close_();return}if(v)return;
  if(e.key==='/'&&document.activeElement.id!=='q'){e.preventDefault();document.getElementById('q').focus()}
- const cs=[...document.querySelectorAll('.card')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,Math.min(cs.length-1,sel+(e.key==='ArrowDown'?1:-1)));cs.forEach((c,i)=>c.classList.toggle('sel',i===sel));cs[sel]&&cs[sel].scrollIntoView({block:'nearest'})}
+ const cs=[...document.querySelectorAll('.rc')];if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,Math.min(cs.length-1,sel+(e.key==='ArrowDown'?1:-1)));cs.forEach((c,i)=>c.classList.toggle('sel',i===sel));cs[sel]&&cs[sel].scrollIntoView({block:'nearest'})}
  if(e.key==='Enter'&&cur[sel])location.hash=cur[sel].id});
 go();if(location.hash)open_(location.hash.slice(1));
 </script></body></html>

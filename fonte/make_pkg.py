@@ -17,14 +17,17 @@ open(P+'/index.html','w').write(f'''<!doctype html><meta charset=utf-8><meta nam
 open(P+'/LEIA-ME.txt','w').write('''Arquivo offline dos guias Avora AI: resumos (a10-a57, e10-e99) e arquivo de texto completo (demais). Créditos: Avora AI / @gut1n. Arquivos PDF não foram baixados; só os links estão documentados.
 - index.html: índice com busca; abre no navegador sem internet.
 - fichas/: uma página HTML autocontida por guia (qualquer servidor estático, ex.: GitHub Pages).
+- assets/: design system (theme.css) e fontes Poppins locais. Ver DESIGN-SYSTEM.md.
 - paginas-de-apresentacao.md: texto das páginas públicas /<id> de cada guia (promessa, o que tem no guia).
 - fonte/: dados JSON, registry.json, build.py e make_pkg.py para regerar.
 Não inclui PDFs originais nem arquivos de download.
 ''')
 print(len(ids))
 import subprocess
+shutil.copytree('assets',P+'/assets')
 subprocess.run(['python3','-I','portfolio.py'],check=True)
 shutil.copy('data/temas.json',P+'/fonte/data/temas.json')
 for f in ['portfolio.py','portfolio_tpl.html']: shutil.copy(f,P+'/fonte/'+f)
+shutil.copy('DESIGN-SYSTEM.md',P+'/DESIGN-SYSTEM.md')
 subprocess.run(['python3','-I','rebrand.py'],check=True)
 shutil.copy('rebrand.py',P+'/fonte/rebrand.py')
