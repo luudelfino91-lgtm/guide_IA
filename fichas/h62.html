@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h62 · Como fazer um site 3D em 4 passos — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Como fazer um site 3D em 4 passos</h1><p class="lead">Guia h62 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como fazer um site 3D em 4 passos</p>
+<p>Um site &quot;3D&quot; não precisa de programa de modelagem. O que dá a sensação de profundidade é uma imagem com cara de 3D e uma página montada em camadas: o fundo, a imagem, o título e os cartões ficam em distâncias diferentes, e a cena inteira inclina quando o mouse se mexe.</p>
+<p>Cada prompt deste guia é um site pronto, escrito por inteiro: cores, fontes, textos, as camadas, quanto a cena inclina, como fica no celular. Você cola no Claude junto com a imagem e recebe o site num arquivo HTML só, que depois adapta pra sua marca.</p>
+<p>Os dois sites usam uma imagem, que você gera no Gemini ou no ChatGPT com o prompt que vem junto, porque o Claude não gera imagem. O Claude Design e a exportação em HTML foram conferidos na central de ajuda do Claude em 5 de novembro de 2026.</p>
+<p>O passo a passo</p>
+<h2>01 · Prepare o Claude</h2>
+<p>Uma vez só</p>
+<p>Abra o claude.ai e comece um chat novo. Na caixa de mensagem, escolha Output → Design. O Claude Design está nos planos Free, Pro, Max, Ultra, Team e Enterprise. Se a opção não aparecer, é só pedir no chat que ele faça o site como um design.</p>
+<p>O Claude monta o site numa tela ao lado da conversa. Dá pra pedir ajustes pelo chat, comentar direto num ponto da tela ou mexer à mão.</p>
+<p>Faça um site por chat. Gere a imagem antes (o Claude não gera imagem) e anexe na mesma mensagem do prompt.</p>
+<h2>02 · Site 1: Ranzinza — a imagem</h2>
+<p>Gere no Gemini ou no ChatGPT</p>
+<p>Cole este prompt no Gemini ou no ChatGPT e baixe a imagem. É o mesmo prompt que gerou o gatinho do carrossel. Se quiser outro personagem, troque a descrição e mantenha o fim: onde fica o espaço livre pro texto e &quot;sem nenhum texto, letra ou logo&quot;.</p>
+<div class="lbl2">Prompt da imagem · Ranzinza</div>
+<div class="code">Imagem para o topo de um site, formato 16:9. Um gatinho filhote em estilo de animação 3D, pelagem cinza e branca bem fofa, olhos grandes cor de âmbar, cara emburrada e desconfiada, olhando de lado, vestindo um suéter vermelho de tricô. Ele fica no lado direito da imagem, do peito para cima. Fundo vermelho-vinho liso com uma luz suave atrás dele. A metade esquerda fica lisa, livre para o título do site. Render 3D com pelos detalhados e iluminação de estúdio. Sem nenhum texto, letra, logo ou marca d&#x27;água.
+03
+Site 1: Ranzinza — o site</div>
+<p>57 linhas · Série animada de um gatinho emburrado</p>
+<p>Cena 3D que inclina com o mouse · cartões de vidro flutuando · a régua da paciência. Anexe a imagem que você gerou, cole o prompt inteiro no Claude (modo Design) e mande. O prompt já explica onde a imagem entra.</p>
+<div class="lbl2">Prompt do site · Ranzinza</div>
+<div class="code">Você é um dev front-end criativo experiente. Crie **um único arquivo `index.html`**
+que monte o site abaixo **exatamente**: mesmo layout, cinco seções, textos, animações e o efeito 3D.
+Tudo num arquivo só: HTML, CSS e JavaScript juntos, sem bibliotecas de fora.
+O texto do site é em português do Brasil.</div>
+<p># 1. Visão geral
+Site de uma série animada sobre um gatinho emburrado chamado **Ranzinza**.
+A primeira tela é uma cena em 3D: a foto anexada (o gatinho de suéter vermelho) e cartões de vidro
+flutuando em profundidades diferentes. A cena inteira inclina na direção do mouse. Sensação: fofo, sério, engraçado.</p>
+<p># 2. Cores e fontes
+- Fundo: vermelho-vinho `#7A1420`; texto: branco `#FFF6EE`; destaque: amarelo-mostarda `#FFC93C`.
+- Título: `Bricolage Grotesque` 800 (Google Fonts), 7vw, entrelinha 0.92, em maiúsculas.
+Textos: `DM Sans`, 16 px. Botões com cantos de 999 px.</p>
+<p># 3. Primeira tela (100% da altura da janela)
+- Menu no alto: à esquerda uma patinha + &quot;ranzinza&quot;; no meio as pílulas &quot;Início&quot;, &quot;História&quot;, &quot;Turma&quot;;
+à direita &quot;Episódios&quot; e &quot;Brincar&quot;, em pílulas de vidro fosco.
+- À direita, a foto anexada, com as bordas sumindo no fundo (máscara radial).
+- À esquerda: um selo amarelo &quot;uma série de um gato muito sério&quot;; o título em três linhas
+&quot;OLHA.&quot; / &quot;JULGA.&quot; / &quot;IGNORA.&quot; (a última em amarelo); o texto &quot;Conheça o Ranzinza: um gatinho muito pequeno
+com uma opinião muito grande. Ele julga o aspirador, o carteiro e as suas escolhas de vida. Mexe o mouse: ele está de olho.&quot;
+- Dois botões: &quot;Assistir agora →&quot; (escuro) e &quot;Ver ele&quot; (contorno, com um círculo amarelo de play).
+- Embaixo, à direita, três cartões de vidro: &quot;Encara o aspirador&quot;, &quot;Ignora o carteiro&quot;, &quot;Exige o sachê&quot;,
+cada um com uma frase curta e um botão &quot;Ver&quot;.
+- Embaixo, à esquerda, uma régua &quot;PACIÊNCIA&quot; com uma bolinha que anda (ver item 5).</p>
+<p># 4. O efeito 3D (o detalhe que vira assunto)
+- A cena fica num contêiner com `perspective: 1200px` e `transform-style: preserve-3d`.
+- Camadas em profundidades diferentes com `translateZ`: fundo em -120px, foto em 0, título em 60px,
+cartões em 120px. Assim cada camada anda num ritmo diferente e a cena parece ter volume.
+- Com o mouse, a cena gira no máximo 8° em X e 10° em Y na direção do cursor, com suavização
+(a cada quadro, anda 8% do caminho até o alvo, em `requestAnimationFrame`).
+- Um brilho branco suave (gradiente radial, 12% de opacidade) segue o mouse por cima dos cartões, como reflexo no vidro.
+- Os cartões flutuam sozinhos: sobem e descem 8 px em 4 s, cada um com atraso diferente.</p>
+<p># 5. A régua da paciência
+- Quanto mais o mouse se mexe, mais a bolinha da régua anda para a direita, e o texto embaixo muda:
+&quot;tranquilo&quot; → &quot;desconfiado&quot; → &quot;no limite&quot;. Parado por 2 s, ela volta devagar.</p>
+<p># 6. As cinco seções (rolagem)
+1. A primeira tela, descrita acima.
+2. &quot;Episódios&quot;: uma fileira de [cartões de episódio] que inclinam em 3D quando o mouse passa (no máximo 12°).
+3. &quot;A turma&quot;: três personagens com [imagem], [nome] e uma frase.
+4. &quot;Por que ele é assim&quot;: um texto curto e uma linha do tempo de três momentos que se desenha com a rolagem.
+5. Final: &quot;Ele não vai sorrir. Mas você vai.&quot; e o botão &quot;Assistir o primeiro episódio&quot;.
+- Cada seção entra subindo 40 px com opacidade, em 800 ms, curva `cubic-bezier(.22,1,.36,1)`.</p>
+<p># 7. Celular
+- Abaixo de 700 px: título em 13vw, foto em cima do texto, cartões em rolagem lateral.
+- Sem mouse, a cena inclina com a inclinação do celular (`deviceorientation`, no máximo 6°);
+se o aparelho não deixar, ela balança sozinha, devagar, em 6 s.</p>
+<p># 8. Regras
+- Nada de números de seguidores, avaliações ou depoimentos inventados. Onde precisar de dado real, deixe [entre colchetes].
+- Respeite `prefers-reduced-motion`: sem inclinação e sem flutuação, a cena fica parada e bonita.
+- Código limpo e comentado em português.</p>
+<h2>04 · Site 2: Curva — a imagem</h2>
+<p>Gere no Gemini ou no ChatGPT</p>
+<p>Mesmo esquema: cole no Gemini ou no ChatGPT e baixe. É o prompt que gerou a piloto do carrossel. O macacão sai sem marca de propósito: não use logo de patrocinador que não é seu.</p>
+<div class="lbl2">Prompt da imagem · Curva</div>
+<div class="code">Imagem para o topo de um site, formato 16:9. Uma piloto de motovelocidade de capacete fechado com viseira escura espelhada, cabelo comprido escuro saindo por baixo do capacete, macacão de couro vermelho e preto sem nenhuma marca, logo ou patrocinador. Ela fica no centro-direita, do peito para cima, olhando para a câmera. Fundo cinza-claro liso de estúdio. Fotografia realista, luz de estúdio dura vinda de cima, alto contraste. Sem nenhum texto, letra, número, logo ou marca d&#x27;água.
+05
+Site 2: Curva — o site</div>
+<p>57 linhas · Equipe de motovelocidade</p>
+<p>Título atrás da piloto · cena que inclina com o mouse · reflexo de luz correndo pela viseira. Anexe a imagem, cole o prompt inteiro no Claude (modo Design) e mande.</p>
+<div class="lbl2">Prompt do site · Curva</div>
+<div class="code">Você é um dev front-end criativo experiente. Crie **um único arquivo `index.html`**
+que monte o site abaixo **exatamente**: mesmo layout, cinco seções, textos, animações e o efeito 3D.
+Tudo num arquivo só: HTML, CSS e JavaScript juntos, sem bibliotecas de fora.
+O texto do site é em português do Brasil.</div>
+<p># 1. Visão geral
+Site de uma equipe de motovelocidade chamada **Curva**.
+A primeira tela é uma cena em 3D: a foto anexada (a piloto de capacete), o título gigante e os botões
+em profundidades diferentes. A cena inteira inclina na direção do mouse, e um reflexo de luz corre pela viseira.
+Sensação: velocidade, coragem, pista.</p>
+<p># 2. Cores e fontes
+- Fundo: cinza-claro `#EDEDEB`; texto: quase preto `#141414`; destaque: vermelho-pista `#E10F1E`.
+- Título: `Archivo` 900 (Google Fonts), 10vw, entrelinha 0.86, em maiúsculas, levemente condensado.
+Textos: `Inter`, 15 px; rótulos pequenos em maiúsculas com espaçamento 0.12em.</p>
+<p># 3. Primeira tela (100% da altura da janela)
+- Menu no alto: à esquerda três traços vermelhos inclinados + &quot;CURVA&quot;; no meio &quot;Box&quot;, &quot;Pilotos&quot;, &quot;Motos&quot;,
+&quot;Ingressos&quot;, &quot;Diário&quot;; à direita o botão vermelho &quot;Entrar no grid&quot;.
+- A foto anexada ocupa da metade para a direita, com a piloto do peito para cima.
+- O título &quot;FREIA&quot; / &quot;TARDE.&quot; em vermelho, à esquerda, passando um pouco por trás da foto.
+- Embaixo do título: &quot;Freia tarde. Não deixa nada.&quot; e dois botões: &quot;Entrar no grid&quot; (vermelho)
+e &quot;Ver a volta&quot; (contorno).
+- Embaixo, à esquerda, um rótulo pequeno: &quot;MEXE O MOUSE E SENTE A CURVA&quot;.</p>
+<p># 4. O efeito 3D (o detalhe que vira assunto)
+- A cena fica num contêiner com `perspective: 1400px` e `transform-style: preserve-3d`.
+- Camadas com `translateZ`: título em -80px, foto em 0, textos e botões em 90px. Assim o título
+anda mais devagar que a foto e a cena parece ter volume.
+- Com o mouse, a cena gira no máximo 7° em X e 9° em Y na direção do cursor, com suavização
+(a cada quadro, anda 8% do caminho até o alvo, em `requestAnimationFrame`).
+- Por cima da foto, uma faixa de luz branca inclinada (gradiente linear, 18% de opacidade, modo `screen`)
+corre pela viseira conforme o mouse vai da esquerda para a direita.
+- Na rolagem, a foto se aproxima (escala de 1 a 1,08) e o título se afasta, como uma câmera entrando na curva.</p>
+<p># 5. Outras animações
+- O título entra deslizando 60 px da esquerda em 900 ms; os botões aparecem 200 ms depois.
+- Linhas finas de velocidade (5 traços cinza) atravessam o fundo da direita para a esquerda a cada 3 s.
+- Em tudo, use a curva `cubic-bezier(.22,1,.36,1)`.</p>
+<p># 6. As cinco seções (rolagem)
+1. A primeira tela, descrita acima.
+2. &quot;Pilotos&quot;: três cartões com [foto], [nome] e [número], que inclinam em 3D quando o mouse passa (no máximo 12°).
+3. &quot;A volta&quot;: o traçado de uma pista em SVG que se desenha com a rolagem, com [nome da pista].
+4. &quot;Calendário&quot;: as [próximas etapas] numa lista com data e cidade.
+5. Final: &quot;Te vejo na reta.&quot; e o botão &quot;Comprar ingresso&quot;.
+- Cada seção entra subindo 40 px com opacidade, em 800 ms.</p>
+<p># 7. Celular
+- Abaixo de 700 px: título em 18vw por cima da foto, botões um embaixo do outro.
+- Sem mouse, a cena inclina com a inclinação do celular (`deviceorientation`, no máximo 6°);
+se o aparelho não deixar, o reflexo corre sozinho pela viseira a cada 4 s.</p>
+<p># 8. Regras
+- Nada de patrocinador, marca real, resultado, tempo de volta ou número de fãs inventado. Onde precisar de dado real, deixe [entre colchetes].
+- Respeite `prefers-reduced-motion`: sem inclinação, sem linhas de velocidade, a cena fica parada.
+- Código limpo e comentado em português.</p>
+<h2>06 · Deixe com a sua cara</h2>
+<p>Pedidos que funcionam</p>
+<p>Primeiro deixe o Claude montar o site igualzinho ao prompt. Depois troque uma coisa por vez, com pedidos curtos no mesmo chat:</p>
+<p>• &quot;Troca os textos pra falar do meu negócio: [o que você faz, pra quem, como entrar em contato].&quot;</p>
+<p>• &quot;Troca as cores pelas da minha marca: [cor principal] e [cor de destaque].&quot;</p>
+<p>• &quot;Deixa a inclinação mais leve&quot; ou &quot;mais forte&quot;.</p>
+<p>• &quot;Troca a imagem por esta&quot; (e anexe a sua).</p>
+<p>• &quot;Mostra como fica no celular e arruma o que estiver apertado.&quot;</p>
+<p>Tudo que estiver entre [colchetes] no site é dado que só você tem: preencha com informação verdadeira.</p>
+<h2>07 · Exporte e coloque no ar</h2>
+<p>De graça</p>
+<p>No canto de cima da tela do Design, clique em Export → Export as standalone HTML. Sai um arquivo só, com o site inteiro dentro. Abra o arquivo e confira se a imagem aparece; se não aparecer, peça no chat: &quot;coloca a imagem dentro do próprio arquivo HTML&quot;.</p>
+<p>Pra colocar no ar de graça: crie uma pasta, coloque o arquivo dentro com o nome index.html e arraste a pasta pro Netlify Drop (app.netlify.com/drop). Ele te devolve um link na hora. Pra o link não sumir, crie a conta grátis do Netlify quando ele pedir.</p>
+<p>O mesmo menu de exportar também manda o design pra outras plataformas, como Canva, Lovable e Netlify.</p>
+<p>Bônus: como deixar qualquer site com cara de 3D
+Pense em camadas</p>
+<p>Fundo, imagem, título e botões em distâncias diferentes. Peça ao Claude: &quot;monta a primeira tela em camadas com perspectiva, cada uma numa profundidade&quot;.</p>
+<p>Inclinação pequena</p>
+<p>De 6 a 10 graus já dá a sensação. Mais que isso enjoa e atrapalha a leitura.</p>
+<p>Imagem com volume</p>
+<p>Render 3D ou foto de estúdio com fundo liso funcionam melhor: o fundo some na página e o objeto parece sair da tela.</p>
+<p>Pense no celular</p>
+<p>No celular não tem mouse. Peça pra cena inclinar com o movimento do aparelho ou balançar sozinha, devagar.</p>
+<p>Links oficiais
+Começar no Claude Design
+Central de ajuda do Claude
+Gemini
+Gerar as imagens
+ChatGPT
+Gerar as imagens
+Netlify Drop
+Colocar o site no ar de graça
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Efeito 3D é tempero, não o prato. Se a pessoa precisa caçar o botão porque a tela está se mexendo demais, você perdeu o cliente. Depois que o site estiver pronto, mande no mesmo chat &quot;deixa a inclinação mais suave e garante que os botões e o texto fiquem sempre legíveis&quot; e teste no celular antes de publicar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h62/guia.pdf">https://guias.avoraai.io/h62/guia.pdf</a></td><td>Caminho padrão /h62/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h62</td><td><a href="https://guias.avoraai.io/h62/obrigado">https://guias.avoraai.io/h62/obrigado</a></td></tr><tr><td>Começar no Claude Design Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/14604416-get-started-with-claude-design">https://support.claude.com/en/articles/14604416-get-started-with-claude-design</a></td></tr><tr><td>Gemini Gerar as imagens</td><td><a href="https://gemini.google.com">https://gemini.google.com</a></td></tr><tr><td>ChatGPT Gerar as imagens</td><td><a href="https://chatgpt.com">https://chatgpt.com</a></td></tr><tr><td>Netlify Drop Colocar o site no ar de graça</td><td><a href="https://app.netlify.com/drop">https://app.netlify.com/drop</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfXLrL7nIKw/">instagram.com/p/DfXLrL7nIKw</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: site-3d-5-minutos.</footer></div></body></html>

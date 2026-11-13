@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h64 · O passo a passo dos 7 serviços de IA — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O passo a passo dos 7 serviços de IA</h1><p class="lead">Guia h64 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O passo a passo dos 7 serviços de IA</p>
+<p>Pequena empresa não quer &quot;IA&quot;: quer responder cliente rápido, encher a agenda e parar de perder tempo com tarefa repetida. Os 7 serviços deste guia resolvem exatamente isso, e todos podem ser montados com o Claude como o cérebro, sem você precisar programar.</p>
+<p>Quase todos usam as mesmas três peças: o Claude, que entende e responde (pela API da Anthropic, paga por uso); o n8n, uma ferramenta de automação em que você liga os passos arrastando blocos (ele tem blocos prontos de Claude, WhatsApp, Google Agenda e Planilhas); e a API oficial do WhatsApp, da Meta, que cobra pelas mensagens conforme o tipo. Confira os preços de hoje nos links do fim do guia antes de montar a sua proposta.</p>
+<p>Os valores do carrossel original eram de outro país, então aqui não tem preço nem promessa de ganho: tem o modelo de cobrança. O quanto cobrar depende da sua cidade, do nicho e do trabalho que você entrega.</p>
+<p>Os 7 serviços, um por um</p>
+<h2>01 · Atendente de IA pra imobiliárias</h2>
+<p>Um vendedor no WhatsApp que qualifica, sugere imóveis e marca visita</p>
+<p>O que você entrega: um atendente que responde no WhatsApp da imobiliária a qualquer hora, pergunta o que a pessoa procura (bairro, quartos, faixa de preço), sugere imóveis da lista da própria imobiliária, marca a visita e passa pro corretor só quem está pronto.</p>
+<p>Como montar: 1) peça a lista de imóveis numa planilha do Google (código, bairro, quartos, preço, link); 2) no n8n, crie um fluxo com o gatilho do WhatsApp, um AI Agent com o modelo do Claude e a planilha como ferramenta de consulta; 3) cole as instruções abaixo no agente; 4) ligue o Google Agenda do corretor pra marcar visitas; 5) teste com 20 conversas suas antes de ligar pro público.</p>
+<p>Como cobrar: implantação + mensalidade, ou mensalidade + valor por contato qualificado entregue.</p>
+<p>Cuidado: use o número oficial da imobiliária pela API do WhatsApp. Fora da janela de 24 horas depois da última mensagem do cliente, só dá pra puxar conversa com modelo de mensagem aprovado pela Meta.</p>
+<div class="lbl2">Instruções do atendente (cole no agente)</div>
+<div class="code">Você é o atendente virtual da [NOME DA IMOBILIÁRIA] no WhatsApp. Fale em português do Brasil, com mensagens curtas e simpáticas.</div>
+<p>Seu trabalho:
+1. Descobrir o que a pessoa procura: comprar ou alugar, cidade e bairro, número de quartos, faixa de preço e prazo.
+2. Consultar a planilha de imóveis e sugerir no máximo 3 opções que combinem, com o link de cada uma.
+3. Oferecer uma visita e marcar na agenda do corretor, confirmando dia e horário.
+4. Quando a pessoa estiver pronta (quer visitar ou fazer proposta), avisar que um corretor vai continuar o atendimento e encaminhar o resumo da conversa.</p>
+<p>Regras:
+- Nunca invente imóvel, preço ou condição. Se não tiver na planilha, diga que vai verificar com o corretor.
+- Não fale de financiamento, documentação ou valores de negociação: isso é com o corretor.
+- Se a pessoa pedir pra falar com uma pessoa, encaminhe na hora.</p>
+<h2>02 · Recrutamento com IA</h2>
+<p>A IA lê os currículos; quem decide é gente</p>
+<p>O que você entrega: você recebe o perfil da vaga, junta os currículos, usa o Claude pra comparar cada um com os requisitos, monta o roteiro de entrevista e entrega à empresa uma lista curta, com o motivo de cada escolha.</p>
+<p>Como montar: 1) escreva com a empresa os requisitos obrigatórios e os desejáveis; 2) no app do Claude (claude.ai), crie um Projeto pra vaga e envie os currículos em PDF; 3) use o prompt abaixo; 4) confira você mesmo os candidatos da lista curta antes de mandar; 5) peça ao Claude o roteiro de perguntas, igual pra todos.</p>
+<p>Como cobrar: valor por contratação feita ou mensalidade de recrutamento.</p>
+<p>Cuidado: currículo é dado pessoal (LGPD). Use só pra vaga, apague quando o processo acabar e nunca deixe a IA decidir sozinha: pela LGPD (art. 20), a pessoa pode pedir revisão de decisão tomada só por sistema automático. Peça ao Claude pra ignorar idade, gênero, foto, estado civil e endereço.</p>
+<div class="lbl2">Prompt da triagem (cole no Claude com os currículos)</div>
+<div class="code">Você vai me ajudar na triagem de currículos para a vaga abaixo. Quem decide sou eu; você só organiza.</div>
+<p>Vaga: [CARGO]
+Requisitos obrigatórios: [LISTA]
+Requisitos desejáveis: [LISTA]</p>
+<p>Para cada currículo anexado:
+1. Diga quais requisitos obrigatórios a pessoa cumpre, citando o trecho do currículo.
+2. Diga quais desejáveis aparecem.
+3. Aponte dúvidas pra eu perguntar na entrevista.</p>
+<p>Depois, monte uma tabela com nome, requisitos atendidos (ex.: 4 de 4) e as dúvidas.</p>
+<p>Regras: ignore idade, gênero, foto, estado civil, endereço e qualquer dado que não tenha a ver com a vaga. Não invente experiência que não está escrita.</p>
+<h2>03 · Captação de clientes com IA</h2>
+<p>Você entrega contatos qualificados, não só curiosos</p>
+<p>O que você entrega: conteúdo e anúncios que atraem gente interessada, um formulário ou conversa que pergunta o essencial, a IA separando quem tem chance real de comprar e o contato entregue pro negócio atender.</p>
+<p>Como montar: 1) defina com o cliente o que é um contato bom (ex.: mora na região, tem orçamento, quer pra este mês); 2) use o Claude pra escrever os textos dos anúncios e as perguntas do formulário; 3) no n8n, ligue o formulário a um agente com o prompt abaixo, que dá nota e motivo; 4) mande os contatos aprovados pra planilha ou WhatsApp do cliente.</p>
+<p>Como cobrar: valor por contato qualificado entregue ou pacote mensal.</p>
+<p>Cuidado: só fale com quem pediu contato. No formulário, deixe claro que a pessoa autoriza o retorno (LGPD), e no WhatsApp a Meta exige essa autorização antes de mandar mensagem.</p>
+<div class="lbl2">Prompt de qualificação (cole no agente)</div>
+<div class="code">Você qualifica contatos para a empresa [NOME], que vende [PRODUTO/SERVIÇO] em [CIDADE/REGIÃO].</div>
+<p>Um contato bom é quem:
+- [CRITÉRIO 1, ex.: está na região atendida]
+- [CRITÉRIO 2, ex.: tem orçamento a partir de X]
+- [CRITÉRIO 3, ex.: quer resolver nos próximos 30 dias]</p>
+<p>Com as respostas do formulário abaixo, devolva:
+1. Nota: QUENTE, MORNO ou FRIO
+2. Motivo em uma frase
+3. A primeira mensagem que o vendedor deve mandar, curta e pessoal</p>
+<p>Se faltar informação, marque MORNO e diga o que perguntar. Não invente dados.</p>
+<p>Respostas: [COLE AQUI]</p>
+<h2>04 · Atendimento ao cliente com IA</h2>
+<p>Resposta na hora pras dúvidas comuns; caso difícil vai pra uma pessoa</p>
+<p>O que você entrega: um atendente que responde as perguntas mais comuns (horário, prazo, troca, pagamento), consulta o pedido quando a loja tem esse dado, passa pra uma pessoa quando o caso é difícil e, todo mês, um relatório do que os clientes mais perguntam.</p>
+<p>Como montar: 1) junte as 30 perguntas que a empresa mais recebe e as respostas certas (é a base do atendente); 2) no n8n, use o gatilho do WhatsApp ou do chat do site e um AI Agent com o Claude; 3) cole as instruções abaixo com a base de respostas; 4) se a loja tiver sistema de pedidos com integração, ligue a consulta de pedido; 5) peça ao Claude, todo mês, o resumo das conversas.</p>
+<p>Como cobrar: mensalidade por cliente (assinatura), com a implantação à parte.</p>
+<p>Cuidado: o atendente só responde o que está na base. Prazo, reembolso e regra de troca têm que seguir o que a loja informa (e o Código de Defesa do Consumidor), nunca o que a IA acha.</p>
+<div class="lbl2">Instruções do atendente (cole no agente)</div>
+<div class="code">Você é o atendente virtual da [NOME DA EMPRESA]. Responda em português do Brasil, curto e educado.</div>
+<p>Use só as informações da BASE abaixo. Se a resposta não estiver na base, diga que vai chamar uma pessoa da equipe e encaminhe.</p>
+<p>Encaminhe para uma pessoa na hora quando:
+- o cliente estiver irritado ou reclamar duas vezes;
+- o assunto for reembolso, cobrança errada ou problema de saúde/segurança;
+- o cliente pedir para falar com alguém.</p>
+<p>Para consultar pedido, peça o número do pedido e use a ferramenta de consulta. Nunca invente prazo ou status.</p>
+<p>BASE:
+[COLE AQUI AS PERGUNTAS E RESPOSTAS DA EMPRESA]</p>
+<h2>05 · Agendamento automático</h2>
+<p>A IA conversa, marca o horário e manda lembrete</p>
+<p>O que você entrega: um assistente que conversa com o cliente, descobre o serviço, confere a agenda, marca o horário e manda lembrete antes, pra reduzir falta. Serve pra salão, barbearia, clínica, dentista, academia e consultor.</p>
+<p>Como montar: 1) coloque a agenda do negócio no Google Agenda (um calendário por profissional, se tiver mais de um); 2) no n8n, crie o fluxo com o gatilho do WhatsApp, um AI Agent com o Claude e o bloco do Google Agenda pra ver horários livres e criar o evento; 3) cole as instruções abaixo; 4) crie um segundo fluxo, agendado, que manda o lembrete um dia antes (com modelo de mensagem aprovado pela Meta, porque é fora da janela de 24 horas).</p>
+<p>Como cobrar: mensalidade fixa, com ou sem um valor por agendamento feito.</p>
+<p>Cuidado: em clínica, o assistente não dá orientação de saúde nem fala de diagnóstico: só agenda.</p>
+<div class="lbl2">Instruções do assistente (cole no agente)</div>
+<div class="code">Você é o assistente de agendamento da [NOME DO NEGÓCIO]. Fale em português do Brasil, curto e simpático.</div>
+<p>Serviços e duração:
+[SERVIÇO 1 - 30 min]
+[SERVIÇO 2 - 60 min]</p>
+<p>Horário de funcionamento: [DIAS E HORÁRIOS]</p>
+<p>Passos:
+1. Pergunte qual serviço a pessoa quer.
+2. Pergunte o dia e o período preferido.
+3. Consulte a agenda e ofereça até 3 horários livres.
+4. Com a escolha, pergunte o nome completo, crie o evento e confirme dia, hora e endereço.</p>
+<p>Regras: nunca marque fora do horário de funcionamento nem em cima de outro horário. Para cancelar ou remarcar, peça o nome e o dia marcado. Não dê orientação de saúde nem preço que não esteja nesta lista.</p>
+<h2>06 · Ponte entre marcas e criadores</h2>
+<p>Você conecta a marca aos criadores certos e fica com a margem</p>
+<p>O que você entrega: a marca diz o que precisa, você acha os criadores certos, manda as propostas, organiza o briefing, revisa o conteúdo e cuida do pagamento. Você ganha a diferença entre a verba da marca e o que paga aos criadores, menos os seus custos.</p>
+<p>Como montar: 1) monte uma planilha de criadores (nicho, cidade, rede, seguidores, contato, valor que cobram) com quem aceitou entrar na sua lista; 2) use o prompt abaixo no Claude pra cruzar o pedido da marca com a planilha; 3) peça ao Claude o rascunho de cada proposta e do briefing, e revise antes de mandar; 4) registre tudo (combinado, prazo, pagamento) numa planilha por campanha.</p>
+<p>Como cobrar: a margem entre a verba da marca e o pagamento dos criadores. Deixe o seu papel e a sua parte claros no contrato com os dois lados.</p>
+<p>Cuidado: publicidade precisa ser identificada (o criador marca o post como publicidade ou parceria paga). Combine isso no briefing.</p>
+<div class="lbl2">Prompt de escolha de criadores (cole no Claude com a planilha)</div>
+<div class="code">Você vai me ajudar a escolher criadores para uma campanha.</div>
+<p>Pedido da marca:
+- Produto: [O QUE É]
+- Público: [QUEM COMPRA]
+- Rede e formato: [EX.: REELS NO INSTAGRAM]
+- Verba total: [VALOR]
+- Prazo: [DATA]</p>
+<p>Com a planilha anexada:
+1. Sugira os 5 criadores que mais combinam, com o motivo de cada um.
+2. Some o valor que eles cobram e diga quanto sobra da verba.
+3. Escreva uma proposta curta pra cada um, com o que a marca pede, prazo e valor.
+4. Monte o briefing do conteúdo: mensagem principal, o que pode e o que não pode, e a identificação de publicidade.</p>
+<p>Use só os dados da planilha. Não invente números de seguidores ou engajamento.</p>
+<h2>07 · Automação da rotina da empresa</h2>
+<p>Do primeiro contato à avaliação, rodando sozinho</p>
+<p>O que você entrega: automações que tocam a rotina: juntar contatos de vários canais, separar os mais quentes, responder por WhatsApp ou e-mail, marcar horário, mandar cobrança e pedir avaliação depois do serviço.</p>
+<p>Como montar: 1) faça com o dono o mapa da rotina usando o prompt abaixo no Claude; 2) escolha as 2 ou 3 tarefas que mais tomam tempo e comece por elas; 3) monte cada uma no n8n (os serviços 1, 3, 4 e 5 deste guia já são pedaços dessa rotina); 4) entregue um documento simples explicando o que cada automação faz e o que fazer se parar.</p>
+<p>Como cobrar: taxa de implantação (valor único pra montar) + mensalidade de manutenção pra cuidar e melhorar.</p>
+<p>Cuidado: comece pequeno. Uma automação que funciona todo dia vale mais que dez pela metade.</p>
+<div class="lbl2">Prompt do mapa da rotina (cole no Claude)</div>
+<div class="code">Você é um consultor de processos. Me ajude a mapear a rotina da empresa abaixo e achar o que dá pra automatizar.</div>
+<p>Empresa: [O QUE FAZ, TAMANHO, CIDADE]
+Ferramentas que já usa: [EX.: WHATSAPP, PLANILHA, GOOGLE AGENDA]</p>
+<p>Me faça perguntas, uma de cada vez, sobre: como chegam os clientes, como é o atendimento, como marcam horário, como cobram e como pedem avaliação.</p>
+<p>No fim, entregue uma tabela com:
+1. Tarefa
+2. Quanto tempo toma por semana (a estimativa do dono)
+3. Dá pra automatizar? (sim / em parte / não)
+4. Como (em palavras simples)
+5. Por onde começar (ordem de prioridade)
+Bônus: como começar sem quebrar a cara
+Escolha um nicho e um serviço</p>
+<p>Comece com um só (ex.: agendamento pra salão). Fica mais fácil mostrar exemplo, falar a língua do cliente e reaproveitar o que você já montou.</p>
+<p>Mostre funcionando</p>
+<p>Monte uma demonstração com os dados de um negócio de verdade (com autorização) e mostre no celular. Funciona melhor do que qualquer apresentação.</p>
+<p>Prometa o que você controla</p>
+<p>Prometa o que o sistema faz (responde em segundos, marca na agenda, manda lembrete), nunca número de vendas ou de faturamento. Escreva o combinado num contrato simples, com o que está incluído e o que não está.</p>
+<p>Links oficiais
+Preços da API do Claude
+Anthropic
+Bloco do Claude no n8n
+Documentação do n8n
+Agente de IA no n8n
+Documentação do n8n
+WhatsApp no n8n
+Documentação do n8n
+Google Agenda no n8n
+Documentação do n8n
+Preços da API do WhatsApp
+Meta
+Autorização (opt-in) no WhatsApp
+Meta
+LGPD (Lei 13.709/2018)
+Planalto
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O cliente não compra &quot;agente de IA&quot;, compra o problema resolvido. Na conversa, fale de mensagem respondida, agenda cheia e tempo de volta. E antes de vender pra alguém, use o serviço no seu próprio negócio ou no de um conhecido: é assim que você descobre o que quebra.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h64/guia.pdf">https://guias.avoraai.io/h64/guia.pdf</a></td><td>Caminho padrão /h64/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h64</td><td><a href="https://guias.avoraai.io/h64/obrigado">https://guias.avoraai.io/h64/obrigado</a></td></tr><tr><td>Preços da API do Claude Anthropic</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Bloco do Claude no n8n Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/">https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/</a></td></tr><tr><td>Agente de IA no n8n Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/</a></td></tr><tr><td>WhatsApp no n8n Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.whatsapp/">https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.whatsapp/</a></td></tr><tr><td>Google Agenda no n8n Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlecalendar/">https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlecalendar/</a></td></tr><tr><td>Preços da API do WhatsApp Meta</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing</a></td></tr><tr><td>Autorização (opt-in) no WhatsApp Meta</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in">https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in</a></td></tr><tr><td>LGPD (Lei 13.709/2018) Planalto</td><td><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm">https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfXXKoUHDCq/">instagram.com/p/DfXXKoUHDCq</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: servicos-ia-pequenas-empresas.</footer></div></body></html>

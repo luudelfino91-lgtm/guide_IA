@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h60 · Os 8 prompts que todo vibe coder precisa — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Os 8 prompts que todo vibe coder precisa</h1><p class="lead">Guia h60 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 8 prompts que todo vibe coder precisa</p>
+<p>Vibe coding é criar um app ou site conversando com a IA: você descreve o que quer, e ela escreve o código. Funciona, mas quem pede tudo de uma vez costuma ganhar um app bagunçado. Estes 8 prompts organizam a conversa na ordem em que um time de produto trabalharia: primeiro entender, depois planejar, construir, proteger e consertar.</p>
+<p>Os prompts 1 e 4 funcionam no app do Claude (claude.ai). Os outros pedem o Claude Code, a versão do Claude que trabalha com os arquivos do projeto no seu computador (precisa de um plano pago do Claude). Copie o prompt, troque o que está entre [colchetes] e cole.</p>
+<p>Dica de uso: um prompt por vez. Leia o que o Claude devolveu, aprove ou peça ajuste, e só então vá para o próximo.</p>
+<p>Os 8 prompts</p>
+<h2>01 · Defina o produto com clareza</h2>
+<p>O PRD: o documento que diz o que o app tem que fazer</p>
+<p>Pra que serve: antes de pedir qualquer tela, o Claude escreve com você um documento curto com o problema, quem vai usar, o que entra na primeira versão e o que fica para depois. Esse documento (PRD, de &quot;requisitos do produto&quot;) vira a referência de todos os outros prompts.</p>
+<p>Onde usar: funciona no app do Claude (claude.ai) ou no Claude Code. Troque o que está entre colchetes pela sua ideia. Em &quot;Ferramentas&quot;, se você não sabe, deixe o Claude sugerir.</p>
+<div class="lbl2">Prompt pronto pra copiar</div>
+<div class="code">Transforma esta ideia num documento de requisitos do produto (PRD) prático.</div>
+<p>A ideia: [RESUMA A IDEIA]
+Pra quem: [QUEM VAI USAR]
+Ferramentas: [OU DEIXA O CLAUDE SUGERIR]</p>
+<p>O PRD precisa ter:
+1. O problema de quem usa e o resultado esperado
+2. Histórias de uso e como conferir cada uma
+3. O que entra na 1ª versão e o que fica de fora
+4. Os dados que o app precisa guardar
+5. Erros e casos fora do comum, e o que fazer
+6. As dúvidas que você precisa decidir</p>
+<p>Máximo de duas páginas. Seja preciso e sem enrolação. Salva como docs/prd-[nome].md pra consultar depois.</p>
+<h2>02 · Crie o seu CLAUDE.md</h2>
+<p>O manual do projeto que o Claude lê toda vez</p>
+<p>Pra que serve: o CLAUDE.md é um arquivo de texto na pasta do projeto que o Claude Code lê no começo de toda conversa. Nele ficam as regras do projeto, para você não precisar explicar tudo de novo a cada sessão.</p>
+<p>Onde usar: no Claude Code, com a pasta do projeto aberta. Atalho oficial: o comando /init gera um CLAUDE.md inicial sozinho; este prompt deixa ele mais completo, com regras e armadilhas.</p>
+<div class="lbl2">Prompt pronto pra copiar</div>
+<div class="code">Lê o projeto inteiro e cria um CLAUDE.md que ajude o Claude a trabalhar com segurança e bem neste projeto.</div>
+<p>1. Resumo do projeto
+2. Ferramentas usadas e as versões
+3. Comandos: rodar / testar / publicar
+4. Estrutura: onde fica cada parte e por quê
+5. Padrões que o projeto já segue
+6. Regras inegociáveis e arquivos que não pode mexer
+7. Armadilhas comuns pra quem chega agora</p>
+<p>Usa regras curtas e diretas baseadas neste projeto. Nada de conselho genérico nem chute. Se algo não estiver claro, pergunta antes.</p>
+<h2>03 · Planeje antes de criar</h2>
+<p>O Claude pensa e mostra o plano antes de mexer em qualquer coisa</p>
+<p>Pra que serve: para mudança grande, o Claude lê os arquivos, compara caminhos e mostra um plano. Nada é alterado até você aprovar.</p>
+<p>Onde usar: no Claude Code, ligue o modo de planejamento antes de colar: aperte Shift+Tab até aparecer &quot;plan mode on&quot; na barra de baixo. Nesse modo o Claude lê e propõe, mas não edita arquivo até você aprovar o plano.</p>
+<div class="lbl2">Prompt pronto pra copiar</div>
+<div class="code">Usa o modo de planejamento. Não escreve código até eu aprovar o caminho.</div>
+<p>Tarefa: [DESCREVA A MUDANÇA]
+Limites: [PRAZO / FERRAMENTAS / RESTRIÇÕES]</p>
+<p>1. Abre cada arquivo envolvido e resume o papel dele
+2. Compara o que existe hoje com o resultado que eu quero
+3. Dá 2 ou 3 caminhos, com prós e contras: dificuldade, risco e impacto
+4. Recomenda um e explica por quê
+5. Divide o trabalho em passos pequenos, que dá pra conferir um por um
+6. Aponta os riscos e como desfazer cada passo
+7. Avisa antes de mexer em login, pagamento ou dados reais</p>
+<p>Para aqui. Me mostra o plano e espera eu aprovar antes de mexer em qualquer arquivo.</p>
+<h2>04 · Desenhe toda a experiência do app</h2>
+<p>Um briefing de design antes de construir as telas</p>
+<p>Pra que serve: o Claude descreve a jornada de quem usa, as telas, os estados (carregando, vazio, erro), as cores, as fontes e as animações. Com isso pronto, as telas saem com cara de produto, e não de rascunho.</p>
+<p>Onde usar: no app do Claude ou no Claude Code. Em &quot;Usa 2 ou 3 apps…&quot;, troque pelos nomes dos apps que você gosta.</p>
+<div class="lbl2">Prompt pronto pra copiar</div>
+<div class="code">Monta um briefing de design prático pra tela ou o fluxo descrito abaixo.</div>
+<p>Tela / fluxo: [DESCREVA A EXPERIÊNCIA]
+Público: [QUEM VAI USAR]
+Estilo: [CORES / FONTES / CLIMA]</p>
+<p>Detalha tudo:
+1. Jornada de quem usa, da entrada até o fim
+2. Telas: hierarquia, espaços e versão de celular
+3. Componentes e estados: carregando, vazio e erro
+4. Tamanhos de texto, cores e padrões reaproveitáveis
+5. Movimento: tempo e suavidade das animações
+6. Acessibilidade: que todo mundo consiga usar</p>
+<p>Usa 2 ou 3 apps que eu admiro como referência de ideias e padrões, não como modelo pra copiar.</p>
+<h2>05 · Transforme o PRD aprovado num plano de construção</h2>
+<p>Uma lista de tarefas pequenas, na ordem certa</p>
+<p>Pra que serve: o PRD vira uma sequência numerada de tarefas pequenas. Depois de cada uma, o app continua funcionando, e o Claude espera o seu ok para seguir.</p>
+<p>Onde usar: no Claude Code, com o PRD do prompt 1 salvo na pasta (ou colado junto). P / M / G é o tamanho de cada tarefa: pequena, média ou grande.</p>
+<div class="lbl2">Prompt pronto pra copiar</div>
+<div class="code">Cria um roteiro de construção passo a passo a partir deste PRD aprovado.</div>
+<p>1. Ordena as tarefas pro app funcionar depois de cada uma
+2. Em cada passo, lista os arquivos que mudam, o que muda e como testar
+3. Avisa quando precisar mudar o banco de dados ou instalar algo novo
+4. Ataca primeiro as partes mais arriscadas
+5. Marca cada tarefa como P / M / G pelo esforço</p>
+<p>Entrega uma sequência numerada que eu execute uma tarefa por vez. Para e espera eu aprovar antes de ir pra próxima.</p>
+<h2>06 · Coloque o seu banco de dados no ar</h2>
+<p>Onde o app guarda os dados de verdade</p>
+<p>Pra que serve: o banco de dados é onde o app guarda cadastros, pedidos e tudo que precisa ficar salvo. O prompt pede para o Claude ligar o app ao banco, criar as tabelas com segurança e provar que a conexão funciona.</p>
+<p>Onde usar: no Claude Code. &quot;Variáveis de ambiente&quot; é o lugar das senhas e chaves fora do código; o arquivo .env.example lista só os nomes delas, sem os valores. Supabase é só um exemplo de banco: troque pelo que você usa.</p>
+<div class="lbl2">Prompt pronto pra copiar</div>
+<div class="code">Conecta o app ao banco de dados que combina com este projeto.</div>
+<p>Banco: [SUPABASE / OUTRO]
+Dados: [O QUE O APP GUARDA]</p>
+<p>1. Escolhe a ferramenta de conexão certa e explica a escolha
+2. Define as variáveis de ambiente; documenta os nomes no .env.example e nunca salva senha no código
+3. Cria as tabelas, tipos, relações e índices pras buscas mais comuns
+4. Faz as migrações com um jeito claro de desfazer
+5. Cria funções de consulta prontas em vez de espalhar consulta pelas telas
+6. Liga o controle de acesso e a segurança por linha quando precisar
+7. Confere o limite de conexões se o app rodar sem servidor fixo</p>
+<p>Prova a conexão. Grava um registro de teste, lê de volta e me mostra o resultado.</p>
+<h2>07 · Ache as brechas de segurança</h2>
+<p>Uma revisão de segurança antes de abrir o app para o público</p>
+<p>Pra que serve: o Claude procura senha esquecida no código, campo que aceita comando malicioso, conta que enxerga dados de outra e outras falhas comuns, e devolve a lista por ordem de gravidade.</p>
+<p>Onde usar: no Claude Code, na pasta do projeto. IDOR é quando uma pessoa troca um número no link e vê os dados de outra. Revisão de IA ajuda, mas não substitui um especialista se o app lida com pagamento ou dado sensível.</p>
+<div class="lbl2">Prompt pronto pra copiar</div>
+<div class="code">Revisa este projeto atrás de falhas de segurança. Pensa em ataques reais, não só nos erros óbvios.</div>
+<p>Foco: [LOGIN / PAGAMENTO / DADOS]</p>
+<p>1. Procura senhas e chaves esquecidas nos arquivos, configurações e no histórico do Git
+2. Confere riscos de injeção: SQL, XSS, execução de comandos e caminhos de arquivo
+3. Revisa login, sessão e redirecionamentos
+4. Testa se uma conta consegue ver os dados de outra (IDOR)
+5. Confere os uploads e valida tudo o que o usuário digita
+6. Procura dependências com falhas conhecidas
+7. Confere se tem limite de tentativas nas partes caras ou sensíveis
+8. Vê se as mensagens de erro vazam informação privada</p>
+<p>Prioriza pela gravidade. Cita o arquivo e a linha, corrige primeiro o que é crítico e vira o resto em tarefas com o esforço estimado.</p>
+<h2>08 · Ache a causa do erro rápido</h2>
+<p>Conserta a causa, não só o sintoma</p>
+<p>Pra que serve: em vez de chutar correções, o Claude segue o rastro do erro, testa as hipóteses e só então corrige. No fim, cria um teste que avisa se o erro voltar.</p>
+<p>Onde usar: no Claude Code. Cole a mensagem de erro inteira (copie da tela, do terminal ou do navegador) e conte o que você fez antes de ela aparecer.</p>
+<div class="lbl2">Prompt pronto pra copiar</div>
+<div class="code">Investiga este erro com provas, não com suposições.</div>
+<p>Erro: [COLE O ERRO COMPLETO]
+Como acontece: [O QUE VOCÊ FEZ ANTES]</p>
+<p>1. Segue o rastro do erro e lê os arquivos envolvidos
+2. Resume em 1 linha o esperado e o que aconteceu
+3. Lista as 3 causas mais prováveis, da mais pra menos provável
+4. Testa cada hipótese com registros ou uma reprodução mínima
+5. Corrige a causa de verdade, não só o sintoma
+6. Procura o mesmo erro em outras partes do projeto
+7. Cria um teste que pega esse erro se ele voltar
+8. Explica em 2 linhas por que aconteceu e como a correção evita que volte</p>
+<p>Confirma a correção. Roda o teste e me mostra a prova.
+Bônus: a ordem pra um app do zero
+1 → 4 → 2 → 3 → 5</p>
+<p>Comece pelo documento do produto (1) e pelo design (4) no app do Claude. Abra o projeto no Claude Code, crie o CLAUDE.md (2), planeje (3) e transforme o PRD em tarefas (5). Daí em diante, uma tarefa por vez.</p>
+<p>Banco de dados e segurança antes de divulgar</p>
+<p>Use o 6 quando o app precisar guardar dados e o 7 antes de mandar o link para qualquer pessoa. O Claude Code também tem o comando /security-review, que revisa as mudanças do projeto atrás de falhas.</p>
+<p>Deu erro? Prompt 8</p>
+<p>Cole o erro inteiro, sem resumir. E quando o Claude errar algo do projeto, peça para ele anotar a regra no CLAUDE.md: assim o erro não se repete na próxima conversa.</p>
+<p>Links oficiais
+CLAUDE.md e memória do projeto
+Documentação do Claude Code
+Modo de planejamento
+Documentação do Claude Code
+Boas práticas do Claude Code
+Documentação do Claude Code
+Revisão de segurança
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não pule o prompt 1. Dez minutos escrevendo o que o app tem que fazer economizam horas de &quot;não era isso&quot; depois. E salve os prompts que funcionarem para você num arquivo: em pouco tempo você tem o seu próprio kit de vibe coding.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h60/guia.pdf">https://guias.avoraai.io/h60/guia.pdf</a></td><td>Caminho padrão /h60/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h60</td><td><a href="https://guias.avoraai.io/h60/obrigado">https://guias.avoraai.io/h60/obrigado</a></td></tr><tr><td>CLAUDE.md e memória do projeto Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Modo de planejamento Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/permission-modes">https://code.claude.com/docs/en/permission-modes</a></td></tr><tr><td>Boas práticas do Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/best-practices">https://code.claude.com/docs/en/best-practices</a></td></tr><tr><td>Revisão de segurança Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/claude-security">https://code.claude.com/docs/en/claude-security</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfXARTSHLqD/">instagram.com/p/DfXARTSHLqD</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: prompts-vibe-coding.</footer></div></body></html>

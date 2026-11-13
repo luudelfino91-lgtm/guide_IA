@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h69 · A rota pra aprender IA agêntica — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>A rota pra aprender IA agêntica</h1><p class="lead">Guia h69 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>A rota pra aprender IA agêntica</p>
+<p>Pedir resposta pra IA é só o começo. IA agêntica é quando a IA deixa de só responder e passa a fazer: ela planeja, usa ferramentas (buscar na internet, ler seus arquivos, mexer numa planilha), confere o resultado e segue até terminar a tarefa. Quem faz isso é chamado de agente.</p>
+<p>A rota tem 3 fases. A Fase 1 é a base: como o modelo funciona e como pedir bem. A Fase 2 é o agente em si: conectar ferramentas e montar fluxos, com o Claude Code como exemplo pronto. A Fase 3 é o avançado: vários agentes juntos e o agente rodando de verdade, com custo sob controle.</p>
+<p>Você não precisa aprender tudo hoje. Leia o tema da vez, abra um dos recursos e faça o exercício. Os recursos são oficiais e gratuitos; quase todos estão em inglês, e o tradutor do navegador resolve. Os cursos da Anthropic Academy pedem só um cadastro grátis.</p>
+<p>Os 12 temas</p>
+<h2>01 · 01 · Fundamentos dos LLMs</h2>
+<p>Fase 1 · Como o modelo funciona por dentro</p>
+<p>O que aprender: LLM é o modelo de linguagem, o &quot;cérebro&quot; por trás do Claude: ele prevê o próximo pedaço de texto. Esses pedaços se chamam tokens (mais ou menos uma sílaba ou palavra curta), e é por token que se mede o uso e o preço. A janela de contexto é o quanto ele consegue ler de uma vez (a conversa, os arquivos, as instruções). Alucinação é quando ele inventa com confiança. Temperatura é o quanto a resposta varia: baixa, mais previsível; alta, mais criativa. E ajuste fino é treinar o modelo de novo, enquanto instruções só mudam o pedido: pra quase tudo, instrução bem escrita resolve.</p>
+<p>Melhores recursos: o curso Claude 101 e o AI Fluency da Anthropic Academy; o glossário oficial (LLM, tokens, temperatura, ajuste fino); as páginas de janela de contexto e como reduzir alucinações da documentação do Claude.</p>
+<div class="lbl2">Para praticar (cole no Claude)</div>
+<div class="code">Me explica, como se eu nunca tivesse estudado tecnologia, o que são tokens, janela de contexto e alucinação. Depois me dá 3 dicas práticas pra você errar menos quando eu te pedir dados e números.
+02
+02 · Engenharia de prompt</div>
+<p>Fase 1 · Como pedir bem</p>
+<p>O que aprender: prompt sem exemplos é o pedido direto; com exemplos você mostra 2 ou 3 modelos do que quer e ele copia o padrão. Pensar passo a passo é pedir que ele raciocine antes de responder, o que melhora conta, lógica e análise. Resposta em formato fixo é pedir sempre a mesma estrutura (uma tabela, uma lista, um JSON). O prompt de sistema é a instrução de fundo que vale pra conversa toda (quem ele é, o tom, as regras). Prompts encadeados é quebrar uma tarefa grande em etapas, e a saída de uma vira a entrada da próxima.</p>
+<p>Melhores recursos: o guia oficial de engenharia de prompt da documentação do Claude e o tutorial interativo da Anthropic no GitHub (9 capítulos com exercícios). Pra resposta sempre no mesmo formato, a página de saídas estruturadas.</p>
+<div class="lbl2">Para praticar (cole no Claude)</div>
+<div class="code">Você é um revisor de textos de redes sociais. Aqui vão 2 exemplos de legenda boa:
+1) &lt;cole uma legenda&gt;
+2) &lt;cole outra&gt;
+Pensa passo a passo no que elas têm em comum e reescreve a minha legenda no mesmo estilo. Responde só com uma tabela: versão original | versão nova | o que mudou.
+Minha legenda: &lt;cole a sua&gt;
+03
+03 · Embeddings e busca semântica</div>
+<p>Fase 1 · Buscar pelo significado, não pela palavra</p>
+<p>O que aprender: um embedding transforma um texto numa lista de números que representa o significado dele. Textos parecidos ficam com números parecidos, então dá pra fazer busca semântica: perguntar &quot;como cancelo minha assinatura&quot; e achar o trecho que fala &quot;encerrar o plano&quot;, mesmo sem as mesmas palavras. Pra isso, os documentos são divididos em pedaços, cada pedaço vira embedding e tudo é indexado numa base. Essa é a base da recuperação, o próximo tema.</p>
+<p>Bom saber: a Anthropic não tem modelo próprio de embedding; a documentação do Claude indica a Voyage AI como uma opção. Melhores recursos: a página de embeddings da documentação do Claude e o caderno de embeddings com contexto do Claude Cookbooks.</p>
+<h2>04 · 04 · RAG: geração aumentada por recuperação</h2>
+<p>Fase 1 · A IA responde com base nos seus documentos</p>
+<p>O que aprender: RAG é o Claude buscar os trechos certos nos seus documentos antes de responder, em vez de responder de memória. O fluxo de recuperação é: pergunta → busca → trechos → resposta. Busca híbrida junta a busca por significado com a busca por palavra exata. Reordenar resultados é passar os trechos achados por um segundo filtro, que põe os melhores no topo. Reescrever a pergunta melhora a busca quando a pergunta vem vaga. Filtro por metadados limita a busca (só contratos de 2026, só um cliente). E vários documentos é juntar informação de mais de uma fonte na mesma resposta.</p>
+<p>Melhores recursos: o artigo da Anthropic sobre Contextual Retrieval (busca híbrida + reordenação, com os números do teste deles) e o caderno de RAG do Claude Cookbooks.</p>
+<h2>05 · 05 · MCP: conectores</h2>
+<p>Fase 2 · A tomada que liga o Claude às suas ferramentas</p>
+<p>O que aprender: o MCP (Model Context Protocol) é um padrão aberto que liga a IA a outros sistemas: Google Drive, Notion, Slack, seu banco de dados. No Claude, isso aparece como conectores prontos. Um servidor MCP pode oferecer ferramentas (ações, como &quot;criar tarefa&quot;), recursos (dados pra ler) e prompts (pedidos prontos). Ele roda local, no seu computador, ou remoto, na internet. E toda ação passa por permissões: você decide o que o Claude pode fazer sozinho.</p>
+<p>Melhores recursos: o curso Introduction to Model Context Protocol (e o Advanced Topics, depois) da Anthropic Academy, a introdução oficial em modelcontextprotocol.io, o diretório de conectores do Claude e a página de MCP no Claude Code.</p>
+<h2>06 · 06 · Agentes de IA</h2>
+<p>Fase 2 · O que faz uma IA virar agente</p>
+<p>O que aprender: o agente vive num ciclo de pensar e agir: olha a tarefa, escolhe uma ação, usa uma ferramenta, vê o resultado e decide o próximo passo, até terminar. Pra tarefa longa ele faz um planejamento antes, revisa o próprio trabalho no caminho e quebra o problema em etapas. A memória do agente é o que ele guarda entre um passo e outro (e entre uma conversa e outra), sem estourar a janela de contexto.</p>
+<p>Melhores recursos: o artigo Building effective agents da Anthropic (o melhor ponto de partida), o artigo Effective context engineering for AI agents e o curso Building with the Claude API da Anthropic Academy.</p>
+<h2>07 · 07 · Fluxos de agentes</h2>
+<p>Fase 2 · Os 5 padrões que a Anthropic recomenda</p>
+<p>O que aprender: nem toda tarefa precisa de um agente solto; muitas vezes um fluxo com etapas definidas resolve melhor e mais barato. Os padrões do artigo da Anthropic: etapas encadeadas (uma depois da outra), roteamento (classifica o pedido e manda pro caminho certo), tarefas em paralelo (várias partes ao mesmo tempo), orquestrador e ajudantes (um divide o trabalho e outros executam) e avaliador e corretor (um faz, outro critica, e repete até ficar bom). A pergunta que fecha o tema: fluxo ou agente? Comece pelo mais simples que funciona.</p>
+<p>Melhores recursos: de novo o Building effective agents (a parte de workflows) e os cadernos de padrões de agentes do Claude Cookbooks, um pra cada padrão.</p>
+<h2>08 · 08 · Claude Code</h2>
+<p>Fase 2 · Um agente pronto pra usar hoje</p>
+<p>O que aprender: o Claude Code é o agente da Anthropic que trabalha com os arquivos do seu computador (pede plano pago). Ele junta tudo da Fase 2: skills (pacotes de instruções que ensinam uma tarefa nova), subagentes (ajudantes com função própria, que trabalham em paralelo sem poluir a conversa principal), hooks (regras que rodam sozinhas em certos momentos, tipo &quot;sempre confere antes de salvar&quot;), o arquivo CLAUDE.md (a memória do projeto), o modo plano (ele planeja e só age depois do seu ok) e os checkpoints (voltar atrás no que ele mudou).</p>
+<p>Melhores recursos: os cursos Claude Code 101, Claude Code in Action, Introduction to agent skills e Introduction to subagents da Anthropic Academy, e as páginas de subagentes, skills, hooks, memória, modos de permissão e checkpoints da documentação do Claude Code.</p>
+<div class="lbl2">Para praticar (no Claude Code, numa pasta de teste)</div>
+<div class="code">Entra no modo plano e me mostra o plano antes de fazer qualquer coisa: cria um subagente chamado revisor, que lê os textos desta pasta e aponta erros de português sem alterar nada. Depois roda ele e me mostra o relatório.
+09
+09 · RAG avançado</div>
+<p>Fase 3 · Quando a busca simples não dá conta</p>
+<p>O que aprender: RAG com grafos monta um mapa de quem se liga a quem nos seus documentos (pessoas, empresas, assuntos) e busca por esse mapa, o grafo de conhecimento. RAG com agentes deixa o agente decidir onde e quantas vezes buscar. Contexto longo é aproveitar janelas grandes pra ler documentos inteiros. E compactar o contexto é resumir o que já foi feito pra conversa caber na janela sem perder o fio (no Claude Code, é o que o /compact faz).</p>
+<p>Melhores recursos: o projeto GraphRAG da Microsoft (código aberto, 36 mil estrelas no GitHub), o caderno de grafo de conhecimento do Claude Cookbooks e o artigo Effective context engineering for AI agents (a parte de compactação).</p>
+<h2>10 · 10 · Sistemas multiagente</h2>
+<p>Fase 3 · Vários agentes trabalhando juntos</p>
+<p>O que aprender: agentes que colaboram dividem uma tarefa grande. Um agente supervisor coordena os outros; no modelo planejador e executor, um faz o plano e outros cumprem. Fluxos autônomos rodam do começo ao fim sem você no meio. No Claude Code, os times de agentes colocam várias sessões trabalhando juntas, com uma líder e mensagens entre elas (recurso experimental, desligado por padrão).</p>
+<p>Bom saber: vários agentes gastam bem mais tokens que um só. A própria documentação recomenda testar antes com subagentes, que são mais leves. Melhores recursos: o artigo da Anthropic sobre o sistema multiagente de pesquisa do Claude, a página de times de agentes do Claude Code e o curso Introduction to subagents.</p>
+<h2>11 · 11 · Claude Agent SDK</h2>
+<p>Fase 3 · Monte o seu próprio agente</p>
+<p>O que aprender: o Claude Agent SDK é o mesmo motor do Claude Code, em forma de peça pra quem programa (ou pra você pedir ao Claude Code que monte). Com ele você cria um agente seu com o loop do agente pronto, ferramentas próprias (ele chama as suas funções e sistemas), subagentes, sessões (continuar de onde parou), permissões (o que ele pode fazer sozinho) e hooks.</p>
+<p>Melhores recursos: a visão geral do Agent SDK na documentação do Claude Code, as páginas de ferramentas próprias e sessões, e a pasta do Agent SDK no Claude Cookbooks, com exemplos completos.</p>
+<h2>12 · 12 · Produção e custo</h2>
+<p>Fase 3 · Colocar o agente pra rodar de verdade</p>
+<p>O que aprender: em produção o agente roda pela API do Claude, e a conta é por token. Dois recursos baixam essa conta: o cache de prompt (a parte que se repete em todo pedido é lida do cache, mais barata) e o processamento em lote (você manda muitos pedidos de uma vez, sem pressa de resposta, por um preço menor). Tarefas agendadas do Claude Code rodam sozinhas na nuvem, num horário marcado. Acompanhar e medir é ver o que o agente fez, quanto gastou e onde errou. E a economia de tokens vem de contexto enxuto, modelo certo pra cada tarefa e conversa separada por assunto.</p>
+<p>Melhores recursos: as páginas de cache de prompt e processamento em lote da documentação do Claude, a de tarefas agendadas e a de custos do Claude Code, e a página de preços do Claude.</p>
+<p>Bônus: como seguir a rota sem travar
+Um tema por semana</p>
+<p>Leia o tema, abra um recurso e faça o exercício. Em 12 semanas você passa pela rota inteira sem se afogar em conteúdo.</p>
+<p>Pratique com uma tarefa sua</p>
+<p>Escolha uma tarefa chata do seu trabalho (resumir e-mails, organizar uma planilha, revisar textos) e use cada tema pra melhorar o jeito de pedir ao Claude essa mesma tarefa.</p>
+<p>Comece pelo simples</p>
+<p>O conselho da própria Anthropic: um bom prompt antes de um fluxo, um fluxo antes de um agente, um agente antes de vários. Só suba de nível quando o mais simples não der conta.</p>
+<p>Confira o que o agente fez</p>
+<p>Agente erra também. Peça o plano antes, deixe as ações importantes pedindo a sua permissão e confira o resultado antes de usar.</p>
+<p>Os melhores recursos
+Anthropic Academy
+Cursos gratuitos (todos os temas)
+Claude 101
+01 · Curso
+AI Fluency: Framework &amp; Foundations
+01 · Curso
+Glossário
+01 · Documentação do Claude
+Janela de contexto
+01 · Documentação do Claude
+Como reduzir alucinações
+01 · Documentação do Claude
+Engenharia de prompt
+02 · Documentação do Claude
+Tutorial interativo de prompt
+02 · Anthropic no GitHub
+Saídas estruturadas
+02 · Documentação do Claude
+Embeddings
+03 · Documentação do Claude
+Embeddings com contexto
+03 · Claude Cookbooks
+Contextual Retrieval
+04 · Artigo da Anthropic
+RAG na prática
+04 · Claude Cookbooks
+Introduction to Model Context Protocol
+05 · Curso
+Model Context Protocol
+05 · Site oficial do MCP
+Conectores do Claude
+05 · Diretório oficial
+MCP no Claude Code
+05 · Documentação do Claude Code
+Building effective agents
+06 e 07 · Artigo da Anthropic
+Effective context engineering
+06 e 09 · Artigo da Anthropic
+Building with the Claude API
+06 · Curso
+Padrões de agentes
+07 · Claude Cookbooks
+Claude Code 101
+08 · Curso
+Claude Code in Action
+08 · Curso
+Introduction to agent skills
+08 · Curso
+Introduction to subagents
+08 e 10 · Curso
+Subagentes
+08 · Documentação do Claude Code
+Skills
+08 · Documentação do Claude Code
+Hooks
+08 · Documentação do Claude Code
+Memória (CLAUDE.md)
+08 · Documentação do Claude Code
+Modos de permissão (modo plano)
+08 · Documentação do Claude Code
+Checkpoints
+08 · Documentação do Claude Code
+GraphRAG
+09 · Microsoft no GitHub
+Grafo de conhecimento
+09 · Claude Cookbooks
+Sistema multiagente de pesquisa
+10 · Artigo da Anthropic
+Times de agentes
+10 · Documentação do Claude Code
+Claude Agent SDK
+11 · Documentação
+Ferramentas próprias no SDK
+11 · Documentação
+Agent SDK na prática
+11 · Claude Cookbooks
+Cache de prompt
+12 · Documentação do Claude
+Processamento em lote
+12 · Documentação do Claude
+Tarefas agendadas
+12 · Documentação do Claude Code
+Custos do Claude Code
+12 · Documentação do Claude Code
+Preços do Claude
+12 · Página oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Se for pra começar por um lugar só, leia o Building effective agents com o tradutor do navegador e depois instale o Claude Code: você vê na prática ferramentas, subagentes, skills e memória funcionando, e cada tema da rota fica muito mais fácil de entender.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h69/guia.pdf">https://guias.avoraai.io/h69/guia.pdf</a></td><td>Caminho padrão /h69/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h69</td><td><a href="https://guias.avoraai.io/h69/obrigado">https://guias.avoraai.io/h69/obrigado</a></td></tr><tr><td>Anthropic Academy Cursos gratuitos (todos os temas)</td><td><a href="https://anthropic.skilljar.com/">https://anthropic.skilljar.com/</a></td></tr><tr><td>Claude 101 01 · Curso</td><td><a href="https://anthropic.skilljar.com/claude-101">https://anthropic.skilljar.com/claude-101</a></td></tr><tr><td>AI Fluency: Framework &amp; Foundations 01 · Curso</td><td><a href="https://anthropic.skilljar.com/ai-fluency-framework-foundations">https://anthropic.skilljar.com/ai-fluency-framework-foundations</a></td></tr><tr><td>Glossário 01 · Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/about-claude/glossary">https://platform.claude.com/docs/en/about-claude/glossary</a></td></tr><tr><td>Janela de contexto 01 · Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">https://platform.claude.com/docs/en/build-with-claude/context-windows</a></td></tr><tr><td>Como reduzir alucinações 01 · Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations">https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations</a></td></tr><tr><td>Engenharia de prompt 02 · Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview</a></td></tr><tr><td>Tutorial interativo de prompt 02 · Anthropic no GitHub</td><td><a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">https://github.com/anthropics/prompt-eng-interactive-tutorial</a></td></tr><tr><td>Saídas estruturadas 02 · Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs">https://platform.claude.com/docs/en/build-with-claude/structured-outputs</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfXzxABDFac/">instagram.com/p/DfXzxABDFac</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: ia-agentica-guia.</footer></div></body></html>

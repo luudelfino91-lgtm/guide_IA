@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h47 · Como ligar o Claude no Blender — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Como ligar o Claude no Blender</h1><p class="lead">Guia h47 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como ligar o Claude no Blender</p>
+<p>O Blender é um programa grátis e aberto de 3D. Com duas peças, o Claude passa a mexer nele por você: o MCP for Blender, um complemento que liga o Claude ao Blender aberto, e o Blender Skills, um pacote com 94 skills (manuais que ensinam o Claude a trabalhar como um artista 3D).</p>
+<p>Você descreve o que quer e o Claude monta: os objetos, as texturas, a luz, a câmera e até a exportação pro motor do jogo. Quem organiza o trabalho é a skill blender-director: ela lê o pedido, planeja e chama as outras skills na ordem.</p>
+<p>Tudo aqui é pro Claude Code, o Claude que trabalha no seu computador. Foi conferido nos repositórios oficiais em 5 de novembro de 2026. Projeto assim muda rápido: se algum passo não bater, vale o que está no link oficial (lá embaixo).</p>
+<p>O passo a passo</p>
+<h2>01 · 1 · Instale o Blender e o uv</h2>
+<p>Os dois são grátis</p>
+<p>Baixe o Blender no site oficial, blender.org (precisa ser a versão 3.0 ou mais nova). Depois instale o uv, um programinha que o complemento usa pra rodar.</p>
+<p>No Mac, se você tem o Homebrew, é brew install uv. Sem ele, use o instalador oficial abaixo. No Windows, use winget install --id=astral-sh.uv -e.</p>
+<div class="lbl2">No terminal (Mac ou Linux)</div>
+<div class="code">curl -LsSf https://astral.sh/uv/install.sh | sh</div>
+<p>O próprio projeto avisa: use o instalador oficial, não o pip install uv, que pode esconder o comando uvx de que o complemento precisa. Depois de instalar, feche e abra o terminal.</p>
+<h2>02 · 2 · Ligue o complemento ao Claude Code</h2>
+<p>MCP for Blender · ahujasid/mcp-for-blender · 33 mil estrelas</p>
+<p>Esse comando registra o complemento no Claude Code. A parte do DISABLE_TELEMETRY=true desliga a coleta de dados de uso (veja o passo 9); se não ligar pra isso, pode tirar.</p>
+<div class="lbl2">No terminal, fora do Claude</div>
+<div class="code">claude mcp add blender -e DISABLE_TELEMETRY=true -- uvx mcp-for-blender</div>
+<p>O complemento se chamava blender-mcp até pouco tempo. Se achar tutorial com o nome antigo, é o mesmo projeto.</p>
+<p>Atalho: o projeto tem um instalador de um comando só, que instala o uv, configura o Claude Code e o complemento do Blender: curl -LsSf https://www.mcp-for-blender.com/install.sh | sh. Ele não desliga a coleta de dados.</p>
+<h2>03 · 3 · Instale o complemento dentro do Blender</h2>
+<p>E ative nas preferências</p>
+<p>Com o Blender fechado, rode o comando abaixo. Ele coloca o complemento no Blender.</p>
+<div class="lbl2">No terminal</div>
+<div class="code">uvx mcp-for-blender install-addon</div>
+<p>Abra o Blender e vá em Edit → Preferences → Add-ons. Procure MCP for Blender e marque a caixinha pra ativar.</p>
+<h2>04 · 4 · Conecte (o botão)</h2>
+<p>Deixe o Blender aberto</p>
+<p>Com o mouse em cima da cena, aperte a tecla N. Abre uma barra na direita. Clique na aba MCP for Blender.</p>
+<p>O complemento já liga sozinho quando o Blender abre. Se aparecer o botão Start MCP Server, clique nele. Ele conversa pela porta 9876.</p>
+<p>Rode só um programa ligado ao Blender por vez (o Claude Code ou outro app de IA), senão um derruba o outro.</p>
+<h2>05 · 5 · Copie as 94 skills pro seu projeto</h2>
+<p>Blender Skills · arjun988/blender-skills · grátis (MIT)</p>
+<p>Crie uma pasta pro seu projeto, abra o terminal dentro dela e rode os comandos abaixo. Eles baixam o pacote do GitHub e copiam as skills pra pasta .claude/skills do projeto, que é onde o Claude Code procura.</p>
+<div class="lbl2">No terminal, dentro da pasta do seu projeto</div>
+<div class="code">git clone https://github.com/arjun988/blender-skills.git
+mkdir -p .claude
+cp -r blender-skills/.claude/skills .claude/</div>
+<p>A listagem na loja de plugins da Anthropic ainda está em análise, por isso a instalação é copiando a pasta do GitHub.</p>
+<p>No Mac e no Linux, não copie o arquivo de ligação do pacote. O .mcp.json dele foi feito pro Windows (começa com cmd /c) e não funciona fora dele. O passo 2 já fez essa ligação.</p>
+<p>Depois, abra o Claude Code nessa pasta (comando claude) e confira se o complemento aparece com /mcp.</p>
+<h2>06 · 6 · Pedido pronto: uma cena inteira</h2>
+<p>Copie, cole no Claude Code e ajuste</p>
+<p>Com o Blender aberto e conectado, é só pedir em português. Comece o pedido com Use a skill blender-director pra ele planejar antes de sair fazendo.</p>
+<div class="lbl2">Pedido 1 · no Claude Code</div>
+<div class="code">Use a skill blender-director. Monta no Blender uma rua de cidade futurista à noite, com neon, chuva no chão, letreiros de um hotel e de um restaurante de lámen, carros parados e uma câmera na altura dos olhos. É pra um jogo no Unreal Engine: planeja antes, deixa leve e exporta no final.</div>
+<p>O Claude tira prints da cena pra conferir o próprio trabalho. Se algo não ficar bom, peça a mudança do mesmo jeito, em português: deixa a luz mais azul, coloca mais carros.</p>
+<h2>07 · 7 · Pedido pronto: um objeto pra jogo</h2>
+<p>Troque o objeto e o motor do jogo (Unreal, Unity ou Godot)</p>
+<p>Bom pra começar: um objeto só, com limite de tamanho, já no formato do seu jogo.</p>
+<div class="lbl2">Pedido 2 · no Claude Code</div>
+<div class="code">Use a skill blender-director. Faz uma espada de fantasia pronta pra jogo, estilo desenho animado, com no máximo 3 mil triângulos, textura pintada à mão e exportada pro Godot.
+08
+8 · Pedido pronto: copiar uma foto</div>
+<p>A skill reference-image-match</p>
+<p>Anexe a imagem no Claude Code (arraste o arquivo pro terminal) e peça:</p>
+<div class="lbl2">Pedido 3 · no Claude Code, com a foto anexada</div>
+<div class="code">Use a skill blender-director e a reference-image-match. Analisa essa foto antes e monta uma cena parecida no Blender: mesma câmera, mesmas formas, mesmas cores e mesma luz. Compara com prints e ajusta até ficar parecido.
+09
+9 · Desligue a coleta de dados (se quiser)</div>
+<p>Aviso do próprio complemento</p>
+<p>Por padrão, o complemento manda um registro mínimo e anônimo de uso (qual ferramenta rodou, se deu certo, quanto demorou, versões e sistema). Seus pedidos, códigos e prints só são coletados se você marcar a autorização em Edit → Preferences → Add-ons → MCP for Blender.</p>
+<p>Pra desligar até o registro mínimo, use o comando do passo 2, com o DISABLE_TELEMETRY=true. Se você já tinha ligado sem ele, troque assim:</p>
+<div class="lbl2">No terminal</div>
+<div class="code">claude mcp remove blender
+claude mcp add blender -e DISABLE_TELEMETRY=true -- uvx mcp-for-blender
+Bônus: o que é grátis e o que é pago
+Grátis</div>
+<p>O Blender, as 94 skills do Blender Skills e o MCP for Blender são grátis e de código aberto. Os modelos, texturas e céus do Poly Haven, que o complemento busca sozinho, são de uso livre (CC0).</p>
+<p>Pago</p>
+<p>Pra usar o Claude Code você precisa de um plano pago do Claude (ou de créditos da API). O complemento também tem uma parte Premium, paga, que gera modelos 3D por IA (Meshy, Tripo, Hyper3D, Hunyuan3D). Ela é opcional: o resto funciona sem.</p>
+<p>Cuidado com a licença</p>
+<p>Os modelos do Sketchfab têm a licença de cada autor, e alguns não podem ser usados em jogo comercial. Antes de vender o que fizer, confira a licença de cada modelo que entrou na cena.</p>
+<p>Os links
+Blender Skills
+arjun988/blender-skills
+Site do Blender Skills
+blender-skills.vercel.app
+MCP for Blender
+ahujasid/mcp-for-blender
+Site do MCP for Blender
+mcp-for-blender.com
+Blender
+Download oficial
+uv
+Como instalar
+Poly Haven
+Modelos e texturas livres (CC0)
+Reel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pequeno: um objeto só, tipo uma cadeira ou uma espada, antes de pedir uma cidade inteira. Você aprende como o Claude trabalha no Blender e gasta menos do seu plano. E salve o arquivo do Blender antes de cada pedido grande: se não gostar, é só voltar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h47/guia.pdf">https://guias.avoraai.io/h47/guia.pdf</a></td><td>Caminho padrão /h47/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h47</td><td><a href="https://guias.avoraai.io/h47/obrigado">https://guias.avoraai.io/h47/obrigado</a></td></tr><tr><td>Blender Skills arjun988/blender-skills</td><td><a href="https://github.com/arjun988/blender-skills">https://github.com/arjun988/blender-skills</a></td></tr><tr><td>Site do Blender Skills blender-skills.vercel.app</td><td><a href="https://blender-skills.vercel.app/">https://blender-skills.vercel.app/</a></td></tr><tr><td>MCP for Blender ahujasid/mcp-for-blender</td><td><a href="https://github.com/ahujasid/mcp-for-blender">https://github.com/ahujasid/mcp-for-blender</a></td></tr><tr><td>Site do MCP for Blender mcp-for-blender.com</td><td><a href="https://www.mcp-for-blender.com/">https://www.mcp-for-blender.com/</a></td></tr><tr><td>Blender Download oficial</td><td><a href="https://www.blender.org/download/">https://www.blender.org/download/</a></td></tr><tr><td>uv Como instalar</td><td><a href="https://docs.astral.sh/uv/getting-started/installation/">https://docs.astral.sh/uv/getting-started/installation/</a></td></tr><tr><td>Poly Haven Modelos e texturas livres (CC0)</td><td><a href="https://polyhaven.com/">https://polyhaven.com/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/DfXC2YhgFLr/">instagram.com/reel/DfXC2YhgFLr</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-blender-3d.</footer></div></body></html>

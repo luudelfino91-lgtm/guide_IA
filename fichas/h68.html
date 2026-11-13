@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h68 · A skill pra editar seus Reels com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>A skill pra editar seus Reels com o Claude</h1><p class="lead">Guia h68 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>A skill pra editar seus Reels com o Claude</p>
+<p>A skill deste guia é a video-use: um projeto de código aberto (licença MIT, mais de 30 mil estrelas no GitHub em 5 de novembro de 2026) que ensina o Claude a editar vídeo. Você põe os vídeos brutos numa pasta, conversa com o Claude e recebe o vídeo pronto em edit/final.mp4, ao lado dos originais.</p>
+<p>Ela tira os &quot;éé&quot;, os começos errados e os silêncios, corrige a cor, põe legenda no seu estilo, cria animações por cima e confere o próprio vídeo em cada corte antes de te mostrar. Antes de cortar, ela sempre te conta o plano e espera o seu ok.</p>
+<p>Ela roda no Claude Code, a versão do Claude que trabalha com arquivos no seu computador (pede plano pago do Claude). Pra entender o que você falou, ela usa a transcrição da ElevenLabs, que pede uma chave de lá. O plano grátis da ElevenLabs tem uma cota pequena por mês; pra editar todo dia, conta com um plano pago lá.</p>
+<p>Do zero aos 10 Reels por dia</p>
+<h2>01 · Instala a skill</h2>
+<p>Uma vez só, o Claude faz por você</p>
+<p>Abre o Claude Code e cola o pedido abaixo. Ele é o próprio pedido de instalação do projeto, traduzido: o Claude baixa a skill, instala o ffmpeg (o programa que monta o vídeo) e o yt-dlp (que baixa vídeo de um link), registra a skill e te pede a chave da ElevenLabs quando precisar.</p>
+<p>A chave você cria em elevenlabs.io, no menu de chaves de API. Cola só quando o Claude pedir, e nunca mande ela pra ninguém.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Instala pra mim o https://github.com/browser-use/video-use.</div>
+<p>Lê primeiro o install.md pra instalar o projeto, configurar o ffmpeg, registrar a skill no Claude Code e configurar a chave da ElevenLabs (me pede pra colar quando precisar). Depois lê o SKILL.md pro uso do dia a dia e sempre lê a pasta helpers/, onde ficam os scripts de edição. Depois de instalar, não transcreve nada por conta própria: só me avisa que está pronto e espera eu colocar os vídeos numa pasta.</p>
+<h2>02 · Jeito 1: edição de Reels</h2>
+<p>Você manda a gravação, o Claude edita</p>
+<p>Grava vários Reels de uma vez e põe os arquivos numa pasta (por exemplo, Reels da semana). Abre o Claude Code nessa pasta e manda o pedido abaixo. Ele vai te mostrar o plano de cada vídeo; responde &quot;ok&quot; ou pede ajustes.</p>
+<p>Dica: na primeira vez, peça só um vídeo. Quando gostar do resultado, peça pra ele anotar o estilo e repetir nos próximos.</p>
+<div class="lbl2">Pedido pronto</div>
+<div class="code">Usa a skill video-use. Nesta pasta tem gravações minhas de Reels, um assunto por arquivo. Pra cada uma, faz um Reels em pé (1080x1920):
+- tira os silêncios, os &quot;éé&quot;, as repetições e os começos errados
+- corrige a cor de leve, sem mudar o tom da pele
+- põe legenda grande, 2 a 3 palavras por vez, no centro de baixo
+- mantém a duração natural da fala, sem acelerar
+Me mostra o plano de cada vídeo antes de cortar e espera o meu ok.
+03
+Jeito 2: cortes do YouTube</div>
+<p>Um vídeo longo seu vira 5 Reels</p>
+<p>Põe o seu vídeo longo numa pasta, ou passa o link do seu vídeo no YouTube (a skill baixa com o yt-dlp). Use vídeo seu ou que você tem autorização pra usar: cortar vídeo de outra pessoa pode dar problema de direitos autorais.</p>
+<p>O Claude lê a transcrição inteira, escolhe os trechos que se sustentam sozinhos e corta em pé. O recorte fica centrado em você; se você se mexe muito no quadro, peça pra ele conferir cada corte.</p>
+<div class="lbl2">Pedido pronto</div>
+<div class="code">Usa a skill video-use. Este é um vídeo longo meu: [arquivo ou link do meu vídeo no YouTube].
+Acha os 5 melhores trechos de 30 a 60 segundos que fazem sentido sozinhos, um assunto por trecho, e transforma cada um num Reels em pé (1080x1920), com o recorte centrado em mim.
+Pra cada um: começa direto na frase mais forte, tira silêncios e &quot;éé&quot;, põe legenda grande e escreve um título com gancho pra aparecer nos 3 primeiros segundos.
+Antes de cortar, me mostra a lista dos 5 trechos com o tempo de início e fim e espera o meu ok.
+04
+Jeito 3: Reels de teste</div>
+<p>O seu melhor Reels, remixado</p>
+<p>Reels de teste (trial reels) é um recurso do Instagram pra conta profissional: o Reels aparece primeiro só pra quem não te segue e não vai pro seu perfil. Depois você vê o resultado e decide se mostra pros seguidores. Se a opção não aparecer pra você, ela ainda não foi liberada na sua conta.</p>
+<p>A ideia: pega o Reels que mais deu certo e grava 5 ganchos, 5 meios e 5 finais (CTAs) da mesma ideia. O Claude escreve os textos e depois monta as combinações. Posta como teste e deixa o melhor ganhar.</p>
+<div class="lbl2">Pedido pronto (2 etapas)</div>
+<div class="code">Etapa 1 (só texto): este é o roteiro do meu Reels que mais deu certo: [cola o texto]. Escreve 5 ganchos diferentes (até 2 frases), 5 versões do meio com a mesma ideia e 5 finais pedindo o comentário, tudo no meu jeito de falar. Numera tudo pra eu gravar em ordem.</div>
+<p>Etapa 2 (depois de gravar): usa a skill video-use. Nesta pasta tem os ganchos, os meios e os finais que eu gravei, com o número no nome do arquivo. Monta 5 Reels em pé, cada um com um gancho, um meio e um final diferentes, com textos animados, zoom suave e legenda. Me mostra as 5 combinações antes de montar.</p>
+<h2>05 · O plano da semana</h2>
+<p>Até 10 por dia, misturando os 3 jeitos</p>
+<p>Dez Reels por dia é o teto, não a meta: depende de quanto você grava e de quanto tempo tem pra revisar. Comece com poucos por dia e aumente quando o processo estiver redondo.</p>
+<div class="lbl2">Pedido pronto</div>
+<div class="code">Monta pra mim uma grade de postagem de 7 dias, com até 10 Reels por dia, misturando 3 tipos: Reels editados das minhas gravações, cortes do meu vídeo longo da semana e variações do meu melhor Reels pra postar como Reels de teste. Eu gravo [quantos] Reels por semana e publico [quantos] vídeos longos. Me diz o que preciso gravar em cada dia e em que ordem postar.
+Bônus: antes de começar
+Revise antes de postar</div>
+<p>A skill confere os cortes sozinha, mas dê sempre uma olhada no vídeo final: legenda com nome errado ou corte no meio da frase acontecem.</p>
+<p>O plano é seu</p>
+<p>Ela sempre mostra a estratégia antes de cortar. Aproveite pra pedir o seu estilo: tamanho da legenda, cor, ritmo, o que nunca cortar.</p>
+<p>Só pelo link oficial</p>
+<p>O projeto oficial é o browser-use/video-use. Tem cópias no GitHub: confira o dono antes de instalar.</p>
+<p>Links
+video-use
+A skill (GitHub)
+Chave da ElevenLabs
+Pra transcrição
+Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelo Jeito 1 com um Reels só. Quando ele sair do jeito que você gosta, peça pro Claude anotar o estilo no project.md da pasta: na próxima vez ele já começa sabendo, e aí os outros dois jeitos ficam fáceis.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h68/guia.pdf">https://guias.avoraai.io/h68/guia.pdf</a></td><td>Caminho padrão /h68/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h68</td><td><a href="https://guias.avoraai.io/h68/obrigado">https://guias.avoraai.io/h68/obrigado</a></td></tr><tr><td>video-use A skill (GitHub)</td><td><a href="https://github.com/browser-use/video-use">https://github.com/browser-use/video-use</a></td></tr><tr><td>Chave da ElevenLabs Pra transcrição</td><td><a href="https://elevenlabs.io/app/settings/api-keys">https://elevenlabs.io/app/settings/api-keys</a></td></tr><tr><td>Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs">https://code.claude.com/docs</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfXuCJQlg7j/">instagram.com/p/DfXuCJQlg7j</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 10-reels-por-dia-claude.</footer></div></body></html>

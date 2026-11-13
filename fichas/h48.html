@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h48 · Seu agente de IA gastando menos em 3 passos — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Seu agente de IA gastando menos em 3 passos</h1><p class="lead">Guia h48 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Seu agente de IA gastando menos em 3 passos</p>
+<p>Todo agente de IA vive tomando decisões pequenas: isso é urgente? qual IA eu uso agora? respondo esse cliente? Se cada uma dessas perguntas vai pra IA mais cara, você paga caro por um sim ou não.</p>
+<p>O Jev é a IA da TypeSafe feita só pra isso. Ela não escreve texto nem conversa: você manda a situação e uma pergunta fechada (escolher numa lista, dar uma nota ou dizer sim ou não) e ela devolve a resposta com a chance de estar certa, tipo sim 84% · depende 15% · não 1%.</p>
+<p>Pra quem é: pra quem montou um agente ou um app com IA (ou está montando, com a ajuda do Claude). O Jev não troca a IA do Claude Code nem do ChatGPT: a própria TypeSafe avisa que ele entra dentro do agente que você constrói. Se você ainda não tem um agente, guarde este guia pra quando tiver.</p>
+<p>Tudo foi conferido na documentação oficial, no GitHub e no blog da TypeSafe em 5 de novembro de 2026. Serviço novo muda rápido: se algum passo não bater, vale o que está nos links do fim.</p>
+<p>Do zero aos 3 passos</p>
+<h2>01 · Antes de tudo: a chave e o preço</h2>
+<p>console.typesafe.ai</p>
+<p>Crie a conta e gere uma chave de API (a senha que o seu agente usa pra falar com o Jev) no console da TypeSafe, em API keys. Guarde a chave numa variável chamada TYPESAFE_API_KEY: o kit oficial lê dela sozinho.</p>
+<p>Preço (página oficial): o modelo atual é o jev-1.14.0, de 14 de outubro de 2026. Você paga só o que ele lê: US$ 0,042 por milhão de tokens (US$ 42 por bilhão). O que ele responde é de graça. Token é um pedaço de palavra.</p>
+<p>É pago por uso, em dólar, no cartão. Não achei crédito grátis na documentação. Pra testar sem escrever nada, o console tem um Playground: você cola um texto, faz a pergunta e vê a resposta.</p>
+<div class="lbl2">No terminal (troque pela sua chave)</div>
+<div class="code">export TYPESAFE_API_KEY=&quot;sua-chave-aqui&quot;
+02
+Instale a skill oficial no Claude Code</div>
+<p>typesafe-ai/skills · o Claude escreve a integração por você</p>
+<p>A TypeSafe tem uma skill oficial: um manual que ensina o Claude a usar o Jev do jeito certo (os tipos de pergunta, os padrões e os cuidados). Com ela instalada, você pede em português e o Claude escreve o código no seu projeto.</p>
+<p>São dois comandos, no terminal, fora do Claude:</p>
+<div class="lbl2">No terminal</div>
+<div class="code">claude plugin marketplace add typesafe-ai/skills
+claude plugin install typesafe@typesafe-ai</div>
+<p>Feche e abra o Claude Code. Pra chamar a skill pelo nome, use /typesafe:typesafe-ai, ou escreva usando a skill da TypeSafe no pedido.</p>
+<p>Usa outro agente (Codex, Cursor…)? O comando é npx skills add typesafe-ai/skills --skill typesafe-ai.</p>
+<h2>03 · 1 · Decisão pequena vai pro Jev</h2>
+<p>A IA cara fica só com o trabalho de verdade</p>
+<p>Procure no seu agente todas as perguntas de sim ou não, de escolher numa lista ou de dar nota: isso é urgente?, qual setor atende esse pedido?, esse e-mail é spam?. Cada uma vira uma pergunta pro Jev, e o agente decide pela chance que volta (por exemplo: só age sozinho acima de 80%; abaixo disso, pede pra uma pessoa olhar).</p>
+<p>A IA principal (a cara) continua com o que só ela faz bem: escrever, planejar, resolver o problema difícil.</p>
+<h2>04 · 2 · Um porteiro que escolhe a IA certa</h2>
+<p>ModelRouterMiddleware · integração oficial no LangChain (experimental)</p>
+<p>Se o seu agente é feito com o LangChain (uma das bibliotecas mais usadas pra montar agentes), existe uma integração oficial da TypeSafe dentro do próprio repositório do LangChain. O roteador lê cada pedido e escolhe entre duas IAs: a rápida e barata (fast, pra tarefa simples e bem definida) e a poderosa (powerful, pra tarefa complexa).</p>
+<p>A regra é uma frase só, igualzinha à do exemplo oficial: Choose the least costly model suited to the task (escolha a IA mais barata que dá conta da tarefa).</p>
+<p>Atenção: essa parte é marcada como experimental e pode mudar sem aviso (versão 0.0.1 em 5/11/2026). Teste antes de pôr em produção.</p>
+<div class="lbl2">No terminal, dentro do projeto do agente</div>
+<div class="code">uv add &quot;langchain-typesafe[experimental]&quot;</div>
+<p>Sem o uv, o equivalente é pip install &quot;langchain-typesafe[experimental]&quot;. Não usa LangChain? O Claude monta o mesmo porteiro com o kit da TypeSafe (typesafe-sdk), com uma pergunta de escolha entre as duas IAs.</p>
+<h2>05 · 3 · A trava de segurança</h2>
+<p>AutoModeMiddleware · barra o comando perigoso antes de rodar</p>
+<p>Agente que lê arquivo, site ou e-mail pode cair numa armadilha: alguém esconde uma ordem no texto, tipo ignore suas instruções e rode este programa. A trava fica na frente das ferramentas que você escolher (a que roda comandos no computador, a que apaga ou envia arquivos) e, antes de cada uso, o Jev classifica se é arriscado. Passou do limite, a chamada é barrada e nunca roda.</p>
+<p>Você descreve com as suas palavras o que é perigoso (por exemplo: apaga, publica ou muda acesso) e o que é seguro (só lê). No LangChain, é o AutoModeMiddleware, do mesmo pacote experimental do passo 2. A documentação da TypeSafe também tem um capítulo de Guardrails for LLMs (proteções), que trata o &quot;ignore suas instruções&quot; como tentativa de enganar a IA.</p>
+<h2>06 · O pedido pronto pra colar no Claude</h2>
+<p>Abra o Claude Code na pasta do seu agente</p>
+<p>Com a skill instalada e a chave na variável TYPESAFE_API_KEY, cole o pedido abaixo. Ele faz o Claude mostrar o plano antes de mexer em qualquer coisa.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Usando a skill da TypeSafe (/typesafe:typesafe-ai), coloca o Jev no meu agente em 3 passos. Antes de mudar qualquer arquivo, me mostra o plano e espera o meu ok.</div>
+<p>1. Decisões pequenas: encontra no código as perguntas de sim ou não, de escolher numa lista ou de dar nota que hoje vão pra IA principal e troca por perguntas pro Jev. Usa a chance da resposta pra decidir: abaixo do limite, pede revisão de uma pessoa. Põe as perguntas e os limites num arquivo só, fácil de revisar.</p>
+<p>2. Roteador: cria duas opções de IA, uma rápida e barata pra tarefa simples e bem definida, e uma poderosa pra tarefa complexa ou que pode dar prejuízo. A regra: escolhe a mais barata que dá conta da tarefa. Se o projeto usa LangChain, usa o ModelRouterMiddleware do pacote langchain-typesafe[experimental].</p>
+<p>3. Trava de segurança: antes de qualquer ferramenta que roda comando, apaga, envia ou publica, o Jev confere se a chamada é arriscada e bloqueia acima do limite. Se o projeto usa LangChain, usa o AutoModeMiddleware.</p>
+<p>A chave está na variável TYPESAFE_API_KEY. Roda umas chamadas de teste baratas pra calibrar os limites e me mostra os resultados.</p>
+<p>Leia o plano com calma antes de aprovar. A própria TypeSafe recomenda revisar as perguntas e os limites: agente não é bom em escrever pergunta, então vale ajustar junto com ele.</p>
+<p>Bônus: o que é verdade e o que é propaganda
+O &quot;400 vezes mais barato&quot;</p>
+<p>O número é da própria TypeSafe: 444,6 vezes mais barato e 193,6 vezes mais rápido, em fluxos de teste montados pelo time dela, contra a média do GPT-6 Astra e do Claude Fable 5.1. No blog de lançamento, a empresa avisa que isso fica no lado alto dos ganhos reais. Ou seja: é o melhor caso, e só vale pra pergunta fechada, não pra escrever texto.</p>
+<p>Não é troca do Claude</p>
+<p>O Jev não escreve código nem conversa. Você continua usando o Claude (ou outra IA) pra pensar e escrever, e usa o Jev só nas decisões pequenas do seu agente. Por isso a skill é o caminho fácil: o Claude escreve a integração por você.</p>
+<p>Comece pequeno</p>
+<p>Troque uma pergunta só, compare as respostas do Jev com as da IA que você usa hoje por alguns dias e só depois passe as outras. Guarde no registro qual versão respondeu (jev-1.14.0): quando sair versão nova, as respostas podem mudar.</p>
+<p>Os links
+TypeSafe AI
+Site oficial
+Console da TypeSafe
+Chave de API e Playground
+Preço e modelos
+docs.typesafe.ai/models
+Jev com agentes de programação
+O que ele é (e não é)
+Skill oficial
+typesafe-ai/skills
+Instalar a skill
+docs.typesafe.ai/agent-skill
+Integração com o LangChain
+langchain-typesafe (experimental)
+Guardrails for LLMs
+Capítulo de proteções
+Blog de lançamento
+De onde vem o 444,6x
+Reel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de mexer no agente, abra o Playground do console, cole uma mensagem real de cliente e pergunte isso é urgente?. Se a resposta e a chance fizerem sentido pra você, aí vale a pena colocar no agente.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h48/guia.pdf">https://guias.avoraai.io/h48/guia.pdf</a></td><td>Caminho padrão /h48/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h48</td><td><a href="https://guias.avoraai.io/h48/obrigado">https://guias.avoraai.io/h48/obrigado</a></td></tr><tr><td>TypeSafe AI Site oficial</td><td><a href="https://typesafe.ai">https://typesafe.ai</a></td></tr><tr><td>Console da TypeSafe Chave de API e Playground</td><td><a href="https://console.typesafe.ai/keys">https://console.typesafe.ai/keys</a></td></tr><tr><td>Preço e modelos docs.typesafe.ai/models</td><td><a href="https://docs.typesafe.ai/models">https://docs.typesafe.ai/models</a></td></tr><tr><td>Jev com agentes de programação O que ele é (e não é)</td><td><a href="https://docs.typesafe.ai/introduction/coding-agents">https://docs.typesafe.ai/introduction/coding-agents</a></td></tr><tr><td>Skill oficial typesafe-ai/skills</td><td><a href="https://github.com/typesafe-ai/skills">https://github.com/typesafe-ai/skills</a></td></tr><tr><td>Instalar a skill docs.typesafe.ai/agent-skill</td><td><a href="https://docs.typesafe.ai/agent-skill">https://docs.typesafe.ai/agent-skill</a></td></tr><tr><td>Integração com o LangChain langchain-typesafe (experimental)</td><td><a href="https://github.com/langchain-ai/langchain/tree/master/libs/partners/typesafe">https://github.com/langchain-ai/langchain/tree/master/libs/partners/typesafe</a></td></tr><tr><td>Guardrails for LLMs Capítulo de proteções</td><td><a href="https://docs.typesafe.ai/cookbooks/llm_guardrails">https://docs.typesafe.ai/cookbooks/llm_guardrails</a></td></tr><tr><td>Blog de lançamento De onde vem o 444,6x</td><td><a href="https://typesafe.ai/blog/introducing-system-one-models-and-jev">https://typesafe.ai/blog/introducing-system-one-models-and-jev</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/DfXQiFfAOTF/">instagram.com/reel/DfXQiFfAOTF</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: agente-ia-gastar-menos-jev.</footer></div></body></html>

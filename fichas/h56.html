@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h56 · As 8 skills pra editar vídeo com o Claude Code — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>As 8 skills pra editar vídeo com o Claude Code</h1><p class="lead">Guia h56 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As 8 skills pra editar vídeo com o Claude Code</p>
+<p>Skill é um pacote de instruções que ensina o Claude a fazer uma tarefa nova. As 8 deste guia fazem o Claude editar vídeo no seu computador: você descreve o que quer em texto, e ele corta, legenda, converte, anima e gera o arquivo final. O código de todas é aberto e está no GitHub.</p>
+<p>Elas rodam no Claude Code, a versão do Claude que trabalha com os arquivos do seu computador (pede plano pago do Claude). Quase todas usam o ffmpeg, o programa grátis que corta e monta o vídeo por trás. Na primeira vez, peça: &quot;instala o que essa skill precisa&quot;, e o Claude te guia.</p>
+<p>O código é grátis, mas nem tudo em volta é. Algumas pedem uma chave de serviço de fora (para transcrever a fala ou gerar imagem com IA) ou um programa pago. Isso está em &quot;Bom saber&quot; de cada uma. Quase tudo está em inglês: o tradutor do navegador resolve.</p>
+<p>As 8 skills</p>
+<h2>01 · video-use</h2>
+<p>Corta as pausas e os tropeços, legenda e acerta a cor</p>
+<p>O que é: você põe os vídeos brutos numa pasta, abre o Claude Code ali e pede o vídeo. A skill tira as palavras de enchimento (&quot;é…&quot;, &quot;tipo…&quot;), os falsos começos e o tempo morto entre as tentativas, acerta a cor de cada trecho, põe legenda no estilo que você quiser e pode criar animações por cima. Antes de cortar, ela mostra o plano e espera o seu ok; no fim, confere cada corte do vídeo pronto.</p>
+<p>Bom saber: pede uma chave da ElevenLabs (serviço de fora que transcreve a fala, com conta própria), o ffmpeg e Python. Repositório browser-use/video-use, licença MIT, 30,5 mil estrelas.</p>
+<p>Para testar (do README): abra o Claude Code na pasta dos seus vídeos e peça &quot;Edita esses vídeos num vídeo de lançamento.&quot;</p>
+<div class="lbl2">Cole no Claude Code (prompt de instalação do README, traduzido)</div>
+<div class="code">Instala pra mim o https://github.com/browser-use/video-use. Lê o install.md primeiro, configura o ffmpeg, registra a skill e me pede a chave da ElevenLabs quando precisar. Depois lê o SKILL.md.
+02
+ffmpeg-skill</div>
+<p>Corta, comprime, converte e exporta pra cada rede</p>
+<p>O que é: um editor de vídeo local para o Claude, com 42 ferramentas: cortar e juntar trechos, tirar o tempo morto, mudar o formato (deitado, em pé, quadrado), comprimir, limpar o áudio, nivelar o volume, pôr legenda e logo, e exportar com os ajustes prontos de Reels, TikTok, Shorts e YouTube. Depois de cada passo, ele confere o próprio resultado.</p>
+<p>Bom saber: roda no seu computador, sem nuvem e sem chave. Precisa só do ffmpeg e do Python. Legenda a partir da fala pede um programa de transcrição grátis, instalado à parte (o README sugere o faster-whisper). Repositório kajisho5/ffmpeg-skill, licença MIT, 4,5 mil estrelas.</p>
+<p>Para testar: &quot;Usa a ffmpeg-skill: pega o video.mp4, corta do segundo 10 ao 40, deixa em pé pro Reels e comprime.&quot;</p>
+<div class="lbl2">No Terminal (do README)</div>
+<div class="code">npx ffmpeg-skill
+npx ffmpeg-skill doctor
+03
+Herk Edit Kit</div>
+<p>15 skills pra editar Reels e Shorts</p>
+<p>O que é: o kit de edição do Nate Herk, com 15 skills: transcreve, tira o silêncio, acha os erros e as regravações, planeja o gancho e o fechamento, põe legenda precisa, B-roll, música, efeitos e animações (com o HyperFrames). Vem com o guia de edição dele e centenas de modelos de cards animados.</p>
+<p>Bom saber: precisa de Node.js 22 ou mais novo, Git, ffmpeg e Chrome. A transcrição do kit usa a ElevenLabs (chave paga à parte), mas dá para pedir ao Claude o Whisper, que roda no seu computador. Repositório nateherkai/herk-edit-kit, licença MIT, 2,6 mil estrelas.</p>
+<p>Para testar: abra a pasta no Claude Code e peça &quot;Edita o meu vídeo bruto num Reels de até 60 segundos: tira o silêncio e os erros e põe legenda.&quot;</p>
+<div class="lbl2">No Terminal (do README)</div>
+<div class="code">git clone https://github.com/nateherkai/herk-edit-kit.git
+cd herk-edit-kit
+npm ci
+npm run setup
+04
+Claude GIF</div>
+<p>Vídeo em GIF leve, com 6 jeitos de criar</p>
+<p>O que é: uma skill só para GIF, com 6 caminhos: converter um vídeo, juntar uma sequência de imagens, animar em código (Remotion), transformar SVG animado em GIF com fundo transparente, gerar imagens com IA ou gerar um vídeo com IA (Veo 3.1) e virar GIF. Também deixa o GIF no tamanho certo para cada lugar (o Discord, por exemplo).</p>
+<p>Bom saber: converter vídeo e juntar imagens não custa nada: precisa de ffmpeg e Python. Os caminhos com IA pedem chave do Google (o vídeo com Veo custa de US$ 0,60 a US$ 4 por clipe, segundo o README). Repositório AgriciDaniel/claude-gif, licença MIT, 31 estrelas, sem atualização desde abril de 2026.</p>
+<p>Para testar (do README): rode /gif setup para ele conferir o que falta. Depois, /gif convert video.mp4 transforma o seu vídeo em GIF, e /gif create seguido da ideia (&quot;um ícone de carregamento quicando&quot;) cria uma animação do zero.</p>
+<div class="lbl2">No Terminal (do README)</div>
+<div class="code">git clone --depth 1 https://github.com/AgriciDaniel/claude-gif.git
+bash claude-gif/install.sh
+05
+Claude Motion Design</div>
+<p>Vídeo animado com código, sem After Effects</p>
+<p>O que é: uma skill para fazer vídeos de motion design só com código: o Claude desenha cada cena numa página, gera quadro a quadro, sincroniza a troca de cena com a batida da música e põe os efeitos sonoros no ponto certo. Sem After Effects e sem programa de edição. Ela também refaz um vídeo de lançamento que você goste, quadro a quadro, com a sua marca.</p>
+<p>Bom saber: tudo grátis: Chromium, ffmpeg e Python. Músicas e imagens vêm de bancos grátis (Mixkit, Pexels, Unsplash). Repositório howseen-ai/claude-motion-design, licença MIT, 769 estrelas.</p>
+<p>Para testar: depois de instalar, digite /motion-design no Claude Code e peça &quot;Um vídeo de 20 segundos apresentando a minha loja de cafés, no ritmo da música.&quot;</p>
+<div class="lbl2">No Terminal (do README)</div>
+<div class="code">git clone https://github.com/howseen-ai/claude-motion-design.git
+cd claude-motion-design
+mkdir -p ~/.claude/skills &amp;&amp; cp -r skill/motion-design ~/.claude/skills/
+pip install playwright imageio-ffmpeg numpy pillow &amp;&amp; python -m playwright install chromium
+06
+Remotion Skills</div>
+<p>As skills oficiais do Remotion: vídeo em código, direto em MP4</p>
+<p>O que é: o Remotion é uma ferramenta que monta vídeos com código, e estas são as skills oficiais dele para o Claude: criar o projeto, montar as cenas, legendas, mapas animados, abrir a prévia e gerar o MP4. É o caminho para vídeos que se repetem com dados diferentes (um por cliente, um por produto).</p>
+<p>Bom saber: precisa de Node.js. A licença do Remotion é grátis para pessoas, empresas com até 3 funcionários e ONGs; empresa maior paga a licença de empresa (remotion.pro). Repositório oficial remotion-dev/skills, 6,4 mil estrelas.</p>
+<p>Para testar (do README): digite /remotion-create e, na mesma linha, &quot;Faz um vídeo de divulgação para uma loja de discos&quot;. Depois, /remotion-studio para ver a prévia e /remotion-render para gerar o vídeo.</p>
+<div class="lbl2">No Terminal (do README)</div>
+<div class="code">npx skills add remotion-dev/skills
+07
+Video Editor Skills</div>
+<p>O primeiro corte do seu vlog no DaVinci Resolve</p>
+<p>O que é: 12 skills que fazem o Claude dar o primeiro corte nos seus vlogs e aulas dentro do DaVinci Resolve: importa, tira as regravações e o tempo morto, mantém o B-roll, põe música, legenda e animações e monta a linha do tempo. Você filma e decide o gosto; cada correção que você der vira regra para o próximo vídeo.</p>
+<p>Bom saber: pede o DaVinci Resolve Studio (a versão paga, porque a grátis não aceita comando de fora), ffmpeg, Python 3.9+ e um serviço de transcrição com o tempo de cada palavra. São só instruções: o Claude monta os pequenos programas com você. A licença (CC BY-NC 4.0) deixa usar nos seus vídeos, mas proíbe vender as skills ou usá-las em produto ou serviço pago. Repositório appariciojunior/video-editor-skills, 412 estrelas.</p>
+<p>Para testar (do README): numa pasta vazia, diga &quot;configura o meu editor de vídeo&quot;. Depois, com um vídeo na pasta raw video/, &quot;edita o vídeo novo&quot;.</p>
+<div class="lbl2">No Terminal (do README)</div>
+<div class="code">git clone https://github.com/appariciojunior/video-editor-skills.git
+cd video-editor-skills
+cp -R skills/* ~/.claude/skills/
+08
+OpenMontage</div>
+<p>Um estúdio inteiro, do roteiro ao vídeo final</p>
+<p>O que é: um sistema de produção de vídeo para o Claude Code. Você descreve o vídeo e ele pesquisa o tema, escreve o roteiro, faz a narração, acha música livre, gera ou busca as imagens, põe legenda palavra por palavra e monta o vídeo final, com 12 linhas de produção diferentes. Antes de te mostrar, ele revisa o resultado.</p>
+<p>Bom saber: funciona sem chave paga: narração grátis (Piper), imagens de acervos abertos e bancos grátis. Com chaves de serviços pagos, ele ganha geração de vídeo e voz com IA. Precisa de Python 3.10+, ffmpeg e Node 18+. Repositório calesthio/OpenMontage, licença AGPL-3.0, 76,6 mil estrelas.</p>
+<p>Para testar (do README): abra a pasta no Claude Code e peça &quot;Faz um vídeo explicativo animado de 60 segundos sobre como as redes neurais aprendem.&quot;</p>
+<div class="lbl2">No Terminal (do README)</div>
+<div class="code">git clone https://github.com/calesthio/OpenMontage.git
+cd OpenMontage
+make setup
+Bônus: antes de começar
+Comece pela que resolve o seu problema</div>
+<p>Só quer cortar e legendar? video-use ou ffmpeg-skill. Faz Reels toda semana? Herk Edit Kit. Quer vídeo animado sem gravar nada? Claude Motion Design, Remotion ou OpenMontage.</p>
+<p>Teste com um vídeo curto</p>
+<p>Faça o primeiro teste com 1 ou 2 minutos de vídeo. Editar gasta bastante uso do Claude e leva tempo; depois que o primeiro sair do jeito que você quer, aumente.</p>
+<p>Guarde o bruto</p>
+<p>Trabalhe numa cópia dos seus vídeos. As skills boas não mexem no original, mas é o seu material: não arrisque.</p>
+<p>Só pelo link oficial</p>
+<p>Tem muita cópia desses projetos no GitHub. Use os links deste guia, que foram conferidos, e confira o dono do repositório antes de instalar.</p>
+<p>Os 8 links
+video-use
+1 · Corta pausas, legenda e cor
+ffmpeg-skill
+2 · Corta, comprime e exporta
+Herk Edit Kit
+3 · 15 skills pra Reels e Shorts
+Claude GIF
+4 · Vídeo em GIF leve
+Claude Motion Design
+5 · Vídeo animado com código
+Remotion Skills
+6 · Skills oficiais do Remotion
+Video Editor Skills
+7 · Vlog no DaVinci Resolve
+OpenMontage
+8 · Estúdio completo de vídeo
+O que são skills
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Se você grava vídeo falando para a câmera, comece pelo video-use: põe os brutos numa pasta, pede o vídeo e ele te mostra o plano antes de cortar. Não gostou de algum corte? É só falar, em português mesmo, que ele refaz.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h56/guia.pdf">https://guias.avoraai.io/h56/guia.pdf</a></td><td>Caminho padrão /h56/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h56</td><td><a href="https://guias.avoraai.io/h56/obrigado">https://guias.avoraai.io/h56/obrigado</a></td></tr><tr><td>video-use 1 · Corta pausas, legenda e cor</td><td><a href="https://github.com/browser-use/video-use">https://github.com/browser-use/video-use</a></td></tr><tr><td>ffmpeg-skill 2 · Corta, comprime e exporta</td><td><a href="https://github.com/kajisho5/ffmpeg-skill">https://github.com/kajisho5/ffmpeg-skill</a></td></tr><tr><td>Herk Edit Kit 3 · 15 skills pra Reels e Shorts</td><td><a href="https://github.com/nateherkai/herk-edit-kit">https://github.com/nateherkai/herk-edit-kit</a></td></tr><tr><td>Claude GIF 4 · Vídeo em GIF leve</td><td><a href="https://github.com/AgriciDaniel/claude-gif">https://github.com/AgriciDaniel/claude-gif</a></td></tr><tr><td>Claude Motion Design 5 · Vídeo animado com código</td><td><a href="https://github.com/howseen-ai/claude-motion-design">https://github.com/howseen-ai/claude-motion-design</a></td></tr><tr><td>Remotion Skills 6 · Skills oficiais do Remotion</td><td><a href="https://github.com/remotion-dev/skills">https://github.com/remotion-dev/skills</a></td></tr><tr><td>Video Editor Skills 7 · Vlog no DaVinci Resolve</td><td><a href="https://github.com/appariciojunior/video-editor-skills">https://github.com/appariciojunior/video-editor-skills</a></td></tr><tr><td>OpenMontage 8 · Estúdio completo de vídeo</td><td><a href="https://github.com/calesthio/OpenMontage">https://github.com/calesthio/OpenMontage</a></td></tr><tr><td>O que são skills Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfWpPlxGmco/">instagram.com/p/DfWpPlxGmco</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: skills-editar-video-claude-code.</footer></div></body></html>

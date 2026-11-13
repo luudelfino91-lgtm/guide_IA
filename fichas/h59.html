@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h59 · O Claude como editor de vídeo, em 5 passadas — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O Claude como editor de vídeo, em 5 passadas</h1><p class="lead">Guia h59 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O Claude como editor de vídeo, em 5 passadas</p>
+<p>A ideia do método é simples: em vez de pedir &quot;edita meu vídeo&quot; numa mensagem só, você pede cinco passadas, uma de cada vez, no mesmo chat: transcrever, recorte, legendas, motion e som. Cada pedido focado sai bem feito, e você confere antes de ir pra próxima.</p>
+<p>Pra deixar claro o que é verdade: o chat do Claude no site não edita vídeo. Quem edita é o Claude Code, a versão do Claude que trabalha com arquivos no seu computador (pede plano pago do Claude). Ele não &quot;assiste&quot; ao vídeo: lê a transcrição com o horário de cada palavra e usa programas grátis pra cortar, recortar, legendar, animar e mixar. Os quadros do carrossel são de um Reels meu editado com o Claude Code.</p>
+<p>As ferramentas deste guia foram conferidas em 5 de novembro de 2026: a skill video-use (corta, legenda e anima pelo Claude Code), o backgroundremover (tira o fundo do vídeo) e as skills do Remotion (gráficos animados em código). Todas são de código aberto. A única que cobra é a transcrição, que a video-use faz pela ElevenLabs, com a sua chave.</p>
+<p>O passo a passo</p>
+<h2>01 · Instale as ferramentas</h2>
+<p>Uma mensagem no Claude Code e ele faz o resto</p>
+<p>Do que você precisa: o Claude Code instalado (o link está nos recursos), uma chave da ElevenLabs para a transcrição (crie em elevenlabs.io, na parte de API keys; os planos e o preço estão no site deles) e um Mac, Windows ou Linux com espaço livre.</p>
+<p>O que vai ser instalado: a skill video-use (browser-use/video-use, licença MIT, 30,5 mil estrelas), o ffmpeg (o programa que monta o vídeo), o backgroundremover (nadermx/backgroundremover, licença MIT, 8,1 mil estrelas) e as skills do Remotion (remotion-dev/skills, 6,3 mil estrelas).</p>
+<p>Como: abra o Terminal numa pasta só pro vídeo, digite claude e cole a mensagem abaixo. O Claude pede a sua chave da ElevenLabs quando precisar e pergunta antes de instalar qualquer programa.</p>
+<p>Bom saber: o Remotion é grátis pra pessoa física e pra empresa com até 3 funcionários (licença dele). O backgroundremover baixa um modelo de IA na primeira vez e é lento: teste com 10 segundos de vídeo antes do vídeo inteiro.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Instala pra mim a skill video-use: https://github.com/browser-use/video-use
+Lê o install.md primeiro, instala o ffmpeg, registra a skill e configura a chave da ElevenLabs (me pede pra colar quando precisar). Depois lê o SKILL.md e a pasta helpers/.</div>
+<p>Instala também:
+- as skills do Remotion: npx skills add remotion-dev/skills
+- o backgroundremover: pip install backgroundremover</p>
+<p>Me pergunta antes de cada instalação. No fim, testa cada ferramenta com um arquivo de verdade, me diz o que ficou pronto e espera eu mandar o vídeo.</p>
+<h2>02 · O prompt de preparo</h2>
+<p>Cole antes da passada 01: ele vira o seu editor</p>
+<p>O que faz: combina com o Claude as cinco passadas, a ordem, as regras e o formato do vídeo final, numa mensagem só. Coloque o vídeo cru na pasta e troque o nome do arquivo pelo seu.</p>
+<p>Por que funciona: com as regras combinadas no começo, cada passada seguinte é um pedido curto, e o Claude não sai fazendo tudo de uma vez.</p>
+<div class="lbl2">Prompt de preparo</div>
+<div class="code">Você vai ser o meu editor de Reels. O vídeo cru é o video-cru.mov desta pasta.</div>
+<p>Vamos editar em 5 passadas, nesta ordem, uma por mensagem, sempre neste chat:
+01 Transcrever · 02 Recorte · 03 Legendas · 04 Motion · 05 Som</p>
+<p>Regras:
+- Só começa uma passada quando eu mandar.
+- No fim de cada passada, gera uma prévia e me conta o que mudou.
+- Nunca corta no meio de uma palavra.
+- Não mexe no arquivo original: tudo vai pra pasta edit/.
+- Usa a skill video-use pra transcrição, cortes e montagem, e as skills do Remotion pros gráficos.</p>
+<p>Vídeo final: MP4 em pé, 1080x1920, 30 quadros por segundo, áudio em -14 LUFS.</p>
+<p>Antes de começar, confere se as ferramentas estão instaladas e me diz se falta alguma.</p>
+<h2>03 · Passada 01: transcrever</h2>
+<p>Primeiro, ele escuta</p>
+<p>O que faz: transforma a fala num texto em que cada palavra tem o horário de início e de fim. Esse arquivo (o words.json) é a base de tudo: a legenda, os gráficos e os efeitos se alinham por ele.</p>
+<p>Aproveite: peça pro Claude marcar as gaguejadas, os &quot;é…&quot; e as frases repetidas, e decida você o que sai. Os cortes caem sempre entre duas palavras.</p>
+<p>Confira: leia o texto. Nome de ferramenta e termo técnico são os erros mais comuns da transcrição; corrija antes de seguir.</p>
+<div class="lbl2">Passada 01</div>
+<div class="code">Passada 01: transcreve o vídeo palavra por palavra, com o horário de cada uma. Salva em edit/words.json.
+Depois me mostra o texto e marca as gaguejadas, os &quot;é...&quot; e as frases repetidas. Eu escolho o que cortar e você monta a versão cortada.
+04
+Passada 02: recorte</div>
+<p>Você, separado do fundo</p>
+<p>O que faz: tira o fundo de cada quadro do vídeo, com o backgroundremover. Com você recortado, dá pra trocar o fundo e pôr um texto atrás da sua cabeça.</p>
+<p>Confira: olhe a borda do cabelo e das mãos. Se aparecer um contorno branco, peça a borda mais suave (é a nota do slide 8). Se a passada não for usar o recorte, pode pular.</p>
+<div class="lbl2">Passada 02</div>
+<div class="code">Passada 02: me recorta do fundo em todos os quadros, com o backgroundremover. Borda suave, sem contorno.
+Salva o recorte com fundo transparente em edit/recorte.mov e me mostra um quadro em cima de um fundo escuro antes de seguir.
+05
+Passada 03: legendas</div>
+<p>No ritmo da sua voz</p>
+<p>O que faz: monta a legenda a partir do words.json, com cada palavra aparecendo na hora em que você fala. Uma palavra-chave por frase fica grande e destacada; o resto fica pequeno.</p>
+<p>Confira: a legenda não pode cobrir o seu rosto nem ficar escondida atrás de um gráfico. Por isso ela entra por último, por cima de tudo.</p>
+<div class="lbl2">Passada 03</div>
+<div class="code">Passada 03: faz as legendas a partir do edit/words.json, de 1 a 3 palavras por vez, aparecendo na hora em que cada palavra é dita.
+Em cada frase, escolhe uma palavra-chave e deixa ela grande e destacada. O resto fica pequeno.
+Legenda na altura do peito, longe do rosto, e sempre por cima de tudo.
+06
+Passada 04: motion</div>
+<p>Cada gráfico cai numa palavra</p>
+<p>O que faz: o Claude lê a transcrição, planeja uma cena por ideia (um número, um nome, um passo) e monta cada uma em código com o Remotion, entrando no quadro exato da palavra.</p>
+<p>Confira: peça a lista das cenas antes de ele montar e corte o que não ajuda. Gráfico demais cansa: uma cena por ideia é a regra.</p>
+<div class="lbl2">Passada 04</div>
+<div class="code">Passada 04: lê a transcrição e planeja uma cena por ideia (um número, um nome, um passo).
+Antes de montar, me mostra a lista com a palavra e o horário de cada cena.
+Depois monta cada uma com o Remotion, entrando no quadro exato da palavra, com movimento suave (nada de movimento reto e robótico), e segura o último quadro de cada cena por pelo menos 1 segundo.
+07
+Passada 05: som</div>
+<p>Efeitos e uma mixagem limpa</p>
+<p>O que faz: põe um impacto no gancho, um toque em cada clique ou número que aparece e um fechamento no fim, e acerta o volume final. O -14 LUFS é a medida de volume que deixa o vídeo no nível das redes, nem baixo nem estourado.</p>
+<p>Os efeitos: o Claude não cria som do nada. Coloque numa pasta sfx/ os efeitos que você tem direito de usar (bancos grátis de efeitos sonoros servem) e ele escolhe entre eles.</p>
+<p>Confira: ouça de fone. A sua voz tem que ficar sempre por cima dos efeitos, e não pode ter estalo nas emendas.</p>
+<div class="lbl2">Passada 05</div>
+<div class="code">Passada 05: desenha o som. Um impacto no gancho, um whoosh nas trocas de cena, um toque em cada clique ou número que aparece e um fechamento no fim.
+Usa só os efeitos da pasta sfx/.
+A voz fica sempre por cima, os efeitos baixos, fade de 30 ms em cada corte (pra não estalar) e master em -14 LUFS.
+08
+Revise como diretor</div>
+<p>Você não edita: você dirige</p>
+<p>Como: assista ao vídeo pronto e mande notas como mandaria pra um editor. Uma nota por problema, dizendo onde e o que quer. O Claude refaz só aquele trecho.</p>
+<p>Exemplos de nota: &quot;O contorno branco em volta de mim tá falso. Deixa só a borda suave.&quot; · &quot;No 0:12, a legenda cobriu o gráfico: sobe ela.&quot; · &quot;O whoosh do 0:20 tá alto demais.&quot;</p>
+<p>Salve pro próximo: no fim, peça &quot;anota num arquivo as regras de estilo deste vídeo&quot;. No próximo Reels, você cola esse arquivo junto com o prompt de preparo.</p>
+<p>Bônus: regras de estilo que uso nos meus Reels
+O primeiro quadro é a capa</p>
+<p>O Instagram usa o primeiro quadro como capa. Peça que o título do gancho já apareça inteiro e nítido nele, sem legenda por cima.</p>
+<p>Minutagem natural</p>
+<p>Tire só pausas, regravações e frases incompletas. Não acelere a sua fala pra caber num tempo; se passar de 1:30, enxugue o texto.</p>
+<p>Corte escondido</p>
+<p>Todo corte do vídeo cai numa troca de cena ou embaixo de um gráfico, pra ninguém ver o pulo do rosto.</p>
+<p>Confira antes de postar</p>
+<p>Peça pro Claude olhar cada emenda do vídeo pronto (quadro preto, estalo, legenda escondida) antes de te mostrar. A video-use já faz essa conferência.</p>
+<p>Links
+video-use
+A skill que edita vídeo pelo Claude Code
+backgroundremover
+Tira o fundo do vídeo
+Skills do Remotion
+Gráficos animados em código
+Licença do Remotion
+Quem usa de graça
+Chave da ElevenLabs
+Para a transcrição
+Claude Code
+Como instalar (documentação oficial)
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Faça o primeiro teste com um vídeo de 20 a 30 segundos. Edição em código gasta bastante uso do Claude, e um vídeo curto mostra rápido o que ajustar. Quando gostar do resultado, peça o arquivo de regras de estilo e use nos próximos: a partir do segundo Reels, as passadas saem bem mais rápido.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h59/guia.pdf">https://guias.avoraai.io/h59/guia.pdf</a></td><td>Caminho padrão /h59/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h59</td><td><a href="https://guias.avoraai.io/h59/obrigado">https://guias.avoraai.io/h59/obrigado</a></td></tr><tr><td>video-use A skill que edita vídeo pelo Claude Code</td><td><a href="https://github.com/browser-use/video-use">https://github.com/browser-use/video-use</a></td></tr><tr><td>backgroundremover Tira o fundo do vídeo</td><td><a href="https://github.com/nadermx/backgroundremover">https://github.com/nadermx/backgroundremover</a></td></tr><tr><td>Skills do Remotion Gráficos animados em código</td><td><a href="https://github.com/remotion-dev/skills">https://github.com/remotion-dev/skills</a></td></tr><tr><td>Licença do Remotion Quem usa de graça</td><td><a href="https://www.remotion.dev/docs/license">https://www.remotion.dev/docs/license</a></td></tr><tr><td>Chave da ElevenLabs Para a transcrição</td><td><a href="https://elevenlabs.io/app/settings/api-keys">https://elevenlabs.io/app/settings/api-keys</a></td></tr><tr><td>Claude Code Como instalar (documentação oficial)</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfW6faLnMqj/">instagram.com/p/DfW6faLnMqj</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-editor-video.</footer></div></body></html>
