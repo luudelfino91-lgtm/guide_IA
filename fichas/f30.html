@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f30 · Edita seus vídeos com o Claude do jeito fácil — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Edita seus vídeos com o Claude do jeito fácil</h1><p class="lead">Guia f30 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Edita seus vídeos com o Claude do jeito fácil</p>
+<p>O Video Editor Architect é um editor de Reels gratuito e de código aberto (licença MIT), criado pelo @soyenriquerocha. Ele roda dentro do Claude Code: primeiro aprende o seu estilo de edição (legendas, cards, ritmo, enquadramento e som) a partir dos seus Reels ou de criadores que você curte. Depois edita os seus vídeos brutos com esse estilo.</p>
+<p>O Claude decide o que entra na tela e quando. Programas que rodam no seu computador fazem o resto: o whisper.cpp transcreve a sua fala e o Remotion gera o vídeo final. Você aprova o texto antes de qualquer corte, e cada correção que você pede fica guardada pro próximo Reel.</p>
+<p>O editor foi feito em espanhol. Ele conversa em espanhol ou inglês e transcreve em espanhol, então o passo 3 deste guia deixa a transcrição em português. Tudo foi conferido no repositório oficial em 30 de outubro de 2026.</p>
+<p>Passo a passo</p>
+<h2>01 · Passo 1 · O que você precisa</h2>
+<p>Antes de instalar</p>
+<p>Claude Code com uma conta Pro, Max, Team ou Enterprise (ou do Console). O plano grátis do Claude não inclui o Claude Code.</p>
+<p>Um computador com Mac ou Windows, o Node.js 24 (ou mais novo) e o Git. As guias de instalação do próprio editor explicam cada um, com o link no fim deste guia.</p>
+<p>Uns 5 GB livres pro modelo de voz que transcreve a sua fala, mais o espaço dos seus vídeos.</p>
+<p>Quanto custa: transcrever, cortar e gerar o vídeo não custa nada além do seu plano do Claude, porque roda no seu computador. O que é pago (o Apify, pra baixar Reels com as métricas, e o Gemini, pra analisar conteúdo) é opcional, e o editor diz o preço e espera o seu &quot;sim&quot; antes.</p>
+<h2>02 · Passo 2 · Instala o editor</h2>
+<p>Comandos oficiais do README</p>
+<p>Abre o Terminal (no Windows, o PowerShell), cola os comandos abaixo, um por vez, e espera cada um terminar.</p>
+<p>O npm run instalar mostra o que falta no seu computador (ffmpeg, whisper.cpp e o modelo de voz, Python, yt-dlp, Chrome e as fontes). Com o -- --si, ele instala. O que pede senha, ele te mostra pra você mesmo rodar.</p>
+<p>Prefere não mexer no Terminal? Abre o Claude Code numa pasta vazia e cola o pedido do passo 2B.</p>
+<div class="lbl2">Comandos (Terminal)</div>
+<div class="code">git clone https://github.com/Hainrixz/video-editor-architect.git meu-editor
+cd meu-editor
+npm ci
+npm run instalar
+npm run instalar -- --si
+claude
+03
+Passo 2B · Ou pede pro Claude Code instalar</div>
+<p>Pedido pronto pra colar</p>
+<p>O Claude Code vai pedir sua permissão antes de rodar cada comando. Leia e aprove.</p>
+<p>No fim, feche e abra o Claude Code de novo dentro da pasta meu-editor, pra ele carregar os comandos do editor.</p>
+<div class="lbl2">Pedido pro Claude Code</div>
+<div class="code">Instala pra mim o editor de vídeo deste repositório: https://github.com/Hainrixz/video-editor-architect
+1. Clona numa pasta chamada meu-editor e entra nela.
+2. Segue o &quot;Inicio rápido&quot; do README: npm ci e depois npm run instalar.
+3. Me mostra o plano do que falta antes de instalar qualquer coisa e espera o meu sim.
+4. No fim, roda npx tsx herramientas/doctor.ts e me diz se está tudo ok, em português.
+04
+Passo 3 · Deixa a transcrição em português</div>
+<p>Um ajuste, uma vez só</p>
+<p>O editor vem pronto pra espanhol: o arquivo herramientas/transcribir.ts manda o whisper ouvir em espanhol (idioma: &#x27;es&#x27;). Se você fala português, as legendas sairiam erradas.</p>
+<p>O modelo de voz que ele instala (large-v3) entende português. É só trocar o idioma pra &#x27;pt&#x27;. Peça pro Claude Code fazer isso e testar.</p>
+<p>Depois do ajuste, as legendas e os cards saem com o que você falou, em português. As perguntas do editor continuam em espanhol ou inglês: escolha o espanhol, que é fácil de acompanhar, ou peça pro Claude te explicar em português.</p>
+<div class="lbl2">Pedido pro Claude Code</div>
+<div class="code">Eu gravo meus vídeos em português do Brasil.
+No arquivo herramientas/transcribir.ts, troca o idioma da transcrição de &#x27;es&#x27; pra &#x27;pt&#x27;.
+Procura também se outro arquivo do projeto força o espanhol na transcrição ou nas legendas e me mostra antes de mudar.
+Depois roda os testes (npx vitest run) e me explica em português o que mudou.
+05
+Passo 4 · Começa com /empezar</div>
+<p>Configuração guiada</p>
+<p>Dentro do Claude Code, na pasta do editor, digita /empezar. O agente te leva passo a passo, uma pergunta de cada vez.</p>
+<p>Ele pergunta o idioma (espanhol ou inglês), confere a instalação, pergunta como te chamar e de onde vem o seu estilo.</p>
+<div class="lbl2">No Claude Code</div>
+<div class="code">/empezar
+06
+Passo 5 · Ensina o seu estilo</div>
+<p>Seus Reels ou criadores que você curte</p>
+<p>Dos seus Reels: /aprender-estilo. Ele baixa os seus Reels publicados de graça (com o yt-dlp) ou lê uma pasta de MP4 e mede legendas, cards, ritmo, enquadramento e som.</p>
+<p>De criadores que você curte: /entrenar-estilo, com os perfis que você indicar.</p>
+<p>Sem estilo ainda: escolha o base-neutra pra editar hoje e treinar depois.</p>
+<p>O estilo começa em teste e só passa a valer quando você aprova. O que ele não conseguiu medir fica marcado, sem chute.</p>
+<h2>07 · Passo 6 · Edita o vídeo bruto</h2>
+<p>Corta, legenda e você aprova</p>
+<p>Digita /editar com o caminho do vídeo, ou só diz &quot;edita este vídeo&quot;.</p>
+<p>Ele transcreve a sua fala e te mostra o texto sem as pausas e as repetições. Você aprova antes de ele cortar qualquer coisa. O vídeo original não é alterado.</p>
+<p>Depois ele põe legendas de 2 ou 3 palavras, cards com as palavras-chave que você falou, figurinhas e sons da sua biblioteca, confere o resultado com as regras do seu estilo e gera o vídeo final em salida/final-v1.mp4.</p>
+<p>Ele não posta por você: o vídeo fica no seu computador.</p>
+<div class="lbl2">No Claude Code</div>
+<div class="code">/editar /caminho/do/seu/video.mp4
+08
+Passo 7 · Não gostou? Fala uma vez</div>
+<p>Os ajustes ficam guardados</p>
+<p>Use /ajustar com o que você quer mudar. Sai uma versão nova, e a anterior fica como estava.</p>
+<p>Se for uma preferência sua (e não só desse vídeo), ele guarda no seu estilo, com as suas palavras e a data. O próximo Reel já sai assim.</p>
+<div class="lbl2">No Claude Code</div>
+<div class="code">/ajustar &quot;legenda maior e mais pra cima, e sem som de transição&quot;
+Bônus: os outros comandos do editor
+/sfx e /stickers</div>
+<p>Monta a sua biblioteca de efeitos sonoros e de figurinhas (logos e PNGs seus) que o editor usa nos vídeos.</p>
+<p>/grabar-demo</p>
+<p>Grava uma demonstração de um site na tela pra entrar como corte no meio do vídeo.</p>
+<p>Licença do Remotion</p>
+<p>O Remotion, que gera o vídeo, é grátis pra pessoas e empresas de até 3 pessoas. Empresas com 4 ou mais precisam da licença paga deles.</p>
+<p>Links oficiais
+Video Editor Architect
+GitHub
+Guia de instalação no Mac
+GitHub (espanhol)
+Guia de instalação no Windows
+GitHub (espanhol)
+Instalar o Claude Code
+Documentação do Claude Code
+Node.js
+nodejs.org
+Licença do Remotion
+remotion.dev
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de editar, ensina o estilo com 3 a 5 Reels seus que você mais gosta. Edita um vídeo curto primeiro e use o /ajustar sem medo: cada correção fica guardada, e lá pelo terceiro vídeo ele já sai quase pronto.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/f30/guia.pdf">https://guias.avoraai.io/f30/guia.pdf</a></td><td>Caminho padrão /f30/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia f30</td><td><a href="https://guias.avoraai.io/f30/obrigado">https://guias.avoraai.io/f30/obrigado</a></td></tr><tr><td>Video Editor Architect GitHub</td><td><a href="https://github.com/Hainrixz/video-editor-architect">https://github.com/Hainrixz/video-editor-architect</a></td></tr><tr><td>Guia de instalação no Mac GitHub (espanhol)</td><td><a href="https://github.com/Hainrixz/video-editor-architect/blob/main/docs/instalar-macos.es.md">https://github.com/Hainrixz/video-editor-architect/blob/main/docs/instalar-macos.es.md</a></td></tr><tr><td>Guia de instalação no Windows GitHub (espanhol)</td><td><a href="https://github.com/Hainrixz/video-editor-architect/blob/main/docs/instalar-windows.es.md">https://github.com/Hainrixz/video-editor-architect/blob/main/docs/instalar-windows.es.md</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Node.js nodejs.org</td><td><a href="https://nodejs.org/en/download">https://nodejs.org/en/download</a></td></tr><tr><td>Licença do Remotion remotion.dev</td><td><a href="https://www.remotion.dev/license">https://www.remotion.dev/license</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfIQv8gHF2L/">instagram.com/p/DfIQv8gHF2L</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: editar-videos-claude.</footer></div></body></html>

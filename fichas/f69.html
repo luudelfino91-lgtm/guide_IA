@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f69 · Instala o MarkItDown e para de queimar o seu limite com PDF — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Instala o MarkItDown e para de queimar o seu limite com PDF</h1><p class="lead">Guia f69 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Instala o MarkItDown e para de queimar o seu limite com PDF</p>
+<p>Quando você sobe um PDF no Claude, ele não lê só o texto. Cada página entra duas vezes: como texto e como imagem. As duas partes contam no seu limite, e é por isso que ele some rápido quando você trabalha com PDF.</p>
+<p>A saída é transformar o PDF em Markdown antes de mandar: um arquivo de texto limpo, sem a imagem de cada página. Quem faz isso de graça é o MarkItDown, da Microsoft, com código aberto. E quem instala é o próprio Claude, pela aba Code do app. Você não digita nenhum comando.</p>
+<p>O passo a passo</p>
+<h2>01 · Entende por que o PDF pesa</h2>
+<p>O que diz a documentação oficial</p>
+<p>Token é a medida que o Claude usa pra contar o que ele lê e escreve. É ela que enche o seu limite.</p>
+<p>Pela documentação do Claude, quando você manda um PDF, cada página é convertida em imagem e o texto da página é extraído e vai junto. O texto sozinho costuma usar de 1.500 a 3.000 tokens por página, conforme a quantidade de texto. Um PDF de 20 páginas dá até 60 mil tokens só de texto. A imagem de cada página é cobrada à parte, pela regra das imagens.</p>
+<p>No app do Claude, a leitura com imagem vale pra PDFs de até 100 páginas. De 101 a 1.000 páginas, ele lê só o texto. E a central de ajuda lista o tamanho dos arquivos anexados entre as coisas que mais gastam o seu limite.</p>
+<h2>02 · Abre o Claude na aba Code</h2>
+<p>Sem terminal</p>
+<p>1. Você precisa de um plano pago do Claude: Pro, Max, Ultra, Team ou Enterprise. O Claude Code, que trabalha nos arquivos do seu computador, vem neles.</p>
+<p>2. Baixe o app do Claude pro computador (Mac ou Windows), entre com a sua conta e clique na aba Code, no topo da barra lateral.</p>
+<p>3. Crie uma pasta no computador, por exemplo meus-pdfs, e ponha nela os PDFs que você usa no Claude. No Code, escolha essa pasta como pasta do projeto.</p>
+<p>4. No modo Manual, o Claude pede a sua aprovação antes de rodar cada comando. Leia o que ele explica e aprove.</p>
+<h2>03 · Cola o link e pede a instalação</h2>
+<p>O MarkItDown no seu computador</p>
+<p>O MarkItDown roda em Python (versão 3.10 ou mais nova). Se o seu computador não tiver, o prompt pede pro Claude instalar também.</p>
+<div class="lbl2">Prompt pra instalar</div>
+<div class="code">Instala o MarkItDown neste computador: https://github.com/microsoft/markitdown</div>
+<p>- Ele precisa do Python 3.10 ou mais novo. Se eu não tiver, instala também, do jeito mais simples pro meu sistema.
+- Instala com todos os formatos (PDF, Word, Excel e PowerPoint).
+- Antes de cada passo, me explica em uma frase o que vai fazer.
+- No fim, testa convertendo um PDF desta pasta e me mostra o começo do resultado.</p>
+<h2>04 · Converte os seus PDFs</h2>
+<p>A pasta inteira de uma vez</p>
+<p>Com o MarkItDown instalado, peça a conversão. Vale também pra Word, Excel e PowerPoint: é só trocar &quot;PDFs&quot; no prompt.</p>
+<div class="lbl2">Prompt pra converter</div>
+<div class="code">Converte pra Markdown, com o MarkItDown, todos os PDFs desta pasta.</div>
+<p>- Salva cada um com o mesmo nome e a extensão .md, numa pasta chamada markdown/.
+- Não apaga nem muda os PDFs originais.
+- No fim, me lista os arquivos criados e me avisa se algum saiu vazio ou quase vazio.</p>
+<h2>05 · Usa o .md no lugar do PDF</h2>
+<p>No chat, no projeto ou no Claude Code</p>
+<p>No chat: anexe o arquivo .md em vez do PDF. Arquivo que não é PDF entra só como texto, sem a imagem de cada página.</p>
+<p>Num projeto: suba o .md no conhecimento do projeto. O conteúdo do projeto fica guardado em cache e conta menos no limite quando você usa de novo.</p>
+<p>No Claude Code: peça pra ele ler o arquivo da pasta markdown/, como &quot;lê o markdown/contrato.md e me resume as cláusulas de multa&quot;.</p>
+<h2>06 · Quando é melhor mandar o PDF mesmo</h2>
+<p>O texto limpo não serve pra tudo</p>
+<p>O Markdown guarda o texto e deixa a imagem de fora. Quanto você economiza depende do PDF: quanto mais design e imagens, mais economia. Mas se a resposta depende do que está desenhado, como gráfico, foto, planta ou assinatura, mande o PDF.</p>
+<p>PDF escaneado (foto de papel) não tem texto pra tirar, e o MarkItDown devolve um arquivo vazio ou quase vazio. O projeto tem um complemento de leitura de imagem (OCR), mas ele usa a IA de outro serviço, com chave própria. Nesses casos, mande o PDF, de preferência só com as páginas que importam.</p>
+<p>Bônus: economiza ainda mais
+Só as páginas que importam</p>
+<p>Se a resposta está em 5 páginas de 80, peça pro Claude Code separar essas páginas num PDF menor, ou apague do .md o que não interessa antes de mandar.</p>
+<p>Documento fixo vai pro projeto</p>
+<p>Manual, contrato e tabela que você consulta toda semana ficam no conhecimento de um projeto, em .md. Você não sobe de novo a cada conversa.</p>
+<p>Pelo terminal, se preferir</p>
+<p>São 2 comandos: pip install &#x27;markitdown[all]&#x27; instala, e markitdown arquivo.pdf -o arquivo.md converte.</p>
+<p>Links oficiais
+MarkItDown
+GitHub · Microsoft · código aberto
+Como o Claude lê PDF
+Documentação do Claude
+Enviar arquivos ao Claude
+Central de ajuda do Claude
+Boas práticas pro limite de uso
+Central de ajuda do Claude
+Claude Code no app (aba Code)
+Documentação do Claude Code
+Planos do Claude
+claude.com
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Faz o teste com um PDF seu: manda o PDF numa conversa e o .md em outra, com a mesma pergunta. Se a resposta vier igual, o .md vira o seu padrão. Guarda o PDF pra quando o que importa é a imagem.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/f69/guia.pdf">https://guias.avoraai.io/f69/guia.pdf</a></td><td>Caminho padrão /f69/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia f69</td><td><a href="https://guias.avoraai.io/f69/obrigado">https://guias.avoraai.io/f69/obrigado</a></td></tr><tr><td>MarkItDown GitHub · Microsoft · código aberto</td><td><a href="https://github.com/microsoft/markitdown">https://github.com/microsoft/markitdown</a></td></tr><tr><td>Como o Claude lê PDF Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">https://platform.claude.com/docs/en/build-with-claude/pdf-support</a></td></tr><tr><td>Enviar arquivos ao Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">https://support.claude.com/en/articles/8241126-upload-files-to-claude</a></td></tr><tr><td>Boas práticas pro limite de uso Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices">https://support.claude.com/en/articles/9797557-usage-limit-best-practices</a></td></tr><tr><td>Claude Code no app (aba Code) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/desktop-quickstart">https://code.claude.com/docs/en/desktop-quickstart</a></td></tr><tr><td>Planos do Claude claude.com</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfK-wo2DMoH/">instagram.com/p/DfK-wo2DMoH</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: pdf-gasta-limite-claude.</footer></div></body></html>

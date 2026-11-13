@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f47 · Como configurar o Manychat com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Como configurar o Manychat com o Claude</h1><p class="lead">Guia f47 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como configurar o Manychat com o Claude</p>
+<p>O Manychat tem uma integração oficial com o Claude: dentro de uma automação, ele manda a mensagem da pessoa pro Claude, recebe a resposta e envia no direct. Assim o Claude conversa com os seus seguidores no automático, com o jeito de falar e o contexto que você colocar no prompt.</p>
+<p>Aqui está o passo a passo completo, do zero até a automação no ar, e o prompt pronto do carrossel pra você adaptar.</p>
+<p>Comece pelo passo 1: ele mostra o que é pago antes de você configurar qualquer coisa.</p>
+<p>Passo a passo</p>
+<h2>01 · Passo 1 · O que você precisa antes</h2>
+<p>Duas contas, e cada uma cobra a sua parte</p>
+<p>Manychat conectado ao seu Instagram. Na central de ajuda do Manychat, as integrações e a automação com IA ficam no plano Pro (US$ 39 por mês, ou US$ 29 por mês no anual), com 14 dias grátis pra testar. Os planos mudaram em 02/03/2026 e variam por país: confira em Settings › Subscription o que a sua conta tem.</p>
+<p>Uma conta na plataforma de API do Claude, com crédito. A API é cobrada por uso, à parte: a assinatura do Claude (Pro ou Max) não cobre o que o Manychat gasta. O valor depende do modelo e do tamanho das conversas, e o consumo aparece no painel de uso.</p>
+<h2>02 · Passo 2 · Crie a chave do Claude</h2>
+<p>É ela que deixa o Manychat usar o Claude</p>
+<p>Entra em platform.claude.com (a plataforma de API da Anthropic), cria a conta ou faz login e coloca crédito em Billing.</p>
+<p>Vai em API Keys, clica em Create Key, dá um nome (ex.: &quot;Manychat&quot;) e copia a chave na hora: ela só aparece uma vez. Se perder, é só criar outra.</p>
+<p>Guarda a chave como senha: quem tiver ela gasta o seu crédito.</p>
+<h2>03 · Passo 3 · Conecte o Claude no Manychat</h2>
+<p>Uma vez só, vale pra todas as automações</p>
+<p>No Manychat, vai em Settings › Integrations, acha o Claude, cola a chave e clica em Connect Claude Account.</p>
+<h2>04 · Passo 4 · Crie a automação</h2>
+<p>O gatilho e o bloco que recebe a mensagem</p>
+<p>Na aba Automation, cria uma automação nova e escolhe o gatilho: uma palavra-chave no direct, um comentário num post ou a primeira mensagem de alguém.</p>
+<p>Adiciona um bloco de mensagem com Data Collection (coleta de dados). É ele que espera e recebe o que a pessoa escreve. Se quiser, salva a resposta num campo personalizado.</p>
+<h2>05 · Passo 5 · Configure o Claude com o seu prompt</h2>
+<p>O painel do slide 4</p>
+<p>Adiciona um bloco Action e escolhe a ação do Claude. No painel:</p>
+<p>Modelo: escolhe um Claude da lista. Pra conversa de direct, um modelo rápido e mais barato, como o Haiku, costuma dar conta; o Sonnet é o meio-termo entre preço e qualidade.</p>
+<p>Mensagem do sistema (o prompt): cola o prompt abaixo e troca tudo o que está entre colchetes pelos dados do seu negócio.</p>
+<p>Última mensagem do usuário: escolhe Last Text Input, a última coisa que a pessoa mandou.</p>
+<p>Salvar resultado em: escolhe (ou cria) um campo personalizado, por exemplo resposta_claude.</p>
+<p>Em Opções avançadas tem o tamanho máximo da resposta (Maximum tokens) e a temperatura. Pra atendimento, deixa a temperatura perto de 0: as respostas ficam mais previsíveis.</p>
+<div class="lbl2">Prompt pronto pra adaptar</div>
+<div class="code">Você é o assistente da [sua marca] no Instagram. Fala de um jeito direto e simpático, em frases curtas, como numa conversa no direct. Faz uma pergunta por vez pra entender o que a pessoa precisa e indica o produto certo, sem textão e sem prometer resultado.</div>
+<p>SOBRE O NEGÓCIO
+- O que eu vendo: [produto ou serviço, preço e pra quem é]
+- Link de compra ou de agendamento: [link]
+- Perguntas mais comuns e as respostas: [cole aqui de 3 a 5]</p>
+<p>COMO RESPONDER
+- No máximo 2 frases curtas por mensagem, sem listas.
+- Escreva do meu jeito. Exemplos de mensagens minhas: [cole 2 ou 3 mensagens reais suas]
+- Primeiro entenda o que a pessoa faz, onde ela está hoje e o que está travando.
+- Quando ficar claro que o produto ajuda, mande o link com uma frase curta dizendo por quê.
+- Se a pessoa pedir pra falar com uma pessoa, reclamar ou perguntar algo que não está aqui, responda: &quot;Vou chamar o [seu nome] pra te responder, tá?&quot; e não invente nada.
+- Nunca invente preço, prazo, desconto ou resultado.</p>
+<p>Responda só com a mensagem que vai ser enviada, sem explicar nada.</p>
+<h2>06 · Passo 6 · Responda e mantenha a conversa</h2>
+<p>A mágica do slide 5</p>
+<p>Depois da ação, adiciona um bloco de Text e insere o campo resposta_claude: é a resposta do Claude indo pro direct.</p>
+<p>Pra conversa continuar, coloca depois dele outro Data Collection, que espera a próxima mensagem, e liga esse bloco de volta na ação do Claude. A cada resposta da pessoa, o Claude responde de novo.</p>
+<p>Clica em Set Live pra publicar. Testa mandando uma mensagem de outra conta e acompanha as conversas no Inbox do Manychat: quando precisar, você entra e responde no lugar do bot.</p>
+<p>Pra conversa ficar boa
+O Claude não lembra sozinho</p>
+<p>A cada resposta, ele recebe o prompt e só a última mensagem. O que a pessoa já contou (o negócio dela, o objetivo) vale salvar em campos personalizados e colocar no texto do prompt, quando o campo aceitar.</p>
+<p>Comece por um gatilho só</p>
+<p>Liga o Claude numa palavra-chave ou num post, lê as primeiras conversas e ajusta o prompt com o que ele errou. Depois abre pro resto do direct.</p>
+<p>Olho no gasto</p>
+<p>Pode limitar o tamanho das respostas em Maximum tokens e acompanhar o consumo no painel de uso da plataforma do Claude.</p>
+<p>Links oficiais
+Integração do Claude no Manychat
+Central de ajuda do Manychat
+O que o plano Pro inclui
+Central de ajuda do Manychat
+Chaves da API do Claude
+Plataforma do Claude
+Preços da API por modelo
+Documentação do Claude
+Por que a API é paga à parte da assinatura
+Central de ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O prompt é o que faz o bot soar como você. Antes de ligar o bot, cola nele umas mensagens reais suas e as perguntas que você mais responde no direct. E deixa sempre uma saída pra pessoa falar com você: bot que inventa resposta queima a venda.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/f47/guia.pdf">https://guias.avoraai.io/f47/guia.pdf</a></td><td>Caminho padrão /f47/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia f47</td><td><a href="https://guias.avoraai.io/f47/obrigado">https://guias.avoraai.io/f47/obrigado</a></td></tr><tr><td>Integração do Claude no Manychat Central de ajuda do Manychat</td><td><a href="https://help.manychat.com/hc/en-us/articles/19689792833180-Claude-integration">https://help.manychat.com/hc/en-us/articles/19689792833180-Claude-integration</a></td></tr><tr><td>O que o plano Pro inclui Central de ajuda do Manychat</td><td><a href="https://help.manychat.com/hc/en-us/articles/25800228332572-Pro-plan">https://help.manychat.com/hc/en-us/articles/25800228332572-Pro-plan</a></td></tr><tr><td>Chaves da API do Claude Plataforma do Claude</td><td><a href="https://platform.claude.com/settings/keys">https://platform.claude.com/settings/keys</a></td></tr><tr><td>Preços da API por modelo Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Por que a API é paga à parte da assinatura Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9876003">https://support.claude.com/en/articles/9876003</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfJrwufIzJ1/">instagram.com/p/DfJrwufIzJ1</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: manychat-claude.</footer></div></body></html>

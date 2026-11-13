@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f23 · O passo a passo + os prompts pra criar carrosséis com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O passo a passo + os prompts pra criar carrosséis com o Claude</h1><p class="lead">Guia f23 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O passo a passo + os prompts pra criar carrosséis com o Claude</p>
+<p>Travar na hora de criar carrossel é normal: falta ideia, falta tempo e o texto não sai. O Claude resolve a parte mais difícil: ele pensa as ideias, organiza o conteúdo e escreve o texto de cada slide, com uma sugestão de imagem pra cada um.</p>
+<p>O que ele não faz: o Claude não gera imagens. A parte visual você monta no app de design que já usa, seguindo as ideias de imagem que ele te passa.</p>
+<p>Funciona em qualquer plano do Claude, inclusive no grátis. Siga na ordem: primeiro o contexto, depois as ideias, depois os carrosséis. Tudo o que está entre colchetes, como [seu negócio], você troca pelo seu caso. Conferido em 30 de outubro de 2026.</p>
+<p>O passo a passo</p>
+<h2>01 · Crie um projeto só pros seus carrosséis</h2>
+<p>Opcional, mas economiza tempo</p>
+<p>Um projeto do Claude é uma pasta com instruções fixas: toda conversa aberta dentro dele já começa sabendo quem você é e como você fala. Existe em todos os planos (no grátis, até 5 projetos).</p>
+<p>No menu do Claude, abra Projetos, crie um novo (por exemplo, &quot;Carrosséis&quot;) e cole o texto abaixo nas instruções do projeto, já preenchido. Depois, abra os chats dentro dele.</p>
+<div class="lbl2">Instruções do projeto</div>
+<div class="code">Você me ajuda a criar carrosséis pro Instagram do meu negócio.</div>
+<p>Sobre mim: [quem eu sou e o que eu faço]
+Meu público: [quem é, o que quer e o que trava essa pessoa]
+Meu jeito de falar: [ex.: direto, descontraído, sem palavras difíceis]</p>
+<p>Regras:
+- Quando eu não disser o número de slides, use 5.
+- Texto curto em cada slide, fácil de ler no celular.
+- O primeiro slide é um título que dá vontade de arrastar.
+- O último slide tem uma chamada pra ação.
+- Pra cada slide, sugira uma ideia de imagem.
+- Não invente números, resultados nem depoimentos: se precisar, deixe um espaço marcado pra eu preencher.</p>
+<h2>02 · Prompt 1: passe o contexto</h2>
+<p>Quanto mais claro você for, melhor sai o carrossel</p>
+<p>É o que evita resposta genérica. Conte o tema, pra quem é, o objetivo (ensinar, atrair ou vender) e o estilo. Se você criou o projeto, este passo fica mais curto, mas vale mandar o tema e o objetivo de agora.</p>
+<div class="lbl2">Prompt 1</div>
+<div class="code">Vou criar carrosséis pro Instagram e quero a sua ajuda. Antes de qualquer coisa, guarde este contexto:</div>
+<p>- Tema: [do que eu quero falar, ex.: receitas rápidas pra quem não tem tempo]
+- Meu negócio: [o que eu vendo ou faço]
+- Pra quem é: [o meu cliente ou público ideal: quem é, o que quer, o que trava essa pessoa]
+- Objetivo dos carrosséis: [ensinar, atrair seguidores ou vender]
+- Estilo: simples, claro e fácil de ler, com frases curtas. [Como eu falo, ex.: descontraído e direto]</p>
+<p>Se faltar alguma informação importante, me faça até 5 perguntas antes de começar. Não escreva nenhum carrossel ainda.</p>
+<h2>03 · Prompt 2: as 30 ideias</h2>
+<p>O prompt do slide 3</p>
+<p>No mesmo chat, cole o prompt abaixo. O Claude devolve 30 ideias separadas em 5 ângulos: tutoriais, erros, mitos, problemas e casos práticos, cada uma com título e um resumo curto.</p>
+<p>Não gostou de alguma? Peça pra trocar: &quot;troque as ideias de mitos por outras mais simples&quot;.</p>
+<div class="lbl2">Prompt 2</div>
+<div class="code">Aja como um estrategista de conteúdo pro Instagram. Crie 30 ideias de carrossel pro meu negócio de [seu negócio]. Organize em 5 categorias: tutoriais, erros, mitos, problemas e casos práticos. Cada ideia deve ter um título chamativo e um resumo curto do conteúdo.
+04
+Prompt 3: uma ideia vira carrossel</div>
+<p>O prompt do slide 4</p>
+<p>Escolha uma ideia da lista pelo número e cole o prompt. O Claude te entrega os 5 slides: o texto de cada um e uma ideia de imagem pra você montar o visual.</p>
+<div class="lbl2">Prompt 3</div>
+<div class="code">Desenvolva a ideia [número] em um carrossel de 5 slides pro Instagram, com um tom direto e prático, pensando em [meu negócio/público]. Escreva um texto curto pra cada slide e uma ideia de imagem pra cada um.
+05
+Prompt 4: trabalhe em lotes de 10</div>
+<p>Não as 30 de uma vez</p>
+<p>Pedir as 30 de uma vez deixa a resposta enorme e os textos mais rasos. Em lotes de 10, um carrossel por vez, você revisa cada um com calma.</p>
+<div class="lbl2">Prompt 4</div>
+<div class="code">Agora escolha as 10 ideias da lista com mais chance de [atrair o meu público / vender] e me diga o porquê de cada uma em uma frase.</div>
+<p>Depois, desenvolva essas 10 do mesmo jeito: 5 slides cada, com um texto curto e uma ideia de imagem por slide. Faça uma de cada vez e espere eu dizer &quot;próxima&quot; pra seguir.</p>
+<h2>06 · Prompt 5: a legenda do post</h2>
+<p>Pra fechar o carrossel</p>
+<p>Com os slides prontos, peça a legenda. Escolha a chamada que combina com o seu objetivo: salvar, comentar ou mandar mensagem.</p>
+<div class="lbl2">Prompt 5</div>
+<div class="code">Pro carrossel da ideia [número], escreva a legenda do post:
+- uma primeira linha que prenda a atenção;
+- de 2 a 3 frases que resumam o conteúdo sem repetir os slides;
+- uma chamada pra ação no fim, pedindo pra [salvar / comentar / mandar mensagem].</div>
+<p>Me dê 2 versões.</p>
+<h2>07 · Prompt 6: a revisão final</h2>
+<p>Texto curto e com a sua cara</p>
+<p>Antes de montar o visual, peça uma revisão. Slide com texto demais ninguém lê no celular.</p>
+<div class="lbl2">Prompt 6</div>
+<div class="code">Revise os textos dos 5 slides desse carrossel:
+- corte o que não for necessário e deixe cada slide com no máximo [25] palavras;
+- troque palavras difíceis por palavras do dia a dia;
+- confira se o primeiro slide dá vontade de arrastar e se o último tem uma chamada clara.</div>
+<p>Mostre o antes e o depois de cada slide.
+Bônus: do texto ao post
+O Claude escreve, você monta</p>
+<p>Ele não gera imagens. Use as ideias de imagem que ele sugere como roteiro no app de design que você já usa.</p>
+<p>Revise antes de postar</p>
+<p>Confira números, nomes e promessas. O Claude pode errar, e quem assina o post é você.</p>
+<p>Chat comprido? Abra outro</p>
+<p>Conversa muito longa gasta o seu limite mais rápido. Terminou um lote, abra um chat novo dentro do mesmo projeto.</p>
+<p>Guarde o que funcionou</p>
+<p>Coloque no conhecimento do projeto os carrosséis que deram certo. O Claude passa a usar eles como referência.</p>
+<p>Links oficiais
+Claude
+claude.ai
+O que são os projetos
+Central de ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O que faz o carrossel sair bom não é um prompt mágico, é o contexto. Gaste 5 minutos explicando pro Claude quem é o seu público e o que ele precisa ouvir. Depois disso, as ideias e os textos saem muito mais certeiros.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/f23/guia.pdf">https://guias.avoraai.io/f23/guia.pdf</a></td><td>Caminho padrão /f23/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia f23</td><td><a href="https://guias.avoraai.io/f23/obrigado">https://guias.avoraai.io/f23/obrigado</a></td></tr><tr><td>Claude claude.ai</td><td><a href="https://claude.ai">https://claude.ai</a></td></tr><tr><td>O que são os projetos Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9517075-what-are-projects">https://support.claude.com/en/articles/9517075-what-are-projects</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfHxAvvm0fK/">instagram.com/p/DfHxAvvm0fK</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: carrosseis-com-claude.</footer></div></body></html>

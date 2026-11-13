@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f18 · Como criar o seu próprio app de treino com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Como criar o seu próprio app de treino com o Claude</h1><p class="lead">Guia f18 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como criar o seu próprio app de treino com o Claude</p>
+<p>Você não precisa saber programar pra ter o app de treino que sempre quis. Você explica o que quer em português, e o Claude Code escreve o código, uma tela por vez. O app lê os dados do relógio, do anel ou da pulseira que você já usa, pelo app de saúde do celular.</p>
+<p>São 7 passos. Em cada um tem um pedido pronto pra copiar: troque o que está entre colchetes pela sua ideia. O exemplo do guia é o CorreDia, um app que conta quantos dias seguidos você correu.</p>
+<p>Tudo foi conferido nas páginas oficiais do Claude, da Apple e do Google em 30 de outubro de 2026.</p>
+<p>Passo a passo</p>
+<h2>01 · Antes de tudo · O que você precisa</h2>
+<p>Uma vez só</p>
+<p>Um plano pago do Claude (Pro ou acima). O Claude Code vem em todos os planos pagos; o plano grátis não tem. Ele roda no app do Claude pra computador (aba Code), no navegador (claude.ai/code) ou no terminal.</p>
+<p>Pra iPhone: um Mac com o Xcode, o programa grátis da Apple que monta e testa o app. Pra testar com outras pessoas (TestFlight) e publicar na App Store, você precisa entrar no Apple Developer Program, que custa US$ 99 por ano.</p>
+<p>Pra Android: a conta de desenvolvedor da Google Play custa US$ 25, uma vez só.</p>
+<p>Dá pra fazer os passos 1 a 3 só no chat do Claude, sem pagar nada além do plano. As contas da Apple ou do Google só entram na hora de testar e publicar.</p>
+<h2>02 · Passo 1 · Escolha uma ideia</h2>
+<p>Corte até sobrar uma coisa só</p>
+<p>Comece pelo app que você sempre quis. Depois corte até ele fazer uma coisa só, num ciclo simples. No exemplo: você corre, abre o app e a sequência sobe um dia.</p>
+<p>A regra: se o app faz essa coisa bem, ele já dá pra lançar. O resto entra depois.</p>
+<div class="lbl2">Pedido do passo 1</div>
+<div class="code">Quero criar um app de treino pra mim. A ideia: [ex.: um app que conta quantos dias seguidos eu corri].
+Me ajuda a cortar essa ideia até sobrar uma coisa só.
+1. Me faz até 5 perguntas, uma por vez, pra entender o que eu quero.
+2. Depois escreve o ciclo principal do app em 3 passos (o que eu faço, o que o app faz, o que eu ganho).
+3. Lista o que fica de fora da primeira versão.
+Sem termos técnicos: eu não sei programar.
+03
+Passo 2 · Escreva o plano</div>
+<p>O PRD: o documento de onde o Claude constrói tudo</p>
+<p>O PRD é o documento com tudo que o app precisa ter. O Claude te entrevista e escreve ele pra você. É dele que sai o resto: o Claude constrói o que o plano diz. Plano vago, app vago.</p>
+<p>Salve o PRD num arquivo PRD.md dentro da pasta do projeto. No passo 4, o Claude Code lê esse arquivo.</p>
+<div class="lbl2">Pedido do passo 2</div>
+<div class="code">Agora me entrevista sobre o app, uma pergunta por vez, até ter tudo pra escrever o PRD.
+Depois escreve o PRD em português, com estas seções:
+1. O que é e pra quem é
+2. O ciclo principal
+3. O que fica fora da primeira versão
+4. Como ele vai ser feito (pra iPhone, Android ou os dois)
+5. Quais telas o app tem
+6. O caminho de uma tela pra outra
+7. Como ganha dinheiro, se ganhar
+Escreve de um jeito que eu entenda sem saber programar. No fim, me entrega tudo num bloco só pra eu salvar como PRD.md.
+04
+Passo 3 · Desenhe o app</div>
+<p>Fluxo das telas, logo, ícone e mascote</p>
+<p>Escolha um estilo (cores, clima, apps que você acha bonitos). O Claude desenha o fluxo das telas e cria o logo e o ícone como imagem vetorial (SVG), que você vê direto no chat.</p>
+<p>O mascote é ilustração: o Claude não gera imagem. Peça pra ele escrever o pedido do mascote e use uma IA de imagem, como o ChatGPT ou o Nano Banana.</p>
+<div class="lbl2">Pedido do passo 3</div>
+<div class="code">Usando o PRD, cria o design do app.
+Estilo: [ex.: fundo escuro, laranja de destaque, clima de trilha ao entardecer].
+1. Desenha o fluxo de todas as telas, com uma seta de uma tela pra outra, como um quadro visual.
+2. Cria o logo e o ícone do app em SVG, simples, que funcionem pequenos.
+3. Escreve um pedido em inglês pra eu gerar o mascote numa IA de imagem: [ex.: um tênis que acena pra você].
+Me mostra tudo e espera eu aprovar antes de seguir.
+05
+Passo 4 · Construa com o Claude</div>
+<p>Uma tela por vez, no Claude Code</p>
+<p>Crie uma pasta pro projeto, ponha o PRD.md nela e abra a pasta no Claude Code.</p>
+<p>Peça uma tela por vez: a base do app, entrar e criar conta, boas-vindas, a tela inicial com o ciclo principal, perfil e ajustes. Você descreve, ele escreve o código e te diz como abrir no simulador ou no seu celular.</p>
+<p>Testou e algo ficou estranho? Descreve o que viu (&quot;o botão está cortado&quot;, &quot;o número não sobe&quot;) e pede pra corrigir. Mande um print se ajudar.</p>
+<div class="lbl2">Pedido do passo 4</div>
+<div class="code">Lê o PRD.md desta pasta.
+Vamos construir o app uma tela por vez, pra [iPhone, em SwiftUI | Android | iPhone e Android].
+Agora monta só: [a base do app e a tela inicial].
+Quando terminar:
+- me explica em português simples o que você fez;
+- me diz, passo a passo, como abrir e testar no simulador e no meu celular.
+Não começa a próxima tela antes de eu testar e aprovar esta.
+06
+Passo 5 · Conecte seus dados</div>
+<p>Apple Saúde no iPhone, Health Connect no Android</p>
+<p>O relógio, o anel ou a pulseira mandam os dados pro app de saúde do celular, e o seu app lê de lá. No iPhone é o Apple Saúde; no Android, o Health Connect.</p>
+<p>Ligue antes o app da sua marca ao app de saúde: o Apple Watch já manda direto; Garmin Connect e Strava têm a opção nos ajustes deles. Outras marcas costumam ter a mesma opção: confira no app delas.</p>
+<p>O seu app só lê o que você autorizar, na tela de permissões do celular. Peça só o que ele usa (no exemplo, as corridas).</p>
+<div class="lbl2">Pedido do passo 5</div>
+<div class="code">Agora conecta o app aos meus dados de treino.
+- No iPhone: lê do Apple Saúde (HealthKit). No Android: lê do Health Connect.
+- Pede permissão só pra ler [as corridas: data e distância]. Não grava nada.
+- Explica na tela, em uma frase, por que o app pede essa permissão.
+- Se eu negar, o app continua funcionando e me deixa registrar a corrida à mão.
+Depois me diz como testar com dados de verdade do meu celular.
+07
+Passo 6 · Ponha uma assinatura</div>
+<p>Só se você quiser cobrar</p>
+<p>Deixe o principal grátis e venda um extra. No exemplo, o card da sequência com a sua foto sai no plano pago.</p>
+<p>O básico de uma assinatura: um plano mensal e um anual, um botão de restaurar compras (a Apple pede isso) e o teste antes de cobrar um cartão de verdade, no modo de teste (sandbox) da loja.</p>
+<p>Os preços você define na App Store Connect (Apple) ou no Play Console (Google).</p>
+<div class="lbl2">Pedido do passo 6</div>
+<div class="code">Agora adiciona uma assinatura opcional ao app.
+- O que é pago: [ex.: o card da sequência com a minha foto]. Todo o resto continua grátis.
+- Dois planos: mensal e anual, com a assinatura da própria loja (StoreKit no iPhone, Google Play Billing no Android).
+- Uma tela de assinatura com os dois planos, o botão &quot;Restaurar compras&quot; e os links de termos e privacidade.
+- Me explica passo a passo como criar os planos na loja e como testar no modo sandbox, sem cobrar cartão de verdade.
+08
+Passo 7 · Publique</div>
+<p>TestFlight, depois a App Store</p>
+<p>Primeiro, ponha o app em celulares de verdade com o TestFlight, o app da Apple pra testar versões antes de lançar. Mande pra amigos e corrija o que aparecer.</p>
+<p>Depois, mande pra revisão da App Store. A Apple confere o app antes de liberar. No Android, o caminho é o teste interno do Play Console e depois a publicação.</p>
+<p>Lembrete: publicar na App Store pede o Apple Developer Program (US$ 99 por ano). Na Google Play, a conta custa US$ 25, uma vez só.</p>
+<div class="lbl2">Pedido do passo 7</div>
+<div class="code">O app está pronto pra testar com outras pessoas.
+Me guia, um passo por vez e esperando eu confirmar cada um, pra:
+1. mandar o app pro TestFlight e convidar [3 amigos] pra testar;
+2. preparar a página do app na loja: nome, descrição, prints e política de privacidade;
+3. mandar pra revisão da App Store.
+Antes, confere se o app cumpre o que a Apple pede (permissões explicadas, botão de restaurar compras) e me avisa o que falta.
+Bônus: bom saber
+O Claude também lê o Apple Saúde</div>
+<p>No app do Claude pro iPhone dá pra conversar sobre os seus dados do Apple Saúde (no Android, o Health Connect). Mas hoje isso é beta, só nos planos Pro e Max e só nos EUA. No Brasil, o caminho é o seu próprio app.</p>
+<p>Um Projeto pro seu app</p>
+<p>Crie um Projeto no Claude e ponha o PRD nas instruções. Assim, nas conversas de ideia e design, ele já sabe tudo do app.</p>
+<p>Dado de saúde é sensível</p>
+<p>Peça só os dados que o app usa e diga na política de privacidade o que ele faz com eles. A Apple e o Google cobram isso na revisão.</p>
+<p>Links oficiais
+Claude Code: visão geral
+Documentação do Claude Code
+Planos do Claude
+claude.com
+Xcode
+Apple Developer
+Apple Developer Program
+Apple Developer
+TestFlight
+Apple Developer
+HealthKit (Apple Saúde)
+Apple Developer
+StoreKit (assinaturas)
+Apple Developer
+Diretrizes da App Store
+Apple Developer
+Health Connect
+Android Developers
+Conta de desenvolvedor da Google Play
+Ajuda do Play Console
+Strava e o app Saúde
+Suporte do Strava
+Claude no iPhone (Apple Saúde)
+Central de ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não tenta construir o app inteiro de uma vez. Faz o ciclo principal funcionar no seu celular e usa por uma semana. O que te incomodar vira a próxima tela. Assinatura e App Store só depois que você mesmo não larga o app.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/f18/guia.pdf">https://guias.avoraai.io/f18/guia.pdf</a></td><td>Caminho padrão /f18/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia f18</td><td><a href="https://guias.avoraai.io/f18/obrigado">https://guias.avoraai.io/f18/obrigado</a></td></tr><tr><td>Claude Code: visão geral Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>Planos do Claude claude.com</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Xcode Apple Developer</td><td><a href="https://developer.apple.com/xcode/">https://developer.apple.com/xcode/</a></td></tr><tr><td>Apple Developer Program Apple Developer</td><td><a href="https://developer.apple.com/programs/">https://developer.apple.com/programs/</a></td></tr><tr><td>TestFlight Apple Developer</td><td><a href="https://developer.apple.com/testflight/">https://developer.apple.com/testflight/</a></td></tr><tr><td>HealthKit (Apple Saúde) Apple Developer</td><td><a href="https://developer.apple.com/documentation/healthkit">https://developer.apple.com/documentation/healthkit</a></td></tr><tr><td>StoreKit (assinaturas) Apple Developer</td><td><a href="https://developer.apple.com/storekit/">https://developer.apple.com/storekit/</a></td></tr><tr><td>Diretrizes da App Store Apple Developer</td><td><a href="https://developer.apple.com/app-store/review/guidelines/">https://developer.apple.com/app-store/review/guidelines/</a></td></tr><tr><td>Health Connect Android Developers</td><td><a href="https://developer.android.com/health-and-fitness/guides/health-connect">https://developer.android.com/health-and-fitness/guides/health-connect</a></td></tr><tr><td>Conta de desenvolvedor da Google Play Ajuda do Play Console</td><td><a href="https://support.google.com/googleplay/android-developer/answer/6112435">https://support.google.com/googleplay/android-developer/answer/6112435</a></td></tr><tr><td>Strava e o app Saúde Suporte do Strava</td><td><a href="https://support.strava.com/en-us/articles/15402024-health-app-and-strava">https://support.strava.com/en-us/articles/15402024-health-app-and-strava</a></td></tr><tr><td>Claude no iPhone (Apple Saúde) Central de ajuda do Claude</td><td><a href="https://[TRUNCATED]">https://[TRUNCATED]</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfHLe0Km0fd/">instagram.com/p/DfHLe0Km0fd</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: app-fitness-claude.</footer></div></body></html>
