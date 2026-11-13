@@ -22,3 +22,6 @@ open(P+'/LEIA-ME.txt','w').write('''Arquivo offline dos guias Avora AI: resumos 
 Não inclui PDFs originais nem arquivos de download.
 ''')
 print(len(ids))
+import subprocess
+subprocess.run(['python3','-I','portfolio.py'],check=True)
+for f in ['portfolio.py','portfolio_tpl.html']: shutil.copy(f,P+'/fonte/'+f)
