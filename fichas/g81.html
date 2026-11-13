@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g81 · O time de IA da Anthropic pra tocar a sua loja — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O time de IA da Anthropic pra tocar a sua loja</h1><p class="lead">Guia g81 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O time de IA da Anthropic pra tocar a sua loja</p>
+<p>A Anthropic, a empresa do Claude, publicou de graça o commerce-agents: um modelo pronto de dois agentes de IA para lojas online. O vendedor fica no seu site ou app e atende o cliente. O gerente é usado pela sua equipe nos bastidores. A licença é Apache 2.0, ou seja, pode usar no seu negócio.</p>
+<p>Importante: é um modelo de referência. As lojas dos exemplos são fictícias (ACME) e, pra funcionar na sua, o time precisa ser ligado aos seus sistemas (catálogo, pedidos, estoque). Quem não programa monta isso com o Claude Code, usando o assistente que vem no projeto. O projeto é grátis, mas o Claude roda pela chave da API, que é paga por uso. Tudo foi conferido no repositório oficial em 3 de novembro de 2026, e os links estão no fim.</p>
+<p>O passo a passo</p>
+<h2>01 · O vendedor: as 5 funções com o seu cliente</h2>
+<p>O shopping agent, que você põe no site ou no app</p>
+<p>1. Acha o produto certo: transforma uma necessidade descrita (um presente, várias condições, uma busca que não achou nada) numa lista curta e numa escolha.</p>
+<p>2. Ensina a escolher: quando a pessoa não sabe por onde começar, explica o que importa naquele tipo de produto antes de mostrar opções.</p>
+<p>3. Monta o kit inteiro: junta vários itens pra um objetivo, como uma viagem, uma festa ou um projeto.</p>
+<p>4. Resolve o pós-venda: status do pedido e da entrega, troca, devolução, reembolso, cancelamento e item que chegou com defeito ou atrasado.</p>
+<p>5. Lembra do cliente: guarda o que ele contou, como o tamanho que usa ou pra quem costuma comprar presente, e usa isso na próxima compra.</p>
+<h2>02 · O gerente: as 5 funções nos bastidores</h2>
+<p>O merchant agent, que a sua equipe usa</p>
+<p>1. Produtos: escreve e corrige título e descrição, completa informações que faltam e corrige vários anúncios de uma vez.</p>
+<p>2. Resumo do dia: estoque baixo, produto parado, pedidos com problema (atraso, muita devolução, reclamação).</p>
+<p>3. Preço e promoção: sugere mudanças dentro dos limites que você define e mostra a prévia da margem antes de aplicar.</p>
+<p>4. Campanhas: prepara rascunhos de campanhas e anúncios, escolhe o público e divide a verba entre as campanhas.</p>
+<p>5. Números: explica por que um número mudou e qual parte puxou, tipo por que as vendas caíram na semana.</p>
+<p>Toda mudança do gerente fica parada até uma pessoa aprovar. E o vendedor não cobra cartão nem fecha pedido: ele só monta o carrinho, e quem finaliza é o seu site.</p>
+<h2>03 · O que você precisa ter</h2>
+<p>Antes de começar</p>
+<p>Claude Code instalado (o Claude que trabalha no seu computador), Git, Python 3.11 ou mais novo e Node.js 22.</p>
+<p>Uma chave da API do Claude, criada na Claude Platform (link no fim). O uso é cobrado à parte, por consumo: veja os valores na página de preços antes de testar.</p>
+<p>Não sabe se tem tudo? Peça ao Claude Code: &quot;confere se eu tenho Git, Python 3.11 ou mais novo e Node 22 e, se faltar algo, me diz como instalar no meu computador&quot;.</p>
+<h2>04 · Ver o time funcionando (loja de demonstração)</h2>
+<p>Uma loja fictícia no seu computador</p>
+<p>Rode as linhas abaixo no terminal, uma por vez. Na quarta linha, abra o arquivo .env que foi criado e cole a sua chave depois de ANTHROPIC_API_KEY=.</p>
+<div class="lbl2">Terminal</div>
+<div class="code">git clone https://github.com/anthropics/commerce-agents.git &amp;&amp; cd commerce-agents
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+(cd examples &amp;&amp; npm ci)
+python scripts/run_demo.py retail</div>
+<p>A loja abre em localhost:3000. Converse com o vendedor no chat (ele fala inglês nos exemplos, mas entende português). Pra ver o painel do gerente, rode python scripts/run_demo.py retail --merchant e abra localhost:3100. Pergunte, por exemplo: &quot;What needs my attention this morning?&quot;.</p>
+<p>Se der erro em alguma linha, cole a mensagem no Claude Code e peça pra ele resolver.</p>
+<h2>05 · Montar o time pra sua loja</h2>
+<p>O assistente do projeto dentro do Claude Code</p>
+<p>O projeto vem com um assistente pro Claude Code, o commerce-builder. Ele pergunta como a sua loja funciona (onde ficam os produtos, os pedidos, o estoque), mostra o plano e monta o projeto. Com o repositório já clonado (passo anterior), rode no terminal:</p>
+<div class="lbl2">Terminal</div>
+<div class="code">claude plugin marketplace add anthropics/commerce-agents
+claude plugin install commerce-builder@claude-commerce-agents
+claude</div>
+<p>Dentro do Claude Code, digite o comando e diga o que você quer, em português mesmo:</p>
+<p>/scaffold-commerce-agent um vendedor e um gerente pra minha loja online</p>
+<p>Responda as perguntas sobre os seus sistemas e confira o plano antes de deixar ele construir. Depois, /add-commerce-flow acrescenta uma função de cada vez.</p>
+<p>Os cuidados antes de ligar na loja de verdade
+Deixe a aprovação ligada</p>
+<p>Por padrão, nenhuma mudança do gerente vai pro ar sem uma pessoa aprovar. Não desligue isso: é o que impede um preço errado de entrar na loja.</p>
+<p>Pagamento fica com o seu site</p>
+<p>O vendedor não cobra nem fecha pedido. Mantenha o pagamento no checkout que você já usa.</p>
+<p>Teste antes de abrir pro cliente</p>
+<p>Os exemplos não têm login nem senha. Antes de publicar, peça ao Claude Code pra revisar a segurança e teste com pedidos de mentira.</p>
+<p>Links
+commerce-agents
+O projeto no GitHub da Anthropic
+commerce-builder
+O assistente pro Claude Code
+Regras de segurança
+docs/safety.md do projeto
+Claude Platform
+Crie a sua chave da API
+Preços da API
+Quanto custa o uso do Claude
+Claude Code
+Documentação oficial
+Reel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelo gerente, não pelo vendedor. Ele trabalha só pra você, nos bastidores, e toda mudança passa pela sua aprovação, então o risco é zero. Peça o resumo do dia toda manhã por uma semana. Quando confiar no que ele mostra, aí sim coloque o vendedor pra falar com o seu cliente.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g81/guia.pdf">https://guias.avoraai.io/g81/guia.pdf</a></td><td>Caminho padrão /g81/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g81</td><td><a href="https://guias.avoraai.io/g81/obrigado">https://guias.avoraai.io/g81/obrigado</a></td></tr><tr><td>commerce-agents O projeto no GitHub da Anthropic</td><td><a href="https://github.com/anthropics/commerce-agents">https://github.com/anthropics/commerce-agents</a></td></tr><tr><td>commerce-builder O assistente pro Claude Code</td><td><a href="https://github.com/anthropics/commerce-agents/tree/main/plugins/commerce-builder">https://github.com/anthropics/commerce-agents/tree/main/plugins/commerce-builder</a></td></tr><tr><td>Regras de segurança docs/safety.md do projeto</td><td><a href="https://github.com/anthropics/commerce-agents/blob/main/docs/safety.md">https://github.com/anthropics/commerce-agents/blob/main/docs/safety.md</a></td></tr><tr><td>Claude Platform Crie a sua chave da API</td><td><a href="https://platform.claude.com">https://platform.claude.com</a></td></tr><tr><td>Preços da API Quanto custa o uso do Claude</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/DfS0SWYgJTQ/">instagram.com/reel/DfS0SWYgJTQ</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: time-agentes-loja-online.</footer></div></body></html>

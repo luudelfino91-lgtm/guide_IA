@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g72 · Tutorial n8n do zero: seu primeiro agente de IA — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Tutorial n8n do zero: seu primeiro agente de IA</h1><p class="lead">Guia g72 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Tutorial n8n do zero: seu primeiro agente de IA</p>
+<p>O n8n é uma ferramenta de automação em que você monta o fluxo arrastando blocos e preenchendo campos, sem programar. Cada bloco faz uma coisa: um dispara no horário, outro lê um site, outro escreve no Notion. Ligando um no outro, a tarefa passa a rodar sozinha.</p>
+<p>Neste tutorial você monta o fluxo do carrossel: todo dia de manhã, um agente de IA com o Claude lê as notícias de tecnologia, confere os resumos que já fez e salva no Notion um resumo novo. É simples o bastante pra ser o primeiro e mostra todas as peças que você vai usar nos próximos.</p>
+<p>As peças: o gatilho (Schedule Trigger, o despertador), o agente (AI Agent, que decide o que fazer), o cérebro do agente (Anthropic Chat Model, o Claude), as ferramentas que o agente pode usar (RSS Read pra ler as notícias e o Notion pra ver os resumos antigos) e a ação final (criar a página no Notion). Os nomes dos blocos ficam em inglês, como aparecem no n8n.</p>
+<p>O passo a passo</p>
+<h2>01 · 1. Escolha onde rodar o n8n</h2>
+<p>Na nuvem do n8n ou no seu próprio servidor</p>
+<p>Na nuvem do n8n (mais fácil): crie a conta em n8n.io. Tem teste grátis, sem cartão. Depois, os planos começam em 20 € por mês no plano anual (Starter, conferido em n8n.io/pricing em 02/11/2026). Pule pro passo 2.</p>
+<p>No seu computador ou num servidor (grátis): a versão Community do n8n é gratuita pra instalar por conta própria (o tal do self-host). Instale o Docker, um programa que roda o n8n num pacote fechado, e rode no terminal o comando abaixo. Ele cria uma pasta n8n, baixa tudo e liga o n8n. Depois é só abrir http://localhost:5678 no navegador e criar o seu usuário.</p>
+<p>Atenção: no seu computador, o fluxo só roda enquanto ele está ligado. Pra rodar todo dia sem depender disso, use a nuvem do n8n ou um servidor alugado (VPS) que fique ligado 24 h; muitas hospedagens já oferecem o n8n instalado.</p>
+<div class="lbl2">Instala o n8n com um comando (precisa do Docker)</div>
+<div class="code">curl -fsSL https://get.n8n.io | sh
+02
+2. Prepare o Notion</div>
+<p>Onde os resumos vão ficar salvos</p>
+<p>Passo 1. No Notion, crie uma página com um banco de dados (tabela) chamado Resumo diário. A coluna de título padrão já basta.</p>
+<p>Passo 2. Abra notion.com/my-integrations, clique em + New integration, dê o nome n8n e crie. Na aba Capabilities, marque Read content, Update content e Insert content e salve. Na aba Secrets, copie a chave (Internal Integration Secret).</p>
+<p>Passo 3. Volte na página do banco de dados, clique nos três pontinhos no canto de cima, vá em Connections › Connect to e escolha a integração n8n. Sem isso, o n8n não enxerga a página e dá erro.</p>
+<h2>03 · 3. Pegue a chave do Claude</h2>
+<p>É ela que liga o Claude no n8n</p>
+<p>Entre em platform.claude.com, vá em Settings › API Keys, clique em Create Key, dê o nome n8n e copie a chave. Guarde com cuidado: quem tem a chave usa a sua conta.</p>
+<p>Importante: o uso do Claude por chave (a API) é pago por uso e cobrado à parte da assinatura do app do Claude. Um resumo por dia gasta pouco, e na própria plataforma dá pra acompanhar o consumo e pôr limite de gasto.</p>
+<h2>04 · 4. Crie o fluxo e o gatilho</h2>
+<p>O despertador que liga tudo todo dia</p>
+<p>Passo 1. No n8n, crie um fluxo novo (workflow) e dê o nome Resumo diário. Ele salva sozinho enquanto você edita.</p>
+<p>Passo 2. Clique no +, procure Schedule e escolha Schedule Trigger (On a Schedule). Em Trigger Interval, escolha Days; em Days Between Triggers, 1; em Trigger at Hour, 8am.</p>
+<p>Passo 3. Confira o fuso horário nas configurações do fluxo (Settings, no menu de três pontinhos do fluxo), pra 8h ser 8h de Brasília.</p>
+<h2>05 · 5. Adicione o agente de IA</h2>
+<p>O bloco que pensa e decide</p>
+<p>Passo 1. Clique no + depois do gatilho, abra a categoria AI e escolha AI Agent.</p>
+<p>Passo 2. Em Source for Prompt (User Message), escolha Define below e cole no campo Prompt (User Message) o pedido abaixo.</p>
+<p>Passo 3. Em Options, abra System Message (se não aparecer, clique em Add Option) e cole as instruções do passo 6.</p>
+<p>O limite de 2.000 caracteres do pedido não é à toa: é o tamanho máximo de um bloco de texto que o Notion aceita de uma vez.</p>
+<div class="lbl2">Prompt (User Message): o pedido do resumo</div>
+<div class="code">Leia as notícias de hoje nas duas fontes (g1 Tecnologia e Tecnoblog). Antes, consulte os últimos resumos no Notion pra não repetir notícia que já saiu.</div>
+<p>Monte o resumo do dia em até 2000 caracteres, em texto simples, sem negrito, sem títulos e sem listas com símbolos. Escolha no máximo 6 notícias, as mais úteis pra quem trabalha com tecnologia e IA. Pra cada uma, escreva uma frase sobre o que aconteceu e uma sobre por que isso importa.</p>
+<p>No fim, coloque o link de cada notícia escolhida, um por linha.</p>
+<h2>06 · 6. As instruções do agente</h2>
+<p>Cole em Options › System Message</p>
+<p>Troque o que está entre [colchetes]. Essas instruções valem pra toda vez que o agente rodar: é aqui que você define o jeito dele.</p>
+<div class="lbl2">System Message</div>
+<div class="code">Você prepara um resumo diário de notícias de tecnologia pra [SEU NOME], que trabalha com [SUA ÁREA].</div>
+<p>Use as ferramentas pra ler os dois feeds de notícias e os resumos anteriores no Notion. Nunca invente notícia, número ou link: use só o que veio das ferramentas. Se uma fonte não responder, siga com a outra e avise isso na última linha do resumo.</p>
+<p>Escreva em português do Brasil, com tom direto, como quem explica pra um amigo que não é da área.</p>
+<h2>07 · 7. Ligue o Claude como cérebro</h2>
+<p>A entrada Chat Model do agente</p>
+<p>Passo 1. Embaixo do AI Agent, clique no + de Chat Model e escolha Anthropic Chat Model.</p>
+<p>Passo 2. Em Credential, crie uma nova e cole a chave do passo 3 no campo API Key.</p>
+<p>Passo 3. Escolha o modelo na lista. Os modelos Haiku são os mais baratos e dão conta de resumo; os Sonnet escrevem melhor e custam mais. Os preços ficam na página de modelos do Claude (links no fim).</p>
+<h2>08 · 8. Dê as ferramentas pro agente</h2>
+<p>O que ele pode consultar: as notícias e os resumos antigos</p>
+<p>Passo 1. No + de Tool do agente, procure RSS Read e cole o primeiro endereço abaixo no campo URL. Renomeie o bloco pra g1 Tecnologia (o nome ajuda o agente a saber o que cada ferramenta faz).</p>
+<p>Passo 2. Adicione outro RSS Read com o segundo endereço e o nome Tecnoblog. RSS é a lista de notícias que o site publica pra programas lerem; dá pra trocar por qualquer site que tenha uma.</p>
+<p>Passo 3. Adicione mais uma ferramenta: Notion, na ação Get many database pages. Crie a credencial colando a chave do passo 2 em Internal Integration Secret, escolha o banco Resumo diário e ponha um limite pequeno (por exemplo, 5). É assim que o agente vê os últimos resumos.</p>
+<div class="lbl2">Endereços das notícias (um em cada RSS Read)</div>
+<div class="code">https://g1.globo.com/rss/g1/tecnologia/
+https://tecnoblog.net/feed/
+09
+9. Salve o resumo no Notion</div>
+<p>A ação final: criar a página do dia</p>
+<p>Passo 1. Clique no + à direita do AI Agent, procure Notion e escolha Create a database page. Use a mesma credencial e escolha o banco Resumo diário.</p>
+<p>Passo 2. Em Title, troque pra modo Expression e cole a primeira fórmula abaixo: o título sai com a data do dia.</p>
+<p>Passo 3. Em Blocks, adicione um bloco de texto (paragraph) e, no texto, cole a segunda fórmula. output é onde o AI Agent entrega a resposta dele.</p>
+<div class="lbl2">Fórmulas do título e do texto (modo Expression)</div>
+<div class="code">Resumo de {{ $now.toFormat(&#x27;dd/MM/yyyy&#x27;) }}</div>
+<p>{{ $json.output }}</p>
+<h2>10 · 10. Teste e deixe rodando</h2>
+<p>Execute uma vez, confira e publique</p>
+<p>Passo 1. Clique em Execute workflow, embaixo do fluxo. Cada bloco fica verde quando dá certo; clique em qualquer um pra ver o que entrou e o que saiu. Se algum ficar vermelho, a mensagem de erro aparece ali (copie e cole no Claude pra ele te explicar).</p>
+<p>Passo 2. Abra o Notion e confira a página nova. Não gostou do texto? Ajuste o prompt e rode de novo.</p>
+<p>Passo 3. Quando estiver bom, clique em Publish, no alto da tela. Só depois de publicado o gatilho passa a rodar sozinho todo dia no horário. Na aba Executions você vê cada vez que ele rodou.</p>
+<p>Bônus: próximos passos com o mesmo fluxo
+Troque as fontes</p>
+<p>Ponha o RSS do blog, portal ou concorrente que você acompanha. Cada fonte é só mais um RSS Read ligado no Tool do agente.</p>
+<p>Mude o destino</p>
+<p>No lugar do Notion, troque a ação final por um bloco do Gmail ou do Telegram pra receber o resumo no celular.</p>
+<p>Dê memória quando for chat</p>
+<p>A entrada Memory do agente serve pra conversa (lembrar o que já foi dito no chat). Num resumo agendado ela não faz falta; quem faz esse papel aqui é o Notion.</p>
+<p>Controle o gasto</p>
+<p>Rode uma vez por dia, use um modelo Haiku no que é simples e ponha limite de gasto na plataforma do Claude.</p>
+<p>Links
+Instalar o n8n com um comando
+Documentação do n8n
+Planos do n8n
+n8n
+AI Agent
+Documentação do n8n
+Anthropic Chat Model (o Claude no n8n)
+Documentação do n8n
+Credencial do Notion no n8n
+Documentação do n8n
+Salvar e publicar o fluxo
+Documentação do n8n
+Chave da API do Claude
+Claude Platform
+Modelos e preços da API do Claude
+Documentação do Claude
+Integrações do Notion
+Notion
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pelo fluxo dos sonhos. Monte esse resumo exatamente como está, veja ele rodar uma semana e só depois troque as peças. Quem entende gatilho, agente, ferramenta e ação já sabe montar quase qualquer automação no n8n: o resto é trocar os blocos.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g72/guia.pdf">https://guias.avoraai.io/g72/guia.pdf</a></td><td>Caminho padrão /g72/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g72</td><td><a href="https://guias.avoraai.io/g72/obrigado">https://guias.avoraai.io/g72/obrigado</a></td></tr><tr><td>Instalar o n8n com um comando Documentação do n8n</td><td><a href="https://docs.n8n.io/deploy/host-n8n/install-options/one-line-setup/">https://docs.n8n.io/deploy/host-n8n/install-options/one-line-setup/</a></td></tr><tr><td>Planos do n8n n8n</td><td><a href="https://n8n.io/pricing/">https://n8n.io/pricing/</a></td></tr><tr><td>AI Agent Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/</a></td></tr><tr><td>Anthropic Chat Model (o Claude no n8n) Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/">https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/</a></td></tr><tr><td>Credencial do Notion no n8n Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/credentials/notion/">https://docs.n8n.io/integrations/builtin/credentials/notion/</a></td></tr><tr><td>Salvar e publicar o fluxo Documentação do n8n</td><td><a href="https://docs.n8n.io/build/understand-workflows/save-and-publish-workflows/">https://docs.n8n.io/build/understand-workflows/save-and-publish-workflows/</a></td></tr><tr><td>Chave da API do Claude Claude Platform</td><td><a href="https://platform.claude.com/settings/keys">https://platform.claude.com/settings/keys</a></td></tr><tr><td>Modelos e preços da API do Claude Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/about-claude/models/overview">https://platform.claude.com/docs/en/about-claude/models/overview</a></td></tr><tr><td>Integrações do Notion Notion</td><td><a href="https://www.notion.com/my-integrations">https://www.notion.com/my-integrations</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfQzmm3DARv/">instagram.com/p/DfQzmm3DARv</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: tutorial-n8n-iniciantes.</footer></div></body></html>

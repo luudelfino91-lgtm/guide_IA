@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g57 · Vê como um app funciona por dentro com o Claude Code e o REA — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Vê como um app funciona por dentro com o Claude Code e o REA</h1><p class="lead">Guia g57 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Vê como um app funciona por dentro com o Claude Code e o REA</p>
+<p>Sabe quando você vê uma função num app e pensa &quot;queria isso no meu&quot;? O REA (Reverse Engineer Anything) é um repositório grátis, com licença MIT, que dá ao Claude Code ferramentas pra olhar um app por dentro sem o código-fonte, explicar como aquela função funciona, mostrar as provas e montar uma versão pro seu projeto.</p>
+<p>Tudo roda no seu computador. O REA não sobe o app pra lugar nenhum: quem recebe os resultados é o Claude, como em qualquer conversa.</p>
+<p>Antes de tudo, a regra: o próprio projeto diz que o REA é pra pesquisa, estudo, compatibilidade, preservação de software antigo e análise de software seu ou que você tem permissão de examinar. Entender como uma função funciona e fazer a sua versão, sim. Copiar o código de um app dos outros, não.</p>
+<p>O passo a passo</p>
+<h2>01 · O que você precisa</h2>
+<p>Antes de instalar</p>
+<p>1. O Claude Code, que vem nos planos pagos do Claude (Pro, Max, Ultra, Team e Enterprise). Dá pra usar no terminal ou no app do Claude pro computador, na aba Code.</p>
+<p>2. O Node.js instalado (versão 22.23.4 ou mais nova da 22, 24.22.1 ou mais nova da 24, ou a 26.12.1 em diante). Se você não tem, o Prompt 1 pede pro Claude instalar.</p>
+<p>3. Uma pasta de trabalho, por exemplo estudo-rea, aberta no Claude Code.</p>
+<p>4. Pra apps de computador mais pesados, o REA usa um programa de análise que você já tenha, como o Ghidra (grátis). Pra app Android, o JADX e o Java (JDK). Pra sites, um navegador da família Chrome. Pra apps feitos em JavaScript, como o Notion, não precisa de nada extra.</p>
+<h2>02 · Instala o REA</h2>
+<p>Prompt 1 de 10</p>
+<p>O comando oficial é npx rea-agents setup. Ele pergunta em quais agentes instalar, mostra o que vai mudar e pede a sua aprovação. Escolha o Claude Code. Depois, feche e abra o Claude Code de novo.</p>
+<p>Se preferir que o Claude faça por você, cole o prompt abaixo. Pegue o REA só do repositório oficial morluto/rea, do site rea.tools ou do pacote rea-agents: o projeto avisa que existem cópias com nome parecido.</p>
+<div class="lbl2">Prompt 1: instalar o REA</div>
+<div class="code">Quero instalar o REA (github.com/morluto/rea) pra usar com você.</div>
+<p>1. Confere se eu tenho o Node.js na versão que o REA pede (22.23.4+, 24.22.1+ ou 26.12.1+). Se não tiver, me explica o jeito mais simples de instalar no meu sistema.
+2. Me passa o comando oficial npx rea-agents setup pra eu rodar no terminal, já que ele pede escolhas e aprovação. Me diz o que escolher: só o Claude Code.
+3. Me lembra de fechar e abrir o Claude Code de novo no fim.</p>
+<p>Antes de cada passo, me explica em uma frase o que vai acontecer.</p>
+<h2>03 · Confere se ligou</h2>
+<p>Prompt 2 de 10</p>
+<p>Com o Claude Code aberto de novo, rode claude mcp list no terminal: o rea tem que aparecer na lista. Ou pergunte direto pro Claude com o prompt abaixo.</p>
+<p>Pra atualizar depois, o comando é npx rea-agents@latest setup. O projeto muda rápido e as versões novas trazem correções.</p>
+<div class="lbl2">Prompt 2: conferir a instalação</div>
+<div class="code">Confere se o REA está ligado nesta sessão: me diz se você enxerga as ferramentas dele e quais tipos de app eu consigo analisar com o que já tenho instalado no meu computador. Se faltar algum programa pro tipo de app que eu quero (computador, Android ou site), me diz qual e como instalar.
+04
+Dá a primeira olhada num app</div>
+<p>Prompt 3 de 10</p>
+<p>Comece com um app de código aberto ou um app seu: assim você aprende sem dor de cabeça. Ponha o caminho da pasta do app ou do arquivo no lugar de &lt;caminho&gt;.</p>
+<div class="lbl2">Prompt 3: visão geral</div>
+<div class="code">Usa o REA pra olhar o app em &lt;caminho&gt;. Ele é meu (ou é de código aberto). Me explica em português simples:</div>
+<p>- de que é feito (tipo de app e as partes principais);
+- como as partes conversam entre si;
+- quais funções parecem mais interessantes pra eu estudar.</p>
+<p>Pra cada conclusão, mostra a prova que o REA achou e diz o que você não tem certeza.</p>
+<h2>05 · Entende uma função</h2>
+<p>Prompt 4 de 10</p>
+<p>É o prompt de exemplo do próprio README, em português. Troque o app e a função pelos seus.</p>
+<div class="lbl2">Prompt 4: como essa função funciona</div>
+<div class="code">Entende como funciona a busca no app Notas, me mostra as provas e faz uma função parecida no meu projeto.</div>
+<p>Explica primeiro em linguagem simples, como se eu não fosse programador. Depois mostra os trechos que o REA achou, cada um com o que ele faz.</p>
+<h2>06 · Segue um botão até o fim</h2>
+<p>Prompt 5 de 10</p>
+<p>Foi assim no caso do Notion: o REA seguiu o botão de copiar até a área de transferência. No guia oficial, o botão de exportar de um app de notas é seguido até o arquivo CSV.</p>
+<div class="lbl2">Prompt 5: do botão ao resultado</div>
+<div class="code">Usa o REA pra seguir o que acontece quando eu clico em &lt;nome do botão&gt; no app em &lt;caminho&gt;. Quero o caminho completo, do clique até o resultado final (arquivo salvo, mensagem enviada, dado copiado).</div>
+<p>Me mostra cada etapa em uma lista: onde está, o que recebe e o que passa pra próxima.</p>
+<h2>07 · App Android</h2>
+<p>Prompt 6 de 10</p>
+<p>Precisa do JADX e do Java (JDK) instalados. No caso oficial do autenticador Aegis, um app de código aberto, o REA achou como nasce o código de 6 dígitos que muda a cada 30 segundos.</p>
+<div class="lbl2">Prompt 6: dentro de um APK</div>
+<div class="code">Usa o REA pra olhar o arquivo &lt;app.apk&gt;. É um app de código aberto (ou meu). Acha como ele faz &lt;a função&gt; e me explica a regra por trás, passo a passo. Se eu tiver que instalar algo pra isso funcionar (JADX, Java), me diz antes.
+08
+Um site</div>
+<p>Prompt 7 de 10</p>
+<p>Pra sites, o REA abre a página num navegador da família Chrome, observa o que acontece quando você clica e acha o código responsável. Use num site seu ou num exemplo de estudo.</p>
+<div class="lbl2">Prompt 7: o que acontece no clique</div>
+<div class="code">Usa o REA pra abrir &lt;endereço do meu site&gt; e observar o que acontece quando eu clico em &lt;botão&gt;. Me diz quais pedidos a página faz, o que volta de resposta e qual trecho de código transforma isso no resultado que eu vejo na tela.
+09
+Refaz a regra numa demo</div>
+<p>Prompt 8 de 10</p>
+<p>Entendeu a função? Agora o Claude faz uma versão sua, do zero, numa página simples pra você testar.</p>
+<div class="lbl2">Prompt 8: a sua versão</div>
+<div class="code">Com o que o REA achou, escreve do zero uma versão minha dessa função, numa página HTML simples que eu abro no navegador. Põe controles pra eu mudar as entradas e ver o resultado mudar.</div>
+<p>Não copia código do app original: usa só a regra que a gente entendeu.</p>
+<h2>10 · Confere se faz o mesmo</h2>
+<p>Prompt 9 de 10</p>
+<p>Nos casos oficiais, a versão refeita é sempre conferida com o original. É o que separa &quot;parece&quot; de &quot;funciona igual&quot;.</p>
+<div class="lbl2">Prompt 9: comparar com o original</div>
+<div class="code">Monta uma conferência entre a minha versão e o app original: escolhe 10 entradas diferentes, inclusive casos estranhos (vazio, número muito grande, caractere especial), roda nos dois e me mostra uma tabela com o resultado de cada um. Se algum não bater, investiga com o REA por quê e corrige a minha versão.
+11
+Leva pro seu projeto</div>
+<p>Prompt 10 de 10</p>
+<p>Por último, o Claude encaixa a função no seu projeto e deixa um registro do que foi feito, com as provas e os limites.</p>
+<div class="lbl2">Prompt 10: integrar e documentar</div>
+<div class="code">Agora encaixa a minha versão dessa função no meu projeto, na pasta &lt;pasta do projeto&gt;, seguindo o estilo do código que já está lá.</div>
+<p>No fim, cria um arquivo ESTUDO.md com: o que eu queria entender, o que o REA mostrou (com as provas), como a minha versão funciona, como eu confiro que ela está certa e o que ficou sem certeza.</p>
+<h2>12 · O que pode e o que não pode</h2>
+<p>Pra usar do jeito certo</p>
+<p>Pode: estudar software seu, apps de código aberto, desafios feitos pra isso (CTF) e programas que você tem permissão de analisar. Entender uma ideia e escrever a sua versão do zero.</p>
+<p>Não pode: copiar o código de um app dos outros, burlar licença ou proteção, usar programa pirata ou chave roubada. O REA não dá licença de nenhuma ferramenta paga (IDA, Hopper, JEB): você precisa ter a sua.</p>
+<p>Na dúvida, leia os termos de uso do app e o aviso do projeto (DISCLAIMER.md, nos links abaixo).</p>
+<p>Bônus: os casos oficiais pra estudar
+Notion por dentro</p>
+<p>Como o app copia texto e HTML: do botão, pela ponte (preload) e pelo recado (IPC), até a área de transferência.</p>
+<p>O código do autenticador</p>
+<p>No app Android Aegis, de código aberto: de onde vem o código de 6 dígitos que muda a cada 30 segundos, refeito numa demo com relógio ajustável.</p>
+<p>DX-Ball, refeito</p>
+<p>Um jogo de Windows de 1996 sendo refeito em código legível, função por função, conferido com o original.</p>
+<p>O anel de tiros</p>
+<p>A conta que mira um anel de 16 tiros num jogo japonês de PC-98, ligada ao código refeito, com 2.139 bytes conferidos.</p>
+<p>O desafio da senha</p>
+<p>Um desafio de segurança (DownUnderCTF 2023) em que o REA acha as regras, o agente resolve as contas e o programa responde Correct!</p>
+<p>Links oficiais
+REA no GitHub
+GitHub · morluto/rea
+Site do REA (tem versão em português)
+rea.tools
+Como começar
+rea.tools
+Casos oficiais
+rea.tools
+Guias passo a passo
+rea.tools
+Aviso de uso responsável
+GitHub · morluto/rea
+MCP no Claude Code
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Começa por um app de código aberto que você já usa. Como o código dele é público, você confere se o Claude entendeu certo comparando a explicação com o código de verdade. Quando bater, você já sabe o quanto pode confiar nele nos seus próprios apps.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g57/guia.pdf">https://guias.avoraai.io/g57/guia.pdf</a></td><td>Caminho padrão /g57/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g57</td><td><a href="https://guias.avoraai.io/g57/obrigado">https://guias.avoraai.io/g57/obrigado</a></td></tr><tr><td>REA no GitHub GitHub · morluto/rea</td><td><a href="https://github.com/morluto/rea">https://github.com/morluto/rea</a></td></tr><tr><td>Site do REA (tem versão em português) rea.tools</td><td><a href="https://rea.tools/pt-BR/">https://rea.tools/pt-BR/</a></td></tr><tr><td>Como começar rea.tools</td><td><a href="https://rea.tools/get-started/">https://rea.tools/get-started/</a></td></tr><tr><td>Casos oficiais rea.tools</td><td><a href="https://rea.tools/showcase/">https://rea.tools/showcase/</a></td></tr><tr><td>Guias passo a passo rea.tools</td><td><a href="https://rea.tools/guides/">https://rea.tools/guides/</a></td></tr><tr><td>Aviso de uso responsável GitHub · morluto/rea</td><td><a href="https://github.com/morluto/rea/blob/main/DISCLAIMER.md">https://github.com/morluto/rea/blob/main/DISCLAIMER.md</a></td></tr><tr><td>MCP no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfP_2UhDFer/">instagram.com/p/DfP_2UhDFer</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: rea-repo-apps-open-source.</footer></div></body></html>

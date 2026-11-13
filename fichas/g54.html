@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g54 · A recepcionista de consultório com o Claude: os 6 prompts — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>A recepcionista de consultório com o Claude: os 6 prompts</h1><p class="lead">Guia g54 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>A recepcionista de consultório com o Claude: os 6 prompts</p>
+<p>A recepcionista tem duas partes. A Retell (retellai.com) é a plataforma de voz: atende a linha, ouve, fala e transfere a ligação. O Claude entra duas vezes: é o cérebro do agente durante a ligação (na Retell, escolha o modelo Claude 5 Sonnet) e é quem monta as peças com você, a partir dos prompts abaixo.</p>
+<p>Cole os prompts em ordem, um por vez, numa conversa com o Claude (o Claude Code é o melhor lugar, porque ele cria e roda os arquivos do servidor). Troque o que está entre [colchetes] pelos dados do consultório e só passe pro próximo quando o anterior estiver testado.</p>
+<p>Número de telefone: a Retell só vende número dos EUA e do Canadá. Pra usar um número brasileiro, traga o seu por SIP (a Retell tem o passo a passo com Twilio, Telnyx e Vonage) e confira com a operadora. Na Retell, ponha o idioma do agente em português do Brasil (pt-BR).</p>
+<p>Os 6 prompts, em ordem</p>
+<h2>01 · 1. O roteiro</h2>
+<p>O que ela fala, o que pode e o que não pode</p>
+<p>O primeiro prompt não liga nada: só escreve o roteiro. Leia as 5 ligações de exemplo, corrija o que soar estranho e só então diga OK.</p>
+<p>Depois, na Retell, crie o agente, escolha o Claude 5 Sonnet como modelo e cole o roteiro aprovado no prompt do agente.</p>
+<div class="lbl2">Prompt 01 · O roteiro</div>
+<div class="code">Você vai montar a recepcionista por telefone do [CONSULTÓRIO], em [CIDADE]: [ESPECIALIDADES], com [PROFISSIONAIS], [HORÁRIO]. Primeiro, só o roteiro, pra um agente de voz da Retell rodando no Claude. Ela cumprimenta assim: “[CONSULTÓRIO], aqui é a [NOME], assistente virtual. Esta ligação é gravada. Como posso ajudar?”. Trata por você, frases curtas, uma pergunta por vez. Pode: passar endereço e horários, dizer os convênios aceitos ([LISTA]) e o valor da consulta particular, e marcar, remarcar ou cancelar consultas. Não pode: dar diagnóstico, indicar remédio nem ler exame; se pedirem, oferece passar pra secretária. Me mostra o roteiro com 5 ligações de exemplo e espera o meu OK.
+02
+2. A agenda</div>
+<p>Horários de verdade, não promessa</p>
+<p>Aqui o Claude monta um servidor pequeno que conversa com a agenda do consultório. Na Retell, cada função vira uma custom function: o agente chama no meio da ligação, o servidor responde com os horários livres ou confirma a marcação.</p>
+<p>A assinatura X-Retell-Signature prova que o pedido veio mesmo da Retell. Sem ela, qualquer um poderia marcar consulta no seu servidor.</p>
+<div class="lbl2">Prompt 02 · A agenda</div>
+<div class="code">Liga o agente ao [GOOGLE AGENDA / SISTEMA DE AGENDAMENTO]. Monta um servidor pequeno com três funções que o agente chama no meio da ligação (custom functions da Retell): ver_horarios(profissional, tipo, dia), marcar(nome, telefone, convênio ou particular, profissional, horário) e remarcar_ou_cancelar(telefone, consulta). Cada tipo de consulta tem a sua duração ([PRIMEIRA VEZ 40 MIN / RETORNO 20 MIN]). Oferece dois horários por vez, nunca a agenda inteira. Antes de marcar, repete dia, hora e profissional e pede pra pessoa confirmar. Confere a assinatura X-Retell-Signature em cada chamada. Se a agenda não responder em [5] segundos, o agente anota os dados e avisa que o consultório liga pra confirmar.
+03
+3. A transferência</div>
+<p>Quando ela passa pra uma pessoa</p>
+<p>A Retell tem a ferramenta Transfer Call. No modo assistido (warm transfer), o agente fica na linha, resume o caso pra secretária e só então junta as duas pontas.</p>
+<p>As 20 ligações de teste que o prompt pede são o seu teste de segurança: rode todas antes de ligar o número de verdade.</p>
+<div class="lbl2">Prompt 03 · A transferência</div>
+<div class="code">Adiciona a passagem pra uma pessoa com a transferência de chamada da Retell, no modo assistido (warm transfer): antes de passar, o agente resume o caso pra [SECRETÁRIA] numa frase. Passa sempre se: a pessoa diz que é urgente ou descreve [DOR FORTE / SANGRAMENTO / FEBRE ALTA]; reclama ou se irrita; pede pra falar com uma pessoa; ou o agente não entendeu duas vezes seguidas. Se ninguém atender em [30] segundos ou for fora do horário: na urgência, orienta ligar pro [SAMU 192 / PRONTO-SOCORRO]; no resto, anota nome e motivo e promete o retorno [NO PRÓXIMO DIA ÚTIL ATÉ AS 9H]. Escreve 10 ligações de teste que têm que ser transferidas e 10 que não.
+04
+4. O WhatsApp</div>
+<p>Desligou, e chega a confirmação</p>
+<p>Quando a ligação termina, a Retell avisa o seu servidor (o aviso se chama call_ended). O servidor manda a confirmação pelo WhatsApp com dois botões.</p>
+<p>Como foi o consultório que escreveu primeiro, o WhatsApp exige um modelo de mensagem aprovado pela Meta. O prompt já pede o texto do modelo pra você enviar pra aprovação.</p>
+<div class="lbl2">Prompt 04 · O WhatsApp</div>
+<div class="code">Quando uma ligação termina com consulta marcada ou remarcada, manda a confirmação pelo WhatsApp ([WHATSAPP CLOUD API / SEU PROVEDOR]): profissional, dia, hora, endereço e o que levar ([PEDIDO MÉDICO / CARTEIRINHA]), com dois botões: “Confirmo” e “Preciso remarcar”. Dispara pelo webhook call_ended da Retell. Como o paciente não escreveu antes, a mensagem vai como modelo aprovado: me escreve o modelo pra pedir a aprovação na Meta e o código que manda. Nada de motivo da consulta nem de sintoma na mensagem. Se a pessoa tocar em “Preciso remarcar”, avisa a secretária.
+05
+5. O registro das ligações</div>
+<p>Cada ligação vira uma linha</p>
+<p>Depois de cada ligação, a Retell analisa a conversa e preenche os campos que você definir (o recurso se chama Post Call Extraction). O aviso call_analyzed traz esses campos pro seu servidor, que salva uma linha na planilha.</p>
+<p>A última frase do prompt liga a retenção de dados da Retell: gravação e transcrição somem sozinhas depois do prazo que você escolher.</p>
+<div class="lbl2">Prompt 05 · O registro das ligações</div>
+<div class="code">Quando chegar o webhook call_analyzed da Retell, salva uma linha por ligação na [PLANILHA DO GOOGLE / SISTEMA DO CONSULTÓRIO]: data, hora, duração, motivo numa categoria só ([MARCAR / REMARCAR / CANCELAR / DÚVIDA / URGÊNCIA / OUTRO]), resultado (marcou, transferiu, anotou retorno, desligou) e se precisa de retorno, com nome e telefone. Cria esses campos na análise pós-ligação da Retell (Post Call Extraction) pra ela preencher sozinha. Não salva sintoma, diagnóstico nem detalhe de saúde: só a categoria. Me mostra como configurar a Retell pra apagar gravação e transcrição depois de [30] dias.
+06
+6. O resumo do dia</div>
+<p>Dez linhas, com números, pro dono</p>
+<p>Uma tarefa agendada lê o registro do dia e manda o resumo. O dono do consultório não precisa abrir planilha nenhuma.</p>
+<div class="lbl2">Prompt 06 · O resumo do dia</div>
+<div class="code">Todo dia às [20H], lê o registro do dia e manda pro [DONO] no [WHATSAPP / E-MAIL] um resumo de no máximo 10 linhas: total de ligações; quantas marcaram, remarcaram e cancelaram; quantas foram transferidas; quantas ficaram esperando retorno, com nome e horário pra ligar; o horário com mais ligações; e qualquer coisa fora do normal. Só números e nomes, nada de detalhe de saúde. Se a agenda ou o WhatsApp deram erro no dia, isso vem na primeira linha.
+07
+Extra · Quanto custa por minuto</div>
+<p>Preços oficiais da Retell, conferidos em 02/11/2026</p>
+<p>A Retell cobra por minuto de ligação, de US$ 0,07 a US$ 0,31, conforme o modelo e a voz. Com o Claude 5 Sonnet e uma voz da própria Retell, a conta fica assim: US$ 0,055 (infraestrutura de voz) + US$ 0,015 (voz) + US$ 0,064 (Claude 5 Sonnet) = US$ 0,134 por minuto. Mil minutos no mês dão uns US$ 134.</p>
+<p>Fora disso: a linha brasileira, cobrada pela sua operadora, e as mensagens do WhatsApp, cobradas pela Meta. Quanto cobrar do consultório é decisão sua; ponha um teto de minutos no contrato.</p>
+<p>Bônus: três coisas que não se negociam
+É o que mais quebra</p>
+<p>Se a recepcionista cair numa segunda às 9h, o consultório fica sem atender. Venda com plantão (alguém que resolve na hora) e cobre por ele.</p>
+<p>50 ligações de teste antes</p>
+<p>Use os casos do prompt 03 e ligue você mesmo, em português, com sotaque e barulho de fundo, antes de ligar o número de verdade.</p>
+<p>Sempre tem uma pessoa</p>
+<p>Ela transfere, avisa que é assistente virtual e que grava, e nunca dá diagnóstico. É dado de saúde, protegido pela LGPD: guarde o mínimo e apague.</p>
+<p>Links
+Retell: comece aqui
+Documentação da Retell
+Preços da Retell
+Retell
+Custom functions (as funções da agenda)
+Documentação da Retell
+Transferência de chamada
+Documentação da Retell
+Webhooks (call_ended e call_analyzed)
+Documentação da Retell
+Análise pós-ligação (Post Call Extraction)
+Documentação da Retell
+Retenção de dados
+Documentação da Retell
+Número próprio por SIP
+Documentação da Retell
+Claude Code
+Documentação do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de vender pra um consultório, monte a recepcionista pra um negócio de mentira e ligue pra ela 20 vezes, tentando confundir. Cada vez que ela errar, volte no prompt da parte que falhou e corrija com o Claude. Quando ela acertar tudo, aí sim você tem algo pra mostrar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g54/guia.pdf">https://guias.avoraai.io/g54/guia.pdf</a></td><td>Caminho padrão /g54/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g54</td><td><a href="https://guias.avoraai.io/g54/obrigado">https://guias.avoraai.io/g54/obrigado</a></td></tr><tr><td>Retell: comece aqui Documentação da Retell</td><td><a href="https://docs.retellai.com/get-started/quick-start">https://docs.retellai.com/get-started/quick-start</a></td></tr><tr><td>Preços da Retell Retell</td><td><a href="https://www.retellai.com/pricing">https://www.retellai.com/pricing</a></td></tr><tr><td>Custom functions (as funções da agenda) Documentação da Retell</td><td><a href="https://docs.retellai.com/build/single-multi-prompt/custom-function">https://docs.retellai.com/build/single-multi-prompt/custom-function</a></td></tr><tr><td>Transferência de chamada Documentação da Retell</td><td><a href="https://docs.retellai.com/build/single-multi-prompt/transfer-call">https://docs.retellai.com/build/single-multi-prompt/transfer-call</a></td></tr><tr><td>Webhooks (call_ended e call_analyzed) Documentação da Retell</td><td><a href="https://docs.retellai.com/features/webhook-overview">https://docs.retellai.com/features/webhook-overview</a></td></tr><tr><td>Análise pós-ligação (Post Call Extraction) Documentação da Retell</td><td><a href="https://docs.retellai.com/features/post-call-analysis-overview">https://docs.retellai.com/features/post-call-analysis-overview</a></td></tr><tr><td>Retenção de dados Documentação da Retell</td><td><a href="https://docs.retellai.com/accounts/data-retention">https://docs.retellai.com/accounts/data-retention</a></td></tr><tr><td>Número próprio por SIP Documentação da Retell</td><td><a href="https://docs.retellai.com/deploy/custom-telephony">https://docs.retellai.com/deploy/custom-telephony</a></td></tr><tr><td>Claude Code Documentação do Claude</td><td><a href="https://code.claude.com/docs">https://code.claude.com/docs</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfP4BzvkRNk/">instagram.com/p/DfP4BzvkRNk</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: recepcionista-consultorio-claude.</footer></div></body></html>

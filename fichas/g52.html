@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g52 · Git e GitHub: o resumo completo pra começar — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Git e GitHub: o resumo completo pra começar</h1><p class="lead">Guia g52 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Git e GitHub: o resumo completo pra começar</p>
+<p>O Git é um programa que guarda o histórico de tudo que muda nos arquivos de um projeto. Pensa no histórico de versões do Google Docs, só que pra uma pasta inteira: dá pra ver quem mudou o quê, voltar pra uma versão anterior e várias pessoas trabalharem juntas sem apagar o trabalho uma da outra.</p>
+<p>O GitHub é um site que guarda esses projetos na nuvem. O Git funciona no seu computador, até sem internet; o GitHub é onde o projeto fica online, vira backup, portfólio e lugar de trabalho em equipe.</p>
+<p>Os comandos do Git são digitados no terminal (no Mac, o app Terminal; no Windows, o Git Bash, que vem junto com o Git). Todo comando segue o mesmo padrão: git &lt;comando&gt; [opções]. Vá na ordem dos passos abaixo e, se não quiser decorar nada, pule pro passo 8: o Claude Code faz por você.</p>
+<p>Do zero ao GitHub, passo a passo</p>
+<h2>01 · 1. Instalar e configurar</h2>
+<p>Uma vez só, no seu computador</p>
+<p>Instalar: baixe em git-scm.com/downloads e escolha o seu sistema (Windows, Mac ou Linux). Pra conferir, abra o terminal e digite git --version: se aparecer um número de versão, deu certo.</p>
+<p>Configurar: diga ao Git o seu nome e e-mail. Eles aparecem em cada commit que você fizer. Use o mesmo e-mail da sua conta do GitHub.</p>
+<div class="lbl2">Instalar e configurar</div>
+<div class="code"># confere se o Git está instalado
+git --version</div>
+<p># seu nome e e-mail (uma vez só)
+git config --global user.name &quot;Seu Nome&quot;
+git config --global user.email &quot;voce@email.com&quot;</p>
+<p># mostra a configuração
+git config --list</p>
+<h2>02 · 2. O primeiro repositório e o primeiro commit</h2>
+<p>Transformar uma pasta em projeto com histórico</p>
+<p>Repositório é a pasta do projeto mais o histórico dela. Abra o terminal dentro da pasta (ou entre nela com cd) e rode git init. Nasce uma pasta escondida, a .git, que guarda todo o histórico. Não apague essa pasta.</p>
+<p>O Git trabalha em três lugares: a pasta de trabalho (onde você edita), a área de preparo (onde você escolhe o que vai entrar na próxima foto) e o repositório (onde ficam as fotos salvas).</p>
+<p>Commit é essa foto: um retrato do projeto naquele momento, com uma mensagem dizendo o que mudou. O git add põe os arquivos na área de preparo, e o git commit tira a foto.</p>
+<p>O git status mostra em que pé está cada arquivo: novo (o Git ainda não acompanha), mudou (editado, mas ainda não preparado) ou preparado (pronto pro próximo commit). Rode sempre antes do commit.</p>
+<div class="lbl2">Primeiro commit</div>
+<div class="code"># dentro da pasta do projeto
+git init</div>
+<p># o que mudou?
+git status</p>
+<p># prepara um arquivo... ou tudo que mudou
+git add index.html
+git add .</p>
+<p># salva a &quot;foto&quot; com uma mensagem
+git commit -m &quot;Primeira versão&quot;</p>
+<p># histórico, um commit por linha
+git log --oneline</p>
+<p># o que mudou, linha a linha (antes do add)
+git diff</p>
+<h2>03 · 3. Branches e merge</h2>
+<p>Testar uma novidade sem mexer na versão principal</p>
+<p>Branch é uma linha paralela do projeto. A principal costuma se chamar main (em instalações antigas do Git, master). Você cria uma branch, testa à vontade e, se ficar bom, junta na principal com o merge.</p>
+<p>O git switch troca de branch. O git checkout &lt;nome&gt; faz a mesma coisa: é o jeito antigo, que você vai ver em tutoriais.</p>
+<p>Conflito: acontece quando as duas branches mudaram a mesma linha. O Git para e marca o trecho no arquivo entre &lt;&lt;&lt;&lt;&lt;&lt;&lt;, ======= e &gt;&gt;&gt;&gt;&gt;&gt;&gt;. Abra o arquivo, deixe só o que deve ficar (apagando as marcas), depois rode git add &lt;arquivo&gt; e git commit.</p>
+<div class="lbl2">Branch e merge</div>
+<div class="code"># lista as branches
+git branch</div>
+<p># cria a branch nova-tela e já troca pra ela
+git switch -c nova-tela</p>
+<p># ... edita, git add, git commit ...</p>
+<p># volta pra principal e junta a nova-tela
+git switch main
+git merge nova-tela</p>
+<p># apaga a branch que já foi juntada
+git branch -d nova-tela</p>
+<h2>04 · 4. Mandar o projeto pro GitHub</h2>
+<p>Conta, repositório e o primeiro push</p>
+<p>Conta: entre em github.com, clique em Sign up e confirme o seu e-mail.</p>
+<p>Repositório: clique no + lá em cima › New repository. Dê um nome e uma descrição, escolha Público ou Privado e clique em Create repository. Se o projeto já existe no seu computador, não marque a opção de criar README (ela cria um commit lá que o seu projeto não tem).</p>
+<p>Ligar e enviar: o GitHub mostra o link do repositório. No terminal, dentro da pasta, ligue a pasta a ele (o nome padrão do remoto é origin) e faça o primeiro push.</p>
+<p>Login: na primeira vez, o Git pede pra você entrar no GitHub. A senha da conta não funciona no terminal. O jeito mais fácil é o login pelo navegador: o Git do Windows já traz o Git Credential Manager; no Mac e no Linux, instale o GitHub CLI e rode gh auth login.</p>
+<div class="lbl2">Primeiro push</div>
+<div class="code"># liga a pasta ao repositório do GitHub (troque pelo seu link)
+git remote add origin https://github.com/voce/projeto.git</div>
+<p># confere
+git remote -v</p>
+<p># garante que a branch principal se chama main
+git branch -M main</p>
+<p># envia e deixa o caminho salvo (só na 1ª vez)
+git push -u origin main</p>
+<p># daqui pra frente, só:
+git push</p>
+<h2>05 · 5. Trabalhar em equipe</h2>
+<p>Clone, pull, push, fork e pull request</p>
+<p>Clone baixa um projeto inteiro do GitHub pela primeira vez. Depois disso, quem traz as novidades é o pull.</p>
+<p>Push x pull: o git push leva os seus commits do computador pro GitHub; o git pull traz as mudanças do GitHub e junta nas suas. Fetch x pull: o git fetch só baixa as novidades, sem mexer nos seus arquivos; o git pull baixa e já junta.</p>
+<p>Regra de ouro: faça git pull antes de começar e antes do git push. Isso evita a maioria dos conflitos.</p>
+<p>Projeto de outra pessoa: o caminho é Fork (a sua cópia no GitHub) › Clone › Branch › mudanças › Commit › Push › Pull Request, que é um pedido de &quot;olha o que eu mudei, pode juntar?&quot;. Alguém revisa antes de entrar.</p>
+<p>Outras palavras que você vai ver no GitHub: Issue (um bug ou ideia anotada no projeto) e Star (favoritar um projeto).</p>
+<div class="lbl2">Comandos do remoto</div>
+<div class="code"># baixa um projeto pela 1ª vez
+git clone https://github.com/voce/projeto.git</div>
+<p># só baixa as novidades, sem juntar
+git fetch</p>
+<p># baixa e junta
+git pull</p>
+<p># envia os seus commits
+git push</p>
+<h2>06 · 6. A cola completa</h2>
+<p>Os comandos do carrossel numa folha só</p>
+<p>Salve ou imprima esta lista. Em 6 passos: começa (init, clone), trabalha (status, add, commit), branch (branch, switch, merge), remoto (pull, push), revisa (log, diff) e colabora (fork e pull request, no site do GitHub).</p>
+<div class="lbl2">Cola de comandos do Git</div>
+<div class="code"># cria um repositório
+git init</div>
+<p># baixa um projeto
+git clone &lt;link&gt;</p>
+<p># mostra o que mudou
+git status</p>
+<p># prepara um arquivo
+git add &lt;arquivo&gt;</p>
+<p># prepara tudo
+git add .</p>
+<p># salva a &quot;foto&quot;
+git commit -m &quot;mensagem&quot;</p>
+<p># histórico resumido
+git log --oneline</p>
+<p># o que mudou, linha a linha
+git diff</p>
+<p># lista as branches
+git branch</p>
+<p># troca de branch
+git switch &lt;nome&gt;</p>
+<p># cria a branch e troca
+git switch -c &lt;nome&gt;</p>
+<p># junta uma branch na atual
+git merge &lt;nome&gt;</p>
+<p># apaga uma branch
+git branch -d &lt;nome&gt;</p>
+<p># mostra os remotos
+git remote -v</p>
+<p># só baixa as novidades
+git fetch</p>
+<p># baixa e junta
+git pull</p>
+<p># envia os commits
+git push</p>
+<h2>07 · 7. Commits caprichados e o .gitignore</h2>
+<p>O que separa um histórico útil de uma bagunça</p>
+<p>Mensagem de commit boa: curta, direta, começando com um verbo e dizendo o que mudou. &quot;Corrige o erro no login&quot; é muito melhor que &quot;ajustes&quot;. Outros exemplos: &quot;Adiciona a página de contato&quot;, &quot;Atualiza o README&quot;.</p>
+<p>Uma mudança por commit: commit pequeno e frequente é mais fácil de entender e de desfazer.</p>
+<p>O arquivo .gitignore fica na pasta do projeto e lista o que o Git deve ignorar: senhas (como o arquivo .env), pastas pesadas e arquivos do sistema. Nada disso vai pro GitHub. Atenção: ele só vale pra arquivo que ainda não entrou num commit.</p>
+<p>README é a &quot;capa&quot; do projeto no GitHub: explique ali o que ele faz e como usar.</p>
+<div class="lbl2">Exemplo de .gitignore</div>
+<div class="code"># senhas e chaves
+.env</div>
+<p># pastas pesadas
+node_modules/</p>
+<p># arquivos do sistema e logs
+.DS_Store
+*.log</p>
+<h2>08 · 8. O Claude Code usa o Git por você</h2>
+<p>É só pedir em português</p>
+<p>O Claude Code é o Claude que trabalha direto nos arquivos do seu computador. Segundo a documentação oficial, ele trabalha direto com o Git: prepara as mudanças, escreve a mensagem do commit, cria branches e abre pull requests. Você pede em português, ele roda os comandos, e você revisa.</p>
+<p>Pedidos prontos: copie os do bloco abaixo e troque o que está entre [colchetes]. Pra criar pull request, ele costuma usar o GitHub CLI (gh), então deixe o gh auth login feito.</p>
+<p>Desfazer: o /rewind (ou Esc duas vezes, com a caixa de texto vazia) volta as edições que o Claude fez na conversa. Mas isso não substitui o Git: o histórico permanente são os commits.</p>
+<p>Duas tarefas ao mesmo tempo: claude --worktree nova-tela abre uma sessão numa cópia separada da pasta, com a própria branch. Uma sessão não atrapalha a outra. O projeto precisa ter pelo menos um commit.</p>
+<p>Cuidado: revise o que vai pro GitHub antes do push e nunca deixe senha ou chave no repositório.</p>
+<div class="lbl2">Pedidos pro Claude Code</div>
+<div class="code">inicia o git nesta pasta e cria um .gitignore com o que não deve ir pro GitHub</div>
+<p>faz um commit do que mudou, com uma mensagem clara em português</p>
+<p>cria uma branch pra testar [a página nova]</p>
+<p>junta a branch [nova-tela] na main e me avisa se der conflito</p>
+<p>manda as mudanças pro GitHub</p>
+<p>o que mudou no projeto desde ontem? me explica em linguagem simples</p>
+<p>cria um pull request com um resumo do que eu mudei</p>
+<p>antes de rodar, me explica o que esse comando faz
+Bônus: deu errado? Calma
+Preparei um arquivo sem querer</p>
+<p>git restore --staged &lt;arquivo&gt; tira o arquivo da área de preparo. Nada que você editou se perde.</p>
+<p>Quero jogar fora a mudança de um arquivo</p>
+<p>git restore &lt;arquivo&gt; volta o arquivo pro último commit. Cuidado: o que você editou nele some.</p>
+<p>Fiz o commit cedo demais</p>
+<p>git reset --soft HEAD~1 desfaz o último commit e mantém as mudanças preparadas. Só use se ainda não tiver feito o push.</p>
+<p>O push foi recusado</p>
+<p>Quase sempre é porque o GitHub tem novidades que você não tem. Rode git pull, resolva o conflito se aparecer e tente o push de novo.</p>
+<p>Na dúvida, pergunte</p>
+<p>Cole a mensagem de erro no Claude e peça: &quot;me explica esse erro do Git e o que eu faço&quot;. Rode git status antes de qualquer coisa.</p>
+<p>Links
+Baixar o Git
+git-scm.com
+Documentação dos comandos
+git-scm.com
+Livro Pro Git, em português (grátis)
+git-scm.com
+Primeiros passos no GitHub
+Documentação do GitHub
+Criar um repositório
+Documentação do GitHub
+Login do Git no GitHub
+Documentação do GitHub
+Ignorar arquivos (.gitignore)
+Documentação do GitHub
+GitHub CLI
+GitHub
+Claude Code: visão geral
+Documentação do Claude Code
+Claude Code: pull requests e fluxos comuns
+Documentação do Claude Code
+Claude Code: voltar atrás (/rewind)
+Documentação do Claude Code
+Claude Code: tarefas em paralelo (worktrees)
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente decorar tudo de uma vez. Os comandos que você usa todo dia são só quatro: git status, git add ., git commit -m e git push. Comece com eles num projeto seu, mesmo pequeno. E, se travar, abra o Claude Code na pasta e peça em português: ele faz e ainda explica o que fez.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g52/guia.pdf">https://guias.avoraai.io/g52/guia.pdf</a></td><td>Caminho padrão /g52/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g52</td><td><a href="https://guias.avoraai.io/g52/obrigado">https://guias.avoraai.io/g52/obrigado</a></td></tr><tr><td>Baixar o Git git-scm.com</td><td><a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></td></tr><tr><td>Documentação dos comandos git-scm.com</td><td><a href="https://git-scm.com/docs">https://git-scm.com/docs</a></td></tr><tr><td>Livro Pro Git, em português (grátis) git-scm.com</td><td><a href="https://git-scm.com/book/pt-br/v2">https://git-scm.com/book/pt-br/v2</a></td></tr><tr><td>Primeiros passos no GitHub Documentação do GitHub</td><td><a href="https://docs.github.com/pt/get-started/start-your-journey/hello-world">https://docs.github.com/pt/get-started/start-your-journey/hello-world</a></td></tr><tr><td>Criar um repositório Documentação do GitHub</td><td><a href="https://docs.github.com/pt/repositories/creating-and-managing-repositories/creating-a-new-repository">https://docs.github.com/pt/repositories/creating-and-managing-repositories/creating-a-new-repository</a></td></tr><tr><td>Login do Git no GitHub Documentação do GitHub</td><td><a href="https://docs.github.com/pt/get-started/git-basics/caching-your-github-credentials-in-git">https://docs.github.com/pt/get-started/git-basics/caching-your-github-credentials-in-git</a></td></tr><tr><td>Ignorar arquivos (.gitignore) Documentação do GitHub</td><td><a href="https://docs.github.com/pt/get-started/git-basics/ignoring-files">https://docs.github.com/pt/get-started/git-basics/ignoring-files</a></td></tr><tr><td>GitHub CLI GitHub</td><td><a href="https://cli.github.com/">https://cli.github.com/</a></td></tr><tr><td>Claude Code: visão geral Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>Claude Code: pull requests e fluxos comuns Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/common-workflows">https://code.claude.com/docs/en/common-workflows</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfPy9NWkfJ7/">instagram.com/p/DfPy9NWkfJ7</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: git-github-resumo.</footer></div></body></html>

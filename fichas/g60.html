@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g60 · As 8 skills do Claude pra animação — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>As 8 skills do Claude pra animação</h1><p class="lead">Guia g60 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As 8 skills do Claude pra animação</p>
+<p>Uma skill é um pacote de instruções que o Claude lê quando o seu pedido tem a ver com ela. Ela não muda o Claude: entrega pra ele o manual atualizado de uma ferramenta, as boas práticas e os erros mais comuns. Por isso a animação sai mais bonita e funciona de primeira com mais frequência.</p>
+<p>As 8 deste guia são gratuitas. Elas rodam no Claude Code, porque precisam criar arquivos e rodar programas no seu computador. Os comandos vão em dois lugares, e cada passo avisa qual é: o que começa com npx ou git vai no Terminal, fora do Claude Code (o npx precisa do Node.js, que você baixa em nodejs.org); o que começa com /plugin você digita dentro do Claude Code, na caixa onde conversa com ele.</p>
+<p>Quando o npx skills add perguntar em qual programa instalar, escolha o Claude Code. Depois de instalar, feche e abra o Claude Code e digite /skills pra ver o que entrou. Você não precisa chamar a skill pelo nome: é só pedir a animação, e o Claude usa a skill certa sozinho.</p>
+<p>As 8 skills, uma por uma</p>
+<h2>01 · 1. Motion</h2>
+<p>Botões, cards e trocas de tela com movimento suave</p>
+<p>O que faz: o Motion AI Kit é da equipe do Motion, uma biblioteca de animação muito usada em sites feitos com React. Ele instala as skills com as boas práticas escritas pelo criador do Motion, deixa o Claude consultar a documentação atual do Motion e gera animações com efeito de mola em CSS.</p>
+<p>O que é pago: a auditoria de desempenho (MotionScore) e os 450+ exemplos de código são do Motion+, o plano pago. O resto funciona sem conta e sem chave.</p>
+<p>Onde digitar: no Terminal, dentro da pasta do seu site.</p>
+<p>Peça assim: &quot;Faz os cards do meu site subirem de leve quando eu passo o mouse, com efeito de mola.&quot;</p>
+<p>Link: github.com/motiondivision/ai-kit</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">npx motion-ai
+02
+2. Remotion</div>
+<p>Vídeo feito com código: texto animado, legendas e cenas</p>
+<p>O que faz: são as skills oficiais do Remotion, a ferramenta que monta vídeos com código, quadro a quadro. Vêm prontas pra criar o projeto (/remotion-create), montar as cenas e o texto (/remotion-markup), abrir a prévia (/remotion-studio), fazer legendas (/remotion-captions), animar mapas (/remotion-maps) e gerar o vídeo (/remotion-render).</p>
+<p>Licença: o Remotion é grátis pra pessoa física e pra empresa com até 3 funcionários, inclusive pra uso comercial. Empresa maior precisa da licença paga.</p>
+<p>Onde digitar: no Terminal.</p>
+<p>Link: github.com/remotion-dev/skills (6 mil estrelas em 02/11/2026).</p>
+<div class="lbl2">No Terminal · depois, o pedido no Claude Code</div>
+<div class="code">npx skills add remotion-dev/skills</div>
+<p>/remotion-create Faz um vídeo vertical de 15 segundos anunciando a promoção da minha loja, com o título entrando animado e legendas.</p>
+<h2>03 · 3. Animate</h2>
+<p>Animação com bom gosto: curva, tempo e saída certos</p>
+<p>O que faz: é do pacote do Emil Kowalski, designer que trabalhou na Vercel e na Linear. A skill animate constrói a animação numa ordem: primeiro decide se aquilo deve mesmo animar (às vezes a resposta é não), depois escolhe a curva e o tempo numa tabela, sem chute, cuida do que acontece se a pessoa clicar no meio e respeita quem pediu menos movimento no celular.</p>
+<p>Vem junto: review-animations (revisa animações prontas), improve-animations (procura o que melhorar no site inteiro), animation-performance (animação que trava) e outras.</p>
+<p>Onde digitar: no Terminal.</p>
+<p>Peça assim: &quot;Usa a skill animate: anima a abertura do menu do meu site.&quot;</p>
+<p>Link: github.com/emilkowalski/skills (52,8 mil estrelas em 02/11/2026).</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">npx skills@latest add emilkowalski/skills
+04
+4. Text-to-Lottie</div>
+<p>Você descreve em palavras e sai uma animação Lottie</p>
+<p>O que faz: é da Diffusion Studio. Cria animações Lottie, aquele formato leve de animação vetorial usado em sites e apps. Você descreve o movimento (ou manda um SVG, como o seu logo) e o Claude monta a animação num player que atualiza ao vivo enquanto ele edita. O arquivo final (lottie.json) abre no site e também no After Effects.</p>
+<p>Dica do próprio projeto: mande o SVG ou um print, use palavras de animação (ease-in, ease-out) e diga quantos quadros por segundo e quanto tempo você quer.</p>
+<p>Onde digitar: no Terminal.</p>
+<p>Link: github.com/diffusionstudio/lottie (5,6 mil estrelas em 02/11/2026).</p>
+<div class="lbl2">No Terminal · depois, o pedido no Claude Code</div>
+<div class="code">npx skills add diffusionstudio/lottie</div>
+<p>Usa o text-to-lottie: anima o SVG do meu logo se desenhando, com fundo transparente, suavidade ease-in-out, 60 quadros por segundo e 2 segundos de duração.</p>
+<h2>05 · 5. Three.js</h2>
+<p>Objetos e personagens 3D se mexendo no navegador</p>
+<p>O que faz: ensina o Claude a usar o Three.js, a biblioteca mais usada pra 3D em sites. A skill threejs-animation cuida do movimento: mexer posição, giro e tamanho de um objeto, animar os ossos de um personagem, tocar as animações que vêm no arquivo 3D e passar de um movimento pro outro sem tranco. O pacote traz mais 12 skills (luz, materiais, câmera, efeitos e outras).</p>
+<p>Onde digitar: no Terminal.</p>
+<p>Peça assim: &quot;Coloca um boneco 3D no topo do meu site que anda e, quando eu passo o mouse, começa a correr.&quot;</p>
+<p>Link: github.com/CloudAI-X/threejs-skills (3,9 mil estrelas em 02/11/2026).</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">npx skills add cloudai-x/threejs-skills
+06
+6. GSAP</div>
+<p>A skill oficial da GSAP: sequência e rolagem</p>
+<p>O que faz: é a skill oficial da equipe da GSAP, uma das bibliotecas de animação mais usadas na web. Ensina animações em sequência (linha do tempo), animação que acompanha a rolagem da página (ScrollTrigger), texto que aparece letra por letra (SplitText), uso com React e cuidados pra não travar.</p>
+<p>Onde digitar: no Terminal (primeiro comando) ou, se preferir, dentro do Claude Code como plugin (os dois de baixo). Use só um dos dois jeitos.</p>
+<p>Peça assim: &quot;Faz o título da minha página entrar letra por letra quando a pessoa rola até ele.&quot;</p>
+<p>Link: github.com/greensock/gsap-skills (17,7 mil estrelas em 02/11/2026).</p>
+<div class="lbl2">No Terminal (ou o plugin, dentro do Claude Code)</div>
+<div class="code">npx skills add https://github.com/greensock/gsap-skills</div>
+<p># ou, dentro do Claude Code:
+/plugin marketplace add greensock/gsap-skills
+/plugin install gsap-skills@gsap-skills</p>
+<h2>07 · 7. Wiggle</h2>
+<p>Seu logo parado vira GIF ou MP4 animado, em loop</p>
+<p>O que faz: você manda o logo (PNG, SVG ou JPG) e o Claude cria a animação em Lottie e gera o GIF e o MP4. Tem fade, quique, pulso, giro e balanço, anima o ícone e o nome separados e confere se o loop fecha certinho. Tem também um modo de prévia, que gera só os primeiros quadros pra você aprovar antes.</p>
+<p>Onde digitar: no Terminal. O comando copia a skill pra pasta de skills do Claude Code. As ferramentas que ele usa pra gerar o GIF e o MP4 o próprio Claude Code instala quando precisar.</p>
+<p>Peça assim: &quot;Anima meu logo com uma entrada quicando e deixa em loop.&quot; Depois, arraste o arquivo do logo pra caixa do Claude Code.</p>
+<p>Link: github.com/talknerdytome-labs/wiggle-claude-skill (licença Apache 2.0).</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">git clone https://github.com/talknerdytome-labs/wiggle-claude-skill ~/.claude/skills/wiggle
+08
+8. Rive</div>
+<p>Animações que reagem ao clique, ao mouse e ao toque</p>
+<p>O que faz: é a skill oficial do Rive, uma ferramenta de animação interativa pra sites, apps e jogos: o botão muda quando a pessoa passa o mouse, quando clica, quando arrasta. A skill ensina o Claude a reconhecer quando o Rive é a ferramenta certa e o leva pra documentação atual do Rive, em vez de usar o que ele lembra (que pode estar velho).</p>
+<p>Bom saber: o desenho da animação no Rive é feito no editor do próprio Rive. A skill ajuda o Claude a ligar essa animação no seu site ou app.</p>
+<p>Onde digitar: dentro do Claude Code, um comando de cada vez.</p>
+<p>Peça assim: &quot;Quero um botão animado que muda quando a pessoa passa o mouse e quando clica. O Rive serve pra isso?&quot;</p>
+<p>Link: github.com/rive-app/skills</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/plugin marketplace add rive-app/skills
+/plugin install rive@rive
+Bônus: qual escolher
+Vídeo pro Reels</div>
+<p>Remotion. Pra um logo animado em GIF ou MP4, Wiggle.</p>
+<p>Site com movimento</p>
+<p>GSAP pra rolagem e sequência, Motion pra botões e cards, e Animate pra caprichar no tempo e na curva.</p>
+<p>Animação leve pra app</p>
+<p>Text-to-Lottie. Se precisa reagir a clique e toque, Rive.</p>
+<p>3D</p>
+<p>Three.js. Peça leve no celular: animação 3D pesada trava.</p>
+<p>Links
+Motion AI Kit
+GitHub
+Remotion Agent Skills (oficial)
+GitHub
+Remotion: licença
+remotion.dev
+Skills do Emil Kowalski (animate)
+GitHub
+Text-to-Lottie (Diffusion Studio)
+GitHub
+Three.js Skills (CloudAI-X)
+GitHub
+GSAP AI Skills (oficial)
+GitHub
+Wiggle (talknerdytome-labs)
+GitHub
+Rive Agent Skills (oficial)
+GitHub
+Skills no Claude Code
+Documentação do Claude Code
+Node.js (precisa pro npx)
+nodejs.org
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instala as 8 de uma vez só porque são grátis. Escolhe a que combina com o que você faz hoje, testa com o pedido de exemplo e compara com o resultado sem a skill. Gostou? Aí instala a próxima. Assim você sabe qual delas fez a diferença.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g60/guia.pdf">https://guias.avoraai.io/g60/guia.pdf</a></td><td>Caminho padrão /g60/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g60</td><td><a href="https://guias.avoraai.io/g60/obrigado">https://guias.avoraai.io/g60/obrigado</a></td></tr><tr><td>Motion AI Kit GitHub</td><td><a href="https://github.com/motiondivision/ai-kit">https://github.com/motiondivision/ai-kit</a></td></tr><tr><td>Remotion Agent Skills (oficial) GitHub</td><td><a href="https://github.com/remotion-dev/skills">https://github.com/remotion-dev/skills</a></td></tr><tr><td>Remotion: licença remotion.dev</td><td><a href="https://www.remotion.dev/docs/license">https://www.remotion.dev/docs/license</a></td></tr><tr><td>Skills do Emil Kowalski (animate) GitHub</td><td><a href="https://github.com/emilkowalski/skills">https://github.com/emilkowalski/skills</a></td></tr><tr><td>Text-to-Lottie (Diffusion Studio) GitHub</td><td><a href="https://github.com/diffusionstudio/lottie">https://github.com/diffusionstudio/lottie</a></td></tr><tr><td>Three.js Skills (CloudAI-X) GitHub</td><td><a href="https://github.com/CloudAI-X/threejs-skills">https://github.com/CloudAI-X/threejs-skills</a></td></tr><tr><td>GSAP AI Skills (oficial) GitHub</td><td><a href="https://github.com/greensock/gsap-skills">https://github.com/greensock/gsap-skills</a></td></tr><tr><td>Wiggle (talknerdytome-labs) GitHub</td><td><a href="https://github.com/talknerdytome-labs/wiggle-claude-skill">https://github.com/talknerdytome-labs/wiggle-claude-skill</a></td></tr><tr><td>Rive Agent Skills (oficial) GitHub</td><td><a href="https://github.com/rive-app/skills">https://github.com/rive-app/skills</a></td></tr><tr><td>Skills no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Node.js (precisa pro npx) nodejs.org</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfQK4OKDG8b/">instagram.com/p/DfQK4OKDG8b</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 8-skills-claude-animacao.</footer></div></body></html>

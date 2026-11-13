@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g69 · Os 7 truques pra gastar menos tokens no Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Os 7 truques pra gastar menos tokens no Claude</h1><p class="lead">Guia g69 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 7 truques pra gastar menos tokens no Claude</p>
+<p>Token é o pedacinho de texto que o Claude lê e escreve. Tudo conta: a sua mensagem, a resposta dele, os arquivos que você manda e a conversa inteira até ali, que ele relê a cada mensagem. Por isso o seu limite acaba mais rápido em chat longo, com arquivo pesado e com muita ferramenta ligada.</p>
+<p>Nos planos pagos, o uso é medido numa janela de 5 horas, que começa na sua primeira mensagem. Quando ela termina, o limite volta inteiro. Segundo a central de ajuda do Claude, pesam no limite: o tamanho da conversa, o modelo escolhido, o nível de esforço, o tamanho dos anexos e as ferramentas e conectores ligados.</p>
+<p>Os 7 truques abaixo atacam exatamente esses pontos. Nenhum deles é mágico, e ninguém consegue prometer uma porcentagem exata de economia: depende de como você usa. Mas, juntos, fazem o seu limite render bem mais.</p>
+<p>Os 7 truques, um por um</p>
+<h2>01 · 1. O método “caverna”</h2>
+<p>Respostas curtas e diretas, sem enrolação</p>
+<p>A resposta do Claude também conta no seu limite, e numa conversa ela é relida a cada mensagem nova. Resposta com introdução, repetição da pergunta e resumo no final gasta mais e não te entrega nada a mais.</p>
+<p>Onde colar: pra valer em todos os chats, abra Configurações › Seu Claude (no layout antigo, Conta) › Instruções, cole o prompt abaixo e salve. Pra valer só numa conversa, mande como primeira mensagem.</p>
+<p>Quando não usar: se você precisa de uma explicação completa (pra estudar, por exemplo), peça naquela mensagem: pode explicar com detalhes.</p>
+<div class="lbl2">Prompt do método caverna</div>
+<div class="code">A partir de agora, responda direto. Sem introdução, sem repetir minha pergunta e sem resumo no final. Frases curtas. Se for uma tarefa, faça e mostre só o resultado. Exemplo: em vez de &#x27;A solução é usar uma planilha&#x27;, diga &#x27;Use uma planilha&#x27;.
+02
+2. Code Review Graph (pra quem usa o Claude Code)</div>
+<p>Um mapa do seu projeto pra ele não reler tudo de novo</p>
+<p>Esse vale pra quem usa o Claude Code num projeto de programação. Pra entender o que mudou, o Claude costuma abrir e ler muitos arquivos, e cada leitura gasta tokens.</p>
+<p>O code-review-graph é um projeto gratuito e aberto (licença MIT, mais de 32 mil estrelas no GitHub em 02/11/2026) que monta um mapa do seu código: o que chama o quê, o que depende do quê. O Claude consulta o mapa e abre só os arquivos que importam.</p>
+<p>Passo 1. Precisa do Python 3.10 ou mais novo. No terminal, dentro da pasta do projeto, instale com o primeiro comando abaixo.</p>
+<p>Passo 2. Rode o segundo comando: ele liga o mapa no Claude Code.</p>
+<p>Passo 3. Rode o terceiro pra montar o mapa e reinicie o Claude Code. Depois disso, o mapa se atualiza sozinho conforme o código muda.</p>
+<p>Não programa? Pode pular esse truque: os outros 6 valem pra qualquer pessoa.</p>
+<div class="lbl2">Comandos (do README oficial)</div>
+<div class="code">pip install code-review-graph
+code-review-graph install --platform claude-code
+code-review-graph build
+03
+3. Não use o Opus pra tudo</div>
+<p>O modelo certo pra cada tarefa</p>
+<p>O modelo escolhido pesa no limite. Na API, que mostra o preço de cada um, o Opus 5.5 custa o dobro do Sonnet 5.5 (US$ 4 contra US$ 2 por milhão de tokens de entrada; US$ 20 contra US$ 10 na saída), e o Haiku 5.5 sai a partir de US$ 0,10 e US$ 0,50.</p>
+<p>Sonnet: escrever e revisar textos, analisar dados, dúvidas do dia a dia, resumir documentos. Resolve a maior parte das tarefas.</p>
+<p>Opus: tarefas longas e complexas, erros difíceis de achar, textos que pedem nuance.</p>
+<p>Haiku: respostas rápidas, separar e classificar, tarefas simples e repetidas.</p>
+<p>Onde trocar: no app, no seletor de modelo embaixo da caixa de mensagem. No Claude Code, com o comando /model. Ali também dá pra baixar o esforço (/effort) nas tarefas simples, outra dica oficial.</p>
+<h2>04 · 4. Não mande o PDF inteiro em todo chat</h2>
+<p>Resuma uma vez e trabalhe com o texto limpo</p>
+<p>Pro Claude ler um PDF, cada página vira texto e também imagem. Só a parte de texto costuma dar de 1.500 a 3.000 tokens por página, segundo a documentação oficial, e a imagem soma em cima. E, como a conversa é relida a cada mensagem, o PDF pesa a conversa inteira.</p>
+<p>Passo 1. Abra um chat separado e mande o PDF uma vez só.</p>
+<p>Passo 2. Use o prompt abaixo.</p>
+<p>Passo 3. Copie o resumo que o Claude te devolver.</p>
+<p>Passo 4. Cole o resumo no chat em que você vai trabalhar e siga dali.</p>
+<p>Documento que você usa sempre? Suba num Projeto. Segundo a central de ajuda, o conteúdo do projeto fica guardado em cache e conta menos no limite quando é reaproveitado.</p>
+<p>Se o que importa no PDF é um gráfico ou uma imagem, aí vale mandar as páginas certas: o resumo em texto não leva o visual.</p>
+<div class="lbl2">Prompt do resumo do PDF</div>
+<div class="code">Leia este documento com atenção. Tire as repetições, os enfeites e a formatação. Extraia só as informações principais e me devolva em texto simples, em tópicos.
+05
+5. O truque da janela de 5 horas</div>
+<p>Faça o limite renovar no meio do seu trabalho</p>
+<p>A janela de 5 horas começa quando você manda a primeira mensagem, não num horário fixo. Quando as 5 horas passam, o limite volta inteiro.</p>
+<p>O truque: mande uma mensagem simples (um oi) 2 a 3 horas antes de começar a trabalhar de verdade.</p>
+<p>Exemplo: às 6:00 você manda só um oi e a janela começa. Às 9:00 você começa o trabalho. Às 11:00 a janela fecha e o limite renova no meio do trabalho, bem na hora em que você mais precisa.</p>
+<p>Onde conferir: em Configurações › Uso, a linha Sessão atual mostra quanto já foi e quanto tempo falta pra renovar. No Claude Code, o comando é /usage.</p>
+<h2>06 · 6. O comando “RESUMO”</h2>
+<p>Troque de chat sem perder o contexto</p>
+<p>Conversa longa gasta cada vez mais, porque o Claude relê tudo a cada mensagem. A própria central de ajuda recomenda começar um chat novo quando a conversa fica grande. O problema é perder o contexto, e é isso que o comando resolve.</p>
+<p>Passo 1. Cole o prompt abaixo em Configurações › Seu Claude › Instruções (o mesmo lugar do truque 1; os dois cabem juntos).</p>
+<p>Passo 2. Quando o chat ficar comprido, escreva só RESUMO.</p>
+<p>Passo 3. Copie o que ele devolver, abra um chat novo e cole como primeira mensagem.</p>
+<p>No Claude Code isso já existe: o comando /compact resume a conversa e libera espaço, e o /context mostra o que está ocupando o contexto.</p>
+<div class="lbl2">Prompt do comando RESUMO</div>
+<div class="code">Quando eu escrever RESUMO, resuma a nossa conversa inteira em 5 a 7 tópicos, com todo o contexto importante, as decisões e os trechos de código. Deixe pronto pra eu copiar e colar num chat novo.
+07
+7. Desligue o que você não usa</div>
+<p>Ferramentas e conectores ligados gastam tokens</p>
+<p>Segundo a central de ajuda do Claude, ferramentas e conectores consomem muitos tokens. As dicas oficiais:</p>
+<p>Pensamento estendido: desligue quando a tarefa não pede raciocínio profundo.</p>
+<p>Esforço: use um nível mais baixo nas tarefas de rotina.</p>
+<p>Apps e conectores: desconecte os que você não vai usar naquela conversa.</p>
+<p>Busca na web: deixe de fora quando não precisa de informação atual.</p>
+<p>Projetos: instruções curtas e nada de arquivo que você não usa mais.</p>
+<p>Bônus: mais 4 jeitos de economizar
+Junte as perguntas</p>
+<p>Tem várias dúvidas sobre o mesmo assunto? Mande todas numa mensagem só, em vez de uma por vez.</p>
+<p>Peça claro de primeira</p>
+<p>Pedido vago vira ida e volta. Diga o que quer, pra quê e em que formato, e releia antes de mandar.</p>
+<p>Um chat por assunto</p>
+<p>Misturar tarefas no mesmo chat deixa a conversa enorme. Assunto novo, chat novo.</p>
+<p>Acompanhe o uso</p>
+<p>Dê uma olhada em Configurações › Uso de vez em quando pra entender o que mais pesa no seu dia.</p>
+<p>Links
+Como funcionam os limites de uso
+Central de ajuda do Claude
+Boas práticas pro limite de uso
+Central de ajuda do Claude
+Instruções da conta e de projeto
+Central de ajuda do Claude
+Modelos e preços
+Documentação do Claude
+Como o Claude lê PDFs
+Documentação do Claude
+Comandos do Claude Code
+Documentação do Claude Code
+code-review-graph
+GitHub
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Se for fazer só uma coisa hoje, faça a dupla caverna + RESUMO: cole os dois prompts nas suas instruções uma vez e eles trabalham em todo chat. Respostas mais curtas e conversas que não incham são, de longe, o que mais segura o seu limite no dia a dia.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g69/guia.pdf">https://guias.avoraai.io/g69/guia.pdf</a></td><td>Caminho padrão /g69/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g69</td><td><a href="https://guias.avoraai.io/g69/obrigado">https://guias.avoraai.io/g69/obrigado</a></td></tr><tr><td>Como funcionam os limites de uso Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work</a></td></tr><tr><td>Boas práticas pro limite de uso Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices">https://support.claude.com/en/articles/9797557-usage-limit-best-practices</a></td></tr><tr><td>Instruções da conta e de projeto Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/10185728-compreendendo-os-recursos-de-personalizacao-do-claude">https://support.claude.com/pt/articles/10185728-compreendendo-os-recursos-de-personalizacao-do-claude</a></td></tr><tr><td>Modelos e preços Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/about-claude/models/overview">https://platform.claude.com/docs/en/about-claude/models/overview</a></td></tr><tr><td>Como o Claude lê PDFs Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">https://platform.claude.com/docs/en/build-with-claude/pdf-support</a></td></tr><tr><td>Comandos do Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/commands">https://code.claude.com/docs/en/commands</a></td></tr><tr><td>code-review-graph GitHub</td><td><a href="https://github.com/tirth8205/code-review-graph">https://github.com/tirth8205/code-review-graph</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfQlK-tDPI9/">instagram.com/p/DfQlK-tDPI9</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 7-truques-menos-tokens.</footer></div></body></html>
