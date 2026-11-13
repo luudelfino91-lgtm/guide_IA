@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c39 · Os 5 truques pra gastar menos no Claude Code — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Os 5 truques pra gastar menos no Claude Code</h1><p class="lead">Guia c39 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 5 truques pra gastar menos no Claude Code</p>
+<p>A cada mensagem que você manda, o Claude Code reenvia a conversa inteira: as instruções, o seu CLAUDE.md, cada mensagem e cada resultado de ferramenta. O que segura essa conta é o cache: a parte que não mudou é relida com um desconto enorme, e só o que é novo paga o preço cheio.</p>
+<p>No plano do Claude (Pro, Max, Team), isso aparece como limite de uso que acaba mais cedo ou mais tarde. Na chave de API, aparece em dólar. Os 5 truques abaixo valem pros dois.</p>
+<p>Onde digitar: os comandos que começam com / vão dentro do Claude Code, na caixa de mensagem. Os que começam com npx vão no terminal. Tudo foi conferido na documentação oficial e nos repositórios em 23 de outubro de 2026; preço e recurso mudam, então confira nos links do fim.</p>
+<p>Os 5 truques, um por um</p>
+<h2>01 · Entenda o cache</h2>
+<p>Truque 1 · o que mais pesa na conta</p>
+<p>O Claude guarda a conversa já processada. Reler do cache custa muito menos que gravar de novo. No Opus 5.5, pela tabela oficial de preços da API, por milhão de tokens: ler do cache custa US$ 0,20; gravar no cache custa US$ 5 (cache de 5 min) ou US$ 8 (cache de 1 h); a resposta custa US$ 20.</p>
+<p>Na prática, a próxima mensagem numa conversa de 500 mil tokens custa uns US$ 0,10 lendo do cache e uns US$ 4,00 se o histórico inteiro tiver que ser regravado: 40 vezes mais, pela mesma mensagem.</p>
+<p>Quanto o cache dura: no plano do Claude, a conversa principal usa o cache de 1 hora. Com chave de API, o padrão é 5 minutos. Passou desse tempo sem mandar nada, o cache expira e a próxima mensagem relê tudo sem desconto. Cada mensagem enviada renova o relógio.</p>
+<p>O que derruba o cache no meio da tarefa (segundo a documentação): trocar de modelo, ligar o modo rápido, compactar a conversa, juntar muitas imagens e atualizar o Claude Code. Mudar o nível de esforço também derruba na maioria dos modelos (no Opus 5.5, Sonnet 5.5, Haiku 5.5 e Fable 5.1 com plano ou chave de API, não). Conectar ou tirar um MCP, ligar um plugin com MCP e bloquear uma ferramenta inteira só derrubam quando a busca de ferramentas está desligada.</p>
+<div class="lbl2">Cole no Claude Code pra ver como está o seu cache</div>
+<div class="code">/usage</div>
+<p>Na versão 2.1.251 ou mais nova, o /usage mostra a linha Prompt cache (main): quanto da conversa saiu do cache, quantas vezes ele falhou e se ele está quente agora.</p>
+<p>Regra de ouro: escolha o modelo e o esforço no começo da sessão e deixe a compactação pros intervalos entre uma tarefa e outra.</p>
+<h2>02 · Perdeu o cache? Três saídas</h2>
+<p>Truque 2 · /clear, /compact e handoff</p>
+<p>Voltou do almoço e o cache já era? Mandar um &quot;e aí&quot; na mesma conversa regrava o histórico inteiro. Antes disso, escolha uma saída:</p>
+<p>/clear começa do zero: abre uma conversa nova, vazia. O projeto e o CLAUDE.md continuam valendo. Ideal quando a próxima tarefa é outra.</p>
+<p>/compact resume: troca a conversa por um resumo, e o resumo vira o começo da conversa nova. Dá pra dizer o foco do resumo depois do comando.</p>
+<p>Handoff (passagem de bastão): não é um comando, é um pedido. Você pede pro Claude salvar um resumo num arquivo do projeto e abre um chat novo lendo esse arquivo.</p>
+<div class="lbl2">Exemplos pra colar no Claude Code</div>
+<div class="code">/compact foque no que já está pronto e no que falta fazer</div>
+<p>Salve em HANDOFF.md um resumo do que fizemos nesta conversa: o objetivo, o que já está pronto, as decisões tomadas, os arquivos mexidos e os próximos passos.</p>
+<p>No chat novo (depois do /clear), é só pedir: leia o HANDOFF.md e continue de onde paramos.</p>
+<p>Bom saber: resumir também lê a conversa. Com o cache quente, isso sai barato; com o cache frio, o resumo relê tudo sem desconto. Por isso o melhor momento pra /compact ou handoff é antes de sair, não na volta.</p>
+<p>Se você só seguiu um caminho errado, o /rewind volta a conversa a um ponto anterior e reaproveita o cache daquele ponto.</p>
+<h2>03 · Use modelos menores</h2>
+<p>Truque 3 · o conselheiro (/advisor)</p>
+<p>O Claude Code tem o conselheiro (advisor), um recurso experimental: um modelo menor faz o trabalho do dia a dia e, nos momentos-chave, consulta um modelo mais forte. O Claude consulta o conselheiro antes de escolher um caminho, quando um erro se repete e antes de dar a tarefa por encerrada. O conselheiro lê a mesma conversa.</p>
+<p>A documentação sugere Sonnet trabalhando e Opus aconselhando. O conselheiro também gasta tokens: segundo a própria documentação, o Haiku com o Opus de conselheiro custa mais que o Haiku sozinho, mas menos que trocar o modelo principal pelo Sonnet ou pelo Opus.</p>
+<div class="lbl2">Cole no Claude Code, um comando por vez</div>
+<div class="code">/model sonnet
+/advisor opus</div>
+<p>Pra desligar: /advisor off. Funciona no plano do Claude e na chave de API da Anthropic (não roda pelo Amazon Bedrock, Claude Platform on AWS, Google Cloud nem Microsoft Foundry).</p>
+<p>Outra opção: /model opusplan usa o Opus no modo de planejamento e o Sonnet na hora de executar. Só lembre que cada troca entre os dois é uma troca de modelo e começa um cache novo.</p>
+<h2>04 · Rode o /doctor</h2>
+<p>Truque 4 · o que pesa antes do seu primeiro oi</p>
+<p>Antes da sua primeira mensagem, a conversa já carrega o prompt do sistema, as ferramentas, os MCPs, as skills e o seu CLAUDE.md. O /context mostra isso num gráfico, com sugestões do que está pesando.</p>
+<p>O /doctor faz uma revisão do seu setup e aponta: skills, MCPs e plugins que você não usa comparados com o espaço que ocupam, o CLAUDE.md com coisa que o Claude já descobre lendo o projeto, e (nos planos Pro, Max, Team e Enterprise, na versão 2.1.305 ou mais nova) as mudanças que reduzem o seu uso. Ele mostra primeiro e só mexe depois que você confirma.</p>
+<div class="lbl2">Cole no Claude Code, um comando por vez</div>
+<div class="code">/context
+/doctor</div>
+<p>Quer revisar só as suas instruções (CLAUDE.md e skills desatualizadas ou que se contradizem)? Use /doctor prompt-audit (versão 2.1.283 ou mais nova).</p>
+<h2>05 · Use skills enxutas</h2>
+<p>Truque 5 · ganho menor, mas de graça</p>
+<p>Ponytail (DietrichGebert/ponytail, licença MIT): faz o Claude escrever só o código que a tarefa pede, sem cortar validação, segurança nem testes. No teste do próprio autor no Claude Code (39 tarefas, Opus 5.5): −53% de código e −26% de custo.</p>
+<p>Caveman (JuliusBrussee/caveman, licença Apache 2.0): faz o Claude falar e ler menos, com respostas curtas e saídas de comandos encolhidas antes de o Claude ler. O autor mede 33,2% menos tokens de entrada por sessão.</p>
+<p>&quot;Seja breve&quot;: uma linha de instrução no seu CLAUDE.md. No teste publicado no README do Caveman (10 perguntas no Opus 5.5), só pedir responda de forma concisa deixou a resposta 38% menor.</p>
+<div class="lbl2">Ponytail: cole no Claude Code, um comando por vez</div>
+<div class="code">/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail</div>
+<p>Caveman: no terminal, rode npx @caveman-ai/cli@latest (precisa do Node.js 22.13 ou mais novo). Ele mostra o que vai mudar e pede Enter. Ele envia estatísticas de uso por padrão (sem os seus prompts nem o seu código); pra desligar: caveman telemetry off.</p>
+<p>&quot;Seja breve&quot;: abra o CLAUDE.md do projeto e acrescente a linha: Responda de forma concisa.</p>
+<p>Lembre da ordem: resposta curta é uma parte. O cache é o jogo inteiro.</p>
+<p>Bônus: a ordem de prioridade
+Primeiro</p>
+<p>Entenda o cache. Nenhum outro truque chega perto.</p>
+<p>Depois</p>
+<p>/clear, /compact ou handoff quando o cache cair, de preferência antes de sair.</p>
+<p>Depois</p>
+<p>Mande o trabalho simples pra um modelo menor, com o Opus de conselheiro.</p>
+<p>Sempre</p>
+<p>Passe o /doctor no seu setup e corte o que você não usa.</p>
+<p>Por último</p>
+<p>Skills enxutas por cima.</p>
+<p>Os links
+Como o Claude Code usa o cache
+Documentação oficial
+Preços da API (cache e modelos)
+Documentação oficial
+Os comandos do Claude Code
+Documentação oficial
+O conselheiro (advisor)
+Documentação oficial
+Gastar menos no Claude Code
+Documentação oficial
+Ponytail
+DietrichGebert/ponytail
+Caveman
+JuliusBrussee/caveman
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Vai sair pra almoçar ou pra uma reunião no meio de uma tarefa grande? Antes de levantar, pede pro Claude salvar o HANDOFF.md. Na volta, /clear e leia o HANDOFF.md e continue. Você troca uma conversa gigante e sem cache por um resumo curto, e o seu limite agradece.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c39/guia.pdf">https://guias.avoraai.io/c39/guia.pdf</a></td><td>Caminho padrão /c39/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c39</td><td><a href="https://guias.avoraai.io/c39/obrigado">https://guias.avoraai.io/c39/obrigado</a></td></tr><tr><td>Como o Claude Code usa o cache Documentação oficial</td><td><a href="https://code.claude.com/docs/en/prompt-caching">https://code.claude.com/docs/en/prompt-caching</a></td></tr><tr><td>Preços da API (cache e modelos) Documentação oficial</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Os comandos do Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/commands">https://code.claude.com/docs/en/commands</a></td></tr><tr><td>O conselheiro (advisor) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/advisor">https://code.claude.com/docs/en/advisor</a></td></tr><tr><td>Gastar menos no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/costs">https://code.claude.com/docs/en/costs</a></td></tr><tr><td>Ponytail DietrichGebert/ponytail</td><td><a href="https://github.com/DietrichGebert/ponytail">https://github.com/DietrichGebert/ponytail</a></td></tr><tr><td>Caveman JuliusBrussee/caveman</td><td><a href="https://github.com/JuliusBrussee/caveman">https://github.com/JuliusBrussee/caveman</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De1XZi4Fh6V/">instagram.com/p/De1XZi4Fh6V</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-code-gastar-menos.</footer></div></body></html>

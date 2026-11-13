@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b99 · Claude + Google Maps: o passo a passo completo — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Claude + Google Maps: o passo a passo completo</h1><p class="lead">Guia b99 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Claude + Google Maps: o passo a passo completo</p>
+<p>Quem procura um serviço no Google Maps olha a nota e o número de avaliações. Uma empresa com nota 5,0 e 9 avaliações costuma perder pra uma com 4,9 e milhares. A boa notícia: a maioria dos clientes satisfeitos só não avalia porque ninguém pediu.</p>
+<p>Este guia monta um sistema simples com o Claude pra pedir avaliação a todo cliente depois do serviço, cuidar de quem teve problema, chamar de novo na hora da próxima manutenção e responder cada avaliação. Serve pro seu negócio ou pra montar pra um negócio da sua cidade.</p>
+<p>A regra mais importante: a política do Google proíbe pedir avaliação só pra quem gostou, desencorajar avaliação negativa, oferecer brinde ou desconto em troca e pressionar o cliente. Por isso, aqui o link do Google vai pra todo mundo, na mesma mensagem, sem filtro. Quem teve problema ganha também uma ligação pra resolver, mas o link continua com ele. Avaliação que quebra a regra pode ser removida pelo Google.</p>
+<p>Tudo foi conferido nas páginas oficiais do Google e do Claude em 22 de outubro de 2026. O plano grátis do Claude dá conta de todos os passos.</p>
+<p>Os 6 passos</p>
+<h2>01 · Passo 1: Veja onde você está no Google Maps</h2>
+<p>Compare com o concorrente e pegue o seu link de avaliação</p>
+<p>Compare: busque no Google Maps o seu serviço e a sua cidade, do jeito que um cliente buscaria (por exemplo, &quot;técnico de ar-condicionado em Campinas&quot;). Anote a sua nota, quantas avaliações você tem e quantas têm os 3 primeiros da lista. Essa diferença é o tamanho do problema.</p>
+<p>Pegue o link de avaliação: no computador, entre em business.google.com com a conta que administra o Perfil da Empresa. Clique em Ler avaliações e depois em Receba mais avaliações. Clique em Copiar pra pegar o link. Nessa mesma tela dá pra baixar o QR code (o QR só sai pelo computador).</p>
+<p>Guarde esse link: é ele que vai em todas as mensagens. Pra avaliar, o cliente precisa entrar numa Conta do Google, que pode ser criada com qualquer e-mail.</p>
+<h2>02 · Passo 2: Monte o agente de avaliação no Claude</h2>
+<p>Um Projeto com as instruções, que escreve as mensagens e as respostas</p>
+<p>O que é: um Projeto no Claude é uma pasta com instruções fixas. Tudo que você pedir dentro dele já segue essas instruções. Ele existe em todos os planos (o grátis cria até 5).</p>
+<p>Passo a passo: 1) No Claude, abra Projetos e crie um novo, com o nome &quot;Avaliações&quot;. 2) Nas instruções do projeto, cole o texto abaixo com as informações do seu negócio. 3) A partir daí, abra uma conversa dentro do projeto e mande: &quot;Mensagem pós-serviço pra Carla, manutenção do ar&quot;. Quando o cliente responder, cole a resposta dele e peça a sua.</p>
+<p>Sobre automação: o Claude não manda mensagem sozinho no seu WhatsApp. Ele escreve, você copia e envia. Pra quem tem muitos clientes por dia, dá pra automatizar o envio com a API oficial do WhatsApp (WhatsApp Business Platform, da Meta), que cobra por mensagem e pede alguém técnico. Comece no manual: em poucos dias você descobre se vale automatizar.</p>
+<div class="lbl2">Instruções do projeto pra copiar</div>
+<div class="code">Você é o assistente de avaliações da [nome da empresa], que faz [serviço] em [cidade]. Eu sou o [seu nome], [dono / gerente].</div>
+<p>Seu trabalho é escrever as mensagens de WhatsApp que eu mando aos clientes depois do serviço, e as respostas quando eles responderem.</p>
+<p>Regras:
+1. Português do Brasil, tom de conversa, curto. Assine como [seu nome].
+2. Toda mensagem pós-serviço vai com o link da página de avaliação: [link da página do passo 3]. O link vai para todos os clientes, sem exceção.
+3. Nunca peça nota alta, nunca ofereça desconto ou brinde em troca de avaliação e nunca diga o que a pessoa deve escrever.
+4. Se o cliente contar um problema, peça desculpas sem se justificar, pergunte o que aconteceu e ofereça uma ligação para resolver. Não peça para ele deixar de avaliar.
+5. Toda primeira mensagem termina com: &quot;Se não quiser mais receber mensagens, é só responder SAIR.&quot;
+6. Se eu pedir uma resposta para uma avaliação do Google, escreva até 3 frases, gentil, sem tom de venda, sem dado pessoal do cliente, assinada com o meu nome.</p>
+<h2>03 · Passo 3: Monte a página de avaliação</h2>
+<p>Uma página simples, com o link do Google pra todo mundo</p>
+<p>O que é: uma página com a sua cara, que o cliente abre pelo link da mensagem. Ela tem dois botões, sempre visíveis pra todo mundo: Avaliar no Google e Teve algum problema? Fala comigo.</p>
+<p>Passo a passo: 1) Cole o prompt abaixo no Claude, com o seu link de avaliação e o seu WhatsApp. 2) O Claude monta a página ao lado da conversa (o que ele chama de artifact). Peça os ajustes de cor e texto que quiser. 3) Clique em Publish (Publicar) e copie o link público. Quem recebe o link abre sem precisar de conta no Claude. Publicar está liberado nos planos Free, Pro e Max; no Team e no Enterprise o compartilhamento fica dentro da empresa.</p>
+<p>Atenção: não monte página que mostra o link do Google só pra quem deu nota alta. Isso é exatamente o que a política do Google proíbe.</p>
+<div class="lbl2">Prompt pra copiar no Claude</div>
+<div class="code">Crie uma página de avaliação para a minha empresa, em português do Brasil, bonita no celular. Ela vai ser um artifact publicado.</div>
+<p>Dados:
+- Empresa: [nome]
+- Serviço: [serviço]
+- Quem assina: [seu nome], [cargo]
+- Cores: [cores da marca]
+- Link de avaliação do Google: [cole o link]
+- Meu WhatsApp com DDD: [ex.: 5511999999999]</p>
+<p>A página tem:
+1. O nome da empresa no topo e um círculo com as iniciais.
+2. O título &quot;Como foi o serviço?&quot; e a frase &quot;Sua opinião no Google ajuda outras pessoas da cidade a encontrar a gente.&quot;
+3. Um botão grande &quot;Avaliar no Google&quot; que abre o link do Google em nova aba.
+4. Um segundo botão &quot;Teve algum problema? Fala comigo&quot;, que abre o WhatsApp em https://wa.me/[meu número] com a mensagem &quot;Oi, tive um problema com o serviço&quot;.</p>
+<p>Regras: os dois botões aparecem sempre, para todo mundo. Não coloque estrelas de nota antes do botão, nem filtro, nem formulário. Não guarde nenhum dado de quem abre a página.</p>
+<h2>04 · Passo 4: Mande pra todo cliente depois do serviço</h2>
+<p>No WhatsApp, no mesmo dia, sem escolher quem</p>
+<p>Quando: no mesmo dia do serviço, de preferência umas horas depois, quando a pessoa já viu que ficou bom. Mande pra todos os clientes atendidos, não só pros que pareceram satisfeitos.</p>
+<p>Como: peça a mensagem ao projeto do passo 2 ou use o modelo abaixo. No app WhatsApp Business, salve o texto como resposta rápida (Ferramentas comerciais → Respostas rápidas) pra mandar em dois toques.</p>
+<p>Se o cliente reclamar: cole a resposta dele no projeto e mande a resposta que o Claude escrever (modelo abaixo). Ligue, resolva e não peça pra ele apagar ou deixar de avaliar.</p>
+<p>Mande só pra quem é seu cliente e te passou o número no atendimento, e sempre com a opção de sair. É o que a LGPD pede: usar o dado do cliente pro que ele espera.</p>
+<div class="lbl2">Mensagens prontas (pós-serviço e resposta a problema)</div>
+<div class="code">MENSAGEM PÓS-SERVIÇO
+Oi, [nome do cliente]! Aqui é o [seu nome], da [empresa]. Fiz [o serviço] hoje e quero saber se ficou tudo certo.</div>
+<p>Se puder, deixa sua avaliação no Google. Leva 1 minuto e ajuda muito quem está procurando [o serviço] na cidade: [link da página]</p>
+<p>Se algo não ficou bom, me responde aqui que eu te ligo e resolvo.
+Se não quiser mais receber mensagens, é só responder SAIR.</p>
+<p>RESPOSTA PRA QUEM TEVE PROBLEMA
+Poxa, [nome], sinto muito. Não é assim que eu quero entregar. Me conta o que aconteceu? Posso te ligar hoje pra resolver?</p>
+<h2>05 · Passo 5: Chame de novo a cada 90 dias</h2>
+<p>Uma planilha que avisa quem precisa de manutenção</p>
+<p>Por que: muito serviço volta (limpeza do ar, revisão, manutenção). Quem lembra o cliente na hora certa é chamado de novo.</p>
+<p>Passo a passo: 1) Crie uma planilha (Google Planilhas ou Excel) com as colunas Cliente, WhatsApp, Serviço, Data e Retorno. 2) Na coluna Retorno, use a fórmula =D2+90 (a data do serviço mais 90 dias; troque a letra se a Data estiver em outra coluna) e arraste pras outras linhas. 3) Uma vez por semana, filtre quem tem retorno até hoje e peça ao projeto do passo 2 a mensagem de cada um.</p>
+<p>Se não souber montar a planilha, peça ao Claude: &quot;Monte uma planilha de clientes com as colunas Cliente, WhatsApp, Serviço, Data e Retorno = Data + 90 dias, e uma coluna Status que mostra &#x27;Chamar&#x27; quando o retorno chegar&quot;. Ele explica a fórmula passo a passo.</p>
+<p>90 dias é um ponto de partida. Ajuste pro seu serviço: tem coisa que volta em 30 dias, tem coisa que volta em 1 ano.</p>
+<div class="lbl2">Mensagem pronta do retorno</div>
+<div class="code">Oi, [nome do cliente]! Aqui é o [seu nome], da [empresa]. Já faz uns 3 meses do [serviço] que fizemos aí. Quer agendar a [manutenção / revisão] pra manter tudo funcionando? Tenho horário [dia] e [dia].
+Se não quiser mais receber mensagens, é só responder SAIR.
+06
+Passo 6: Responda toda avaliação</div>
+<p>O Claude escreve, você revisa e posta</p>
+<p>Por que: quem lê as avaliações vê como você trata o cliente. A orientação do Google: resposta curta, gentil, sem tom de venda, assinada com o seu nome. Na avaliação negativa, nada de dado pessoal do cliente nem discussão: peça desculpas e convide pra conversar no particular.</p>
+<p>Como: copie a avaliação, cole no projeto do passo 2 e peça &quot;Resposta pra esta avaliação&quot;. Revise e poste em business.google.com → Ler avaliações → Responder.</p>
+<div class="lbl2">Modelos de resposta</div>
+<div class="code">AVALIAÇÃO POSITIVA
+Oi, [nome]! Obrigado por escolher a [empresa]. Que bom que [o serviço] ficou do jeito que você queria. Precisando, é só chamar.
+— [seu nome]</div>
+<p>AVALIAÇÃO NEGATIVA
+Oi, [nome]. Sinto muito pela sua experiência, não é o padrão que a gente quer entregar. Quero entender o que aconteceu e resolver: me chama no [WhatsApp ou telefone da empresa].
+— [seu nome]
+Bônus: o que não fazer
+Não filtre quem recebe o link</p>
+<p>Mandar o link do Google só pra quem deu nota alta é proibido pela política do Google. O link vai pra todo mundo.</p>
+<p>Não dê nada em troca</p>
+<p>Desconto, brinde ou sorteio em troca de avaliação também é proibido, e o Google pode remover as avaliações.</p>
+<p>Não pressione no balcão</p>
+<p>Nada de pedir pra avaliar na frente do técnico ou da atendente. Mande o link e deixe o cliente avaliar quando quiser.</p>
+<p>Não escreva pelo cliente</p>
+<p>Não sugira texto nem palavras pra avaliação. Avaliação boa é a que conta a experiência real.</p>
+<p>Não compre nem invente avaliação</p>
+<p>Avaliação falsa, de parente ou de funcionário é engajamento falso. O risco é perder as avaliações e a visibilidade do perfil.</p>
+<p>Links oficiais
+Política de conteúdo do Google Maps
+Ajuda do Google
+Link e QR code de avaliação
+Ajuda do Perfil da Empresa
+Ler e responder avaliações
+Ajuda do Perfil da Empresa
+Perfil da Empresa no Google
+business.google.com
+Projetos no Claude
+Central de ajuda do Claude
+Publicar um artifact
+Central de ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O segredo não é a ferramenta, é a constância. Pedir avaliação pra todo cliente, todo dia, rende mais que qualquer campanha. Comece hoje com os clientes desta semana e, em um mês, olhe de novo a sua posição no Google Maps.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b99/guia.pdf">https://guias.avoraai.io/b99/guia.pdf</a></td><td>Caminho padrão /b99/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b99</td><td><a href="https://guias.avoraai.io/b99/obrigado">https://guias.avoraai.io/b99/obrigado</a></td></tr><tr><td>Política de conteúdo do Google Maps Ajuda do Google</td><td><a href="https://support.google.com/contributionpolicy/answer/7400114">https://support.google.com/contributionpolicy/answer/7400114</a></td></tr><tr><td>Link e QR code de avaliação Ajuda do Perfil da Empresa</td><td><a href="https://support.google.com/business/answer/16816815">https://support.google.com/business/answer/16816815</a></td></tr><tr><td>Ler e responder avaliações Ajuda do Perfil da Empresa</td><td><a href="https://support.google.com/business/answer/3474122">https://support.google.com/business/answer/3474122</a></td></tr><tr><td>Perfil da Empresa no Google business.google.com</td><td><a href="https://business.google.com">https://business.google.com</a></td></tr><tr><td>Projetos no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9517075-what-are-projects">https://support.claude.com/en/articles/9517075-what-are-projects</a></td></tr><tr><td>Publicar um artifact Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9547008-publishing-and-sharing-artifacts">https://support.claude.com/en/articles/9547008-publishing-and-sharing-artifacts</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Dey5j36HLUd/">instagram.com/p/Dey5j36HLUd</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-google-maps.</footer></div></body></html>

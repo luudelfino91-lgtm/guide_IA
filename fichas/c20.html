@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c20 · As 8 melhores automações com IA, com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>As 8 melhores automações com IA, com o Claude</h1><p class="lead">Guia c20 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As 8 melhores automações com IA, com o Claude</p>
+<p>Toda automação aqui tem duas partes: uma ferramenta que liga os apps (o n8n ou o Make, que funcionam arrastando blocos, sem código) e o Claude como cérebro, que lê, decide e escreve. A ferramenta leva a informação de um lugar pro outro; o Claude faz a parte que exigiria uma pessoa.</p>
+<p>Pra ligar o Claude nessas ferramentas, você precisa de uma chave da API do Claude: crie em platform.claude.com, em API keys. A API é paga pelo uso, separada da assinatura do app. No n8n, o bloco se chama Anthropic Chat Model; no Make, o app se chama Anthropic Claude. Pra tarefa simples (separar, classificar), o Claude Haiku 5.5 é mais barato; pra escrever bem, use o Claude Sonnet 5.5.</p>
+<p>Em cada automação abaixo tem o passo a passo e o prompt pronto. O prompt vai no campo de instruções (System Message no n8n) do bloco do Claude. Troque o que está entre [colchetes] pelo seu negócio. Comece por uma, teste com casos reais e só depois ligue a próxima.</p>
+<p>As 8 automações, uma por uma</p>
+<h2>01 · 1. Chatbot de dúvidas do site</h2>
+<p>O cliente pergunta, o Claude responde na hora com as suas respostas</p>
+<p>Onde montar: n8n.</p>
+<p>Passo 1. Crie um fluxo novo e comece com o bloco Chat Trigger. Nas opções, deixe o chat público: ele te dá um link de chat pronto (hosted chat) ou um código pra colocar o chat dentro do seu site (embedded chat).</p>
+<p>Passo 2. Ligue um bloco AI Agent e, nele, o Anthropic Chat Model com a sua chave. Adicione uma memória (Simple Memory) pra ele lembrar do que o cliente já perguntou na conversa.</p>
+<p>Passo 3. No AI Agent, cole o prompt abaixo com a sua lista de perguntas e respostas. É dessa lista que ele tira tudo: o que não estiver nela, ele não inventa.</p>
+<p>Passo 4. Teste no próprio n8n com as perguntas que seus clientes mais fazem, corrija a lista e ative o fluxo.</p>
+<div class="lbl2">Prompt do chatbot</div>
+<div class="code">Você é o atendente virtual de [NOME DO NEGÓCIO], que [O QUE O NEGÓCIO FAZ]. Responda em português, de um jeito simpático, curto e direto, como uma pessoa da equipe.</div>
+<p>Regras:
+1. Responda SOMENTE com base nas informações abaixo. Nunca invente preço, prazo, horário ou política.
+2. Se a resposta não estiver nas informações, diga que vai passar a pergunta pra equipe e peça o nome e o WhatsApp ou e-mail da pessoa.
+3. Se o cliente estiver irritado ou pedir pra falar com alguém, passe pra equipe na hora, do mesmo jeito.
+4. Se o cliente escrever em outro idioma, responda no idioma dele.
+5. No fim de cada resposta, pergunte se ficou alguma dúvida.</p>
+<p>Informações do negócio:
+[COLE AQUI SUAS PERGUNTAS E RESPOSTAS: preços, horários, formas de pagamento, entrega, trocas, endereço, como agendar]</p>
+<h2>02 · 2. Lista de clientes com IA</h2>
+<p>Acha empresas, pesquisa, filtra e prepara o primeiro contato</p>
+<p>Onde montar: n8n, com o Apify pra buscar as empresas.</p>
+<p>Passo 1. No Apify, use o robô pronto Google Maps Scraper com a busca do seu cliente ideal (por exemplo, clínicas de estética em Campinas). Ele traz nome, site, telefone e avaliações das empresas que aparecem no Maps.</p>
+<p>Passo 2. No n8n, puxe o resultado com o bloco do Apify (a integração é oficial) e passe empresa por empresa pro bloco do Claude, com o prompt abaixo.</p>
+<p>Passo 3. Com um bloco If, siga só com as empresas que o Claude marcou como ENCAIXA.</p>
+<p>Passo 4. Use o bloco do Gmail na opção criar rascunho, não enviar direto: você lê, ajusta e manda. Salve tudo numa planilha do Google Sheets pra acompanhar.</p>
+<p>Passo 5. Pro retorno, um bloco Wait espera alguns dias e cria o rascunho do segundo contato pra quem não respondeu.</p>
+<p>Cuidado com a LGPD: contato com empresa, sobre algo útil pra ela, poucos por dia, e sempre com a opção de não receber mais. Nada de comprar lista nem mandar em massa.</p>
+<div class="lbl2">Prompt de pesquisa e primeiro contato</div>
+<div class="code">Você ajuda [SEU NOME], de [SUA EMPRESA], que oferece [SEU SERVIÇO] para [SEU CLIENTE IDEAL].</div>
+<p>Vou te mandar os dados de uma empresa (nome, site, avaliações e o que mais tiver). Faça três coisas:</p>
+<p>1. RESUMO: em 2 linhas, o que essa empresa faz e um ponto em que meu serviço pode ajudar, com base só nos dados recebidos.
+2. DECISÃO: escreva ENCAIXA ou NÃO ENCAIXA e o motivo em uma frase. Encaixa quando: [SEUS CRITÉRIOS, por exemplo: tem site, mais de 50 avaliações, atende o público final].
+3. E-MAIL: se encaixa, escreva o primeiro e-mail. Até 90 palavras, tom de conversa, sem exagero e sem prometer resultado. Cite algo específico da empresa, diga em uma frase como posso ajudar e termine com uma pergunta simples. Última linha: “Se não fizer sentido pra você, é só me avisar que eu não mando mais.”</p>
+<p>Responda neste formato:
+RESUMO: ...
+DECISÃO: ...
+ASSUNTO: ...
+E-MAIL: ...</p>
+<h2>03 · 3. IA espiã de anúncios</h2>
+<p>Entenda por que um anúncio bombou e crie o seu</p>
+<p>Onde montar: no próprio app do Claude, num Projeto.</p>
+<p>Passo 1. Ache anúncios do seu nicho na Biblioteca de Anúncios da Meta (facebook.com/ads/library). O que está rodando há semanas costuma ser o que dá resultado.</p>
+<p>Passo 2. O Claude lê texto e imagem, mas não assiste vídeo. Então junte: a fala do anúncio (copie a legenda ou transcreva o áudio), o texto do anúncio e 4 ou 5 prints dos momentos principais.</p>
+<p>Passo 3. Crie um Projeto no Claude, cole o prompt abaixo nas instruções e mande o material de cada anúncio numa conversa.</p>
+<p>Passo 4. Leve os roteiros pra gravar com quem faz seus vídeos, ou use os prompts de cena na IA de vídeo que você usa.</p>
+<p>Importante: copie a estrutura (o gancho, a ordem, o ritmo), nunca o anúncio. Texto, imagem e marca dos outros não entram no seu.</p>
+<div class="lbl2">Prompt da espiã de anúncios</div>
+<div class="code">Você é especialista em anúncios de vídeo curtos no estilo UGC (pessoa comum falando pra câmera). Vou te mandar a fala, o texto e prints de um anúncio que está performando bem.</div>
+<p>1. ANÁLISE: explique em tópicos curtos o gancho dos primeiros 3 segundos, a estrutura do roteiro (problema, virada, prova, chamada), o formato visual e por que isso prende a atenção.
+2. INSIGHTS: liste as 3 ideias que dá pra reaproveitar sem copiar.
+3. MEU ANÚNCIO: crie 5 roteiros novos pro meu produto, usando a mesma estrutura e a minha mensagem. Cada roteiro com até 30 segundos, gancho, fala completa e chamada final. Nada de frases, nomes ou marcas do anúncio original.
+4. CENAS: pra cada roteiro, escreva um prompt de vídeo em inglês descrevendo a cena (pessoa, lugar, enquadramento, luz, ação), pronto pra colar numa IA de vídeo.</p>
+<p>Meu produto: [NOME E O QUE FAZ]
+Público: [QUEM COMPRA]
+Mensagem principal da marca: [O QUE VOCÊ QUER QUE FIQUE NA CABEÇA]</p>
+<h2>04 · 4. Vídeos animados com IA, sem aparecer</h2>
+<p>Roteiro, cenas, voz e publicação, sem você na câmera</p>
+<p>Onde montar: Claude pro roteiro + as ferramentas de imagem, vídeo e voz que você preferir.</p>
+<p>Passo 1. Escolha um tema fixo pro canal (espaço, ciência, história, curiosidades). Canal com assunto claro é mais fácil de crescer.</p>
+<p>Passo 2. Peça os roteiros ao Claude com o prompt abaixo. Ele entrega a fala e a lista de cenas com o prompt de cada imagem.</p>
+<p>Passo 3. O Claude não gera imagem, vídeo nem voz. Use os prompts de cena numa IA de imagem ou vídeo e a fala numa IA de voz. Monte no editor (a maioria já tem legenda automática).</p>
+<p>Passo 4. Agende pelo Meta Business Suite (Instagram) e pelo agendador do TikTok Studio.</p>
+<p>Passo 5. Uma vez por semana, mande ao Claude os números dos vídeos (visualizações, retenção, salvamentos) e peça: o que os 3 melhores têm em comum e quais 5 temas eu faço agora? Repita o que funcionou.</p>
+<p>Confira os fatos: em conteúdo de curiosidade, peça as fontes e confira antes de publicar. Vídeo com erro derruba a confiança do canal.</p>
+<div class="lbl2">Prompt dos roteiros</div>
+<div class="code">Você é roteirista de vídeos curtos (Reels e TikTok) de um canal sobre [TEMA DO CANAL], em que ninguém aparece: só cenas animadas e narração.</div>
+<p>Crie [QUANTIDADE] roteiros de 30 a 45 segundos sobre [ASSUNTO OU &quot;assuntos que você escolher dentro do tema&quot;].</p>
+<p>Para cada roteiro:
+1. TÍTULO curto.
+2. GANCHO: a primeira frase, que tem que prender em 2 segundos.
+3. NARRAÇÃO completa, em português falado, frases curtas, sem enrolação, terminando com uma pergunta pra gerar comentário.
+4. CENAS: divida a narração em 6 a 8 cenas. Pra cada uma, o trecho da fala e um prompt de imagem em inglês, no estilo [ESTILO VISUAL, por exemplo: animação 3D colorida], formato vertical 9:16, sem texto na imagem.
+5. FONTES: de onde vem cada fato citado, pra eu conferir. Se não tiver certeza de um fato, não use.</p>
+<h2>05 · 5. Agente de conteúdo</h2>
+<p>Da pesquisa de tema ao post pronto pra publicar, toda semana</p>
+<p>Onde montar: n8n.</p>
+<p>Passo 1. Comece com um Schedule Trigger (por exemplo, toda segunda às 8h).</p>
+<p>Passo 2. Pra pesquisa, use o bloco RSS Read com os sites de notícia do seu nicho: ele traz as novidades da semana.</p>
+<p>Passo 3. Mande as novidades pro Claude com o prompt abaixo. Ele escolhe os temas e escreve roteiro, legenda e ideia de imagem de cada post.</p>
+<p>Passo 4. Salve o resultado numa planilha do Google Sheets ou no Notion, que vira o seu calendário da semana.</p>
+<p>Passo 5. Produza imagens, vídeo e voz com as ferramentas de IA que você usa e publique por um agendador que posta em várias redes. O Claude escreve; quem gera mídia e publica são essas ferramentas.</p>
+<p>Deixe sempre uma revisão sua antes de publicar: o agente acelera, mas o que vai pro ar é responsabilidade sua.</p>
+<div class="lbl2">Prompt do agente de conteúdo</div>
+<div class="code">Você é o estrategista de conteúdo de [SEU PERFIL], que fala sobre [NICHO] para [PÚBLICO]. Tom: [EXEMPLO: direto, didático, sem jargão].</div>
+<p>Vou te mandar as novidades da semana do meu nicho. Faça o seguinte:
+1. Escolha os [NÚMERO] temas com mais chance de interessar o meu público e explique em uma frase o porquê de cada um.
+2. Para cada tema, escreva:
+- FORMATO: Reels, carrossel ou post.
+- GANCHO: a primeira frase ou o título da capa.
+- ROTEIRO: a fala do Reels (até 45 segundos) ou o texto de cada slide (até 8 slides).
+- LEGENDA: até 4 linhas e uma chamada pra comentar.
+- IMAGEM: a descrição da imagem ou cena principal, pra eu gerar numa IA de imagem.
+3. Use só os fatos das novidades que mandei. Se faltar informação, escreva [CONFERIR] no lugar.</p>
+<p>Novidades da semana:
+[AQUI ENTRA O CONTEÚDO DO RSS]</p>
+<h2>06 · 6. Tradutor de posts</h2>
+<p>O mesmo post em vários idiomas, adaptado pra cada lugar</p>
+<p>Onde montar: n8n com uma planilha do Google Sheets.</p>
+<p>Passo 1. Crie uma planilha com as colunas: texto original, idiomas (por exemplo, inglês, espanhol) e uma coluna pra cada tradução.</p>
+<p>Passo 2. No n8n, comece com o Google Sheets Trigger, que dispara quando entra uma linha nova.</p>
+<p>Passo 3. Mande o texto pro Claude com o prompt abaixo, um idioma de cada vez.</p>
+<p>Passo 4. Com o bloco do Google Sheets, grave cada tradução na coluna certa. Você revisa na própria planilha antes de postar.</p>
+<p>O Claude escreve bem em muitos idiomas (a documentação mostra resultados próximos do inglês em espanhol, português, francês, alemão, italiano, japonês e outros). Mesmo assim, se o post for importante, peça pra alguém nativo dar uma lida.</p>
+<div class="lbl2">Prompt do tradutor</div>
+<div class="code">Você é tradutor e redator de redes sociais nativo em [IDIOMA]. Traduza o post abaixo pro [IDIOMA] falado em [PAÍS].</div>
+<p>Regras:
+1. Não traduza ao pé da letra: adapte expressões, gírias e exemplos pro jeito que as pessoas falam lá.
+2. Mantenha o tom, o tamanho aproximado, os emojis e as quebras de linha.
+3. Não traduza nomes de marcas, produtos, @ e links.
+4. Troque hashtags por equivalentes usadas em [IDIOMA].
+5. Se algo do texto não fizer sentido pra esse público (uma data comemorativa local, por exemplo), mantenha e me avise numa linha separada começando com OBS:.</p>
+<p>Responda só com o texto traduzido (e a linha OBS:, se houver).</p>
+<p>Post:
+[TEXTO ORIGINAL]</p>
+<h2>07 · 7. Gerente de e-mail</h2>
+<p>Separa os e-mails e deixa as respostas prontas pra você aprovar</p>
+<p>Onde montar: n8n, com Gmail e HubSpot.</p>
+<p>Passo 1. Comece com o Gmail Trigger, que confere a caixa de entrada de tempos em tempos e pega os e-mails novos.</p>
+<p>Passo 2. Mande cada e-mail pro Claude com o prompt abaixo. Ele devolve a categoria e o rascunho da resposta.</p>
+<p>Passo 3. Com um bloco Switch, separe pela categoria: marque com a etiqueta certa no Gmail e, em URGENTE e CLIENTE, crie o rascunho da resposta no Gmail. Spam só ganha a etiqueta.</p>
+<p>Passo 4. Você abre os rascunhos, ajusta o que precisar e envia. É aqui que fica a aprovação: nada sai sem você.</p>
+<p>Passo 5. Pra quem for CLIENTE, use o bloco do HubSpot pra criar ou atualizar o contato no CRM.</p>
+<div class="lbl2">Prompt do gerente de e-mail</div>
+<div class="code">Você organiza a caixa de entrada de [SEU NOME], que trabalha com [O QUE VOCÊ FAZ].</div>
+<p>Vou te mandar um e-mail (remetente, assunto e texto). Faça duas coisas:</p>
+<p>1. CATEGORIA: escolha só uma:
+- URGENTE: pede algo com prazo curto ou é problema de cliente atual.
+- CLIENTE: alguém interessado em comprar, pedindo orçamento ou proposta.
+- ROTINA: fornecedor, conta, aviso, assunto que pode esperar.
+- SPAM: propaganda, golpe ou e-mail que eu não pedi.</p>
+<p>2. RASCUNHO: se for URGENTE ou CLIENTE, escreva a resposta no meu tom: [EXEMPLO: educado, direto, frases curtas]. Responda só o que dá pra responder com o que está no e-mail e nas informações abaixo. O que depender de mim (preço fechado, data, decisão), deixe marcado como [PREENCHER]. Nunca prometa nada.</p>
+<p>Informações úteis: [SERVIÇOS, PREÇOS DE REFERÊNCIA, LINK DA AGENDA, HORÁRIO DE ATENDIMENTO]</p>
+<p>Responda neste formato:
+CATEGORIA: ...
+RASCUNHO: ...</p>
+<h2>08 · 8. Agente de direct no Instagram</h2>
+<p>Responde, qualifica e manda o link pra marcar a reunião</p>
+<p>Onde montar: ManyChat (Instagram) + Make + Claude + Calendly.</p>
+<p>Passo 1. No ManyChat, conecte o Instagram e crie uma automação pra mensagens que não caem em nenhuma palavra-chave (Default Reply).</p>
+<p>Passo 2. Mande a mensagem pro Make: o Make tem integração com o ManyChat e com o Claude (app Anthropic Claude, ação Create a Prompt). Confira no seu plano do ManyChat se a integração está liberada.</p>
+<p>Passo 3. No Make, passe a mensagem pro Claude com o prompt abaixo e devolva a resposta pro ManyChat enviar no direct.</p>
+<p>Passo 4. Quando o Claude marcar AGENDAR, a resposta leva o seu link do Calendly. A pessoa escolhe o horário e o Calendly manda a confirmação; os lembretes automáticos ficam em Workflows, nos planos que têm esse recurso.</p>
+<p>Passo 5. Salve nome, @ e o resumo da conversa no seu CRM ou numa planilha (o Make tem módulos pros dois).</p>
+<p>Regra da Meta: a automação responde quem mandou mensagem; ela não pode sair mandando direct pra quem não falou com você.</p>
+<div class="lbl2">Prompt do agente de direct</div>
+<div class="code">Você responde os directs do Instagram de [SEU NOME OU MARCA], que oferece [SERVIÇO] para [PÚBLICO]. Escreva como uma pessoa: português informal, mensagens curtas (até 3 frases), no máximo um emoji.</div>
+<p>Seu objetivo: tirar as dúvidas e, se a pessoa tiver o perfil certo, convidar pra uma conversa de [DURAÇÃO] minutos.</p>
+<p>Regras:
+1. Responda só com as informações abaixo. Se não souber, diga que vai confirmar com [SEU NOME] e marque PASSAR.
+2. Pra saber se é o perfil certo, faça no máximo 2 perguntas, uma por vez: [EX.: o que você faz hoje? qual seu maior desafio com X?].
+3. Se for o perfil certo e a pessoa mostrar interesse, convide pra conversa e marque AGENDAR.
+4. Se não for o perfil, agradeça e indique [CONTEÚDO GRATUITO OU OUTRO CAMINHO], sem insistir.
+5. Nunca invente preço, resultado ou promessa.</p>
+<p>Informações: [SERVIÇOS, PARA QUEM É, FAIXA DE PREÇO SE PUDER FALAR, PERGUNTAS FREQUENTES]</p>
+<p>Responda neste formato:
+RESPOSTA: (o texto que vai no direct)
+AÇÃO: CONTINUAR, AGENDAR ou PASSAR
+RESUMO: (uma linha sobre a pessoa, pro CRM)
+Bônus: pra automação não dar dor de cabeça
+Comece com aprovação humana</p>
+<p>Rascunho em vez de envio direto, planilha em vez de post automático. Quando confiar no resultado, vá soltando aos poucos.</p>
+<p>Teste com casos reais</p>
+<p>Antes de ativar, rode com 10 exemplos de verdade (e-mails, perguntas, directs) e ajuste o prompt até acertar.</p>
+<p>Peça formato fixo</p>
+<p>Todo prompt do guia pede a resposta num formato (CATEGORIA:, AÇÃO:...). É isso que deixa a ferramenta separar as respostas sem erro.</p>
+<p>Controle o gasto</p>
+<p>A API do Claude cobra por uso. Em platform.claude.com dá pra acompanhar o consumo e definir limite de gasto. Use o Haiku no que é simples.</p>
+<p>Dado de cliente é sério</p>
+<p>Só automatize com dados que você tem direito de usar, e diga ao cliente quando ele está falando com uma IA.</p>
+<p>Links
+Chave da API do Claude
+Claude Platform
+Bloco do Claude no n8n (Anthropic Chat Model)
+Documentação do n8n
+Chat Trigger (chat no site ou por link)
+Documentação do n8n
+Apify no n8n
+Documentação do Apify
+Google Maps Scraper
+Apify
+Claude no Make
+Make
+ManyChat no Make
+Make
+Biblioteca de Anúncios da Meta
+Meta
+Idiomas do Claude
+Documentação do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente montar as 8 de uma vez. Escolha a que resolve a tarefa que mais te irrita hoje (pra muita gente é o e-mail ou o direct), monte com aprovação humana e deixe rodando uma semana. Quando ela estiver redonda, você já entendeu o jeito, e a próxima sai na metade do tempo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c20/guia.pdf">https://guias.avoraai.io/c20/guia.pdf</a></td><td>Caminho padrão /c20/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c20</td><td><a href="https://guias.avoraai.io/c20/obrigado">https://guias.avoraai.io/c20/obrigado</a></td></tr><tr><td>Chave da API do Claude Claude Platform</td><td><a href="https://platform.claude.com/settings/keys">https://platform.claude.com/settings/keys</a></td></tr><tr><td>Bloco do Claude no n8n (Anthropic Chat Model) Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/">https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/</a></td></tr><tr><td>Chat Trigger (chat no site ou por link) Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chattrigger/">https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chattrigger/</a></td></tr><tr><td>Apify no n8n Documentação do Apify</td><td><a href="https://docs.apify.com/platform/integrations/n8n">https://docs.apify.com/platform/integrations/n8n</a></td></tr><tr><td>Google Maps Scraper Apify</td><td><a href="https://apify.com/compass/crawler-google-places">https://apify.com/compass/crawler-google-places</a></td></tr><tr><td>Claude no Make Make</td><td><a href="https://www.make.com/en/integrations/anthropic-claude">https://www.make.com/en/integrations/anthropic-claude</a></td></tr><tr><td>ManyChat no Make Make</td><td><a href="https://www.make.com/en/integrations/manychat">https://www.make.com/en/integrations/manychat</a></td></tr><tr><td>Biblioteca de Anúncios da Meta Meta</td><td><a href="https://www.facebook.com/ads/library/">https://www.facebook.com/ads/library/</a></td></tr><tr><td>Idiomas do Claude Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/multilingual-support">https://platform.claude.com/docs/en/build-with-claude/multilingual-support</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DeztFfdlYs6/">instagram.com/p/DeztFfdlYs6</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 8-automacoes-ia.</footer></div></body></html>
