@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i13 · Transforme o Claude no seu designer gráfico — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Transforme o Claude no seu designer gráfico</h1><p class="lead">Guia i13 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Transforme o Claude no seu designer gráfico</p>
+<p>Arte feita por IA costuma sair com a mesma cara: degradê roxo, emoji no lugar de ícone, um monte de caixinhas iguais. Não é falta de prompt bom. É que o Claude não tem nada seu pra seguir. A solução é dar a ele uns poucos arquivos que ele lê antes de desenhar qualquer coisa.</p>
+<p>Tudo aqui roda no Claude Code, que é a aba Code do app do Claude no computador (a partir do plano Pro; no Free ele não vem). Crie uma pasta no computador só pras suas artes, por exemplo designer-grafico, abra a aba Code e escolha essa pasta. É nela que os arquivos vão morar.</p>
+<p>Um detalhe importante: o Claude não pinta imagem como um gerador de imagens. Ele monta a arte com código (como uma página) e entrega em PNG ou PDF. Por isso ele acerta texto, cor e alinhamento, e consegue conferir o próprio trabalho.</p>
+<p>Os 6 passos</p>
+<h2>01 · Passo 1: dê ao Claude regras da casa</h2>
+<p>Um prompt cria o CLAUDE.md com 4 linhas</p>
+<p>O CLAUDE.md é um arquivo que o Claude Code lê sozinho toda vez que você abre a pasta. São 4 linhas: ler a sua marca, não inventar, perguntar quando faltar algo e conferir antes de mostrar. Cole este prompt uma vez e o Claude escreve o arquivo pra você. Nunca mais precisa colar.</p>
+<div class="lbl2">Prompt pra copiar (o do slide 3)</div>
+<div class="code">Adicione isto ao meu arquivo CLAUDE.md, e crie o arquivo se ele não existir:
+Antes de tudo, leia meu arquivo REFERENCE.md inteiro.
+Nada de inventar: todo valor sai dele.
+Se algo não estiver lá, pergunte em vez de escolher.
+Confira você mesmo. Corrija o que falhar e só então me mostre.</div>
+<p>A última linha é a que mais faz diferença: ela obriga o Claude a comparar a arte com as suas regras antes de você ver.</p>
+<h2>02 · Passo 2: escreva a sua marca</h2>
+<p>O REFERENCE.md guarda todo valor que o Claude pode usar</p>
+<p>Primeiro faça o passo 3 (as 5 artes na pasta exemplos). Depois mande este prompt. O Claude olha as artes e escreve as regras da sua marca num arquivo só: cores com o código de cada uma, fontes, tamanhos, espaços, onde vai o logo e o que nunca fazer.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Na pasta exemplos estão cinco artes de que eu já gosto.</div>
+<p>Escreva um arquivo chamado REFERENCE.md que qualquer IA possa ler antes de criar algo pra mim. Ele precisa ter:</p>
+<p>1. Cada cor com o código hex e pra que serve cada uma
+2. As fontes, os tamanhos e o espaço entre as coisas
+3. Onde vai o meu logo (ou nome e foto) e quanto espaço livre ele precisa em volta
+4. Cinco coisas que a minha marca nunca faz
+5. Um exemplo, descrito por inteiro, de uma arte feita do jeito certo</p>
+<p>Pergunte sobre tudo o que você não conseguir tirar das artes.</p>
+<p>Me mostre o arquivo antes de salvar.</p>
+<p>Leia o arquivo antes de aprovar. Se uma cor estiver um pouco diferente, passe o código certo: tire do seu site ou do arquivo original da arte, não de memória.</p>
+<h2>03 · Passo 3: junte 5 artes que você curte</h2>
+<p>Uma pasta de exemplos</p>
+<p>Dentro da pasta do projeto, crie uma pasta chamada exemplos e coloque 5 artes que você gosta: seus melhores posts, seu banner, seu site, uma apresentação. Print serve. É dessa pasta que o Claude parte: ele começa pela arte mais parecida com o que você pediu.</p>
+<p>Se você tem um material feito por designer (um manual da marca, um arquivo do Figma), coloque também. É a melhor referência que existe.</p>
+<h2>04 · Passo 4: ligue as 2 skills de design</h2>
+<p>Liga uma vez e elas entram sempre que precisar</p>
+<p>Skill é um pacote de instruções que o Claude carrega sozinho quando o assunto aparece. Estas duas cuidam da arte:</p>
+<p>canvas-design (da Anthropic, a empresa do Claude): cria a arte do zero, em PNG ou PDF, a partir de uma ideia de estilo. No Claude Code, cole os dois comandos abaixo, um de cada vez. Ela vem num pacote de exemplos oficial, junto com outras skills.</p>
+<div class="lbl2">Comandos pra colar no Claude Code (um por vez)</div>
+<div class="code">/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills</div>
+<p>Depois feche e abra a aba Code de novo. No site do Claude (claude.ai), nos planos pagos, a canvas-design também aparece pra ligar em Customize &gt; Skills.</p>
+<h2>05 · Passo 4: a segunda skill</h2>
+<p>remove-ai-design-slop, que tira a cara de IA</p>
+<p>Grátis, do próprio autor do carrossel original: uma lista de 29 sinais que denunciam arte feita por IA, como degradê roxo, faixa colorida na borda do card e emoji no lugar de ícone. O Claude confere a arte contra essa lista. Pra instalar, mande este pedido no Claude Code:</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="code">Instala a skill do repositório github.com/charlie947/remove-ai-design-slop: baixa o repositório e copia a pasta skills/remove-ai-design-slop para ~/.claude/skills/</div>
+<p>Depois feche e abra a aba Code de novo. Pra conferir, pergunte: quais skills você tem?</p>
+<h2>06 · Passo 5: peça 3, fique com 1</h2>
+<p>Nunca aceite a primeira versão</p>
+<p>Se você pega a primeira que vem, passa o tempo polindo uma ideia fraca. Peça três ideias diferentes, lado a lado, e escolha a que mais tem a sua cara.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Crie 3 versões de [O QUE VOCÊ QUER: um post sobre X, um banner, a capa de um carrossel]. Cada versão com uma ideia de layout diferente, não a mesma arte com outra cor. Siga o REFERENCE.md e parta do exemplo mais parecido da pasta exemplos. Exporte as 3 em PNG, 1080 x 1350, com os nomes v1, v2 e v3, pra eu comparar lado a lado.</div>
+<p>Escolhida a melhor, peça o polimento final. É aqui que entra a linha 4 do CLAUDE.md: o Claude confere antes de te mostrar.</p>
+<h2>07 · Polimento: o Claude confere o próprio trabalho</h2>
+<p>O pedido do slide 8</p>
+<p>Diga o que precisa estar certo. O Claude ajusta, confere item por item e só então mostra.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Dá um polimento na v2, a que eu escolhi. O título tem que dar pra ler no celular, nada minúsculo, sem espaço vazio. Confira cada item antes de me mostrar.
+08
+Passo 6: salve a vencedora</div>
+<p>Ela volta pra pasta de exemplos</p>
+<p>Toda arte aprovada vira ponto de partida da próxima. É por isso que o resultado melhora a cada semana: a pasta de exemplos vai ficando cada vez mais a sua cara.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Salva a versão final na pasta exemplos, com um nome que diga o que ela é. Se nesta arte eu pedi alguma regra nova (uma cor, um tamanho, algo pra nunca fazer), anote também no REFERENCE.md.
+09
+Extra: o manual de construção (DESIGN.md)</div>
+<p>Opcional, depois do passo 2</p>
+<p>O REFERENCE.md diz o que pode. O DESIGN.md diz como montar: nomes das cores, tamanhos, espaços e os elementos que você usa. Ajuda quando você faz muita arte.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Leia o REFERENCE.md e todas as artes da pasta exemplos.</div>
+<p>Escreva o DESIGN.md na pasta do projeto. É o manual de construção, não um painel de inspiração. Ele precisa ter:</p>
+<p>1. As cores nomeadas pela função (fundo, texto, destaque, apagado), cada uma com o código hex
+2. Os tamanhos de letra, em números de verdade, e qual fonte vai onde
+3. Uma escala de espaços, com poucos valores que eu repito em tudo
+4. Os elementos que eu realmente uso, e pra que serve cada um
+5. Um registro de decisões no fim, onde toda escolha daqui pra frente fica anotada</p>
+<p>Trabalhe com o que ESTÁ na referência e nas artes. Onde elas discordarem, me pergunte.</p>
+<p>Me mostre o arquivo antes de salvar.
+Bônus
+Uma cor de destaque só</p>
+<p>Um dos 29 sinais da lista: arte com várias cores de destaque parece modelo pronto. Escolha uma e use sempre do mesmo jeito.</p>
+<p>Fuja do degradê roxo e azul</p>
+<p>É o sinal mais forte de arte feita por IA, segundo a lista. Se aparecer, peça pra trocar pela cor da sua marca.</p>
+<p>Emoji não é ícone</p>
+<p>Outro sinal da lista: emoji no lugar de ícone. Peça ícone desenhado ou nada.</p>
+<p>Tem pouca coisa? Corte, não diminua</p>
+<p>Se o texto não cabe, não reduza a letra: tire um item. Quem vê no celular decide em menos de dois segundos.</p>
+<p>Links
+remove-ai-design-slop (os 29 sinais)
+GitHub, grátis
+Skills da Anthropic (canvas-design)
+GitHub oficial
+Claude Code no app do computador
+Documentação oficial
+Como o Claude lembra (CLAUDE.md)
+Documentação oficial
+Usando skills no Claude
+Central de ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não pule o passo 3. As 5 artes da pasta de exemplos valem mais que qualquer prompt: é delas que o Claude tira a sua cara. Comece com o que você já tem, mesmo que sejam prints, e deixe a pasta crescer a cada arte aprovada.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/i13/guia.pdf">https://guias.avoraai.io/i13/guia.pdf</a></td><td>Caminho padrão /i13/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia i13</td><td><a href="https://guias.avoraai.io/i13/obrigado">https://guias.avoraai.io/i13/obrigado</a></td></tr><tr><td>remove-ai-design-slop (os 29 sinais) GitHub, grátis</td><td><a href="https://github.com/charlie947/remove-ai-design-slop">https://github.com/charlie947/remove-ai-design-slop</a></td></tr><tr><td>Skills da Anthropic (canvas-design) GitHub oficial</td><td><a href="https://github.com/anthropics/skills">https://github.com/anthropics/skills</a></td></tr><tr><td>Claude Code no app do computador Documentação oficial</td><td><a href="https://code.claude.com/docs/en/desktop-quickstart">https://code.claude.com/docs/en/desktop-quickstart</a></td></tr><tr><td>Como o Claude lembra (CLAUDE.md) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Usando skills no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">https://support.claude.com/en/articles/12512180-using-skills-in-claude</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfaxBFqDDKF/">instagram.com/p/DfaxBFqDDKF</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-designer-grafico.</footer></div></body></html>

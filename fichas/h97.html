@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h97 · Os 7 prompts pra um minidocumentário animado com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Os 7 prompts pra um minidocumentário animado com o Claude</h1><p class="lead">Guia h97 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 7 prompts pra um minidocumentário animado com o Claude</p>
+<p>A ideia é simples: você manda uma frase com o tema, tipo faz um sobre o Beethoven ficando surdo, e sai um vídeo vertical de menos de um minuto, com narração, imagens no mesmo estilo e animação. Serve pra contar como o seu produto surgiu, por que o seu serviço custa o que custa ou um momento da história do seu mercado.</p>
+<p>Quem faz cada parte: o Claude escolhe o ângulo, confere os fatos, escreve o roteiro, divide as cenas, escreve a narração e monta o player que anima tudo. O Gemini (com o Nano Banana) faz as imagens, porque o Claude não gera imagem. A voz é a sua, gravada no celular, ou uma voz do ElevenLabs.</p>
+<p>A ordem é o que faz funcionar. Use os prompts na sequência e troque só o que está entre [colchetes].</p>
+<p>Os 7 prompts, um por um</p>
+<h2>01 · Prompt 1: Escolhe a história</h2>
+<p>Uma conversa só pra tudo. As 5 regras de estilo seguram o vídeo inteiro.</p>
+<p>Abra uma conversa nova no Claude e use essa mesma conversa do começo ao fim: é ela que guarda o ângulo, as regras de estilo, o roteiro e as cenas. As 5 regras de estilo são o que faz as imagens parecerem do mesmo filme.</p>
+<div class="lbl2">No Claude: prompt pra copiar</div>
+<div class="code">Quero um minidocumentário de 45 segundos, vertical, sobre [tema: como meu produto surgiu / um momento da história / por que X custa o que custa]. Antes de escrever, me dá 3 ângulos, cada um com um gancho de uma linha e o fato mais surpreendente, e escolhe um pra quem nunca ouviu falar de mim. Depois, 5 regras de estilo visual que vamos manter em todas as imagens: paleta, textura, tipo de imagem (foto antiga, papel, mapa), tipografia e um elemento visual que se repete.
+02
+Prompt 2: Confere, depois escreve</div>
+<p>Cada frase do vídeo tem que ser verdade. O Claude confere primeiro e escreve depois.</p>
+<p>Antes de mandar, ligue a busca na web do Claude (no botão + da caixa de mensagem). Assim ele confere cada fato numa fonte antes de escrever, e o que não se confirma fica fora do vídeo.</p>
+<div class="lbl2">No Claude, na mesma conversa: prompt pra copiar</div>
+<div class="code">Fica com o ângulo [N]. Primeiro, lista cada fato que o vídeo vai afirmar, com uma fonte pra cada um (usa a busca na web), e marca o que você não conseguir confirmar: esse sai. Depois, escreve o roteiro: 45 a 60 segundos lido em voz alta, 110 a 140 palavras, frases curtas, no presente, uma ideia por frase. O fato mais surpreendente nos 2 primeiros segundos. Termina numa frase que dê vontade de repetir. Marca [pausa] onde a imagem precisa respirar.
+03
+Prompt 3: Do roteiro pras cenas</div>
+<p>8 a 10 cenas, cada uma com o prompt da imagem. A cena 1 é a referência de todas.</p>
+<p>O Claude devolve uma tabela com as cenas. Cada linha tem o prompt de uma imagem, pronto pra colar no Gemini no próximo passo. A cena 1 vira a referência de estilo de todas as outras.</p>
+<div class="lbl2">No Claude, na mesma conversa: prompt pra copiar</div>
+<div class="code">Divide o roteiro em 8 a 10 cenas. Pra cada uma: número, as palavras exatas que ela cobre, a duração em segundos, o que aparece na tela em uma linha e um prompt de imagem pro Gemini que siga as nossas 5 regras de estilo à risca: assunto, enquadramento, luz, textura, formato 9:16 e nenhum texto na imagem. Pessoas reais só de costas ou em silhueta. O prompt da cena 1 é a referência, e todos os outros começam com &quot;Siga o estilo da imagem de referência&quot;. Em formato de tabela.
+04
+Prompt 4: Gera no Gemini, uma de cada vez</div>
+<p>O Claude não gera imagem: quem faz é o Gemini (Nano Banana). Primeiro a cena 1, depois uma por mensagem.</p>
+<p>O Claude não gera imagem. Quem faz essa parte é o Gemini, com o Nano Banana, o gerador de imagens do Google. Abra o Gemini, mande primeiro o prompt da cena 1 e depois uma cena por mensagem, sempre na mesma conversa, pra ele usar a primeira imagem como referência. Salve cada imagem com o número da cena.</p>
+<div class="lbl2">No Gemini: prompt pra copiar</div>
+<div class="code">Cola no Gemini: [prompt da cena 1]. Depois, uma por mensagem: Usando a primeira imagem como referência de estilo, cria a cena [N]: [prompt da cena]. Mesma paleta, mesma textura, mesmo granulado, 9:16, sem texto. Se algo não bater com a referência, corrige antes de me mostrar. Se começar a fugir do estilo: Mais perto da referência, mesma textura de papel e as mesmas duas cores, muda só o assunto.
+05
+Prompt 5: O roteiro do jeito que você vai ler</div>
+<p>Grava no celular ou cola no ElevenLabs. Lê duas vezes e fica com a segunda.</p>
+<p>Volte pra conversa do Claude. Ele devolve a narração pronta pra ler. Grave no celular, num lugar silencioso, ou cole o texto no ElevenLabs se preferir uma voz gerada. Leia duas vezes e fique com a segunda gravação: ela quase sempre sai mais natural.</p>
+<div class="lbl2">No Claude, na mesma conversa: prompt pra copiar</div>
+<div class="code">De volta ao Claude: escreve a narração do jeito que eu vou ler, linha por linha, com o número da cena e os segundos que cada linha deve durar. Marca onde respirar e me diz as 3 palavras pra dar ênfase e os 2 trechos pra ir mais devagar. Depois, uma versão de 20 segundos, caso a completa fique longa. Só o texto, sem nenhuma indicação de cena que eu acabe lendo em voz alta.
+06
+Prompt 6: O Claude monta o player</div>
+<p>Sem linha do tempo, sem After Effects. Solta as imagens e a voz, aperta play e grava a tela.</p>
+<p>Aqui o Claude monta um pequeno player dentro da conversa, um artefato. Você solta as imagens e o áudio, aperta Play e grava a tela. Faça essa parte no computador (claude.ai no navegador ou o app do Claude pra desktop), que é onde fica mais fácil soltar os arquivos e gravar a tela cheia. Se o Claude não criar o artefato, confira nas configurações dele se a opção de criar e editar arquivos está ligada: os artefatos dependem dela.</p>
+<div class="lbl2">No Claude, na mesma conversa: prompt pra copiar</div>
+<div class="code">Cria uma página HTML como artefato: uma área onde eu solto as imagens das cenas, em ordem, e o meu arquivo de narração, e um botão Play. Ela toca um palco 9:16 no centro de um fundo preto: cada imagem pelo tempo da cena no nosso storyboard, com um zoom lento ou um deslize, transições de 0,4 segundo entre as cenas, a frase da cena em legenda grande com fonte serifada, aparecendo junto com a voz, e um granulado leve de filme. Deixa os tempos e as legendas fixos. Se a minha gravação ficar mais longa, estica todas as cenas pra acompanhar. Eu vou gravar a tela.
+07
+Prompt 7: Arruma uma e exporta</div>
+<p>Todo primeiro corte tem uma cena sem graça. Arruma essa, não as dez.</p>
+<p>Assista uma vez e ache a cena mais fraca. Em vez de refazer tudo, peça as 3 soluções só pra ela, gere a imagem nova no Gemini e troque no player. O checklist fecha o vídeo e as legendas do post.</p>
+<div class="lbl2">No Claude, na mesma conversa: prompt pra copiar</div>
+<div class="code">A cena [N] ficou sem graça. Me dá 3 soluções: um prompt novo pro Gemini que mantenha as nossas regras de estilo, uma legenda mais enxuta e outro movimento de câmera. Depois, o checklist pra exportar: gravar a tela com o artefato em tela cheia, cortar o primeiro segundo, conferir se as legendas dão pra ler no celular e escrever 3 legendas pro post, com uma linha citando as fontes do prompt 2.
+Bônus: pro vídeo sair redondo
+Pessoas reais só de costas ou em silhueta</div>
+<p>Rosto de pessoa real em imagem de IA dá problema, e o gerador costuma recusar. De costas fica mais bonito, e é por isso que o Beethoven de costas funciona.</p>
+<p>Uma conversa só no Claude</p>
+<p>Os prompts 1, 2, 3, 5, 6 e 7 vão na mesma conversa. Assim o Claude lembra o ângulo, as regras de estilo, o roteiro e os tempos de cada cena.</p>
+<p>Uma imagem por mensagem no Gemini</p>
+<p>Mandar todas de uma vez faz o estilo fugir. Uma por mensagem, sempre apontando pra primeira imagem, mantém tudo com a mesma cara.</p>
+<p>Confira o que vai ao ar</p>
+<p>O prompt 2 pede fonte pra cada fato, mas a última palavra é sua. Abra as fontes antes de postar e cite-as na legenda.</p>
+<p>Links
+O que são artefatos e como usar
+Central de ajuda do Claude
+Como ligar a busca na web no Claude
+Central de ajuda do Claude
+Criar imagens no Gemini (Nano Banana)
+Página oficial do Google
+ElevenLabs (voz gerada, opcional)
+Site oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Faça o primeiro sobre um tema que você conhece de cor, como a história do seu negócio. Assim você confere os fatos de cabeça e foca em aprender o fluxo. Depois do primeiro, o segundo sai na metade do tempo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h97/guia.pdf">https://guias.avoraai.io/h97/guia.pdf</a></td><td>Caminho padrão /h97/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h97</td><td><a href="https://guias.avoraai.io/h97/obrigado">https://guias.avoraai.io/h97/obrigado</a></td></tr><tr><td>O que são artefatos e como usar Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them</a></td></tr><tr><td>Como ligar a busca na web no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/10684626-enabling-and-using-web-search">https://support.claude.com/en/articles/10684626-enabling-and-using-web-search</a></td></tr><tr><td>Criar imagens no Gemini (Nano Banana) Página oficial do Google</td><td><a href="https://gemini.google/br/overview/image-generation/">https://gemini.google/br/overview/image-generation/</a></td></tr><tr><td>ElevenLabs (voz gerada, opcional) Site oficial</td><td><a href="https://elevenlabs.io/">https://elevenlabs.io/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfaP-PFDPJV/">instagram.com/p/DfaP-PFDPJV</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: guia-dominar-claude.</footer></div></body></html>

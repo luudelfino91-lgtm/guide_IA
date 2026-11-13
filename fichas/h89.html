@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h89 · O Claude como seu editor de vídeo — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O Claude como seu editor de vídeo</h1><p class="lead">Guia h89 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O Claude como seu editor de vídeo</p>
+<p>A ideia é simples: você grava, solta o vídeo numa pasta e pede a edição em português. O Claude transcreve a sua fala, monta um roteiro de cortes, aplica legendas e efeitos e espera a sua aprovação antes de gerar o vídeo. Ele faz o rascunho, você aprova cada corte.</p>
+<p>Isso roda no Claude Code, dentro do app do Claude para computador (aba Code). O Claude Code pede plano pago, e o Pro já basta: US$ 20 por mês no plano mensal (US$ 17 por mês no anual), conferido em claude.com/pricing. Todo o resto do setup é grátis: FFmpeg, yt-dlp, Whisper, HyperFrames, Watch e o pacote de efeitos.</p>
+<p>Você precisa de um computador (Mac ou Windows; no Linux o app está em beta). No celular não roda. Não precisa saber programar: os 4 prompts deste guia fazem o Claude instalar e configurar tudo, e ele pede a sua permissão antes de cada instalação.</p>
+<p>Os 7 passos</p>
+<h2>01 · Passo 1: escolhe o Local</h2>
+<p>O app do Claude, a aba Code e o ambiente certo</p>
+<p>Faz isso: baixa o app do Claude em claude.com/download e entra com a sua conta. Clica na aba Code, no topo da barra lateral. Embaixo da caixa de mensagem, no seletor de ambiente, escolhe a primeira opção do grupo Local.</p>
+<p>Por quê: no Local, o Claude trabalha com os arquivos do seu computador. As sessões Cloud rodam na nuvem e não enxergam as suas pastas.</p>
+<p>Se travar: clicou em Code e apareceu um convite pra assinar? O Claude Code pede plano pago (Pro, Max, Ultra, Team ou Enterprise). O Pro já basta. O app já vem com o Claude Code, então não precisa instalar mais nada pra usar a aba.</p>
+<h2>02 · Passo 2: uma pasta, três dentro</h2>
+<p>Onde ficam os brutos, as referências e os vídeos prontos</p>
+<p>Faz isso: cria uma pasta chamada Editor de Vídeo na Mesa (Área de Trabalho). Dentro dela, cria três pastas: brutos (o que você gravou), referencias (5 Reels que você ama) e prontos (os Reels finalizados). Os nomes vão sem acento, pra nenhum programa se confundir.</p>
+<p>Depois: na aba Code, clica no seletor de pasta, ao lado do seletor de ambiente, e escolhe a pasta Editor de Vídeo. O nome dela aparece embaixo da caixa de mensagem.</p>
+<p>Se travar: o Claude não acha os arquivos? Abre uma conversa nova e escolhe a pasta de novo. Uma conversa por Reel também gasta menos uso do seu plano.</p>
+<h2>03 · Passo 3: cola o prompt 1</h2>
+<p>O Claude instala tudo e te mostra o que funciona</p>
+<p>Faz isso: com a pasta escolhida, cola o prompt abaixo. O Claude instala o que faltar: FFmpeg (corta e exporta o vídeo), yt-dlp (baixa os Reels de referência), Whisper (transcreve a sua fala palavra por palavra, de graça, no seu computador: o mlx-whisper nos Macs com chip Apple, o faster-whisper nos outros) e HyperFrames (legendas e animações). Depois, a skill de efeitos, com 51 efeitos prontos (texto atrás da sua cabeça, holofote, imagem congelada com seta e outros).</p>
+<p>Você vai ver: uma lista curta do que está funcionando. Quando ele pedir aprovação pra instalar alguma coisa, lê e libera.</p>
+<p>Se travar: o HyperFrames precisa do Node 22 ou mais novo e do FFmpeg. Pede pro Claude instalar os dois.</p>
+<div class="lbl2">Prompt 1: configurar a pasta</div>
+<div class="code">Configura esta pasta como o meu editor de vídeo com IA, pra Reels na vertical. Instala o que faltar: FFmpeg, yt-dlp, Whisper (mlx-whisper em Mac com chip Apple, faster-whisper nos outros) e HyperFrames. Depois instala a skill de efeitos de github.com/Vibha-Ramprakash/claude-video-effects. Me pergunta antes de tudo que precisar da minha aprovação. Termina com uma lista curta do que está funcionando. Não edita nada ainda.
+04
+Passo 3 (parte 2): instala o Watch</div>
+<p>O plugin que faz o Claude assistir os seus vídeos de referência</p>
+<p>O Watch transforma um vídeo (arquivo ou link) em imagens com horário e uma transcrição, pro Claude estudar. Ele é instalado pelo próprio app, sem Terminal. O caminho é este (do README oficial do projeto):</p>
+<p>1) No app do Claude, clica em Customize na barra lateral. 2) Escolhe Plugins, clica em Add e depois em Add marketplace. 3) Escolhe Add from a repository. 4) Em URL, cola o endereço abaixo e clica em Sync. 5) Acha o Watch na lista e instala: só adicionar a lista não instala o plugin. 6) Abre uma conversa nova na aba Code.</p>
+<p>Bom saber: o Watch funciona na aba Code, não no chat comum. Na primeira vez, ele pergunta se você quer usar uma chave grátis do Google AI Studio ou rodar tudo no seu computador (opção local, com FFmpeg e yt-dlp).</p>
+<div class="lbl2">Endereço pra colar em URL</div>
+<div class="code">https://github.com/bradautomates/claude-video
+05
+Passo 4: desliga os conectores que não usa</div>
+<p>Cada conversa começa mais leve</p>
+<p>Faz isso: digita /context na caixa de mensagem. O Claude mostra o que já está ocupando espaço na conversa antes de você pedir qualquer coisa. Depois, em Customize → Connectors, desliga os conectores que você não usa pra editar (e-mail, agenda, documentos).</p>
+<p>Você vai ver: menos coisa carregada, e cada conversa começa mais leve. A própria documentação do Claude Code recomenda desligar o que você não está usando.</p>
+<p>Se precisar: precisa de um de volta? Liga de novo quando terminar a edição.</p>
+<h2>06 · Passo 5: ensina o seu gosto (prompt 2)</h2>
+<p>O Claude estuda 5 Reels e salva o seu estilo</p>
+<p>Faz isso: salva 5 Reels que você ama na pasta referencias e cola o prompt 2. O Claude usa o Watch pra estudar ritmo, cortes, zooms, legendas, cores, sons e o começo de cada vídeo.</p>
+<p>Você vai ver: um resumo do estilo. Você corrige o que quiser e, quando aprovar, ele salva tudo como uma skill chamada meu-estilo-de-edicao, que vale pra todos os próximos vídeos.</p>
+<p>Se travar: o link do Instagram não abre? Salva o vídeo e põe o arquivo na pasta referencias. Esse é o passo que mais gasta do seu plano: faz uma vez só.</p>
+<div class="lbl2">Prompt 2: ensinar o seu estilo</div>
+<div class="code">Usa o Watch nos vídeos da pasta referencias. Usa imagens pequenas. Anota o ritmo, os cortes, os zooms, o estilo da legenda, as cores, os sons e o que acontece nos 3 primeiros segundos. Me mostra o resumo e pergunta o que ficou na dúvida. Quando eu aprovar, salva como uma skill chamada meu-estilo-de-edicao.
+07
+Passo 6: grava, solta, cola (prompt 3)</div>
+<p>O Claude lê a sua fala, não o seu vídeo</p>
+<p>Faz isso: grava um take, solta o arquivo na pasta brutos e cola o prompt 3.</p>
+<p>Por que pela transcrição: imagem custa caro. Pela documentação oficial, uma imagem Full HD (1920×1080) custa por volta de 2.700 tokens nos modelos atuais do Claude. Já 1 minuto da sua fala vira umas 200 palavras de texto. Trabalhar pelo texto e olhar só poucas imagens pequenas economiza o seu plano.</p>
+<p>Você vai ver: uma página de roteiro, com uma linha por momento do vídeo, e nenhum vídeo gerado ainda.</p>
+<p>Se travar: o Claude fica abrindo imagens? Escreve &quot;trabalha pela transcrição&quot;.</p>
+<div class="lbl2">Prompt 3: montar o roteiro do vídeo</div>
+<div class="code">Transcreve o vídeo da pasta brutos com o Whisper, palavra por palavra. Trabalha pela transcrição, não pelo vídeo. Usa a skill meu-estilo-de-edicao e a de efeitos. Primeiro monta uma página de roteiro, uma linha por momento. Confere só poucas imagens pequenas. Não gera o vídeo até eu mandar.
+08
+Passo 7: ajusta conversando (prompt 4)</div>
+<p>Todas as notas numa mensagem só</p>
+<p>Faz isso: lê o roteiro (ou assiste a versão gerada) e manda todas as suas notas numa mensagem só, numeradas. Dez mensagens soltas gastam mais e confundem mais que uma mensagem com dez itens. Troca as notas do exemplo pelas suas.</p>
+<p>Quando estiver bom: pede pra gerar o vídeo final na pasta prontos. Gostou de algum ajuste? Escreve &quot;salva isso como skill&quot; e ele vira regra pros próximos Reels.</p>
+<p>Dica: uma conversa por Reel. A conversa fica mais leve e o Claude não mistura um vídeo com outro.</p>
+<div class="lbl2">Prompt 4: ajustar conversando (troque pelas suas notas)</div>
+<div class="code">Aqui estão todas as minhas notas de uma vez. 1: quando eu falar &quot;Claude&quot;, dá um zoom. 2: diminui a legenda e tira de cima do meu rosto. 3: corta os 2 primeiros segundos. Aplica tudo, atualiza o roteiro e espera.
+Bônus: travou? Resolve aqui
+Pedido de aprovação</div>
+<p>Lê cada um e libera. É o Claude pedindo licença antes de instalar ou mudar alguma coisa no seu computador.</p>
+<p>Link do Instagram não abre</p>
+<p>Salva o Reel como vídeo e põe o arquivo na pasta referencias. O Watch funciona com arquivo do computador também.</p>
+<p>Sumiu um conector</p>
+<p>Você desligou no passo 4. Liga de novo em Customize → Connectors quando terminar de editar.</p>
+<p>O HyperFrames não instala</p>
+<p>Ele precisa do Node 22 ou mais novo e do FFmpeg. Pede pro Claude instalar os dois e tentar de novo.</p>
+<p>Windows ou Mac mais antigo</p>
+<p>A instalação demora mais. Deixa terminar: nesses computadores entra o faster-whisper no lugar do mlx-whisper.</p>
+<p>O primeiro Reel é lento</p>
+<p>É normal: o Claude está instalando tudo e aprendendo o seu estilo. Os próximos vão bem mais rápido.</p>
+<p>Links oficiais
+App do Claude para computador
+Download oficial
+Primeiros passos na aba Code
+Documentação do Claude Code
+Planos do Claude
+Preço do Pro
+Watch (claude-video)
+Plugin que assiste vídeos
+51 efeitos de vídeo
+Skill de efeitos
+HyperFrames
+Legendas e animações
+yt-dlp
+Baixa os vídeos de referência
+Whisper
+Transcrição (OpenAI)
+mlx-whisper
+Whisper nos Macs com chip Apple
+faster-whisper
+Whisper nos outros computadores
+FFmpeg
+Corta e exporta o vídeo
+Quanto custa uma imagem
+Documentação do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não pula o passo 5. Gastar um pouco mais de uso uma vez pra ensinar o seu estilo faz cada Reel seguinte sair mais perto do que você quer, com menos ajuste. E manda as notas todas juntas: é o jeito mais barato e mais rápido de chegar no corte certo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h89/guia.pdf">https://guias.avoraai.io/h89/guia.pdf</a></td><td>Caminho padrão /h89/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h89</td><td><a href="https://guias.avoraai.io/h89/obrigado">https://guias.avoraai.io/h89/obrigado</a></td></tr><tr><td>App do Claude para computador Download oficial</td><td><a href="https://claude.com/download">https://claude.com/download</a></td></tr><tr><td>Primeiros passos na aba Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/desktop-quickstart">https://code.claude.com/docs/en/desktop-quickstart</a></td></tr><tr><td>Planos do Claude Preço do Pro</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Watch (claude-video) Plugin que assiste vídeos</td><td><a href="https://github.com/bradautomates/claude-video">https://github.com/bradautomates/claude-video</a></td></tr><tr><td>51 efeitos de vídeo Skill de efeitos</td><td><a href="https://github.com/Vibha-Ramprakash/claude-video-effects">https://github.com/Vibha-Ramprakash/claude-video-effects</a></td></tr><tr><td>HyperFrames Legendas e animações</td><td><a href="https://github.com/heygen-com/hyperframes">https://github.com/heygen-com/hyperframes</a></td></tr><tr><td>yt-dlp Baixa os vídeos de referência</td><td><a href="https://github.com/yt-dlp/yt-dlp">https://github.com/yt-dlp/yt-dlp</a></td></tr><tr><td>Whisper Transcrição (OpenAI)</td><td><a href="https://github.com/openai/whisper">https://github.com/openai/whisper</a></td></tr><tr><td>mlx-whisper Whisper nos Macs com chip Apple</td><td><a href="https://pypi.org/project/mlx-whisper/">https://pypi.org/project/mlx-whisper/</a></td></tr><tr><td>faster-whisper Whisper nos outros computadores</td><td><a href="https://github.com/SYSTRAN/faster-whisper">https://github.com/SYSTRAN/faster-whisper</a></td></tr><tr><td>FFmpeg Corta e exporta o vídeo</td><td><a href="https://ffmpeg.org/">https://ffmpeg.org/</a></td></tr><tr><td>Quanto custa uma imagem Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/vision">https://platform.claude.com/docs/en/build-with-claude/vision</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfZj2LTDYxt/">instagram.com/p/DfZj2LTDYxt</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: prompts-claude-guia.</footer></div></body></html>

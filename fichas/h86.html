@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h86 · O Claude no máximo, em 5 níveis — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O Claude no máximo, em 5 níveis</h1><p class="lead">Guia h86 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O Claude no máximo, em 5 níveis</p>
+<p>Quem tira mais do Claude não usa um prompt mágico: configura o Claude uma vez pra ele já saber quem você é, como você trabalha e onde estão as suas coisas. Este guia segue os 5 níveis do carrossel, do mais simples ao mais avançado. Faça um nível por vez.</p>
+<p>Parte do guia é no app do Claude (site, celular ou computador) e parte no Claude Code, a versão do Claude que trabalha com os arquivos do seu computador (fica no app do Claude pro computador, na aba Code, ou no Terminal). O Claude Code, as tarefas agendadas e o Claude no Chrome pedem plano pago. Tudo foi conferido na documentação oficial em 6 de novembro de 2026.</p>
+<p>Os 5 níveis</p>
+<h2>01 · Nível 1: contexto</h2>
+<p>Faça o Claude te conhecer antes de você pedir</p>
+<p>Um CLAUDE.md sobre você: é um arquivo de texto que o Claude Code lê no começo de toda conversa. O que vale pra todos os seus projetos vai em ~/.claude/CLAUDE.md; o que vale só pra uma pasta vai num CLAUDE.md dentro dela. O comando /init cria um primeiro rascunho a partir da pasta, e /memory abre o arquivo pra editar. Escreva curto e direto: quanto mais específico, mais o Claude segue.</p>
+<p>Fale em vez de digitar: no app do Claude, toque no microfone da caixa de mensagem e despeje o pedido falando, com todos os detalhes. O ditado transforma a sua fala em texto, e falando você dá muito mais contexto do que digitando.</p>
+<p>Memória ligada: em Configurações, na parte de memória, ligue a busca nas conversas antigas e a memória gerada a partir das conversas. Assim o Claude lembra do que você já contou. As conversas dentro de um projeto ficam numa memória separada, só daquele projeto.</p>
+<p>Exemplos e prints em vez de explicar: mande 2 ou 3 exemplos do que você gosta, ou um print do visual que você quer, e diga &quot;deixa com essa cara&quot;. Funciona melhor do que descrever.</p>
+<p>Um documento &quot;como eu escrevo&quot; e o conhecimento do projeto: crie um projeto no Claude pra cada frente de trabalho e suba nele os arquivos que ele precisa saber: o seu jeito de escrever, as suas ofertas, os seus melhores posts. Tudo o que você conversar ali já parte desses arquivos.</p>
+<div class="lbl2">Modelo de CLAUDE.md (troque pelos seus dados)</div>
+<div class="code"># CLAUDE.md</div>
+<p>## Quem eu sou
+[Seu nome], [o que você faz]. Meu público: [quem é].</p>
+<p>## Tom
+Curto. Direto. Sem enrolação. Português do Brasil, do jeito que eu falo.</p>
+<p>## Regras
+- Nunca use travessão.
+- Pergunte antes de fazer uma mudança grande.
+- Antes de escrever, leia a pasta /marca.
+- Não invente números: se não souber, diga que não sabe.</p>
+<p>## Onde estão as coisas
+- /marca: cores, fontes, logo e o documento &quot;como eu escrevo&quot;
+- /ofertas: produtos, preços e links</p>
+<h2>02 · Modelo: documento &quot;como eu escrevo&quot;</h2>
+<p>Suba no conhecimento do projeto</p>
+<p>Copie, troque os exemplos pelos seus e salve como como-eu-escrevo.md. Depois suba no conhecimento do projeto (botão + em Conhecimento do projeto) ou deixe na pasta /marca, que o CLAUDE.md manda ler.</p>
+<div class="lbl2">como-eu-escrevo.md</div>
+<div class="code"># Como eu escrevo</div>
+<p>- Frases curtas. Uma ideia por parágrafo.
+- Falo como amigo, não como marca.
+- Sem jargão. Se precisar de um termo técnico, explico em uma frase.
+- Começo pelo resultado, depois explico o como.
+- Nada de &quot;vale ressaltar&quot;, &quot;além disso&quot; e &quot;no mundo de hoje&quot;.</p>
+<p>## 3 textos meus que eu gosto
+1. [cole aqui]
+2. [cole aqui]
+3. [cole aqui]</p>
+<h2>03 · Nível 2: skills</h2>
+<p>Ensine uma tarefa uma vez e chame com /</p>
+<p>O que é uma skill: uma pasta com um arquivo SKILL.md que ensina o Claude a fazer uma tarefa do seu jeito. As suas ficam em ~/.claude/skills/&lt;nome&gt;/SKILL.md. O name vira o comando (/relatorio-semanal) e o description diz ao Claude quando usar a skill sozinho, sem você chamar.</p>
+<p>Uma skill por tarefa repetida: e-mails, faturas, relatórios. Se você pede a mesma coisa toda semana, vira skill.</p>
+<p>Arquivos de referência: a pasta da skill pode ter outros arquivos, como um modelo ou exemplos antigos. O SKILL.md diz quando ler cada um.</p>
+<p>Instale skills do GitHub e plugins: a Anthropic publica skills prontas em github.com/anthropics/skills (brand-guidelines, docx, frontend-design, skill-creator e outras). Plugins juntam skills, agentes e conectores num pacote: no Claude Code, digite /plugin pra ver o catálogo oficial e instalar.</p>
+<p>Ajuste do seu jeito: usou e não gostou? Peça &quot;ajusta a skill relatorio-semanal pra escrever no meu tom&quot; e o Claude edita o arquivo.</p>
+<div class="lbl2">Skill de exemplo: ~/.claude/skills/relatorio-semanal/SKILL.md</div>
+<div class="code">---
+name: relatorio-semanal
+description: Transforma minhas anotações da semana no resumo de sexta pro cliente. Use quando eu pedir o relatório da semana.
+---</div>
+<p># Relatório semanal</p>
+<p>1. Leia references/modelo.md e siga a estrutura.
+2. Puxe das minhas anotações as 3 maiores vitórias da semana, com número quando houver.
+3. Liste o que ficou pendente e o próximo passo de cada item.
+4. No máximo 200 palavras, no tom do arquivo como-eu-escrevo.md.
+5. Termine com uma pergunta pro cliente.</p>
+<h2>04 · Nível 3: agentes</h2>
+<p>O Claude trabalhando enquanto você faz outra coisa</p>
+<p>Modo plano primeiro: no Claude Code, aperte Shift+Tab até aparecer plan mode on. O Claude pesquisa e monta o plano sem mexer em nada; você aprova e só então ele executa.</p>
+<p>Claude Code, não só o chat: pra tarefas com arquivos (planilhas, textos, pastas de clientes), o Claude Code faz o trabalho direto no seu computador, em vez de te devolver um texto pra copiar.</p>
+<p>Tarefas agendadas: no app do Claude pro computador, aba Code, clique em Scheduled e crie uma tarefa (diária, só dias úteis, semanal). A tarefa local só roda com o app aberto e o computador acordado. A tarefa na nuvem roda mesmo com o computador desligado. Também dá pra pedir numa conversa: &quot;todo dia útil às 8h, faz o meu resumo do dia&quot;.</p>
+<p>Subagentes: o Claude pode dividir o trabalho com outros agentes, cada um com a própria conversa, ao mesmo tempo. Basta pedir, ou criar um agente seu em ~/.claude/agents/ (veja o exemplo abaixo).</p>
+<p>Hooks que checam sozinhos: hook é uma regra que roda sempre, num momento fixo, por exemplo depois de cada arquivo editado. Peça ao Claude: &quot;cria um hook que confere a ortografia de todo arquivo .md depois que você editar&quot;. O comando /hooks mostra os que existem.</p>
+<p>Deixa rodando de madrugada e várias sessões: uma tarefa na nuvem roda com o computador desligado. E você pode abrir várias sessões ao mesmo tempo (uma pros e-mails, uma pro site, uma pra pesquisa).</p>
+<p>Claude Duet: o agente da Anthropic que te manda um resumo toda manhã, prepara os próximos passos e pede a sua aprovação antes de enviar mensagem ou pagar. Hoje é uma prévia com lista de espera, só nos EUA, pros planos Pro, Max e Ultra. Vale ficar de olho.</p>
+<div class="lbl2">Exemplo de subagente: ~/.claude/agents/revisor.md</div>
+<div class="code">---
+name: revisor
+description: Revisa textos antes de publicar. Use depois de escrever qualquer post, e-mail ou página.
+tools: Read, Grep
+---</div>
+<p>Você é um revisor exigente. Leia o texto e aponte:
+1. Erros de português.
+2. Frases longas demais (mais de 20 palavras).
+3. Qualquer número sem fonte.
+4. Palavras com cara de texto de IA.
+Devolva uma lista curta, do mais grave pro menos grave.</p>
+<h2>05 · Pedidos prontos pros agentes</h2>
+<p>Cole no Claude Code e troque o que está entre colchetes</p>
+<p>Três pedidos pra começar: um com plano antes, um agendado e um com subagentes em paralelo.</p>
+<div class="lbl2">Copie um de cada vez</div>
+<div class="code">1) Antes de mexer em qualquer arquivo, monta um plano pra [organizar a pasta de clientes por mês] e espera a minha aprovação.</div>
+<p>2) Cria uma tarefa agendada pra todo dia útil às 8h: lê a minha agenda e os e-mails de ontem e me entrega um resumo com o que é urgente.</p>
+<p>3) Usa 3 subagentes em paralelo: um pesquisa [concorrente A], outro [concorrente B] e outro [concorrente C]. No fim, junta tudo numa tabela com preço, oferta e diferencial.</p>
+<h2>06 · Nível 4: ferramentas</h2>
+<p>Ligue o Claude onde estão as suas coisas</p>
+<p>Conectores: em Configurações, na parte de conectores, ligue Gmail, Google Drive, Google Agenda e Notion. Com eles o Claude lê e busca nos seus e-mails, arquivos, agenda e anotações. Os conectores usam o padrão MCP, o mesmo que o Claude Code usa pra se ligar a outros programas.</p>
+<p>Canva e Figma conectados: também estão no diretório de conectores. Úteis pra quem cria peças e telas.</p>
+<p>Claude no Chrome: uma extensão que deixa o Claude navegar, clicar e preencher no seu navegador. Funciona só no Google Chrome, nos planos pagos.</p>
+<p>App do Claude no computador: baixe em claude.com/download. É nele que ficam o Claude Code (aba Code) e as tarefas agendadas.</p>
+<p>Claude usando o computador: no app do computador, o Claude pode usar o mouse e o teclado pra mexer em programas que não têm conector. Ele pede permissão antes, e é um recurso em teste.</p>
+<div class="lbl2">Conectores pra ligar primeiro (nesta ordem)</div>
+<div class="code">1. Google Agenda: resumo do dia e marcação de reunião
+2. Gmail: rascunho de respostas e busca de e-mails antigos
+3. Google Drive: ler e resumir documentos e planilhas
+4. Notion: anotações, tarefas e base de conhecimento
+5. Canva ou Figma: se você cria peças ou telas</div>
+<p>Pra testar: &quot;Olha a minha agenda de amanhã e os e-mails não respondidos e me diz o que eu preciso preparar.&quot;</p>
+<h2>07 · Nível 5: bom gosto</h2>
+<p>O que separa um texto bom de um texto de IA</p>
+<p>Peça 3 opções: &quot;me dá 3 ganchos bem diferentes&quot; rende mais do que pedir um e ficar ajustando.</p>
+<p>Peça pro Claude revisar o próprio texto: &quot;agora revisa como um editor chato e reescreve&quot;.</p>
+<p>Feedback específico: em vez de &quot;melhora isso&quot;, diga o que mudar: &quot;corta a introdução, abre com o número, no máximo 3 linhas&quot;.</p>
+<p>Crie um estilo seu: no app do Claude, no seletor de estilo da caixa de mensagem, abra Criar e editar estilos e crie um estilo personalizado a partir de textos seus. Depois é só escolher o seu estilo antes de pedir.</p>
+<p>Uma pasta de referências e a edição final sua: guarde os posts que você admira numa pasta e mande junto quando pedir algo parecido. E leia tudo antes de publicar: a última palavra é sempre sua.</p>
+<div class="lbl2">Checklist de bom gosto (cole no fim do pedido ou no CLAUDE.md)</div>
+<div class="code">Antes de me entregar, confira:
+- Abriu com o resultado, não com uma introdução?
+- Tem alguma frase que dá pra cortar sem perder nada? Corte.
+- Tirou as palavras com cara de IA: &quot;vale ressaltar&quot;, &quot;além disso&quot;, &quot;no mundo de hoje&quot;, &quot;mergulhar&quot;, &quot;fundamental&quot;, &quot;jornada&quot;.
+- Nenhum travessão.
+- Nenhum número que eu não te passei.
+- Está no tom do como-eu-escrevo.md?
+Se algum item falhar, corrija antes de mostrar.
+Bônus: por onde começar
+Hoje: nível 1</div>
+<p>Escreva o seu CLAUDE.md e o seu &quot;como eu escrevo&quot; e ligue a memória. Leva 20 minutos e já muda as respostas.</p>
+<p>Esta semana: uma skill</p>
+<p>Escolha a tarefa que você mais repete e transforme numa skill com o modelo do guia.</p>
+<p>Depois: um agente agendado</p>
+<p>Comece pelo resumo da manhã. Quando ele estiver redondo, crie o próximo.</p>
+<p>Links oficiais
+CLAUDE.md e memória
+Documentação do Claude Code
+Skills
+Documentação do Claude Code
+Skills prontas da Anthropic
+GitHub · anthropics/skills
+Como instalar plugins
+Documentação do Claude Code
+Subagentes
+Documentação do Claude Code
+Hooks
+Documentação do Claude Code
+Tarefas agendadas
+Documentação do Claude Code
+Claude no Chrome
+Central de ajuda do Claude
+Memória e busca nas conversas
+Central de ajuda do Claude
+Claude Duet
+Página oficial (prévia, EUA)
+App do Claude pro computador
+Download oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente montar os 5 níveis num dia. O nível 1 sozinho já resolve metade dos problemas, porque a maioria das respostas ruins vem de falta de contexto. Quando você se pegar explicando a mesma coisa pela terceira vez, é hora de virar skill. E quando a skill estiver redonda, aí sim agende.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h86/guia.pdf">https://guias.avoraai.io/h86/guia.pdf</a></td><td>Caminho padrão /h86/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h86</td><td><a href="https://guias.avoraai.io/h86/obrigado">https://guias.avoraai.io/h86/obrigado</a></td></tr><tr><td>CLAUDE.md e memória Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Skills Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Skills prontas da Anthropic GitHub · anthropics/skills</td><td><a href="https://github.com/anthropics/skills">https://github.com/anthropics/skills</a></td></tr><tr><td>Como instalar plugins Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/plugins/install">https://code.claude.com/docs/en/plugins/install</a></td></tr><tr><td>Subagentes Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Hooks Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/hooks-guide">https://code.claude.com/docs/en/hooks-guide</a></td></tr><tr><td>Tarefas agendadas Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">https://code.claude.com/docs/en/desktop-scheduled-tasks</a></td></tr><tr><td>Claude no Chrome Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12012173">https://support.claude.com/en/articles/12012173</a></td></tr><tr><td>Memória e busca nas conversas Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11817273">https://support.claude.com/en/articles/11817273</a></td></tr><tr><td>Claude Duet Página oficial (prévia, EUA)</td><td><a href="https://claude.com/product/claude-duet">https://claude.com/product/claude-duet</a></td></tr><tr><td>App do Claude pro computador Download oficial</td><td><a href="https://claude.com/download">https://claude.com/download</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfZTRnmF6La/">instagram.com/p/DfZTRnmF6La</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-maxxing-setup.</footer></div></body></html>
