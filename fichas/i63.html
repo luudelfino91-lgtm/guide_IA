@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i63 · Como escrever prompts que funcionam no Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Como escrever prompts que funcionam no Claude</h1><p class="lead">Guia i63 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como escrever prompts que funcionam no Claude</p>
+<p>A Anthropic, empresa que criou o Claude, mantém um guia oficial de como escrever prompts. Ele é feito pra quem programa, mas as dicas principais servem pra qualquer pessoa que conversa com o Claude.</p>
+<p>Aqui estão as 5 dicas do carrossel em português simples, cada uma com o jeito fraco e o jeito que funciona, mais 2 extras e um modelo completo pra copiar.</p>
+<p>Do básico ao modelo completo</p>
+<h2>01 · Antes de tudo: onde escrever</h2>
+<p>Conta grátis já serve</p>
+<p>Entre em claude.ai (ou no app do Claude no celular ou no computador) e crie a sua conta. Tudo deste guia funciona na conta grátis: as dicas são sobre como pedir, não sobre plano.</p>
+<p>Cada exemplo abaixo tem o jeito fraco (&quot;em vez de&quot;) e o jeito que funciona (&quot;escreve&quot;). Copie o segundo, troque pelo seu caso e mande.</p>
+<h2>02 · Dica 1: Seja claro e direto</h2>
+<p>Em vez de: Faz um post sobre a minha padaria.</p>
+<p>Pensa no Claude como um funcionário brilhante que acabou de chegar: ele não conhece o seu jeito de trabalhar. Quanto mais preciso o pedido, melhor o resultado.</p>
+<p>Escreva como se estivesse explicando a tarefa pra um colega que nunca viu o assunto: o que você quer, pra quem, em que formato e com quais limites. O teste da própria Anthropic: mostre o prompt pra alguém sem contexto. Se a pessoa ficaria perdida, o Claude também fica.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Escreve uma legenda de Instagram pra minha padaria anunciando o pão de fermentação natural que sai toda sexta às 7h. Tom leve, no máximo 3 frases, terminando com um convite pra pessoa passar aqui.
+03
+Dica 2: Explica o porquê</div>
+<p>Em vez de: Nunca use reticências.</p>
+<p>Quando você diz o motivo de uma regra, o Claude entende o objetivo e acerta até no que você não pediu.</p>
+<p>Uma regra solta (&quot;nunca faça X&quot;) o Claude segue ao pé da letra. Uma regra com motivo ele entende, e aí acerta também nos casos parecidos que você não previu. Esse exemplo é o da documentação oficial, traduzido.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Esse texto vai ser lido em voz alta por um programa de narração, então não use reticências: o programa não sabe como pronunciar.
+04
+Dica 3: Mostra exemplos</div>
+<p>Em vez de: Responde essas avaliações dos clientes.</p>
+<p>Exemplo é um dos jeitos mais certeiros de acertar formato e tom. A Anthropic recomenda de 3 a 5, parecidos com o seu caso e variados entre si.</p>
+<p>Os exemplos ensinam formato e tom melhor que qualquer explicação. Use de 3 a 5, parecidos com o seu caso de verdade e diferentes entre si (um elogio, uma reclamação, uma dúvida), cada um dentro de &lt;exemplo&gt; e &lt;/exemplo&gt; pra ele saber que é modelo e não ordem.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Responde as avaliações abaixo no mesmo estilo destes exemplos:
+&lt;exemplo&gt;Valeu demais, Ana! Sexta tem fornada nova, te esperamos.&lt;/exemplo&gt;
+&lt;exemplo&gt;Poxa, Carlos, desculpa pela demora. Já falei com a equipe e na próxima o café é por nossa conta.&lt;/exemplo&gt;
+&lt;exemplo&gt;Que bom que gostou do bolo, Marina! A receita é da minha avó.&lt;/exemplo&gt;
+05
+Dica 4: Separa as partes com etiquetas</div>
+<p>Em vez de: Tenho uma loja online, resume essas reclamações aí: [texto colado]</p>
+<p>Pedido com instrução, contexto e material junto? Põe cada parte entre etiquetas, tipo &lt;contexto&gt;. Assim o Claude não confunde ordem com conteúdo.</p>
+<p>As etiquetas são só nomes entre &lt; &gt; que abrem e fecham cada parte. Não precisa decorar nenhuma: invente nomes que façam sentido (&lt;contexto&gt;, &lt;tarefa&gt;, &lt;material&gt;) e use sempre os mesmos.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">&lt;contexto&gt;Tenho uma loja de roupas online e vendo pra mulheres de 25 a 40 anos.&lt;/contexto&gt;
+&lt;tarefa&gt;Resume as reclamações abaixo em 5 tópicos, do mais citado pro menos citado.&lt;/tarefa&gt;
+&lt;reclamacoes&gt;[cola aqui]&lt;/reclamacoes&gt;
+06
+Dica 5: Pergunta sempre no final</div>
+<p>Em vez de: Quais cláusulas podem me dar prejuízo? [contrato inteiro colado embaixo]</p>
+<p>Vai colar contrato, relatório ou planilha? Material no começo, pergunta no final. Nos testes da Anthropic, isso melhorou as respostas em até 30%.</p>
+<p>Com material longo (contrato, relatório, planilha, vários PDFs), coloque o material primeiro e a pergunta por último. A documentação da Anthropic diz que pergunta no fim melhorou a qualidade das respostas em até 30% nos testes deles, principalmente com vários documentos.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">&lt;documento&gt;[cola aqui o contrato inteiro]&lt;/documento&gt;
+Com base nesse contrato, quais são as 3 cláusulas que mais podem me dar prejuízo? Explica cada uma em linguagem simples.
+07
+Extra 1: Dá um papel pro Claude</div>
+<p>Uma frase já muda o tom</p>
+<p>A Anthropic também recomenda dizer quem o Claude deve ser na conversa. Uma frase no começo já foca o jeito e o vocabulário da resposta.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Você é um contador que explica tudo pra quem nunca abriu uma planilha. Me explica a diferença entre lucro e faturamento usando o exemplo de uma loja de bairro.
+08
+Extra 2: Diz o que fazer, não o que não fazer</div>
+<p>Pedido positivo funciona melhor</p>
+<p>Em vez de listar proibições (&quot;não use tópicos&quot;), descreva o resultado que você quer. É outra dica da documentação oficial: o Claude acerta mais quando sabe aonde chegar.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Escreve a resposta em parágrafos corridos, como um texto de revista, sem listas nem tópicos.
+09
+O modelo completo, juntando tudo</div>
+<p>Papel + contexto + porquê + exemplo + pergunta no fim</p>
+<p>Copie, troque o que está entre [colchetes] e apague o que não usar. Não precisa usar tudo sempre: pedido simples pede prompt simples.</p>
+<div class="lbl2">Modelo pra copiar</div>
+<div class="code">Você é [QUEM O CLAUDE DEVE SER, ex.: um redator de anúncios experiente].</div>
+<p>&lt;material&gt;
+[COLE AQUI O TEXTO, DOCUMENTO OU DADOS, SE TIVER]
+&lt;/material&gt;</p>
+<p>&lt;contexto&gt;
+[QUEM É VOCÊ, O QUE VENDE OU FAZ, PRA QUEM]
+&lt;/contexto&gt;</p>
+<p>&lt;exemplo&gt;
+[UM EXEMPLO DO RESULTADO QUE VOCÊ GOSTA]
+&lt;/exemplo&gt;</p>
+<p>&lt;tarefa&gt;
+[O QUE VOCÊ QUER, EM QUE FORMATO E TAMANHO]. Isso é importante porque [O MOTIVO].
+&lt;/tarefa&gt;
+Bônus: pra resposta sair boa de verdade
+Continua a conversa</p>
+<p>A primeira resposta é o rascunho. Peça: deixa mais curto, muda o tom pra mais sério, ou me faz 3 perguntas antes de refazer.</p>
+<p>Peça pra ele melhorar o seu prompt</p>
+<p>Cole o seu pedido e escreva: como eu deixo esse prompt mais claro? O que está faltando pra você acertar de primeira?</p>
+<p>Peça os exemplos pra ele</p>
+<p>Não tem exemplos prontos? A própria documentação sugere: mande 1 ou 2 e peça pro Claude criar mais alguns parecidos.</p>
+<p>Links
+Claude
+Site oficial (crie sua conta)
+Prompting best practices
+Guia oficial da Anthropic (em inglês)
+Prompt engineering overview
+Documentação oficial (em inglês)
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de mandar um pedido importante, faz o teste do colega: se você mandasse esse texto pra alguém que nunca viu o assunto, a pessoa saberia o que fazer? Se não, falta contexto. Completa e só depois manda.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/i63/guia.pdf">https://guias.avoraai.io/i63/guia.pdf</a></td><td>Caminho padrão /i63/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia i63</td><td><a href="https://guias.avoraai.io/i63/obrigado">https://guias.avoraai.io/i63/obrigado</a></td></tr><tr><td>Claude Site oficial (crie sua conta)</td><td><a href="https://claude.ai">https://claude.ai</a></td></tr><tr><td>Prompting best practices Guia oficial da Anthropic (em inglês)</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</a></td></tr><tr><td>Prompt engineering overview Documentação oficial (em inglês)</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DffgZP6jM6E/">https://www.instagram.com/p/DffgZP6jM6E/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DffgZP6jM6E//">instagram.com/p/DffgZP6jM6E/</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: guia-claude-comecar.</footer></div></body></html>

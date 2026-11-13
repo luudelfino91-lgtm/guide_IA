@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i38 · As novas regras do contexto no Claude Code — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>As novas regras do contexto no Claude Code</h1><p class="lead">Guia i38 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As novas regras do contexto no Claude Code</p>
+<p>Em 24 de julho de 2026, a Anthropic contou no blog oficial do Claude que tirou mais de 80% do prompt de sistema do Claude Code pros modelos novos, como o Claude Opus 5 e o Claude Fable 5, e não perdeu nada nos testes de programação. O prompt de sistema é o texto que o Claude Code lê antes de todo pedido seu: as regras da casa.</p>
+<p>O motivo: as instruções que seguravam os modelos antigos agora atrapalham os novos. Eles leem o que está em volta e decidem bem sozinhos. A mesma lição vale pro que você escreve: o CLAUDE.md, as skills e as regras que você vive repetindo. Abaixo estão as 6 mudanças e o passo a passo pra aplicar.</p>
+<p>As 6 mudanças e como aplicar</p>
+<h2>01 · Dar regras → deixar usar o bom senso</h2>
+<p>Regra fixa erra justo no caso que foge dela</p>
+<p>No começo, o Claude Code tinha regras duras pra evitar o pior caso, como apagar arquivo. Uma delas mandava não escrever comentários no código. Só que às vezes o comentário é necessário, ou você tem o seu jeito. Os modelos novos olham o que já existe e seguem o mesmo padrão.</p>
+<p>Pra você: troque &quot;NUNCA faça X&quot; por um princípio com o porquê. Ex.: em vez de &quot;NUNCA use emoji&quot;, escreva &quot;o texto vai pra clientes de banco, então tom sóbrio&quot;.</p>
+<div class="lbl2">Antes e depois, no prompt do Claude Code (tradução)</div>
+<div class="code">ANTES: No código, por padrão, não escreva comentários. Nunca escreva blocos longos de comentário, no máximo uma linha curta.</div>
+<p>AGORA: Escreva código que se pareça com o código ao redor: mesma quantidade de comentários, mesmos nomes e o mesmo estilo.</p>
+<h2>02 · Dar exemplos → ferramentas bem desenhadas</h2>
+<p>Exemplo prende o Claude naquele caminho</p>
+<p>A regra número 1 era mostrar exemplos de como usar cada ferramenta. Com os modelos novos, o exemplo limita: o Claude fica preso àquele jeito. Funciona melhor deixar claro o que cada ferramenta aceita. Na lista de tarefas do Claude Code, só dizer que o status pode ser pendente, em andamento ou concluído já ensina como usar.</p>
+<p>Pra você: em vez de colar 5 exemplos de post, diga do que o post precisa (tamanho, público, formato) e deixe o Claude montar.</p>
+<h2>03 · Tudo de cara → contexto aos poucos</h2>
+<p>O Claude carrega o que precisa na hora certa</p>
+<p>O prompt do Claude Code explicava como revisar código e conferir o trabalho, mesmo quando isso não era usado. A Anthropic tirou esses trechos e transformou em skills, que o Claude só abre quando precisa. Algumas ferramentas também só são carregadas quando ele vai usar.</p>
+<p>Pra você: o CLAUDE.md não precisa ter tudo. Instrução longa que vale só pra uma tarefa (como publicar, como revisar) vira uma skill ou um arquivo separado, citado no CLAUDE.md numa linha.</p>
+<h2>04 · Repetir → descrições simples</h2>
+<p>Uma instrução, um lugar só</p>
+<p>Os modelos antigos às vezes precisavam ouvir a mesma coisa duas vezes, ou davam mais atenção ao que vinha no fim. Por isso o prompt repetia instruções que já estavam na descrição das ferramentas. Agora, como usar cada ferramenta fica só na descrição dela.</p>
+<p>Pra você: se a mesma regra aparece no CLAUDE.md, numa skill e no seu pedido, deixe num lugar só. Regra repetida ou que briga com outra faz o Claude gastar tempo decidindo qual vale.</p>
+<h2>05 · Memória no CLAUDE.md → memória automática</h2>
+<p>O Claude anota sozinho</p>
+<p>Antes, a dica era mandar o Claude anotar as coisas no CLAUDE.md. Agora ele mesmo guarda o que importa sobre o trabalho e sobre você (suas preferências, as correções que você fez, decisões do projeto) pras próximas conversas. Ele não anota o que dá pra descobrir olhando os arquivos.</p>
+<p>A memória automática vem ligada nas sessões no seu computador. Pra ver o que ele guardou, ligar ou desligar, digite:</p>
+<div class="lbl2">Comando</div>
+<div class="code">/memory
+06
+Texto simples → referências ricas</div>
+<p>Mostre, em vez de descrever</p>
+<p>Em vez de só um arquivo de texto com o plano, o Claude dá conta de referências bem mais completas: uma página HTML pronta, uma bateria de testes ou o código de outro projeto que você quer copiar. Segundo a Anthropic, um modelo de design em HTML costuma sair melhor do que descrever o design ou mandar um print.</p>
+<p>Pra você: pra citar um arquivo no pedido, digite @ e o nome dele. Ex.: &quot;faz a página nova igual a @modelo.html&quot;.</p>
+<h2>07 · Faxina: o prompt pronto pra enxugar o seu CLAUDE.md</h2>
+<p>Copie e cole no Claude Code, dentro da pasta do projeto</p>
+<p>Ele lê as suas instruções, aplica as regras novas e mostra o antes e o depois. Nada muda até você aprovar.</p>
+<div class="lbl2">Prompt</div>
+<div class="code">Lê o meu CLAUDE.md (e os CLAUDE.md das outras pastas, se tiver) e me ajuda a enxugar, seguindo as regras novas da Anthropic pros modelos Claude 5:</div>
+<p>1. Corta o que você descobriria sozinho olhando os arquivos: estrutura de pastas, o que cada arquivo faz, coisas óbvias.
+2. Troca regra rígida (&quot;NUNCA&quot;, &quot;SEMPRE&quot;) por princípio com o porquê, quando der.
+3. Junta as regras repetidas e me mostra as que brigam entre si, pra eu escolher qual fica.
+4. Instrução longa que só vale pra uma tarefa (como publicar, como revisar) vira uma skill separada, citada no CLAUDE.md numa linha.
+5. No CLAUDE.md fica só: pra que serve a pasta e as pegadinhas do projeto.</p>
+<p>Antes de mudar qualquer arquivo, me mostra o antes e o depois e espera eu aprovar.</p>
+<h2>08 · Modelo de CLAUDE.md curto</h2>
+<p>Copie, troque os colchetes e salve na pasta do projeto</p>
+<p>Salve como CLAUDE.md na pasta do projeto. A Anthropic recomenda gastar o espaço com as pegadinhas, não com o óbvio.</p>
+<div class="lbl2">CLAUDE.md</div>
+<div class="code"># [Nome do projeto]</div>
+<p>[Uma frase: o que tem nesta pasta e pra que serve.]</p>
+<p>## Pegadinhas
+- [Algo que o Claude erraria sem saber. Ex.: os preços ficam só na planilha precos.xlsx, nunca no texto.]
+- [Outra. Ex.: os arquivos da pasta antigos/ não valem mais, ignore.]
+- [Outra. Ex.: o público não é técnico, então explique sem jargão.]</p>
+<p>## Quando precisar
+- Pra publicar, siga a skill publicar.
+- Pra revisar, siga a skill revisar.</p>
+<h2>09 · Auditoria: deixe o Claude achar o que está velho</h2>
+<p>O /doctor tem um modo só pras suas instruções</p>
+<p>Esse comando faz o Claude conferir o seu CLAUDE.md, as skills e as outras configurações em busca de instrução escrita pra modelo antigo, arquivo ou comando que não existe mais e regras que brigam entre si. Ele entrega um relatório com as mudanças sugeridas, e nada muda até você pedir.</p>
+<p>Precisa do Claude Code na versão 2.1.283 ou mais nova. Se o comando não aparecer, atualize com claude update no terminal.</p>
+<div class="lbl2">Comando</div>
+<div class="code">/doctor prompt-audit
+Bônus: o que fica onde
+CLAUDE.md</div>
+<p>Curto. Pra que serve a pasta e as pegadinhas. Nada que o Claude descobriria olhando os arquivos.</p>
+<p>Skills</p>
+<p>Guias leves pra tarefas específicas, que o Claude abre quando precisa. Ponha nelas o jeito próprio seu ou do seu time. Skill longa pode ser dividida em vários arquivos.</p>
+<p>Referências</p>
+<p>Arquivos citados com @ no pedido: um modelo em HTML, uma planilha, um projeto parecido. Mostrar costuma funcionar melhor do que descrever.</p>
+<p>Links oficiais
+The new rules of context engineering for Claude 5 generation models
+O texto da Anthropic, no blog do Claude (em inglês)
+CLAUDE.md, memória e auditoria
+Documentação oficial
+Skills
+Documentação oficial
+Comandos do Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de rodar a faxina, salva uma cópia do seu CLAUDE.md. Depois usa o Claude uns dias com a versão curta: se ele errar alguma coisa, aí sim você volta com aquela regra, de preferência explicando o porquê.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/i38/guia.pdf">https://guias.avoraai.io/i38/guia.pdf</a></td><td>Caminho padrão /i38/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia i38</td><td><a href="https://guias.avoraai.io/i38/obrigado">https://guias.avoraai.io/i38/obrigado</a></td></tr><tr><td>The new rules of context engineering for Claude 5 generation models O</td><td><a href="https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models">https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models</a></td></tr><tr><td>CLAUDE.md, memória e auditoria Documentação oficial</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Skills Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Comandos do Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/commands">https://code.claude.com/docs/en/commands</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfdTEDXjKJB/">instagram.com/p/DfdTEDXjKJB</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: prompt-sistema-claude-code.</footer></div></body></html>

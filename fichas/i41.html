@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i41 · A mesa de agentes do Claude que sabe dizer não — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>A mesa de agentes do Claude que sabe dizer não</h1><p class="lead">Guia i41 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>A mesa de agentes do Claude que sabe dizer não</p>
+<p>Antes de tudo: isto é estudo, não é recomendação de investimento. O guia mostra um jeito de organizar a análise com vários agentes do Claude e um agente de risco com poder de veto. Ninguém aqui promete ganho. Teste sempre no papel, com dinheiro fictício, e lembre que o Claude erra, pode usar dado atrasado e não conhece o seu momento financeiro.</p>
+<p>A ideia vem de um projeto aberto e conhecido, o TradingAgents, feito para pesquisa. Ele imita uma mesa de verdade: analistas olham o mercado, as notícias e os números da empresa; um time a favor e um time contra debatem; o trader monta a proposta; o time de risco avalia; e o gestor aprova ou rejeita. Ele aceita o Claude como modelo.</p>
+<p>Aqui você monta a mesma lógica sem programar, com 7 papéis: Vigia, Caçador, Notícias, Dinheiro grande, Pesquisa a favor e contra, Chefe e Risco. A regra de ouro: o Risco pode vetar o que o Chefe aprovou. O Claude não opera na sua corretora: quem decide, e quem clica, é sempre você.</p>
+<p>Montando a mesa</p>
+<h2>01 · Antes da mesa: as suas regras de risco</h2>
+<p>O que o agente de risco vai usar para vetar</p>
+<p>O agente de risco só funciona se tiver regras fixas, escritas antes. Copie o modelo abaixo, troque os números pelos seus e salve num arquivo chamado regras-de-risco (pode ser um documento de texto comum).</p>
+<p>Use um capital fictício para a simulação. As regras valem para ele.</p>
+<div class="lbl2">Modelo das regras de risco (troque os números)</div>
+<div class="code">MINHAS REGRAS DE RISCO (simulação no papel)</div>
+<p>Capital fictício: R$ 10.000
+1. Arrisco no máximo 1% do capital por operação (a distância até o stop vezes a quantidade).
+2. Toda operação tem ponto de entrada, stop e alvo definidos ANTES. Sem stop, veto.
+3. O alvo tem que ser pelo menos 2 vezes a distância até o stop.
+4. Se o preço já andou mais da metade do caminho até o alvo, veto: a entrada passou.
+5. Nada de entrar nas horas antes de um resultado da empresa ou de um anúncio grande.
+6. No máximo 3 operações abertas ao mesmo tempo.
+7. Se a pesquisa &quot;contra&quot; tiver um ponto que ninguém respondeu, veto.
+8. Na dúvida, não entra.</p>
+<h2>02 · Versão rápida: a mesa inteira numa conversa</h2>
+<p>Para quem usa o Claude no site ou no app</p>
+<p>Abra uma conversa nova no Claude, ligue a busca na web (no + da caixa de mensagem) e anexe o arquivo regras-de-risco. Cole o prompt abaixo e troque o que está entre colchetes.</p>
+<p>O Claude vai passar por cada papel, na ordem, e terminar com a decisão do Chefe e o parecer do Risco. Se o Risco vetar, a resposta final é não opera.</p>
+<div class="lbl2">Cole numa conversa nova do Claude</div>
+<div class="code">Quero estudar uma operação como uma mesa de trading com 7 agentes. É uma simulação no papel, para aprender: não é recomendação e eu não vou operar com base só nisso.</div>
+<p>Ativo: [nome ou código do ativo]
+Ideia inicial: [ex.: comprar porque rompeu a máxima do mês]
+Minhas regras de risco: estão no arquivo anexo.</p>
+<p>Faça um papel de cada vez, com um título para cada um, usando a busca na web e dizendo a data e a fonte de cada dado:</p>
+<p>1. VIGIA: como está o preço agora, a tendência das últimas semanas e o volume. Diga se o dado pode estar atrasado.
+2. CAÇADOR: existe uma oportunidade clara? Se existir, proponha entrada, stop e alvo. Se não, diga que não há.
+3. NOTÍCIAS: as manchetes recentes que explicam o movimento e os próximos eventos (resultados, anúncios).
+4. DINHEIRO GRANDE: sinais públicos de grandes compradores ou vendedores (relatórios, compras de fundos, negociações grandes noticiadas). Se não achar, diga.
+5. PESQUISA: os 3 melhores argumentos A FAVOR e os 3 melhores CONTRA. Depois, um resumo de 5 linhas para o Chefe.
+6. CHEFE: lendo só o resumo, aprovaria ou não? Por quê?
+7. RISCO: sua única missão é achar um motivo para dizer não. Confira a proposta contra cada uma das minhas regras, uma por uma. Se qualquer regra falhar, VETE e diga qual.</p>
+<p>No fim, uma linha só: OPERAÇÃO APROVADA ou VETADA, com o motivo. Se faltou dado, a resposta é VETADA.</p>
+<p>Teste com uma ideia que já aconteceu no passado: assim você confere se o veto teria acertado.</p>
+<h2>03 · Versão Claude Code: um subagente para cada papel</h2>
+<p>Para quem já usa o Claude Code</p>
+<p>No Claude Code, cada papel pode virar um subagente: um arquivo com as instruções dele, que o Claude chama quando precisa. Cada um trabalha com a própria memória, então o Chefe recebe só o resumo, e não a pesquisa inteira.</p>
+<p>Crie uma pasta para a mesa, copie o regras-de-risco para dentro dela, abra o Claude Code nessa pasta e cole o pedido abaixo. Ele cria os arquivos em .claude/agents/.</p>
+<div class="lbl2">Cole no Claude Code, dentro da pasta da mesa</div>
+<div class="code">Crie 7 subagentes do projeto em .claude/agents/, um arquivo .md por agente, com name, description e tools no cabeçalho. Todos são para estudo e simulação no papel: nunca recomendam investimento e nunca executam ordens.</div>
+<p>- vigia: lê preço, tendência e volume do ativo pedido. tools: WebSearch, WebFetch
+- cacador: diz se existe uma oportunidade clara e propõe entrada, stop e alvo, ou diz que não há. tools: WebSearch, WebFetch
+- noticias: manchetes recentes e próximos eventos do ativo, com data e fonte. tools: WebSearch, WebFetch
+- dinheiro-grande: sinais públicos de grandes compradores e vendedores, com fonte. tools: WebSearch, WebFetch
+- pesquisa: lê o que os 4 anteriores trouxeram, escreve 3 argumentos a favor e 3 contra e um resumo de 5 linhas. tools: Read
+- chefe: lê só o resumo da pesquisa e decide se proporia a operação. tools: Read
+- risco: a única missão é achar um motivo para dizer não. Lê o arquivo regras-de-risco e confere a proposta regra por regra. Se uma falhar, ou se faltar dado, VETA. A palavra dele é final. tools: Read</p>
+<p>Depois, crie um arquivo diario.md com uma tabela: data, ativo, proposta, decisão do chefe, parecer do risco, o que aconteceu depois.</p>
+<p>Para rodar: Rode a mesa para [ativo]: chame o vigia, o cacador, o noticias e o dinheiro-grande, depois o pesquisa, o chefe e por último o risco. Anote tudo no diario.md.</p>
+<p>Para chamar um agente de propósito, digite @ e escolha na lista, ou escreva @agent-risco.</p>
+<h2>04 · O agente de risco, pronto</h2>
+<p>O arquivo que tem a palavra final</p>
+<p>Se quiser escrever o agente de risco você mesmo, este é o arquivo completo. Salve como .claude/agents/risco.md dentro da pasta da mesa.</p>
+<div class="lbl2">.claude/agents/risco.md</div>
+<div class="code">---
+name: risco
+description: Agente de risco da mesa. Use sempre por último, depois do chefe. Confere a proposta contra o arquivo regras-de-risco e pode vetar.
+tools: Read
+---</div>
+<p>Você é o agente de risco de uma mesa de estudo. Sua única missão é achar um motivo para dizer NÃO.</p>
+<p>1. Leia o arquivo regras-de-risco.
+2. Confira a proposta (entrada, stop, alvo, tamanho) contra cada regra, uma por uma, e escreva OK ou FALHOU ao lado de cada uma.
+3. Se qualquer regra falhou, se faltou algum dado ou se o preço já andou demais desde a ideia, a decisão é VETADA.
+4. Só escreva APROVADA se todas as regras passaram.</p>
+<p>Termine com uma linha: APROVADA ou VETADA, e o motivo. Você não recomenda investimento e não executa ordens.</p>
+<h2>05 · O diário: é aqui que você aprende</h2>
+<p>Anote cada decisão e confira depois</p>
+<p>Cada vez que rodar a mesa, anote no diário a proposta, a decisão do Chefe e o parecer do Risco. Uma semana depois, volte e escreva o que o preço fez.</p>
+<p>Depois de umas 20 anotações, peça ao Claude: Leia o meu diário e me diga quantas vezes o veto do Risco evitou uma operação ruim e quantas vezes ele barrou uma boa. Que regra eu deveria mudar? É assim que você ajusta as regras sem arriscar nada.</p>
+<h2>06 · Para ir além: o TradingAgents com o Claude</h2>
+<p>Para quem programa</p>
+<p>O TradingAgents é o projeto aberto que inspirou a mesa. Ele roda no computador, em Python 3.11 ou mais novo, e usa o Claude pela API da Anthropic, que é cobrada à parte da assinatura do Claude. O próprio projeto avisa que é para pesquisa e não é recomendação de investimento.</p>
+<p>A instalação, segundo o README do projeto:</p>
+<div class="lbl2">No terminal</div>
+<div class="code">git clone https://github.com/TauricResearch/TradingAgents.git
+cd TradingAgents
+pip install .
+export ANTHROPIC_API_KEY=...
+tradingagents</div>
+<p>Na tela que abre, escolha o ativo, a data e a Anthropic como provedor do modelo.</p>
+<p>Bônus: os cuidados que ninguém conta
+Dado atrasado</p>
+<p>A busca na web do Claude não é um terminal de cotação em tempo real. Peça sempre a data e a fonte de cada número e confira na sua corretora.</p>
+<p>Nunca dê acesso à corretora</p>
+<p>Não passe senha, token nem acesso da sua conta para nenhum agente. A mesa estuda; quem decide e quem clica é você.</p>
+<p>Não é recomendação</p>
+<p>No Brasil, recomendação de investimento é atividade regulada pela CVM. A mesa é uma ferramenta de estudo, não um consultor.</p>
+<p>O veto é o recurso</p>
+<p>O valor da mesa não é achar mais operações, é recusar as ruins. Se o Risco quase nunca veta, as suas regras estão frouxas.</p>
+<p>Links oficiais
+TradingAgents (código aberto)
+GitHub
+Subagentes do Claude Code
+Documentação do Claude Code
+Busca na web
+Ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelo agente de risco, não pelo caçador. Escreva as suas regras primeiro e rode a mesa só no papel por umas semanas. Se você não confia no veto num dinheiro de mentira, não vai confiar num dinheiro de verdade.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/i41/guia.pdf">https://guias.avoraai.io/i41/guia.pdf</a></td><td>Caminho padrão /i41/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia i41</td><td><a href="https://guias.avoraai.io/i41/obrigado">https://guias.avoraai.io/i41/obrigado</a></td></tr><tr><td>TradingAgents (código aberto) GitHub</td><td><a href="https://github.com/TauricResearch/TradingAgents">https://github.com/TauricResearch/TradingAgents</a></td></tr><tr><td>Subagentes do Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Busca na web Ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/10684626-enabling-and-using-web-search">https://support.claude.com/en/articles/10684626-enabling-and-using-web-search</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfdfwtjnPgp/">instagram.com/p/DfdfwtjnPgp</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: mesa-trading-agentes-claude.</footer></div></body></html>
