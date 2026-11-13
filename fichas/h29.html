@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h29 · Os 4 conectores que turbinam o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Os 4 conectores que turbinam o Claude</h1><p class="lead">Guia h29 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 4 conectores que turbinam o Claude</p>
+<p>Um conector liga o Claude a outro serviço. Com ele, o Claude deixa de responder só com o que já sabe e passa a buscar, ler e agir fora da conversa: pesquisar na internet, abrir um site, clicar num botão, mandar um e-mail.</p>
+<p>Os quatro deste guia entram de jeitos diferentes, e isso muda onde funcionam e quanto custam:</p>
+<p>Firecrawl está no diretório oficial de conectores do Claude, com o selo de verificado pela Anthropic. É procurar e clicar.</p>
+<p>Perplexity e Composio ainda não estão no diretório. Eles entram como conector personalizado: você cola o endereço oficial de cada um. No plano Free do Claude dá pra ter um conector personalizado; nos planos pagos (Pro, Max, Ultra, Team e Enterprise), mais de um.</p>
+<p>Playwright é um plugin do Claude Code, também verificado pela Anthropic. Ele roda no seu computador, e o Claude Code é dos planos pagos.</p>
+<p>Instalação e prompts de cada conector</p>
+<h2>01 · Perplexity: pesquisa com informação de agora</h2>
+<p>Conector personalizado · cobra por uso</p>
+<p>O que faz: dá ao Claude o buscador com IA da Perplexity. São 4 ferramentas: busca na web, resposta com fontes, pesquisa a fundo e raciocínio.</p>
+<p>Quanto custa: a Perplexity cobra cada uso pelo preço da API dela. Pra entrar, você precisa de uma conta na plataforma de API da Perplexity (console.perplexity.ai) com forma de pagamento. O Claude já pesquisa na web sozinho; a Perplexity vale quando você quer o motor de pesquisa dela, com mais fontes.</p>
+<p>Passo 1. No Claude (navegador ou app de computador), abra Personalizar › Conectores (Customize › Connectors).</p>
+<p>Passo 2. Clique em + Adicionar e escolha Conector personalizado (Add custom connector).</p>
+<p>Passo 3. No nome, escreva Perplexity. No endereço, cole https://api.perplexity.ai/mcp. Clique em Adicionar e faça login com a sua conta da Perplexity quando ele pedir.</p>
+<p>No Claude Code: rode o comando abaixo no terminal, depois digite /mcp dentro do Claude Code e faça o login da Perplexity.</p>
+<div class="lbl2">Comando do Claude Code</div>
+<div class="code">claude mcp add --transport http perplexity https://api.perplexity.ai/mcp
+02
+Prompt 1: pesquisa a fundo com fontes</div>
+<p>Com a Perplexity · troque o que está entre [colchetes]</p>
+<p>Ligue o conector na conversa antes: no + do canto de baixo do chat, abra Conectores e ative a Perplexity.</p>
+<div class="lbl2">Prompt 1 — Perplexity</div>
+<div class="code">Usa a Perplexity pra fazer uma pesquisa a fundo sobre [TEMA]. Quero saber o que mudou nos últimos 3 meses, os números mais recentes e o que os especialistas estão dizendo. Me entrega um resumo em tópicos curtos e, no fim, a lista das fontes com link. Se uma informação não tiver fonte, deixa claro.
+03
+Prompt 2: raio-x de um mercado</div>
+<p>Com a Perplexity</p>
+<p>Pra entender o seu nicho antes de lançar um produto ou um conteúdo.</p>
+<div class="lbl2">Prompt 2 — Perplexity</div>
+<div class="code">Usa a Perplexity pra pesquisar o mercado de [SEU NICHO] no Brasil hoje. Me traz: as 5 empresas ou perfis que mais aparecem, o que cada um vende e por quanto (quando o preço for público), e 3 reclamações comuns dos clientes. Coloca tudo numa tabela e cita a fonte de cada linha.
+04
+Firecrawl: lê e puxa dados de qualquer site</div>
+<p>Diretório oficial · tem plano grátis</p>
+<p>O que faz: o Claude busca na web, lê páginas inteiras e tira delas exatamente os dados que você pedir.</p>
+<p>Quanto custa: precisa de uma conta na Firecrawl, que tem plano grátis (sem cartão). Os planos pagos dão mais uso por mês.</p>
+<p>Passo 1. No Claude, abra Personalizar › Conectores e clique no + ao lado de Conectores.</p>
+<p>Passo 2. Procure Firecrawl, clique nele e depois em Conectar.</p>
+<p>Passo 3. Faça login na sua conta da Firecrawl (ou crie uma) e autorize. Pronto: ele aparece na lista de conectores.</p>
+<h2>05 · Prompt 3: estudar um concorrente</h2>
+<p>Com o Firecrawl</p>
+<p>Ligue o Firecrawl na conversa (no + do chat, em Conectores) e mande o endereço do site.</p>
+<div class="lbl2">Prompt 3 — Firecrawl</div>
+<div class="code">Usa o Firecrawl pra ler o site [ENDEREÇO DO SITE DO CONCORRENTE]. Me diz: o que eles vendem, pra quem, a promessa principal da página inicial, os preços que aparecem e as palavras que eles mais repetem. No fim, me dá 3 ideias do que eu posso fazer diferente no meu negócio.
+06
+Prompt 4: puxar dados pra uma tabela</div>
+<p>Com o Firecrawl</p>
+<p>Pra quando você precisa copiar uma lista de uma página sem fazer isso na mão.</p>
+<div class="lbl2">Prompt 4 — Firecrawl</div>
+<div class="code">Usa o Firecrawl pra abrir a página [ENDEREÇO] e tirar dela [O QUE VOCÊ QUER: NOMES DOS PRODUTOS, PREÇOS, CONTATOS...]. Me entrega numa tabela pronta pra colar no Excel ou no Google Planilhas. Se algum dado não estiver na página, escreve &quot;não tem&quot; em vez de chutar.
+07
+Playwright: o Claude usa um navegador por você</div>
+<p>Plugin do Claude Code · grátis, roda no seu computador</p>
+<p>O que faz: o Claude abre um navegador no seu computador, entra nas páginas, clica, preenche formulários e tira print. Serve pra testar o seu site e pra usar ferramentas que ainda não têm conector.</p>
+<p>Onde funciona: no Claude Code (planos pagos do Claude). O plugin é grátis, mas precisa do Node.js instalado no computador (nodejs.org, versão LTS).</p>
+<p>Passo 1. Abra o Claude Code e digite o comando abaixo.</p>
+<p>Passo 2. Ele abre o painel do plugin: confira e confirme a instalação.</p>
+<p>Passo 3. Feche e abra o Claude Code de novo. Na primeira vez que o Claude usar o navegador, ele pede a sua permissão.</p>
+<div class="lbl2">Comando pra instalar (dentro do Claude Code)</div>
+<div class="code">/plugin install playwright@claude-plugins-official
+08
+Prompt 5: testar o formulário do seu site</div>
+<p>Com o Playwright, sem você clicar em nada</p>
+<p>Use só no seu site. O Claude abre o navegador, preenche e te conta o que aconteceu.</p>
+<div class="lbl2">Prompt 5 — Playwright</div>
+<div class="code">Usa o Playwright pra abrir [ENDEREÇO DO SEU SITE]. Preenche o formulário de contato com dados de teste (nome: Teste, e-mail: teste@exemplo.com) e envia. Me diz se funcionou, qual mensagem apareceu depois e tira um print de cada etapa. Não preenche nenhum formulário de pagamento.
+09
+Prompt 6: conferir o site no celular</div>
+<p>Com o Playwright</p>
+<p>Pra achar o que quebra na tela pequena antes do seu cliente achar.</p>
+<div class="lbl2">Prompt 6 — Playwright</div>
+<div class="code">Usa o Playwright pra abrir [ENDEREÇO DO SEU SITE] numa tela do tamanho de um celular. Passa por todas as páginas do menu e me lista o que está quebrado: texto cortado, botão que não funciona, imagem que não carrega e link que dá erro. Tira um print de cada problema.
+10
+Composio: centenas de apps numa conexão só</div>
+<p>Conector personalizado · tem plano grátis</p>
+<p>O que faz: em vez de ligar Gmail, Agenda, GitHub e outros apps um por um, você conecta o Composio uma vez e libera os apps que já usa dentro dele.</p>
+<p>Quanto custa: o plano Hobby do Composio é grátis, sem cartão, com um teto de uso por mês. Quando bate o teto, ele pausa até o mês seguinte.</p>
+<p>Passo 1. No Claude (navegador ou app de computador), abra Personalizar › Conectores, clique em + Adicionar e escolha Conector personalizado.</p>
+<p>Passo 2. No nome, escreva Composio. No endereço, cole https://connect.composio.dev/mcp e clique em Adicionar.</p>
+<p>Passo 3. Faça login no Composio quando ele pedir. Depois, peça pro Claude conectar os apps que você quer usar: ele te manda o link de autorização de cada um.</p>
+<p>Lembrete: no plano Free do Claude cabe só um conector personalizado. Escolha entre Perplexity e Composio, ou use um plano pago pra ter os dois.</p>
+<h2>11 · Prompt 7: resumo do e-mail</h2>
+<p>Com o Composio</p>
+<p>Ligue o Composio na conversa antes. Na primeira vez, ele te manda o link pra autorizar o Gmail.</p>
+<div class="lbl2">Prompt 7 — Composio</div>
+<div class="code">Usa o Composio pra conectar o meu Gmail (se ainda não estiver conectado, me manda o link pra autorizar). Lê os e-mails não lidos das últimas 24 horas e me faz um resumo: o que é urgente, o que precisa de resposta e o que dá pra ignorar. Não responde nem apaga nada sem me perguntar.
+12
+Prompt 8: organizar a semana</div>
+<p>Com o Composio</p>
+<p>Na primeira vez, autorize a Agenda do Google pelo link que o Composio mandar.</p>
+<div class="lbl2">Prompt 8 — Composio</div>
+<div class="code">Usa o Composio pra olhar a minha agenda do Google dos próximos 7 dias. Me mostra os dias mais cheios, os horários livres de pelo menos 1 hora e as reuniões que batem horário. Depois me sugere 3 blocos de foco na semana e só cria na agenda os que eu aprovar.
+13
+Ligue e desligue por conversa</div>
+<p>Pro Claude usar só o que precisa</p>
+<p>No chat, clique no + do canto de baixo e abra Conectores. Ali você liga e desliga cada um naquela conversa.</p>
+<p>Deixe ligado só o que a tarefa pede. Com menos conectores ligados, o Claude escolhe a ferramenta certa mais rápido.</p>
+<p>Bônus: os cuidados antes de conectar
+Só de quem você confia</p>
+<p>O próprio Claude avisa: a Anthropic não controla o que um conector personalizado faz. Use só os endereços oficiais deste guia.</p>
+<p>Peça confirmação</p>
+<p>Em tudo que envia, apaga ou cria (e-mail, agenda, formulário), termine o pedido com &quot;só faz depois que eu aprovar&quot;.</p>
+<p>De olho no custo</p>
+<p>A Perplexity cobra por uso. Acompanhe o gasto no painel da API dela, principalmente nas pesquisas a fundo, que usam mais.</p>
+<p>Sites de terceiros</p>
+<p>Ler um site público é uma coisa; copiar o conteúdo dele é outra. Use os dados pra estudar, não pra republicar.</p>
+<p>Links
+Diretório de conectores do Claude
+Central de ajuda do Claude
+Conectores personalizados
+Central de ajuda do Claude
+Firecrawl no diretório
+Site do Claude
+Playwright
+Plugin do Claude Code
+Perplexity MCP
+Documentação da Perplexity
+Composio
+Instruções oficiais
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instala os quatro no mesmo dia. Começa pelo que resolve uma dor sua agora: pesquisa (Perplexity), concorrente (Firecrawl), site (Playwright) ou rotina de e-mail e agenda (Composio). Usa uma semana, salva os prompts que funcionaram e só aí parte pro próximo. Conector que você não usa só deixa o Claude mais lento pra escolher.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h29/guia.pdf">https://guias.avoraai.io/h29/guia.pdf</a></td><td>Caminho padrão /h29/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h29</td><td><a href="https://guias.avoraai.io/h29/obrigado">https://guias.avoraai.io/h29/obrigado</a></td></tr><tr><td>Diretório de conectores do Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11724452-use-the-connectors-directory-to-extend-claude-s-capabilities">https://support.claude.com/en/articles/11724452-use-the-connectors-directory-to-extend-claude-s-capabilities</a></td></tr><tr><td>Conectores personalizados Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp</a></td></tr><tr><td>Firecrawl no diretório Site do Claude</td><td><a href="https://claude.com/marketplace/connectors/firecrawl">https://claude.com/marketplace/connectors/firecrawl</a></td></tr><tr><td>Playwright Plugin do Claude Code</td><td><a href="https://claude.com/marketplace/plugins/playwright">https://claude.com/marketplace/plugins/playwright</a></td></tr><tr><td>Perplexity MCP Documentação da Perplexity</td><td><a href="https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server">https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server</a></td></tr><tr><td>Composio Instruções oficiais</td><td><a href="https://connect.composio.dev/api/onboarding/setup">https://connect.composio.dev/api/onboarding/setup</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfUROv1nD7t/">instagram.com/p/DfUROv1nD7t</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 4-conectores-claude.</footer></div></body></html>

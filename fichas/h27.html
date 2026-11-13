@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h27 · Monte automações no n8n com o Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Monte automações no n8n com o Claude</h1><p class="lead">Guia h27 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Monte automações no n8n com o Claude</p>
+<p>O n8n é uma ferramenta que liga os seus aplicativos e faz tarefas sozinha: chegou um pedido, ele responde o cliente, salva na planilha e te avisa. Cada automação é uma sequência de blocos, que o n8n chama de nodes, e pode ser salva num arquivo .json.</p>
+<p>Montar isso bloco por bloco dá trabalho. Com o Claude, você descreve o que quer em português e ele devolve a automação pronta pra importar. O segredo é dar contexto antes: um projeto com instruções fixas e 2 ou 3 automações de exemplo.</p>
+<p>Projetos funcionam em todos os planos do Claude, inclusive o Free (até 5 projetos). No fim do guia tem o atalho: ligar o n8n direto no Claude, pra ele criar a automação na sua conta, sem arquivo.</p>
+<p>Passo a passo</p>
+<h2>01 · Crie o projeto no Claude</h2>
+<p>No app do computador ou em claude.ai</p>
+<p>Passo 1. Abra o Claude (app do computador ou claude.ai no navegador) e clique em Projetos no menu da esquerda.</p>
+<p>Passo 2. Clique em Criar projeto e dê o nome Automações n8n.</p>
+<p>Passo 3. Em Instruções, cole o texto do próximo passo e salve.</p>
+<h2>02 · As instruções do projeto</h2>
+<p>Cole uma vez, valem pra todos os chats do projeto</p>
+<p>Elas fazem o Claude conferir a documentação oficial do n8n antes de montar, pra não inventar node que não existe, e entregar sempre o .json com a lista das contas pra ligar.</p>
+<p>Deixe a busca na web ligada nos chats do projeto: é com ela que o Claude consulta o docs.n8n.io.</p>
+<div class="lbl2">Instruções do projeto</div>
+<div class="code">Você é o meu montador de automações no n8n. Eu não sou programador: explique tudo em palavras simples.</div>
+<p>## Como trabalhar
+1. Antes de montar, confira na documentação oficial do n8n (docs.n8n.io), com a busca na web, os nodes que você vai usar e os campos de cada um.
+2. Nunca invente nodes, campos ou recursos. Se algo não existir no n8n, me diga e sugira outro caminho.
+3. Use os arquivos .json deste projeto como modelo do formato: mesma estrutura, nomes claros em português nos nodes e notas explicando cada parte.
+4. Se faltar informação (quais apps eu uso, quando a automação roda, pra quem vai a mensagem), pergunte antes, em uma lista curta.</p>
+<p>## O que você me entrega
+1. Um resumo de 3 a 5 linhas do que a automação faz.
+2. A lista das contas que eu preciso ligar no n8n (Gmail, Telegram, chave da IA…).
+3. A automação completa num arquivo .json pra eu baixar e importar no n8n (menu ⋯ › Import from File).
+4. Como testar, passo a passo, e o que conferir em cada node.</p>
+<p>## Regras
+- Nunca coloque senha, token ou chave de verdade no .json. Deixe as credenciais pra eu ligar no n8n.
+- Prefira a solução mais simples que funciona: menos nodes é melhor.</p>
+<h2>03 · Suba 2 ou 3 automações de exemplo</h2>
+<p>É a cola do Claude: ele aprende o formato certo</p>
+<p>Sem nenhuma pronta? Abra a galeria oficial de modelos do n8n (n8n.io/workflows), escolha 2 ou 3 parecidas com o que você quer e importe no seu n8n.</p>
+<p>Pra baixar o .json: no n8n, abra a automação, clique no menu ⋯ no topo e escolha Download.</p>
+<p>Cuidado: o .json leva o nome das suas credenciais (não a senha). Se for compartilhar o arquivo com alguém, apague esses nomes antes.</p>
+<p>No projeto do Claude, clique no + de Arquivos e envie os 2 ou 3 arquivos .json.</p>
+<h2>04 · Peça a sua automação</h2>
+<p>Pedidos modelo, é só trocar o que está entre [colchetes]</p>
+<p>Abra um chat dentro do projeto e mande um dos pedidos abaixo. Use o modelo mais forte que o seu plano tiver (hoje, o Opus 5.5).</p>
+<p>Se o Claude fizer perguntas, responda: quanto mais detalhe, melhor a automação.</p>
+<div class="lbl2">Pedido 1: formulário com resposta por IA</div>
+<div class="code">Monta uma automação que pega cada pedido novo do formulário do meu site, escreve uma resposta com IA, manda por e-mail pro cliente e me avisa no Telegram.</div>
+<p>Meu formulário fica no [GOOGLE FORMS / TYPEFORM / FORMULÁRIO DO N8N].
+O e-mail sai do meu Gmail. A resposta tem que ser simpática, curta e assinada como [SEU NOME].</p>
+<h2>05 · Mais 2 pedidos prontos</h2>
+<p>Pra testar outras ideias</p>
+<p>Copie um deles e cole num chat do projeto.</p>
+<div class="lbl2">Pedido 2: resumo dos e-mails no Telegram</div>
+<div class="code">Monta uma automação que roda todo dia às 8h, lê os e-mails novos da minha caixa de entrada, separa os importantes com IA e me manda um resumo no Telegram com o que eu preciso responder hoje.
+06
+Ideias de post a partir das suas notas</div>
+<p>Pedido 3</p>
+<p>Funciona com qualquer pasta do Google Drive. Troque o nome da pasta.</p>
+<div class="lbl2">Pedido 3: notas viram ideias de post</div>
+<div class="code">Monta uma automação que, quando eu salvo uma nota nova na pasta [NOME DA PASTA] do meu Google Drive, gera com IA 3 ideias de post a partir dela e salva numa planilha do Google Sheets com as colunas Ideia, Gancho e Status.
+07
+Peça a revisão antes de importar</div>
+<p>Evita erro no primeiro teste</p>
+<p>Mande este pedido logo depois que o Claude entregar a automação.</p>
+<div class="lbl2">Pedido de revisão</div>
+<div class="code">Antes de eu importar, revisa a automação que você montou:
+1. Confere na documentação do n8n se cada node existe e se os campos estão certos.
+2. Me diz o que pode dar erro no primeiro teste e como resolver.
+3. Se mudar alguma coisa, me entrega o .json completo de novo.
+08
+Importe no n8n e teste</div>
+<p>Do arquivo à automação rodando</p>
+<p>Passo 1. Baixe o arquivo .json que o Claude entregou.</p>
+<p>Passo 2. No n8n, abra uma automação nova, clique no menu ⋯ no topo e escolha Import from File. Escolha o arquivo.</p>
+<p>Passo 3. Abra cada node com aviso e ligue a sua conta (Gmail, Telegram, chave da IA). As senhas nunca vêm no arquivo: você liga no n8n.</p>
+<p>Passo 4. Rode um teste e confira o resultado de cada node. Deu erro? Copie a mensagem de erro e cole no chat do projeto: o Claude corrige e te devolve o .json de novo.</p>
+<h2>09 · Atalho: ligue o n8n direto no Claude</h2>
+<p>Servidor MCP do n8n, versão 2.13 ou mais nova</p>
+<p>O MCP é a ponte que deixa o Claude usar outro programa. Com o servidor MCP do n8n ligado, o Claude busca, roda, cria e edita automações direto na sua conta do n8n, sem você baixar e importar arquivo. Vale pro n8n Cloud e pro n8n instalado no seu servidor.</p>
+<p>No n8n: quem é dono ou admin abre Settings › Instance-level MCP e liga o acesso. Em Connection details, copie o endereço do servidor (ele termina em /mcp-server/http).</p>
+<p>No Claude: abra Personalizar › Conectores, clique no +, escolha Adicionar conector personalizado, dê um nome (n8n), cole o endereço e conecte. O n8n abre uma tela pra você autorizar.</p>
+<p>Funciona em todos os planos do Claude. No Free, você pode ter 1 conector personalizado. No Team e no Enterprise, quem adiciona é o dono da conta.</p>
+<p>Segurança: o Claude só lê por inteiro, roda ou altera as automações em que você liberou o acesso MCP. Comece testando numa automação que não é a principal do seu negócio.</p>
+<p>Bônus: pra sair certo de primeira
+Comece pequeno</p>
+<p>Primeiro uma automação de 3 ou 4 nodes. Funcionou? Peça pro Claude acrescentar o próximo pedaço no mesmo chat.</p>
+<p>Diga os seus apps pelo nome</p>
+<p>&quot;Gmail&quot;, &quot;Google Sheets&quot;, &quot;Telegram&quot;: com o nome certo, o Claude escolhe o node certo e não inventa integração.</p>
+<p>Erro não é fim de linha</p>
+<p>Cole a mensagem de erro do n8n no chat do projeto. Na maioria das vezes é um campo com nome diferente ou uma conta não ligada.</p>
+<p>Links
+O que são os Projetos
+Central de ajuda do Claude
+Conectores personalizados (MCP)
+Central de ajuda do Claude
+Servidor MCP do n8n
+Documentação do n8n
+Exportar e importar automações
+Documentação do n8n
+Galeria de modelos do n8n
+Site do n8n
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O Claude monta, mas quem conhece o processo é você. Antes de pedir, escreva em 3 linhas o que acontece hoje na mão: o que chega, o que você faz e pra onde vai. Esse texto no pedido vale mais do que qualquer truque de prompt.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h27/guia.pdf">https://guias.avoraai.io/h27/guia.pdf</a></td><td>Caminho padrão /h27/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h27</td><td><a href="https://guias.avoraai.io/h27/obrigado">https://guias.avoraai.io/h27/obrigado</a></td></tr><tr><td>O que são os Projetos Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9517075-what-are-projects">https://support.claude.com/en/articles/9517075-what-are-projects</a></td></tr><tr><td>Conectores personalizados (MCP) Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp</a></td></tr><tr><td>Servidor MCP do n8n Documentação do n8n</td><td><a href="https://docs.n8n.io/advanced-ai/accessing-n8n-mcp-server">https://docs.n8n.io/advanced-ai/accessing-n8n-mcp-server</a></td></tr><tr><td>Exportar e importar automações Documentação do n8n</td><td><a href="https://docs.n8n.io/workflows/export-import/">https://docs.n8n.io/workflows/export-import/</a></td></tr><tr><td>Galeria de modelos do n8n Site do n8n</td><td><a href="https://n8n.io/workflows/">https://n8n.io/workflows/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfUE2dzAPtj/">instagram.com/p/DfUE2dzAPtj</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-automacoes-n8n.</footer></div></body></html>

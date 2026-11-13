@@ -1,0 +1,369 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g99 · Do zero a dev de IA em 100 dias — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>Do zero a dev de IA em 100 dias</h1><p class="lead">Guia g99 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Do zero a dev de IA em 100 dias</p>
+<p>Este é o roteiro pra quem quer aprender a construir com IA, não só usar: fazer o próprio app que conversa com um modelo, responde com os seus documentos, usa ferramentas e roda no ar.</p>
+<p>São 10 blocos de 10 dias. Cada bloco tem o que aprender, o que construir, um pronto quando (o teste que diz que você pode seguir) e links grátis pra estudar. Os blocos se apoiam: o app dos dias 41–50 vira a ferramenta do agente nos dias 61–70, e assim por diante.</p>
+<p>Em cada bloco tem um prompt pronto pro Claude virar o seu professor: ele explica cada tema com palavras simples, passa exercício e revisa o que você escrever. Nunca programou? Tudo bem: comece pelo bloco 1 e diga isso no prompt. Os 100 dias são uma meta, não uma regra: vá no seu ritmo.</p>
+<p>Os 10 blocos</p>
+<h2>01 · Dias 1–10: Python pra IA</h2>
+<p>A base pra conversar com a IA pelo código</p>
+<p>Aprenda: async e await: fazer várias perguntas à IA ao mesmo tempo; httpx ou requests: conversar com APIs (a porta de entrada dos programas); Pydantic: conferir se os dados vieram no formato certo; Variáveis de ambiente e arquivo .env: nunca deixar a chave da API escrita no código; Git e GitHub: salvar as versões do projeto; Docker básico: criar uma imagem e rodar um contêiner (empacotar o app pra rodar em qualquer lugar); Arquivos JSON e JSONL.</p>
+<p>Construa: um programinha de terminal que manda uma pergunta pra API do Claude e anota cada chamada (pergunta, resposta, tokens e tempo) num arquivo JSONL.</p>
+<p>Pronto quando: eu rodo 20 perguntas ao mesmo tempo, com async, e vejo as 20 no meu arquivo de registro.</p>
+<p>Grátis pra estudar: documentação do Python (asyncio), documentação do Pydantic e o guia “Get started” do Docker.</p>
+<div class="lbl2">Prompt: o Claude como professor (Dias 1–10)</div>
+<div class="code">Você é o meu professor de programação com IA. Estou no bloco &quot;Dias 1–10: Python pra IA&quot; de um roteiro de 100 dias pra aprender a construir apps com IA.</div>
+<p>Meu nível: [EX.: NUNCA PROGRAMEI / SEI O BÁSICO DE PYTHON].
+Tempo que eu tenho por dia: [EX.: 1 HORA].</p>
+<p>Me ensine estes temas, um de cada vez:
+- async e await: fazer várias perguntas à IA ao mesmo tempo
+- httpx ou requests: conversar com APIs (a porta de entrada dos programas)
+- Pydantic: conferir se os dados vieram no formato certo
+- Variáveis de ambiente e arquivo .env: nunca deixar a chave da API escrita no código
+- Git e GitHub: salvar as versões do projeto
+- Docker básico: criar uma imagem e rodar um contêiner (empacotar o app pra rodar em qualquer lugar)
+- Arquivos JSON e JSONL</p>
+<p>Pra cada tema:
+1. Explique com palavras do dia a dia, sem jargão (se usar um termo técnico, explique em meia frase).
+2. Mostre um exemplo curto de código, comentado linha a linha.
+3. Me passe um exercício pequeno e espere a minha resposta.
+4. Só avance quando eu disser &quot;próximo&quot;.</p>
+<p>No fim do bloco, me guie pra construir: um programinha de terminal que manda uma pergunta pra API do Claude e anota cada chamada (pergunta, resposta, tokens e tempo) num arquivo JSONL.
+Critério de pronto: eu rodo 20 perguntas ao mesmo tempo, com async, e vejo as 20 no meu arquivo de registro.</p>
+<p>Não faça o projeto por mim: divida em passos, revise o que eu escrever e aponte o erro sem me dar a resposta inteira logo de cara.</p>
+<h2>02 · Dias 11–20: Como a IA funciona de verdade</h2>
+<p>O que acontece por dentro de um modelo de linguagem</p>
+<p>Aprenda: Tokens: os pedacinhos de texto que a IA lê (e pelos quais você paga), e por que a mesma frase gasta quantidades diferentes em cada idioma; Embeddings: o significado de um texto virando números; Atenção e transformers, só a intuição; Temperatura, top-k e top-p: o quanto a IA arrisca na escolha das palavras; Janela de contexto e os limites dela; Por que os modelos alucinam (inventam coisas); Pré-treino x ajuste fino x RLHF, por cima.</p>
+<p>Construa: um contador de tokens que compara a mesma frase em português e em inglês; e um programa que transforma 50 frases em números (embeddings) e acha as 3 mais parecidas com qualquer pergunta.</p>
+<p>Pronto quando: eu consigo explicar por que um modelo alucina sem usar a palavra “mágica”.</p>
+<p>Grátis pra estudar: o vídeo “Let’s build GPT”, do Andrej Karpathy, e o curso de LLM do Hugging Face.</p>
+<div class="lbl2">Prompt: o Claude como professor (Dias 11–20)</div>
+<div class="code">Você é o meu professor de programação com IA. Estou no bloco &quot;Dias 11–20: Como a IA funciona de verdade&quot; de um roteiro de 100 dias pra aprender a construir apps com IA.</div>
+<p>Meu nível: [EX.: NUNCA PROGRAMEI / SEI O BÁSICO DE PYTHON].
+Tempo que eu tenho por dia: [EX.: 1 HORA].</p>
+<p>Me ensine estes temas, um de cada vez:
+- Tokens: os pedacinhos de texto que a IA lê (e pelos quais você paga), e por que a mesma frase gasta quantidades diferentes em cada idioma
+- Embeddings: o significado de um texto virando números
+- Atenção e transformers, só a intuição
+- Temperatura, top-k e top-p: o quanto a IA arrisca na escolha das palavras
+- Janela de contexto e os limites dela
+- Por que os modelos alucinam (inventam coisas)
+- Pré-treino x ajuste fino x RLHF, por cima</p>
+<p>Pra cada tema:
+1. Explique com palavras do dia a dia, sem jargão (se usar um termo técnico, explique em meia frase).
+2. Mostre um exemplo curto de código, comentado linha a linha.
+3. Me passe um exercício pequeno e espere a minha resposta.
+4. Só avance quando eu disser &quot;próximo&quot;.</p>
+<p>No fim do bloco, me guie pra construir: um contador de tokens que compara a mesma frase em português e em inglês; e um programa que transforma 50 frases em números (embeddings) e acha as 3 mais parecidas com qualquer pergunta.
+Critério de pronto: eu consigo explicar por que um modelo alucina sem usar a palavra “mágica”.</p>
+<p>Não faça o projeto por mim: divida em passos, revise o que eu escrever e aponte o erro sem me dar a resposta inteira logo de cara.</p>
+<h2>03 · Dias 21–30: Usando a API dos modelos</h2>
+<p>Pedir, receber, conferir e saber quanto custa</p>
+<p>Aprenda: Chamadas de chat e respostas em tempo real (streaming); Saída estruturada: receber JSON no formato que você definiu e conferir; Uso de ferramentas: a IA pede, o seu código executa a ferramenta e o resultado volta pra IA; Limite de passos pra IA não ficar chamando ferramentas sem parar; Tentar de novo, com espera crescente, quando a API recusa por limite ou demora demais; Custo por pedido: tokens de entrada, tokens de saída e cache; Rodar um modelo no seu próprio computador com o Ollama.</p>
+<p>Construa: um leitor de notas fiscais: eu colo o texto da nota e ele devolve um JSON conferido (fornecedor, data, valor e itens), mais um relatório do custo a cada 1.000 notas.</p>
+<p>Pronto quando: resposta errada dá erro na hora, em vez de passar batida, e eu sei o custo a cada 1.000 pedidos.</p>
+<p>Grátis pra estudar: documentação da API do Claude (saída estruturada, uso de ferramentas e cache de prompt) e documentação do Ollama.</p>
+<div class="lbl2">Prompt: o Claude como professor (Dias 21–30)</div>
+<div class="code">Você é o meu professor de programação com IA. Estou no bloco &quot;Dias 21–30: Usando a API dos modelos&quot; de um roteiro de 100 dias pra aprender a construir apps com IA.</div>
+<p>Meu nível: [EX.: NUNCA PROGRAMEI / SEI O BÁSICO DE PYTHON].
+Tempo que eu tenho por dia: [EX.: 1 HORA].</p>
+<p>Me ensine estes temas, um de cada vez:
+- Chamadas de chat e respostas em tempo real (streaming)
+- Saída estruturada: receber JSON no formato que você definiu e conferir
+- Uso de ferramentas: a IA pede, o seu código executa a ferramenta e o resultado volta pra IA
+- Limite de passos pra IA não ficar chamando ferramentas sem parar
+- Tentar de novo, com espera crescente, quando a API recusa por limite ou demora demais
+- Custo por pedido: tokens de entrada, tokens de saída e cache
+- Rodar um modelo no seu próprio computador com o Ollama</p>
+<p>Pra cada tema:
+1. Explique com palavras do dia a dia, sem jargão (se usar um termo técnico, explique em meia frase).
+2. Mostre um exemplo curto de código, comentado linha a linha.
+3. Me passe um exercício pequeno e espere a minha resposta.
+4. Só avance quando eu disser &quot;próximo&quot;.</p>
+<p>No fim do bloco, me guie pra construir: um leitor de notas fiscais: eu colo o texto da nota e ele devolve um JSON conferido (fornecedor, data, valor e itens), mais um relatório do custo a cada 1.000 notas.
+Critério de pronto: resposta errada dá erro na hora, em vez de passar batida, e eu sei o custo a cada 1.000 pedidos.</p>
+<p>Não faça o projeto por mim: divida em passos, revise o que eu escrever e aponte o erro sem me dar a resposta inteira logo de cara.</p>
+<h2>04 · Dias 31–40: Contexto e um app de verdade</h2>
+<p>Do script no seu computador pra um app no ar</p>
+<p>Aprenda: Prompts como arquivos com versão, não como texto solto dentro do código; Um limite de tokens pra cada parte do prompt; Cache de prompt: deixar a parte que não muda no começo; Resumir conversas longas em vez de simplesmente cortar; FastAPI: os endereços do app, login e respostas em tempo real; Postgres: guardar usuários, conversas e registros; Isolamento de dados: um usuário nunca vê os dados de outro; Publicar com Docker num servidor na nuvem.</p>
+<p>Construa: um app de chat no ar, pra vários usuários, com login, conversas salvas e um limite de tokens.</p>
+<p>Pronto quando: o app está num link público e um teste automático prova que o usuário A não consegue ler as conversas do usuário B.</p>
+<p>Grátis pra estudar: documentação do FastAPI e a parte de segurança por linha (row-level security) da documentação do PostgreSQL.</p>
+<div class="lbl2">Prompt: o Claude como professor (Dias 31–40)</div>
+<div class="code">Você é o meu professor de programação com IA. Estou no bloco &quot;Dias 31–40: Contexto e um app de verdade&quot; de um roteiro de 100 dias pra aprender a construir apps com IA.</div>
+<p>Meu nível: [EX.: NUNCA PROGRAMEI / SEI O BÁSICO DE PYTHON].
+Tempo que eu tenho por dia: [EX.: 1 HORA].</p>
+<p>Me ensine estes temas, um de cada vez:
+- Prompts como arquivos com versão, não como texto solto dentro do código
+- Um limite de tokens pra cada parte do prompt
+- Cache de prompt: deixar a parte que não muda no começo
+- Resumir conversas longas em vez de simplesmente cortar
+- FastAPI: os endereços do app, login e respostas em tempo real
+- Postgres: guardar usuários, conversas e registros
+- Isolamento de dados: um usuário nunca vê os dados de outro
+- Publicar com Docker num servidor na nuvem</p>
+<p>Pra cada tema:
+1. Explique com palavras do dia a dia, sem jargão (se usar um termo técnico, explique em meia frase).
+2. Mostre um exemplo curto de código, comentado linha a linha.
+3. Me passe um exercício pequeno e espere a minha resposta.
+4. Só avance quando eu disser &quot;próximo&quot;.</p>
+<p>No fim do bloco, me guie pra construir: um app de chat no ar, pra vários usuários, com login, conversas salvas e um limite de tokens.
+Critério de pronto: o app está num link público e um teste automático prova que o usuário A não consegue ler as conversas do usuário B.</p>
+<p>Não faça o projeto por mim: divida em passos, revise o que eu escrever e aponte o erro sem me dar a resposta inteira logo de cara.</p>
+<h2>05 · Dias 41–50: O básico do RAG</h2>
+<p>A IA respondendo com os seus documentos</p>
+<p>Aprenda: RAG: a IA busca nos seus documentos antes de responder; Ler PDFs, inclusive tabelas e páginas escaneadas; Cortar o texto em pedaços (chunks): tamanho, sobreposição e tabelas inteiras; Guardar a fonte, a página e a data junto de cada pedaço; Transformar os pedaços em números e guardar num banco de vetores (pgvector); Buscar os pedaços mais parecidos com a pergunta (top-k); Responder só com o texto encontrado, citando a fonte; Dizer “não sei” quando nada relevante aparece.</p>
+<p>Construa: um app “converse com os seus documentos” com mais de 20 PDFs reais, em que cada resposta cita a página de onde veio.</p>
+<p>Pronto quando: ele se recusa a responder perguntas que os documentos não cobrem.</p>
+<p>Grátis pra estudar: pgvector no GitHub e a documentação do Sentence Transformers. No Claude, as citações da API ajudam a apontar a fonte.</p>
+<div class="lbl2">Prompt: o Claude como professor (Dias 41–50)</div>
+<div class="code">Você é o meu professor de programação com IA. Estou no bloco &quot;Dias 41–50: O básico do RAG&quot; de um roteiro de 100 dias pra aprender a construir apps com IA.</div>
+<p>Meu nível: [EX.: NUNCA PROGRAMEI / SEI O BÁSICO DE PYTHON].
+Tempo que eu tenho por dia: [EX.: 1 HORA].</p>
+<p>Me ensine estes temas, um de cada vez:
+- RAG: a IA busca nos seus documentos antes de responder
+- Ler PDFs, inclusive tabelas e páginas escaneadas
+- Cortar o texto em pedaços (chunks): tamanho, sobreposição e tabelas inteiras
+- Guardar a fonte, a página e a data junto de cada pedaço
+- Transformar os pedaços em números e guardar num banco de vetores (pgvector)
+- Buscar os pedaços mais parecidos com a pergunta (top-k)
+- Responder só com o texto encontrado, citando a fonte
+- Dizer “não sei” quando nada relevante aparece</p>
+<p>Pra cada tema:
+1. Explique com palavras do dia a dia, sem jargão (se usar um termo técnico, explique em meia frase).
+2. Mostre um exemplo curto de código, comentado linha a linha.
+3. Me passe um exercício pequeno e espere a minha resposta.
+4. Só avance quando eu disser &quot;próximo&quot;.</p>
+<p>No fim do bloco, me guie pra construir: um app “converse com os seus documentos” com mais de 20 PDFs reais, em que cada resposta cita a página de onde veio.
+Critério de pronto: ele se recusa a responder perguntas que os documentos não cobrem.</p>
+<p>Não faça o projeto por mim: divida em passos, revise o que eu escrever e aponte o erro sem me dar a resposta inteira logo de cara.</p>
+<h2>06 · Dias 51–60: RAG pra valer</h2>
+<p>Medir a busca e melhorar uma coisa de cada vez</p>
+<p>Aprenda: Busca por palavra-chave com BM25; Busca híbrida: juntar palavra-chave e significado com RRF (reciprocal rank fusion); Reordenar os resultados com um modelo cross-encoder (reranking); Reescrever perguntas vagas antes de buscar; Um conjunto de ouro: mais de 30 perguntas com a fonte certa já conhecida; Medir a busca: recall@5 e MRR; Mudar uma coisa de cada vez e medir cada mudança.</p>
+<p>Construa: a versão 2 do app dos dias 41–50, com busca híbrida e reranking, e uma tabela mostrando o que cada mudança fez no recall@5 e no MRR.</p>
+<p>Pronto quando: eu mostro com números qual mudança ajudou e qual não ajudou.</p>
+<p>Grátis pra estudar: documentação de cross-encoder do Sentence Transformers e o rank_bm25 no GitHub.</p>
+<div class="lbl2">Prompt: o Claude como professor (Dias 51–60)</div>
+<div class="code">Você é o meu professor de programação com IA. Estou no bloco &quot;Dias 51–60: RAG pra valer&quot; de um roteiro de 100 dias pra aprender a construir apps com IA.</div>
+<p>Meu nível: [EX.: NUNCA PROGRAMEI / SEI O BÁSICO DE PYTHON].
+Tempo que eu tenho por dia: [EX.: 1 HORA].</p>
+<p>Me ensine estes temas, um de cada vez:
+- Busca por palavra-chave com BM25
+- Busca híbrida: juntar palavra-chave e significado com RRF (reciprocal rank fusion)
+- Reordenar os resultados com um modelo cross-encoder (reranking)
+- Reescrever perguntas vagas antes de buscar
+- Um conjunto de ouro: mais de 30 perguntas com a fonte certa já conhecida
+- Medir a busca: recall@5 e MRR
+- Mudar uma coisa de cada vez e medir cada mudança</p>
+<p>Pra cada tema:
+1. Explique com palavras do dia a dia, sem jargão (se usar um termo técnico, explique em meia frase).
+2. Mostre um exemplo curto de código, comentado linha a linha.
+3. Me passe um exercício pequeno e espere a minha resposta.
+4. Só avance quando eu disser &quot;próximo&quot;.</p>
+<p>No fim do bloco, me guie pra construir: a versão 2 do app dos dias 41–50, com busca híbrida e reranking, e uma tabela mostrando o que cada mudança fez no recall@5 e no MRR.
+Critério de pronto: eu mostro com números qual mudança ajudou e qual não ajudou.</p>
+<p>Não faça o projeto por mim: divida em passos, revise o que eu escrever e aponte o erro sem me dar a resposta inteira logo de cara.</p>
+<h2>07 · Dias 61–70: Agentes de IA</h2>
+<p>Quando a IA decide o próximo passo</p>
+<p>Aprenda: Fluxo x agente: quem decide o próximo passo; Quando NÃO fazer um agente (a maioria dos problemas pede um fluxo); O ciclo do agente: pensa, chama uma ferramenta, observa, repete; Ferramentas bem desenhadas: descrições claras, erros devolvidos como resultado, saídas curtas; Limite de passos e detector de loop; Pontos de salvamento (checkpoint): se o agente cair, ele continua de onde parou; Aprovação humana antes de ação arriscada (mandar e-mail, pagamento, apagar dados); Por que a confiança multiplica: 95% de acerto por passo, em 20 passos, dá só uns 36% (0,95 elevado a 20).</p>
+<p>Construa: um agente de atendimento que usa o meu app de documentos como ferramenta e escreve a resposta, mas só envia depois da minha aprovação.</p>
+<p>Pronto quando: eu derrubo o agente no meio da tarefa e ele continua de onde parou.</p>
+<p>Grátis pra estudar: documentação do LangGraph e o guia “Building effective agents”, da Anthropic.</p>
+<div class="lbl2">Prompt: o Claude como professor (Dias 61–70)</div>
+<div class="code">Você é o meu professor de programação com IA. Estou no bloco &quot;Dias 61–70: Agentes de IA&quot; de um roteiro de 100 dias pra aprender a construir apps com IA.</div>
+<p>Meu nível: [EX.: NUNCA PROGRAMEI / SEI O BÁSICO DE PYTHON].
+Tempo que eu tenho por dia: [EX.: 1 HORA].</p>
+<p>Me ensine estes temas, um de cada vez:
+- Fluxo x agente: quem decide o próximo passo
+- Quando NÃO fazer um agente (a maioria dos problemas pede um fluxo)
+- O ciclo do agente: pensa, chama uma ferramenta, observa, repete
+- Ferramentas bem desenhadas: descrições claras, erros devolvidos como resultado, saídas curtas
+- Limite de passos e detector de loop
+- Pontos de salvamento (checkpoint): se o agente cair, ele continua de onde parou
+- Aprovação humana antes de ação arriscada (mandar e-mail, pagamento, apagar dados)
+- Por que a confiança multiplica: 95% de acerto por passo, em 20 passos, dá só uns 36% (0,95 elevado a 20)</p>
+<p>Pra cada tema:
+1. Explique com palavras do dia a dia, sem jargão (se usar um termo técnico, explique em meia frase).
+2. Mostre um exemplo curto de código, comentado linha a linha.
+3. Me passe um exercício pequeno e espere a minha resposta.
+4. Só avance quando eu disser &quot;próximo&quot;.</p>
+<p>No fim do bloco, me guie pra construir: um agente de atendimento que usa o meu app de documentos como ferramenta e escreve a resposta, mas só envia depois da minha aprovação.
+Critério de pronto: eu derrubo o agente no meio da tarefa e ele continua de onde parou.</p>
+<p>Não faça o projeto por mim: divida em passos, revise o que eu escrever e aponte o erro sem me dar a resposta inteira logo de cara.</p>
+<h2>08 · Dias 71–80: MCP e testes (evals)</h2>
+<p>Ligar a IA nas suas ferramentas e provar que ela não piorou</p>
+<p>Aprenda: MCP (Model Context Protocol): o padrão que liga a IA a ferramentas, dados e prompts; Criar o seu próprio servidor MCP; Ligar o servidor num app que aceita MCP, como o Claude; Conjuntos de teste (evals) montados a partir de erros reais; Primeiro as conferências fixas: formato, citações, recusas; Uma IA como juíza pro resto; Conferir a juíza com 30 respostas avaliadas por pessoas; Rodar os testes sozinhos a cada mudança no código.</p>
+<p>Construa: um servidor MCP que oferece a busca nos meus documentos como ferramenta, e um conjunto de 50 testes que roda no GitHub Actions.</p>
+<p>Pronto quando: uma mudança no prompt que estraga as respostas é barrada pelos testes antes de ir pro ar.</p>
+<p>Grátis pra estudar: modelcontextprotocol.io, a página de MCP da documentação do Claude Code e a documentação do GitHub Actions. Dica da referência: comece a aplicar no dia 71, não espere o dia 100.</p>
+<div class="lbl2">Prompt: o Claude como professor (Dias 71–80)</div>
+<div class="code">Você é o meu professor de programação com IA. Estou no bloco &quot;Dias 71–80: MCP e testes (evals)&quot; de um roteiro de 100 dias pra aprender a construir apps com IA.</div>
+<p>Meu nível: [EX.: NUNCA PROGRAMEI / SEI O BÁSICO DE PYTHON].
+Tempo que eu tenho por dia: [EX.: 1 HORA].</p>
+<p>Me ensine estes temas, um de cada vez:
+- MCP (Model Context Protocol): o padrão que liga a IA a ferramentas, dados e prompts
+- Criar o seu próprio servidor MCP
+- Ligar o servidor num app que aceita MCP, como o Claude
+- Conjuntos de teste (evals) montados a partir de erros reais
+- Primeiro as conferências fixas: formato, citações, recusas
+- Uma IA como juíza pro resto
+- Conferir a juíza com 30 respostas avaliadas por pessoas
+- Rodar os testes sozinhos a cada mudança no código</p>
+<p>Pra cada tema:
+1. Explique com palavras do dia a dia, sem jargão (se usar um termo técnico, explique em meia frase).
+2. Mostre um exemplo curto de código, comentado linha a linha.
+3. Me passe um exercício pequeno e espere a minha resposta.
+4. Só avance quando eu disser &quot;próximo&quot;.</p>
+<p>No fim do bloco, me guie pra construir: um servidor MCP que oferece a busca nos meus documentos como ferramenta, e um conjunto de 50 testes que roda no GitHub Actions.
+Critério de pronto: uma mudança no prompt que estraga as respostas é barrada pelos testes antes de ir pro ar.</p>
+<p>Não faça o projeto por mim: divida em passos, revise o que eu escrever e aponte o erro sem me dar a resposta inteira logo de cara.</p>
+<h2>09 · Dias 81–90: Segurança e produção</h2>
+<p>Proteger o que você construiu e saber o que está acontecendo</p>
+<p>Aprenda: O OWASP Top 10 pra aplicações com IA; Injeção de prompt: direta e escondida dentro de documentos ou e-mails; O trio perigoso: dados privados + conteúdo de fora + um jeito de mandar dados pra fora; Travas na entrada e na saída (guardrails); Tirar dados pessoais dos registros; Rastrear cada pedido: prompts, ferramentas chamadas, tokens e custo; Depois, escolher UM caminho pra se aprofundar: publicar na nuvem (Azure, AWS ou GCP) ou hospedar um modelo próprio com vLLM.</p>
+<p>Construa: ataque o meu próprio agente com 10 testes de injeção de prompt e corrija o que quebrar; depois, acrescente rastreamento com um painel de custo por pedido.</p>
+<p>Pronto quando: eu achei e corrigi pelo menos uma falha real no meu próprio sistema.</p>
+<p>Grátis pra estudar: OWASP GenAI Security Project (genai.owasp.org) e a documentação do Langfuse.</p>
+<div class="lbl2">Prompt: o Claude como professor (Dias 81–90)</div>
+<div class="code">Você é o meu professor de programação com IA. Estou no bloco &quot;Dias 81–90: Segurança e produção&quot; de um roteiro de 100 dias pra aprender a construir apps com IA.</div>
+<p>Meu nível: [EX.: NUNCA PROGRAMEI / SEI O BÁSICO DE PYTHON].
+Tempo que eu tenho por dia: [EX.: 1 HORA].</p>
+<p>Me ensine estes temas, um de cada vez:
+- O OWASP Top 10 pra aplicações com IA
+- Injeção de prompt: direta e escondida dentro de documentos ou e-mails
+- O trio perigoso: dados privados + conteúdo de fora + um jeito de mandar dados pra fora
+- Travas na entrada e na saída (guardrails)
+- Tirar dados pessoais dos registros
+- Rastrear cada pedido: prompts, ferramentas chamadas, tokens e custo
+- Depois, escolher UM caminho pra se aprofundar: publicar na nuvem (Azure, AWS ou GCP) ou hospedar um modelo próprio com vLLM</p>
+<p>Pra cada tema:
+1. Explique com palavras do dia a dia, sem jargão (se usar um termo técnico, explique em meia frase).
+2. Mostre um exemplo curto de código, comentado linha a linha.
+3. Me passe um exercício pequeno e espere a minha resposta.
+4. Só avance quando eu disser &quot;próximo&quot;.</p>
+<p>No fim do bloco, me guie pra construir: ataque o meu próprio agente com 10 testes de injeção de prompt e corrija o que quebrar; depois, acrescente rastreamento com um painel de custo por pedido.
+Critério de pronto: eu achei e corrigi pelo menos uma falha real no meu próprio sistema.</p>
+<p>Não faça o projeto por mim: divida em passos, revise o que eu escrever e aponte o erro sem me dar a resposta inteira logo de cara.</p>
+<h2>10 · Dias 91–100: Pronto pro mercado</h2>
+<p>Transformar os projetos em portfólio</p>
+<p>Aprenda: Escolher os 3 melhores projetos deste roteiro; Um README pra cada: o problema, um desenho de como funciona, resultados medidos e uma falha que você corrigiu; Itens de currículo com números (ex.: “aumentei o recall@5 de X pra Y”); LinkedIn atualizado com os projetos e um post curto sobre cada um; Treinar desenho de sistema em voz alta: “Desenhe um RAG pra 10 milhões de documentos”; Treinar a pergunta: “Me conta de uma falha de IA que você corrigiu”; Entrevistas de treino com um amigo e se candidatar todo dia.</p>
+<p>Construa: o portfólio: os 3 projetos com README, currículo e LinkedIn atualizados.</p>
+<p>Pronto quando: eu explico qualquer um dos 3 projetos pra um entrevistador por 10 minutos, sem cola.</p>
+<p>Grátis pra estudar: materiais de desenho de sistema no GitHub e no YouTube, plataformas de entrevista de treino e os conteúdos de carreira do LinkedIn.</p>
+<div class="lbl2">Prompt: o Claude como professor (Dias 91–100)</div>
+<div class="code">Você é o meu professor de programação com IA. Estou no bloco &quot;Dias 91–100: Pronto pro mercado&quot; de um roteiro de 100 dias pra aprender a construir apps com IA.</div>
+<p>Meu nível: [EX.: NUNCA PROGRAMEI / SEI O BÁSICO DE PYTHON].
+Tempo que eu tenho por dia: [EX.: 1 HORA].</p>
+<p>Me ensine estes temas, um de cada vez:
+- Escolher os 3 melhores projetos deste roteiro
+- Um README pra cada: o problema, um desenho de como funciona, resultados medidos e uma falha que você corrigiu
+- Itens de currículo com números (ex.: “aumentei o recall@5 de X pra Y”)
+- LinkedIn atualizado com os projetos e um post curto sobre cada um
+- Treinar desenho de sistema em voz alta: “Desenhe um RAG pra 10 milhões de documentos”
+- Treinar a pergunta: “Me conta de uma falha de IA que você corrigiu”
+- Entrevistas de treino com um amigo e se candidatar todo dia</p>
+<p>Pra cada tema:
+1. Explique com palavras do dia a dia, sem jargão (se usar um termo técnico, explique em meia frase).
+2. Mostre um exemplo curto de código, comentado linha a linha.
+3. Me passe um exercício pequeno e espere a minha resposta.
+4. Só avance quando eu disser &quot;próximo&quot;.</p>
+<p>No fim do bloco, me guie pra construir: o portfólio: os 3 projetos com README, currículo e LinkedIn atualizados.
+Critério de pronto: eu explico qualquer um dos 3 projetos pra um entrevistador por 10 minutos, sem cola.</p>
+<p>Não faça o projeto por mim: divida em passos, revise o que eu escrever e aponte o erro sem me dar a resposta inteira logo de cara.
+Bônus: pra não travar no caminho
+Um chat por bloco</p>
+<p>Abra uma conversa nova com o Claude a cada bloco e cole o prompt dele. Conversa gigante gasta mais e o Claude se perde.</p>
+<p>Use o pronto quando</p>
+<p>Só passe pro próximo bloco quando o teste do pronto quando funcionar. É o que separa ver aula de saber fazer.</p>
+<p>Guarde tudo no GitHub</p>
+<p>Cada projeto num repositório, com um README curto. No dia 91 o seu portfólio já está quase pronto.</p>
+<p>Peça revisão, não resposta</p>
+<p>Quando travar, cole o seu código e peça “me mostra onde está o erro, sem corrigir por mim”. Você aprende o dobro.</p>
+<p>Links
+asyncio
+Documentação do Python
+Pydantic
+Documentação oficial
+Get started
+Guia do Docker
+Let’s build GPT
+Vídeo do Andrej Karpathy
+Curso de LLM
+Hugging Face
+API do Claude
+Documentação oficial
+Saída estruturada
+Documentação do Claude
+Uso de ferramentas
+Documentação do Claude
+Cache de prompt
+Documentação do Claude
+Citações
+Documentação do Claude
+Ollama
+Modelos no seu computador
+FastAPI
+Documentação oficial
+Segurança por linha
+Documentação do PostgreSQL
+pgvector
+GitHub
+Sentence Transformers
+Documentação oficial
+rank_bm25
+GitHub
+LangGraph
+Documentação oficial
+Building effective agents
+Guia da Anthropic
+Model Context Protocol
+Site oficial do MCP
+MCP no Claude Code
+Documentação do Claude Code
+Criar testes (evals)
+Documentação do Claude
+GitHub Actions
+Documentação oficial
+OWASP Top 10 pra IA
+OWASP GenAI Security Project
+Langfuse
+Documentação oficial
+Anthropic Academy
+Cursos grátis da Anthropic
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente decorar tudo: construa. O roteiro funciona porque cada bloco termina num projeto que você consegue mostrar. Use o Claude como professor, não como quem faz por você: peça explicação, exercício e revisão. E não espere o dia 100 pra aplicar: a partir do dia 71 você já tem coisa de verdade pra mostrar e usar no seu trabalho.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g99/guia.pdf">https://guias.avoraai.io/g99/guia.pdf</a></td><td>Caminho padrão /g99/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g99</td><td><a href="https://guias.avoraai.io/g99/obrigado">https://guias.avoraai.io/g99/obrigado</a></td></tr><tr><td>asyncio Documentação do Python</td><td><a href="https://docs.python.org/3/library/asyncio.html">https://docs.python.org/3/library/asyncio.html</a></td></tr><tr><td>Pydantic Documentação oficial</td><td><a href="https://docs.pydantic.dev/latest/">https://docs.pydantic.dev/latest/</a></td></tr><tr><td>Get started Guia do Docker</td><td><a href="https://docs.docker.com/get-started/">https://docs.docker.com/get-started/</a></td></tr><tr><td>Let’s build GPT Vídeo do Andrej Karpathy</td><td><a href="https://www.youtube.com/watch">https://www.youtube.com/watch</a></td></tr><tr><td>Curso de LLM Hugging Face</td><td><a href="https://huggingface.co/learn/llm-course">https://huggingface.co/learn/llm-course</a></td></tr><tr><td>API do Claude Documentação oficial</td><td><a href="https://docs.claude.com/en/api/overview">https://docs.claude.com/en/api/overview</a></td></tr><tr><td>Saída estruturada Documentação do Claude</td><td><a href="https://docs.claude.com/en/docs/build-with-claude/structured-outputs">https://docs.claude.com/en/docs/build-with-claude/structured-outputs</a></td></tr><tr><td>Uso de ferramentas Documentação do Claude</td><td><a href="https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview">https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview</a></td></tr><tr><td>Cache de prompt Documentação do Claude</td><td><a href="https://docs.claude.com/en/docs/build-with-claude/prompt-caching">https://docs.claude.com/en/docs/build-with-claude/prompt-caching</a></td></tr><tr><td>Citações Documentação do Claude</td><td><a href="https://docs.claude.com/en/docs/build-with-claude/citations">https://docs.claude.com/en/docs/build-with-claude/citations</a></td></tr><tr><td>Ollama Modelos no seu computador</td><td><a href="https://ollama.com">https://ollama.com</a></td></tr><tr><td>FastAPI Documentação oficial</td><td><a href="https://fastapi.tiangolo.com">https://fastapi.tiangolo.com</a></td></tr><tr><td>Segurança por linha Documentação do PostgreSQL</td><td><a href="https://www.postgresql.org/docs/current/ddl-r[TRUNCATED]">https://www.postgresql.org/docs/current/ddl-r[TRUNCATED]</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfS58B8jH6q/">instagram.com/p/DfS58B8jH6q</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: ia-generativa-100-dias.</footer></div></body></html>
