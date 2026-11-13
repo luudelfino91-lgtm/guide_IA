@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b41 · O Kit da Fazenda de Agentes do Claude Code — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O Kit da Fazenda de Agentes do Claude Code</h1><p class="lead">Guia b41 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O Kit da Fazenda de Agentes do Claude Code</p>
+<p>O clodfarm é um projeto de código aberto que deixa vários agentes do Claude Code trabalhando o dia todo num computador ou servidor ligado. Você manda uma mensagem pelo app do Claude no celular, e a fazenda divide o trabalho, faz, testa e te avisa. Com os conectores, ela também cria links de pagamento no Stripe e cuida de campanhas no Google Ads, mas dinheiro de verdade só se move quando você pede.</p>
+<p>Este kit leva você do zero até as primeiras missões: o que precisa ter, a instalação, a conversa pelo celular, 6 pedidos prontos pra copiar e os cuidados com dinheiro, com o limite do seu plano e com as regras de uso da Anthropic.</p>
+<p>Tudo foi conferido no repositório e na documentação oficial do Claude Code em 20 de outubro de 2026. O projeto é novo e muda rápido: antes de ligar qualquer coisa que mexe com dinheiro, confira o README.</p>
+<p>Do zero às primeiras missões</p>
+<h2>01 · O que é o clodfarm</h2>
+<p>matank001/clodfarm · código aberto, licença MIT</p>
+<p>O nome é um trocadilho: clod é torrão de terra, e a fazenda é onde os seus agentes crescem. Cada agente é um Claude: o Claude Code de verdade, rodando sozinho numa caixa separada do resto do computador (um contêiner do Docker). Você conversa com o seu Claude, ele chama mini Claudes (os subagentes) pra dividir o trabalho, e você vê todos trabalhando numa fazenda em pixel art, no navegador.</p>
+<p>Ele controla o próprio ritmo pelo seu uso real: por padrão, para quando chega a 85% do limite de 5 horas e a 80% do limite da semana, contando também o que você usa no Claude. Sobram pelo menos 20% da semana pra você, e ele não gasta crédito extra pago.</p>
+<p>Outras coisas que ele faz: tarefas agendadas (todo dia às 9h, por exemplo), painéis que se atualizam sozinhos e um quadro onde o Claude desenha planos. O trabalho só entra no projeto quando passa nos testes que você definir.</p>
+<p>O projeto é do Matan Kotick, foi criado em 25 de setembro de 2026 e tinha 200 estrelas no GitHub em 20 de outubro. É independente: não é da Anthropic.</p>
+<h2>02 · O que você precisa ter</h2>
+<p>Um plano pago do Claude, Pro ou Max. O Claude Code não vem no plano grátis, e o comando pelo celular (o Remote Control) só funciona com assinatura: Pro, Max, Team ou Enterprise. Com chave de API ele não funciona.</p>
+<p>Um computador que fique ligado, com o Docker. O Docker é o programa que roda a fazenda isolada. Pode ser o seu próprio Mac ou PC (a fazenda só trabalha enquanto ele estiver ligado) ou um servidor. Na AWS, o próprio projeto estima uns US$ 25 por mês pelo servidor; no seu computador, não custa nada além do plano.</p>
+<p>O app do Claude no celular, no iPhone ou no Android, entrando com a mesma conta.</p>
+<p>Baixe o Docker Desktop (link nos recursos), instale e deixe aberto. No Windows, os comandos deste guia rodam no terminal do Ubuntu (WSL), com o Docker Desktop ligado.</p>
+<h2>03 · Instala a fazenda</h2>
+<p>Uma linha no terminal</p>
+<p>Abra o Terminal (no Mac, procure por Terminal) com o Docker aberto e cole a linha abaixo. Ela baixa a fazenda, liga e deixa tudo pronto pra voltar sozinho quando o computador reiniciar.</p>
+<div class="lbl2">No terminal, com o Docker aberto</div>
+<div class="code">curl -fsSL https://raw.githubusercontent.com/matank001/clodfarm/main/scripts/install.sh | sh</div>
+<p>No fim, ela pede o login: aparece um link, você abre em qualquer aparelho, entra na sua conta do Claude, aprova e cola o código de volta no terminal.</p>
+<p>Pronto: abra http://localhost:8080 no navegador do mesmo computador e você vê a fazenda. Quem consegue abrir esse endereço consegue assistir. Ele fica só no seu computador, mas, se um dia você colocar a fazenda na internet, deixe ela privada antes: pela engrenagem, no painel do dono.</p>
+<h2>04 · Fala com ela pelo celular</h2>
+<p>No app do Claude, toque em Code e abra a sessão [clodfarm] clodfarm. Esse é o seu Claude da fazenda. Escreva como numa conversa normal: ele faz o trabalho sozinho ou chama mini Claudes pra dividir. A mesma conversa abre em claude.ai/code, no navegador.</p>
+<p>Pra entrar na fazenda pelo celular como dono, mande a mensagem abaixo. O seu Claude responde com um link que vale uma vez, por 10 minutos.</p>
+<div class="lbl2">Mande na conversa com o seu Claude</div>
+<div class="code">farm login</div>
+<p>Quer adicionar outra conta do Claude na fazenda? Toque no ovo ou em + ADD AGENT e faça o login com aquela conta. Cada pessoa entra com a própria conta, nunca com o login de outra.</p>
+<h2>05 · Missão 1: conhecer a fazenda</h2>
+<p>Sem risco: só lê e explica</p>
+<p>Comece por aqui pra ver como o seu Claude responde e quanto do limite já foi usado.</p>
+<div class="lbl2">Mande do celular</div>
+<div class="code">Me explica, em português simples, o que você consegue fazer nesta fazenda, quais conectores estão ligados e quanto do meu limite de 5 horas e da semana já foi usado. Não muda nada.
+06
+Missão 2: o primeiro app</div>
+<p>Os mini Claudes dividindo o trabalho</p>
+<p>Troque o que está entre colchetes. Abra a fazenda no navegador enquanto ele trabalha: os mini Claudes aparecem nos canteiros.</p>
+<div class="lbl2">Mande do celular</div>
+<div class="code">Cria uma página de vendas simples para o meu [produto], com título, 3 benefícios, o preço de R$ [valor] e um botão de comprar. Divide em mini Claudes: um escreve o texto, um monta a página e um confere se ela fica boa no celular. No fim, me diz como eu vejo a página pronta. Não publica nada na internet sem me perguntar.
+07
+Missão 3: uma tarefa que roda sozinha</div>
+<p>Agenda no horário de Brasília</p>
+<p>A fazenda usa o horário UTC se você não disser nada, então peça o horário de Brasília. A tarefa roda mesmo com você dormindo, desde que o computador esteja ligado.</p>
+<div class="lbl2">Mande do celular</div>
+<div class="code">Cria uma tarefa agendada para toda segunda-feira às 9h, no horário de Brasília: lê as novidades de [site ou assunto] e me deixa um resumo de 5 linhas com o que importa para o meu negócio. Me confirma a agenda criada.
+08
+Missão 4: o link de pagamento, em modo de teste</div>
+<p>Stripe sem dinheiro de verdade</p>
+<p>Primeiro, ligue o Stripe com uma chave de teste: no Stripe, vá em Desenvolvedores → Chaves de API e crie uma chave restrita só com o que a fazenda precisa (produtos, preços, links de pagamento e clientes). A chave de teste começa com rk_test_ e nada de verdade acontece com ela. Depois, na fazenda, toque em CONNECTORS → STRIPE, cole a chave e confirme.</p>
+<div class="lbl2">Mande do celular</div>
+<div class="code">No Stripe, em modo de teste, cria o produto [nome] com o preço de R$ [valor] por mês e um link de pagamento. Não cobra ninguém e não mexe em nada no modo real. Me manda o link de teste.</div>
+<p>Chave que começa com live é dinheiro de verdade: a regra que a fazenda dá aos Claudes é cobrar, reembolsar ou cancelar só quando você pedir aquilo, mas é uma instrução, não uma trava. Por isso, chave restrita sempre, com o mínimo de permissões.</p>
+<h2>09 · Missão 5: o Google Ads só pra ler</h2>
+<p>Relatório e painel, sem gastar nada</p>
+<p>O Google Ads pede uma configuração mais técnica (um app no Google Cloud com a API do Google Ads ligada e um token de acesso). O passo a passo está na página de conectores do projeto (link nos recursos). Use um usuário do Google Ads com acesso só de leitura: assim a fazenda vê tudo e não muda nada. Na fazenda: CONNECTORS → GOOGLE ADS.</p>
+<div class="lbl2">Mande do celular</div>
+<div class="code">Me mostra o gasto, os cliques e as conversões das minhas campanhas no Google Ads nos últimos 7 dias e monta um painel que se atualiza sozinho. Não muda nada nas campanhas.</div>
+<p>Relatório não custa nada. Mudança em campanha gasta dinheiro, e a fazenda só faz quando você pede.</p>
+<h2>10 · Missão 6: a campanha, com o seu OK</h2>
+<p>Só quando você confiar na fazenda</p>
+<p>Pra deixar a fazenda criar campanha, o usuário do Google Ads precisa de um acesso que permita mudanças (o padrão). Comece com um orçamento pequeno e peça sempre o rascunho antes.</p>
+<div class="lbl2">Mande do celular</div>
+<div class="code">Monta um rascunho de campanha de pesquisa no Google Ads para a página [link], com orçamento de R$ [valor] por dia. Não ativa nada: me mostra as palavras-chave, os anúncios e o orçamento, e só ativa quando eu responder &quot;pode ativar&quot;.
+Bônus: os cuidados que valem ouro
+É permitido? As regras da Anthropic</div>
+<p>O clodfarm roda o Claude Code oficial, sem modificação, com o seu próprio login, e a documentação do Claude Code permite isso, inclusive em scripts. Mas os limites do Pro e do Max contam com uso normal, de uma pessoa só. Então: use pra projetos seus, não divida login, não revenda e não ofereça a fazenda como serviço pra outras pessoas. Pra uma equipe, cada um entra com o próprio login, de preferência nos planos Team ou Enterprise. Pra uso comercial, o próprio projeto recomenda uma chave de API.</p>
+<p>O dinheiro sob controle</p>
+<p>Três travas de verdade: Stripe em modo de teste ou com chave restrita, Google Ads com usuário só de leitura até você confiar e, se usar a AWS, o teto de gasto mensal que o projeto cria (quando o gasto chega a 100%, a própria AWS tira da fazenda a permissão de criar e mudar coisas). A regra de &quot;só quando você pedir&quot; é uma instrução aos Claudes: ajuda, mas não substitui essas travas.</p>
+<p>Os agentes têm acesso total dentro da caixa</p>
+<p>Por padrão, os Claudes da fazenda rodam sem pedir permissão, dentro do contêiner. Não coloque lá senhas, pastas pessoais nem chaves que você não quer que eles usem, e dê a cada conector só o acesso necessário. O próprio projeto avisa: um prompt não é uma barreira de segurança.</p>
+<p>Pausar e desligar</p>
+<p>Pra pausar os mini Claudes novos, rode docker exec clodfarm clodfarm pause (e resume pra voltar). Pra desligar a fazenda inteira, docker stop clodfarm. O seu login e o trabalho ficam guardados no Docker.</p>
+<p>Não quer instalar nada? O caminho oficial</p>
+<p>Sem Docker, o próprio Claude Code já faz uma parte disso: o Remote Control (claude remote-control) deixa você tocar uma sessão do seu computador pelo celular, e as tarefas agendadas na nuvem (em claude.ai/code/routines ou com /schedule) rodam sozinhas mesmo com o computador desligado. Os dois estão nos planos Pro, Max, Team e Enterprise; as tarefas na nuvem ainda estão em teste (research preview).</p>
+<p>Os links
+clodfarm
+matank001/clodfarm no GitHub
+Conectores: Stripe, Google Ads e X
+Documentação do clodfarm
+Limites e ritmo da fazenda
+Documentação do clodfarm
+Segurança da fazenda
+Documentação do clodfarm
+Docker Desktop
+Download oficial
+Remote Control
+Documentação oficial do Claude Code
+Tarefas agendadas na nuvem
+Documentação oficial do Claude Code
+Regras de uso do Claude Code
+Documentação oficial
+Planos do Claude
+claude.com/pricing
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pequeno: instala, manda as missões 1 e 2 e fica olhando os mini Claudes trabalhando antes de ligar qualquer coisa que mexe com dinheiro. Stripe em modo de teste e Google Ads só leitura até você confiar. A fazenda brilha no que pode rodar sozinho, como agendas, relatórios e testes. A decisão de onde vai o seu dinheiro continua sendo sua.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b41/guia.pdf">https://guias.avoraai.io/b41/guia.pdf</a></td><td>Caminho padrão /b41/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b41</td><td><a href="https://guias.avoraai.io/b41/obrigado">https://guias.avoraai.io/b41/obrigado</a></td></tr><tr><td>clodfarm matank001/clodfarm no GitHub</td><td><a href="https://github.com/matank001/clodfarm">https://github.com/matank001/clodfarm</a></td></tr><tr><td>Conectores: Stripe, Google Ads e X Documentação do clodfarm</td><td><a href="https://github.com/matank001/clodfarm/blob/main/docs/connectors.md">https://github.com/matank001/clodfarm/blob/main/docs/connectors.md</a></td></tr><tr><td>Limites e ritmo da fazenda Documentação do clodfarm</td><td><a href="https://github.com/matank001/clodfarm/blob/main/docs/budget.md">https://github.com/matank001/clodfarm/blob/main/docs/budget.md</a></td></tr><tr><td>Segurança da fazenda Documentação do clodfarm</td><td><a href="https://github.com/matank001/clodfarm/blob/main/docs/security.md">https://github.com/matank001/clodfarm/blob/main/docs/security.md</a></td></tr><tr><td>Docker Desktop Download oficial</td><td><a href="https://docs.docker.com/get-docker/">https://docs.docker.com/get-docker/</a></td></tr><tr><td>Remote Control Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/remote-control">https://code.claude.com/docs/en/remote-control</a></td></tr><tr><td>Tarefas agendadas na nuvem Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/routines">https://code.claude.com/docs/en/routines</a></td></tr><tr><td>Regras de uso do Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/legal-and-compliance">https://code.claude.com/docs/en/legal-and-compliance</a></td></tr><tr><td>Planos do Claude claude.com/pricing</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DeurpXYickc/">instagram.com/p/DeurpXYickc</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: fazenda-agentes-claude-code.</footer></div></body></html>

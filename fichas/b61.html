@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b61 · O passo a passo pra ligar os 5 conectores no seu Claude — Arquivo</title><style>
+:root{--bg:#0f1115;--surface:#171a21;--surface-2:#1e222b;--line:#2a2f3a;--text:#e8eaf0;--muted:#9aa3b2;--accent:#4cc2a8;--warn:#e5b567;--radius:12px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:14px}
+header.top b{color:var(--text)}
+.badge{display:inline-block;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;font-size:12px}
+.badge.warn{color:var(--warn);border-color:#5a4a2a}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:28px 0 8px}
+h2{font-size:20px;margin:40px 0 12px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:0 0 6px;color:var(--accent)}
+p{margin:8px 0}.lead{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0}
+.card dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.card dd{margin:2px 0 0;font-size:15px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 14px 56px;margin:10px 0;position:relative}
+ol.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:28px;height:28px;border-radius:50%;background:var(--surface-2);border:1px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+ol.steps li strong{display:block;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);word-break:break-word}
+th{background:var(--surface-2);color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:4px 0}a{color:var(--accent)}
+pre{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;overflow-x:auto;font-size:13px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-all}
+code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:13px}
+.lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:12px}
+.note{border-left:3px solid var(--warn);background:var(--surface);padding:10px 14px;border-radius:0 var(--radius) var(--radius) 0;color:var(--muted);margin:10px 0}
+.dl{color:var(--warn);font-weight:600}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+
+.raw p{margin:8px 0;white-space:pre-wrap;word-break:break-word}
+.raw .code{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;margin:6px 0 14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.raw .lbl2{font-size:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-top:14px}
+</style></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de guias</b> · arquivo fiel (texto integral)</span><span class="badge warn">Estilo provisório</span></header><h1>O passo a passo pra ligar os 5 conectores no seu Claude</h1><p class="lead">Guia b61 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O passo a passo pra ligar os 5 conectores no seu Claude</p>
+<p>Conector é o que liga o Claude em outro serviço. Com ele ligado, o Claude usa aquele serviço sozinho no meio da conversa: pesquisa, lê um site, olha os dados do seu site, mexe no navegador ou mexe nos seus apps.</p>
+<p>Os cinco entram por três caminhos. O Firecrawl e o PostHog estão na lista oficial de conectores do Claude. O Perplexity e o Composio entram como conector personalizado, colando um endereço. O Playwright roda no seu computador, no Claude Code ou no Claude Desktop. Tudo foi conferido nas páginas oficiais em 21 de outubro de 2026, e os links estão no fim.</p>
+<p>Os cinco, um por um</p>
+<h2>01 · Antes de tudo: onde ficam os conectores</h2>
+<p>No claude.ai ou no app do Claude</p>
+<p>Entre em Personalizar &gt; Conectores. Ali você vê os conectores que já tem e o botão + para adicionar mais. Pelo + você procura na lista oficial ou escolhe Adicionar conector personalizado para colar um endereço.</p>
+<p>Depois de ligar, abra uma conversa e confira se o conector está ativo no botão + da caixa de mensagem, em Conectores. Na primeira vez que o Claude usar cada um, ele pede a sua permissão.</p>
+<p>No plano grátis do Claude cabe só um conector personalizado. Nos planos Team e Enterprise, quem adiciona o conector personalizado é o dono da conta, em Configurações da organização, e cada pessoa depois só clica em conectar.</p>
+<h2>02 · Perplexity: pesquisa a fundo com as fontes</h2>
+<p>Conector personalizado, uso cobrado à parte</p>
+<p>Com ele, o Claude pesquisa na internet com informação de agora e traz as fontes. Ele tem uma busca rápida e uma pesquisa a fundo, que pode levar alguns minutos.</p>
+<p>Importante: quem paga cada pesquisa é a sua conta de API do Perplexity, pelo preço da API, por uso. Crie a conta e ponha crédito em console.perplexity.ai antes de ligar.</p>
+<p>Em Personalizar &gt; Conectores, clique em +, depois em Adicionar conector personalizado, dê o nome Perplexity e cole o endereço:</p>
+<div class="lbl2">Endereço do conector do Perplexity</div>
+<div class="code">https://api.perplexity.ai/mcp</div>
+<p>Na hora de conectar, escolha entrar com a conta do Perplexity e selecione a organização de API que vai pagar. Quem usa o Claude Code liga pelo Terminal com o comando pronto da página oficial do Perplexity (link no fim) e depois faz o login pelo comando /mcp.</p>
+<h2>03 · Firecrawl: o Claude enxerga qualquer site</h2>
+<p>Lista oficial, plano grátis sem cartão</p>
+<p>O Firecrawl lê qualquer site para o Claude: copia o conteúdo, puxa as cores, as fontes e o logo da marca e pesquisa os seus concorrentes.</p>
+<p>Em Personalizar &gt; Conectores, clique em +, procure Firecrawl na lista e clique em conectar. Ele pede para entrar na conta do Firecrawl: se não tiver, crie na hora. O plano Free não pede cartão e renova os créditos todo mês.</p>
+<p>Para testar, mande algo como: &quot;Lê o site da minha concorrente e me faz uma tabela com os produtos, os preços e o frete&quot;. Ou: &quot;Puxa as cores, as fontes e o logo deste site&quot; com o link.</p>
+<h2>04 · PostHog: o detetive do seu site</h2>
+<p>Lista oficial, precisa do PostHog no seu site</p>
+<p>O conector lê os dados que o PostHog coleta do seu site: por onde as pessoas passam, em que etapa desistem e quais erros aparecem. Por isso ele só serve se o PostHog já estiver instalado no seu site. O PostHog tem plano grátis, sem cartão, e a instalação é explicada no próprio site dele (link no fim).</p>
+<p>Com o PostHog funcionando, vá em Personalizar &gt; Conectores, clique em +, procure PostHog e entre na sua conta do PostHog.</p>
+<p>Para testar: &quot;Em que etapa da compra as pessoas mais desistem no meu site?&quot; ou &quot;Quais erros apareceram no meu site esta semana?&quot;. Quem mexe no seu site para corrigir é você (ou o Claude Code, se o seu site é feito com ele): o conector mostra o problema e o Claude sugere a correção.</p>
+<h2>05 · Playwright: o Claude mexe no navegador</h2>
+<p>No Claude do computador, de graça</p>
+<p>O Playwright é da Microsoft e é grátis. Ele deixa o Claude abrir o navegador, clicar, preencher formulário, testar o seu site e usar sistemas que não têm ligação nenhuma com IA. Ele roda no seu computador, então não funciona no claude.ai pelo navegador: é para o Claude Code ou o Claude Desktop.</p>
+<p>Ele precisa do Node.js 18 ou mais novo (link no fim). No Claude Code, rode no Terminal:</p>
+<div class="lbl2">Ligar o Playwright no Claude Code (no Terminal)</div>
+<div class="code">claude mcp add playwright npx @playwright/mcp@latest</div>
+<p>No Claude Desktop, vá em Configurações &gt; Desenvolvedor &gt; Editar configuração e ponha, dentro de mcpServers, um item playwright com &quot;command&quot;: &quot;npx&quot; e &quot;args&quot;: [&quot;@playwright/mcp@latest&quot;], como na página oficial. Feche o Claude Desktop e abra de novo.</p>
+<p>Não quer instalar nada? A extensão oficial Claude in Chrome faz o Claude mexer no seu Chrome. Ela é para os planos pagos do Claude.</p>
+<h2>06 · Composio: mais de 1.500 apps de uma vez</h2>
+<p>Conector personalizado, plano grátis sem cartão</p>
+<p>Em vez de ligar app por app, o Composio liga o Claude em mais de 1.500 apps por um conector só: Gmail, Agenda, Slack, Notion, Drive e muito mais.</p>
+<p>Em Personalizar &gt; Conectores, clique em +, depois em Adicionar conector personalizado, dê o nome Composio e cole o endereço:</p>
+<div class="lbl2">Endereço do conector do Composio</div>
+<div class="code">https://connect.composio.dev/mcp</div>
+<p>Na hora de conectar, entre na conta do Composio (crie se não tiver). O plano Hobby é grátis, não pede cartão e dá 100 mil usos por mês; o Pro custa US$ 29 por mês. Depois é só pedir: &quot;Manda um e-mail pro João e marca uma reunião na minha agenda&quot;, e o Claude pede para conectar cada app na primeira vez.</p>
+<p>Lembre que no plano grátis do Claude cabe um conector personalizado só: se for usar o Perplexity e o Composio, os dois juntos pedem um plano pago.</p>
+<p>Bônus: cuidados antes de ligar
+Comece por um</p>
+<p>Não ligue os cinco de uma vez. Escolha o que resolve o seu problema de hoje, teste com uma tarefa de verdade e só depois ligue o próximo.</p>
+<p>Confira a permissão antes de aprovar</p>
+<p>O Claude pede permissão quando vai usar um conector. Leia o que ele vai fazer, principalmente quando for mandar e-mail, mexer na agenda ou preencher formulário em seu nome.</p>
+<p>Fique de olho no que é pago</p>
+<p>O Perplexity cobra cada uso pela API. O Firecrawl, o PostHog e o Composio têm plano grátis com limite. O Playwright é grátis. Antes de usar muito, veja quanto já gastou em cada conta.</p>
+<p>Ligue só pelos endereços oficiais</p>
+<p>Copie os endereços deste guia ou das páginas oficiais dos links abaixo. Um conector dá acesso às suas contas: nunca cole um endereço que veio de fonte desconhecida.</p>
+<p>Links e recursos
+Conectores do Claude
+Lista oficial
+Conector personalizado
+Ajuda oficial do Claude (em inglês)
+Perplexity no Claude
+Documentação oficial (em inglês)
+Conta de API do Perplexity
+Para pegar crédito
+Firecrawl
+Conector oficial
+PostHog
+Conector oficial
+Instalar o PostHog no site
+Documentação oficial (em inglês)
+Playwright
+Página oficial da Microsoft (em inglês)
+Node.js
+Para o Playwright
+Claude in Chrome
+Ajuda oficial do Claude (em inglês)
+Composio
+Site oficial
+Reel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Se você só vai ligar um hoje, comece pelo Firecrawl: está na lista oficial, não pede cartão e já serve para estudar os seus concorrentes. Quando quiser o Claude mexendo nos seus apps, aí é a hora do Composio.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b61/guia.pdf">https://guias.avoraai.io/b61/guia.pdf</a></td><td>Caminho padrão /b61/guia.pdf (não baixado)</td></tr></tbody></table><p class="lbl">Todos os links da página</p><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b61</td><td><a href="https://guias.avoraai.io/b61/obrigado">https://guias.avoraai.io/b61/obrigado</a></td></tr><tr><td>Conectores do Claude Lista oficial</td><td><a href="https://claude.com/marketplace/connectors-plugins">https://claude.com/marketplace/connectors-plugins</a></td></tr><tr><td>Conector personalizado Ajuda oficial do Claude (em inglês)</td><td><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp</a></td></tr><tr><td>Perplexity no Claude Documentação oficial (em inglês)</td><td><a href="https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server">https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server</a></td></tr><tr><td>Conta de API do Perplexity Para pegar crédito</td><td><a href="https://console.perplexity.ai">https://console.perplexity.ai</a></td></tr><tr><td>Firecrawl Conector oficial</td><td><a href="https://claude.com/marketplace/connectors/firecrawl">https://claude.com/marketplace/connectors/firecrawl</a></td></tr><tr><td>PostHog Conector oficial</td><td><a href="https://claude.com/marketplace/connectors/posthog">https://claude.com/marketplace/connectors/posthog</a></td></tr><tr><td>Instalar o PostHog no site Documentação oficial (em inglês)</td><td><a href="https://posthog.com/docs/getting-started/install">https://posthog.com/docs/getting-started/install</a></td></tr><tr><td>Playwright Página oficial da Microsoft (em inglês)</td><td><a href="https://github.com/microsoft/playwright-mcp">https://github.com/microsoft/playwright-mcp</a></td></tr><tr><td>Node.js Para o Playwright</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Claude in Chrome Ajuda oficial do Claude (em inglês)</td><td><a href="https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome">https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome</a></td></tr><tr><td>Composio Site oficial</td><td><a href="https://composi[TRUNCATED]">https://composi[TRUNCATED]</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/DexAQVFk3XV/">instagram.com/reel/DexAQVFk3XV</a></td></tr></tbody></table><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: conectores-claude.</footer></div></body></html>
