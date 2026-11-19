@@ -27,4 +27,4 @@ Texto secundário/fundo 7,4:1 · branco/botão roxo 5,7:1 · lilás/fundo 7,0:1 
 Foco visível (contorno ciano), hover discreto, área de toque ≥ 44 px nos controles do visualizador, `prefers-reduced-motion` respeitado, tabelas com rolagem horizontal no celular.
 
 ## Regerar
-`make_pkg.py` monta o pacote; `rebrand.py` troca o CSS inline pelo `theme.css`; `portfolio.py` gera o `index.html`.
+As fichas novas já saem com o `theme.css` (`fonte/arquivar.py`) e o `index.html` vem de `fonte/gerar_indice.py`. Ver `ATUALIZAR.md`. (`make_pkg.py`, `rebrand.py` e `portfolio.py` são do fluxo antigo.)

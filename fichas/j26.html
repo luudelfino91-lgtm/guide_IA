@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j26 · Claude + Codex por US$ 40 por mês — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Claude + Codex por US$ 40 por mês</h1><p class="lead">Guia j26 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Claude + Codex por US$ 40 por mês</p>
+<p>Muita gente acha que precisa do plano de US$ 100 do Claude (o Max) pra dar conta do trabalho. Antes de subir de plano, dá pra fazer outra coisa: somar o Claude Pro (US$ 20 por mês) com o ChatGPT Plus (US$ 20 por mês) e usar os dois juntos.</p>
+<p>O Codex é a IA de programação do ChatGPT. A OpenAI lançou um plugin oficial (github.com/openai/codex-plugin-cc) que coloca o Codex dentro do Claude Code, o Claude que roda no seu computador. Aí você divide o trabalho: o Claude pensa e planeja, e o Codex revisa o que foi feito ou executa tarefas que você passar pra ele. Cada um gasta o limite do próprio plano.</p>
+<p>Do que você precisa: o Claude Code instalado (ele vem a partir do Claude Pro), uma conta do ChatGPT e o Node.js 18.18 ou mais novo, um programa gratuito que o plugin usa. Se não souber instalar o Node.js, peça pro próprio Claude Code: &quot;instala o Node.js pra mim&quot;.</p>
+<p>Da assinatura ao primeiro uso</p>
+<h2>01 · Passo 1 · As duas assinaturas</h2>
+<p>Claude Pro + ChatGPT Plus = US$ 40 por mês</p>
+<p>Claude Pro: US$ 20 por mês no plano mensal (ou US$ 17 por mês pagando o ano, US$ 200 de uma vez). Inclui o Claude Code. Os planos acima são o Max, de US$ 100, com 5 vezes o uso do Pro, e o Ultra, de US$ 200.</p>
+<p>ChatGPT Plus: US$ 20 por mês. Inclui o Codex no terminal, no navegador e no editor. Pelo README do plugin, até a conta grátis do ChatGPT funciona, mas com acesso bem limitado ao Codex: dá pra testar antes de assinar.</p>
+<p>Os preços são os oficiais, em dólar e sem impostos. No cartão brasileiro entram IOF e impostos, então o valor final em reais muda. Os dois planos têm limite de uso a cada poucas horas e por semana.</p>
+<h2>02 · Passo 2 · Instale o Claude Code</h2>
+<p>Pule se você já usa</p>
+<p>No Mac ou no Linux, abra o terminal e rode o comando abaixo. No Windows, o comando é outro: está na página oficial de instalação (link no fim).</p>
+<p>Depois, digite claude no terminal, entre com a sua conta do Claude Pro e pronto.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+03
+Passo 3 · Instale o plugin do Codex</div>
+<p>Três comandos dentro do Claude Code</p>
+<p>Abra o Claude Code e cole um comando de cada vez. O primeiro adiciona a loja de plugins da OpenAI, o segundo instala o plugin do Codex e o terceiro recarrega os plugins pra ele aparecer.</p>
+<p>Ao rodar o /plugin install, o Claude Code abre um painel com os detalhes do plugin pra você conferir e escolher onde instalar. É só confirmar.</p>
+<div class="lbl2">Instalar o plugin (dentro do Claude Code)</div>
+<div class="code">/plugin marketplace add openai/codex-plugin-cc
+/plugin install codex@openai-codex
+/reload-plugins
+04
+Passo 4 · Ligue a sua conta do ChatGPT</div>
+<p>O /codex:setup confere tudo pra você</p>
+<p>Rode /codex:setup. Ele diz se o Codex está pronto. Se faltar o Codex no computador, ele oferece instalar pra você.</p>
+<p>Se ele avisar que você não entrou na conta, rode !codex login (com a exclamação na frente) e entre com a sua conta do ChatGPT. Depois rode o /codex:setup de novo pra conferir.</p>
+<div class="lbl2">Conferir e entrar na conta</div>
+<div class="code">/codex:setup
+!codex login
+05
+Passo 5 · Os comandos do dia a dia</div>
+<p>O que cada um faz</p>
+<p>/codex:review: o Codex revisa o que foi mudado no seu projeto e aponta problemas. Ele só lê, não mexe em nada.</p>
+<p>/codex:adversarial-review: uma revisão &quot;do contra&quot;, que questiona as escolhas feitas. Você pode dizer o foco, por exemplo &quot;vê se dá pra perder dado aqui&quot;. Também só lê.</p>
+<p>/codex:rescue: passa uma tarefa pro Codex fazer, como investigar um erro ou tentar uma correção. Você pode simplesmente pedir pro Claude: &quot;passa isso pro Codex&quot;.</p>
+<p>/codex:status, /codex:result e /codex:cancel: mostram o que o Codex está fazendo, o resultado de uma tarefa que terminou e cancelam uma tarefa em andamento.</p>
+<p>Revisão de muitos arquivos demora. Use --background pra ela rodar por trás enquanto você segue trabalhando com o Claude.</p>
+<div class="lbl2">Primeiro teste</div>
+<div class="code">/codex:review --background
+/codex:status
+/codex:result
+06
+Passo 6 · O Claude pensa, o Codex executa</div>
+<p>Os pedidos pra usar os dois juntos</p>
+<p>O jeito de dividir: peça o plano pro Claude, passe as partes mais braçais pro Codex e, no fim, peça uma revisão do Codex antes de dar como pronto. Os três pedidos abaixo seguem essa ordem. Troque o que está entre [colchetes].</p>
+<div class="lbl2">Pedidos prontos (um de cada vez)</div>
+<div class="code">1) Quero [O QUE VOCÊ QUER FAZER]. Antes de mexer em qualquer coisa, me mostra um plano em passos curtos e me diz quais passos são trabalho braçal que dá pra passar pro Codex.</div>
+<p>2) Passa pro Codex os passos [NÚMEROS DOS PASSOS] do plano, um de cada vez, em segundo plano. Enquanto isso, você cuida dos outros. Quando ele terminar, confere o que ele fez e me resume.</p>
+<p>3) /codex:adversarial-review --background vê se o que foi feito pode quebrar alguma coisa ou perder dado, e questiona se tinha um jeito mais simples
+Bônus: pra não estourar os limites
+Cada IA gasta o próprio limite</p>
+<p>O que o Codex faz sai do limite do ChatGPT, não do Claude. É isso que faz os dois planos de US$ 20 renderem.</p>
+<p>Cuidado com a &quot;revisão automática&quot;</p>
+<p>O /codex:setup --enable-review-gate faz o Codex revisar toda resposta do Claude. O próprio README avisa que isso pode virar um vai e volta longo e gastar o limite rápido. Só ligue se for acompanhar.</p>
+<p>Tarefa longa vai pra segundo plano</p>
+<p>Use --background e confira com /codex:status. Você não fica parado esperando.</p>
+<p>Quando subir de plano</p>
+<p>Se mesmo com os dois você bate no limite toda semana, aí vale olhar o Max. Comece pelos US$ 40 e veja como fica.</p>
+<p>Links
+Plugin do Codex pro Claude Code
+GitHub da OpenAI
+Planos do Claude
+Anthropic
+Planos do Codex
+OpenAI
+Instalar o Claude Code
+Documentação do Claude Code
+Instalar plugins no Claude Code
+Documentação do Claude Code
+Node.js
+Download oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não pense no Codex como substituto do Claude: pense nele como um segundo par de olhos. Uma revisão do Codex antes de dar algo como pronto pega erro que passaria batido, e o trabalho dele sai do limite do ChatGPT, não do Claude.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j26/guia.pdf">https://guias.avoraai.io/j26/guia.pdf</a></td><td>Caminho padrão /j26/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j26</td><td><a href="https://guias.avoraai.io/j26/obrigado">https://guias.avoraai.io/j26/obrigado</a></td></tr><tr><td>Plugin do Codex pro Claude Code GitHub da OpenAI</td><td><a href="https://github.com/openai/codex-plugin-cc">https://github.com/openai/codex-plugin-cc</a></td></tr><tr><td>Planos do Claude Anthropic</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Planos do Codex OpenAI</td><td><a href="https://developers.openai.com/codex/pricing">https://developers.openai.com/codex/pricing</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Instalar plugins no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/discover-plugins">https://code.claude.com/docs/en/discover-plugins</a></td></tr><tr><td>Node.js Download oficial</td><td><a href="https://nodejs.org/en/download">https://nodejs.org/en/download</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfxE_mmnImq/">https://www.instagram.com/p/DfxE_mmnImq/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfxE_mmnImq//">instagram.com/p/DfxE_mmnImq/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: claude-chatgpt-40-dolares.</footer></div></body></html>

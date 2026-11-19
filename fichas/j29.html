@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j29 · Fable 5.2 vs Opus 5.5 em 7 projetos — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Fable 5.2 vs Opus 5.5 em 7 projetos</h1><p class="lead">Guia j29 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Fable 5.2 vs Opus 5.5 em 7 projetos</p>
+<p>O Fable 5.2 e o Opus 5.5 são os dois modelos mais fortes do Claude hoje. Por token, o Fable custa o dobro. A própria Anthropic diz pra começar pelo Opus na maioria dos trabalhos e subir pro Fable quando o problema pede raciocínio pesado ou uma tarefa longa.</p>
+<p>A melhor forma de saber qual vale a pena pra você é dar o mesmo pedido pros dois e comparar. Aqui estão 7 projetos pra isso: cada prompt cria um arquivo só, que abre no navegador, sem instalar nada. Você cola, fica com a primeira tentativa e compara o resultado e o gasto.</p>
+<p>Precisa do Claude Code, a versão do Claude que trabalha com arquivos no seu computador (pede plano pago do Claude). O Fable 5.2 pede o Claude Code 2.1.321 ou mais novo: se estiver numa versão antiga, rode claude update.</p>
+<p>Passo a passo</p>
+<h2>01 · Veja a conta antes de testar</h2>
+<p>Preço oficial por milhão de tokens</p>
+<p>Opus 5.5: US$ 4 de entrada e US$ 20 de saída. Fable 5.2: US$ 8 de entrada e US$ 40 de saída. Entrada é o que você manda (prompt, arquivos, conversa); saída é o que o Claude escreve.</p>
+<p>Em lote (Batch API), os dois têm 50% de desconto: Opus US$ 2 / US$ 10 e Fable US$ 4 / US$ 20. No modo rápido, a saída custa US$ 40 no Opus e US$ 80 no Fable. A leitura do cache sai igual nos dois: US$ 0,20. Os dois têm janela de contexto de 1 milhão de tokens.</p>
+<p>No plano (Pro, Max e outros), o gasto entra no limite de uso. Em alguns planos, o Fable não usa o limite do plano: ele sai dos créditos de uso, pagos à parte. Quando é assim, o seletor do /model mostra &quot;Requires usage credits&quot; na linha do Fable e o Claude Code pede a sua autorização antes.</p>
+<h2>02 · Abra o Claude Code no Opus</h2>
+<p>O Opus faz a construção</p>
+<p>Abra o Claude Code numa pasta vazia, criada só pro teste, e digite o comando abaixo. O opus aponta pro Opus 5.5 na API da Anthropic. A escolha fica salva pras próximas sessões.</p>
+<div class="lbl2">Digite no Claude Code</div>
+<div class="code">/model opus
+03
+Ligue o Fable como conselheiro</div>
+<p>O Fable entra só nos momentos difíceis</p>
+<p>O conselheiro (advisor) é um segundo modelo, mais forte, que o Claude consulta nas horas de decisão: antes de escolher um caminho, quando um erro se repete e antes de dizer que terminou. Ele lê a conversa inteira e devolve uma orientação. Quem decide quando chamar é o próprio Claude.</p>
+<p>Segundo a documentação, pôr um modelo mais rápido construindo e um mais forte aconselhando costuma sair mais barato que rodar o mais forte o tempo todo. Cada consulta gasta tokens no preço do Fable.</p>
+<p>Se a sua conta pede a autorização dos créditos de uso, o /advisor fable não salva o Fable e aponta pro /model fable. Rode /model fable, aceite continuar no Fable, volte com /model opus e rode o /advisor fable de novo. O conselheiro ainda é experimental: a Anthropic avisa que pode mudar.</p>
+<div class="lbl2">Digite no Claude Code</div>
+<div class="code">/advisor fable
+04
+Teste 1: buraco negro</div>
+<p>Compare: a luz dobrando por cima e por baixo do buraco</p>
+<p>Cole o prompt, espere terminar e abra o arquivo no navegador. Fique com a primeira tentativa, sem pedir ajuste.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Cria um arquivo HTML único, que funcione sozinho, usando Three.js (carregado de https://unpkg.com/three@0.160.0 com import map), com um buraco negro realista. Mostra um disco de luz girando em volta dele, a luz do lado de trás do disco dobrando por cima e por baixo do buraco (lente gravitacional), um anel de luz fino bem na borda e um lado do disco mais claro que o outro, por causa do movimento (efeito Doppler). O fundo de estrelas também se curva perto do buraco.</div>
+<p>Dá pra girar a câmera em volta arrastando o mouse e dar zoom com a rodinha. Tem que rodar liso no navegador, sem instalar nada. No fim, me diz como abrir o arquivo.</p>
+<h2>05 · Teste 2: braços robóticos</h2>
+<p>Compare: o cubo é resolvido de verdade?</p>
+<p>O prompt pede a solução calculada a partir do cubo. Confira se os braços resolvem mesmo ou só desfazem o embaralhado de trás pra frente.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Cria um arquivo HTML único, que funcione sozinho, usando Three.js (carregado de https://unpkg.com/three@0.160.0 com import map), com dois braços robóticos numa mesa resolvendo um cubo mágico 3x3. O cubo se embaralha sozinho e depois os braços giram as faces até resolver.</div>
+<p>Regras:
+- O embaralhado são 20 movimentos aleatórios.
+- A solução tem que ser calculada de verdade a partir do estado do cubo (por exemplo, pelo método de camadas). Não vale tocar o embaralhado de trás pra frente.
+- Os braços seguram o cubo em cada giro, com movimento suave.
+- Um painel mostra o número de movimentos, um botão de embaralhar de novo e um controle de velocidade.
+- Dá pra girar a câmera arrastando o mouse.</p>
+<h2>06 · Teste 3: tiro em 3D</h2>
+<p>Compare: funciona de primeira?</p>
+<p>Clique na tela pra começar. Teste andar, mirar, agachar e se esconder atrás das barreiras.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Cria um arquivo HTML único, que funcione sozinho, usando Three.js (carregado de https://unpkg.com/three@0.160.0 com import map), com um jogo de tiro em 3D em terceira pessoa numa arena de telhado. O personagem anda com WASD, mira com o mouse, agacha com C e se esconde atrás de barreiras.</div>
+<p>Regras:
+- Clicar na tela trava o mouse e começa o jogo.
+- Inimigos robôs aparecem em ondas, cada onda mais difícil, e também usam as barreiras.
+- Na tela: vida, munição (recarrega com R), placar e número da onda.
+- Céu de pôr do sol e sombras.
+- Tudo feito com formas simples, sem baixar modelos nem imagens.
+- Tela de fim de jogo com &quot;jogar de novo&quot;.</p>
+<h2>07 · Teste 4: caixa de som que se monta sozinha</h2>
+<p>Compare: cada peça entra no lugar certo?</p>
+<p>Veja se as peças entram na ordem, com o nome aparecendo, e se o botão monta tudo de novo.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Cria um arquivo HTML único, que funcione sozinho, usando Three.js (carregado de https://unpkg.com/three@0.160.0 com import map), com uma caixa de som inteligente que se monta sozinha. Começa com todas as peças flutuando separadas, em vista explodida: base com peso, bateria, placa de circuito, alto-falante, capa de tecido e anel de LEDs.</div>
+<p>Uma por vez, na ordem, cada peça voa pro lugar com movimento suave, e um rótulo com o nome dela aparece enquanto ela entra. No fim, o anel de LEDs acende. Dá pra girar a câmera arrastando o mouse e tem um botão pra montar de novo. É um produto inventado, sem marca.</p>
+<h2>08 · Teste 5: configurador de produto</h2>
+<p>Compare: cada opção muda a cadeira e o preço?</p>
+<p>Troque cor, material, braços e rodinhas e veja se a cadeira e o total mudam juntos.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Cria um arquivo HTML único, que funcione sozinho, usando Three.js (carregado de https://unpkg.com/three@0.160.0 com import map), com um configurador 3D de uma cadeira de escritório inventada, sem marca.</div>
+<p>Do lado, um painel com as opções:
+- cor do assento (5 cores);
+- material (tecido, couro ou tela);
+- braços (com ou sem);
+- rodinhas (pretas ou cromadas).</p>
+<p>Cada escolha muda a cadeira na hora, com transição suave, e um preço total embaixo se atualiza (use valores de exemplo, mostrados na tela). Dá pra girar a cadeira arrastando o mouse, e um botão baixa uma imagem PNG da cadeira montada.</p>
+<h2>09 · Teste 6: globo de vendas</h2>
+<p>Compare: as barras e os arcos fazem sentido?</p>
+<p>Passe o mouse nas barras: a cidade e o valor têm que bater com os dados de exemplo do arquivo.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Cria um arquivo HTML único, que funcione sozinho, usando Three.js (carregado de https://unpkg.com/three@0.160.0 com import map), com um globo 3D das vendas de uma loja inventada.</div>
+<p>Regras:
+- O globo gira devagar, com os continentes desenhados em pontinhos.
+- Use dados de exemplo de 15 cidades, escritos no próprio arquivo.
+- Cada cidade vira uma barra de luz saindo do globo, mais alta quanto maior a venda.
+- Arcos animados ligam a sede às cidades.
+- Passar o mouse numa barra mostra a cidade e o valor.
+- Dá pra girar e dar zoom com o mouse.</p>
+<h2>10 · Teste 7: nave retrô</h2>
+<p>Compare: dá pra jogar as 3 fases?</p>
+<p>Jogue até o chefão. Confira se o recorde fica salvo quando você abre o arquivo de novo.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Cria um arquivo HTML único, que funcione sozinho, usando só o Canvas do navegador, com um jogo de nave retrô estilo fliperama dos anos 80, em pixel art.</div>
+<p>Regras:
+- A nave anda pros lados com as setas e atira com a barra de espaço.
+- Inimigos descem em formação e atiram de volta.
+- 3 fases, cada uma mais difícil, e um chefão no fim.
+- Placar, vidas e recorde salvo no navegador.
+- Som 8-bit gerado no próprio código, sem baixar arquivos.
+- Tela de fim de jogo com &quot;jogar de novo&quot;.</p>
+<h2>11 · Compare com o Fable sozinho</h2>
+<p>Mesmo prompt, palavra por palavra</p>
+<p>Abra uma pasta nova, desligue o conselheiro e passe pro Fable. Cole o mesmo prompt e compare as duas versões lado a lado.</p>
+<p>Pra ver o gasto, rode /usage no fim de cada teste. Quem paga pela API vê o custo da sessão; no plano, você vê as barras de uso e o que pesou mais no limite. Anote os dois e decida com os seus números.</p>
+<div class="lbl2">Digite no Claude Code</div>
+<div class="code">/advisor off
+/model fable
+/usage
+Bônus: pra não errar a comparação
+Uma pasta por teste</div>
+<p>Rode cada prompt numa pasta vazia. Assim um modelo não lê o arquivo que o outro criou.</p>
+<p>Primeira tentativa vale</p>
+<p>Não peça ajuste antes de comparar. A graça do teste é ver o que cada um entrega de primeira.</p>
+<p>Quando ir direto pro Fable</p>
+<p>Pra investigar a causa de um problema, decisões de arquitetura e tarefas longas, que você normalmente quebraria em várias partes. Descreva o resultado que quer e deixe ele planejar.</p>
+<p>Links úteis
+Conselheiro (advisor)
+Documentação oficial do Claude Code
+Escolher o modelo
+Documentação oficial do Claude Code
+Modelos do Claude
+Comparação oficial
+Preços da API
+Tabela oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não escolha modelo pela fama: escolha pela tarefa. Deixe o Opus como padrão do dia a dia e chame o Fable quando o problema travar, de conselheiro ou sozinho. Rode os 7 testes uma vez e você vai saber, com os seus números, onde o dobro do preço compensa.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j29/guia.pdf">https://guias.avoraai.io/j29/guia.pdf</a></td><td>Caminho padrão /j29/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j29</td><td><a href="https://guias.avoraai.io/j29/obrigado">https://guias.avoraai.io/j29/obrigado</a></td></tr><tr><td>Conselheiro (advisor) Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/advisor">https://code.claude.com/docs/en/advisor</a></td></tr><tr><td>Escolher o modelo Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/model-config">https://code.claude.com/docs/en/model-config</a></td></tr><tr><td>Modelos do Claude Comparação oficial</td><td><a href="https://platform.claude.com/docs/en/about-claude/models/overview">https://platform.claude.com/docs/en/about-claude/models/overview</a></td></tr><tr><td>Preços da API Tabela oficial</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfxRdEHFnmt/">https://www.instagram.com/p/DfxRdEHFnmt/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfxRdEHFnmt//">instagram.com/p/DfxRdEHFnmt/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: fable-vs-opus-7-projetos.</footer></div></body></html>

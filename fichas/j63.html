@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j63 · Guia do rea-video no Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Guia do rea-video no Claude Code</h1><p class="lead">Guia j63 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Guia do rea-video no Claude Code</p>
+<p>O rea-video é uma skill grátis e de código aberto (licença Apache 2.0) que desmonta um vídeo plano a plano. Pra cada plano ela diz se foi gravado com câmera, gerado por IA, feito em 3D ou montado em código, e mostra as provas. Também destrincha as legendas, os cortes e o som, e entrega um plano pra refazer: o que gravar, o que gerar e o que programar.</p>
+<p>Ela roda dentro de um agente de IA que executa comandos no computador. Aqui a gente usa o Claude Code: você pede em português, e o Claude instala e roda tudo por trás. O repositório foi criado em 29 de outubro de 2026 e passou de 9 mil estrelas no GitHub em menos de 3 semanas.</p>
+<p>O que ela não faz: ela não gera o vídeo novo. Ela explica como o original foi feito e prepara o caminho; os planos de IA você gera num gerador de vídeo à sua escolha, e os outros você grava ou monta. Tudo aqui foi conferido no repositório oficial e na documentação do Claude Code em 16 de novembro de 2026.</p>
+<p>Do zero ao primeiro vídeo desmontado</p>
+<h2>01 · Deixe o Claude Code instalado e logado</h2>
+<p>É ele que vai rodar o rea-video</p>
+<p>O Claude Code precisa de um plano pago do Claude (Pro, Max ou acima) ou de uma conta da API da Anthropic: o plano grátis não inclui o Claude Code. Abra o Terminal (no Mac, procure Terminal no Spotlight) e cole o comando de instalação oficial:</p>
+<div class="lbl2">Terminal (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<p>No Windows, abra o PowerShell e use irm https://claude.ai/install.ps1 | iex.</p>
+<p>Depois, abra um Terminal novo, digite claude e entre com a sua conta no navegador.</p>
+<h2>02 · Confira o que o rea-video precisa</h2>
+<p>Dois programas: ffmpeg e Python</p>
+<p>O rea-video usa o ffmpeg (um programa que corta e lê vídeo) e o Python 3.10 ou mais novo. Em vez de procurar sozinho, pergunte ao Claude:</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Confere se eu tenho o ffmpeg e o Python 3.10 ou mais novo instalados. Se faltar algum, me explica em português simples como instalar no meu computador e instala com a minha permissão.</div>
+<p>O Claude Code pede a sua aprovação antes de rodar cada comando. Leia o que ele quer fazer e aprove.</p>
+<h2>03 · Instale e desmonte o primeiro vídeo</h2>
+<p>Uma frase só, e o Claude faz o resto</p>
+<p>Separe um vídeo no seu computador (o ideal é o arquivo original, veja o passo 4). Cole a frase abaixo e troque o caminho pelo do seu vídeo: arrastar o arquivo pra janela do Terminal já cola o caminho certo.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Instala https://github.com/JuneYaooo/rea-video e depois desmonta este vídeo: /caminho/do/video.mp4. Quero o relatório em inglês e, no fim, me explica o resultado em português.</div>
+<p>O relatório sai em chinês ou inglês (o rea-video ainda não escreve em português), por isso a frase pede inglês e a explicação em português.</p>
+<p>Na primeira vez ele baixa um modelo de uns 67 MB pra separar a voz da música. Um vídeo de 30 segundos leva cerca de 1 minuto.</p>
+<h2>04 · Vídeo baixado da internet? Peça a conferência visual</h2>
+<p>Pra não errar nos planos em dúvida</p>
+<p>Vídeo baixado de rede social é recomprimido, e isso apaga parte das provas. O próprio projeto diz que, nesses casos, vale uma conferência visual. O Claude enxerga imagens, então ele mesmo faz essa revisão:</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Revê com os seus próprios olhos os planos em que o rea-video ficou em dúvida, junta as suas respostas ao resultado e atualiza o relatório.
+05
+Leia o relatório</div>
+<p>Como o vídeo foi feito, em português</p>
+<p>O resultado fica numa pasta com o report.html (o relatório pra você abrir no navegador) e o VIDEO.md (a versão que a IA lê). Pra entender rápido:</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Abre o report.html no meu navegador e me resume em português: como o vídeo foi feito, quantos planos tem, o que foi gravado, gerado por IA ou feito em código, o ritmo dos cortes, a música e o que eu precisaria pra refazer.
+06
+Pedido 1: o seu plano de gravação</div>
+<p>Pros planos que foram gravados de verdade</p>
+<p>Troque o que está entre colchetes pelo seu produto ou tema.</p>
+<div class="lbl2">Pedido 1</div>
+<div class="code">Com base no relatório do rea-video, monta o meu plano de gravação pra refazer esse vídeo com [o meu produto]: lista de cenas, ângulo da câmera, luz e o que eu preciso ter em mãos, na ordem em que vale gravar. Agrupa os planos que usam o mesmo cenário.
+07
+Pedido 2: os prompts dos planos de IA com o seu produto</div>
+<p>Pra colar no gerador de vídeo</p>
+<p>O Claude não gera vídeo. Ele reescreve os prompts, e você cola num gerador de vídeo com IA.</p>
+<div class="lbl2">Pedido 2</div>
+<div class="code">Pega os planos que o rea-video marcou como gerados por IA e reescreve os prompts trocando [o produto, o personagem ou o cenário do original] por [o meu]. Mantém a câmera, o movimento e a duração de cada plano, e me diz quais imagens de referência eu preciso separar.
+08
+Pedido 3: o roteiro no mesmo ritmo</div>
+<p>Mesma estrutura, assunto seu</p>
+<p>As legendas e os cortes do original viram a base do seu roteiro.</p>
+<div class="lbl2">Pedido 3</div>
+<div class="code">Usa as legendas e o ritmo dos cortes do relatório pra escrever o roteiro do meu vídeo sobre [o meu tema], em português, com o mesmo número de planos e a mesma duração de cada um. Mantém o gancho dos primeiros segundos com a mesma lógica do original.
+09
+Pedido 4: as partes feitas em código</div>
+<p>Textos animados, telas e gráficos</p>
+<p>Quando o relatório marca um plano como código, ele traz o texto, o layout e o tempo. O Claude pode montar isso no Remotion, um programa que cria vídeo a partir de código.</p>
+<div class="lbl2">Pedido 4</div>
+<div class="code">Os planos que o rea-video marcou como código: monta um projeto Remotion com o mesmo layout, animação e tempo, trocando o texto por este: [o meu texto]. Depois gera o vídeo desses planos.
+10
+Pedido 5: junte tudo e compare com o original</div>
+<p>Pra ver se o ritmo bateu</p>
+<p>Com os planos gravados, gerados e montados numa pasta, peça a montagem:</p>
+<div class="lbl2">Pedido 5</div>
+<div class="code">Junta os planos desta pasta [caminho da pasta] na linha do tempo do vídeo original, no lugar de cada plano, e faz também um vídeo de comparação com o original e o meu lado a lado.
+Os cuidados e o que mais dá pra fazer
+Não reposte vídeo dos outros</div>
+<p>O próprio projeto avisa: o rea-video serve pra aprender a estrutura, o ritmo e as técnicas. Refaça com material seu, sem reaproveitar imagens, música, personagens ou o rosto de outras pessoas, e siga as regras da plataforma pra conteúdo feito com IA.</p>
+<p>Modelo de vídeo é opcional</p>
+<p>Funciona sem nenhum modelo extra, de graça e no seu computador. Se você ligar um modelo que entende vídeo (o projeto cita o Gemini e o Doubao), os vereditos ficam mais precisos e cada plano ganha um prompt pra refazer. Esse serviço cobra à parte, pelo preço dele.</p>
+<p>Chave de serviço nunca no chat</p>
+<p>Se for ligar um modelo de vídeo, configure a chave no seu Terminal ou num arquivo .env, não cole a chave na conversa.</p>
+<p>Instalar como plugin</p>
+<p>Também dá pra instalar a skill como plugin do Claude Code, com /plugin marketplace add JuneYaooo/rea-video e depois /plugin install rea-video@rea-video. O programa em si continua precisando ser instalado; a skill confere isso no primeiro uso.</p>
+<p>Remake automático (pago)</p>
+<p>Com o capsule-cinema, outro projeto do mesmo autor, os planos de IA são gerados e encaixados sozinhos na linha do tempo. Ele chama modelos de vídeo pagos, mas faz antes um teste grátis e só gasta depois que você confirma.</p>
+<p>Um vídeo por vez</p>
+<p>O rea-video trabalha com um vídeo de cada vez. Pra séries de vários episódios, o autor tem outro projeto, o rea-toon.</p>
+<p>Os links
+rea-video (repositório oficial)
+GitHub · JuneYaooo/rea-video
+README em português
+GitHub · i18n/README_pt.md
+Site do rea-video
+reavideo.ai
+capsule-cinema (remake automático)
+GitHub · JuneYaooo/capsule-cinema
+Formato VIDEO.md
+videomd.github.io
+Instalar o Claude Code
+Documentação oficial do Claude Code
+Planos do Claude
+claude.com
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece por um vídeo do seu nicho que você gostaria de ter feito, de preferência um que você mesmo baixou no arquivo original. Leia o veredito antes de sair gravando: muita vez o vídeo que parece caro é um celular, uma luz e cortes no ritmo da música. Aí os pedidos 1 e 3 já te dão um vídeo seu no mesmo formato.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j63/guia.pdf">https://guias.avoraai.io/j63/guia.pdf</a></td><td>Caminho padrão /j63/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j63</td><td><a href="https://guias.avoraai.io/j63/obrigado">https://guias.avoraai.io/j63/obrigado</a></td></tr><tr><td>rea-video (repositório oficial) GitHub · JuneYaooo/rea-video</td><td><a href="https://github.com/JuneYaooo/rea-video">https://github.com/JuneYaooo/rea-video</a></td></tr><tr><td>README em português GitHub · i18n/README_pt.md</td><td><a href="https://github.com/JuneYaooo/rea-video/blob/main/i18n/README_pt.md">https://github.com/JuneYaooo/rea-video/blob/main/i18n/README_pt.md</a></td></tr><tr><td>Site do rea-video reavideo.ai</td><td><a href="https://www.reavideo.ai">https://www.reavideo.ai</a></td></tr><tr><td>capsule-cinema (remake automático) GitHub · JuneYaooo/capsule-cinema</td><td><a href="https://github.com/JuneYaooo/capsule-cinema">https://github.com/JuneYaooo/capsule-cinema</a></td></tr><tr><td>Formato VIDEO.md videomd.github.io</td><td><a href="https://videomd.github.io/videomd/">https://videomd.github.io/videomd/</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Planos do Claude claude.com</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df0G1gloxM8/">https://www.instagram.com/p/Df0G1gloxM8/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df0G1gloxM8//">instagram.com/p/Df0G1gloxM8/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: desmontar-video-viral.</footer></div></body></html>

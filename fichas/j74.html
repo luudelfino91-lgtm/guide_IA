@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j74 · Faça o Claude mexer no seu iPhone — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Faça o Claude mexer no seu iPhone</h1><p class="lead">Guia j74 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Faça o Claude mexer no seu iPhone</p>
+<p>O mirroir é um programa grátis e de código aberto que deixa o Claude usar o seu iPhone de verdade: ele lê a tela, toca, arrasta e digita, igual uma pessoa. Ele funciona pelo Espelhamento do iPhone, o recurso da Apple que mostra o seu celular numa janela do Mac.</p>
+<p>Você não instala nada no celular: sem modo de desenvolvedor, sem Xcode, sem desbloqueio. Tudo roda no Mac, e o Claude usa os apps que já estão abertos com a sua conta no iPhone.</p>
+<p>Tudo aqui foi conferido no projeto oficial (github.com/jfarcand/mirroir-mcp) e na página da Apple em 17 de novembro de 2026. Projeto assim muda rápido: se algum passo não bater, vale o que está no link oficial.</p>
+<p>Passo a passo</p>
+<h2>01 · 1 · O que você precisa</h2>
+<p>Mac, iPhone e o Espelhamento ligado</p>
+<p>Um Mac com macOS 15 (Sequoia) ou mais novo, com chip da Apple ou chip T2, e um iPhone com iOS 18 ou mais novo, os dois na mesma Conta Apple, com Bluetooth e Wi-Fi ligados. Esses são os requisitos da Apple pro Espelhamento.</p>
+<p>Abra o app Espelhamento do iPhone no Mac e conecte o seu iPhone. Quando a tela do celular aparecer numa janela do Mac, está pronto. O iPhone fica bloqueado e perto do Mac.</p>
+<p>O Claude Code instalado no Mac. O mirroir também funciona no Claude Desktop, no Codex, no Cursor e em outros, mas este guia segue o Claude Code.</p>
+<p>Aviso: o Espelhamento do iPhone não existe na União Europeia. No Brasil, funciona.</p>
+<h2>02 · 2 · Ligar no Claude Code: o jeito fácil</h2>
+<p>Cole o pedido e o Claude faz a configuração</p>
+<p>Abra o Claude Code e cole o pedido abaixo. Ele é o pedido oficial do projeto: o Claude segue o guia de configuração passo a passo e, no fim, lê o que está na tela do seu iPhone pra provar que funcionou.</p>
+<div class="lbl2">Cole no Claude Code (é em inglês porque é o texto oficial; pode colar assim mesmo)</div>
+<div class="code">Set up mirroir-mcp so you can drive my iPhone: follow https://github.com/jfarcand/mirroir-mcp/blob/main/docs/onboarding.md step by step, and finish by reading back what my iPhone screen shows.</div>
+<p>Na primeira vez, o Mac pede duas permissões: Gravação de Tela e Acessibilidade. Libere as duas, pro programa que o Mac pedir (o seu terminal ou o próprio mirroir).</p>
+<h2>03 · 3 · Ou instale você mesmo</h2>
+<p>Um comando só, no terminal</p>
+<p>Prefere fazer na mão? Precisa do Node.js instalado (ele traz o comando npx). No terminal do Mac, rode o comando de instalação e depois o de conferência, que diz o que ainda falta arrumar.</p>
+<div class="lbl2">No terminal do Mac</div>
+<div class="code">npx -y mirroir-mcp install
+npx -y mirroir-mcp doctor</div>
+<p>Se o Claude Code não aparecer ligado, este comando liga o mirroir nele: claude mcp add --transport stdio mirroir -- npx -y mirroir-mcp.</p>
+<p>Também dá pra instalar como plugin, dentro do Claude Code: /plugin marketplace add jfarcand/mirroir-mcp e depois /plugin install mirroir@mirroir.</p>
+<h2>04 · 4 · Libere o que ele pode fazer</h2>
+<p>Por padrão, ele só olha a tela</p>
+<p>Logo depois de instalar, o mirroir só lê a tela: ele tira print e descreve o que vê, mas não toca em nada. Tocar, digitar e abrir apps só ficam disponíveis quando você libera, num arquivo chamado permissions.json.</p>
+<p>Crie o arquivo ~/.mirroir-mcp/permissions.json (ou peça pro Claude criar com o conteúdo abaixo). A lista allow diz o que ele pode fazer; a blockedApps diz em quais apps ele nunca entra.</p>
+<div class="lbl2">~/.mirroir-mcp/permissions.json</div>
+<div class="code">{
+  &quot;allow&quot;: [&quot;tap&quot;, &quot;swipe&quot;, &quot;type_text&quot;, &quot;press_key&quot;, &quot;launch_app&quot;],
+  &quot;deny&quot;: [],
+  &quot;blockedApps&quot;: [&quot;Carteira&quot;, &quot;Nubank&quot;, &quot;Itaú&quot;]
+}</div>
+<p>Troque Nubank e Itaú pelos apps do seu banco, com o nome escrito igual aparece embaixo do ícone no seu iPhone (no iPhone em português, a Wallet aparece como Carteira).</p>
+<p>O que fica de fora: ícone sem nome embaixo (os do Dock, as pastas e a Biblioteca de Apps) não é conferido. Deixe os apps do banco fora do Dock.</p>
+<h2>05 · 5 · Teclado em português</h2>
+<p>Pra acentuação sair certa</p>
+<p>O mirroir digita como se fosse um teclado de verdade ligado no iPhone. Sem ajuste, ele usa o teclado americano. Se o teclado físico do seu iPhone (Ajustes › Geral › Teclado › Teclado Físico) estiver em outro idioma, a acentuação e alguns símbolos podem sair errados.</p>
+<p>O jeito mais simples: deixe o teclado físico do iPhone em Inglês (EUA). Ou diga ao mirroir qual é o seu, com a opção keyboardLayout no arquivo ~/.mirroir-mcp/settings.json, usando o mesmo layout que está no iPhone. O que o layout não tiver, ele cola pela área de transferência (precisa da Área de Transferência Universal ligada).</p>
+<p>Dica do próprio projeto: se uma palavra digitada mudar sozinha, é a correção automática do iPhone. Dá pra desligar em Ajustes › Geral › Teclado › Correção Automática.</p>
+<h2>06 · 6 · Os pedidos prontos pra colar</h2>
+<p>Peça em português, do jeito que você fala</p>
+<p>Com o Espelhamento aberto, é só pedir no Claude Code. Ele abre o app, lê a tela, toca e digita, um passo de cada vez. Comece pelos pedidos simples.</p>
+<div class="lbl2">3 pedidos pra colar no Claude Code</div>
+<div class="code">Abre o Calendário no meu iPhone e cria um evento chamado &quot;Dentista&quot; na próxima terça às 14h.</div>
+<p>Abre o WhatsApp no meu iPhone, acha a conversa com a Ana e escreve que eu vou atrasar 10 minutos. Me mostra a mensagem antes de enviar.</p>
+<p>Abre o app Lembretes no meu iPhone e cria uma lista &quot;Mercado&quot; com: arroz, feijão, café e leite.</p>
+<p>Troque Ana pelo nome do contato como ele aparece no seu WhatsApp.</p>
+<p>Antes de enviar, comprar, apagar ou mudar um ajuste, o mirroir orienta o Claude a perguntar pra você. Leia e confirme.</p>
+<p>Bônus: cuidados antes de usar
+Senha é só sua</p>
+<p>O mirroir nunca aperta uma janela que pede senha, Face ID ou Touch ID. Quando aparecer uma, é você quem digita no celular.</p>
+<p>Pra parar na hora</p>
+<p>Feche o Espelhamento do iPhone, desbloqueie o iPhone, bloqueie a tela do Mac ou feche o Claude Code: qualquer um desses para tudo na hora.</p>
+<p>O que a IA vê</p>
+<p>O que o Claude lê da tela do seu iPhone vai pro Claude, como qualquer conversa. Evite deixar aberto na tela o que você não mandaria numa mensagem pro Claude.</p>
+<p>O que é pago</p>
+<p>O mirroir é grátis (licença Apache 2.0). O uso do Claude continua contando no seu plano.</p>
+<p>Os links
+mirroir (GitHub)
+jfarcand/mirroir-mcp · o projeto oficial
+mirroir.dev
+Site oficial, com os vídeos de demonstração
+Instalação
+Todos os jeitos de instalar, por programa
+Permissões
+O permissions.json explicado
+Espelhamento do iPhone
+Suporte da Apple, em português
+Instalar o Node.js
+Página oficial
+Reel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece deixando ele só olhar: peça pro Claude ler a tela do seu iPhone e te dizer o que tem nela. Quando estiver confortável, libere tocar e digitar, e bloqueie os apps do banco antes de qualquer coisa.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j74/guia.pdf">https://guias.avoraai.io/j74/guia.pdf</a></td><td>Caminho padrão /j74/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j74</td><td><a href="https://guias.avoraai.io/j74/obrigado">https://guias.avoraai.io/j74/obrigado</a></td></tr><tr><td>mirroir (GitHub) jfarcand/mirroir-mcp · o projeto oficial</td><td><a href="https://github.com/jfarcand/mirroir-mcp">https://github.com/jfarcand/mirroir-mcp</a></td></tr><tr><td>mirroir.dev Site oficial, com os vídeos de demonstração</td><td><a href="https://mirroir.dev">https://mirroir.dev</a></td></tr><tr><td>Instalação Todos os jeitos de instalar, por programa</td><td><a href="https://github.com/jfarcand/mirroir-mcp/blob/main/docs/install.md">https://github.com/jfarcand/mirroir-mcp/blob/main/docs/install.md</a></td></tr><tr><td>Permissões O permissions.json explicado</td><td><a href="https://github.com/jfarcand/mirroir-mcp/blob/main/docs/permissions.md">https://github.com/jfarcand/mirroir-mcp/blob/main/docs/permissions.md</a></td></tr><tr><td>Espelhamento do iPhone Suporte da Apple, em português</td><td><a href="https://support.apple.com/pt-br/120421">https://support.apple.com/pt-br/120421</a></td></tr><tr><td>Instalar o Node.js Página oficial</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Reel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/reel/Df1mzxXgCtO/">https://www.instagram.com/reel/Df1mzxXgCtO/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/Df1mzxXgCtO//">instagram.com/reel/Df1mzxXgCtO/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: claude-controla-iphone.</footer></div></body></html>

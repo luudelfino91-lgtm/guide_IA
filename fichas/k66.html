@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k66 · Monte o seu JARVIS no Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Monte o seu JARVIS no Claude Code</h1><p class="lead">Guia k66 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Monte o seu JARVIS no Claude Code</p>
+<p>A ideia é simples: em vez de só digitar no terminal, você ganha um app no seu computador com a cara de assistente de filme. Você fala, ele responde em voz alta, mostra um painel com seus leads, funil e redes, e roda as suas skills do Claude Code num clique ou numa frase.</p>
+<p>Quem constrói tudo é o próprio Claude Code. Você cola um prompt por vez, espera ele terminar, confere e passa pro próximo. E o cérebro do Jarvis também é o Claude Code: o app chama o Claude com o seu login, então ele usa o plano que você já paga (Pro, Max ou outro), sem chave de API e sem conta extra de IA. O uso entra no limite do seu plano.</p>
+<p>Você não precisa saber programar. Precisa de um computador (Mac, Windows ou Linux), uma assinatura do Claude e uns 40 minutos. As chaves das conexões (CRM, Instagram, YouTube) são opcionais: o Jarvis funciona sem elas e você liga cada uma quando quiser.</p>
+<p>O passo a passo</p>
+<h2>01 · Antes de tudo: instale o Claude Code</h2>
+<p>Uma vez só</p>
+<p>No Mac ou no Linux, abra o Terminal e cole a primeira linha. No Windows, use o comando do site oficial (link no fim do guia). As outras linhas criam uma pasta jarvis, entram nela e abrem o Claude. Na primeira vez, ele pede pra você entrar na sua conta pelo navegador.</p>
+<p>Dica: use o modelo padrão do seu plano. Dependendo do plano, o Fable pode ser cobrado em créditos extras, e no modo que o Jarvis usa por baixo (claude -p) o Claude Code não pergunta antes de cobrar.</p>
+<div class="lbl2">Cole no Terminal</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+mkdir ~/jarvis
+cd ~/jarvis
+claude
+02
+Prompt 1: monte o corpo</div>
+<p>O app, com a cara de HUD</p>
+<p>Esse prompt confere o que falta no computador, instala e cria o app (Vite + React é só a ferramenta que o Claude usa pra montar a tela). Quando ele terminar, peça abre o app no navegador e confira se o menu lateral e o anel aparecem.</p>
+<div class="lbl2">Prompt 1 · cole no Claude Code</div>
+<div class="code">Confere se meu computador tem Node.js (versão LTS), Git, Chrome e Claude Code e instala o que faltar, me explicando cada passo em português simples. Depois cria nesta pasta um app Vite + React chamado Jarvis:
+- visual HUD escuro (fundo quase preto, detalhes em ciano, fonte monoespaçada nos rótulos);
+- menu lateral com Início, Painel, CRM e Configurações;
+- na tela Início, um anel de energia brilhante e animado no centro e uma caixa embaixo escrita &quot;Fale ou digite para o Jarvis&quot;;
+- tudo em português.
+No fim, me diz o comando pra abrir o app e abre ele no Chrome pra eu ver.
+03
+Prompt 2: dê cérebro e voz</div>
+<p>O Claude Code responde, e a resposta sai falada</p>
+<p>Aqui nasce a ponte: um programinha local que recebe o que você disse e chama o Claude Code em modo não interativo (claude -p). Esse modo usa o login da sua assinatura, por isso não precisa de chave de API. O microfone usa o reconhecimento de voz do Chrome.</p>
+<p>Vozes: a do navegador é grátis e já vem pronta. O Kokoro é grátis e roda no seu computador, com vozes em português (pm_alex, pm_santa e pf_dora). O ElevenLabs é pago à parte e pede a chave da conta deles. Depois de colar, teste: Jarvis, que dia é hoje?</p>
+<div class="lbl2">Prompt 2 · cole no Claude Code</div>
+<div class="code">Cria uma ponte local em Node, só no endereço localhost, que recebe a pergunta do app e responde chamando o próprio Claude Code em modo não interativo (claude -p, com --output-format json) a partir desta pasta, usando o meu login. Não usa chave de API nem a variável ANTHROPIC_API_KEY, e não usa --bare (ele não lê o login).
+Guarda a conversa pra eu poder continuar o assunto (use --resume com o id da sessão).
+Põe um botão de microfone no app: eu falo, o reconhecimento de voz do Chrome transforma em texto (em português), manda pro Jarvis e a resposta aparece na tela e sai falada.
+Em Configurações › Voz, me deixa escolher a voz: ElevenLabs (nuvem, com a minha chave), Kokoro (grátis, roda neste computador, voz pm_alex em português) ou a voz do navegador. Começa com a voz do navegador. Põe um botão Ouvir teste.
+Enquanto ele pensa, o anel da tela Início pulsa.
+04
+Prompt 3: conecte o seu negócio</div>
+<p>Um card por serviço, com as chaves guardadas no seu computador</p>
+<p>Cada card explica onde pegar a chave do serviço. O Instagram só entrega números de conta profissional (criador ou empresa), com um token de um app criado na Meta for Developers. O YouTube usa uma chave da YouTube Data API v3, criada no Google Cloud, e o ID do seu canal (começa com UC). No CRM, troque [nome do seu CRM] pelo que você usa (ou uma planilha do Google).</p>
+<p>As chaves ficam numa pasta escondida do seu computador, ~/.jarvis. Nunca no navegador e nunca no git: assim, se você publicar o código, as chaves não vão junto.</p>
+<div class="lbl2">Prompt 3 · cole no Claude Code</div>
+<div class="code">Cria Configurações › Conexões: um card por serviço (meu CRM, que é [nome do seu CRM], Instagram, YouTube e ElevenLabs).
+Cada card explica, em português simples, onde pegar a chave, tem um campo pra colar, um botão Salvar e mostra Conectado ou Não conectado depois de testar a chave de verdade.
+Guarda as chaves só neste computador, num arquivo em ~/.jarvis que só o meu usuário pode ler. Nunca no navegador (nada de localStorage) e nunca no git: põe ~/.jarvis e qualquer .env no .gitignore. O app só fala com os serviços pela ponte local, nunca direto do navegador.
+05
+Prompt 4: monte o painel</div>
+<p>Seu negócio num relance, e suas skills num clique</p>
+<p>O painel mostra o que você conectou no passo anterior. O card Suas skills lista as skills do Claude Code do seu computador (as pessoais ficam em ~/.claude/skills/ e as do projeto em .claude/skills/). O botão Rodar chama claude -p &quot;/nome-da-skill&quot;, que é o jeito oficial de rodar uma skill fora do terminal.</p>
+<p>Card sem chave fica vazio, com o aviso pra conectar. Nada de número inventado.</p>
+<div class="lbl2">Prompt 4 · cole no Claude Code</div>
+<div class="code">Cria a tela Painel com:
+- cards de seguidores do Instagram e inscritos do YouTube, com quanto cresceu na semana;
+- o funil do meu CRM: leads novos, negócios por etapa e reuniões marcadas nos próximos 7 dias;
+- um card Suas skills que lista todas as skills do Claude Code deste computador (~/.claude/skills e .claude/skills desta pasta), com nome, descrição, busca, botão Fixar (as fixadas ficam no topo) e botão Rodar, que chama claude -p &quot;/nome-da-skill&quot; pela ponte e mostra o resultado.
+Card de serviço sem chave mostra &quot;Conecte em Configurações&quot; e nunca número de exemplo.
+Deixa eu pedir qualquer coisa do painel ao Jarvis por voz, tipo &quot;quantos leads chegaram essa semana?&quot; ou &quot;roda a skill legenda-instagram&quot;.
+06
+Prompt 5: deixe tudo seguro e ligue com um comando</div>
+<p>O Jarvis só mexe no que você deixar</p>
+<p>Servidores MCP são as conexões do Claude com outros apps (Gmail, Agenda, Notion…). Você vê os seus com claude mcp list. No modo claude -p, o Claude Code só usa as ferramentas que a ponte libera com --allowedTools, e uma regra como mcp__notion__* libera todas as de um servidor. Por isso o Jarvis começa só lendo: ele busca e lista, mas não envia, não apaga e não altera nada até você ligar Pode alterar naquele servidor.</p>
+<p>No fim, você ganha três comandos: npm run boot liga tudo, npm run stop desliga e npm run doctor confere cada peça e mostra OK ou FALHA.</p>
+<div class="lbl2">Prompt 5 · cole no Claude Code</div>
+<div class="code">Cria Configurações › Acesso: a lista de cada servidor MCP (o que aparece em claude mcp list) e de cada skill que o Jarvis pode usar, com busca e uma caixa pra ligar ou desligar cada um. Todos começam ligados.
+Os servidores começam só leitura: a ponte libera, com --allowedTools, só as ferramentas daquele servidor que buscam, listam ou leem. Uma chave Pode alterar em cada servidor libera as outras (com mcp__servidor__*). Servidor desligado não entra.
+Depois cria três comandos:
+- npm run boot: liga a ponte e o app e abre no Chrome;
+- npm run stop: desliga tudo;
+- npm run doctor: confere Node, Claude Code logado, ponte, app, microfone, voz escolhida e cada conexão, e mostra OK ou FALHA em cada linha.
+Roda o doctor e corrige tudo que ele marcar FALHA. No fim, me explica em 5 linhas como usar o Jarvis no dia a dia.
+Se der erro
+O Jarvis não responde</div>
+<p>Abra o Terminal na pasta jarvis e rode claude. Se ele pedir login, entre de novo. Se aparecer aviso de chave de API, apague a variável ANTHROPIC_API_KEY (ela passa na frente do seu login). Depois peça: roda o npm run doctor e conserta o que der FALHA.</p>
+<p>O microfone não escuta</p>
+<p>O reconhecimento de voz funciona no Chrome. Clique no cadeado da barra de endereço, libere o microfone pro localhost e recarregue a página.</p>
+<p>A voz não sai</p>
+<p>Volte pra voz do navegador em Configurações › Voz e teste o botão Ouvir teste. O Kokoro baixa o modelo na primeira vez e pode demorar um pouco; o ElevenLabs só fala com a chave salva e com saldo na conta deles.</p>
+<p>Conexão em Não conectado</p>
+<p>Confira se colou a chave inteira, sem espaço no fim. No Instagram, a conta precisa ser profissional e o token vence: gere outro na Meta for Developers. Se travar, peça: testa a conexão do Instagram e me mostra o erro em português.</p>
+<p>Peça mudanças em português</p>
+<p>O app é seu. Quer outra cor, outro card ou outra tela? Abra o Claude Code na pasta jarvis e peça do jeito que você falaria com uma pessoa: põe no Painel um card com as reuniões de amanhã.</p>
+<p>Links
+Instalar o Claude Code
+Documentação oficial
+Rodar o Claude Code por programa (claude -p)
+Documentação oficial
+Skills
+Documentação oficial
+Servidores MCP
+Documentação oficial
+Permissões
+Documentação oficial
+Kokoro (voz grátis e local)
+Repositório no GitHub
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não cole os 5 prompts de uma vez. Cole um, espere o Claude terminar, abra o app e confira. Se algo ficou estranho, peça o ajuste antes de ir pro próximo. E comece só com a voz do navegador e uma conexão: com o Jarvis funcionando, ligar o resto é um pedido por vez.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k66/guia.pdf">https://guias.avoraai.io/k66/guia.pdf</a></td><td>Caminho padrão /k66/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k66</td><td><a href="https://guias.avoraai.io/k66/obrigado">https://guias.avoraai.io/k66/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Rodar o Claude Code por programa (claude -p) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/headless">https://code.claude.com/docs/en/headless</a></td></tr><tr><td>Skills Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Servidores MCP Documentação oficial</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr><tr><td>Permissões Documentação oficial</td><td><a href="https://code.claude.com/docs/en/permissions">https://code.claude.com/docs/en/permissions</a></td></tr><tr><td>Kokoro (voz grátis e local) Repositório no GitHub</td><td><a href="https://github.com/hexgrad/kokoro">https://github.com/hexgrad/kokoro</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: jarvis-claude-code.</footer></div></body></html>

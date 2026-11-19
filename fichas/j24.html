@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j24 · O passo a passo dos 5 projetos de IA — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O passo a passo dos 5 projetos de IA</h1><p class="lead">Guia j24 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O passo a passo dos 5 projetos de IA</p>
+<p>Você usa IA todo dia: no feed do Instagram, no suporte do banco, no Claude. Estes 5 projetos recriam, em versão pequena, a IA que você já usa. É o jeito mais rápido de entender como ela funciona por dentro.</p>
+<p>Não precisa ser programador pra começar. Em cada projeto tem um prompt pronto pro Claude Code: ele escreve o código com você, roda e explica cada parte em português. O Claude Code fica na aba Code do app do Claude pro computador (planos Pro, Max, Ultra, Team e Enterprise). Abra uma pasta vazia pra cada projeto e mande o prompt.</p>
+<p>Dados, comandos e números conferidos nas fontes oficiais em 15 de novembro de 2026.</p>
+<p>Os 5 projetos, um por vez</p>
+<h2>01 · Recrie o algoritmo do Instagram</h2>
+<p>O modelo de &quot;duas torres&quot; que escolhe o que você vê</p>
+<p>A engenharia da Meta contou, no blog oficial, que o Explorar do Instagram usa uma rede neural de duas torres (Two Tower) pra escolher os posts. Uma torre transforma você numa lista de números, a partir do que você assistiu, curtiu e pulou. A outra faz o mesmo com cada vídeo. Os vídeos cujos números ficam mais perto dos seus são os recomendados.</p>
+<p>Os dados: os do Instagram não são públicos, então você usa o KuaiRec, do app de vídeos curtos Kuaishou. A parte grande tem 7.176 pessoas, 10.728 vídeos e 12,5 milhões de registros de quanto de cada vídeo a pessoa assistiu. A parte pequena (1.411 pessoas × 3.327 vídeos) é quase 100% preenchida: cada pessoa viu quase todo vídeo, ótima pra testar.</p>
+<p>O passo a passo:</p>
+<p>1. Baixe o KuaiRec.zip (link oficial no fim do guia) e descompacte na pasta do projeto.</p>
+<p>2. Treine na parte grande (big_matrix.csv): conte como &quot;gostou&quot; o vídeo que a pessoa assistiu até o fim (watch_ratio 1 ou mais). O próprio KuaiRec sugere 2 ou mais, pra um sinal mais forte: teste os dois.</p>
+<p>3. Monte as duas torres: cada uma com duas camadas, terminando numa lista de 64 números.</p>
+<p>4. O pulo do gato: desconte os vídeos populares. Eles aparecem pra todo mundo e, sem esse desconto, lotariam qualquer feed.</p>
+<p>5. Teste na parte pequena (small_matrix.csv): dos 10 vídeos que o modelo recomendaria, quantos a pessoa assistiu até o fim? Essa é a nota Recall@10.</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="code">Quero recriar, em pequeno, o modelo de &quot;duas torres&quot; que o Instagram usa no Explorar. Os dados do KuaiRec estão na pasta KuaiRec/data (big_matrix.csv pra treinar e small_matrix.csv pra testar).</div>
+<p>1. Lê os arquivos e me explica em português simples o que tem em cada coluna.
+2. Considera &quot;gostou&quot; quando watch_ratio for 1 ou mais (assistiu até o fim) e testa também com 2 ou mais, como o KuaiRec sugere.
+3. Monta em Python com PyTorch uma torre pra pessoa e outra pro vídeo, cada uma com 2 camadas e saída de 64 números.
+4. Treina com a técnica de negativos dentro do lote e corrige a vantagem dos vídeos populares (logQ correction).
+5. Mede o Recall@10 na small_matrix e compara com um chute simples: recomendar os 10 vídeos mais populares.</p>
+<p>Vai passo a passo, roda cada etapa e me mostra o resultado antes de seguir.</p>
+<h2>02 · Treine um modelo mini especialista</h2>
+<p>Um modelo pequeno que faz uma tarefa só, de graça</p>
+<p>Pra uma tarefa só e repetitiva (separar chamados de suporte, etiquetar e-mails), dá pra treinar um modelo pequeno em vez de pagar um modelo gigante toda vez.</p>
+<p>O modelo: o Qwen3-0.6B, grátis (licença Apache 2.0), com 0,6 bilhão de parâmetros.</p>
+<p>Os dados: o Banking77, com 13.083 mensagens reais de clientes de banco (em inglês) separadas em 77 assuntos, como card_arrival (o cartão não chegou) e lost_or_stolen_card (cartão perdido ou roubado). São 10.003 pra treinar e 3.080 pra testar.</p>
+<p>A técnica: o LoRA congela o modelo e treina só duas matrizes finas ao lado de cada camada. No artigo original, isso usou 10.000 vezes menos parâmetros treináveis e 3 vezes menos memória que treinar o modelo inteiro.</p>
+<p>O passo a passo (num Mac com chip Apple, pelo mlx-lm; no Windows ou Linux, peça pro Claude adaptar com a biblioteca PEFT da Hugging Face):</p>
+<p>1. Instale: pip install &quot;mlx-lm[train]&quot;.</p>
+<p>2. Converta o Banking77 em train.jsonl, valid.jsonl e test.jsonl, no formato de pergunta e resposta: a mensagem do cliente e o assunto certo.</p>
+<p>3. Antes de treinar, meça o acerto do modelo original no teste. É a sua linha de base.</p>
+<p>4. Treine: mlx_lm.lora --model Qwen/Qwen3-0.6B --train --data dados --iters 600. Com --mask-prompt, ele aprende só a resposta, não a pergunta.</p>
+<p>5. Meça o acerto de novo nas 3.080 mensagens que ele nunca viu e compare com o passo 3.</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="code">Quero treinar o Qwen3-0.6B pra separar mensagens de clientes de banco nos 77 assuntos do Banking77 (dataset PolyAI/banking77 na Hugging Face), usando LoRA com o mlx-lm neste Mac.</div>
+<p>1. Baixa o Banking77 e converte em train.jsonl, valid.jsonl (separa uns 10% do treino) e test.jsonl, no formato chat: a mensagem do cliente e, como resposta, só o nome do assunto.
+2. Mede o acerto do modelo original no test.jsonl antes de treinar.
+3. Treina com mlx_lm.lora usando --mask-prompt e me explica cada opção do comando.
+4. Mede o acerto de novo no test.jsonl e me mostra os 10 assuntos em que ele mais erra.</p>
+<p>Explica tudo em português simples, como se eu nunca tivesse treinado um modelo.</p>
+<h2>03 · Monte o seu próprio agente</h2>
+<p>O loop que faz o Claude Code funcionar</p>
+<p>Um &quot;harness&quot; de agente é o que transforma um modelo de IA num ajudante que faz coisas: as ferramentas que ele pode usar, as mensagens que ele lembra e o loop que mantém tudo rodando. O Claude Code é um harness desses, e o miolo é mais curto do que parece.</p>
+<p>O loop: você manda a conversa pro modelo. Se ele pedir uma ferramenta (na resposta, stop_reason vem como &quot;tool_use&quot;), seu programa roda a ferramenta e devolve o resultado. Repete até ele parar de pedir.</p>
+<p>O passo a passo:</p>
+<p>1. Crie uma chave da API do Claude em platform.claude.com/settings/keys (a API é cobrada à parte da assinatura, pelo uso) e instale o SDK: pip install anthropic.</p>
+<p>2. Escreva 4 ferramentas: listar arquivos, ler um arquivo, editar um arquivo e rodar os testes.</p>
+<p>3. Escreva o loop (o esqueleto está abaixo) e coloque um limite de voltas, pra ele não rodar pra sempre.</p>
+<p>4. Pra testar, crie um projetinho com um erro e um teste falhando. Dê a tarefa: &quot;os testes estão falhando, acha o erro e corrige&quot;. Ele tem que ler, achar o erro, editar e rodar os testes até passarem.</p>
+<div class="lbl2">O esqueleto do loop (Python)</div>
+<div class="code">import anthropic</div>
+<p>client = anthropic.Anthropic()
+# a chave vem de ANTHROPIC_API_KEY
+tarefa = &quot;Os testes falham. Corrige.&quot;
+msgs = [{&quot;role&quot;: &quot;user&quot;,
+         &quot;content&quot;: tarefa}]</p>
+<p>for volta in range(15):  # limite
+    resp = client.messages.create(
+        model=&quot;claude-sonnet-5-5&quot;,
+        max_tokens=4096,
+        tools=FERRAMENTAS,  # as 4
+        messages=msgs)
+    msgs.append({&quot;role&quot;: &quot;assistant&quot;,
+        &quot;content&quot;: resp.content})
+    if resp.stop_reason != &quot;tool_use&quot;:
+        break  # terminou
+    res = []
+    for b in resp.content:
+        if b.type == &quot;tool_use&quot;:
+            res.append({
+              &quot;type&quot;: &quot;tool_result&quot;,
+              &quot;tool_use_id&quot;: b.id,
+              &quot;content&quot;: rodar(b.name, b.input)})
+    msgs.append({&quot;role&quot;: &quot;user&quot;,
+        &quot;content&quot;: res})</p>
+<p>Peça pro Claude Code completar o resto com você:</p>
+<p>Prompt pro Claude Code: &quot;Completa este agente em Python: escreve a lista FERRAMENTAS com list_files, read_file, edit_file e run_tests, e a função rodar() que executa cada uma só dentro desta pasta. Depois cria um projetinho de teste com um erro de propósito e roda o agente nele. Explica cada parte em português simples.&quot;</p>
+<h2>04 · Encolha o seu próprio modelo</h2>
+<p>O truque que faz modelo grande caber no notebook</p>
+<p>Os modelos vêm com cada número (peso) guardado em 16 bits. A conta da memória é parâmetros × bits ÷ 8: um modelo de 30 bilhões de parâmetros ocupa uns 60 GB em 16 bits. Em 4 bits, uns 17 GB (na prática 4,5 bits, por causa da escala de cada grupo), e cabe num MacBook de 32 GB. É isso que o Ollama e o LM Studio fazem: no Ollama, o qwen3:30b tem 19 GB.</p>
+<p>Como funciona: como uma foto com menos cores. Os pesos são separados em grupos de 64; cada grupo guarda a própria escala (o menor e o maior valor), e cada peso é arredondado pra um de 16 níveis (4 bits) ou 256 níveis (8 bits).</p>
+<p>Como medir o custo: a perplexidade, uma nota de quão bem o modelo prevê o próximo pedaço de texto. Quanto menor, melhor. Você mede antes e depois de encolher.</p>
+<p>O passo a passo:</p>
+<p>1. Escreva o quantizador em Python com NumPy: separa em grupos de 64, calcula a escala, arredonda e reconstrói os pesos.</p>
+<p>2. Aplique no Qwen3-0.6B e num modelo maior da mesma família (o Qwen3-1.7B, por exemplo).</p>
+<p>3. Meça a perplexidade no texto do WikiText-2 (na Hugging Face) com o modelo original, com 8 bits e com 4 bits.</p>
+<p>4. Monte uma tabelinha: modelo × bits × memória × perplexidade. Veja quanto cada um perde.</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="code">Quero entender quantização escrevendo a minha. Em Python com NumPy:</div>
+<p>1. Escreve uma função que quantiza os pesos em grupos de 64: pra cada grupo guarda o mínimo e a escala, arredonda cada peso pra um de 2^bits níveis e depois reconstrói.
+2. Aplica em 8 e em 4 bits em todas as camadas lineares do Qwen/Qwen3-0.6B e do Qwen/Qwen3-1.7B (carrega com transformers).
+3. Mede a perplexidade de cada versão no conjunto de teste do WikiText-2 (Salesforce/wikitext, wikitext-2-raw-v1).
+4. Me mostra uma tabela com modelo, bits, memória estimada e perplexidade, e explica o resultado em português simples.</p>
+<p>Se a memória deste computador não der pro modelo maior, me avisa antes e sugere outro.</p>
+<h2>05 · Rode o Pong dentro de uma rede neural</h2>
+<p>Um jogo sem código de jogo</p>
+<p>Em 2024, pesquisadores do Google mostraram o GameNGen: o jogo DOOM rodando a 20 quadros por segundo dentro de uma rede neural, sem motor de jogo nenhum. A rede desenha cada quadro a partir dos anteriores e da tecla apertada. Você faz uma versão pequena com o Pong.</p>
+<p>O passo a passo:</p>
+<p>1. Escreva um Pong simples em Python, em preto e branco e em baixa resolução (64 × 64, por exemplo).</p>
+<p>2. Faça um robô jogar sozinho, com um pouco de aleatoriedade, e grave uns 200 mil quadros, junto com a tecla de cada momento (cima, baixo ou nada).</p>
+<p>3. Treine uma rede pequena (convolucional) que recebe os últimos 4 quadros e a tecla e desenha o próximo quadro.</p>
+<p>4. Agora o truque: desligue o jogo. A rede usa os quadros que ela mesma desenhou como entrada enquanto você aperta as teclas. A bola, as raquetes e as batidas passam a ser desenhadas pelo que ela aprendeu.</p>
+<p>5. Observe onde ela erra (a bola some, o placar trava). É o mesmo desafio dos &quot;modelos de mundo&quot; de IA, em miniatura.</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="code">Quero rodar o Pong dentro de uma rede neural, numa versão pequena da ideia do GameNGen do Google.</div>
+<p>1. Escreve um Pong em Python, preto e branco, 64x64 pixels, com uma raquete controlada por teclas (cima, baixo, nada).
+2. Faz um jogador automático com um pouco de aleatoriedade e grava 200 mil quadros com a tecla de cada um.
+3. Treina em PyTorch uma rede convolucional pequena que recebe os últimos 4 quadros e a tecla e prevê o próximo quadro.
+4. Cria um modo de jogar sem o código do jogo: a rede alimenta os próprios quadros de volta enquanto eu aperto as teclas, numa janela na tela.</p>
+<p>Antes de cada etapa, me explica em português simples o que vai fazer, e me avisa quanto tempo o treino deve levar neste computador.
+Bônus: por qual começar
+Quer o mais rápido?</p>
+<p>O projeto 4: dá pra rodar a primeira versão numa tarde, e você entende por que modelos grandes cabem no notebook.</p>
+<p>Usa o Claude Code todo dia?</p>
+<p>O projeto 3: depois de montar o seu agente, você nunca mais vê o Claude Code do mesmo jeito.</p>
+<p>Tem um Mac com chip Apple?</p>
+<p>O projeto 2: o mlx-lm treina o modelo mini no próprio Mac.</p>
+<p>Quer o mais visual?</p>
+<p>O projeto 5: ver a rede desenhando o jogo sozinha é o tipo de coisa que você mostra pros amigos.</p>
+<p>Links oficiais
+Como o Explorar do Instagram recomenda
+Engineering at Meta
+KuaiRec (dados e explicação)
+GitHub
+KuaiRec.zip (download)
+Zenodo
+Qwen3-0.6B
+Hugging Face
+Banking77
+Hugging Face
+mlx-lm e o guia de LoRA
+GitHub
+Artigo do LoRA
+arXiv
+Como funciona o uso de ferramentas
+Documentação do Claude
+Chaves da API do Claude
+Claude Console
+Claude Code no app
+Documentação oficial
+Artigo do GPTQ (quantização)
+arXiv
+WikiText-2
+Hugging Face
+Qwen3 no Ollama
+Ollama
+GameNGen (DOOM numa rede neural)
+arXiv
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não pule pro resultado final. Peça pro Claude Code ir uma etapa por vez e, a cada etapa, pergunte &quot;o que aconteceu aqui e por quê?&quot;. O código você consegue com um prompt; entender o que ele faz é o que fica com você.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j24/guia.pdf">https://guias.avoraai.io/j24/guia.pdf</a></td><td>Caminho padrão /j24/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j24</td><td><a href="https://guias.avoraai.io/j24/obrigado">https://guias.avoraai.io/j24/obrigado</a></td></tr><tr><td>Como o Explorar do Instagram recomenda Engineering at Meta</td><td><a href="https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/">https://engineering.fb.com/2023/08/09/ml-applications/scaling-instagram-explore-recommendations-system/</a></td></tr><tr><td>KuaiRec (dados e explicação) GitHub</td><td><a href="https://github.com/chongminggao/KuaiRec">https://github.com/chongminggao/KuaiRec</a></td></tr><tr><td>KuaiRec.zip (download) Zenodo</td><td><a href="https://zenodo.org/records/18164998">https://zenodo.org/records/18164998</a></td></tr><tr><td>Qwen3-0.6B Hugging Face</td><td><a href="https://huggingface.co/Qwen/Qwen3-0.6B">https://huggingface.co/Qwen/Qwen3-0.6B</a></td></tr><tr><td>Banking77 Hugging Face</td><td><a href="https://huggingface.co/datasets/PolyAI/banking77">https://huggingface.co/datasets/PolyAI/banking77</a></td></tr><tr><td>mlx-lm e o guia de LoRA GitHub</td><td><a href="https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md">https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/LORA.md</a></td></tr><tr><td>Artigo do LoRA arXiv</td><td><a href="https://arxiv.org/abs/2106.09685">https://arxiv.org/abs/2106.09685</a></td></tr><tr><td>Como funciona o uso de ferramentas Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works">https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works</a></td></tr><tr><td>Chaves da API do Claude Claude Console</td><td><a href="https://platform.claude.com/settings/keys">https://platform.claude.com/settings/keys</a></td></tr><tr><td>Claude Code no app Documentação oficial</td><td><a href="https://code.claude.com/docs/en/desktop-quickstart">https://code.claude.com/docs/en/desktop-quickstart</a></td></tr><tr><td>Artigo do GPTQ (quantização) arXiv</td><td><a href="https://arxiv.org/abs/2210.17323">https://arxiv.org/abs/2210.17323</a></td></tr><tr><td>WikiText-2 Hugging Face</td><td><a href="https://huggingface.co/datasets/Salesforce/wikitext">https://huggingface.co/datasets/Salesforce/wikitext</a></td></tr><tr><td>Qwen3 no Ollama Ollama</td><td><a href="https://ollama.com/library/qwen3">https://ollama.com/library/qwen3</a></td></tr><tr><td>GameNGen (DOOM numa rede neural) arXiv</td><td><a href="https://arxiv.org/abs/2408.14837">https://arxiv.org/abs/2408.14837</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Dfw8wFqnFDR/">https://www.instagram.com/p/Dfw8wFqnFDR/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Dfw8wFqnFDR//">instagram.com/p/Dfw8wFqnFDR/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: 5-projetos-passo-a-passo.</footer></div></body></html>

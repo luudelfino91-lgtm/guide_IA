@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k17 · O playbook do Fable 5.2 pro Opus — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O playbook do Fable 5.2 pro Opus</h1><p class="lead">Guia k17 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O playbook do Fable 5.2 pro Opus</p>
+<p>O Fable 5.2 é o modelo mais forte do Claude Code: planeja melhor, investiga antes de agir e confere mais o próprio trabalho. Só que ele custa o dobro do Opus 5.5 por token (US$ 8 contra US$ 4 por milhão de tokens de leitura, e US$ 40 contra US$ 20 de resposta, na tabela oficial da API).</p>
+<p>A ideia do playbook é usar o Fable pra ensinar e o Opus pra trabalhar. O Fable escreve um manual de como ele planeja, divide e confere uma tarefa e salva como skill. No dia a dia, o Opus faz o trabalho seguindo esse manual, e o Fable fica de conselheiro (o /advisor): o Claude chama ele só nas horas difíceis.</p>
+<p>Antes de começar: dependendo do seu plano, o Fable usa créditos extras em vez do limite do plano. Quando é assim, o /model mostra isso na linha do Fable e pede a sua confirmação uma vez.</p>
+<p>Os 7 passos e os 5 prompts</p>
+<h2>01 · Abra o Claude Code no Fable</h2>
+<p>No Fable 5.2</p>
+<p>Abra o Claude Code na pasta do seu projeto e digite o comando abaixo. Se ele pedir pra confirmar os créditos extras, aceite: é essa confirmação que libera o Fable como conselheiro depois.</p>
+<p>Se o Fable 5.2 não aparecer, atualize o Claude Code (passo 5).</p>
+<div class="lbl2">No Claude Code</div>
+<div class="code">/model fable
+02
+Prompt 1: o Fable escreve o manual</div>
+<p>Pro Fable</p>
+<p>Cole este prompt, do jeito que está. O Fable descreve como ele trabalha e salva tudo como uma skill chamada fable-playbook.</p>
+<div class="lbl2">Prompt 1 (pro Fable)</div>
+<div class="code">Daqui pra frente, um modelo mais barato vai trabalhar no seu lugar. Escreva um manual pro Claude Opus: como você planeja uma tarefa, divide em passos e confere o próprio trabalho. Salve como a skill fable-playbook.
+03
+Confira a skill salva</div>
+<p>.claude/skills</p>
+<p>A skill tem que estar em .claude/skills/fable-playbook/SKILL.md, dentro do seu projeto. É esse caminho que faz o Claude Code achar a skill sozinho e liberar o atalho /fable-playbook.</p>
+<p>Se ele salvou em outro lugar, peça: &quot;move o manual pra .claude/skills/fable-playbook/SKILL.md&quot;. Quer usar em todos os projetos? Peça pra salvar em ~/.claude/skills/fable-playbook/SKILL.md.</p>
+<h2>04 · Troque pro Opus</h2>
+<p>No dia a dia</p>
+<p>No trabalho do dia a dia, volte pro modelo mais barato. O Opus 5.5 faz o trabalho.</p>
+<div class="lbl2">No Claude Code</div>
+<div class="code">/model opus
+05
+Deixe o Fable de conselheiro</div>
+<p>/advisor fable</p>
+<p>Com o /advisor, o Claude consulta um segundo modelo, mais forte, nos momentos que importam: antes de escolher um caminho, quando um erro se repete e antes de dizer que terminou. Quem decide a hora é o próprio Claude.</p>
+<p>O comando não aparece? Rode claude update no terminal e abra o Claude Code de novo. Pra desligar, /advisor off. É um recurso experimental, que funciona na assinatura e na API da Anthropic.</p>
+<div class="lbl2">No Claude Code</div>
+<div class="code">/advisor fable
+06
+Prompt 2: o Opus segue o manual</div>
+<p>Pro Opus</p>
+<p>Troque &lt;sua tarefa&gt; pelo que você quer fazer. Pedir pra ele dizer os passos antes de começar obriga o Opus a abrir o manual de verdade.</p>
+<div class="lbl2">Prompt 2 (pro Opus)</div>
+<div class="code">Use a skill fable-playbook nesta tarefa: &lt;sua tarefa&gt;. Antes de começar, me diga quais passos do manual você vai seguir.
+07
+Prompt 3: a conferência no fim</div>
+<p>Pro Opus, no fim da tarefa</p>
+<p>Antes de aceitar o resultado, peça a conferência que o manual manda fazer. O que ficou sem testar é o que você confere com os próprios olhos.</p>
+<div class="lbl2">Prompt 3 (pro Opus)</div>
+<div class="code">Antes de dizer que terminou, siga a parte de conferência do fable-playbook. Me diga o que você testou, como testou e o que ficou sem testar.
+08
+Prompt 4: chame o conselheiro na hora</div>
+<p>Pro Opus, numa decisão grande</p>
+<p>Quem decide quando consultar o Fable é o Claude. Numa decisão grande, você pode pedir a consulta na hora.</p>
+<div class="lbl2">Prompt 4 (pro Opus)</div>
+<div class="code">Antes de escolher o caminho, consulte o conselheiro (advisor) e me diga o que ele recomendou e o que você vai fazer.
+09
+Prompt 5: o Fable melhora o manual</div>
+<p>Pro Fable, de vez em quando</p>
+<p>Depois de algumas tarefas, volte com /model fable e cole o prompt abaixo. Quando ele terminar, /model opus de novo.</p>
+<div class="lbl2">Prompt 5 (pro Fable)</div>
+<div class="code">Leia a skill fable-playbook e o que o Opus fez nesta conversa. Onde ele saiu do manual ou errou? Atualize o manual com regras curtas pra evitar isso, sem apagar o que funciona.
+Bônus: quem faz o quê
+Opus 5.5</div>
+<p>O trabalho do dia a dia, seguindo o manual. Custa metade do Fable por token.</p>
+<p>Fable 5.2 de conselheiro</p>
+<p>Entra nas decisões e na conferência final. Você paga o Opus e cada consulta ao Fable.</p>
+<p>Fable 5.2 sozinho</p>
+<p>Pro que é difícil do começo ao fim: um problema sem causa conhecida, uma decisão grande de arquitetura.</p>
+<p>Links úteis
+O conselheiro (/advisor)
+Documentação oficial
+Trocar de modelo (/model)
+Documentação oficial
+Skills no Claude Code
+Documentação oficial
+Preço de cada modelo
+Tabela oficial da API
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O manual não transforma o Opus num Fable: ele faz o Opus trabalhar com mais método. Guarde o Fable pro que é difícil de verdade (um problema que ninguém achou a causa, uma decisão grande) e deixe o resto com o Opus. E de vez em quando rode o Prompt 5: o manual fica melhor a cada rodada.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k17/guia.pdf">https://guias.avoraai.io/k17/guia.pdf</a></td><td>Caminho padrão /k17/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k17</td><td><a href="https://guias.avoraai.io/k17/obrigado">https://guias.avoraai.io/k17/obrigado</a></td></tr><tr><td>O conselheiro (/advisor) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/advisor">https://code.claude.com/docs/en/advisor</a></td></tr><tr><td>Trocar de modelo (/model) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/model-config">https://code.claude.com/docs/en/model-config</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Preço de cada modelo Tabela oficial da API</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df4ONAuj0TI/">https://www.instagram.com/p/Df4ONAuj0TI/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df4ONAuj0TI//">instagram.com/p/Df4ONAuj0TI/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: fable-playbook-opus.</footer></div></body></html>

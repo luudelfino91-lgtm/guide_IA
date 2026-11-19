@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j21 · As 5 portas pra blindar o app que você fez com IA — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>As 5 portas pra blindar o app que você fez com IA</h1><p class="lead">Guia j21 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As 5 portas pra blindar o app que você fez com IA</p>
+<p>Quando você monta um app com IA, anda rápido. E, sem querer, deixa portas abertas: uma senha de ferramenta esquecida no código, um formulário que aceita qualquer coisa, um login que deixa alguém tentar mil senhas por minuto.</p>
+<p>Este guia tem as 5 portas que você precisa fechar. Pra cada uma: o que é, em palavras simples, e um prompt pronto pra colar no Claude, que procura o problema no seu app e propõe o conserto. No fim, as ferramentas que fazem a auditoria do app inteiro.</p>
+<p>Importante: teste só o seu app, ou um app que o dono te autorizou por escrito a testar. Atacar sistema dos outros é crime.</p>
+<p>O passo a passo</p>
+<h2>01 · O que você precisa</h2>
+<p>Antes de começar</p>
+<p>1. O código do seu app numa pasta do computador (ou no GitHub).</p>
+<p>2. O Claude Code, que vem nos planos pagos do Claude. É ele que lê o código inteiro e faz as mudanças. Se você só tem o chat, dá pra colar os arquivos principais na conversa e usar os mesmos prompts.</p>
+<p>3. Pra porta 1 (Strix): o Docker instalado e ligado, e uma chave de API de uma IA. O Strix é grátis e aberto, mas o uso da IA que ele chama é cobrado por quem dá a chave.</p>
+<p>Dica: antes de cada mudança, salve uma cópia do projeto (ou faça um commit no Git). Se algo quebrar, você volta.</p>
+<h2>02 · Porta 1: o Strix ataca antes dos hackers</h2>
+<p>Prompt 1 de 5</p>
+<p>O Strix é um programa aberto (licença Apache 2.0) com agentes de IA que agem como um hacker: rodam o seu app, procuram buracos e, quando acham um, provam que ele existe de verdade. Pra cada achado, ele traz o caminho pra consertar.</p>
+<p>Instalar e rodar: no Terminal, com o Docker ligado, rode os comandos do próximo passo. O resultado fica na pasta strix_runs.</p>
+<p>Com o Claude Code: o Strix também vem como skills pro Claude Code (9 skills, último comando do próximo passo), e aí você pede em português: &quot;roda um teste do Strix no meu app&quot;. O Claude Opus 5.5 aparece entre os modelos recomendados, mas no Strix ele pede acesso ao programa de verificação de cibersegurança da Anthropic; sem isso, use outro modelo da lista da documentação.</p>
+<p>Com o relatório na mão, cole o prompt abaixo no Claude Code.</p>
+<div class="lbl2">Prompt 1: consertar o que o Strix achou</div>
+<div class="code">O Strix fez um teste de segurança no meu app e salvou o relatório na pasta strix_runs/&lt;nome do teste&gt;. Lê o relatório e:</div>
+<p>1. Me lista cada buraco encontrado, do mais grave pro menos grave, explicando em português simples o que um invasor conseguiria fazer.
+2. Pra cada um, mostra onde está no código e propõe o conserto.
+3. Não muda nada ainda: espera eu aprovar cada conserto.
+4. Depois de consertar, me diz como testar se o buraco fechou mesmo.</p>
+<h2>03 · Os comandos do Strix</h2>
+<p>Pra copiar no Terminal</p>
+<p>Troque o que está entre &lt; &gt;. A primeira linha instala; as duas do meio dizem qual IA ele usa e a sua chave; as duas seguintes testam o código ou o app no ar. A última instala as skills no Claude Code.</p>
+<div class="lbl2">Comandos do Strix</div>
+<div class="code">curl -sSL https://strix.ai/install | bash</div>
+<p>export STRIX_LLM=&quot;&lt;provedor/modelo&gt;&quot;
+export LLM_API_KEY=&quot;&lt;sua chave&gt;&quot;</p>
+<p>strix --target ./pasta-do-app
+strix --target https://seu-app.com</p>
+<p>npx skills add usestrix/strix</p>
+<h2>04 · Porta 2: rate limit, o segurança da porta</h2>
+<p>Prompt 2 de 5</p>
+<p>Rate limit é um limite de pedidos por minuto. Sem ele, um robô pode tentar milhares de senhas no seu login, criar contas falsas sem parar ou mandar tanto pedido que o app cai (e a sua conta da hospedagem ou da IA sobe junto).</p>
+<p>É o segurança da porta da balada: deixa entrar, mas no ritmo certo. No login, no cadastro, no esqueci a senha e em tudo que chama uma IA paga, o limite tem que ser mais rígido.</p>
+<div class="lbl2">Prompt 2: limite de pedidos</div>
+<div class="code">Quero proteger o meu app contra excesso de pedidos (rate limit). Lê o projeto e:</div>
+<p>1. Me lista todas as rotas e formulários que recebem pedidos de fora, marcando os sensíveis: login, cadastro, recuperar senha, envio de e-mail ou SMS, pagamento e qualquer coisa que chame uma IA paga.
+2. Propõe um limite pra cada um (ex.: login com poucas tentativas por minuto por IP e por conta), mais rígido nos sensíveis.
+3. Usa o jeito recomendado pra tecnologia e pra hospedagem que o projeto já usa, sem trocar a estrutura do app.
+4. Quando o limite estoura, a pessoa vê uma mensagem clara pra tentar de novo depois.
+5. Me explica em português simples o que mudou e como testar.</p>
+<h2>05 · Porta 3: as chaves não ficam no código</h2>
+<p>Prompt 3 de 5</p>
+<p>Chave (ou chave de API) é a senha que o seu app usa pra falar com outras ferramentas: a IA, o banco de dados, o pagamento, o e-mail. Se ela fica escrita no código e o código vai pro GitHub, qualquer um pode copiar e usar. E a conta chega pra você.</p>
+<p>O lugar certo é um arquivo separado, o .env, que fica só no seu computador e na hospedagem. Ele entra no .gitignore, a lista de arquivos que o Git nunca sobe.</p>
+<p>Se a chave já vazou: apagar do código não resolve, porque ela continua no histórico do Git. Entre no painel da ferramenta, cancele a chave velha e crie uma nova.</p>
+<p>Cuidado extra em app de navegador: tudo que vai pro navegador da pessoa pode ser lido por ela. Chave secreta nunca vai pro lado do navegador; fica no servidor.</p>
+<div class="lbl2">Prompt 3: tirar as chaves do código</div>
+<div class="code">Procura no projeto inteiro chaves, senhas e tokens escritos direto no código (chave de API, senha do banco, token de pagamento, de e-mail etc.), inclusive em arquivos de configuração e no código que roda no navegador.</div>
+<p>1. Me lista cada uma que achar, o arquivo e a linha, sem repetir a chave inteira na resposta.
+2. Move todas pra um arquivo .env e faz o código ler de lá.
+3. Cria um .env.example com os nomes das variáveis e os valores em branco.
+4. Confere se o .env está no .gitignore.
+5. Me avisa se alguma chave secreta estava sendo usada no navegador e muda pra ela ficar só no servidor.
+6. Me diz quais chaves eu devo cancelar e trocar porque já podem ter ido pro GitHub.</p>
+<h2>06 · Porta 4: ninguém entra no seu banco de dados</h2>
+<p>Prompt 4 de 5</p>
+<p>Injeção de SQL é o golpe de digitar um comando num campo do app (login, busca, formulário) pra que o banco de dados obedeça. Acontece quando o código junta o texto da pessoa direto no comando do banco.</p>
+<p>A proteção é a consulta parametrizada: o código manda o comando e o texto da pessoa separados, e o banco trata o texto sempre como texto, nunca como ordem. Junto com isso: cada pessoa só lê e muda os dados dela, e o app nunca mostra a mensagem de erro do banco pra quem está usando.</p>
+<div class="lbl2">Prompt 4: proteger o banco de dados</div>
+<div class="code">Quero proteger o banco de dados do meu app. Lê o projeto e:</div>
+<p>1. Acha todas as consultas ao banco que juntam texto vindo da pessoa (formulário, busca, endereço da página) direto no comando, e troca por consultas parametrizadas ou pelo jeito seguro da biblioteca que o projeto já usa.
+2. Confere se cada pessoa só consegue ler e mudar os próprios dados (testa trocando o número do pedido ou do usuário no endereço).
+3. Confere se o app valida o que a pessoa digita (tamanho, formato) antes de usar.
+4. Confere se as mensagens de erro do banco não aparecem pra quem usa o app.
+5. Me explica em português simples cada mudança e como testar.</p>
+<h2>07 · Porta 5: a auditoria do app inteiro com o Claude</h2>
+<p>Prompt 5 de 5</p>
+<p>Plugin Claude Security (oficial da Anthropic, pro Claude Code): vários agentes mapeiam o seu app, procuram buracos e conferem cada achado antes de pôr no relatório. Precisa de plano pago ou de API, e cada análise conta no seu limite de uso. Depois de instalar (comandos no próximo passo), rode o comando do plugin e escolha Scan codebase. O relatório sai numa pasta CLAUDE-SECURITY-…. Rode de novo e escolha Suggest patches: ele escreve os consertos, e você decide quais aplicar. Nada é aplicado sozinho.</p>
+<p>Revisão rápida: o comando /security-review já vem no Claude Code e revisa a segurança só do que mudou no seu código.</p>
+<p>Plugin security-guidance: com ele ligado, o Claude revisa o próprio código enquanto escreve e conserta na hora.</p>
+<p>Sem o Claude Code? Cole o prompt abaixo no chat com os arquivos principais do app anexados.</p>
+<div class="lbl2">Prompt 5: auditoria geral</div>
+<div class="code">Faz uma auditoria de segurança do meu app, como um especialista faria antes de ele ir pro ar. Confere:</div>
+<p>1. Login e sessão: senha guardada de forma segura, limite de tentativas, sessão que expira, recuperar senha sem brecha.
+2. Permissões: uma pessoa consegue ver ou mudar dados de outra? Uma pessoa comum consegue fazer coisa de administrador?
+3. Chaves e senhas no código ou no navegador.
+4. Banco de dados: consultas parametrizadas e dados validados.
+5. Formulários e uploads: o que a pessoa envia é conferido? Dá pra mandar arquivo perigoso ou texto que vira código na página?
+6. Rate limit nas rotas sensíveis.
+7. Mensagens de erro que mostram detalhes internos.
+8. Bibliotecas desatualizadas com falha conhecida.</p>
+<p>Me entrega uma lista do mais grave pro menos grave, cada item com: o que é, onde está, o que um invasor faria e o conserto. Não muda nada antes de eu aprovar.</p>
+<h2>08 · Os comandos da auditoria</h2>
+<p>Pra digitar dentro do Claude Code</p>
+<p>As duas primeiras linhas instalam os plugins oficiais. A terceira abre o menu do Claude Security, e a última faz a revisão rápida.</p>
+<div class="lbl2">Comandos no Claude Code</div>
+<div class="code">/plugin install claude-security@claude-plugins-official
+/plugin install security-guidance@claude-plugins-official</div>
+<p>/claude-security</p>
+<p>/security-review
+Bônus: checklist antes de publicar
+1. Rodei uma auditoria?</p>
+<p>O Strix ou o Claude Security (ou o Prompt 5) passou pelo app inteiro, e eu consertei o que era grave.</p>
+<p>2. As chaves estão no .env?</p>
+<p>Nenhuma chave escrita no código, o .env está no .gitignore e as chaves que já foram pro GitHub foram trocadas.</p>
+<p>3. O login tem limite?</p>
+<p>Poucas tentativas por minuto no login, no cadastro e no esqueci a senha.</p>
+<p>4. Cada um vê só o que é seu?</p>
+<p>Testei trocar o número do usuário ou do pedido no endereço da página, e o app recusou.</p>
+<p>5. O banco está protegido?</p>
+<p>Todas as consultas são parametrizadas e o que a pessoa digita é validado.</p>
+<p>6. O erro não entrega nada?</p>
+<p>Quando algo dá errado, a pessoa vê uma mensagem simples, sem detalhes do banco ou do servidor.</p>
+<p>7. O que chama IA paga tem teto?</p>
+<p>Limite de uso por pessoa e um alerta de gasto ligado no painel da ferramenta.</p>
+<p>8. Tenho como voltar atrás?</p>
+<p>Cópia do projeto (ou commit no Git) e backup do banco de dados antes de cada mudança grande.</p>
+<p>Links oficiais
+Strix
+GitHub · usestrix/strix
+Documentação do Strix
+docs.strix.ai
+Plugin Claude Security
+Documentação do Claude Code
+Plugin security-guidance
+Documentação do Claude Code
+Comandos do Claude Code (/security-review)
+Documentação do Claude Code
+Como evitar injeção de SQL
+OWASP Cheat Sheet
+Como guardar chaves e senhas
+OWASP Cheat Sheet
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Põe a segurança no pedido desde o começo. Quando for pedir uma tela nova ao Claude, termina o prompt com &quot;e confere a segurança: chaves fora do código, limite de pedidos e consultas parametrizadas&quot;. Sai muito mais barato fechar a porta na hora de construir do que depois que alguém já entrou.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j21/guia.pdf">https://guias.avoraai.io/j21/guia.pdf</a></td><td>Caminho padrão /j21/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j21</td><td><a href="https://guias.avoraai.io/j21/obrigado">https://guias.avoraai.io/j21/obrigado</a></td></tr><tr><td>Strix GitHub · usestrix/strix</td><td><a href="https://github.com/usestrix/strix">https://github.com/usestrix/strix</a></td></tr><tr><td>Documentação do Strix docs.strix.ai</td><td><a href="https://docs.strix.ai">https://docs.strix.ai</a></td></tr><tr><td>Plugin Claude Security Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/claude-security">https://code.claude.com/docs/en/claude-security</a></td></tr><tr><td>Plugin security-guidance Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/security-guidance">https://code.claude.com/docs/en/security-guidance</a></td></tr><tr><td>Comandos do Claude Code (/security-review) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/commands">https://code.claude.com/docs/en/commands</a></td></tr><tr><td>Como evitar injeção de SQL OWASP Cheat Sheet</td><td><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</a></td></tr><tr><td>Como guardar chaves e senhas OWASP Cheat Sheet</td><td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfwwU2QDqLQ/">https://www.instagram.com/p/DfwwU2QDqLQ/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfwwU2QDqLQ//">instagram.com/p/DfwwU2QDqLQ/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: app-ia-hackeado.</footer></div></body></html>

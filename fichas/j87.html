@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j87 · O roteiro em 13 passos pra sair na frente usando IA — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O roteiro em 13 passos pra sair na frente usando IA</h1><p class="lead">Guia j87 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O roteiro em 13 passos pra sair na frente usando IA</p>
+<p>A maioria das pessoas pula de ferramenta em ferramenta e não termina nada. Este roteiro faz o contrário: uma coisa de cada vez, na ordem, até você ter projetos de verdade pra mostrar.</p>
+<p>Os passos 1 a 6 são de aprender: o Claude, as automações no n8n, uma IA rodando no seu computador e os seus primeiros agentes. Os passos 7 a 11 são de construir. Os passos 12 e 13 são de mostrar o que você fez e transformar isso em trabalho.</p>
+<p>Você não precisa ser programador. Onde tem comando, ele está pronto pra copiar e colar, e o Claude pode te guiar em cada clique: é só colar o passo na conversa e pedir &quot;me explica como se eu nunca tivesse feito isso&quot;.</p>
+<p>Os 13 passos</p>
+<h2>01 · 1. Aprende o Claude</h2>
+<p>A base de tudo: conversar bem com uma IA</p>
+<p>Crie a sua conta em claude.ai. O plano grátis já dá pra começar. Use o Claude todo dia pra coisas reais: resumir um PDF, escrever um e-mail difícil, planejar a semana, explicar um assunto que você não entende.</p>
+<p>Depois aprenda os Projetos: um espaço com os seus arquivos e as suas instruções, onde toda conversa já começa sabendo o contexto. Projetos existem em todos os planos; no grátis dá pra ter até 5.</p>
+<p>Use o prompt abaixo pra transformar o próprio Claude no seu professor.</p>
+<div class="lbl2">Prompt do professor</div>
+<div class="code">Quero aprender a usar IA na prática, do zero. Eu trabalho com [sua área] e tenho [X horas] por semana.</div>
+<p>Monta pra mim um plano de 4 semanas pra dominar o Claude, com:
+1. Um exercício prático por dia, ligado ao meu trabalho
+2. O que eu devo conseguir fazer no fim de cada semana
+3. Os erros mais comuns de quem está começando</p>
+<p>Me explica tudo sem termos técnicos. Quando eu terminar um exercício, eu volto aqui e te mostro o resultado.</p>
+<h2>02 · 2. Domina automações no n8n</h2>
+<p>Deixar as tarefas repetitivas rodando sozinhas</p>
+<p>O n8n é uma ferramenta de automação visual: você liga blocos (&quot;quando chegar um e-mail&quot; → &quot;salva na planilha&quot; → &quot;avisa no Slack&quot;) e o fluxo roda sozinho. Dá pra usar na nuvem, em n8n.io, ou instalar no seu computador (passo 4).</p>
+<p>Comece com um fluxo simples, com um gatilho e duas ações. Quando funcionar, aumente. Se travar, mande um print pro Claude e pergunte o que fazer.</p>
+<div class="lbl2">Prompt pra planejar a primeira automação</div>
+<div class="code">Me ajuda a montar a minha primeira automação no n8n.</div>
+<p>A tarefa que eu repito toda semana é: [descreva a tarefa, passo a passo].</p>
+<p>Me diga:
+1. Qual é o gatilho (o que dispara o fluxo)
+2. Quais blocos eu uso no n8n, em ordem
+3. O que configurar em cada bloco, com os cliques
+4. Como testar antes de deixar ligado</p>
+<h2>03 · 3. Roda uma IA no seu PC com o Ollama</h2>
+<p>Uma IA que funciona sem internet, no seu computador</p>
+<p>O Ollama baixa e roda modelos de IA abertos direto no seu computador. É bom pra entender como a coisa funciona por dentro e pra testar com dados que você não quer mandar pra fora. Esses modelos não são o Claude (o Claude roda na nuvem da Anthropic), e quanto mais forte o computador, melhor eles vão.</p>
+<p>Baixe o instalador em ollama.com/download (Mac, Windows ou Linux). Depois abra o terminal e rode o comando abaixo: ele baixa o modelo Gemma 4 na primeira vez e abre uma conversa com ele ali mesmo.</p>
+<div class="lbl2">Comando no terminal</div>
+<div class="code">ollama run gemma4
+04
+4. Instala o n8n no Docker</div>
+<p>O seu próprio n8n, rodando no seu computador</p>
+<p>O Docker roda programas dentro de &quot;caixinhas&quot; prontas, sem você precisar instalar peça por peça. Instale o Docker Desktop (docker.com) e deixe ele aberto.</p>
+<p>No terminal, rode os dois comandos abaixo (são os da documentação oficial do n8n). Troque America/Sao_Paulo se você estiver em outro fuso. Depois abra http://localhost:5678 no navegador e crie a sua conta do n8n local.</p>
+<p>O n8n_data guarda os seus fluxos: se você fechar e abrir de novo, eles continuam lá.</p>
+<div class="lbl2">Comandos no terminal</div>
+<div class="code">docker volume create n8n_data</div>
+<p>docker run -it --rm \
+ --name n8n \
+ -p 5678:5678 \
+ -e GENERIC_TIMEZONE=&quot;America/Sao_Paulo&quot; \
+ -e TZ=&quot;America/Sao_Paulo&quot; \
+ -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true \
+ -v n8n_data:/home/node/.n8n \
+ n8nio/n8n</p>
+<h2>05 · 5. Aprende agentes de IA no n8n</h2>
+<p>Automação que pensa antes de agir</p>
+<p>Uma automação comum segue sempre o mesmo caminho. Um agente recebe um pedido, decide o que fazer e usa as ferramentas que você deu pra ele (planilha, agenda, Drive, e-mail).</p>
+<p>No n8n, isso é o bloco AI Agent. Ligue nele um modelo de IA: o bloco Anthropic Chat Model usa o Claude (com uma chave de API do Claude, paga pelo uso). Depois adicione as ferramentas que o agente pode usar.</p>
+<p>Pra testar, comece com o gatilho Chat Trigger: ele abre uma janelinha de chat dentro do n8n pra você conversar com o agente.</p>
+<div class="lbl2">Instrução do primeiro agente</div>
+<div class="code">Você é um assistente que organiza a minha agenda.</div>
+<p>Quando eu pedir pra marcar algo, confira os horários livres antes e me proponha 2 opções.
+Nunca marque nada sem eu confirmar.
+Responda sempre em português, em no máximo 3 linhas.</p>
+<h2>06 · 6. Cria seu assistente pessoal de IA</h2>
+<p>Um ajudante que já conhece a sua rotina</p>
+<p>Jeito mais simples: um projeto no Claude só pra você, com as suas instruções e os seus arquivos (rotina, metas, contatos de trabalho). Ligue os conectores que fizer sentido, como Gmail e Google Agenda, pra ele ler e organizar as suas coisas.</p>
+<p>Jeito mais avançado: o agente do passo 5, no n8n, ligado a um canal que você já usa, como o Telegram ou o Slack.</p>
+<div class="lbl2">Instruções do projeto &quot;Meu assistente&quot;</div>
+<div class="code">Você é o meu assistente pessoal.</div>
+<p>Sobre mim: [sua profissão, rotina, metas do mês].</p>
+<p>Todo dia, quando eu escrever &quot;bom dia&quot;:
+1. Liste os compromissos de hoje
+2. Separe os 3 e-mails mais importantes e sugira a resposta
+3. Me lembre das 3 prioridades da semana</p>
+<p>Seja direto. Se faltar informação, me pergunte.</p>
+<h2>07 · 7. Aprende a escrever bons prompts</h2>
+<p>Papel, contexto, instruções e formato</p>
+<p>Um bom prompt tem quatro partes: o papel (quem a IA deve ser), o contexto (a sua situação), as instruções (o que fazer, passo a passo) e o formato (como você quer a resposta). Use o modelo abaixo até virar hábito.</p>
+<div class="lbl2">Modelo de prompt</div>
+<div class="code">Papel: aja como [um especialista em ...].</div>
+<p>Contexto: eu sou [quem você é] e preciso [objetivo]. [Detalhes que importam: público, prazo, orçamento.]</p>
+<p>Instruções:
+1. [primeiro passo]
+2. [segundo passo]
+3. Se faltar alguma informação, me pergunte antes de responder.</p>
+<p>Formato: [lista, tabela, e-mail, roteiro...], em até [tamanho].</p>
+<h2>08 · 8. Escolhe um nicho que você ama</h2>
+<p>Ninguém contrata &quot;alguém que mexe com IA&quot;</p>
+<p>Quem resolve um problema de um tipo de cliente se destaca: &quot;automação de agenda pra clínicas&quot; vende mais que &quot;faço automações&quot;. Escolha uma área que você conhece ou gosta: produtividade, educação, negócios locais, ferramentas de IA.</p>
+<div class="lbl2">Prompt pra escolher o nicho</div>
+<div class="code">Me ajuda a escolher um nicho pra trabalhar com IA.</div>
+<p>O que eu sei fazer: [suas experiências].
+O que eu gosto: [assuntos].
+Quem eu conheço: [tipos de empresa ou profissionais].</p>
+<p>Sugira 5 nichos e, pra cada um:
+1. O problema repetitivo que essas pessoas têm
+2. Uma automação ou agente que resolve esse problema
+3. Como eu encontro os primeiros clientes</p>
+<p>Depois me diga qual você escolheria no meu lugar e por quê.</p>
+<h2>09 · 9. Recria um SaaS que já deu certo</h2>
+<p>Uma ideia validada, do seu jeito, com IA</p>
+<p>SaaS é um aplicativo que as pessoas usam pela internet e pagam por assinatura. Em vez de inventar do zero, pegue um tipo de app que já tem cliente (agenda online, gerador de propostas, controle de estoque) e faça a sua versão pro seu nicho. Inspiração, não cópia: nada de usar o nome, a marca ou o código de outra empresa.</p>
+<p>Pra construir, use o Claude Code, a versão do Claude que cria e edita os arquivos do projeto por você. A maioria das formas de uso pede assinatura paga do Claude (ou conta no Console da Anthropic). No Mac ou no Linux, instale pelo terminal com o comando abaixo e rode claude dentro de uma pasta vazia.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+10
+10. Monta de 3 a 5 agentes de exemplo</div>
+<p>Prova de que você sabe fazer</p>
+<p>Com o que você aprendeu nos passos 2, 5 e 6, monte de 3 a 5 agentes pequenos e completos pro seu nicho. Ideias: um de suporte (responde dúvidas com base num documento), um de arquivos (resume e organiza PDFs) e um de agenda (marca horários).</p>
+<p>Grave um vídeo curto de cada um funcionando. É isso que vai pro seu portfólio.</p>
+<div class="lbl2">Prompt pra planejar os agentes</div>
+<div class="code">Meu nicho é [nicho]. Sugira 5 agentes de IA simples que resolvem problemas reais desse público.</div>
+<p>Pra cada um:
+1. O problema que ele resolve
+2. Os blocos que eu uso no n8n (gatilho, AI Agent, ferramentas)
+3. A instrução do agente, pronta pra colar
+4. Como eu mostro ele funcionando num vídeo de 1 minuto</p>
+<h2>11 · 11. Enxuga o seu trabalho com IA</h2>
+<p>Fazer mais com menos, começando por você</p>
+<p>Antes de vender pros outros, use em você: automatize o que é repetitivo, economize tempo e custo, faça mais com menos. Liste tudo o que você faz numa semana e marque o que dá pra passar pra IA.</p>
+<div class="lbl2">Prompt da faxina na rotina</div>
+<div class="code">Esta é a minha semana de trabalho: [liste as tarefas e quanto tempo cada uma leva].</div>
+<p>Separe em três grupos:
+1. O que dá pra automatizar (e com qual ferramenta: Claude, n8n ou outra)
+2. O que a IA pode fazer um rascunho e eu só reviso
+3. O que só eu posso fazer</p>
+<p>Comece pelo que economiza mais horas e me dê o passo a passo do primeiro.</p>
+<h2>12 · 12. Monta o seu portfólio</h2>
+<p>Projetos, agentes e demonstrações num lugar só</p>
+<p>Um portfólio simples tem três partes: os projetos (o SaaS do passo 9), os agentes (os do passo 10) e as demonstrações (os vídeos). Pra cada item: o problema, o que você construiu e o resultado.</p>
+<p>O Claude monta a página pra você e mostra pronta ao lado da conversa, num artefato, que dá pra compartilhar por link.</p>
+<div class="lbl2">Prompt do portfólio</div>
+<div class="code">Cria uma página de portfólio simples e bonita pra mim.</div>
+<p>Quem eu sou: [nome e uma frase sobre o que você faz].
+Nicho: [nicho].
+Projetos: [pra cada um: nome, problema, o que eu construí, resultado, link do vídeo].</p>
+<p>No fim, um botão &quot;Fale comigo&quot; com o meu [WhatsApp ou e-mail]. Escreva tudo em português, direto ao ponto.</p>
+<h2>13 · 13. Transforma o que sabe em renda</h2>
+<p>Quatro caminhos pra escolher</p>
+<p>Freela: montar automações e agentes sob encomenda. Produtos: vender o seu app ou modelos prontos de fluxo. Consultoria: ajudar empresas a decidir onde usar IA. Conteúdo: ensinar o que você aprendeu.</p>
+<p>Não existe resultado garantido: comece por um caminho, com o portfólio do passo 12, e ajuste conforme os primeiros clientes responderem.</p>
+<div class="lbl2">Prompt da primeira oferta</div>
+<div class="code">Com base no meu nicho ([nicho]) e no meu portfólio ([liste os projetos]), me ajuda a montar a minha primeira oferta.</div>
+<p>1. Qual dos 4 caminhos (freela, produto, consultoria ou conteúdo) faz mais sentido pra começar, e por quê
+2. O que exatamente eu entrego
+3. Uma mensagem curta pra oferecer pros primeiros 10 contatos
+4. As perguntas que eu devo fazer pra entender o problema do cliente
+Bônus: um ritmo que funciona
+Semanas 1 e 2</p>
+<p>Passos 1 a 3. Claude todo dia, a primeira automação no n8n e o Ollama rodando no seu computador.</p>
+<p>Semanas 3 e 4</p>
+<p>Passos 4 a 7. O n8n no Docker, o primeiro agente, o seu assistente e o modelo de prompt virando hábito.</p>
+<p>Mês 2</p>
+<p>Passos 8 a 11. Nicho escolhido, a sua versão de um app que já deu certo e os agentes de exemplo.</p>
+<p>Mês 3</p>
+<p>Passos 12 e 13. Portfólio no ar e a primeira oferta na rua.</p>
+<p>Links
+Claude
+Comece pelo plano grátis
+O que são os projetos do Claude
+Central de ajuda do Claude
+Conectores do Claude
+Claude
+Claude Code: primeiros passos
+Documentação do Claude Code
+n8n com Docker
+Documentação do n8n
+n8n: bloco AI Agent
+Documentação do n8n
+n8n: modelo da Anthropic (Claude)
+Documentação do n8n
+Ollama
+Download oficial
+Docker Desktop
+Download oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não pule pro passo 13. Quem trava geralmente quer ganhar dinheiro antes de ter o que mostrar. Faça um passo por vez e termine o que começou: três agentes simples funcionando valem mais que dez ideias pela metade.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j87/guia.pdf">https://guias.avoraai.io/j87/guia.pdf</a></td><td>Caminho padrão /j87/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j87</td><td><a href="https://guias.avoraai.io/j87/obrigado">https://guias.avoraai.io/j87/obrigado</a></td></tr><tr><td>Claude Comece pelo plano grátis</td><td><a href="https://claude.ai">https://claude.ai</a></td></tr><tr><td>O que são os projetos do Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/pt/articles/9517075-what-are-projects">https://support.claude.com/pt/articles/9517075-what-are-projects</a></td></tr><tr><td>Conectores do Claude Claude</td><td><a href="https://claude.com/connectors">https://claude.com/connectors</a></td></tr><tr><td>Claude Code: primeiros passos Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>n8n com Docker Documentação do n8n</td><td><a href="https://docs.n8n.io/hosting/installation/docker/">https://docs.n8n.io/hosting/installation/docker/</a></td></tr><tr><td>n8n: bloco AI Agent Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/</a></td></tr><tr><td>n8n: modelo da Anthropic (Claude) Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/">https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/</a></td></tr><tr><td>Ollama Download oficial</td><td><a href="https://ollama.com/download">https://ollama.com/download</a></td></tr><tr><td>Docker Desktop Download oficial</td><td><a href="https://www.docker.com/products/docker-desktop/">https://www.docker.com/products/docker-desktop/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df1uJuVD--O/">https://www.instagram.com/p/Df1uJuVD--O/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df1uJuVD--O//">instagram.com/p/Df1uJuVD--O/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: roteiro-construtor-ia.</footer></div></body></html>

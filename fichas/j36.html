@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j36 · Ligue o Claude no seu WhatsApp — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Ligue o Claude no seu WhatsApp</h1><p class="lead">Guia j36 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Ligue o Claude no seu WhatsApp</p>
+<p>O WhatsApp MCP Server é um projeto gratuito e de código aberto (licença MIT) que conecta o Claude à sua conta pessoal do WhatsApp. Depois de ligado, você pede em português e o Claude procura conversas e contatos, lê mensagens, resume grupos e manda mensagens, fotos, vídeos, documentos e áudios.</p>
+<p>Ele funciona em duas partes que rodam no seu computador: uma ponte, que entra no WhatsApp como um aparelho conectado (do mesmo jeito que o WhatsApp Web, pelo QR code), e o servidor MCP, a peça que deixa o Claude usar essa ponte. As mensagens ficam guardadas no seu computador e só chegam ao Claude quando ele busca alguma coisa pra responder o seu pedido.</p>
+<p>O projeto foi criado pelo Luke Harries (6,8 mil estrelas no GitHub), mas o original não é atualizado desde julho de 2025. Este guia usa a versão mantida pela Very Good Plugins, que continua recebendo correções (a última em 14/11/2026).</p>
+<p>Antes de começar: não é um app oficial do WhatsApp nem da Anthropic. Ele roda no app do Claude para computador (o Claude Desktop, no Mac, no Windows ou no Linux), e a ponte precisa ficar ligada enquanto você usa.</p>
+<p>O passo a passo</p>
+<h2>01 · Instale o que precisa</h2>
+<p>Uma vez só</p>
+<p>Baixe e instale o Claude Desktop (claude.ai/download), o Go a partir da versão 1.26 (go.dev/dl) e o Python a partir da versão 3.11 (python.org). Os links estão no fim do guia.</p>
+<p>Depois abra o Terminal (no Windows, o PowerShell) e instale o uv, o programa que roda a parte do Claude:</p>
+<div class="lbl2">Instala o uv (cole só a linha do seu sistema)</div>
+<div class="code"># Mac e Linux, no Terminal:
+curl -LsSf https://astral.sh/uv/install.sh | sh</div>
+<p># Windows, no PowerShell:
+powershell -ExecutionPolicy ByPass -c &quot;irm https://astral.sh/uv/install.ps1 | iex&quot;</p>
+<p>Feche e abra o Terminal de novo depois de instalar.</p>
+<p>Opcional: o FFmpeg só é necessário se você quiser que o Claude mande áudio como mensagem de voz.</p>
+<h2>02 · Baixe o projeto</h2>
+<p>Uma pasta nova no seu computador</p>
+<p>Cole no Terminal. O primeiro comando baixa o projeto; o segundo entra na pasta dele. No Mac, se aparecer um aviso pedindo pra instalar as ferramentas de desenvolvedor (o git), aceite e rode de novo.</p>
+<div class="lbl2">Baixa o WhatsApp MCP</div>
+<div class="code">git clone https://github.com/verygoodplugins/whatsapp-mcp.git
+cd whatsapp-mcp
+03
+Ligue a ponte e conecte o WhatsApp</div>
+<p>Pelo QR code, como no WhatsApp Web</p>
+<p>Ainda no Terminal, cole:</p>
+<div class="lbl2">Liga a ponte</div>
+<div class="code">cd whatsapp-bridge
+go run .</div>
+<p>Vai aparecer um QR code no Terminal. No celular, abra o WhatsApp &gt; Configurações &gt; Dispositivos conectados &gt; Conectar dispositivo e escaneie. Se o celular disser pra conferir a conexão, a ponte mostra um QR code novo: escaneie esse.</p>
+<p>Deixe essa janela do Terminal aberta: a ponte precisa ficar rodando. A primeira sincronização das conversas pode levar alguns minutos.</p>
+<p>No Windows, antes do go run ., rode go env -w CGO_ENABLED=1 e instale um compilador C (o MSYS2, link no fim do guia).</p>
+<h2>04 · Anote dois caminhos</h2>
+<p>Numa janela nova do Terminal</p>
+<p>Abra uma segunda janela do Terminal (a primeira continua com a ponte) e cole os comandos abaixo, um de cada vez. O primeiro mostra onde está o uv; o último mostra o endereço da pasta da parte do Claude. Copie as duas respostas.</p>
+<div class="lbl2">Mostra os dois caminhos</div>
+<div class="code">which uv
+cd whatsapp-mcp/whatsapp-mcp-server
+pwd</div>
+<p>O cd acima considera que você baixou o projeto na sua pasta pessoal (onde o Terminal abre). Se baixou em outro lugar, entre na pasta whatsapp-mcp-server de lá.</p>
+<h2>05 · Ligue o WhatsApp no Claude Desktop</h2>
+<p>A configuração pronta pra copiar</p>
+<p>No Claude Desktop, abra o menu Claude na barra de cima do Mac (no Windows, o menu do app) &gt; Settings… &gt; aba Developer &gt; Edit Config. Isso abre o arquivo claude_desktop_config.json. Cole o trecho abaixo, trocando CAMINHO_DO_UV pela resposta do which uv e CAMINHO_DA_PASTA pela resposta do pwd:</p>
+<div class="lbl2">claude_desktop_config.json</div>
+<div class="code">{
+  &quot;mcpServers&quot;: {
+    &quot;whatsapp&quot;: {
+      &quot;command&quot;: &quot;CAMINHO_DO_UV&quot;,
+      &quot;args&quot;: [
+        &quot;--directory&quot;,
+        &quot;CAMINHO_DA_PASTA&quot;,
+        &quot;run&quot;,
+        &quot;main.py&quot;
+      ]
+    }
+  }
+}</div>
+<p>Se o arquivo já tiver outros servidores dentro de mcpServers, acrescente só o bloco &quot;whatsapp&quot;, separado por vírgula. Salve, feche o Claude Desktop de vez e abra de novo.</p>
+<p>Pra conferir: na caixa de mensagem, clique no + (canto de baixo, à esquerda) &gt; Connectors &gt; Manage connectors. O whatsapp tem que aparecer na lista.</p>
+<h2>06 · Use: 6 pedidos prontos</h2>
+<p>Cole no Claude Desktop e troque os nomes</p>
+<p>Na primeira vez que o Claude usar o WhatsApp, ele pede a sua permissão. Libere a leitura, mas, pra mandar mensagem, aprove uma por uma (veja os cuidados no bônus).</p>
+<div class="lbl2">Prompts pra colar no Claude</div>
+<div class="code">1. Resume o que falaram hoje no grupo [nome do grupo], em tópicos, e me diz se alguém me marcou ou me fez uma pergunta.</div>
+<p>2. Quais conversas têm mensagem que eu ainda não li? Me mostra quem mandou e um resumo de cada uma.</p>
+<p>3. Procura a conversa em que eu e [nome] falamos sobre [assunto] e me mostra o trecho com o que ficou combinado.</p>
+<p>4. Lê a última mensagem do [nome] e escreve uma resposta educada dizendo [o que você quer responder]. Me mostra o texto antes e só envia depois que eu disser &quot;pode mandar&quot;.</p>
+<p>5. Manda pro grupo [nome do grupo]: &quot;[sua mensagem]&quot;. Antes de enviar, me confirma o nome exato do grupo que você achou.</p>
+<p>6. Abre a última foto que o [nome] me mandou e me diz o que tem nela.
+Bônus: cuidados pra não ter dor de cabeça
+Nada de disparo em massa</p>
+<p>Os termos do WhatsApp proíbem mensagem em massa e automática, e o WhatsApp pode suspender a conta. Use pras suas conversas do dia a dia, nunca pra mandar a mesma mensagem pra muita gente.</p>
+<p>Aprove cada envio</p>
+<p>Não deixe o envio de mensagens como &quot;permitir sempre&quot;. Assim nada sai em seu nome sem você ver o texto e o destinatário.</p>
+<p>Cuidado com o que chega</p>
+<p>O próprio projeto avisa: uma mensagem de outra pessoa pode trazer instruções escondidas pro Claude (o chamado prompt injection). Desconfie se ele quiser fazer algo que você não pediu, e não junte este conector com outros que mexem em dados sensíveis na mesma conversa.</p>
+<p>Quando desconectar</p>
+<p>Pra desligar, feche a ponte no Terminal. Pra desconectar de vez, tire o aparelho em WhatsApp &gt; Dispositivos conectados.</p>
+<p>Links
+WhatsApp MCP (versão mantida)
+verygoodplugins no GitHub
+WhatsApp MCP (projeto original)
+lharries no GitHub
+Baixar o Claude Desktop
+Site oficial do Claude
+Baixar o Go
+go.dev
+Baixar o Python
+python.org
+Instalar o uv
+Documentação oficial
+Conectar servidores MCP no Claude Desktop
+Documentação do MCP
+MSYS2 (só no Windows)
+msys2.org
+Termos de Serviço do WhatsApp
+whatsapp.com
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece só lendo: peça resumos de grupos e busque conversas antigas por uma semana, antes de deixar o Claude mandar qualquer coisa. É aí que ele mais economiza o seu tempo, e você aprende como ele interpreta os nomes dos seus contatos. Quando for enviar, peça sempre o texto e o destinatário antes de confirmar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j36/guia.pdf">https://guias.avoraai.io/j36/guia.pdf</a></td><td>Caminho padrão /j36/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j36</td><td><a href="https://guias.avoraai.io/j36/obrigado">https://guias.avoraai.io/j36/obrigado</a></td></tr><tr><td>WhatsApp MCP (versão mantida) verygoodplugins no GitHub</td><td><a href="https://github.com/verygoodplugins/whatsapp-mcp">https://github.com/verygoodplugins/whatsapp-mcp</a></td></tr><tr><td>WhatsApp MCP (projeto original) lharries no GitHub</td><td><a href="https://github.com/lharries/whatsapp-mcp">https://github.com/lharries/whatsapp-mcp</a></td></tr><tr><td>Baixar o Claude Desktop Site oficial do Claude</td><td><a href="https://claude.ai/download">https://claude.ai/download</a></td></tr><tr><td>Baixar o Go go.dev</td><td><a href="https://go.dev/dl/">https://go.dev/dl/</a></td></tr><tr><td>Baixar o Python python.org</td><td><a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a></td></tr><tr><td>Instalar o uv Documentação oficial</td><td><a href="https://docs.astral.sh/uv/getting-started/installation/">https://docs.astral.sh/uv/getting-started/installation/</a></td></tr><tr><td>Conectar servidores MCP no Claude Desktop Documentação do MCP</td><td><a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">https://modelcontextprotocol.io/docs/develop/connect-local-servers</a></td></tr><tr><td>MSYS2 (só no Windows) msys2.org</td><td><a href="https://www.msys2.org/">https://www.msys2.org/</a></td></tr><tr><td>Termos de Serviço do WhatsApp whatsapp.com</td><td><a href="https://www.whatsapp.com/legal/terms-of-service">https://www.whatsapp.com/legal/terms-of-service</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfxuU7uFZFt/">https://www.instagram.com/p/DfxuU7uFZFt/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfxuU7uFZFt//">instagram.com/p/DfxuU7uFZFt/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: conectar-apps-claude.</footer></div></body></html>

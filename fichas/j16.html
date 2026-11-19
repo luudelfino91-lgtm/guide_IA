@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j16 · Os 7 repositórios do GitHub pra seus vídeos com o Claude não terem cara de IA — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 7 repositórios do GitHub pra seus vídeos com o Claude não terem cara de IA</h1><p class="lead">Guia j16 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 7 repositórios do GitHub pra seus vídeos com o Claude não terem cara de IA</p>
+<p>O Claude não grava nem gera vídeo como o Sora ou o Veo. O que ele faz muito bem é montar o vídeo com código: escreve as cenas, as animações e a legenda, e um programa transforma isso em MP4. O problema é que, sem orientação, sai aquele vídeo com cara de slide. Os 7 projetos deste guia ensinam o Claude a fazer melhor, e foram conferidos no GitHub em 15 de novembro de 2026.</p>
+<p>Todos são skills, pacotes de instruções que ensinam o Claude a fazer uma tarefa, e rodam no Claude Code, a versão do Claude que trabalha com arquivos no seu computador (pede plano pago do Claude). Quase todos precisam do Node.js e do FFmpeg, o programa grátis que junta imagem e som num MP4. Depois de instalar, é só pedir em português, do jeito que você pediria a um editor.</p>
+<p>Comece por um. Instale, faça um vídeo curto de teste e só depois vá para o próximo.</p>
+<p>Os 7 links</p>
+<h2>01 · Vox Director</h2>
+<p>Vídeo explicativo em colagem de papel</p>
+<p>O que faz: Você dá um tema numa frase e ele faz o vídeo inteiro no estilo dos explicativos da Vox: papel recortado, rasgado, fita adesiva, recortes de jornal. Escreve o roteiro, gera as imagens, anima, põe narração, música e legenda. Antes de gastar, ele te mostra o roteiro e 3 ou 4 estilos para você escolher.</p>
+<p>Bom saber: As imagens, a animação e a voz são geradas pela Atlas Cloud, uma API paga: você precisa de uma chave dela (ATLASCLOUD_API_KEY). Precisa também de FFmpeg e Python 3 com Pillow. Repositório Alisa0808/vox-director, licença MIT.</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">git clone https://github.com/Alisa0808/vox-director.git ~/.claude/skills/vox-director
+02
+Paint MV Skills</div>
+<p>Clipe musical pintado em aquarela</p>
+<p>O que faz: Você entrega uma música (o áudio) e a letra, e ele faz um clipe animado com cara de livro ilustrado: aquarela, traço de nanquim, textura de papel e a letra aparecendo no ritmo, estilo karaokê. Os personagens e as cenas saem da letra de cada música.</p>
+<p>Bom saber: São 4 skills que trabalham juntas. Precisa de Node.js 18+, FFmpeg, Google Chrome, git e patch. O README é quase todo em chinês, com um resumo em inglês. O motor de desenho vem do projeto PDoomVideo, que não declara licença: use para estudo e projetos pessoais. Repositório lintsinghua/paint-mv-skills.</p>
+<div class="lbl2">No Terminal (depois copie as 4 pastas de skills/ para ~/.claude/skills/)</div>
+<div class="code">git clone https://github.com/lintsinghua/paint-mv-skills.git
+cd paint-mv-skills
+node skills/paint-mv/scripts/fetch_upstream.mjs
+03
+Explainer Studio</div>
+<p>Desenho que aparece traço por traço</p>
+<p>O que faz: Você dá um tema e ele monta um vídeo explicativo em que as ilustrações vão sendo desenhadas na tela, traço por traço, com narração e legenda. São 8 estilos: lousa branca, planta de engenharia, nanquim, aquarela urbana, papel recortado, teatro de sombras e mais.</p>
+<p>Bom saber: Não precisa de placa de vídeo nem de API paga. Precisa de Node.js 20+ e FFmpeg. Bom para explicativos de 45 a 60 segundos, só na horizontal (1920×1080). Repositório reedodev/explainer-studio, licença MIT.</p>
+<div class="lbl2">Cole no Claude Code, um comando de cada vez</div>
+<div class="code">/plugin marketplace add reedodev/explainer-studio
+/plugin install explainer-studio@explainer-studio
+04
+Anything2Explainer</div>
+<p>Explicativo animado de qualquer tema</p>
+<p>O que faz: Transforma um tema ou um artigo num vídeo explicativo de fundo preto, com diagramas que se mexem, narração, legenda e barra de capítulos. Ele pesquisa o assunto com fontes, escreve o roteiro e divide o trabalho entre vários agentes, parando 4 vezes para você aprovar.</p>
+<p>Bom saber: A narração sai só em inglês ou chinês. Um vídeo leva de 1 a 3 horas e usa bastante do limite do seu plano. Precisa de Node.js 18+, FFmpeg e Python. A licença (PolyForm Noncommercial) não permite uso comercial. Repositório Vincentwei1021/anything2explainer.</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">git clone https://github.com/Vincentwei1021/anything2explainer.git
+ln -s &quot;$PWD/anything2explainer&quot; ~/.claude/skills/anything2explainer
+05
+Bang Motion</div>
+<p>Motion graphics com cara de cinema</p>
+<p>O que faz: Ensina o Claude a fazer aberturas, anúncios, demonstrações de produto, texto animado e explicativos que se mexem como vídeo, e não como slide: câmera que anda, um cenário só do começo ao fim, texto dentro da cena. Ele tira as cores e as formas da sua marca.</p>
+<p>Bom saber: O resultado é um arquivo index.html que toca no navegador. Para virar MP4, precisa de Node.js e FFmpeg. Repositório bangtutorial/bang-motion, licença MIT.</p>
+<div class="lbl2">Cole no Claude Code, um comando de cada vez</div>
+<div class="code">/plugin marketplace add bangtutorial/bang-motion
+/plugin install bang-motion@bang-motion
+06
+Claude Remotion Skill</div>
+<p>Acabamento profissional na animação</p>
+<p>O que faz: Ensina o Claude a animar como um editor de verdade, com o Remotion (o programa que transforma código em vídeo): movimentos suaves em vez de duros, elementos entrando um depois do outro, correção de cor, granulado de filme, legenda sincronizada com a fala e efeitos sonoros. E ele confere as imagens do vídeo antes de te entregar.</p>
+<p>Bom saber: Também funciona no app do Claude: suba o arquivo remotion-motion-graphics.skill na área de skills das configurações. Repositório haidrrrry/claude-remotion-skill, licença MIT.</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">git clone https://github.com/haidrrrry/claude-remotion-skill.git
+mkdir -p ~/.claude/skills
+cp -r claude-remotion-skill/remotion-motion-graphics ~/.claude/skills/
+07
+Video Shotcraft</div>
+<p>Vídeo de produto a partir dos seus prints</p>
+<p>O que faz: Você pede &quot;faz um vídeo do meu produto&quot; e ele tira prints das suas páginas, escolhe as cenas numa biblioteca de 124 receitas de movimento, monta o roteiro, anima, corta no ritmo da música, põe som e confere quadro a quadro. Você recebe um MP4 que ainda dá para editar.</p>
+<p>Bom saber: Não gera imagem com IA: tudo sai dos seus próprios prints e textos, então fica nítido e com a sua marca. A galeria com as cenas fica no site do projeto. Repositório Vincentwei1021/video-shotcraft, licença Apache 2.0.</p>
+<div class="lbl2">No Terminal</div>
+<div class="code">npx skills add Vincentwei1021/video-shotcraft
+Bônus: qual usar
+Quer explicar um assunto</div>
+<p>Explainer Studio (desenho na hora, sem custo extra), Anything2Explainer (diagramas animados, em inglês) ou Vox Director (colagem de papel, com API paga).</p>
+<p>Quer divulgar um produto</p>
+<p>Video Shotcraft para vídeo a partir dos prints do seu site ou app, e Bang Motion para abertura e anúncio.</p>
+<p>Já faz vídeo com o Claude</p>
+<p>Instale a Claude Remotion Skill: ela melhora o acabamento de qualquer vídeo feito com o Remotion.</p>
+<p>Só pelo link oficial</p>
+<p>Tem muita cópia desses projetos no GitHub. Confira o dono do repositório (está em cada item do guia) antes de instalar.</p>
+<p>Os 7 links
+Vox Director
+1 · Colagem de papel
+Paint MV Skills
+2 · Clipe em aquarela
+Explainer Studio
+3 · Desenho traço por traço
+Anything2Explainer
+4 · Explicativo animado
+Bang Motion
+5 · Motion graphics
+Claude Remotion Skill
+6 · Acabamento profissional
+Video Shotcraft
+7 · Vídeo de produto
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O que tira a cara de IA não é a ferramenta, é o pedido. Diga ao Claude o estilo que você quer, mande a sua marca (logo, cores, prints) e peça um vídeo curto primeiro. Ajuste o que não gostou e só depois peça a versão longa.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j16/guia.pdf">https://guias.avoraai.io/j16/guia.pdf</a></td><td>Caminho padrão /j16/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j16</td><td><a href="https://guias.avoraai.io/j16/obrigado">https://guias.avoraai.io/j16/obrigado</a></td></tr><tr><td>Vox Director 1 · Colagem de papel</td><td><a href="https://github.com/Alisa0808/vox-director">https://github.com/Alisa0808/vox-director</a></td></tr><tr><td>Paint MV Skills 2 · Clipe em aquarela</td><td><a href="https://github.com/lintsinghua/paint-mv-skills">https://github.com/lintsinghua/paint-mv-skills</a></td></tr><tr><td>Explainer Studio 3 · Desenho traço por traço</td><td><a href="https://github.com/reedodev/explainer-studio">https://github.com/reedodev/explainer-studio</a></td></tr><tr><td>Anything2Explainer 4 · Explicativo animado</td><td><a href="https://github.com/Vincentwei1021/anything2explainer">https://github.com/Vincentwei1021/anything2explainer</a></td></tr><tr><td>Bang Motion 5 · Motion graphics</td><td><a href="https://github.com/bangtutorial/bang-motion">https://github.com/bangtutorial/bang-motion</a></td></tr><tr><td>Claude Remotion Skill 6 · Acabamento profissional</td><td><a href="https://github.com/haidrrrry/claude-remotion-skill">https://github.com/haidrrrry/claude-remotion-skill</a></td></tr><tr><td>Video Shotcraft 7 · Vídeo de produto</td><td><a href="https://github.com/Vincentwei1021/video-shotcraft">https://github.com/Vincentwei1021/video-shotcraft</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfwbrKnmg7i/">https://www.instagram.com/p/DfwbrKnmg7i/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfwbrKnmg7i//">instagram.com/p/DfwbrKnmg7i/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: edicao-video-claude.</footer></div></body></html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k32 · Monte um canal no YouTube sem aparecer, com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Monte um canal no YouTube sem aparecer, com o Claude</h1><p class="lead">Guia k32 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Monte um canal no YouTube sem aparecer, com o Claude</p>
+<p>A ideia é fazer filmes e histórias com IA, sem você aparecer em nenhuma cena. Cada ferramenta faz uma parte: o Claude escreve o roteiro e descreve cada cena; um gerador de imagem cria as fotos do elenco; o WanGP transforma isso em vídeo, de graça, no seu computador; e o Claude Code monta o filme.</p>
+<p>Uma coisa importante antes: ninguém garante quanto um canal vai ganhar. O YouTube só paga anúncio depois que o canal entra no Programa de Parcerias, e vídeo feito em massa, sem valor criativo, não entra. Este guia mostra o caminho pra fazer filme com capricho. Ferramentas, preços e regras foram conferidos nas páginas oficiais em 18 de novembro de 2026.</p>
+<p>Da ideia ao vídeo publicado</p>
+<h2>01 · 1. A ideia e o roteiro, no Claude</h2>
+<p>claude.ai · qualquer plano</p>
+<p>Comece com uma ideia de uma página: quem é o personagem, o que ele quer e o que dá errado. Se ainda não tem, peça ideias pro Claude e escolha uma.</p>
+<p>Depois cole o prompt abaixo com a sua ideia. O Claude devolve o roteiro dividido em capítulos, com as falas e o que acontece em cada parte.</p>
+<div class="lbl2">Prompt 1 · o roteiro</div>
+<div class="code">Você é roteirista de cinema. Transforme a ideia abaixo num roteiro de curta-metragem de uns 10 minutos, dividido em capítulos.</div>
+<p>Pra cada capítulo: o que acontece, onde se passa, quem está em cena e as falas (curtas, poucas, porque a narração vai ser em off).</p>
+<p>Regras: história original, sem personagens ou marcas que já existem; ritmo de YouTube, com um gancho forte nos primeiros 15 segundos.</p>
+<p>Ideia:
+[cole aqui a sua ideia de uma página]</p>
+<h2>02 · 2. Quebrar o roteiro em cenas</h2>
+<p>a lista que você vai gerar, uma por uma</p>
+<p>Modelo de vídeo gera cenas curtas, de poucos segundos cada. Por isso o roteiro vira uma lista de tomadas, e cada uma tem a descrição exata do que a câmera mostra.</p>
+<p>Peça a lista numa tabela: fica fácil de copiar, cena por cena, pro gerador de vídeo.</p>
+<div class="lbl2">Prompt 2 · as cenas</div>
+<div class="code">Agora quebre o roteiro em cenas curtas pra um gerador de vídeo por IA.</div>
+<p>Pra cada cena, numa tabela:
+- número da cena e capítulo
+- personagens e lugar (use sempre os mesmos nomes)
+- descrição visual em inglês, numa frase só: enquadramento (plano aberto, close…), movimento da câmera, ação, luz e clima
+- duração sugerida, em segundos
+- fala ou narração, se tiver</p>
+<p>Não invente personagens nem lugares fora do roteiro.</p>
+<h2>03 · 3. O elenco e os lugares, uma vez só</h2>
+<p>fotos de referência · o mesmo rosto em toda cena</p>
+<p>Antes de gerar o vídeo, cada personagem e cada lugar vira uma foto de referência. É ela que você usa em toda cena, e é assim que o rosto não muda de uma tomada pra outra.</p>
+<p>O Claude escreve a ficha visual de cada um, mas o Claude não gera imagem. Gere as fotos num gerador de imagem: o próprio WanGP tem modelos de imagem, como o Flux e o Qwen Image, ou use o Nano Banana no Gemini.</p>
+<div class="lbl2">Prompt 3 · a ficha do elenco</div>
+<div class="code">Liste todos os personagens e lugares do roteiro. Pra cada um, escreva um prompt de imagem em inglês, pronto pra colar num gerador:</div>
+<p>- personagem: retrato de estúdio, fundo cinza liso, rosto de frente, idade, traços do rosto, cabelo, roupa e expressão neutra
+- lugar: plano aberto, horário, clima, luz e detalhes que se repetem nas cenas</p>
+<p>Todos originais: nenhum parecido com ator, celebridade ou personagem que já existe.</p>
+<h2>04 · 4. As cenas de graça, no seu computador, com o WanGP</h2>
+<p>deepbeepmeep/WanGP · 12 mil estrelas · grátis pra usar no seu PC</p>
+<p>O WanGP é um app gratuito que roda modelos abertos de vídeo, como o Wan 2.1/2.2 e o LTX, no seu próprio computador, numa janela do navegador. O projeto diz que ele é grátis pra usar em casa ou no trabalho.</p>
+<p>O que o seu PC precisa: uma placa de vídeo NVIDIA (da GTX 10 em diante) ou AMD (RDNA 2 em diante). Alguns modelos rodam com só 4 GB de memória de vídeo; quanto mais memória, mais rápido e melhor. O README só fala de placas NVIDIA e AMD: se o seu computador não tem uma delas (é o caso do Mac), vá pro passo 5.</p>
+<p>Não precisa saber programar: o Claude Code instala pra você. Ele vem nos planos pagos do Claude (Pro, Max, Ultra, Team ou Enterprise). Instale com o comando oficial e cole o prompt abaixo dentro dele. No Windows, também dá pra usar o instalador oficial, o WanGP Manager, que está no README.</p>
+<div class="lbl2">Instala o Claude Code (Terminal) · depois, Prompt 4 dentro dele</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<p># dentro do Claude Code, cole:
+Instala o WanGP (https://github.com/deepbeepmeep/WanGP) neste computador seguindo o README oficial. Antes, confere qual é a minha placa de vídeo e quanta memória ela tem e escolhe o jeito de instalar certo pra ela. No fim, abre o WanGP e me diz qual endereço eu abro no navegador.</p>
+<h2>05 · 5. Sem PC gamer: aluga uma placa por hora</h2>
+<p>RunPod · preço de 18/11/2026, sujeito a mudança</p>
+<p>Se o seu computador não tem placa de vídeo boa, alugue uma na nuvem e rode o mesmo WanGP lá. Você paga só o tempo que a máquina fica ligada.</p>
+<p>Na tabela da RunPod (runpod.io/pricing) em 18/11/2026: RTX A5000, 24 GB, US$ 0,27 por hora; RTX 3090, 24 GB, US$ 0,50; RTX 4090, 24 GB, US$ 0,89; RTX 5090, 32 GB, US$ 1,39. O Vast.ai é outro serviço do mesmo tipo.</p>
+<p>Atenção: desligue a máquina quando terminar. Ligada e parada, ela continua cobrando. Gere as cenas em lote (o WanGP tem fila de geração) e baixe tudo antes de desligar.</p>
+<h2>06 · 6. O Claude Code monta o filme</h2>
+<p>cortes, ordem, trilha e legenda</p>
+<p>Junte todas as cenas numa pasta, com o número da cena no nome do arquivo (cena_001.mp4, cena_002.mp4…). Ponha junto a narração e a música, se tiver.</p>
+<p>Abra o Claude Code nessa pasta e cole o prompt. Ele usa o ffmpeg, um programa gratuito de edição por comando, pra cortar, juntar e exportar. Assista, peça os ajustes em português e ele refaz.</p>
+<div class="lbl2">Prompt 5 · a montagem (dentro do Claude Code)</div>
+<div class="code">Nesta pasta estão as cenas do meu filme (cena_001.mp4, cena_002.mp4…), a narração (narracao.mp3) e a música (musica.mp3).</div>
+<p>Monte o filme com o ffmpeg (instala se não tiver):
+1. junta as cenas na ordem do número, com um corte seco entre elas
+2. põe a narração por cima e a música baixinha no fundo
+3. o clima é [tenso e lento / épico / misterioso]: ajusta o ritmo dos cortes pra isso
+4. exporta em 1920x1080 como filme_final.mp4</p>
+<p>No fim, me diz a duração e o que você não conseguiu fazer.</p>
+<h2>07 · 7. Publicar e liberar os anúncios</h2>
+<p>Central de Ajuda do YouTube · regras de 18/11/2026</p>
+<p>Pra entrar no Programa de Parcerias e ganhar com anúncios, o canal precisa de 1.000 inscritos e 4.000 horas de exibição nos últimos 12 meses, ou 1.000 inscritos e 10 milhões de visualizações em Shorts nos últimos 90 dias.</p>
+<p>Conteúdo original: a política de &quot;conteúdo não original&quot; deixa de fora da monetização o que é produzido em massa, genérico ou repetitivo. Vídeo de IA vale, desde que cada um tenha história e trabalho de verdade.</p>
+<p>Avise que usou IA: quando uma cena realista foi gerada ou alterada com IA (uma cena que parece real e não aconteceu), o YouTube pede que você marque isso na hora do envio. O público vê um rótulo de conteúdo alterado ou sintético.</p>
+<div class="lbl2">Prompt 6 e 7 · título, descrição e capa (no Claude)</div>
+<div class="code">Prompt 6: Com base neste roteiro, escreva 10 opções de título pro YouTube (até 60 caracteres, sem clickbait mentiroso) e uma descrição com resumo, capítulos com minuto e uma linha avisando que o filme foi feito com IA.</div>
+<p>Prompt 7: Descreva 3 ideias de capa (thumbnail) pra esse filme: o que aparece, o enquadramento, as cores e até 4 palavras de texto. Depois escreva o prompt de imagem em inglês de cada uma.
+Bônus: o que mais você precisa saber
+Quanto custa, de verdade</p>
+<p>No seu PC, o WanGP não cobra nada (só a energia do computador). Na nuvem, você paga as horas da placa alugada. O Claude Code vem no plano pago do Claude que você já tem, a partir do Pro.</p>
+<p>Comece pequeno</p>
+<p>Antes do filme de 10 minutos, faça um curta de 1 minuto com 10 cenas. Você aprende o processo inteiro sem perder dias, e já tem o primeiro vídeo no canal.</p>
+<p>O que mudou em relação ao carrossel gringo</p>
+<p>O original prometia US$ 10 mil por mês e mostrava a receita de um canal de outra pessoa; isso saiu, porque ninguém garante ganho. O app de vídeo pago por minuto que ele citava ficou de fora; no lugar entrou o aluguel de placa, com o preço oficial do dia.</p>
+<p>Os links
+WanGP
+GitHub
+Claude Code: primeiros passos
+Documentação
+Preços da RunPod
+Site oficial
+ffmpeg
+Site oficial
+Programa de Parcerias do YouTube
+Central de Ajuda do YouTube
+Políticas de monetização
+Central de Ajuda do YouTube
+Como avisar que usou IA
+Central de Ajuda do YouTube
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O segredo de filme com IA é a consistência. Gasta tempo no passo 3: com o elenco e os lugares bem definidos numa foto, o resto do filme fica com cara de filme. E guarda todos os prompts num documento só, porque o próximo vídeo do canal vai reaproveitar quase tudo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k32/guia.pdf">https://guias.avoraai.io/k32/guia.pdf</a></td><td>Caminho padrão /k32/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k32</td><td><a href="https://guias.avoraai.io/k32/obrigado">https://guias.avoraai.io/k32/obrigado</a></td></tr><tr><td>WanGP GitHub</td><td><a href="https://github.com/deepbeepmeep/WanGP">https://github.com/deepbeepmeep/WanGP</a></td></tr><tr><td>Claude Code: primeiros passos Documentação</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Preços da RunPod Site oficial</td><td><a href="https://www.runpod.io/pricing">https://www.runpod.io/pricing</a></td></tr><tr><td>ffmpeg Site oficial</td><td><a href="https://ffmpeg.org">https://ffmpeg.org</a></td></tr><tr><td>Programa de Parcerias do YouTube Central de Ajuda do YouTube</td><td><a href="https://support.google.com/youtube/answer/72851?hl=pt-BR">https://support.google.com/youtube/answer/72851?hl=pt-BR</a></td></tr><tr><td>Políticas de monetização Central de Ajuda do YouTube</td><td><a href="https://support.google.com/youtube/answer/1311392?hl=pt-BR">https://support.google.com/youtube/answer/1311392?hl=pt-BR</a></td></tr><tr><td>Como avisar que usou IA Central de Ajuda do YouTube</td><td><a href="https://support.google.com/youtube/answer/14328491?hl=pt-BR">https://support.google.com/youtube/answer/14328491?hl=pt-BR</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df5MNGuD_dp/">https://www.instagram.com/p/Df5MNGuD_dp/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df5MNGuD_dp//">instagram.com/p/Df5MNGuD_dp/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: canal-youtube-sem-rosto.</footer></div></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j96 · Conecte o Claude ao seu WhatsApp — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Conecte o Claude ao seu WhatsApp</h1><p class="lead">Guia j96 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Conecte o Claude ao seu WhatsApp</p>
+<p>Com uma ferramenta grátis e de código aberto, o WhatsApp Assistant, o Claude Code passa a ler as suas conversas recentes e a responder por você, mas só quando você pede. Ela conecta o seu WhatsApp ao computador do mesmo jeito que o WhatsApp Web: você escaneia um QR uma vez e pronto.</p>
+<p>Antes de tudo, o aviso: essa conexão não é oficial. Ela não usa a API do WhatsApp, e os termos do WhatsApp proíbem acesso por meios automatizados não autorizados e envio em massa ou automático. O número pode ser bloqueado. Por isso, use um número secundário, nunca o número principal do seu negócio.</p>
+<p>Do que você precisa: um Mac ou um computador com Linux (a ferramenta não traz instalação pra Windows), o Claude Code, que pede um plano pago do Claude a partir do Pro, e o celular com o WhatsApp do número que você vai conectar.</p>
+<p>O passo a passo</p>
+<h2>01 · Passo 1 · Instale o Claude Code</h2>
+<p>O Claude que roda no seu computador</p>
+<p>Abra o Terminal (no Mac, aperte Cmd + Espaço e digite &quot;Terminal&quot;), cole a linha abaixo e aperte Enter. Quando terminar, abra um Terminal novo e digite claude. Na primeira vez, ele pede pra você entrar com a sua conta do Claude.</p>
+<div class="lbl2">No Terminal (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+02
+Passo 2 · Cole o link no Claude Code</div>
+<p>Ele instala e te guia, sem você programar</p>
+<p>Com o Claude Code aberto, cole o pedido abaixo. Ele lê o manual da ferramenta, roda os comandos de instalação e te avisa quando for a hora do QR. Quando ele pedir permissão pra rodar um comando, leia e aprove.</p>
+<p>No Mac, a instalação usa o Homebrew. Se você não tiver, o Claude Code te mostra como instalar.</p>
+<div class="lbl2">Pedido pro Claude Code</div>
+<div class="code">Instala isso e me guia passo a passo: github.com/diegomarvid/whatsapp-assistant</div>
+<p>Leia o README antes. Quando for escanear o QR, me avisa e espera eu confirmar. Use a janela de histórico padrão de 7 dias.</p>
+<h2>03 · Passo 3 · Ou instale na mão</h2>
+<p>Os comandos oficiais do README</p>
+<p>Se preferir rodar você mesmo, são estes. O wa setup deixa a ferramenta rodando em segundo plano no computador e abre o QR. Ele pergunta quantos dias de histórico guardar: fique com o padrão, 7.</p>
+<p>No Linux, a ferramenta precisa do Node.js 22 ou mais novo.</p>
+<div class="lbl2">Instalação</div>
+<div class="code"># Mac (Homebrew)
+brew tap diegomarvid/tap
+brew install whatsapp-assistant
+wa setup</div>
+<p># Linux (Node 22 ou mais novo)
+npm install -g @diegomarvid/whatsapp-assistant
+wa setup</p>
+<h2>04 · Passo 4 · Escaneie o QR uma vez só</h2>
+<p>Igual ao WhatsApp Web</p>
+<p>No celular, abra o WhatsApp do número que você vai conectar. No iPhone, vá em Configurações → Dispositivos conectados. No Android, toque nos três pontinhos e em Dispositivos conectados. Toque em Conectar um aparelho e aponte a câmera pro QR que apareceu no computador.</p>
+<p>Pronto: depois disso, a conexão volta sozinha quando o computador reinicia, sem outro QR. Pra conferir se está tudo certo, rode os comandos abaixo. Se o QR sumiu antes de você escanear, o wa qr mostra de novo.</p>
+<div class="lbl2">Conferir a conexão</div>
+<div class="code">wa status
+wa doctor
+wa qr
+05
+Passo 5 · Peça o que precisar</div>
+<p>Em português, no Claude Code</p>
+<p>Agora é só conversar com o Claude Code. Ele usa os comandos da ferramenta pra ler as conversas dos últimos 7 dias e só manda mensagem quando você pede. Troque o que está entre [colchetes] pelo seu caso.</p>
+<p>Lembre que o Claude lê o que você pedir: o histórico fica no seu computador, mas as mensagens que ele lê vão pra conversa com o Claude. Não peça pra ele abrir conversa que você não quer compartilhar.</p>
+<div class="lbl2">Pedidos prontos</div>
+<div class="code">Quem me escreveu hoje no WhatsApp e o que falta eu responder?</div>
+<p>Resume o que falaram no grupo [NOME DO GRUPO] hoje.</p>
+<p>O que a [NOME] me pediu essa semana? Lista com a data de cada pedido.</p>
+<p>Escreve uma resposta pra [NOME] dizendo que [O QUE VOCÊ QUER DIZER]. Me mostra antes de mandar.</p>
+<p>Responde pra [NOME] que amanhã às 10 fica bom pra mim.</p>
+<h2>06 · Passo 6 · Os comandos, se quiser usar direto</h2>
+<p>O que o Claude Code roda por baixo</p>
+<p>Você não precisa decorar nada disso: o Claude Code escolhe sozinho. Mas, se quiser, dá pra usar no Terminal. Troque [nome] pelo nome do contato.</p>
+<div class="lbl2">Comandos do dia a dia</div>
+<div class="code"># Acha o contato
+wa find &quot;[nome]&quot;</div>
+<p># A última mensagem que ele mandou
+wa latest-incoming [nome] --ids</p>
+<p># As últimas 20 mensagens
+wa history [nome] 20 --ids</p>
+<p># Manda uma mensagem
+wa send [nome] &quot;mensagem&quot;</p>
+<p># Responde citando a última
+wa reply [nome] latest-incoming &quot;Entendido&quot;
+Bônus: os cuidados pra não perder o número
+Use um número secundário</p>
+<p>A conexão não é oficial e o WhatsApp pode bloquear o número. Teste com um chip que você pode perder, nunca com o número principal do seu negócio.</p>
+<p>Nada de mensagem em massa</p>
+<p>Os termos do WhatsApp proíbem envio em massa e automático. Use pra ler e responder as suas conversas, uma de cada vez.</p>
+<p>Peça pra ver antes de mandar</p>
+<p>A ferramenta nunca manda nada sozinha, mas o Claude manda quando você pede. Peça o texto antes e confira o contato.</p>
+<p>Como desconectar</p>
+<p>No WhatsApp do celular, em Dispositivos conectados, toque no aparelho e em Desconectar. No computador, wa daemon uninstall remove o serviço.</p>
+<p>Precisa de algo pra empresa?</p>
+<p>Pra atender cliente com robô, o caminho oficial é a API do WhatsApp Business, da Meta. Essa ferramenta é pro seu uso pessoal.</p>
+<p>Links
+WhatsApp Assistant (o repositório)
+GitHub
+Instalar o Claude Code
+Documentação do Claude Code
+Planos do Claude
+Anthropic
+Termos de serviço do WhatsApp
+WhatsApp
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece só lendo: peça todo dia de manhã &quot;quem me escreveu e o que falta responder&quot;. Quando pegar confiança, passe a pedir as respostas, sempre pedindo pra ver o texto antes de mandar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j96/guia.pdf">https://guias.avoraai.io/j96/guia.pdf</a></td><td>Caminho padrão /j96/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j96</td><td><a href="https://guias.avoraai.io/j96/obrigado">https://guias.avoraai.io/j96/obrigado</a></td></tr><tr><td>WhatsApp Assistant (o repositório) GitHub</td><td><a href="https://github.com/diegomarvid/whatsapp-assistant">https://github.com/diegomarvid/whatsapp-assistant</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Planos do Claude Anthropic</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Termos de serviço do WhatsApp WhatsApp</td><td><a href="https://www.whatsapp.com/legal/terms-of-service">https://www.whatsapp.com/legal/terms-of-service</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df2iab6DZ61/">https://www.instagram.com/p/Df2iab6DZ61/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df2iab6DZ61//">instagram.com/p/Df2iab6DZ61/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: claude-whatsapp.</footer></div></body></html>

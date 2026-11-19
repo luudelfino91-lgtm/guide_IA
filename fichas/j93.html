@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j93 · Como personalizar o visual e o jeito do seu Claude Code com Mods — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Como personalizar o visual e o jeito do seu Claude Code com Mods</h1><p class="lead">Guia j93 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como personalizar o visual e o jeito do seu Claude Code com Mods</p>
+<p>Um Mod é um tipo de plugin que muda como o Claude Code aparece e se comporta. Ele pode desenhar coisas na tela (um painel do lado da conversa, uma faixa acima de onde você digita, botões), trocar partes que o Claude Code já desenha (como a frase que aparece enquanto ele pensa) e até entrar no meio do trabalho, por exemplo segurando um comando perigoso até você confirmar. Tudo conferido na documentação oficial em 17 de novembro de 2026.</p>
+<p>Funciona no Claude Code, a versão do Claude que trabalha com arquivos no seu computador (pede plano pago do Claude): no Terminal, na aba Code do app Claude Desktop e na extensão do VS Code. No Terminal, precisa da versão 2.1.287 ou mais nova (confira com claude --version). No app Desktop, os Mods funcionam desde a versão 2.1.286: numa sessão da aba Code, digite /status e veja a linha Claude Code.</p>
+<p>Tem dois caminhos: pegar um Mod pronto numa biblioteca ou pedir pro Claude criar o seu. Os dois estão aqui.</p>
+<p>Passo a passo</p>
+<h2>01 · Entre no site dos Mods</h2>
+<p>Claude Code Mods &amp; Plugins Library</p>
+<p>É uma biblioteca do site Feedough que junta mais de 7 mil Mods num lugar só (7.350 em 17/11/2026). Cada card diz o que o Mod faz, onde ele aparece, o que ele pode acessar e como instalar. Dá pra filtrar por categoria e ordenar pelas estrelas no GitHub. O site está em inglês, mas é bem visual.</p>
+<p>O link está em Links no fim deste guia.</p>
+<h2>02 · Ache um Mod do seu gosto</h2>
+<p>Busque ou explore as categorias</p>
+<p>Digite na busca o que você quer (por exemplo pet, usage, git) ou clique numa categoria. As mais legais pra começar: Fun &amp; pets (bichinhos e diversão), Side panes &amp; tools (painéis do lado da conversa), Usage &amp; cost meters (medidores de quanto você está gastando do seu limite), Status lines &amp; HUDs (informações na linha de baixo) e Notifications &amp; sounds (avisos e sons).</p>
+<p>Clique no Mod pra abrir o card completo. Leia três coisas antes de instalar: Where you see it (onde ele aparece), Know before you install (o que precisa e o que custa) e What it can access (se ele lê, grava ou usa a internet).</p>
+<p>Exemplo: o toons (achimala/claude-toons) desenha desenhinhos animados do Clawd, o mascote do Claude Code, enquanto o Claude trabalha. Ele avisa que gasta de 1% a 3% a mais do seu uso no padrão, e nada se você deixar só as cenas prontas.</p>
+<h2>03 · Instale o seu Mod</h2>
+<p>Copiar, rodar e recarregar</p>
+<p>1. Na página do Mod, clique em Copy pra copiar o comando de instalação. 2. Cole numa sessão do Claude Code e dê Enter. 3. Digite /reload-plugins pra ele carregar na hora.</p>
+<p>Os comandos seguem este formato (troque pelo nome do Mod e da loja, que vêm no card). Também dá pra instalar pelo Terminal, fora do Claude Code: nesse caso, rode /reload-plugins na sessão que já estiver aberta.</p>
+<div class="lbl2">Formato do comando (no Claude Code)</div>
+<div class="code">/plugin install nome-do-mod@nome-da-loja
+/reload-plugins
+04
+Confira se carregou</div>
+<p>E como desligar</p>
+<p>Digite /plugin no Claude Code. Uma linha embaixo das abas mostra quantos Mods estão ativos e o nome de cada um. Na aba Installed, você desliga ou desinstala qualquer Mod.</p>
+<p>Alguns Mods do site não têm o comando pronto e mostram Install steps: aí é seguir os passos do próprio projeto. O toons, por exemplo, é baixado com git clone e aberto com claude --plugin-dir e o caminho da pasta.</p>
+<h2>05 · Ou peça pro Claude criar o seu</h2>
+<p>No app Claude Desktop, aba Code (ou no Terminal)</p>
+<p>Abra uma sessão do Claude Code e descreva o Mod com as suas palavras. O Claude tem uma skill própria pra isso, a plugin-authoring: ele lê o que o Mod pode mudar, escreve os arquivos e testa. Se quiser chamar a skill na mão, digite /plugin-authoring.</p>
+<p>Quando ele salvar o primeiro arquivo, o Claude Code pergunta se pode ligar o recarregamento automático nesta sessão. Escolha ligar: o Mod carrega no fim da resposta e, a cada ajuste que você pedir, ele recarrega sozinho. Não gostou da cor, da animação ou do jeito? É só pedir a mudança.</p>
+<div class="lbl2">Prompt pronto (troque os gatinhos pelo que você quiser)</div>
+<div class="code">Quero que você crie um Mod do Claude Code que deixe a tela do meu Claude Code fofa e divertida, com gatinhos animados.</div>
+<p>Objetivo:
+Deixar o Claude Code leve e divertido, sem atrapalhar o uso.</p>
+<h2>06 · Guarde o Mod que o Claude criou</h2>
+<p>Pra usar em outras sessões</p>
+<p>O Mod criado pelo Claude só carrega na sessão em que nasceu, e a pasta dele é apagada com o tempo. Ele fica em ~/.claude/dev-mods/ seguido do código da sessão. Peça ao Claude: &quot;copia esse Mod pra pasta ~/mods&quot;. Depois, pra abrir o Claude Code com ele, rode no Terminal:</p>
+<div class="lbl2">No Terminal (troque gatinhos pelo nome da pasta do seu Mod)</div>
+<div class="code">claude --plugin-dir ~/mods/gatinhos
+Bônus: segurança e Mods de exemplo da Anthropic
+Um Mod roda com as suas permissões</div>
+<p>Ele pode ler e gravar arquivos, abrir programas, usar a internet e gastar do seu plano. Instale só de quem você confia e leia o &quot;What it can access&quot; do card.</p>
+<p>Confira antes de instalar</p>
+<p>Com a pasta do Mod baixada, claude plugin validate ./pasta-do-mod lista o que ele faz sem rodar nada.</p>
+<p>Deu problema? Desligue</p>
+<p>Desligue o Mod na aba Installed do /plugin, ou abra o Claude Code com claude --safe-mode pra uma sessão sem nenhum Mod seu.</p>
+<p>3 Mods de exemplo da própria Anthropic</p>
+<p>token-weather (uma &quot;previsão do tempo&quot; de quanto da memória da conversa já foi usado), blast-radius (segura um comando perigoso e mostra o que ele apagaria, com botões pra seguir ou cancelar) e replay-theater (o comando /replay mostra passo a passo o que o Claude mudou nos arquivos). O link está abaixo.</p>
+<p>Links
+Claude Code Mods &amp; Plugins Library
+O site dos Mods (Feedough)
+O que é um Mod
+Documentação oficial
+Criar um Mod
+Documentação oficial
+Mods de exemplo da Anthropic
+GitHub
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelo que te ajuda no dia a dia, não só pelo bonitinho: um medidor de quanto do seu limite já foi usado ou um aviso antes de comando perigoso valem mais que um bichinho. E quando pedir pro Claude criar o seu, peça uma coisa de cada vez: primeiro o básico funcionando, depois as cores e as animações.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j93/guia.pdf">https://guias.avoraai.io/j93/guia.pdf</a></td><td>Caminho padrão /j93/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j93</td><td><a href="https://guias.avoraai.io/j93/obrigado">https://guias.avoraai.io/j93/obrigado</a></td></tr><tr><td>Claude Code Mods &amp; Plugins Library O site dos Mods (Feedough)</td><td><a href="https://www.feedough.com/claude-code-mods/">https://www.feedough.com/claude-code-mods/</a></td></tr><tr><td>O que é um Mod Documentação oficial</td><td><a href="https://code.claude.com/docs/en/plugins/mods/overview">https://code.claude.com/docs/en/plugins/mods/overview</a></td></tr><tr><td>Criar um Mod Documentação oficial</td><td><a href="https://code.claude.com/docs/en/plugins/mods/create">https://code.claude.com/docs/en/plugins/mods/create</a></td></tr><tr><td>Mods de exemplo da Anthropic GitHub</td><td><a href="https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods">https://github.com/anthropics/claude-code-playground/tree/main/claude-code/mods</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df2RIcwjemp/">https://www.instagram.com/p/Df2RIcwjemp/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df2RIcwjemp//">instagram.com/p/Df2RIcwjemp/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: mods-claude-code.</footer></div></body></html>

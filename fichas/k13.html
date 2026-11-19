@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k13 · O prompt completo + o passo a passo pra o Claude editar seus vídeos — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O prompt completo + o passo a passo pra o Claude editar seus vídeos</h1><p class="lead">Guia k13 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O prompt completo + o passo a passo pra o Claude editar seus vídeos</p>
+<p>A ideia do carrossel: em vez de abrir um programa de edição, você fala com o Claude como falaria com um editor de vídeo, e ele mexe no arquivo de verdade, no seu computador. Corta os silêncios, aplica o filtro de cor, escreve textos na tela, cria animações e põe efeitos sonoros.</p>
+<p>São três peças: o Claude Code (o Claude que trabalha nas pastas do seu computador), o FFmpeg (um programa gratuito que corta, junta e muda a cor do vídeo) e o Remotion (uma ferramenta gratuita que cria legendas, textos e animações; o Claude escreve tudo por você).</p>
+<p>O segredo é o prompt de editor (passo 5): você cola uma vez, o Claude anota o seu jeito de editar num arquivo da pasta e, a partir daí, cada vídeo novo é só passar o arquivo e pedir.</p>
+<p>Passo a passo</p>
+<h2>01 · Passo 1 · O que você precisa</h2>
+<p>Antes de instalar qualquer coisa</p>
+<p>Plano do Claude: o Claude Code precisa do plano Pro ou maior (Pro, Max, Ultra, Team ou Enterprise) ou de uma conta do Console. O plano grátis não inclui o Claude Code.</p>
+<p>Computador: Mac, Windows ou Linux, com pelo menos 4 GB de memória.</p>
+<p>Node.js: baixa a versão LTS em nodejs.org e instala como qualquer programa. O Remotion precisa dele.</p>
+<p>FFmpeg e Remotion: são grátis. O Remotion é grátis pra pessoa física, pra empresa com até 3 funcionários e pra organização sem fins lucrativos; empresa maior precisa da licença paga.</p>
+<h2>02 · Passo 2 · Instalar o Claude Code</h2>
+<p>Um comando no Terminal</p>
+<p>No Mac, abre o app Terminal. No Windows, abre o PowerShell. Cola o comando do seu sistema e aperta Enter. Quando terminar, fecha e abre o Terminal de novo.</p>
+<p>Depois digita claude e aperta Enter: o navegador abre pra você entrar na sua conta do Claude. Pra conferir se instalou, claude --version mostra o número da versão.</p>
+<p>Prefere sem Terminal? O app do Claude para computador também roda o Claude Code, com uma pasta escolhida por você (é a tela que aparece no carrossel).</p>
+<div class="lbl2">Comando · instalar o Claude Code</div>
+<div class="code"># Mac ou Linux (Terminal)
+curl -fsSL https://claude.ai/install.sh | bash</div>
+<p># Windows (PowerShell)
+irm https://claude.ai/install.ps1 | iex</p>
+<h2>03 · Passo 3 · Instalar o FFmpeg</h2>
+<p>O programa que corta e muda a cor do vídeo</p>
+<p>No Mac, o jeito mais fácil é pelo Homebrew (brew.sh). No Windows, pelo winget, que já vem no Windows 10 e 11. Pra conferir, ffmpeg -version mostra a versão.</p>
+<p>Se travar, abre o Claude Code e pede: &quot;instala o FFmpeg neste computador pra mim e confere se funcionou&quot;. Ele te guia.</p>
+<div class="lbl2">Comando · instalar o FFmpeg</div>
+<div class="code"># Mac (com Homebrew)
+brew install ffmpeg</div>
+<p># Windows (PowerShell)
+winget install --id Gyan.FFmpeg</p>
+<h2>04 · Passo 4 · Criar a pasta dos vídeos</h2>
+<p>Com o Remotion e as habilidades oficiais dele</p>
+<p>Esses comandos criam uma pasta chamada meus-videos, colocam nela as habilidades oficiais do Remotion (instruções que ensinam o Claude a fazer vídeo do jeito certo) e abrem o Claude dentro dela.</p>
+<p>Dentro da meus-videos, cria duas pastas: Meu visual (com o seu filtro de cor, o arquivo .cube do LUT) e Minha marca (com o seu logo e o arquivo da sua fonte). São as pastas que o prompt do passo 5 cita.</p>
+<div class="lbl2">Comandos · criar o projeto e abrir o Claude</div>
+<div class="code">npx create-video --yes --blank meus-videos
+cd meus-videos
+npx remotion skills add
+claude
+05
+Passo 5 · O prompt de editor (cola uma vez só)</div>
+<p>O prompt do passo 2 do carrossel, completo</p>
+<p>Cola no Claude, dentro da pasta meus-videos. Troca o que está entre colchetes pelo seu jeito. O Claude anota tudo no arquivo CLAUDE.md da pasta, que ele lê sozinho toda vez que você abre o Claude ali.</p>
+<p>O Claude não cria som: os efeitos sonoros saem dos arquivos que você põe em public/sons (baixa efeitos livres de direitos autorais, tipo whoosh, pop e clique).</p>
+<div class="lbl2">Prompt de editor · cola uma vez</div>
+<div class="code">A partir de agora, você é o meu editor de vídeo.</div>
+<p>Aprende o meu jeito de editar:</p>
+<p>RITMO
+- Corta todos os silêncios longos (maiores que [0,5] segundo)
+- Cortes rápidos, sem pausas mortas
+- Nunca corta no meio de uma palavra e deixa uma pequena folga antes e depois de cada fala</p>
+<p>VISUAL
+- Aplica o LUT da minha pasta &quot;Meu visual&quot;
+- Visual de cinema, contraste alto</p>
+<p>TEXTOS NA TELA
+- Legendas grandes, de 2 a 4 palavras por vez, com as palavras-chave em destaque na cor [amarelo]
+- Usa a fonte e o logo da minha pasta &quot;Minha marca&quot;
+- Cores da marca: [ex.: azul #1d8fd0 e branco]</p>
+<p>ANIMAÇÕES E SOM
+- Zoom suave nos momentos-chave
+- Textos entram com animação suave, nada piscando
+- Efeitos sonoros baixinhos da pasta public/sons, sem atrapalhar a minha voz</p>
+<p>ENTREGA
+- Vídeo vertical 1080x1920, 30 quadros por segundo, em MP4
+- Nunca mexe no vídeo original: o editado sai como arquivo novo
+- Antes de gerar o vídeo final, me mostra o texto da legenda pra eu corrigir</p>
+<p>Anota tudo isso no CLAUDE.md desta pasta pra usar em todos os próximos vídeos.
+Depois me confirma o que você anotou.</p>
+<h2>06 · Passo 6 · Cada vídeo novo: passa o vídeo e pede</h2>
+<p>O pedido do dia a dia</p>
+<p>Coloca o vídeo bruto dentro da pasta meus-videos (ou passa o caminho dele) e manda o pedido. O Claude mostra o que vai fazer e pede sua permissão antes de rodar os comandos: é só aprovar.</p>
+<p>A transcrição da legenda erra nome próprio e palavra técnica: confere o texto quando ele mostrar.</p>
+<div class="lbl2">Pedido · editar um vídeo novo</div>
+<div class="code">Edita o vídeo [bruto.mp4] no meu estilo, do jeito que está no CLAUDE.md.
+O gancho do vídeo é: [frase do começo].
+Quando eu falar de [assunto], mostra na tela: [texto curto].
+Salva como &quot;[nome]-editado.mp4&quot; e me diz quanto tempo o vídeo tinha e quanto ficou.
+07
+Passo 7 · Ajustes por partes (se quiser mais controle)</div>
+<p>Um pedido de cada vez</p>
+<p>Se preferir ir por partes, ou se alguma coisa saiu errada, pede só aquele pedaço. Assim você sabe em qual passo foi e ajusta só aquilo.</p>
+<div class="lbl2">Pedidos · por partes</div>
+<div class="code">1. Só os cortes: corta os silêncios do [bruto.mp4] e aplica o LUT. Ainda sem legenda.
+2. Só a legenda: transcreve a fala do vídeo editado e me mostra o texto antes de pôr na tela.
+3. Só os textos: cria um título animado nos 3 primeiros segundos com: [o gancho].
+4. Só o som: põe um &quot;whoosh&quot; quando o título entra e um &quot;pop&quot; em cada texto na tela.
+5. Exporta o final com tudo e confere se o áudio está sincronizado com a imagem.
+Pra sair do jeito que você quer
+Ajusta o seu estilo com o tempo</div>
+<p>Gostou de uma mudança? Pede: &quot;anota no CLAUDE.md que eu prefiro assim&quot;. Nos próximos vídeos, ele já começa sabendo.</p>
+<p>Pra ver a prévia</p>
+<p>Pede pro Claude rodar npm run dev: a prévia do vídeo abre no navegador, e você pede os ajustes antes de gerar o arquivo final.</p>
+<p>Assista antes de postar</p>
+<p>O Claude confere duração e sincronia, mas quem decide se ficou bom é você. Assiste o vídeo inteiro antes de publicar.</p>
+<p>Links oficiais
+Instalar o Claude Code
+Documentação do Claude Code
+Fazer vídeo com o Claude Code no Remotion
+Documentação do Remotion
+Habilidades oficiais do Remotion
+GitHub
+Licença do Remotion (quem usa grátis)
+remotion.dev
+Baixar o FFmpeg
+ffmpeg.org
+Baixar o Node.js
+nodejs.org
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não começa pelo vídeo mais importante. Testa o prompt de editor num vídeo curto, de 30 segundos, e ajusta até ficar com a sua cara. Depois que o seu estilo estiver anotado no CLAUDE.md, cada vídeo novo é um pedido só.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k13/guia.pdf">https://guias.avoraai.io/k13/guia.pdf</a></td><td>Caminho padrão /k13/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k13</td><td><a href="https://guias.avoraai.io/k13/obrigado">https://guias.avoraai.io/k13/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Fazer vídeo com o Claude Code no Remotion Documentação do Remotion</td><td><a href="https://www.remotion.dev/docs/ai/claude-code">https://www.remotion.dev/docs/ai/claude-code</a></td></tr><tr><td>Habilidades oficiais do Remotion GitHub</td><td><a href="https://github.com/remotion-dev/skills">https://github.com/remotion-dev/skills</a></td></tr><tr><td>Licença do Remotion (quem usa grátis) remotion.dev</td><td><a href="https://www.remotion.dev/docs/license">https://www.remotion.dev/docs/license</a></td></tr><tr><td>Baixar o FFmpeg ffmpeg.org</td><td><a href="https://ffmpeg.org/download.html">https://ffmpeg.org/download.html</a></td></tr><tr><td>Baixar o Node.js nodejs.org</td><td><a href="https://nodejs.org/">https://nodejs.org/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df3NHbvjMrC/">https://www.instagram.com/p/Df3NHbvjMrC/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df3NHbvjMrC//">instagram.com/p/Df3NHbvjMrC/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: claude-edita-videos.</footer></div></body></html>

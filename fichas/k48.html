@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k48 · Os 30 melhores plugins do Claude (e a regra pra não lotar) — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 30 melhores plugins do Claude (e a regra pra não lotar)</h1><p class="lead">Guia k48 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 30 melhores plugins do Claude (e a regra pra não lotar)</p>
+<p>Plugin e skill são pacotes de instruções e ferramentas que você adiciona ao Claude Code. Eles ensinam o Claude a fazer um tipo de trabalho do jeito certo: revisar código, pesquisar, criar slides, editar vídeo.</p>
+<p>A regra do carrossel vem da documentação oficial: cada skill instalada entra no contexto do Claude em toda mensagem, mesmo quando ele não usa. Com muitas, o Claude Code corta descrições pra caber, e o Claude passa a errar qual usar. Por isso: escolha a linha da sua semana e instale um. Quando dominar, troque.</p>
+<p>Os 30 são projetos de código aberto de terceiros, não da Anthropic (menos a linha das Skills da Anthropic). As estrelas são do GitHub, conferidas em 19/11/2026. Antes de instalar, leia o que o plugin faz: ele pode rodar comandos no seu computador.</p>
+<p>Onde está escrito /plugin, digite dentro de uma sessão do Claude Code. Onde está claude plugin, npx ou outro comando, rode no terminal. Os comandos estão como cada projeto publica no próprio README.</p>
+<p>A faxina e as 5 linhas</p>
+<h2>01 · Passo 0: a faxina</h2>
+<p>Veja o que já está instalado e desligue o que não usa</p>
+<p>Antes de instalar qualquer coisa, abra o painel de plugins e vá na aba Installed. Os plugins que você não usou nos últimos tempos aparecem em Not used recently. Selecione e aperte espaço pra desligar.</p>
+<p>O /context mostra o que está ocupando o contexto, o /skill-doctor mostra quanto cada skill custa e quantas vezes foi usada, e o /doctor aponta skills, plugins e MCPs parados.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/plugin
+/context
+/skill-doctor
+/doctor</div>
+<p>Pelo terminal também dá: claude plugin list lista tudo, claude plugin disable &lt;nome&gt;@&lt;marketplace&gt; desliga (e enable liga de novo) e claude plugin uninstall &lt;nome&gt;@&lt;marketplace&gt; remove. Depois de mexer, rode /reload-plugins na sessão.</p>
+<h2>02 · Linha 01: programar como dev sênior</h2>
+<p>Pra quem está construindo um app, site ou automação</p>
+<p>Matt Pocock Skills (github.com/mattpocock/skills, 327 mil estrelas): as skills que ele usa no dia a dia de dev. Está no marketplace oficial.</p>
+<p>Superpowers (github.com/obra/superpowers, 321 mil): skills + um método de programar que planeja, testa e revisa. Também no marketplace oficial.</p>
+<p>ECC (github.com/affaan-m/ECC, 306 mil): turbina o Claude Code com skills, memória e segurança.</p>
+<p>Karpathy Skills (github.com/multica-ai/andrej-karpathy-skills, 234 mil): um CLAUDE.md contra os erros comuns da IA ao programar, baseado nas observações do Andrej Karpathy.</p>
+<p>Ponytail (github.com/DietrichGebert/ponytail, 194 mil): faz o Claude pensar como o dev mais preguiçoso da sala. Menos código, menos coisa pra quebrar.</p>
+<p>Agent Skills (github.com/addyosmani/agent-skills, 118 mil): skills de engenharia nível produção, do Addy Osmani.</p>
+<div class="lbl2">Comandos (escolha um)</div>
+<div class="code"># Matt Pocock Skills (terminal)
+claude plugin install mattpocock-skills@claude-plugins-official</div>
+<p># Superpowers (no Claude Code)
+/plugin install superpowers@claude-plugins-official</p>
+<p># ECC (no Claude Code)
+/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin install ecc@ecc</p>
+<p># Karpathy Skills (no Claude Code)
+/plugin marketplace add multica-ai/andrej-karpathy-skills
+/plugin install andrej-karpathy-skills@karpathy-skills</p>
+<p># Ponytail (no Claude Code)
+/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail</p>
+<p># Agent Skills (no Claude Code)
+/plugin marketplace add addyosmani/agent-skills
+/plugin install agent-skills@addy-agent-skills</p>
+<h2>03 · Linha 02: pesquisar e entender</h2>
+<p>Pra estudar um assunto, um código ou o mercado</p>
+<p>REA (github.com/morluto/rea, 468 mil): mostra como um app funciona por dentro, do comportamento até o programa instalado.</p>
+<p>Graphify (github.com/Graphify-Labs/graphify, 150 mil): transforma código, documentos e PDFs num mapa que você consulta com perguntas.</p>
+<p>Agent Reach (github.com/Panniantong/Agent-Reach, 113 mil): deixa o Claude ler e pesquisar no X, Reddit, YouTube, GitHub e outras redes. O README é em chinês, mas a instalação é um pedido pro próprio Claude.</p>
+<p>Understand Anything (github.com/Egonex-AI/Understand-Anything, 93 mil): transforma um código num mapa interativo que você explora e pergunta.</p>
+<p>Career Ops (github.com/career-ops-hq/career-ops, 83 mil): busca vagas, dá nota de 1 a 5 pra cada uma comparando com o seu currículo e ajuda a montar a candidatura. Quem aperta enviar é você.</p>
+<p>Last 30 Days (github.com/mvanhorn/last30days-skill, 70 mil): pesquisa um tema no Reddit, X, YouTube, HN e na web e entrega um resumo com as fontes.</p>
+<div class="lbl2">Comandos (escolha um)</div>
+<div class="code"># REA (terminal, precisa do Node.js)
+npx rea-agents setup</div>
+<p># Graphify (terminal, precisa do Python 3.11+ e do uv)
+uv tool install graphifyy
+graphify install
+# depois, no Claude Code: /graphify .</p>
+<p># Agent Reach (mande esta frase pro Claude Code)
+Instala o Agent Reach pra mim: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md</p>
+<p># Understand Anything (no Claude Code)
+/plugin marketplace add Egonex-AI/Understand-Anything
+/plugin install understand-anything@understand-anything</p>
+<p># Career Ops (no Claude Code)
+/plugin marketplace add career-ops-hq/career-ops
+/plugin install career-ops@career-ops</p>
+<p># Last 30 Days (no Claude Code)
+/plugin marketplace add mvanhorn/last30days-skill
+/plugin install last30days@last30days-skill</p>
+<h2>04 · Linha 03: projetos grandes, menos tokens</h2>
+<p>Pra quando o projeto cresce e o limite do plano aperta</p>
+<p>gstack (github.com/garrytan/gstack, 142 mil): o setup do Garry Tan, com 23 ferramentas que fazem papel de CEO, designer, gerente, QA e mais. Precisa do Git e do Bun.</p>
+<p>Caveman (github.com/JuliusBrussee/caveman, 121 mil): respostas curtas e saídas menores. O lema é pra que muito token se pouco token resolve.</p>
+<p>Claude-Mem (github.com/thedotmack/claude-mem, 118 mil): guarda o que aconteceu numa sessão e devolve o que importa na próxima.</p>
+<p>Headroom (github.com/headroomlabs-ai/headroom, 80 mil): comprime logs, arquivos e saídas de ferramentas antes de chegarem na IA.</p>
+<p>BMAD Method (github.com/bmad-code-org/BMAD-METHOD, 55 mil): um método ágil de desenvolvimento com IA, com papéis e etapas.</p>
+<p>GSD Core (github.com/open-gsd/gsd-core, 11 mil): trabalha em fases (discutir, planejar, executar, conferir, entregar), cada uma com contexto limpo. É a casa nova do GSD, cujo repositório antigo foi arquivado.</p>
+<div class="lbl2">Comandos (escolha um)</div>
+<div class="code"># gstack (mande esta frase pro Claude Code, como o README pede)
+Install gstack: run git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack &amp;&amp; cd ~/.claude/skills/gstack &amp;&amp; ./setup</div>
+<p># Caveman (no Claude Code)
+/plugin marketplace add JuliusBrussee/caveman
+/plugin install caveman@caveman</p>
+<p># Claude-Mem (no Claude Code)
+/plugin marketplace add thedotmack/claude-mem
+/plugin install claude-mem@thedotmack</p>
+<p># Headroom (terminal, precisa do uv)
+uv tool install --python 3.13 &quot;headroom-ai[all]&quot;
+headroom wrap claude</p>
+<p># BMAD Method (terminal, dentro da pasta do projeto)
+npx bmad-method install</p>
+<p># GSD Core (terminal)
+npx @opengsd/gsd-core@latest</p>
+<h2>05 · Linha 04: design e visual</h2>
+<p>Pra sites, telas, diagramas e apresentações com cara profissional</p>
+<p>UI UX Pro Max (github.com/nextlevelbuilder/ui-ux-pro-max-skill, 151 mil): inteligência de design pra montar telas profissionais.</p>
+<p>Taste (github.com/Leonxlnx/taste-skill, 118 mil): direção de arte, imagens de referência e uma conferência no navegador, em vez de páginas com cara genérica de IA.</p>
+<p>Impeccable (github.com/pbakaus/impeccable, 112 mil): um vocabulário de design pra pedir ajustes (polish, bolder) e revisões (critique, audit).</p>
+<p>Archify (github.com/tt-a1i/archify, 97 mil): transforma uma ideia, um plano ou um código num diagrama interativo.</p>
+<p>PPT Master (github.com/hugohe3/ppt-master, 78 mil): transforma documentos ou um tema em PowerPoint de verdade, editável, com gráficos e animações. Precisa do Python.</p>
+<div class="lbl2">Comandos (escolha um)</div>
+<div class="code"># UI UX Pro Max (no Claude Code)
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill</div>
+<p># Taste (no Claude Code)
+/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill</p>
+<p># Impeccable (terminal)
+npx impeccable install</p>
+<p># Archify (mande esta frase pro Claude Code)
+Install Archify for me by reading https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt</p>
+<p># PPT Master (no Claude Code; depois rode pip install -r requirements.txt na pasta instalada)
+/plugin marketplace add hugohe3/ppt-master
+/plugin install ppt-master@ppt-master</p>
+<h2>06 · Linha 05: texto e vídeo</h2>
+<p>Pra documentos, conteúdo, marketing e vídeo</p>
+<p>Skills da Anthropic (github.com/anthropics/skills, 197 mil): as skills oficiais, incluindo as que criam e editam Word, PDF, PowerPoint e Excel.</p>
+<p>HyperFrames (github.com/heygen-com/hyperframes, 86 mil): você descreve o vídeo e recebe um projeto que dá pra editar quadro a quadro. Está no marketplace oficial.</p>
+<p>OpenMontage (github.com/OpenMontageInc/OpenMontage, 81 mil): produção de vídeo com agentes, de código aberto. Precisa do Python, do FFmpeg e do Node.js.</p>
+<p>Humanizer (github.com/blader/humanizer, 70 mil): tira do texto as marcas de escrita de IA.</p>
+<p>Diagram Design (github.com/cathrynlavery/diagram-design, 68 mil): diagramas com visual de revista, num arquivo só.</p>
+<p>I Have ADHD (github.com/ayghri/i-have-adhd, 61 mil): faz o Claude ir direto à resposta, sem enrolação.</p>
+<p>Marketing Skills (github.com/coreyhaines31/marketingskills, 61 mil): conversão, copy, SEO e crescimento.</p>
+<div class="lbl2">Comandos (escolha um)</div>
+<div class="code"># Skills da Anthropic: Word, PDF, PowerPoint e Excel (no Claude Code)
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills</div>
+<p># HyperFrames (terminal)
+claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</p>
+<p># OpenMontage (terminal)
+git clone https://github.com/OpenMontageInc/OpenMontage.git
+cd OpenMontage
+make setup</p>
+<p># Humanizer (no Claude Code)
+/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer</p>
+<p># Diagram Design (no Claude Code)
+/plugin marketplace add cathrynlavery/diagram-design
+/plugin install diagram-design@diagram-design</p>
+<p># I Have ADHD (terminal)
+claude plugin marketplace add ayghri/i-have-adhd
+claude plugin install i-have-adhd@i-have-adhd</p>
+<p># Marketing Skills (no Claude Code)
+/plugin marketplace add coreyhaines31/marketingskills
+/plugin install marketing-skills@marketingskills
+Bônus: pra não lotar de novo
+Um por semana</p>
+<p>Instale um, use de verdade por uns dias e só então decida se fica. Se não usou, desligue na aba Installed do /plugin.</p>
+<p>Desligar não é perder</p>
+<p>Desligado, o plugin continua instalado e volta com claude plugin enable. Só sai do contexto do Claude.</p>
+<p>Leia antes de instalar</p>
+<p>Plugin pode rodar comandos e conectar ferramentas no seu computador. O painel do /plugin mostra o que ele traz antes de você confirmar.</p>
+<p>Instalou, reinicie</p>
+<p>Depois de instalar ou desligar, rode /reload-plugins ou abra uma sessão nova pra a mudança valer.</p>
+<p>Links
+Instalar e gerenciar plugins
+Documentação do Claude Code
+Skills no Claude Code
+Documentação do Claude Code
+O que ocupa o contexto
+Documentação do Claude Code
+Segurança dos plugins
+Documentação do Claude Code
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não sabe por onde começar? Se você não programa, comece pela linha 05: as Skills da Anthropic já criam Word, PDF, slides e planilhas, e o Humanizer deixa seus textos com cara de gente. Antes, faça a faxina do Passo 0. Muita gente descobre ali que já tem plugin parado ocupando espaço.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k48/guia.pdf">https://guias.avoraai.io/k48/guia.pdf</a></td><td>Caminho padrão /k48/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k48</td><td><a href="https://guias.avoraai.io/k48/obrigado">https://guias.avoraai.io/k48/obrigado</a></td></tr><tr><td>Instalar e gerenciar plugins Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/plugins/install">https://code.claude.com/docs/en/plugins/install</a></td></tr><tr><td>Skills no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>O que ocupa o contexto Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/context-window">https://code.claude.com/docs/en/context-window</a></td></tr><tr><td>Segurança dos plugins Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/plugins/security">https://code.claude.com/docs/en/plugins/security</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: menos-plugins-claude.</footer></div></body></html>

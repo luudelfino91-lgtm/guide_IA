@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j19 · Como usar o Fable 5.2, o modo deus do Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Como usar o Fable 5.2, o modo deus do Claude</h1><p class="lead">Guia j19 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como usar o Fable 5.2, o modo deus do Claude</p>
+<p>O Fable 5.2 é o modelo mais forte da Anthropic hoje, lançado em 9 de novembro de 2026. Ele foi feito pras tarefas grandes, que levam horas: no anúncio oficial, ele montou um sistema operacional do zero em 8 dias, resolveu dois problemas de física em aberto, projetou três aparelhos que funcionam e coordenou cerca de 1.000 agentes pra provar o Último Teorema de Fermat em código em 30 horas.</p>
+<p>Mas ele não é pra tudo. A própria Anthropic recomenda começar pelo Opus 5.5 no dia a dia e passar pro Fable quando a tarefa for das difíceis. Este guia mostra como ligar, quando vale o modo turbo, qual nível de esforço usar e 5 prompts prontos. Tudo foi conferido na página oficial e na documentação do Claude Code em 15 de novembro de 2026.</p>
+<p>Passo a passo</p>
+<h2>01 · Ligue o Fable 5.2 no app do Claude</h2>
+<p>claude.ai, app do celular e do computador</p>
+<p>No chat, abra o seletor de modelo (fica perto da caixa de mensagem) e escolha Fable 5.2. Nos apps, ele começa no esforço médio (medium), o padrão.</p>
+<p>O que muda no seu plano: a Anthropic diz que, no plano Pro e nas vagas padrão do plano Team, o Fable pode usar até 50% do seu limite semanal, e os planos com Fable ganham de uma a três recargas do limite dele, conforme o tempo de assinatura. Dependendo do plano, o uso do Fable pode ser cobrado em créditos de uso, fora do limite incluído. Os detalhes do seu plano ficam na central de ajuda (link no fim).</p>
+<h2>02 · Ligue o Fable 5.2 no Claude Code</h2>
+<p>Precisa do Claude Code v2.1.321 ou mais novo</p>
+<p>Nenhum plano começa no Fable: você escolhe ele. Primeiro atualize o Claude Code. Depois, dentro dele, digite /model fable. Pra abrir já no Fable, use claude --model fable no terminal.</p>
+<p>Se a linha do Fable no /model mostrar Requires usage credits, o uso dele vai ser cobrado em créditos de uso no seu plano.</p>
+<div class="lbl2">No terminal e dentro do Claude Code</div>
+<div class="code">claude update
+claude --model fable</div>
+<p># ou, já dentro do Claude Code:
+/model fable</p>
+<h2>03 · Escolha o nível de esforço</h2>
+<p>low · medium · high · xhigh · max</p>
+<p>O esforço diz quanto o Claude pensa antes de cada passo. Menos esforço é mais rápido e mais barato; mais esforço pensa mais fundo. No Claude Code, digite /effort e escolha. Enter salva como padrão; a tecla s vale só pra esta sessão.</p>
+<p>Qual usar: low pra perguntas rápidas e tarefas simples. medium (o padrão) pro dia a dia. high pra tarefas complexas, como criar um app inteiro ou analisar muitos documentos: no anúncio, o Fable 5.2 no esforço alto empatou com o Opus 5.5 no máximo por cerca de metade do custo por tarefa. xhigh e max pros problemas mais difíceis, que levam horas. Foi no xhigh que ele fez o recorde de 49,1% no FrontierCode 2.0.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/effort high</div>
+<p># pra ver o nível atual:
+/effort status</p>
+<h2>04 · Ligue o modo turbo quando a pressa importa</h2>
+<p>/fast · até 2,5x mais rápido, pelo dobro do preço</p>
+<p>O modo turbo (fast mode) é o mesmo Fable 5.2, com a mesma qualidade, respondendo até 2,5 vezes mais rápido. O preço por uso dobra: de US$ 8 / US$ 40 pra US$ 16 / US$ 80 por milhão de tokens (entrada / saída).</p>
+<p>No Claude Code, com o Fable 5.2 escolhido, digite /fast, aperte espaço pra ligar e Enter pra confirmar. Aparece Fast mode ON e um ↯ ao lado da caixa de texto. Digite /fast de novo pra desligar.</p>
+<p>Atenção: nos planos de assinatura (Pro, Max, Ultra, Team e Enterprise), o modo turbo só funciona com créditos de uso, fora do limite do plano. No Team e no Enterprise, um administrador precisa liberar antes. Ligue no começo da sessão e só quando a velocidade valer o preço.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/model fable
+/fast
+05
+Prompt 1: um app inteiro, do zero</div>
+<p>Pro Claude Code, no esforço high</p>
+<p>O Fable rende mais quando recebe o objetivo inteiro, os critérios de pronto e liberdade pra trabalhar por horas. Troque o que está entre colchetes.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Quero criar [descreva o app: o que ele faz e pra quem].
+Antes de programar:
+1. Me faça até 5 perguntas sobre o que não ficou claro.
+2. Escreva um plano com as telas, as funções e a ordem de construção.
+Depois de eu aprovar:
+3. Construa tudo, testando cada parte antes de seguir.
+4. Quando terminar, abra o app, use como um usuário faria e corrija o que estiver quebrado.
+Só me chame de volta quando estiver funcionando, com um resumo do que fez e de como eu uso.
+06
+Prompt 2: pesquisa a fundo</div>
+<p>No app do Claude, com a pesquisa na web ligada</p>
+<p>Bom pra decidir algo importante: um fornecedor, uma ferramenta, um mercado novo.</p>
+<div class="lbl2">Cole no chat</div>
+<div class="code">Pesquise a fundo: [sua pergunta].
+- Use só fontes confiáveis e recentes, e cite o link de cada informação.
+- Separe o que é fato confirmado do que é opinião ou estimativa.
+- Mostre os prós e contras de cada opção numa tabela.
+- No fim, me dê a sua recomendação em 3 frases e o que eu deveria checar antes de decidir.
+07
+Prompt 3: um PDF que vira algo interativo</div>
+<p>No app do Claude, anexando o arquivo</p>
+<p>Funciona com apostila, manual, relatório ou contrato. O Claude monta uma página que você usa direto no chat.</p>
+<div class="lbl2">Cole no chat, com o PDF anexado</div>
+<div class="code">Leia o PDF anexado inteiro.
+Transforme o conteúdo numa página interativa pra eu aprender e consultar:
+- um resumo de cada parte, com os pontos principais;
+- um teste com 10 perguntas, que mostra a resposta certa e explica;
+- uma busca pra eu achar qualquer assunto do documento.
+Não invente nada que não esteja no PDF.
+08
+Prompt 4: revisar o trabalho como um especialista</div>
+<p>Pro app do Claude ou pro Claude Code</p>
+<p>O Fable confere o próprio trabalho mais do que os modelos menores. Peça isso de forma explícita.</p>
+<div class="lbl2">Cole no chat</div>
+<div class="code">Revise [o texto, a planilha, o código ou o plano] como um especialista exigente em [área].
+1. Liste os erros e os pontos fracos, do mais grave ao menos grave.
+2. Pra cada um, explique por que é um problema e como corrigir.
+3. Depois, faça a versão corrigida.
+4. Por fim, confira a versão nova de novo e me diga o que ainda pode melhorar.
+09
+Prompt 5: uma tarefa longa, sem você vigiando</div>
+<p>Pro Claude Code, no esforço xhigh</p>
+<p>Pra trabalho de várias horas. O segredo é deixar claro quando a tarefa está pronta.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Objetivo: [descreva o resultado final].
+A tarefa só está pronta quando: [liste os critérios, por exemplo: todos os testes passam, a página abre sem erro].
+Como trabalhar:
+- Divida em etapas e mantenha uma lista de tarefas atualizada num arquivo PROGRESSO.md.
+- Teste cada etapa antes de seguir.
+- Se travar, tente outro caminho e anote o que tentou.
+- Não me pergunte nada que você mesmo possa descobrir.
+No fim, me entregue um resumo do que foi feito e do que ficou pendente.
+Bônus: os números oficiais
+A tabela do anúncio</div>
+<p>Fable 5.2, GPT-6 Astra e Gemini 4 Carbon: FrontierCode 2.0 49,1% / 42,8% / 41,1%; FrontierSWE v2 69,9% / 65,5% / 61,2%; Terminal-Bench-Science 0.1 74,6% / 68,1% / 64,8%; OSWorld 2.1 89,3% / 79,5% / 81,5%. O Opus 5.5 fez 45,5%, 62,3%, 58,7% e 87,2%. São números da própria Anthropic.</p>
+<p>Robôs e Fermat</p>
+<p>No RoboDojo, um teste em que a IA controla um robô de dois braços pelas imagens da câmera, o Fable 5.2 fez 64,9% e o GPT-6 Astra, 29,8% (rodados pela Anthropic). Na prova do Último Teorema de Fermat, a equipe de cerca de 1.000 agentes do Fable 5.2 terminou em 30 horas; o Opus 5.5 chegou a 27%.</p>
+<p>O que mudou em relação ao carrossel gringo</p>
+<p>O original mostrava uma cidade estilo GTA, um caderno do Da Vinci virando 3D, um desenho animado feito em código e um jato no Blender. Nenhum deles está no anúncio oficial e não deu pra confirmar a fonte, então saíram. No lugar, entraram resultados do anúncio: o sistema operacional, a física, o custo no esforço alto e o modo turbo.</p>
+<p>Os links
+Anúncio do Fable 5.2 e do Mythos 5.2
+Anthropic
+Escolher o modelo e o esforço no Claude Code
+Documentação do Claude Code
+Modo turbo (fast mode)
+Documentação do Claude Code
+Créditos de uso nos planos pagos
+Central de ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não deixe o Fable ligado pra tudo: ele gasta o seu limite rápido. Faça o dia a dia no Opus 5.5 e chame o Fable quando a tarefa for grande de verdade. E quando chamar, dê o objetivo inteiro de uma vez, com o que conta como pronto. É aí que ele mostra pra que veio.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j19/guia.pdf">https://guias.avoraai.io/j19/guia.pdf</a></td><td>Caminho padrão /j19/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j19</td><td><a href="https://guias.avoraai.io/j19/obrigado">https://guias.avoraai.io/j19/obrigado</a></td></tr><tr><td>Anúncio do Fable 5.2 e do Mythos 5.2 Anthropic</td><td><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">https://www.anthropic.com/claude-fable-and-mythos-5-2</a></td></tr><tr><td>Escolher o modelo e o esforço no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/model-config">https://code.claude.com/docs/en/model-config</a></td></tr><tr><td>Modo turbo (fast mode) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/fast-mode">https://code.claude.com/docs/en/fast-mode</a></td></tr><tr><td>Créditos de uso nos planos pagos Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans">https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfwoEGkD_AH/">https://www.instagram.com/p/DfwoEGkD_AH/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfwoEGkD_AH//">instagram.com/p/DfwoEGkD_AH/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: modo-deus-fable.</footer></div></body></html>

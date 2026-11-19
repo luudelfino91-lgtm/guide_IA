@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j47 · 5 plugins pra editar vídeo com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>5 plugins pra editar vídeo com o Claude</h1><p class="lead">Guia j47 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>5 plugins pra editar vídeo com o Claude</p>
+<p>Sozinho, o Claude te passa um plano de edição. Com estes 5 complementos, ele mesmo edita: põe efeito, faz legenda e letreiro, monta modelos de vídeo, estuda os Reels que você ama e confere se cada som cai no corte. Os 5 são grátis e de código aberto, no GitHub.</p>
+<p>Tudo roda no Claude Code, na aba Code do app do Claude para computador. O Claude Code pede plano pago (Pro, Max, Ultra, Team ou Enterprise), e o Pro já basta. No celular não roda.</p>
+<p>Não precisa saber programar. Em vários passos você só cola um pedido no chat e o Claude instala sozinho, pedindo a sua permissão antes. Quando aparecer um comando, ele é pra colar no Terminal (o app de linha de comando do computador) ou você pode simplesmente pedir pro Claude rodar. Um detalhe: alguns destes complementos são, tecnicamente, skills (instruções que o Claude segue) e não plugins. Pra você, tanto faz: o jeito de usar é o mesmo.</p>
+<p>Os 5 plugins, na ordem</p>
+<h2>01 · 1. 51 efeitos de vídeo grátis</h2>
+<p>Efeitos que seguem o seu rosto, por @vibha.in.progress</p>
+<p>O que faz: 51 efeitos prontos pra vídeo vertical de você falando pra câmera. O efeito segue o seu rosto, e o que cobriria o rosto passa pra trás da sua cabeça. Alguns: orbit (os seus Reels girando em volta da cabeça), spotlight (apaga a luz e só você fica iluminado), glass-widgets (cartões de vidro em volta da cabeça), lineup (blocos numerados acima da cabeça) e the-bill (as suas instruções saindo como um recibo).</p>
+<p>Instala: na aba Code, cola o pedido abaixo. O Claude baixa a skill pra pasta certa. Depois, fecha e abre o Claude Code de novo. Na primeira vez que você usar, ele se configura sozinho (uns 2 minutos) e instala o FFmpeg e o Python se faltarem.</p>
+<p>Usa: arrasta o vídeo pro chat e digita /effects com o nome do efeito. O vídeo pronto sai do lado do original, com o seu áudio do jeito que estava. Ele não põe legenda nem som: isso fica com o HyperFrames e o earshot.</p>
+<div class="lbl2">Prompt 1: instalar e usar os efeitos</div>
+<div class="code">Instala a skill de github.com/Vibha-Ramprakash/claude-video-effects na pasta ~/.claude/skills/effects. Quando terminar, me avisa pra eu reiniciar o Claude Code.</div>
+<p>Depois de reiniciar, com o vídeo arrastado pro chat:
+/effects orbit nos meus 3 primeiros segundos</p>
+<h2>02 · 2. HyperFrames</h2>
+<p>Legendas, letreiros e textos por cima do vídeo</p>
+<p>O que faz: o Claude escreve o vídeo como se fosse um site (em HTML) e o HyperFrames transforma isso em MP4. É o jeito mais fácil de ter legenda animada, letreiro de gancho e texto por cima do vídeo. Criado pela HeyGen, grátis e de código aberto (licença Apache 2.0). Comece por ele.</p>
+<p>Instala: no Terminal, roda os dois comandos abaixo (ou pede pro Claude rodar). Ele precisa do Node 22 ou mais novo e do FFmpeg: se faltar, pede pro Claude instalar.</p>
+<p>Usa: escreve o que você quer, em português. Você nem encosta no código.</p>
+<div class="lbl2">Instalação (Terminal) + Prompt 2</div>
+<div class="code">claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</div>
+<p>Prompt no Claude Code:
+Usa o HyperFrames pra fazer um letreiro pro gancho do meu Reel: a palavra &quot;GRÁTIS&quot; bem grande, entrando pulando, por 2 segundos, em vídeo vertical 1080x1920. Me mostra antes de gerar o vídeo final.</p>
+<h2>03 · 3. Remotion</h2>
+<p>Modelos e vídeos em série</p>
+<p>O que faz: o mesmo princípio do HyperFrames (o vídeo vira código), mas em React, que é melhor pra modelos: o quadro fixo que você posta toda semana, com a mesma cara e só o conteúdo mudando. Também é ótimo pra gráficos animados.</p>
+<p>Instala: as skills oficiais do Remotion ensinam o Claude a trabalhar com ele. Roda o comando abaixo no Terminal (precisa do Node instalado) e escolhe o Claude Code quando ele perguntar.</p>
+<p>Atenção à licença: o Remotion é grátis pra pessoa física, pra empresa com até 3 funcionários e pra organização sem fins lucrativos. Empresa com 4 funcionários ou mais precisa comprar a licença de empresa (remotion.dev).</p>
+<div class="lbl2">Instalação (Terminal) + Prompt 3</div>
+<div class="code">npx skills add remotion-dev/skills</div>
+<p>Prompt no Claude Code:
+/remotion-create Cria um modelo de vídeo vertical 1080x1920 pro meu quadro semanal &quot;Dica da semana&quot;: título no topo, 3 tópicos que entram um de cada vez e o meu @ no final. Deixa o texto fácil de trocar a cada semana.</p>
+<h2>04 · 4. /watch</h2>
+<p>O Claude assiste os Reels que você ama</p>
+<p>O que faz: transforma um vídeo (link ou arquivo) em imagens com horário e uma transcrição, pro Claude estudar. Aí ele te diz cada corte, zoom e troca de legenda, e você copia o ritmo no seu Reel.</p>
+<p>Instala, sem Terminal: 1) No app do Claude, clica em Customize na barra lateral. 2) Escolhe Plugins, clica em Add e depois em Add marketplace. 3) Escolhe Add from a repository. 4) Em URL, cola https://github.com/bradautomates/claude-video e clica em Sync. 5) Acha o Watch na lista e instala: só adicionar a lista não instala o plugin. 6) Abre uma conversa nova na aba Code.</p>
+<p>Bom saber: funciona na aba Code, não no chat comum nem no Cowork. Na primeira vez, ele pergunta se você quer usar uma chave grátis do Google AI Studio ou rodar tudo no computador (opção local, com FFmpeg e yt-dlp). Pra gastar menos do seu plano, pede o detalhe efficient: até 50 imagens por vídeo, em vez das 100 do padrão.</p>
+<p>Pra ir mais fundo: o rea-video (github.com/JuneYaooo/rea-video, mais de 9 mil estrelas em menos de 3 semanas) desmonta um vídeo cena por cena: diz se foi filmada, feita com IA ou com código, e como refazer.</p>
+<div class="lbl2">Prompt 4: estudar um Reel de referência</div>
+<div class="code">/watch [cola aqui o link do Reel] --detail efficient
+Lista cada corte, zoom e troca de legenda nos 3 primeiros segundos, com o segundo exato de cada um. Depois me diz como aplicar esse ritmo no vídeo da minha pasta.
+05
+5. earshot</div>
+<p>O Claude não ouvia. Agora ouve.</p>
+<p>O que faz: dá ouvido pro Claude. Três tarefas: escolhe o efeito sonoro (ordena os sons da sua pasta pela descrição e acha o melhor trecho), confere o tempo (mapeia o que acontece em cada segundo, pra cada som cair no corte) e mede o volume (LUFS exato, pra o seu Reel não ficar mais baixo que os outros). Roda no seu computador, sem placa de vídeo.</p>
+<p>Instala: precisa do uv (instalador de programas em Python) e do FFmpeg. O jeito mais simples é colar o pedido abaixo e deixar o Claude fazer. Na primeira vez ele baixa dois modelos de áudio (uns 1,1 GB).</p>
+<p>Usa: pede em português, citando o earshot.</p>
+<div class="lbl2">Prompt 5: instalar e usar o earshot</div>
+<div class="code">Instala o earshot seguindo o README de github.com/Leonxlnx/earshot: instala o uv e o FFmpeg se faltarem, roda uv tool install &quot;earshot[mcp] @ git+https://github.com/Leonxlnx/earshot&quot;, depois earshot doctor --fetch, e liga ele no Claude Code com claude mcp add earshot --scope user -e EARSHOT_THREADS=3 -- earshot mcp. Me pede permissão antes de cada passo.</div>
+<p>Depois, numa conversa nova:
+Usa o earshot pra ver se cada efeito sonoro do meu vídeo cai num corte. Escolhe o melhor som da pasta sons pra cada corte e mede o volume final em LUFS.
+Bônus: travou? Resolve aqui
+O /effects não aparece</p>
+<p>Fecha e abre o Claude Code de novo depois de instalar. As skills novas só carregam numa sessão nova.</p>
+<p>O HyperFrames não instala</p>
+<p>Ele precisa do Node 22 ou mais novo e do FFmpeg. Pede pro Claude instalar os dois e tentar de novo.</p>
+<p>Não acho o Customize</p>
+<p>Atualiza o app do Claude. Em conta de empresa, o administrador pode bloquear a instalação de plugins.</p>
+<p>O /watch não abre o link</p>
+<p>Salva o Reel como vídeo e manda o arquivo. O Watch funciona com arquivo do computador também.</p>
+<p>O earshot demora na primeira vez</p>
+<p>É normal: ele baixa uns 1,1 GB de modelos. Depois, fica rápido e funciona sem internet.</p>
+<p>Pedido de aprovação</p>
+<p>Lê cada um e libera. É o Claude pedindo licença antes de instalar alguma coisa no seu computador.</p>
+<p>Links oficiais
+App do Claude para computador
+Download oficial
+Primeiros passos na aba Code
+Documentação do Claude Code
+Como instalar plugins
+Documentação do Claude Code
+51 efeitos de vídeo
+Skill de efeitos
+HyperFrames
+Legendas e letreiros
+Remotion (skills)
+Modelos de vídeo
+Licença do Remotion
+Quem paga e quem não paga
+Watch (claude-video)
+Plugin que assiste vídeos
+rea-video
+Desmonta um vídeo cena por cena
+earshot
+O Claude ouve o áudio
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instala os 5 de uma vez. Começa pelo HyperFrames e faz um Reel com legenda e letreiro. Quando isso estiver redondo, põe os efeitos e o /watch. O earshot e o Remotion ficam pra quando você já tiver um ritmo de postagem: aí eles poupam mais tempo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j47/guia.pdf">https://guias.avoraai.io/j47/guia.pdf</a></td><td>Caminho padrão /j47/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j47</td><td><a href="https://guias.avoraai.io/j47/obrigado">https://guias.avoraai.io/j47/obrigado</a></td></tr><tr><td>App do Claude para computador Download oficial</td><td><a href="https://claude.com/download">https://claude.com/download</a></td></tr><tr><td>Primeiros passos na aba Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/desktop-quickstart">https://code.claude.com/docs/en/desktop-quickstart</a></td></tr><tr><td>Como instalar plugins Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/discover-plugins">https://code.claude.com/docs/en/discover-plugins</a></td></tr><tr><td>51 efeitos de vídeo Skill de efeitos</td><td><a href="https://github.com/Vibha-Ramprakash/claude-video-effects">https://github.com/Vibha-Ramprakash/claude-video-effects</a></td></tr><tr><td>HyperFrames Legendas e letreiros</td><td><a href="https://github.com/heygen-com/hyperframes">https://github.com/heygen-com/hyperframes</a></td></tr><tr><td>Remotion (skills) Modelos de vídeo</td><td><a href="https://github.com/remotion-dev/skills">https://github.com/remotion-dev/skills</a></td></tr><tr><td>Licença do Remotion Quem paga e quem não paga</td><td><a href="https://www.remotion.dev/docs/license">https://www.remotion.dev/docs/license</a></td></tr><tr><td>Watch (claude-video) Plugin que assiste vídeos</td><td><a href="https://github.com/bradautomates/claude-video">https://github.com/bradautomates/claude-video</a></td></tr><tr><td>rea-video Desmonta um vídeo cena por cena</td><td><a href="https://github.com/JuneYaooo/rea-video">https://github.com/JuneYaooo/rea-video</a></td></tr><tr><td>earshot O Claude ouve o áudio</td><td><a href="https://github.com/Leonxlnx/earshot">https://github.com/Leonxlnx/earshot</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfzEnPujss-/">https://www.instagram.com/p/DfzEnPujss-/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfzEnPujss-//">instagram.com/p/DfzEnPujss-/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: 5-plugins-estudio.</footer></div></body></html>

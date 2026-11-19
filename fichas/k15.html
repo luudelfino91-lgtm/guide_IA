@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k15 · Uma pergunta, um vídeo animado de 10 minutos — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Uma pergunta, um vídeo animado de 10 minutos</h1><p class="lead">Guia k15 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Uma pergunta, um vídeo animado de 10 minutos</p>
+<p>A ideia do carrossel: você faz uma pergunta (&quot;e se o Sol sumisse?&quot;) e o Claude Code faz o trabalho pesado: escreve o roteiro, planeja as cenas e desenha cada quadro em código, com o Sol, os planetas, a luz e o movimento.</p>
+<p>Quem transforma esse código em vídeo é o Remotion, uma ferramenta grátis pra criar vídeo programando (ela tem um modo próprio pra trabalhar com o Claude Code). Não tem programa de animação nem estúdio: no fim sai um arquivo MP4 que você sobe no YouTube.</p>
+<p>Sendo honesto: não é um botão mágico. Um vídeo de 10 minutos pede algumas rodadas com o Claude, a sua revisão dos fatos e um tempo de computador pra gerar o vídeo. O Claude não gera voz nem imagem: a narração é a sua voz ou uma voz de IA de outro serviço, e as imagens são formas desenhadas em código. Mas o caminho de pergunta → vídeo pronto fica todo no seu computador, sem animar nada na mão.</p>
+<p>Da pergunta ao MP4</p>
+<h2>01 · 0. Preparar o computador (uma vez só)</h2>
+<p>Claude Code + Node.js + um projeto do Remotion</p>
+<p>O que você precisa: uma assinatura do Claude (Pro, Max, Ultra, Team ou Enterprise) ou uma conta do Console da Anthropic, e o Node.js instalado (nodejs.org, versão LTS). Funciona em Mac, Windows e Linux.</p>
+<p>Instalar o Claude Code: abra o Terminal e cole o comando oficial de instalação (está no bloco abaixo: um pra Mac e Linux, outro pro Windows, no PowerShell). Depois, num terminal novo, claude --version tem que mostrar um número.</p>
+<p>Criar o projeto do vídeo: os outros comandos do bloco vêm da página oficial do Remotion pra Claude Code. O primeiro cria a pasta do projeto, o segundo instala o &quot;manual&quot; do Remotion pro Claude (as skills), o terceiro abre a prévia do vídeo no navegador.</p>
+<p>Abrir o Claude: num segundo terminal, entre na pasta (cd meu-explicador) e digite claude. Pronto: tudo o que você pedir a partir daqui vira código dentro do projeto, e a prévia no navegador atualiza sozinha.</p>
+<div class="lbl2">Comandos (um por vez, no Terminal)</div>
+<div class="code"># Instalar o Claude Code (Mac e Linux)
+curl -fsSL https://claude.ai/install.sh | bash</div>
+<p># Instalar o Claude Code (Windows, no PowerShell)
+irm https://claude.ai/install.ps1 | iex</p>
+<p># Criar o projeto do vídeo
+npx create-video --yes --blank meu-explicador
+cd meu-explicador
+npx remotion skills add
+npm run dev</p>
+<h2>02 · 1. Faça uma pergunta</h2>
+<p>Uma linha. O resto o Claude organiza</p>
+<p>Comece pedindo o plano, não o vídeo. Assim você aprova a estrutura antes do Claude escrever código. Troque a pergunta e o tamanho pelo que você quiser.</p>
+<p>Dica: perguntas do tipo &quot;e se…?&quot;, &quot;por que…?&quot; e &quot;quão grande é…?&quot; rendem bem, porque têm uma resposta que dá pra mostrar com formas simples.</p>
+<div class="lbl2">Prompt 1 (a pergunta e o plano)</div>
+<div class="code">Quero fazer um vídeo explicativo animado, todo em código, usando o Remotion deste projeto.</div>
+<p>Pergunta: [EX.: E se o Sol sumisse?]
+Duração total: [EX.: 10 minutos]
+Idioma da narração: português do Brasil
+Público: pessoas curiosas, sem formação em ciência</p>
+<p>Antes de escrever qualquer código, me entregue o PLANO:
+1. As partes do vídeo (de 5 a 8), com título e duração de cada uma.
+2. Dentro de cada parte, as cenas (uma ideia por cena), com o que aparece na tela.
+3. O estilo visual: cores, fonte, formas (planetas, setas, gráficos) e como as coisas se mexem.</p>
+<p>Espere eu aprovar o plano antes de começar.</p>
+<h2>03 · 2. Roteiro + storyboard</h2>
+<p>Ele escreve o roteiro e planeja cada cena</p>
+<p>O Claude Code pode pesquisar na internet e escrever o roteiro de cada cena num arquivo do projeto, junto com o desenho de cada cena (o storyboard: o que aparece, onde e quando).</p>
+<p>Revise os fatos: números e explicações de ciência precisam estar certos, e IA pode errar. Peça o roteiro por parte, não os 10 minutos de uma vez.</p>
+<div class="lbl2">Prompt 2 (roteiro e storyboard de uma parte)</div>
+<div class="code">Agora a parte [NÚMERO] do plano.</div>
+<p>1. Pesquise o assunto e liste as fontes que você usou (com o link).
+2. Escreva o roteiro da narração, cena por cena, em português falado, frases curtas.
+3. Para cada cena, faça o storyboard: o que aparece na tela, o que se mexe e quanto tempo dura.
+4. Marque com [CONFERIR] qualquer número ou fato que você não tenha certeza.</p>
+<p>Salve em roteiro/parte-[NÚMERO].md. Não invente fatos.</p>
+<h2>04 · 3. Cada quadro em código</h2>
+<p>Formas, movimento e luz</p>
+<p>Aqui o Claude transforma o storyboard em cenas do Remotion: as formas desenhadas (Sol, planetas, setas), o movimento entre elas, o brilho e a legenda embaixo. Tudo é código, então não tem imagem de terceiros.</p>
+<p>Abra a prévia (npm run dev) e veja cada cena antes de seguir.</p>
+<div class="lbl2">Prompt 3 (as cenas da parte)</div>
+<div class="code">Monte em código as cenas do roteiro/parte-[NÚMERO].md, seguindo o estilo aprovado no plano.</div>
+<p>- Tudo desenhado em código (formas, ícones, fundos), sem imagem de terceiros.
+- Movimentos suaves, com aceleração e freada (nada de movimento duro).
+- Um elemento novo por vez na tela, pra quem assiste conseguir acompanhar.
+- A frase da narração como legenda embaixo.
+- 30 quadros por segundo, 1920x1080.</p>
+<p>Cada parte vira uma composição separada, com o nome parte-[NÚMERO]. Me avise quando eu puder ver na prévia.</p>
+<h2>05 · 4. Sua voz ou IA</h2>
+<p>Grave você mesmo, ou deixe uma IA ler</p>
+<p>Sua voz: grave a narração de cada parte lendo o roteiro (o celular serve, num lugar silencioso) e coloque o arquivo na pasta public/ do projeto.</p>
+<p>Voz de IA: o Claude não fala. Pra isso, use um serviço de voz com IA (o ElevenLabs é o mais usado, com planos pagos). Com a chave do serviço, o Claude Code pode gerar o áudio de cada cena pelo roteiro. Leia os termos do serviço sobre uso comercial e monetização.</p>
+<p>Depois, peça pro Claude ajustar o tempo das cenas ao áudio: cada cena dura o tempo da fala dela.</p>
+<div class="lbl2">Prompt 4 (encaixar a narração)</div>
+<div class="code">Coloquei a narração da parte [NÚMERO] em public/narracao-[NÚMERO].mp3.</div>
+<p>1. Ponha o áudio na composição parte-[NÚMERO].
+2. Ajuste a duração de cada cena para casar com a fala dela (a cena só muda quando a frase acaba).
+3. Sincronize a legenda com a fala.
+4. Coloque uma música de fundo baixinha, só se eu te passar o arquivo, e abaixe o volume dela quando tiver narração.</p>
+<h2>06 · 5. Mude com uma frase</h2>
+<p>Cores, voz, ritmo: é só pedir</p>
+<p>Como o vídeo é código, uma frase muda o vídeo todo: &quot;deixa o estilo pastel&quot;, &quot;aumenta as legendas&quot;, &quot;deixa as transições mais lentas&quot;. A mudança vale pra todas as cenas de uma vez.</p>
+<p>Peça uma mudança por vez e confira na prévia.</p>
+<div class="lbl2">Prompt 5 (exemplos de ajuste)</div>
+<div class="code">Deixa o estilo pastel em todas as cenas: fundo lilás e rosa claro, cores suaves, contornos finos.</div>
+<p>Outros exemplos:
+- Aumenta 20% o tamanho das legendas.
+- Deixa as transições mais lentas, 1 segundo em vez de meio.
+- Troca o amarelo do Sol por um laranja mais quente.
+- Coloca o título da parte na tela nos primeiros 3 segundos de cada parte.</p>
+<h2>07 · 6. Gera o vídeo. Sobe.</h2>
+<p>O MP4 sai no seu computador</p>
+<p>Pra transformar o projeto em vídeo, o Remotion gera quadro por quadro: 10 minutos a 30 quadros por segundo são 18.000 quadros. Num computador comum isso leva um tempo. Por isso é melhor gerar parte por parte e juntar no fim.</p>
+<p>O comando é o npx remotion render, seguido do nome da composição e do arquivo de saída. O Claude Code pode rodar pra você e juntar as partes num arquivo só.</p>
+<p>Subir: a parte do YouTube é com você: entre no YouTube Studio, envie o explicador.mp4, escreva título e descrição (o Claude pode escrever esses textos).</p>
+<div class="lbl2">Prompt 6 (gerar e juntar)</div>
+<div class="code">Gere o vídeo de cada parte com o npx remotion render (uma por vez, em out/parte-[NÚMERO].mp4).
+Depois junte todas, na ordem, em out/explicador.mp4, sem perder qualidade.
+No fim, me diga a duração total e escreva:
+1. 3 opções de título pro YouTube.
+2. A descrição, com as partes e o minuto de cada uma.
+3. A lista de fontes usadas no roteiro.
+Bônus: antes de publicar
+Remotion: grátis pra maioria</div>
+<p>Pela licença do Remotion, é grátis pra pessoa física e empresa de até 3 funcionários, mesmo em uso comercial. Empresa maior precisa da licença paga.</p>
+<p>Confira os fatos</p>
+<p>Revise cada [CONFERIR] do roteiro. Erro de número em vídeo de ciência derruba a confiança do canal.</p>
+<p>Nada de material de terceiros</p>
+<p>Imagem e música têm que ser suas, livres ou licenciadas. Peça pro Claude desenhar tudo em código e use só música que você tem direito de usar.</p>
+<p>Monetização</p>
+<p>O YouTube pede conteúdo original e com valor. Coloque a sua voz, a sua pesquisa e o seu ponto de vista: vídeo genérico e repetitivo pode não ser aprovado pro programa de parcerias.</p>
+<p>Links
+Instalar o Claude Code
+Documentação oficial
+Remotion com o Claude Code
+Documentação do Remotion
+Gerar o vídeo (npx remotion render)
+Documentação do Remotion
+Licença do Remotion
+GitHub
+Skills do Remotion
+GitHub
+Node.js
+Download oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pelos 10 minutos. Faça primeiro uma parte de 1 minuto, da pergunta ao MP4. Quando o estilo estiver do jeito que você quer, peça pro Claude salvar esse estilo num arquivo do projeto e usar nas próximas partes. Assim o vídeo inteiro sai com a mesma cara, e cada parte nova fica mais rápida que a anterior.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k15/guia.pdf">https://guias.avoraai.io/k15/guia.pdf</a></td><td>Caminho padrão /k15/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k15</td><td><a href="https://guias.avoraai.io/k15/obrigado">https://guias.avoraai.io/k15/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Remotion com o Claude Code Documentação do Remotion</td><td><a href="https://www.remotion.dev/docs/ai/claude-code">https://www.remotion.dev/docs/ai/claude-code</a></td></tr><tr><td>Gerar o vídeo (npx remotion render) Documentação do Remotion</td><td><a href="https://www.remotion.dev/docs/cli/render">https://www.remotion.dev/docs/cli/render</a></td></tr><tr><td>Licença do Remotion GitHub</td><td><a href="https://github.com/remotion-dev/remotion/blob/main/LICENSE.md">https://github.com/remotion-dev/remotion/blob/main/LICENSE.md</a></td></tr><tr><td>Skills do Remotion GitHub</td><td><a href="https://github.com/remotion-dev/skills">https://github.com/remotion-dev/skills</a></td></tr><tr><td>Node.js Download oficial</td><td><a href="https://nodejs.org/">https://nodejs.org/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df4F7mUjs2X/">https://www.instagram.com/p/Df4F7mUjs2X/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df4F7mUjs2X//">instagram.com/p/Df4F7mUjs2X/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: explicador-animado-claude.</footer></div></body></html>

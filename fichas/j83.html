@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j83 · Faça a IA revisar o próprio plano antes de programar — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Faça a IA revisar o próprio plano antes de programar</h1><p class="lead">Guia j83 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Faça a IA revisar o próprio plano antes de programar</p>
+<p>O Elephant-Goldfish Model (&quot;modelo elefante e peixinho&quot;, ou EGM) é um plugin grátis e de código aberto que está no GitHub do Google. Ele muda a ordem do trabalho com a IA: primeiro um plano, depois a revisão, e só no fim o código.</p>
+<p>O elefante é o agente que lembra de tudo: lê o seu projeto, conversa com você e escreve o plano. Os peixinhos são revisores que não viram nada da conversa: leem só o plano e o código citado e caçam o que ficou faltando. Você decide o que corrigir e aprova antes de o Claude programar.</p>
+<p>Importante: o próprio repositório avisa que não é um produto com suporte oficial do Google. Ele é de código aberto (licença Apache 2.0) e está na conta do Google no GitHub. Tudo aqui foi conferido no GitHub e no site egm.dev em 17 de novembro de 2026. Projeto assim muda rápido: se algum passo não bater, vale o que está nos links do fim.</p>
+<p>Passo a passo</p>
+<h2>01 · 1 · O que você precisa</h2>
+<p>O Claude Code atualizado</p>
+<p>O Claude Code instalado e funcionando (é o Claude que trabalha direto no seu computador, pelo terminal). A documentação do plugin pede a versão 2.1.271 ou mais nova. Pra atualizar, rode claude update.</p>
+<p>Uma pasta de projeto aberta no terminal: é ali que o plano e os arquivos vão ser salvos.</p>
+<h2>02 · 2 · Instalar o plugin</h2>
+<p>Dois comandos no terminal, fora do Claude Code</p>
+<p>O primeiro adiciona o catálogo de plugins do repositório. O segundo instala o plugin. Isso só precisa ser feito uma vez.</p>
+<div class="lbl2">No terminal</div>
+<div class="code">claude plugin marketplace add google/elephant-goldfish-model
+claude plugin install egm@egm</div>
+<p>Depois de instalar, abra uma sessão nova do Claude Code (feche e rode claude de novo). Numa sessão que já estava aberta, os comandos não aparecem.</p>
+<p>Se mesmo assim os comandos não aparecerem, ative o plugin com claude plugin enable egm@egm e abra outra sessão.</p>
+<h2>03 · 3 · Primeiro comando: planejar a ideia</h2>
+<p>O elefante conversa com você</p>
+<p>Dentro do Claude Code, comece com o comando abaixo e diga em uma frase o que você quer fazer. O exemplo é o do próprio repositório: adicionar entregas de webhook (os avisos automáticos que um sistema manda pra outro).</p>
+<div class="lbl2">No Claude Code</div>
+<div class="code">/egm:egm-brainstorm Adicionar entregas de webhook neste projeto.</div>
+<p>O elefante faz perguntas sobre o que importa e sobre as escolhas (por exemplo: o que fazer se uma entrega falhar). Revisores novos já questionam a proposta nessa etapa. No fim, ele salva o rumo combinado no arquivo concepts_brief.md.</p>
+<p>Troque o texto depois do comando pela sua tarefa, por exemplo: Adicionar login com Google no meu site, Criar a página de pagamento, Mandar e-mail quando um pedido for aprovado.</p>
+<h2>04 · 4 · Segundo comando: escrever o plano</h2>
+<p>O plano sai em partes, e você opina em cada uma</p>
+<p>Rode o comando abaixo, sem mais nada. O elefante transforma o resumo do passo anterior num plano completo, o arquivo design_draft.md, e para depois de cada parte pra você dar a sua opinião no chat.</p>
+<div class="lbl2">No Claude Code</div>
+<div class="code">/egm:egm-draft</div>
+<p>Quer mudar algo no plano? Diga no chat ou edite o arquivo design_draft.md direto. Ele relê o arquivo antes de cada ajuste.</p>
+<h2>05 · 5 · Terceiro comando: os peixinhos revisam</h2>
+<p>Revisores que não viram a conversa</p>
+<p>Agora os peixinhos entram. Eles leem só o plano e o código citado, sem a conversa anterior, e procuram o que ficou de fora: suposições que ninguém escreveu, partes confusas e riscos na hora de programar.</p>
+<div class="lbl2">No Claude Code</div>
+<div class="code">/egm:egm-review design_draft.md</div>
+<p>Use o caminho do arquivo que o Claude mostrou no passo anterior (se ele salvou em outra pasta, troque o caminho).</p>
+<p>No exemplo dos webhooks, é o tipo de pergunta que aparece: e se a entrega falhar? e se o mesmo evento chegar duas vezes?</p>
+<h2>06 · 6 · Você decide e aprova</h2>
+<p>Só depois disso o Claude programa</p>
+<p>Leia o que os revisores acharam e escolha o que corrigir. Pra discutir os achados um por um e combinar as mudanças, existe também o comando /egm:egm-resolve.</p>
+<p>Quando o plano estiver do jeito que você quer, aprove e peça pro Claude programar:</p>
+<div class="lbl2">Pedido pronto (cole no Claude Code)</div>
+<div class="code">Aprovo o plano do design_draft.md com as correções que combinamos. Pode programar seguindo esse plano, uma parte de cada vez, e me avisa se precisar mudar alguma coisa dele.</div>
+<p>Assim você pega o furo no plano, antes, e não depois de tudo pronto.</p>
+<p>Bônus: antes de usar
+Não é produto oficial do Google</p>
+<p>Está na conta do Google no GitHub e é de código aberto, mas o repositório avisa que não é um produto com suporte oficial. O plugin é grátis; o uso do Claude continua contando no seu plano, como sempre.</p>
+<p>A revisão gasta mais limite</p>
+<p>Cada revisão abre vários revisores novos, em etapas. Vale pra tarefas que precisam de decisão (uma função nova, uma mudança grande). Pra ajuste pequeno, peça direto pro Claude.</p>
+<p>Não substitui teste</p>
+<p>O próprio repositório diz: a revisão não substitui os testes nem o seu julgamento. Depois de programar, peça pro Claude testar o que fez.</p>
+<p>Os links
+Elephant-Goldfish no GitHub
+google/elephant-goldfish-model
+Site oficial
+egm.dev
+Guia do Claude Code
+Documentação oficial
+Passo a passo completo
+Documentação oficial (em inglês)
+Reel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Use o elefante e os peixinhos antes de qualquer tarefa que você ficaria com medo de refazer. Um plano revisado agora poupa a dor de cabeça de descobrir o erro com tudo pronto.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j83/guia.pdf">https://guias.avoraai.io/j83/guia.pdf</a></td><td>Caminho padrão /j83/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j83</td><td><a href="https://guias.avoraai.io/j83/obrigado">https://guias.avoraai.io/j83/obrigado</a></td></tr><tr><td>Elephant-Goldfish no GitHub google/elephant-goldfish-model</td><td><a href="https://github.com/google/elephant-goldfish-model">https://github.com/google/elephant-goldfish-model</a></td></tr><tr><td>Site oficial egm.dev</td><td><a href="https://egm.dev">https://egm.dev</a></td></tr><tr><td>Guia do Claude Code Documentação oficial</td><td><a href="https://github.com/google/elephant-goldfish-model/blob/main/docs/claude.md">https://github.com/google/elephant-goldfish-model/blob/main/docs/claude.md</a></td></tr><tr><td>Passo a passo completo Documentação oficial (em inglês)</td><td><a href="https://github.com/google/elephant-goldfish-model/blob/main/docs/getting_started.md">https://github.com/google/elephant-goldfish-model/blob/main/docs/getting_started.md</a></td></tr><tr><td>Reel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/reel/Df3T9vyAPQr/">https://www.instagram.com/reel/Df3T9vyAPQr/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/Df3T9vyAPQr//">instagram.com/reel/Df3T9vyAPQr/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: elefante-peixinho-google.</footer></div></body></html>

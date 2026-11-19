@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j59 · Como não travar no limite da IA que você já paga — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Como não travar no limite da IA que você já paga</h1><p class="lead">Guia j59 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como não travar no limite da IA que você já paga</p>
+<p>A OpenAI avisou na central de ajuda: a partir de dezembro, o limite dos planos Plus, Pro e Business passa a ser um só pro ChatGPT e pro Codex, contado em tokens (os pedacinhos de texto que a IA lê e escreve). Modelo mais avançado e tarefa mais pesada gastam mais. O chat Instant não entra na conta. O tamanho do limite não foi divulgado, e o uso aparece em Configurações › Uso.</p>
+<p>No Claude isso já é assim: o chat, o Claude Code e o app de desktop gastam do mesmo limite, que tem uma janela de 5 horas e um teto semanal. Este guia mostra primeiro os hábitos que fazem o plano render mais e depois 3 ferramentas grátis, na ordem pra instalar. Estrelas, comandos e recursos foram conferidos nas páginas oficiais em 16 de novembro de 2026.</p>
+<p>Do mais fácil ao mais técnico</p>
+<h2>01 · 1. Os hábitos que poupam o seu limite no Claude</h2>
+<p>Dicas da Central de Ajuda do Claude · não precisa instalar nada</p>
+<p>Comece por aqui, porque é de graça e vale pra todo mundo. A própria Anthropic lista o que mais gasta: conversa longa, modelo mais forte, esforço alto, raciocínio estendido e ferramentas e conectores ligados.</p>
+<p>No chat: use um esforço mais baixo nas tarefas do dia a dia; desligue o raciocínio estendido quando a pergunta é simples; desligue os conectores que você não está usando e peça pra ele não buscar na web quando não precisa de informação nova; abra uma conversa nova quando o chat ficar longo; e deixe as instruções do projeto curtas, sem arquivo parado. O quanto já gastou e quando o limite volta ficam em Configurações › Uso (claude.ai/settings/usage).</p>
+<p>No Claude Code: o comando /usage mostra as barras do plano e o que está pesando, com sugestões. O /effort muda o esforço, o /compact resume a conversa sem perder o fio e o /clear começa do zero quando você troca de tarefa.</p>
+<div class="lbl2">No Claude Code</div>
+<div class="code"># quanto do limite já foi e o que mais pesa
+/usage</div>
+<p># baixa o esforço (quando estiver em max)
+/effort high</p>
+<p># resume a conversa longa
+/compact</p>
+<p># começa do zero ao trocar de tarefa
+/clear</p>
+<h2>02 · 2. Open WebUI: um ChatGPT que roda no seu computador</h2>
+<p>open-webui/open-webui · 158 mil estrelas · sem limite de uso</p>
+<p>É uma janela de chat igual à que você já conhece, mas o modelo roda na sua máquina. Pra isso, instale antes o Ollama (ollama.com/download), que baixa e roda os modelos abertos, e baixe um modelo pequeno pra começar.</p>
+<p>Depois, rode os comandos abaixo e abra http://localhost:8080 no navegador. Ele pede pra criar uma conta de administrador, que fica só no seu computador. Escolha o modelo no topo e converse.</p>
+<p>O que esperar: modelo local é mais simples que o Claude e depende da memória do computador. Pra resumo, rascunho e pergunta do dia a dia ele resolve, e nada conta em limite nenhum.</p>
+<div class="lbl2">No Terminal</div>
+<div class="code"># 1. baixe um modelo pequeno no Ollama
+ollama pull gemma3</div>
+<p># 2. instale e abra o Open WebUI (precisa do Python 3.12)
+pip install open-webui
+open-webui serve</p>
+<p># 3. abra no navegador: http://localhost:8080</p>
+<h2>03 · 3. Jan: o Claude Code com modelo local</h2>
+<p>janhq/jan · 45,7 mil estrelas · Claude Code sem assinatura</p>
+<p>O Jan é um app de chat que roda modelos no seu computador, e ele tem uma integração pronta com o Claude Code. Baixe em jan.ai, abra e instale um modelo.</p>
+<p>Depois vá em Settings › Integrations › Claude Code. Lá você escolhe um modelo do Jan pra cada nível do Claude Code (o grande, no lugar do Opus; o médio, no lugar do Sonnet; o pequeno, no lugar do Haiku). Pra começar rápido, clique em Setup ao lado da sugestão Jan-Code. Clique em Save &amp; Enable e o Jan passa a ser o cérebro do Claude Code, com o código sem sair da sua máquina.</p>
+<p>Ainda não tem o Claude Code? O comando abaixo instala (é o oficial da Anthropic). Seja realista: o terminal é o mesmo, mas quem pensa é o modelo local, mais fraco que o Claude. Use pra tarefas simples e volte pro Claude no que for difícil.</p>
+<div class="lbl2">No Terminal (instala o Claude Code)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+04
+4. caveman: a mesma resposta com menos tokens</div>
+<p>JuliusBrussee/caveman · 120 mil estrelas · Apache-2.0</p>
+<p>É uma skill que faz o agente responder curto, feito homem das cavernas: sem saudação, sem rodeio, com o código e os números intactos. No exemplo do projeto, a mesma resposta caiu de 63 pra 20 tokens.</p>
+<p>O pacote completo vai além: encolhe os arquivos e registros que o agente lê. Nos testes do próprio projeto com o Claude Code, a sessão leu 33% menos tokens. Os números são do autor, e ele mesmo avisa que o seu resultado vai variar.</p>
+<p>Se você só quer a skill, use o primeiro comando. Se quer o pacote completo no Claude Code, use os dois de baixo, dentro do Claude Code. Pra voltar ao normal, diga stop caveman.</p>
+<div class="lbl2">Só a skill (no Terminal) ou o plugin (dentro do Claude Code)</div>
+<div class="code"># só a skill
+npx skills add JuliusBrussee/caveman -g</div>
+<p># ou o plugin completo, digitado dentro do Claude Code
+/plugin marketplace add JuliusBrussee/caveman
+/plugin install caveman@caveman
+Bônus: o que mais você precisa saber
+Qual instalar primeiro</p>
+<p>Se você só usa o chat, fique nos hábitos e no Open WebUI. Se usa o Claude Code todo dia, comece pelo caveman, que poupa o plano que você já paga, e deixe o Jan pras tarefas simples.</p>
+<p>O que mudou em relação ao carrossel gringo</p>
+<p>O original tinha um &quot;agente sem limite semanal&quot; ligando planos do Claude e do Codex; isso não se confirma, e os planos têm limite, então saiu e entraram as dicas oficiais da Anthropic. O &quot;corta 65% e dura quase 3 vezes mais&quot; virou o número que o README mostra com o método: 33% menos tokens lidos por sessão.</p>
+<p>As estrelas, conferidas</p>
+<p>Open WebUI 158 mil, caveman 120 mil e Jan 45,7 mil, na API do GitHub em 16/11/2026.</p>
+<p>Os links
+Uso e limites do Claude
+Central de Ajuda do Claude
+Seu uso no Claude
+Configurações › Uso
+Custos e /usage no Claude Code
+Documentação
+Limites do ChatGPT e do Codex
+Central de Ajuda da OpenAI
+Open WebUI
+GitHub
+Ollama: download
+Site oficial
+Jan
+GitHub
+Jan: download
+Site oficial
+Jan + Claude Code
+Documentação
+caveman
+GitHub
+Claude Code
+Documentação
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de instalar qualquer coisa, abre o /usage no Claude Code ou Configurações › Uso no chat e vê o que está pesando. Na maioria das vezes o vilão é uma conversa enorme que nunca foi limpa. Um /clear na hora certa economiza mais do que qualquer ferramenta.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j59/guia.pdf">https://guias.avoraai.io/j59/guia.pdf</a></td><td>Caminho padrão /j59/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j59</td><td><a href="https://guias.avoraai.io/j59/obrigado">https://guias.avoraai.io/j59/obrigado</a></td></tr><tr><td>Uso e limites do Claude Central de Ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits">https://support.claude.com/en/articles/11647753-understanding-usage-and-length-limits</a></td></tr><tr><td>Seu uso no Claude Configurações › Uso</td><td><a href="https://claude.ai/settings/usage">https://claude.ai/settings/usage</a></td></tr><tr><td>Custos e /usage no Claude Code Documentação</td><td><a href="https://code.claude.com/docs/en/costs">https://code.claude.com/docs/en/costs</a></td></tr><tr><td>Limites do ChatGPT e do Codex Central de Ajuda da OpenAI</td><td><a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits">https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits</a></td></tr><tr><td>Open WebUI GitHub</td><td><a href="https://github.com/open-webui/open-webui">https://github.com/open-webui/open-webui</a></td></tr><tr><td>Ollama: download Site oficial</td><td><a href="https://ollama.com/download">https://ollama.com/download</a></td></tr><tr><td>Jan GitHub</td><td><a href="https://github.com/janhq/jan">https://github.com/janhq/jan</a></td></tr><tr><td>Jan: download Site oficial</td><td><a href="https://jan.ai">https://jan.ai</a></td></tr><tr><td>Jan + Claude Code Documentação</td><td><a href="https://docs.jan.ai/desktop/integrations/claude-code">https://docs.jan.ai/desktop/integrations/claude-code</a></td></tr><tr><td>caveman GitHub</td><td><a href="https://github.com/JuliusBrussee/caveman">https://github.com/JuliusBrussee/caveman</a></td></tr><tr><td>Claude Code Documentação</td><td><a href="https://code.claude.com/docs">https://code.claude.com/docs</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Dfz2XsSoVIm/">https://www.instagram.com/p/Dfz2XsSoVIm/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Dfz2XsSoVIm//">instagram.com/p/Dfz2XsSoVIm/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: limite-chatgpt.</footer></div></body></html>

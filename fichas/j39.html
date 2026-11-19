@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j39 · Edite seus vídeos com o Claude, em 5 passos — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Edite seus vídeos com o Claude, em 5 passos</h1><p class="lead">Guia j39 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Edite seus vídeos com o Claude, em 5 passos</p>
+<p>A ideia é simples: você grava, solta o arquivo numa pasta e pede pro Claude Code editar. Ele não assiste o vídeo como a gente: ele lê o vídeo. Escreve cada palavra que você falou, com o segundo exato de cada uma, e olha imagens soltas do vídeo quando precisa decidir um corte. Com isso ele corta, monta, anima e exporta usando programas grátis que rodam no seu computador.</p>
+<p>O Claude Code é o app do Claude que mexe nos arquivos do seu computador. Ele fica na aba Code do app do Claude (Mac e Windows) e também roda no terminal. Precisa de um plano pago do Claude: Pro, Max, Ultra, Team ou Enterprise. O plano grátis não inclui o Claude Code.</p>
+<p>Os três programas que ele usa são grátis. Siga os passos na ordem: primeiro a instalação, depois o editor, depois os 5 passos do carrossel. Em cada um tem um prompt pronto pra copiar e colar no Claude Code.</p>
+<p>Do zero ao vídeo pronto</p>
+<h2>01 · Instale o Claude Code</h2>
+<p>O app que faz a edição</p>
+<p>O jeito mais fácil: baixe o app do Claude em claude.com/download, entre na sua conta e abra a aba Code. Escolha uma pasta do seu computador pra ser a pasta dos vídeos, por exemplo Videos/edicao.</p>
+<p>Se preferir o terminal, a instalação oficial no Mac e no Linux é este comando (no Windows, use winget install Anthropic.ClaudeCode). Depois, entre na pasta dos vídeos e digite claude.</p>
+<div class="lbl2">Comando no terminal (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+02
+Instale os três programas</div>
+<p>FFmpeg, Whisper e HyperFrames</p>
+<p>FFmpeg corta, junta e exporta o vídeo. Whisper escreve cada palavra que você fala, com o tempo dela (é o que deixa o Claude cortar no lugar certo). HyperFrames transforma uma página da web em animação de vídeo: títulos, cards, números subindo.</p>
+<p>Você não precisa digitar comando nenhum. Cole o prompt abaixo no Claude Code e aprove cada passo. Ele explica o que vai rodar antes de rodar.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Quero editar vídeos com você aqui no Claude Code. Antes de tudo, confira se este computador tem estes três programas e instale o que faltar, um de cada vez, me explicando em português simples o que cada comando faz antes de rodar:</div>
+<p>1. FFmpeg (corta, junta e exporta vídeo).
+2. Whisper, da OpenAI (transcreve a fala com o tempo de cada palavra). Ele precisa do Python e do FFmpeg.
+3. HyperFrames, da HeyGen (transforma HTML em vídeo). Ele precisa do Node.js 22 ou mais novo. Instale o plugin oficial dele pro Claude Code.</p>
+<p>No fim, rode um teste rápido de cada um e me mostre uma lista do que ficou instalado, com a versão. Não comece nenhuma edição ainda.</p>
+<p>Se quiser conferir ou fazer na mão, estes são os comandos dos sites oficiais. No Mac, o FFmpeg sai pelo Homebrew. No Windows, pelo Chocolatey ou pelo Scoop (choco install ffmpeg ou scoop install ffmpeg).</p>
+<h2>03 · Os comandos, se for fazer na mão</h2>
+<p>Mac, com o Homebrew instalado</p>
+<p>As duas primeiras linhas instalam o FFmpeg e o Whisper. As duas últimas instalam o plugin do HyperFrames no Claude Code. Depois de instalar o plugin, feche e abra o Claude Code de novo.</p>
+<div class="lbl2">Comandos no terminal</div>
+<div class="code">brew install ffmpeg
+pip install -U openai-whisper
+claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes
+04
+Monte o seu editor de vídeo</div>
+<p>Uma página no seu computador, feita pelo Claude</p>
+<p>Esse é o coração do método. Em vez de um app de edição, o Claude Code cria uma página que abre no seu navegador, só no seu computador. Nela você vê a prévia do vídeo, a edição frase por frase, as notas e a linha do tempo. Você assiste ali e anota o que mudar. Ele lê as notas e refaz.</p>
+<p>Cole o prompt abaixo uma vez. Ele vale pra todos os vídeos que você editar depois.</p>
+<div class="lbl2">Prompt do editor (completo)</div>
+<div class="code">Monte pra mim um editor de vídeo que roda só neste computador, numa página que abre no navegador. Use o FFmpeg, o Whisper e o HyperFrames que já estão instalados. Regras do projeto:</div>
+<p>1. Cada vídeo tem uma pasta. O arquivo bruto fica em bruto/ e nunca é alterado. Tudo o que você gerar vai pra edit/.
+2. A edição é dividida em frases: cada frase falada vira uma linha, com número (c01, c02...), o tempo de início e o texto.
+3. A página tem 4 partes:
+   - Prévia: o vídeo editado, com play, pausa e avanço de um quadro.
+   - Frases: a lista das frases, destacando a que está tocando. Clicar numa frase pula pra ela.
+   - Notas: quando eu pausar e apertar a tecla N, abre uma caixa pra eu escrever uma nota. A nota grava o segundo exato e o número da frase, e fica salva num arquivo edit/notas.md.
+   - Linha do tempo: os cortes e as cenas, com uma marca no ponto que está tocando.
+4. Quando eu disser &quot;lê as notas&quot;, você abre o notas.md, corrige só o que cada nota pede, refaz só as cenas afetadas e marca a nota como &quot;feito&quot; com a data.
+5. Guarde as decisões num edit/projeto.md, pra próxima conversa continuar de onde parou.</p>
+<p>Depois de montar, abra a página, me mostre como ela ficou e me explique em português simples como usar. Não edite nenhum vídeo ainda.</p>
+<h2>05 · Passo 1: solte a gravação crua</h2>
+<p>Ele escreve cada palavra e fica com a melhor tentativa</p>
+<p>Grave do jeito que for mais fácil: pode errar, repetir a frase, recomeçar. Coloque o arquivo na pasta bruto/ de um vídeo novo e mande o prompt. O Claude transcreve tudo com o Whisper, acha as repetições, fica com a melhor tentativa de cada frase e corta os silêncios.</p>
+<p>Antes de cortar, ele te mostra o plano. Confira o arquivo CORTES.md: ele diz o que saiu e por quê.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Coloquei a gravação crua na pasta bruto/ deste vídeo. Transcreva com o Whisper, com o tempo de cada palavra. Depois:</div>
+<p>1. Ache as frases que eu repeti ou recomecei e fique com a melhor tentativa completa de cada uma.
+2. Tire os silêncios longos, os &quot;é...&quot;, as frases incompletas e o que eu falei só pra mim (tipo &quot;de novo&quot;, &quot;gancho um&quot;).
+3. Nunca corte no meio de uma palavra.
+4. Escreva um edit/CORTES.md com uma tabela: trecho (em segundos), o que eu falei e por que saiu.</p>
+<p>Me mostre o plano antes de cortar e espere eu aprovar. Depois, monte o corte e abra no editor.</p>
+<h2>06 · Passo 2: passe o seu gosto</h2>
+<p>Ele transforma uma referência em regras</p>
+<p>Mande um vídeo ou umas imagens com o visual que você curte: um Reel que você admira, prints de uma marca, um vídeo seu que deu certo. O Claude olha imagens tiradas da referência e escreve as regras num arquivo gosto.md. A partir daí, todo vídeo segue essas regras.</p>
+<p>Leia as regras e risque o que não for a sua cara. Elas são suas.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Coloquei na pasta referencias/ um vídeo (ou imagens) com o visual que eu quero. Tire imagens do vídeo a cada segundo, olhe com atenção e escreva um gosto.md com as regras desse estilo, em frases curtas e práticas: cores, fontes, tamanho e posição da legenda, como entram os títulos e os cards, ritmo dos cortes, quando aparece um número e como ele anima. Numere as regras. Não copie nada da referência (logo, foto, texto): só o jeito. Me mostre as regras pra eu marcar o que manter.
+07
+Passo 3: o roteiro de cenas</div>
+<p>Ele decide o que aparece em cada frase</p>
+<p>Agora o Claude planeja a parte visual: pra cada frase que você fala, o que aparece na tela. Pode ser só você, um card com o título, um print, um antes e depois, uma animação. Ele escreve tudo num ROTEIRO.md antes de criar qualquer coisa, e você aprova.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Com o corte aprovado e as regras do gosto.md, escreva um edit/ROTEIRO.md com uma linha por frase: número da cena, o tempo, o que eu falo e o que aparece na tela. Use o HyperFrames pras animações e os cards. Cada animação começa um pouco antes da palavra que ela mostra, pra chegar junto com a fala. Não invente números nem fatos que eu não falei. Me mostre o roteiro antes de criar as cenas.
+08
+Passo 4: assista e deixe as notas</div>
+<p>Pausa, aperta N, escreve</p>
+<p>Abra o editor e assista o vídeo inteiro. Onde algo te incomodar, pause no segundo exato, aperte N e escreva o que mudar, do seu jeito, como falaria pra um editor. Quando terminar, mande o prompt. Ele corrige só o que as notas pedem e não mexe no resto.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Lê as notas. Corrija só o que cada nota pede, refaça só as cenas afetadas e não mude mais nada. Depois marque cada nota como feita e me diga, em uma linha por nota, o que você mudou.
+09
+Passo 5: som e exportação</div>
+<p>Efeitos no ponto certo e o arquivo final conferido</p>
+<p>Por último, o som: efeitos sonoros curtos nos momentos certos (sem exagero) e o volume acertado. Depois ele exporta o vídeo e confere o arquivo final antes de te entregar. Se você gravou em 4K, dá pra exportar em 4K. Pra Reels, 1080×1920 já resolve.</p>
+<p>Pros efeitos, use sons que você tem direito de usar: os seus, bancos grátis com licença clara ou a biblioteca de áudio da própria rede.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Agora o som. Coloque os efeitos sonoros da pasta sons/ nos momentos que pedem destaque (entrada de card, número, troca de cena), no máximo 8 a cada 30 segundos, e sempre abaixo da minha voz. Acerte o volume final em -14 LUFS. Depois exporte o vídeo vertical em 1080x1920 (ou 2160x3840, se o bruto for 4K) e confira o arquivo final com o ffprobe: tamanho, duração, volume, se não tem quadro preto e se nenhuma palavra ficou cortada. Me mostre o resultado da conferência.
+Bônus: pra edição sair redonda
+Atalho pronto: o video-use</div>
+<p>Se quiser pular a montagem, existe um projeto aberto que já faz esse fluxo no Claude Code: o video-use, do time do browser-use (licença MIT). Ele usa o ElevenLabs pra transcrever, então pede uma chave de API do ElevenLabs. O link está aqui embaixo.</p>
+<p>Sempre peça o plano antes</p>
+<p>Em todo passo, peça pro Claude mostrar o plano e esperar a sua aprovação. É assim que você continua sendo o editor, e ele, quem executa.</p>
+<p>O bruto nunca é alterado</p>
+<p>Mantenha a gravação original intacta na pasta bruto/. Se algo der errado, é só pedir pra refazer a partir dela.</p>
+<p>Grave pensando no corte</p>
+<p>Errou? Pare, respire e fale a frase inteira de novo. Frase completa vira corte limpo, e a melhor tentativa é fácil de achar.</p>
+<p>Confira os fatos do vídeo</p>
+<p>O Claude anima o que você fala. Se tiver número, preço ou nome de ferramenta, confira antes de publicar.</p>
+<p>Links
+Instalar o Claude Code
+Documentação oficial
+Claude Code no app do Claude
+Documentação oficial
+FFmpeg
+Site oficial
+Whisper
+GitHub da OpenAI
+HyperFrames
+GitHub da HeyGen
+video-use
+GitHub do browser-use
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O segredo não é o prompt, é o gosto.md e as notas. Nos primeiros vídeos você vai deixar bastante nota. A cada vídeo, pede pro Claude transformar as notas que se repetem em regra nova no gosto.md. Em poucas semanas ele edita do seu jeito já na primeira versão.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j39/guia.pdf">https://guias.avoraai.io/j39/guia.pdf</a></td><td>Caminho padrão /j39/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j39</td><td><a href="https://guias.avoraai.io/j39/obrigado">https://guias.avoraai.io/j39/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Claude Code no app do Claude Documentação oficial</td><td><a href="https://code.claude.com/docs/en/desktop-quickstart">https://code.claude.com/docs/en/desktop-quickstart</a></td></tr><tr><td>FFmpeg Site oficial</td><td><a href="https://ffmpeg.org/download.html">https://ffmpeg.org/download.html</a></td></tr><tr><td>Whisper GitHub da OpenAI</td><td><a href="https://github.com/openai/whisper">https://github.com/openai/whisper</a></td></tr><tr><td>HyperFrames GitHub da HeyGen</td><td><a href="https://github.com/heygen-com/hyperframes">https://github.com/heygen-com/hyperframes</a></td></tr><tr><td>video-use GitHub do browser-use</td><td><a href="https://github.com/browser-use/video-use">https://github.com/browser-use/video-use</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Dfx6zrJgFeI/">https://www.instagram.com/p/Dfx6zrJgFeI/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Dfx6zrJgFeI//">instagram.com/p/Dfx6zrJgFeI/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: aula-video-claude.</footer></div></body></html>

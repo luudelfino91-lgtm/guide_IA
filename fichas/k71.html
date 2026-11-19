@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k71 · Do catálogo do WhatsApp a uma loja online, com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Do catálogo do WhatsApp a uma loja online, com o Claude</h1><p class="lead">Guia k71 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Do catálogo do WhatsApp a uma loja online, com o Claude</p>
+<p>Muito negócio pequeno vende pelo WhatsApp com o catálogo em fotos soltas, e o dono passa o dia respondendo “preço?”. A ideia aqui é transformar esse catálogo numa loja online simples: o cliente vê os produtos e os preços, monta o carrinho e o pedido chega pronto no WhatsApp do dono.</p>
+<p>Onde rodar: no Claude Code, o Claude que trabalha numa pasta do seu computador (no terminal ou na aba Code do app do Claude). Ele lê as fotos e os prints, cria a planilha e monta os arquivos da loja. Crie uma pasta pro negócio e ponha dentro os prints do catálogo, as fotos e a lista de preços.</p>
+<p>A verdade sobre o WhatsApp: o Claude não entra no WhatsApp do negócio nem puxa o catálogo sozinho. Você tira os prints do catálogo do WhatsApp Business (ou pede as fotos e a lista ao dono) e manda pro Claude. O pedido volta pro WhatsApp pelo link oficial de conversa, o wa.me, sem integração paga.</p>
+<p>Troque o que está entre [colchetes] e cole um prompt de cada vez, na mesma conversa.</p>
+<p>Os 6 prompts, do catálogo à entrega</p>
+<h2>01 · 1. Organizar o catálogo</h2>
+<p>De fotos soltas a uma planilha</p>
+<p>O Claude lê os prints e as fotos e monta a planilha da loja, o produtos.csv. O que não estiver nas fotos fica como “a confirmar”, e no fim vem a lista de perguntas pro dono.</p>
+<div class="lbl2">Prompt 01 · Organizar o catálogo</div>
+<div class="code">Você vai passar o catálogo de [NEGÓCIO] pra uma loja online. Te mando o que tem: prints do catálogo do WhatsApp Business, as fotos soltas que o dono me mandou e a lista de preços. Monta um produtos.csv com: nome, categoria, preço, variações (tamanho, cor, medida), descrição curta, foto (nome do arquivo) e se tem estoque. O que faltar, &quot;a confirmar&quot;: não invente preço nem medida. No fim, a lista de perguntas pro dono.
+02
+2. Categorias e textos</div>
+<p>O que o cliente pergunta, já respondido</p>
+<p>Agora a planilha ganha categorias do jeito que o cliente procura e um texto curto pra cada produto, com medida, material e pra que serve.</p>
+<div class="lbl2">Prompt 02 · Categorias e textos</div>
+<div class="code">Com o produtos.csv, organiza as categorias do jeito que o cliente procuraria (no máximo [6]) e escreve pra cada produto um título claro e uma descrição de duas linhas com o que importa na compra: medida, material e pra que serve. No tom de [NEGÓCIO], sem exagero e sem prometer o que o dono não disse. Renomeia as fotos com o nome do produto.
+03
+3. Montar a loja</div>
+<p>Leve, primeiro pro celular</p>
+<p>Um site simples, sem sistema de loja pago: as páginas leem os produtos da planilha. Pra mudar um preço, muda na planilha e publica de novo.</p>
+<div class="lbl2">Prompt 03 · Montar a loja</div>
+<div class="code">Monta a loja como um site estático, pensado primeiro pro celular: início com as categorias, uma página por categoria, a ficha de cada produto com foto, preço e variações, e um carrinho que guarda os produtos no navegador. Leve, com o logo e as cores de [NEGÓCIO]. Os produtos saem do produtos.csv: se um preço mudar, muda lá e publica de novo. Me mostra cada tela antes de seguir.
+04
+4. O pedido pelo WhatsApp</div>
+<p>O pedido chega pronto</p>
+<p>O botão do carrinho abre uma conversa com o dono pelo link oficial do WhatsApp, com a mensagem já escrita. O número vai só com dígitos: código do país, DDD e número (ex.: 5511999999999), sem espaço, parêntese ou traço.</p>
+<p>Não tem pagamento dentro da loja: o dono combina o pagamento na conversa, como já faz hoje.</p>
+<div class="lbl2">Prompt 04 · O pedido pelo WhatsApp</div>
+<div class="code">Agora o pedido. No carrinho, coloca um botão &quot;Pedir pelo WhatsApp&quot; que abre uma conversa com o número [NÚMERO SÓ COM DÍGITOS, EX.: 5511999999999] pelo link oficial https://wa.me/NÚMERO?text=MENSAGEM. Antes do botão, pede só o nome da pessoa. A mensagem já vai escrita: &quot;Oi! Sou [nome], quero:&quot;, uma linha por produto com quantidade, nome, variação e subtotal, e o total no fim. Codifica a mensagem pro link, com acentos e quebras de linha funcionando. Testa com 3 produtos e me mostra a mensagem que vai chegar.
+05
+5. Publicar</div>
+<p>No ar, no plano grátis</p>
+<p>O Cloudflare Pages tem plano grátis pra sites como esse. O jeito mais fácil é arrastar a pasta da loja no painel: Workers &amp; Pages &gt; Create application &gt; a opção de arrastar e soltar os arquivos (até 1.000 arquivos, 25 MiB cada). A loja ganha um endereço que termina em .pages.dev.</p>
+<p>Se você está no Claude Code, ele também pode publicar sozinho com npx wrangler pages deploy &lt;pasta&gt; (pede pra você entrar na sua conta da Cloudflare). O domínio próprio, se o dono quiser, é pago à parte.</p>
+<div class="lbl2">Prompt 05 · Publicar</div>
+<div class="code">Prepara a loja pra publicar no Cloudflare Pages: confere se todos os links e fotos funcionam, deixa as fotos leves (até [200] KB cada, sem perder qualidade visível), cria uma página de &quot;não encontrado&quot; e me diz qual pasta eu subo. Depois me explica, passo a passo e sem termo técnico, como publicar arrastando a pasta no painel da Cloudflare e como ligar o domínio de [NEGÓCIO], se ele tiver um.
+06
+6. A entrega</div>
+<p>O LEIA-ME e a mensagem pro dono</p>
+<p>Por último, o manual pro dono atualizar a loja sozinho e a mensagem de entrega, com o que está incluído, o que falta confirmar e quanto custa manter.</p>
+<div class="lbl2">Prompt 06 · A entrega</div>
+<div class="code">Escreve o LEIA-ME da loja pro dono, em português simples: como trocar um preço ou uma foto no produtos.csv, como pôr e tirar produto, como publicar de novo e quem chamar se algo quebrar. Depois escreve a mensagem de entrega pro WhatsApp do dono: o link da loja, o que está incluído, o que ficou &quot;a confirmar&quot; (a lista de perguntas do primeiro prompt), quanto custa manter (hospedagem no plano grátis do Cloudflare Pages; domínio, se ele quiser, pago à parte) e que mudança grande depois se orça à parte. Curta e sem termo técnico.
+Bônus: três coisas claras antes de vender
+As fotos e os preços são do dono</div>
+<p>Você organiza. Não inventa medida, preço nem estoque: o que falta vira pergunta pro dono.</p>
+<p>Fica claro quem atualiza</p>
+<p>O LEIA-ME do prompt 6 mostra como trocar um preço sem chamar ninguém.</p>
+<p>Quanto custa manter</p>
+<p>Hospedagem no plano grátis do Cloudflare Pages. Domínio próprio, se ele quiser, é pago à parte. Combine uma cobrança pela loja publicada e orce à parte as mudanças grandes.</p>
+<p>Links
+Link de conversa do WhatsApp (wa.me)
+Central de Ajuda do WhatsApp
+Publicar arrastando a pasta
+Documentação do Cloudflare Pages
+Limites do plano grátis
+Documentação do Cloudflare Pages
+Claude Code no app do Claude
+Documentação do Claude Code
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece por um negócio que você conhece: a loja da sua tia, o ateliê de um amigo. Faça a primeira de graça, com o prompt 1 bem feito (a lista de perguntas pro dono é ouro), e use o resultado como exemplo pra mostrar pros próximos.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k71/guia.pdf">https://guias.avoraai.io/k71/guia.pdf</a></td><td>Caminho padrão /k71/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k71</td><td><a href="https://guias.avoraai.io/k71/obrigado">https://guias.avoraai.io/k71/obrigado</a></td></tr><tr><td>Link de conversa do WhatsApp (wa.me) Central de Ajuda do WhatsApp</td><td><a href="https://faq.whatsapp.com/5913398998672934">https://faq.whatsapp.com/5913398998672934</a></td></tr><tr><td>Publicar arrastando a pasta Documentação do Cloudflare Pages</td><td><a href="https://developers.cloudflare.com/pages/get-started/direct-upload/">https://developers.cloudflare.com/pages/get-started/direct-upload/</a></td></tr><tr><td>Limites do plano grátis Documentação do Cloudflare Pages</td><td><a href="https://developers.cloudflare.com/pages/platform/limits/">https://developers.cloudflare.com/pages/platform/limits/</a></td></tr><tr><td>Claude Code no app do Claude Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/desktop-quickstart">https://code.claude.com/docs/en/desktop-quickstart</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: catalogo-whatsapp-claude.</footer></div></body></html>

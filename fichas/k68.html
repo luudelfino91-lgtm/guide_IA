@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k68 · O Claude com um time completo — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O Claude com um time completo</h1><p class="lead">Guia k68 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O Claude com um time completo</p>
+<p>Um MCP é uma &quot;tomada&quot; que liga o Claude a outra ferramenta. Sozinho, o Claude escreve o código. Com estes 5 MCPs ligados, ele também lê o manual atualizado, abre o navegador pra ver o erro, testa o site clicando como gente, cuida das tarefas no GitHub e mexe no banco de dados. É como dar um time a ele.</p>
+<p>Os 5 são de código aberto e gratuitos de instalar. Três são feitos por empresas grandes: o Chrome DevTools MCP é do time do Chrome (Google), o Playwright MCP é da Microsoft e o GitHub MCP é do próprio GitHub. O Context7 é da Upstash e o Supabase MCP é do time do Supabase.</p>
+<p>Antes de tudo: os comandos abaixo são pro Claude Code, que precisa de um plano Pro, Max, Ultra, Team, Enterprise ou de uma conta do Console (o plano grátis não inclui). Os comandos rodam no Terminal, fora do Claude Code. Depois de ligar, abra o claude de novo e digite /mcp pra ver quem está conectado. Tudo foi conferido nas páginas oficiais em 19 de novembro de 2026.</p>
+<p>Ligue o time, um por um</p>
+<h2>01 · Deixe o Claude Code instalado e o Node.js também</h2>
+<p>O Claude Code é o chefe do time; o Node.js roda 3 dos 5</p>
+<p>Abra o Terminal (no Mac, procure Terminal no Spotlight) e cole o comando de instalação oficial do Claude Code. Depois rode claude e entre com a sua conta. Instale também o Node.js (versão LTS, em nodejs.org), que o Chrome DevTools MCP e o Playwright MCP usam.</p>
+<div class="lbl2">Terminal (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<p>No Windows, use o PowerShell: irm https://claude.ai/install.ps1 | iex.</p>
+<h2>02 · 1. O pesquisador: Context7</h2>
+<p>Manual atualizado antes de o Claude escrever</p>
+<p>O Context7 puxa a documentação atual da versão exata da ferramenta que você usa, pra o Claude não escrever código em cima de manual velho. Crie uma chave grátis em context7.com/dashboard (ela dá mais consultas) e troque SUA_CHAVE por ela:</p>
+<div class="lbl2">Terminal</div>
+<div class="code">claude mcp add --scope user --header &quot;Authorization: Bearer SUA_CHAVE&quot; --transport http context7 https://mcp.context7.com/mcp</div>
+<p>Pra usar, é só escrever use context7 no fim do pedido, ou pôr no seu CLAUDE.md a regra: &quot;Sempre use o Context7 quando eu precisar de documentação de biblioteca ou de passos de instalação&quot;. Alternativa oficial: npx ctx7 setup --claude faz login, cria a chave e configura sozinho (pede Node.js 22.13 ou mais novo).</p>
+<h2>03 · 2. O caça-erros: Chrome DevTools MCP</h2>
+<p>Abre um Chrome de verdade e lê o que deu errado</p>
+<p>Ele deixa o Claude abrir o Chrome, ler os erros que aparecem no navegador, ver os pedidos de rede, tirar print e medir a velocidade da página. Precisa do Google Chrome instalado. O --scope user deixa ele ligado em todos os seus projetos:</p>
+<div class="lbl2">Terminal</div>
+<div class="code">claude mcp add chrome-devtools --scope user -- npx chrome-devtools-mcp@latest</div>
+<p>Teste com o pedido da própria documentação: Check the performance of https://developers.chrome.com (ou em português: &quot;mede a velocidade de https://developers.chrome.com&quot;). Cuidado: ele enxerga tudo o que estiver nesse navegador, então não use com conta pessoal aberta. Há também a versão em plugin, logo abaixo. Use um jeito ou o outro, não os dois.</p>
+<h2>04 · Opcional: o caça-erros em plugin</h2>
+<p>MCP + skills (receitas prontas de depuração) de uma vez</p>
+<p>Em vez do comando do passo anterior, dá pra instalar o plugin oficial, que traz o MCP e as skills juntos. Rode dentro do Claude Code, um comando de cada vez, e reinicie o Claude Code. Se já ligou pelo passo anterior, tire antes com claude mcp remove chrome-devtools.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/plugin marketplace add ChromeDevTools/chrome-devtools-mcp
+/plugin install chrome-devtools-mcp@chrome-devtools-plugins
+05
+3. O testador: Playwright MCP</div>
+<p>Navega, clica e preenche formulário como gente</p>
+<p>O Playwright MCP controla um navegador e lê a estrutura da página (sem precisar de print), pra testar o que o Claude acabou de construir: cadastro, formulário, carrinho, login.</p>
+<div class="lbl2">Terminal</div>
+<div class="code">claude mcp add playwright -- npx @playwright/mcp@latest</div>
+<p>A própria Microsoft avisa que, pra agentes de código como o Claude Code, a versão de terminal com skills (Playwright CLI, em github.com/microsoft/playwright-cli) gasta menos da memória do Claude. O MCP continua indicado pra testes longos e exploratórios.</p>
+<h2>06 · 4. O gerente: GitHub MCP</h2>
+<p>Cuida dos repositórios, das tarefas (issues) e das mudanças (PRs)</p>
+<p>O GitHub MCP oficial deixa o Claude ler seus repositórios e o código, abrir e organizar issues, revisar e cuidar de pull requests e acompanhar as automações do GitHub, tudo sem sair da conversa.</p>
+<p>Primeiro, crie um token de acesso pessoal em github.com/settings/personal-access-tokens/new (dê só as permissões que você precisa). Depois troque SEU_TOKEN por ele:</p>
+<div class="lbl2">Terminal</div>
+<div class="code">claude mcp add-json github &#x27;{&quot;type&quot;:&quot;http&quot;,&quot;url&quot;:&quot;https://api.githubcopilot.com/mcp&quot;,&quot;headers&quot;:{&quot;Authorization&quot;:&quot;Bearer SEU_TOKEN&quot;}}&#x27;</div>
+<p>Esse é o formato oficial pro Claude Code 2.1.1 ou mais novo. Confira com claude mcp get github. Nunca mande esse token pra ninguém nem cole em print.</p>
+<h2>07 · 5. O programador do banco de dados: Supabase MCP</h2>
+<p>Cria tabelas e puxa dados só pedindo</p>
+<p>O Supabase MCP liga o Claude no seu projeto do Supabase (um banco de dados na nuvem) pra criar e organizar tabelas, consultar dados e ler as configurações. Não precisa de token: o login é pelo navegador.</p>
+<div class="lbl2">Terminal (dentro da pasta do projeto)</div>
+<div class="code">claude mcp add --scope project --transport http supabase &quot;https://mcp.supabase.com/mcp&quot;</div>
+<p>Depois, no Terminal, rode claude /mcp, escolha supabase e depois Authenticate. Faça login e escolha a organização do projeto. O Supabase recomenda ler as boas práticas de segurança antes e usar um projeto de teste, não o banco com dados reais dos clientes. No painel do Supabase (aba MCP do botão Connect) dá pra gerar um link só de leitura ou preso a um projeto.</p>
+<h2>08 · Ponha o time pra trabalhar junto</h2>
+<p>Um pedido, os 5 MCPs</p>
+<p>Com os 5 ligados, peça uma tarefa inteira e diga quem faz o quê. Troque a parte entre colchetes pelo seu projeto:</p>
+<div class="lbl2">Pedido pronto</div>
+<div class="code">Quero [uma página de cadastro de clientes no meu site]. Trabalha como um time:
+1. Use o Context7 pra ler a documentação atual das bibliotecas antes de escrever.
+2. Crie a tabela de clientes no Supabase pelo MCP do Supabase e me mostre antes de mudar qualquer coisa.
+3. Construa a página.
+4. Abra o site com o Playwright, faça um cadastro de teste e me diga o que funcionou.
+5. Se algo quebrar, use o Chrome DevTools pra ler os erros do navegador e conserte.
+6. No fim, abra uma issue no GitHub resumindo o que foi feito e o que falta.
+Fala comigo em português e com palavras simples.
+Pra não se enrolar
+Veja quem está ligado</div>
+<p>No Terminal, claude mcp list mostra todos os MCPs e se estão conectados. Dentro do Claude Code, /mcp faz o mesmo e deixa fazer login nos que pedem.</p>
+<p>Não ligue tudo em todo projeto</p>
+<p>Cada MCP ocupa um pouco da memória do Claude. Deixe no --scope user só os que você usa sempre (Context7 e Chrome DevTools) e ligue os outros por projeto.</p>
+<p>Pra tirar um</p>
+<p>claude mcp remove &lt;nome&gt; desliga o MCP (ex.: claude mcp remove playwright).</p>
+<p>Segurança primeiro</p>
+<p>O Chrome DevTools MCP enxerga o que está no navegador, e o GitHub e o Supabase mexem em coisa sua de verdade. Use projetos de teste no começo e peça ao Claude pra mostrar o plano antes de mudar algo.</p>
+<p>Sem o Claude Code</p>
+<p>O Context7 também está no diretório de conectores do Claude (claude.ai/directory), pra usar no app do Claude e no navegador.</p>
+<p>Os links
+Context7
+GitHub · upstash/context7
+Chrome DevTools MCP
+GitHub · ChromeDevTools/chrome-devtools-mcp
+Playwright MCP
+GitHub · microsoft/playwright-mcp
+GitHub MCP Server
+GitHub · github/github-mcp-server
+Supabase MCP
+GitHub · supabase/mcp
+Supabase MCP: instalação por cliente
+supabase.com/docs
+Instalar o Claude Code
+Documentação oficial do Claude Code
+Conectar MCP no Claude Code
+Documentação oficial do Claude Code
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece com dois: o Context7 (pro Claude parar de usar manual velho) e o Chrome DevTools (pra ele ver o erro em vez de você copiar e colar). Ligue o Playwright quando quiser testar o site, e o GitHub e o Supabase quando o projeto já estiver andando. Time bom cresce aos poucos.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k68/guia.pdf">https://guias.avoraai.io/k68/guia.pdf</a></td><td>Caminho padrão /k68/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k68</td><td><a href="https://guias.avoraai.io/k68/obrigado">https://guias.avoraai.io/k68/obrigado</a></td></tr><tr><td>Context7 GitHub · upstash/context7</td><td><a href="https://github.com/upstash/context7">https://github.com/upstash/context7</a></td></tr><tr><td>Chrome DevTools MCP GitHub · ChromeDevTools/chrome-devtools-mcp</td><td><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">https://github.com/ChromeDevTools/chrome-devtools-mcp</a></td></tr><tr><td>Playwright MCP GitHub · microsoft/playwright-mcp</td><td><a href="https://github.com/microsoft/playwright-mcp">https://github.com/microsoft/playwright-mcp</a></td></tr><tr><td>GitHub MCP Server GitHub · github/github-mcp-server</td><td><a href="https://github.com/github/github-mcp-server">https://github.com/github/github-mcp-server</a></td></tr><tr><td>Supabase MCP GitHub · supabase/mcp</td><td><a href="https://github.com/supabase/mcp">https://github.com/supabase/mcp</a></td></tr><tr><td>Supabase MCP: instalação por cliente supabase.com/docs</td><td><a href="https://supabase.com/docs/guides/getting-started/mcp">https://supabase.com/docs/guides/getting-started/mcp</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Conectar MCP no Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: mcps-time-claude.</footer></div></body></html>

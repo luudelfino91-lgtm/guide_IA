@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j79 · Os 5 plugins grátis que deixam o Claude Code mais forte — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 5 plugins grátis que deixam o Claude Code mais forte</h1><p class="lead">Guia j79 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 5 plugins grátis que deixam o Claude Code mais forte</p>
+<p>O Claude Code é o Claude que trabalha direto no seu computador, pelo terminal. Os 5 do Reel somam coisas que ele não tem sozinho: memória entre conversas, IA grátis pra testar, uma lista do que vale ligar no seu projeto, uma revisão do plano antes de programar e uma biblioteca de telas prontas.</p>
+<p>Os comandos com /plugin você digita dentro do Claude Code. Os outros vão no terminal, fora dele. Vários usam o Node.js (ele traz o comando npx): se ainda não tem, instale pelo site oficial (link no fim).</p>
+<p>Tudo foi conferido no GitHub e nas páginas oficiais em 17 de novembro de 2026. Projeto assim muda rápido: se algum passo não bater, vale o que está no link de cada um.</p>
+<p>Os 5, um por um</p>
+<h2>01 · 1 · Claude Mem</h2>
+<p>Memória pro Claude entre conversas · thedotmack/claude-mem · 117,7 mil estrelas</p>
+<p>Toda conversa nova, o Claude esquece o que vocês fizeram. O Claude Mem guarda o que acontece em cada sessão e devolve o que importa nas próximas: ele lembra dos seus projetos e do que já foi resolvido, então você não explica tudo de novo.</p>
+<p>A memória fica no seu computador (na pasta ~/.claude-mem). A sincronização na nuvem só liga se você quiser.</p>
+<p>O que é grátis: o programa é grátis e de código aberto (Apache 2.0). Na instalação, ele oferece o claude-mem observer, um serviço pago com 30 dias de teste que pede cartão. Pra ficar no grátis, escolha o seu plano da Anthropic como provedor da memória (ou uma chave sua). Aí a memória usa o seu próprio plano do Claude.</p>
+<div class="lbl2">No terminal</div>
+<div class="code">npx claude-mem install</div>
+<p>O instalador acha o Claude Code no seu computador e pergunta o que configurar. Na hora de escolher o provedor da memória, escolha o seu plano da Anthropic se não quiser o teste pago.</p>
+<p>Também dá pra instalar por dentro do Claude Code, pelo catálogo do próprio projeto (os dois comandos /plugin estão no GitHub dele). Use um caminho só.</p>
+<p>Não use npm install -g claude-mem: o projeto avisa que esse comando instala só a biblioteca, sem a memória funcionando.</p>
+<h2>02 · 2 · FreeLLMAPI</h2>
+<p>IA grátis de várias empresas, pra testar · tashfeenahmed/freellmapi · 53,6 mil estrelas</p>
+<p>Várias empresas de IA dão uma cota grátis todo mês. O FreeLLMAPI junta essas cotas num endereço só: segundo o projeto, somadas elas passam de 10 bilhões de tokens (pedaços de texto) por mês. Quando a cota de uma acaba, ele pula sozinho pra próxima.</p>
+<p>Não é chave pirata nem revenda: você cria a sua conta grátis em cada empresa e cola as suas chaves no painel dele. Vale o termo de uso de cada empresa.</p>
+<p>É pra testar: o próprio projeto diz que é para experimento e aprendizado, não para produto de verdade. Ligado no Claude Code, quem responde passam a ser os modelos grátis dessas empresas, não o Claude, e o projeto avisa que eles não são os mais fortes e que a qualidade cai no fim do dia, quando as cotas acabam.</p>
+<p>O que é grátis: o programa (MIT). Existe um plano pago opcional, que só atualiza a lista de modelos mais rápido.</p>
+<p>No terminal (a 1ª linha precisa do Docker; no Mac e no Windows, dá pra usar o app no lugar dela)</p>
+<div class="code">curl -fsSL https://freellmapi.co/install.sh | bash</div>
+<p># depois, pra ligar no Claude Code (endereço e chave do seu painel):
+npx freellmapi setup-claude --url http://localhost:3001 --api-key SUA-CHAVE</p>
+<p>No Mac e no Windows, o jeito mais simples é o app: baixe na página de versões do projeto (no Windows, pela Microsoft Store). Link no fim.</p>
+<p>Abra o painel, crie a conta grátis em cada empresa que quiser usar e cole as chaves em Keys. O painel mostra a sua chave única.</p>
+<p>O segundo comando liga o Claude Code no FreeLLMAPI: troque o endereço e a SUA-CHAVE pelo que o seu painel mostrar.</p>
+<h2>03 · 3 · Claude Code Setup</h2>
+<p>O plugin da própria Anthropic · catálogo oficial · 195 mil instalações</p>
+<p>É da Anthropic, a dona do Claude. Ele lê o seu projeto e te diz quais automações valem a pena ali: quais ferramentas ligar (tipo o Playwright, que deixa o Claude testar o site), quais habilidades e ações automáticas criar e quais ajudantes revisores montar (de segurança, por exemplo).</p>
+<p>Ele só lê, não muda nada: dá as 1 ou 2 melhores sugestões de cada tipo, e você decide o que fazer.</p>
+<p>O que é grátis: tudo. O uso conta no seu plano do Claude.</p>
+<div class="lbl2">Dentro do Claude Code (a 1ª linha só se ele não conhecer o catálogo oficial)</div>
+<div class="code">/plugin marketplace add anthropics/claude-plugins-official
+/plugin install claude-code-setup@claude-plugins-official</div>
+<p>Depois, dentro da pasta do seu projeto, peça: recomenda automações pra este projeto. Pra um tipo só: quais ferramentas eu devia ligar aqui?</p>
+<h2>04 · 4 · Elephant-Goldfish</h2>
+<p>Revisão do plano antes de programar · google/elephant-goldfish-model · 20,4 mil estrelas</p>
+<p>Saiu no GitHub do Google. Antes de programar, um agente que conhece a conversa escreve o plano. Depois, outros agentes, que não viram a conversa, leem só o plano e apontam o que está faltando ou confuso.</p>
+<p>Detalhe: o próprio projeto avisa que não é um produto oficialmente suportado pelo Google. É código aberto (Apache 2.0), grátis.</p>
+<div class="lbl2">No terminal</div>
+<div class="code">claude plugin marketplace add google/elephant-goldfish-model
+claude plugin install egm@egm</div>
+<p>Abra uma sessão nova do Claude Code depois de instalar. Os comandos dele começam com /egm:, por exemplo /egm:egm-review seguido do arquivo do plano.</p>
+<h2>05 · 5 · 21st</h2>
+<p>Biblioteca de telas prontas · 21st.dev · mais de 12 mil pedaços de tela</p>
+<p>O 21st dá pro Claude uma biblioteca com mais de 12 mil pedaços de tela prontos, tipo botões, menus e páginas inteiras. Você pede, o Claude busca na biblioteca e coloca no seu site.</p>
+<p>O limite do grátis: a conta grátis copia 2 componentes por dia. Sem limite, é pago (a partir de US$ 6 por mês no plano anual, no dia da conferência).</p>
+<div class="lbl2">No terminal</div>
+<div class="code">npx @21st-dev/cli@latest init --client claude</div>
+<p>Ele pede a sua chave, que você gera grátis na página 21st.dev/mcp (link no fim).</p>
+<p>Depois, peça pro Claude: busca no 21st uma tabela de preços e coloca na minha página.</p>
+<p>Bônus: antes de instalar
+Por qual começar</p>
+<p>O Claude Code Setup é o mais seguro pra começar: é oficial, só lê e te diz o que mais vale a pena no seu projeto. O Claude Mem vale quando você trabalha todo dia no mesmo projeto. O FreeLLMAPI é pra testar ideias sem gastar, não pro trabalho do dia a dia.</p>
+<p>O que é grátis de verdade</p>
+<p>Os 5 começam sem pagar nada. No Claude Mem, pule o teste pago e use o seu plano. No 21st, o grátis é 2 componentes por dia. O uso do Claude continua contando no seu plano.</p>
+<p>Baixe só do lugar oficial</p>
+<p>Plugin e programa rodam no seu computador. Use só os links abaixo, que são os oficiais de cada projeto, e desconfie de site com nome parecido.</p>
+<p>Os links
+Claude Mem
+1 · thedotmack/claude-mem
+FreeLLMAPI
+2 · tashfeenahmed/freellmapi
+FreeLLMAPI: app de Mac e Windows
+Página de versões do projeto
+Claude Code Setup
+3 · Catálogo oficial do Claude
+Elephant-Goldfish Model
+4 · google/elephant-goldfish-model
+21st MCP
+5 · Instalação e chave grátis
+Preços do 21st
+O limite do grátis
+Catálogo oficial de plugins
+anthropics/claude-plugins-official
+Instalar o Node.js
+Página oficial
+Reel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale os 5 de uma vez. Comece pelo Claude Code Setup, veja o que ele recomenda pro seu projeto e só depois parta pro próximo. Assim, se alguma coisa mudar no seu Claude Code, você sabe de onde veio.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j79/guia.pdf">https://guias.avoraai.io/j79/guia.pdf</a></td><td>Caminho padrão /j79/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j79</td><td><a href="https://guias.avoraai.io/j79/obrigado">https://guias.avoraai.io/j79/obrigado</a></td></tr><tr><td>Claude Mem 1 · thedotmack/claude-mem</td><td><a href="https://github.com/thedotmack/claude-mem">https://github.com/thedotmack/claude-mem</a></td></tr><tr><td>FreeLLMAPI 2 · tashfeenahmed/freellmapi</td><td><a href="https://github.com/tashfeenahmed/freellmapi">https://github.com/tashfeenahmed/freellmapi</a></td></tr><tr><td>FreeLLMAPI: app de Mac e Windows Página de versões do projeto</td><td><a href="https://github.com/tashfeenahmed/freellmapi/releases/latest">https://github.com/tashfeenahmed/freellmapi/releases/latest</a></td></tr><tr><td>Claude Code Setup 3 · Catálogo oficial do Claude</td><td><a href="https://claude.com/plugins/claude-code-setup">https://claude.com/plugins/claude-code-setup</a></td></tr><tr><td>Elephant-Goldfish Model 4 · google/elephant-goldfish-model</td><td><a href="https://github.com/google/elephant-goldfish-model">https://github.com/google/elephant-goldfish-model</a></td></tr><tr><td>21st MCP 5 · Instalação e chave grátis</td><td><a href="https://21st.dev/mcp">https://21st.dev/mcp</a></td></tr><tr><td>Preços do 21st O limite do grátis</td><td><a href="https://21st.dev/pricing">https://21st.dev/pricing</a></td></tr><tr><td>Catálogo oficial de plugins anthropics/claude-plugins-official</td><td><a href="https://github.com/anthropics/claude-plugins-official">https://github.com/anthropics/claude-plugins-official</a></td></tr><tr><td>Instalar o Node.js Página oficial</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Reel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/reel/Df2yNg0gPBY/">https://www.instagram.com/reel/Df2yNg0gPBY/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/Df2yNg0gPBY//">instagram.com/reel/Df2yNg0gPBY/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: 5-plugins-claude-code-gratis.</footer></div></body></html>

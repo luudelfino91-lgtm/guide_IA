@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k36 · 4 ferramentas grátis pra pôr efeitos sonoros nos seus vídeos do Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>4 ferramentas grátis pra pôr efeitos sonoros nos seus vídeos do Claude</h1><p class="lead">Guia k36 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>4 ferramentas grátis pra pôr efeitos sonoros nos seus vídeos do Claude</p>
+<p>Vídeo feito com o Claude (animação, demonstração de produto, Reels com letreiros) costuma sair mudo ou com uns bipes que entregam que foi feito por IA. Um whoosh na transição, um clique quando o botão aparece e um impacto no corte mudam tudo. As 4 ferramentas abaixo resolvem isso de graça. Tudo conferido nos sites e repositórios oficiais em 18 de novembro de 2026.</p>
+<p>Três delas são skills: pacotes de instruções que você instala no Claude Code (a versão do Claude que trabalha com arquivos no seu computador e pede plano pago do Claude). Depois de instalada, é só pedir em português: &quot;põe efeitos sonoros nesse vídeo&quot;. A quarta, o Openverse, é um buscador de sons com licença aberta que o Claude consegue consultar sozinho.</p>
+<p>Um aviso honesto: o Claude não escuta áudio. Essas ferramentas medem o som (volume, batida, o momento exato de cada barulho) e transformam isso em números e imagens que o Claude entende. Por isso, sempre ouça o resultado com fone antes de postar.</p>
+<p>As 4 ferramentas</p>
+<h2>01 · Barty&#x27;s Sound Effects</h2>
+<p>A skill sound-effects, do pacote motion-graphics do Barty-Bart</p>
+<p>Você manda o vídeo e ela faz o resto: monta a lista dos momentos que pedem som (cortes, coisas surgindo, cliques, digitação), acha a batida da música de fundo, acerta os cortes na batida e põe um efeito real em cada momento: whoosh, transição, pop, clique, digitação, subida, impacto, sino, glitch e ambiente.</p>
+<p>Já vem com uma biblioteca de mais de 100 sons livres (licença CC0, que pode usar até em vídeo monetizado sem dar crédito), de Kenney e Freesound. O som de digitação e uns extras vêm do Mixkit e são baixados na hora. No fim, ela entrega o vídeo com som e uma página onde você ouve cada efeito e troca o que não gostar.</p>
+<p>Precisa ter ffmpeg e Python 3.10 ou mais novo no computador (se não tiver, peça pro Claude Code instalar). Depois de instalar, peça: &quot;põe efeitos sonoros nesse vídeo&quot;.</p>
+<div class="lbl2">Instalar (no Terminal; escolha sound-effects na lista)</div>
+<div class="code">npx skills add Barty-Bart/motion-graphics
+02
+Earshot</div>
+<p>&quot;Ouvidos&quot; pro Claude, de código aberto</p>
+<p>Dá ao Claude um banco de 252 efeitos sonoros prontos (whooshes, impactos, cliques de teclado, pops, sinos, glitches e mais), feitos em código, que ele gera em segundos sem internet. E o principal: ele analisa o áudio do seu vídeo e devolve uma linha do tempo com cada som, o volume e se ele caiu no corte certo ou ficou fora do tempo.</p>
+<p>É gratuito, licença MIT, e passou de 5 mil estrelas no GitHub em pouco mais de 1 mês (criado em 15/10/2026). Roda no seu computador, sem placa de vídeo. Precisa do uv e do ffmpeg, e na primeira vez baixa dois modelos de uns 1,1 GB.</p>
+<p>Depois de ligar no Claude Code, peça: &quot;usa o earshot pra ouvir esse vídeo e me diz quais sons estão fora do tempo&quot;.</p>
+<div class="lbl2">Instalar e ligar no Claude Code (no Terminal)</div>
+<div class="code">uv tool install &quot;earshot[mcp] @ git+https://github.com/Leonxlnx/earshot&quot;
+earshot doctor --fetch
+claude mcp add earshot --scope user -e EARSHOT_THREADS=3 -- earshot mcp
+03
+Openverse API</div>
+<p>Um buscador gigante de sons com licença aberta</p>
+<p>O Openverse é um buscador de mídia com licença aberta, mantido pela comunidade do WordPress. Só de áudio, ele junta mais de 5 milhões de arquivos do Freesound, do Wikimedia Commons e do Jamendo: de passos e chuva a explosões e som ambiente. Assim o Claude acha um som gravado de verdade em vez de gerar um com cara de falso.</p>
+<p>A busca funciona sem cadastro (testamos em 18/11/2026). É só pedir pro Claude Code usar a API, com o prompt abaixo. Ele busca, baixa e já anota o autor e a licença de cada som.</p>
+<p>Atenção à licença: CC0 pode usar livre. CC BY pode usar, mas tem que dar crédito ao autor (na legenda ou na descrição). Evite NC (não comercial) em vídeo monetizado, de cliente ou de empresa.</p>
+<div class="lbl2">Prompt pronto (cole no Claude Code)</div>
+<div class="code">Busque na API do Openverse (https://api.openverse.org/v1/audio/) efeitos sonoros pra este vídeo: um whoosh pra transição, um clique e um impacto.
+Use só licença CC0 ou CC BY (parâmetro license=cc0,by).
+Baixe os 3 melhores de cada, salve na pasta sons/ e crie um arquivo CREDITOS.txt com título, autor, licença e link de cada som.
+04
+Real SFX</div>
+<p>A skill real-sfx, da Clipwing</p>
+<p>Pega sons reais, gravados, da sua própria biblioteca e põe cada um no quadro exato do vídeo, sem apagar a sua voz nem a música. Ela acha os momentos olhando a imagem (ou a lista de eventos do projeto), escolhe e ajusta os sons e devolve um MP4 novo mais uma faixa separada só com os efeitos.</p>
+<p>Ela não vem com biblioteca de sons gravados: você aponta a pasta dos seus. Pra começar sem nada, ela já traz 78 sons de interface grátis (CC0, do pacote uisfx). Sons gravados livres pra montar a sua pasta: Freesound (filtro CC0), Mixkit e Pixabay, sempre conferindo a licença.</p>
+<p>Precisa de Python 3.9 ou mais novo e ffmpeg (no Mac, o ffmpeg-full do Homebrew, que tem os filtros que ela usa). Depois de instalar, peça: &quot;põe sound design nesse vídeo&quot;.</p>
+<div class="lbl2">Instalar (no Terminal do Mac)</div>
+<div class="code">git clone https://github.com/Clipwing/skills.git clipwing-skills
+mkdir -p ~/.claude/skills
+cp -R clipwing-skills/skills/real-sfx ~/.claude/skills/
+Bônus: o prompt pra usar em qualquer uma
+O pedido que funciona</div>
+<p>&quot;Põe efeitos sonoros neste vídeo: whoosh nas transições, clique quando algo aparece na tela e um impacto no corte principal. Não apague a minha voz nem a música. No fim, me diga os 5 momentos que eu devo ouvir com fone.&quot;</p>
+<p>Menos é mais</p>
+<p>Um som por momento importante. Efeito em tudo cansa e parece amador. Peça pro Claude deixar os efeitos mais baixos que a sua voz.</p>
+<p>Guarde os créditos</p>
+<p>Peça sempre um arquivo com autor, licença e link de cada som. Se uma plataforma reclamar do áudio, é a sua prova de onde ele veio.</p>
+<p>Música é outra conversa</p>
+<p>Essas ferramentas cuidam dos efeitos. A música de fundo precisa de licença própria: use uma trilha que você tem direito de usar.</p>
+<p>Links
+Barty&#x27;s Sound Effects (motion-graphics)
+GitHub
+Earshot
+GitHub
+Openverse
+Site do buscador
+Openverse API
+Documentação
+Real SFX (Clipwing)
+GitHub
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Se você está começando, vá de Barty&#x27;s Sound Effects: instala com um comando, já vem com os sons e acerta tudo na batida da música. Depois use o Earshot pra conferir se algum som ficou fora do tempo. E nunca poste sem ouvir com fone: o Claude mede o som, mas quem escuta é você.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k36/guia.pdf">https://guias.avoraai.io/k36/guia.pdf</a></td><td>Caminho padrão /k36/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k36</td><td><a href="https://guias.avoraai.io/k36/obrigado">https://guias.avoraai.io/k36/obrigado</a></td></tr><tr><td>Barty&#x27;s Sound Effects (motion-graphics) GitHub</td><td><a href="https://github.com/Barty-Bart/motion-graphics/tree/main/skills/sound-effects">https://github.com/Barty-Bart/motion-graphics/tree/main/skills/sound-effects</a></td></tr><tr><td>Earshot GitHub</td><td><a href="https://github.com/Leonxlnx/earshot">https://github.com/Leonxlnx/earshot</a></td></tr><tr><td>Openverse Site do buscador</td><td><a href="https://openverse.org">https://openverse.org</a></td></tr><tr><td>Openverse API Documentação</td><td><a href="https://api.openverse.org/v1/">https://api.openverse.org/v1/</a></td></tr><tr><td>Real SFX (Clipwing) GitHub</td><td><a href="https://github.com/Clipwing/skills/tree/main/skills/real-sfx">https://github.com/Clipwing/skills/tree/main/skills/real-sfx</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df5cr78JZgZ/">https://www.instagram.com/p/Df5cr78JZgZ/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df5cr78JZgZ//">instagram.com/p/Df5cr78JZgZ/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: efeitos-sonoros-videos.</footer></div></body></html>

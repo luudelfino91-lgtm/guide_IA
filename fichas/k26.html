@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k26 · A skill que faz Reels no Claude sem gastar crédito de vídeo — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>A skill que faz Reels no Claude sem gastar crédito de vídeo</h1><p class="lead">Guia k26 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>A skill que faz Reels no Claude sem gastar crédito de vídeo</p>
+<p>O truque é simples: o Claude não gera o vídeo com IA. Ele escreve o Reel em código, com o Remotion, um programa grátis que transforma código em vídeo, e o seu computador gera o vídeo imagem por imagem. Não passa por nenhum gerador de vídeo, então não gasta crédito de vídeo, por mais Reels que você faça.</p>
+<p>Quem faz isso é o Claude Code, o Claude que trabalha nos arquivos do seu computador. Ele vem nos planos pagos do Claude (Pro, Max, Ultra, Team e Enterprise). Cada Reel usa o limite de uso normal do seu plano, como qualquer conversa: o que não existe é o crédito de vídeo.</p>
+<p>A skill é um arquivo de instruções que ensina o Claude a fazer o Reel sempre do mesmo jeito: gancho, roteiro, cenas em código, conferência, vídeo, capa e legenda. Você instala uma vez e chama com /reels-em-codigo e a sua ideia.</p>
+<p>Do zero ao primeiro Reel</p>
+<h2>01 · Instala o Node.js e o Claude Code</h2>
+<p>Os dois programas que fazem tudo rodar</p>
+<p>Baixe o Node.js em nodejs.org (a versão LTS) e instale como qualquer programa. É o motor que roda o Remotion.</p>
+<p>Depois abra o Terminal (no Mac) e cole o comando abaixo pra instalar o Claude Code. No Windows, o comando está na página oficial, nos links do fim do guia. Na primeira vez que você digitar claude, ele pede pra entrar na sua conta do Claude.</p>
+<div class="lbl2">Comando pra copiar (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+02
+Cria a pasta dos seus Reels</div>
+<p>Um projeto do Remotion, já com as skills oficiais dele</p>
+<p>Ainda no Terminal, cole os três comandos abaixo, um de cada vez. O primeiro cria a pasta meus-reels com o Remotion. O segundo entra nela. O terceiro instala as skills oficiais do Remotion, que ensinam o Claude a escrever o código do vídeo do jeito certo.</p>
+<div class="lbl2">Comandos pra copiar</div>
+<div class="code">npx create-video@latest --yes --blank meus-reels
+cd meus-reels
+npx remotion skills add
+03
+Copia a skill reels-em-codigo</div>
+<p>O arquivo completo, pronto pra usar</p>
+<p>Este é o texto inteiro da skill. Copie tudo, do primeiro --- até a última linha. No próximo passo o Claude salva no lugar certo pra você.</p>
+<div class="lbl2">SKILL.md pra copiar</div>
+<div class="code">---
+name: reels-em-codigo
+description: Cria um Reel vertical (1080x1920) do zero a partir de uma ideia - ganchos, roteiro, cenas escritas em código no Remotion, vídeo gerado no computador, capa e legenda. Use quando o usuário pedir um Reel, um vídeo curto ou um vídeo pro Instagram, TikTok ou Shorts.
+argument-hint: [a ideia do Reel]
+---</div>
+<p># Reels em código</p>
+<p>Ideia do Reel: $ARGUMENTS</p>
+<p>Você vai entregar um Reel pronto pra postar: o vídeo em MP4, a capa em PNG e a legenda em TXT. O vídeo é escrito em código com o Remotion e gerado imagem por imagem neste computador. Nunca use gerador de vídeo ou de imagem com IA: tudo o que aparece na tela é desenhado pelo código (texto, formas, ícones, gráficos) ou vem de arquivos que o usuário colocou na pasta public/.</p>
+<p>Se a ideia estiver vazia, pergunte qual é o assunto do Reel e pra quem ele é, e espere a resposta.</p>
+<p>## 0. Conferir a pasta</p>
+<p>- Esta pasta precisa ser um projeto Remotion (o package.json tem &quot;remotion&quot;). Se não for, avise o usuário e sugira criar um com: npx create-video@latest --yes --blank meus-reels
+- Se as skills oficiais do Remotion estiverem instaladas (/remotion-best-practices), siga as regras delas pra escrever o código. Na dúvida sobre um recurso do Remotion, consulte a documentação oficial (remotion.dev/docs) antes de escrever.
+- Se não existir node_modules, rode npm install.</p>
+<p>## 1. Gancho</p>
+<p>Escreva 5 ganchos diferentes pra ideia, com no máximo 10 palavras cada: uma promessa, uma pergunta, um erro comum, um antes e depois, um número que o usuário te passou. Escolha o mais forte e diga em uma frase por quê. O gancho aparece inteiro e legível já no primeiro quadro, porque o Instagram usa esse quadro como capa.</p>
+<p>## 2. Roteiro</p>
+<p>- De 6 a 9 cenas, de 2 a 4 segundos cada, no total entre 20 e 40 segundos.
+- Cena 1: o gancho, nos 3 primeiros segundos.
+- No meio: uma ideia por cena, sem enrolar. Cada cena tem no máximo 12 palavras na tela.
+- Última cena: o próximo passo (salvar, comentar, seguir ou o que o usuário pedir).
+- Nunca invente número, preço, resultado ou depoimento. Se a ideia pedir um dado que você não tem, pergunte ao usuário ou deixe de fora.
+- Mostre o roteiro numa tabela (cena, tempo, texto na tela, o que se mexe) e siga em frente, a menos que o usuário tenha pedido pra aprovar antes.</p>
+<p>## 3. Visual</p>
+<p>- Escolha uma paleta de 2 ou 3 cores e no máximo 2 fontes. Se a pasta tiver um arquivo marca.md, use as cores, fontes e o @ que estão nele.
+- Texto grande: título com 90 px ou mais e texto corrido com 54 px ou mais.
+- Deixe livres uns 250 px embaixo e 150 px em cima, onde o Instagram põe os botões, o nome e a legenda.
+- Movimento em toda cena: entrada com mola (spring), troca de cena com corte seco ou deslize curto, e nada parado por mais de 1 segundo.</p>
+<p>## 4. Código</p>
+<p>- Crie a pasta src/reels/&lt;slug&gt;/ (o slug sai do tema, sem acento e com hífen) com um componente por cena e um Reel.tsx que junta as cenas, cada uma num &lt;Sequence&gt;.
+- Registre a composição em src/Root.tsx: id igual ao slug, width 1080, height 1920, fps 30 e durationInFrames igual à soma das cenas.
+- Anime com useCurrentFrame, interpolate e spring do Remotion. Calcule tudo a partir do número do quadro, nunca com setTimeout nem animação de CSS.
+- Música é opcional: só use se existir um arquivo de áudio em public/ (por exemplo public/musica.mp3), com volume baixo e o fim suavizado. Use a forma de pôr áudio que a documentação atual do Remotion indica.</p>
+<p>## 5. Conferir antes de gerar</p>
+<p>Gere uma imagem do meio de cada cena com:</p>
+<p>npx remotion still &lt;slug&gt; out/&lt;slug&gt;/teste-&lt;quadro&gt;.png --frame=&lt;quadro&gt;</p>
+<p>Abra cada imagem e confira: texto cortado ou fora da tela, sobreposição, acento errado, contraste ruim, letra pequena. Corrija e confira de novo. Depois apague as imagens de teste.</p>
+<p>## 6. Gerar o vídeo e a capa</p>
+<p>npx remotion render &lt;slug&gt; out/&lt;slug&gt;/reel.mp4
+npx remotion still &lt;slug&gt; out/&lt;slug&gt;/capa.png --frame=0</p>
+<p>Confira se o vídeo tem a duração que o roteiro previu e se a capa mostra o gancho inteiro.</p>
+<p>## 7. Legenda</p>
+<p>Escreva out/&lt;slug&gt;/legenda.txt em três partes, separadas por uma linha em branco:</p>
+<p>1. Uma frase que repete a promessa do gancho.
+2. De 2 a 3 frases que resumem o que o Reel ensina, tiradas do próprio roteiro.
+3. Uma chamada pro próximo passo (comentar, salvar ou seguir).</p>
+<p>No máximo 3 hashtags, só se o usuário usar hashtag.</p>
+<p>## 8. Entregar</p>
+<p>Diga onde estão os três arquivos (reel.mp4, capa.png e legenda.txt), o gancho escolhido e o roteiro em uma linha por cena. Ofereça abrir o Remotion Studio (npm run dev) pra ver e ajustar, e lembre que qualquer mudança é só pedir: outra cor, outro gancho, mais rápido, mais curto.</p>
+<h2>04 · Pede pro Claude salvar a skill</h2>
+<p>Sem abrir pasta escondida nem editor</p>
+<p>Na pasta meus-reels, digite claude no Terminal pra abrir o Claude Code. Cole o pedido abaixo e, no lugar do colchete, cole o texto da skill que você copiou no passo 3. Quando o Claude pedir permissão pra criar o arquivo, aceite.</p>
+<p>A skill fica em ~/.claude/skills/reels-em-codigo/SKILL.md e vale pra todos os seus projetos neste computador.</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="code">Crie a pasta ~/.claude/skills/reels-em-codigo e salve nela um arquivo chamado SKILL.md com o texto abaixo, exatamente como está, sem mudar nada. Depois me confirme o caminho do arquivo.</div>
+<p>[COLE AQUI O TEXTO DA SKILL]</p>
+<h2>05 · Faz o primeiro Reel</h2>
+<p>Você digita uma ideia, o Claude faz o resto</p>
+<p>Ainda no Claude Code, dentro da pasta meus-reels, digite a barra, o nome da skill e a sua ideia. Quanto mais você contar (pra quem é, o que a pessoa ganha, o que ela deve fazer no fim), melhor o roteiro.</p>
+<div class="lbl2">Exemplo pra copiar</div>
+<div class="code">/reels-em-codigo um Reel sobre o meu curso de confeitaria, pra quem quer vender bolo de pote em casa, terminando com: comenta BOLO que eu te mando a aula grátis</div>
+<p>O Claude escreve 5 ganchos e escolhe um, monta o roteiro, escreve as cenas, confere imagens de teste e gera o vídeo. No fim, os arquivos ficam em out/&lt;nome-do-reel&gt;/: o reel.mp4, a capa.png e a legenda.txt.</p>
+<h2>06 · Vê, ajusta e posta</h2>
+<p>Qualquer mudança é um pedido</p>
+<p>Pra ver o Reel antes de postar e passear pelas cenas, abra o Remotion Studio com o comando abaixo, num Terminal na pasta meus-reels. Ele abre no navegador.</p>
+<p>Não gostou de algo? Peça na conversa: troca o gancho, deixa mais rápido, usa azul e branco, corta pra 25 segundos. O Claude muda o código e gera de novo. Quando estiver bom, poste o reel.mp4 e use a capa.png e a legenda.txt.</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="code">npm run dev
+Bônus: pra sair melhor
+Coloque a sua marca uma vez</div>
+<p>Crie um arquivo marca.md na pasta meus-reels com as suas cores, fontes e o seu @. A skill lê esse arquivo e usa em todo Reel.</p>
+<p>Música e voz são suas</p>
+<p>A skill não gera áudio. Se quiser trilha, ponha um arquivo seu em public/musica.mp3 e a skill usa com volume baixo. Pra narração, grave você mesmo e peça pro Claude encaixar.</p>
+<p>Dados de verdade</p>
+<p>A skill não inventa número nem depoimento. Se o Reel precisa de um resultado, um preço ou uma prova, passe isso no pedido.</p>
+<p>Remotion grátis, com uma regra</p>
+<p>O Remotion é grátis pra pessoa física, pra empresa com até 3 funcionários e pra organização sem fins lucrativos, inclusive pra uso comercial. Empresa maior precisa da licença paga deles.</p>
+<p>Links
+Instalar o Claude Code
+Documentação oficial do Claude Code
+Como funcionam as skills
+Documentação oficial do Claude Code
+Começar com o Remotion
+Documentação oficial do Remotion
+Skills oficiais do Remotion
+remotion.dev
+Licença do Remotion
+remotion.dev
+Node.js
+Site oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O que segura a pessoa no Reel é o gancho e a história, não o efeito. Gaste o seu tempo na ideia e no pedido: diga pra quem é o Reel e o que a pessoa ganha. E faça vários: como não tem crédito de vídeo, dá pra testar três ganchos pro mesmo assunto e ver qual funciona melhor.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k26/guia.pdf">https://guias.avoraai.io/k26/guia.pdf</a></td><td>Caminho padrão /k26/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k26</td><td><a href="https://guias.avoraai.io/k26/obrigado">https://guias.avoraai.io/k26/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Como funcionam as skills Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Começar com o Remotion Documentação oficial do Remotion</td><td><a href="https://www.remotion.dev/docs/">https://www.remotion.dev/docs/</a></td></tr><tr><td>Skills oficiais do Remotion remotion.dev</td><td><a href="https://www.remotion.dev/docs/ai/skills">https://www.remotion.dev/docs/ai/skills</a></td></tr><tr><td>Licença do Remotion remotion.dev</td><td><a href="https://www.remotion.dev/docs/license">https://www.remotion.dev/docs/license</a></td></tr><tr><td>Node.js Site oficial</td><td><a href="https://nodejs.org/">https://nodejs.org/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df4zaZzF7wW/">https://www.instagram.com/p/Df4zaZzF7wW/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df4zaZzF7wW//">instagram.com/p/Df4zaZzF7wW/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: skill-reels-ilimitados.</footer></div></body></html>
