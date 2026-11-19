@@ -3,8 +3,9 @@
 Os guias novos da Avora AI saem em sequência (…, j99, **k10**, k11, …). O arquivo guarda cada guia em `fichas/<id>.html`
 e o `index.html` é o portfólio com busca. Atualizar = coletar o que saiu depois do último ID e regerar. São 4 passos.
 
-> **Estado em 19/11/2026:** o arquivo tem **a10 … k73 (964 guias)**. `k73` é o ID mais alto que existe no site (`k74` em diante dá 404).
-> A última atualização (j14–k73, 150 guias) foi feita com este mesmo procedimento. Na próxima, ajuste `ULTIMO_ARQUIVADO` para `k73` e atualize esta linha.
+<!--ESTADO-->
+> **Estado em 19/11/2026:** o arquivo tem **964 guias; o maior ID é `k73`**. A próxima coleta parte de `k73` (já gravado em `coletar.js`).
+<!--/ESTADO-->
 
 ## O que você precisa
 - Chrome (qualquer perfil; **não precisa estar logado** em nada) e Python 3 (só biblioteca padrão).
@@ -18,11 +19,12 @@ O `coletar.js` já descobre sozinho o fim da série. Se quiser conferir à mão,
 ## Passo 2 — coletar no navegador
 1. Abra no Chrome qualquer guia, por exemplo `https://guias.avoraai.io/k44/obrigado` (precisa ser desse site).
 2. Abra o Console (F12 → aba **Console**).
-3. Abra `fonte/coletar.js`, ajuste a primeira linha de configuração `ULTIMO_ARQUIVADO` para o maior ID que já está em `fichas/` (hoje `k73`),
-   copie **o arquivo inteiro**, cole no Console e aperte Enter. (Se o Chrome avisar sobre colar, digite `permitir colagem` e repita.)
+3. Abra `fonte/coletar.js` e copie **o arquivo inteiro**, cole no Console e aperte Enter. (Se o Chrome avisar sobre colar, digite `permitir colagem` e repita.)
 4. Espere a mensagem `PRONTO: N guias (…)`. O Chrome baixa `avora-coleta-AAAA-MM-DD.json` (~1 MB). Leva cerca de 1 minuto.
 
-O script testa j14, j15… e passa sozinho para a letra seguinte (k10…); para quando encontra 3 IDs seguidos inexistentes.
+**Você não precisa informar de onde partir:** o `ULTIMO_ARQUIVADO` do `coletar.js` é reescrito automaticamente pelo `arquivar.py --importar` com o maior ID arquivado (confira com `python3 -I arquivar.py --ultimo`). Para forçar outro ponto, defina `window.__DESDE = 'k50'` no Console antes de colar o script.
+
+O script testa o ID seguinte ao último arquivado (hoje k74), depois k75… e passa sozinho para a letra seguinte (k10…); para quando encontra 3 IDs seguidos inexistentes.
 Ele extrai o texto exatamente como aparece na tela, com o CSS do site (foi validado contra o `raw_j13.json` existente: texto, links, `ig` e `utm` idênticos).
 
 ## Passo 3 — importar no repositório

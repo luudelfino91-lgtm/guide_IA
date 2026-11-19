@@ -5,6 +5,7 @@ Uso:  python3 -I arquivar.py --importar avora-coleta-AAAA-MM-DD.json
           -> grava data/raw_<id>.json, atualiza registry.json / landing_pages.json / temas.json,
              escreve ../fichas/<id>.html, atualiza ../paginas-de-apresentacao.md e regera ../index.html
       python3 -I arquivar.py <id> [<id> ...]      -> regera só as fichas indicadas (a partir do raw já salvo)
+      python3 -I arquivar.py --ultimo             -> mostra o maior ID já arquivado (de onde a próxima coleta parte)
       python3 -I arquivar.py --teste              -> regera todas as fichas e compara com as existentes (deve dar 0 diferentes)
 O arquivo .json vem do coletar.js (rodado no Chrome). Ver ATUALIZAR.md.
 """
@@ -88,6 +89,22 @@ def gravar(nome, obj):
     p = os.path.join(DADOS, nome) if nome != 'registry.json' else os.path.join(AQUI, nome)
     json.dump(obj, open(p, 'w'), ensure_ascii=False, **({'separators': (', ', ': ')} if nome == 'registry.json' else {'indent': 1} if nome == 'landing_pages.json' else {}))
 
+def maior_id(reg):
+    return max(reg, key=lambda k: (k[0], int(k[1:])))
+
+def atualizar_ponteiros(reg):
+    """Grava o maior ID arquivado em coletar.js e ATUALIZAR.md: a próxima coleta parte dele, sem refazer nada."""
+    ult = maior_id(reg); data = datetime.date.today().strftime('%d/%m/%Y')
+    p = os.path.join(AQUI, 'coletar.js'); t = open(p).read()
+    t = re.sub(r"(const ULTIMO_ARQUIVADO = (?:window\.__DESDE \|\| )?)'[a-z]\d+'", lambda m: m.group(1) + "'%s'" % ult, t)
+    t = re.sub(r"\(hoje: [a-z]\d+\)", "(hoje: %s)" % ult, t); open(p, 'w').write(t)
+    p = os.path.join(RAIZ, 'ATUALIZAR.md')
+    if os.path.exists(p):
+        t = open(p).read()
+        t = re.sub(r"<!--ESTADO-->[\s\S]*?<!--/ESTADO-->", "<!--ESTADO-->\n> **Estado em %s:** o arquivo tem **%d guias; o maior ID é `%s`**. A próxima coleta parte de `%s` (já gravado em `coletar.js`).\n<!--/ESTADO-->" % (data, len(reg), ult, ult), t)
+        t = re.sub(r"\(hoje `[a-z]\d+`\)", "(hoje `%s`)" % ult, t); open(p, 'w').write(t)
+    return ult
+
 def importar(caminho):
     col = json.load(open(caminho))
     guias = col['guias']
@@ -113,15 +130,19 @@ def importar(caminho):
     md = ['# Páginas públicas de apresentação (/<id>) — arquivo', 'Crédito: Avora AI / @gut1n', '']
     for k in land: md += ['## %s — %s' % (k, land[k]['titulo']), land[k]['texto'], '']
     open(os.path.join(RAIZ, 'paginas-de-apresentacao.md'), 'w').write('\n'.join(md))
+    ult = atualizar_ponteiros(reg)
     import subprocess
     subprocess.run([sys.executable, '-I', os.path.join(AQUI, 'gerar_indice.py')], check=True)
     print('guias novos:', len(novos), '(%s … %s)' % (novos[0], novos[-1]) if novos else '', '| atualizados:', len(guias) - len(novos), '| total no arquivo:', len(reg))
+    print('Maior ID arquivado agora:', ult, '(a próxima coleta já parte dele)')
     print('Confira temas/índice e depois: git add -A && git commit')
 
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['--importar']:
         importar(a[1])
+    elif a == ['--ultimo']:
+        print(maior_id(ler('registry.json', {})))
     elif a == ['--teste']:
         ok = bad = 0
         for f in sorted(os.listdir(DADOS)):
