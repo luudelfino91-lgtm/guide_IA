@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k92 · 5 plugins do Claude Code que parecem até ilegais — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>5 plugins do Claude Code que parecem até ilegais</h1><p class="lead">Guia k92 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>5 plugins do Claude Code que parecem até ilegais</p>
+<p>Um plugin é um pacote que você instala no Claude Code, o Claude que trabalha nas pastas do seu computador. Ele pode trazer skills (instruções com um método pronto, que o Claude segue quando o seu pedido combina com elas), comandos e conexões com outros programas.</p>
+<p>Os 5 deste guia estão na loja oficial de plugins do Claude e cobrem o caminho todo de um app: planejar, criar, corrigir, testar e colocar no ar. Nenhum deles é da Anthropic: são de autores e empresas que publicam lá, e todos são grátis pra instalar.</p>
+<p>Os números do carrossel são as instalações mostradas no diretório de plugins do Claude em 20/11/2026. O Diagnosing Bugs vem dentro do plugin do Matt Pocock, então o número dele é o do skills.sh, outro catálogo de skills.</p>
+<p>Passo a passo</p>
+<h2>01 · Antes: como instalar um plugin</h2>
+<p>O mesmo comando pros 5, só muda o nome</p>
+<p>Abre o Claude Code e digita o comando abaixo. Ele abre o painel do plugin pra você conferir e confirmar a instalação. Depois, se o Claude Code pedir, roda /reload-plugins (ou fecha e abre de novo).</p>
+<p>Prefere o terminal, fora do Claude Code? Usa claude plugin install com o mesmo nome. A loja oficial (claude-plugins-official) já vem ligada: o Claude Code adiciona sozinho na primeira vez que você abre ele.</p>
+<div class="lbl2">Modelo do comando</div>
+<div class="code">/plugin install NOME@claude-plugins-official
+02
+1. Planejar: Superpowers</div>
+<p>Planeja com você antes de escrever código</p>
+<p>Em vez de sair programando, o Claude primeiro te pergunta o que você quer de verdade, mostra o projeto em partes curtas pra você aprovar e monta um plano de tarefas. Só quando você diz &quot;pode ir&quot; ele constrói, uma tarefa de cada vez, revisando o que fez.</p>
+<p>As skills dele entram sozinhas quando você pede pra criar alguma coisa. Também traz testes antes do código e um jeito organizado de investigar erros.</p>
+<div class="lbl2">Instalar</div>
+<div class="code">/plugin install superpowers@claude-plugins-official
+03
+Pedido pro Superpowers</div>
+<p>Exemplo do carrossel</p>
+<p>Troca o que está entre colchetes. Lê o plano com calma antes de dizer que pode seguir.</p>
+<div class="lbl2">Pedido</div>
+<div class="code">Quero [o que você quer que o app faça]. Antes de escrever código, me faz as perguntas que faltarem, uma de cada vez, e me mostra o plano em tarefas curtas. Só começa depois do meu OK.
+04
+2. Criar: Context7</div>
+<p>Dá ao Claude a documentação de hoje</p>
+<p>O Claude aprendeu com material até uma certa data. Quando uma ferramenta muda, ele pode escrever código do jeito antigo ou usar um recurso que não existe mais. O Context7 busca a documentação atual, da versão que você usa, e entrega pro Claude antes de ele escrever.</p>
+<p>É só escrever use context7 no fim do pedido. Na primeira vez, ele pode pedir pra você entrar na conta do Context7.</p>
+<div class="lbl2">Instalar</div>
+<div class="code">/plugin install context7@claude-plugins-official
+05
+Pedido pro Context7</div>
+<p>Funciona com qualquer pedido de código</p>
+<p>Troca o que está entre colchetes. O que faz a diferença é o use context7 no fim.</p>
+<div class="lbl2">Pedido</div>
+<div class="code">Cria a tela de login do meu app usando [o nome da ferramenta, ex.: Supabase] na versão que está no projeto. use context7
+06
+3. Corrigir: Diagnosing Bugs</div>
+<p>Pra quando o Claude anda em círculos</p>
+<p>Vem no plugin mattpocock-skills, do Matt Pocock (21 skills). Em vez de chutar correções, o Claude segue 6 fases: monta um teste que falha sempre com o bug, enxuga até sobrar só o problema, lista de 3 a 5 causas em ordem, testa um suspeito de cada vez, corrige a causa (com um teste que impede o bug de voltar) e limpa o que usou pra investigar.</p>
+<p>Depois de instalar, roda uma vez por projeto /mattpocock-skills:setup-matt-pocock-skills, como o autor recomenda.</p>
+<div class="lbl2">Instalar</div>
+<div class="code">/plugin install mattpocock-skills@claude-plugins-official
+07
+Pedido pro Diagnosing Bugs</div>
+<p>Descreve o que você esperava e o que aconteceu</p>
+<p>Quanto mais exato o exemplo (os números, a tela, a mensagem de erro), mais rápido ele acha a causa. Ele te mostra a lista de suspeitos antes de testar.</p>
+<div class="lbl2">Pedido</div>
+<div class="code">/mattpocock-skills:diagnosing-bugs [o que acontece] quando eu [o que você faz]. O certo seria [o que devia acontecer]. Acha a causa real, não só o sintoma.
+08
+4. Testar: Playwright</div>
+<p>O Claude abre o navegador e usa o seu app</p>
+<p>Feito pela Microsoft, ele deixa o Claude controlar um navegador: abrir o seu app, preencher formulários, clicar nos botões e tirar prints. Você pede em português, como pediria pra uma pessoa testar.</p>
+<p>Ele roda no seu computador, então precisa do Node instalado. Se der erro, cola o erro pro Claude Code e pede pra ele resolver.</p>
+<div class="lbl2">Instalar</div>
+<div class="code">/plugin install playwright@claude-plugins-official
+09
+Pedido pro Playwright</div>
+<p>Use um login de teste, nunca a sua senha de verdade</p>
+<p>Troca o que está entre colchetes. Dá pra pedir qualquer caminho que um usuário faria: cadastro, compra, busca.</p>
+<div class="lbl2">Pedido</div>
+<div class="code">Abre o meu app em [endereço, ex.: localhost:3000], faz login com o usuário de teste [e-mail], cria uma tarefa nova e me diz se alguma coisa deu erro. Tira um print de cada tela.
+10
+5. Publicar: Vercel</div>
+<p>Coloca o seu app no ar com um link de verdade</p>
+<p>O plugin da Vercel coloca o projeto no ar. Por padrão ele faz uma versão de teste, num link só dela, e só publica no site oficial depois de você confirmar. Atenção: o primeiro envio de um projeto novo já vai direto pro ar (o plugin te avisa antes).</p>
+<p>Precisa de uma conta na Vercel e do programa dela no computador. Se faltar alguma coisa, o plugin te diz o comando pra instalar e conectar o projeto.</p>
+<div class="lbl2">Instalar</div>
+<div class="code">/plugin install vercel@claude-plugins-official
+11
+Pedido pra Vercel</div>
+<p>Primeiro o teste, depois o site oficial</p>
+<p>Abre o Claude Code na pasta do projeto e manda o comando abaixo: ele confere tudo e faz a versão de teste. Gostou? Manda /vercel:deploy prod pra publicar no site oficial, e ele pede a sua confirmação antes. Também dá pra pedir com as suas palavras: &quot;coloca o meu app no ar na Vercel&quot;.</p>
+<div class="lbl2">Pedido</div>
+<div class="code">/vercel:deploy
+Pra tirar mais dos plugins
+Na ordem do caminho</div>
+<p>Planeja com o Superpowers, cria com o Context7, corrige com o Diagnosing Bugs, testa com o Playwright e só então publica.</p>
+<p>Lê antes de aprovar</p>
+<p>O plano do Superpowers e a publicação no site oficial esperam o seu OK. Use esse momento pra conferir o que vai mudar.</p>
+<p>Instale só o que usa</p>
+<p>Cada plugin ocupa espaço no contexto do Claude. Se não está usando um, desativa no painel do /plugin.</p>
+<p>Links oficiais
+Superpowers
+Diretório de plugins do Claude
+Context7
+Diretório de plugins do Claude
+Matt Pocock&#x27;s Skills (Diagnosing Bugs)
+GitHub · mattpocock/skills · licença MIT
+Playwright
+Diretório de plugins do Claude
+Vercel
+Diretório de plugins do Claude
+Como instalar plugins
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Se for instalar um só, começa pelo Superpowers. Ele muda o jeito do Claude trabalhar: primeiro entende o que você quer, depois planeja, e só então escreve. Isso evita a maior parte dos bugs que você teria que caçar depois.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k92/guia.pdf">https://guias.avoraai.io/k92/guia.pdf</a></td><td>Caminho padrão /k92/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k92</td><td><a href="https://guias.avoraai.io/k92/obrigado">https://guias.avoraai.io/k92/obrigado</a></td></tr><tr><td>Superpowers Diretório de plugins do Claude</td><td><a href="https://claude.com/plugins/superpowers">https://claude.com/plugins/superpowers</a></td></tr><tr><td>Context7 Diretório de plugins do Claude</td><td><a href="https://claude.com/plugins/context7">https://claude.com/plugins/context7</a></td></tr><tr><td>Matt Pocock&#x27;s Skills (Diagnosing Bugs) GitHub · mattpocock/skills · licença MIT</td><td><a href="https://github.com/mattpocock/skills">https://github.com/mattpocock/skills</a></td></tr><tr><td>Playwright Diretório de plugins do Claude</td><td><a href="https://claude.com/plugins/playwright">https://claude.com/plugins/playwright</a></td></tr><tr><td>Vercel Diretório de plugins do Claude</td><td><a href="https://claude.com/plugins/vercel">https://claude.com/plugins/vercel</a></td></tr><tr><td>Como instalar plugins Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/discover-plugins">https://code.claude.com/docs/en/discover-plugins</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df-Z9rtkeGR/">https://www.instagram.com/p/Df-Z9rtkeGR/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df-Z9rtkeGR//">instagram.com/p/Df-Z9rtkeGR/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: 5-skills-claude.</footer></div></body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m41 · Como um Nokia de 2007 passou a conversar com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Como um Nokia de 2007 passou a conversar com o Claude</h1><p class="lead">Guia m41 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como um Nokia de 2007 passou a conversar com o Claude</p>
+<p>Em setembro de 2026, o desenvolvedor turco Emir Karşıyakalı postou no X um vídeo do Nokia 6300 dele, de 2007, conversando com o Claude. O post passou de 3,3 milhões de visualizações. O projeto começou como Claude S40 e hoje se chama AIKON (Nokia de trás pra frente), porque também fala com ChatGPT, Gemini e Grok.</p>
+<p>Primeiro, a verdade: o Claude não roda dentro do celular. O Nokia tem um app em Java que só manda o texto e mostra a resposta. Quem pensa é o Claude, na nuvem, pela API da Anthropic.</p>
+<p>O difícil foi fazer o celular conseguir falar com a internet de hoje. A segurança das conexões do Nokia parou em 2007 (uma versão antiga chamada TLS 1.0), e os sites e serviços atuais recusam essa conversa. Por isso ele nem consegue mais pesquisar no Google.</p>
+<p>A sacada do Emir foi a ponte: um servidor pequeno, dele mesmo, que aceita a conexão antiga do Nokia e repassa a pergunta ao Claude pela conexão moderna. A resposta volta pelo mesmo caminho.</p>
+<p>O projeto é de código aberto (licença MIT) e está no GitHub. Abaixo vai o caminho completo, resumido do guia oficial de instalação (docs/SETUP.md). É um projeto pra quem gosta de mexer: o próprio autor diz que leva uma hora na primeira vez.</p>
+<p>O passo a passo do projeto</p>
+<h2>01 · Veja se você tem o que precisa</h2>
+<p>Celular, servidor, chave e computador</p>
+<p>Um celular Nokia com Java (Series 40 ou Symbian S60). Testados pelo autor: Nokia 6300 e Nokia E63. Outros podem funcionar, mas não foram testados. Precisa de chip com internet (ou Wi-Fi, no S60).</p>
+<p>Um servidor alugado (VPS) com endereço IP público e a porta 443 aberta. O README diz que um de US$ 4 a 6 por mês basta. Serviços que cuidam da conexão por você, como Cloudflare e Vercel, não servem: o Nokia não consegue conversar com eles.</p>
+<p>Uma chave da API do Claude, criada no console da Anthropic. Cada mensagem é cobrada na sua conta, então defina um limite de gastos lá.</p>
+<p>No computador (Mac ou Linux): Go 1.26+, JDK 11+, Python 3 com Pillow, OpenSSL, Docker e ssh.</p>
+<h2>02 · Baixe o projeto</h2>
+<p>O código do app e do servidor</p>
+<p>Copia o projeto do GitHub pro seu computador:</p>
+<div class="lbl2">Comando</div>
+<div class="code">git clone https://github.com/emir/AIKON.git
+cd AIKON
+03
+Crie o seu próprio certificado</div>
+<p>A chave que faz o Nokia confiar no seu servidor</p>
+<p>O celular só vai confiar no seu servidor. Pra isso, você cria uma &quot;autoridade&quot; própria e um certificado pro servidor (troque &lt;ip-do-servidor&gt; pelo IP do seu VPS). Guarde essa pasta com cuidado.</p>
+<div class="lbl2">Comandos</div>
+<div class="code">server/scripts/pki.sh ca ~/.config/claude-s40/pki
+server/scripts/pki.sh server ~/.config/claude-s40/pki &lt;ip-do-servidor&gt;
+server/scripts/pki.sh show ~/.config/claude-s40/pki</div>
+<p>O último comando mostra as impressões digitais (fingerprints) da sua autoridade. Anote: você confere no celular no passo 6.</p>
+<h2>04 · Suba o servidor em modo de teste</h2>
+<p>Respostas falsas, sem gastar nada</p>
+<p>O servidor começa em modo de teste: responde &quot;[Test mode]&quot; e não chama a IA. Assim você testa o caminho inteiro sem custo. O primeiro comando só mostra o plano; o segundo executa.</p>
+<div class="lbl2">Comandos (dentro da pasta server)</div>
+<div class="code">cd server
+deploy/push.sh root@&lt;ip-do-servidor&gt;
+deploy/push.sh root@&lt;ip-do-servidor&gt; --execute
+05
+Instale o app no Nokia</div>
+<p>O arquivo AIKON.jar</p>
+<p>Não quer montar o app? Cada versão no GitHub (aba Releases) já traz o AIKON.jad e o AIKON.jar prontos. O Nokia não consegue baixar do GitHub, então baixe no computador e passe pro celular por Bluetooth, por cabo USB (Gammu) ou pelo Nokia PC Suite.</p>
+<p>No Nokia 6300, o app aparece em Menu → Aplicativos → Coleção (Applications → Collection, com o celular em inglês). No primeiro acesso à internet, ele pede permissão: aceite.</p>
+<h2>06 · Ponha o certificado no celular</h2>
+<p>Uma vez só</p>
+<p>Abra a porta 80 do servidor por alguns minutos e rode o comando abaixo. Ele serve o certificado por 10 minutos e mostra as impressões digitais.</p>
+<div class="lbl2">Comando</div>
+<div class="code">server/deploy/serve-ca.sh root@&lt;ip-do-servidor&gt; 10</div>
+<p>No navegador do Nokia, abra http://&lt;ip-do-servidor&gt;/ca.cer. Antes de salvar, compare a impressão digital que o celular mostra com a que apareceu no computador. Se for diferente, não salve. Depois, feche a porta 80 de novo.</p>
+<h2>07 · Teste e pareie o celular</h2>
+<p>Um código de 6 dígitos</p>
+<p>Na primeira vez, o app abre um assistente: endereço do servidor, teste de conexão e pareamento. No pareamento, aparece um código de 6 dígitos no Nokia. Aprove pelo computador:</p>
+<div class="lbl2">Comando</div>
+<div class="code">server/deploy/admin.sh root@&lt;ip-do-servidor&gt; pair &lt;código&gt; &quot;Meu Nokia&quot;</div>
+<p>Mande uma mensagem: se voltar &quot;[Test mode]&quot;, o caminho todo está funcionando.</p>
+<h2>08 · Ligue o Claude de verdade</h2>
+<p>A sua chave fica só no servidor</p>
+<p>Cadastre a chave da API do Claude no servidor (você digita escondido, ela não fica em arquivo nem no histórico) e suba de novo, agora com as respostas reais:</p>
+<div class="lbl2">Comandos</div>
+<div class="code">server/deploy/set-key.sh root@&lt;ip-do-servidor&gt;
+S40_MOCK=0 S40_MODELS=&quot;anthropic:claude-opus-5-5=Claude Opus 5.5&quot; server/deploy/push.sh root@&lt;ip-do-servidor&gt; --execute</div>
+<p>Pronto: escreva no teclado do Nokia e o Claude responde na telinha. Teste os atalhos prontos, como Weather (clima), que pesquisa na web.</p>
+<h2>09 · Atalho: faça tudo isso com o Claude Code</h2>
+<p>Pra quem não é programador</p>
+<p>O Claude Code roda no terminal do seu computador, lê o guia do projeto e roda os comandos com você, pedindo autorização a cada passo. Abra o terminal na pasta do projeto (depois do passo 2) e mande este pedido:</p>
+<div class="lbl2">Prompt pra colar no Claude Code</div>
+<div class="code">Leia o README.md e o docs/SETUP.md deste projeto. Quero ligar o meu Nokia ao Claude seguindo esse guia. Vá um passo de cada vez: antes de cada comando, me explique em palavras simples o que ele faz, me diga o que eu preciso ter em mãos e espere eu confirmar. Comece checando o que já está instalado no meu computador.
+Bônus: pra não ter susto
+Comece no modo de teste</div>
+<p>Só cadastre a chave depois que o &quot;[Test mode]&quot; funcionar. Assim, nenhum erro de instalação custa dinheiro.</p>
+<p>Ponha limite de gastos</p>
+<p>Cada mensagem é cobrada na sua conta da API. O servidor já limita por dia (100 pedidos por celular, por padrão), mas defina também um limite no console da Anthropic.</p>
+<p>Projeto independente</p>
+<p>O AIKON não é da Anthropic nem da Nokia. É um projeto pessoal do Emir, aberto pra qualquer um estudar e usar.</p>
+<p>Links
+AIKON (ex-Claude S40)
+Projeto do Emir no GitHub
+Guia de instalação (SETUP.md)
+Documentação oficial do projeto
+Como funciona por dentro (ARCHITECTURE.md)
+Documentação oficial do projeto
+Versões prontas do app
+Releases no GitHub
+O vídeo do Nokia 6300
+Post do Emir no X
+Chave da API do Claude
+Console da Anthropic
+Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O que vale levar desse projeto não é o Nokia: é a ideia da ponte. Quase todo aparelho ou sistema velho que não fala com a IA pode ganhar um intermediário que traduz o jeito antigo pro jeito novo. Pense nisso antes de jogar fora um sistema da sua empresa.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m41/guia.pdf">https://guias.avoraai.io/m41/guia.pdf</a></td><td>Caminho padrão /m41/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m41</td><td><a href="https://guias.avoraai.io/m41/obrigado">https://guias.avoraai.io/m41/obrigado</a></td></tr><tr><td>AIKON (ex-Claude S40) Projeto do Emir no GitHub</td><td><a href="https://github.com/emir/AIKON">https://github.com/emir/AIKON</a></td></tr><tr><td>Guia de instalação (SETUP.md) Documentação oficial do projeto</td><td><a href="https://github.com/emir/AIKON/blob/main/docs/SETUP.md">https://github.com/emir/AIKON/blob/main/docs/SETUP.md</a></td></tr><tr><td>Como funciona por dentro (ARCHITECTURE.md) Documentação oficial do projeto</td><td><a href="https://github.com/emir/AIKON/blob/main/docs/ARCHITECTURE.md">https://github.com/emir/AIKON/blob/main/docs/ARCHITECTURE.md</a></td></tr><tr><td>Versões prontas do app Releases no GitHub</td><td><a href="https://github.com/emir/AIKON/releases">https://github.com/emir/AIKON/releases</a></td></tr><tr><td>O vídeo do Nokia 6300 Post do Emir no X</td><td><a href="https://x.com/EmirKarsiyakali/status/2104183718483018026">https://x.com/EmirKarsiyakali/status/2104183718483018026</a></td></tr><tr><td>Chave da API do Claude Console da Anthropic</td><td><a href="https://console.anthropic.com">https://console.anthropic.com</a></td></tr><tr><td>Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgJRRanG0q_/">https://www.instagram.com/p/DgJRRanG0q_/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgJRRanG0q_//">instagram.com/p/DgJRRanG0q_/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: nokia-antigo-fala-claude.</footer></div></body></html>

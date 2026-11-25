@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m73 · As 7 skills do Claude que fazem o trabalho chato — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>As 7 skills do Claude que fazem o trabalho chato</h1><p class="lead">Guia m73 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As 7 skills do Claude que fazem o trabalho chato</p>
+<p>Todo negócio tem um monte de trabalho chato que se repete: montar página, pensar pauta, mandar link, olhar número, passar reunião a limpo, organizar a semana. Você explica a mesma coisa pro Claude toda vez. Skill acaba com isso.</p>
+<p>Skill é um arquivo de instruções (o SKILL.md) que você escreve uma vez. Depois é só digitar /nome-da-skill no Claude Code, a versão do Claude que trabalha numa pasta do seu computador, cria os arquivos e roda os comandos. Ele segue o roteiro do arquivo sem você repetir nada. O Claude também usa a skill sozinho quando o pedido combina com a descrição dela.</p>
+<p>Abaixo estão as 7 skills do carrossel, completas, prontas pra copiar. Você não precisa saber programar: é texto em português. O Claude Code vem nos planos pagos do Claude (não no grátis).</p>
+<p>Como instalar e as 7 skills</p>
+<h2>01 · Como instalar qualquer skill</h2>
+<p>Uma pasta, um arquivo, e pronto</p>
+<p>1. Crie uma pasta com o nome da skill dentro de ~/.claude/skills/ (a pasta .claude fica na sua pasta de usuário). Assim a skill vale em todos os seus projetos. Se quiser só num projeto, use .claude/skills/ dentro dele.</p>
+<p>2. Dentro dela, crie o arquivo SKILL.md e cole o texto da skill.</p>
+<p>3. Abra o Claude Code e digite / mais o nome da pasta. O que você escrever depois do comando entra no lugar de $ARGUMENTS dentro do arquivo.</p>
+<p>Atalho: cole o texto da skill no Claude Code e peça: &quot;salve isso como a skill pagina em ~/.claude/skills&quot;. Ele cria a pasta e o arquivo pra você.</p>
+<div class="lbl2">Comandos (Mac e Linux) pra criar as 7 pastas</div>
+<div class="code">mkdir -p ~/.claude/skills/{pagina,pauta,isca,metricas,fala,reuniao,semana}</div>
+<p># Depois cole cada SKILL.md na pasta certa, por exemplo:
+# ~/.claude/skills/pagina/SKILL.md</p>
+<h2>02 · 1. /pagina — o Claude monta suas páginas</h2>
+<p>Página de venda, de captura ou de link da bio, com os links rastreados</p>
+<p>Como usar: digite /pagina e o que você quer, por exemplo: &quot;página de captura pro meu e-book de receitas fit&quot;. Ele monta um arquivo HTML que abre em qualquer navegador e já põe a etiqueta (UTM) em cada link. Pra mudar, é só pedir: &quot;troca o título&quot;, &quot;deixa o botão verde&quot;.</p>
+<p>Pra pôr no ar: peça ao próprio Claude o passo a passo pra publicar num serviço de hospedagem de site (vários têm plano grátis).</p>
+<div class="lbl2">~/.claude/skills/pagina/SKILL.md</div>
+<div class="code">---
+description: Monta uma página (venda, captura ou link da bio) em HTML com os links já rastreados. Use quando eu pedir uma página, landing page ou página de captura.
+argument-hint: [o que a página precisa fazer]
+---</div>
+<p>Monte uma página para: $ARGUMENTS</p>
+<p>1. Antes de começar, leia o arquivo marca.md desta pasta, se existir (cores, fontes, tom de voz, links). Se não existir, me faça no máximo 3 perguntas curtas.
+2. Crie um único arquivo HTML (CSS dentro dele), bonito no celular primeiro, que abre direto no navegador.
+3. Estrutura: título que diz a promessa, 3 benefícios, prova (só se eu tiver dado), chamada pra ação e rodapé.
+4. Em TODO link externo, acrescente utm_source, utm_medium e utm_campaign. Use utm_campaign com o nome da página.
+5. Nunca invente depoimento, número, preço ou garantia. Onde faltar informação, escreva [PREENCHER].
+6. No fim, me diga o nome do arquivo e como abrir no navegador.</p>
+<h2>03 · 2. /pauta — seu conteúdo roda num motor</h2>
+<p>Ideias, ganchos, roteiros e o calendário da semana</p>
+<p>Como usar: digite /pauta e o que você quer, por exemplo: &quot;semana que vem, 3 Reels e 2 carrosséis&quot;. Ele lê a sua estratégia, pesquisa na internet o que anda em alta no seu nicho e entrega ganchos, roteiros curtos e o calendário.</p>
+<p>Você continua no comando: você escolhe as ideias, grava e aprova o que sai. Crie antes um arquivo estrategia.md com o seu público, os seus temas e o seu tom.</p>
+<div class="lbl2">~/.claude/skills/pauta/SKILL.md</div>
+<div class="code">---
+description: Planeja o conteúdo da semana a partir da minha estratégia e do que está em alta no meu nicho. Use quando eu pedir pauta, ideias de post, ganchos ou calendário de conteúdo.
+argument-hint: [período e formatos]
+---</div>
+<p>Pedido: $ARGUMENTS</p>
+<p>1. Leia estrategia.md (público, temas, tom, o que eu vendo). Se não existir, peça essas informações antes.
+2. Pesquise na internet o que está sendo falado agora sobre os meus temas (notícias, dúvidas comuns, assuntos em alta). Guarde o link de cada fonte.
+3. Proponha 10 ideias ligadas à minha estratégia, cada uma com 3 opções de gancho (a primeira frase do vídeo).
+4. Para as ideias que eu escolher, escreva o roteiro: gancho, 3 a 5 pontos curtos, chamada pra ação. Fala simples, sem jargão.
+5. Monte o calendário da semana numa tabela (dia, formato, tema, gancho) e salve em pauta-AAAA-MM-DD.md.
+6. Nunca invente número ou fato: tudo que for dado precisa de fonte.</p>
+<h2>04 · 3. /isca — um comentário vira venda</h2>
+<p>Página do material, guia e mensagem do direct</p>
+<p>Como funciona: a pessoa comenta uma palavra no seu post e recebe o link no direct. Quem manda a mensagem é o ManyChat, uma ferramenta de mensagem automática do Instagram (é lá que você liga a palavra ao envio). O Claude prepara todo o resto.</p>
+<p>Como usar: digite /isca e o material, por exemplo: &quot;guia de 5 receitas rápidas, palavra RECEITA&quot;. Ele escreve a palavra, a resposta pública do comentário, a mensagem do direct, a página e o material.</p>
+<div class="lbl2">~/.claude/skills/isca/SKILL.md</div>
+<div class="code">---
+description: Prepara uma isca de comentário (palavra-chave, mensagens do direct, página e material). Use quando eu falar de isca, &quot;comenta X&quot;, ManyChat ou material grátis.
+argument-hint: [material e palavra-chave]
+---</div>
+<p>Isca: $ARGUMENTS</p>
+<p>Entregue, numa pasta isca-&lt;palavra&gt;/:
+1. palavra.txt: a palavra-chave, curta, fácil de digitar e que não aparece em comentário comum.
+2. mensagens.md: a resposta pública ao comentário (curta, 3 versões pra variar) e a mensagem do direct com o link, no meu tom.
+3. pagina.html: página simples com o título da promessa, o que a pessoa recebe e o botão. Links com utm_source=instagram, utm_medium=dm e utm_campaign=&lt;palavra&gt;.
+4. material.md: o conteúdo prometido COMPLETO. Se o post promete 5 receitas, são 5 receitas.
+5. manychat.md: o passo a passo pra eu criar a automação no ManyChat com essa palavra e essas mensagens.</p>
+<p>Nunca prometa no post o que o material não entrega.</p>
+<h2>05 · 4. /metricas — tudo fica medido</h2>
+<p>Links com etiqueta, painel e resumo de segunda</p>
+<p>Como usar: exporte os números (cliques, cadastros, vendas) da sua plataforma em CSV, salve na pasta dados/ e rode /metricas. Ele monta um painel em HTML, só seu, e escreve o resumo.</p>
+<p>Toda segunda sozinho: no app Claude Desktop, crie uma tarefa agendada (Scheduled tasks) que roda /metricas toda segunda. A tarefa local só roda com o app aberto e o computador ligado.</p>
+<div class="lbl2">~/.claude/skills/metricas/SKILL.md</div>
+<div class="code">---
+description: Junta os números exportados (CSV) num painel e escreve o resumo da semana. Use quando eu pedir métricas, relatório, resultado dos posts ou de onde vieram as vendas.
+---</div>
+<p>1. Leia todos os arquivos CSV da pasta dados/. Se ela estiver vazia, me diga quais exportações fazer e pare.
+2. Agrupe cliques, cadastros e vendas por utm_campaign (o post de origem) e por semana.
+3. Gere painel.html (um arquivo só, abre no navegador) com: totais da semana, comparação com a semana anterior e a tabela por post.
+4. Escreva resumo-AAAA-MM-DD.md com 5 linhas: o que subiu, o que caiu, o melhor post, o pior, e uma sugestão do que testar.
+5. Use só os números dos arquivos. Se algum dado faltar, diga que falta; nunca estime nem invente.
+6. Se eu pedir um link novo, monte assim: &lt;link&gt;?utm_source=&lt;rede&gt;&amp;utm_medium=&lt;lugar&gt;&amp;utm_campaign=&lt;nome-do-post&gt;.</p>
+<h2>06 · 5. /fala — você quase não digita mais</h2>
+<p>Ditado por voz do Claude Code + uma skill que arruma o que você falou</p>
+<p>Ligue o ditado: no Claude Code, digite /voice, segure a barra de espaço, fale e solte. O texto aparece no campo da mensagem. Pra ditar em português, escolha o idioma em /config (configuração language). A transcrição não gasta o seu limite de uso.</p>
+<p>Precisa de: conta do Claude (claude.ai) e microfone no computador. Não funciona nas sessões na nuvem.</p>
+<p>Como usar a skill: digite /fala, segure o espaço e fale tudo do jeito que vier. Ele separa o que é tarefa, e-mail ou ideia de post e devolve cada coisa arrumada.</p>
+<div class="lbl2">~/.claude/skills/fala/SKILL.md</div>
+<div class="code">---
+description: Transforma um texto falado e bagunçado em tarefas, e-mails e ideias de post. Use quando eu ditar algo por voz ou mandar um texto corrido pra organizar.
+argument-hint: [o que você falou]
+---</div>
+<p>O que eu falei: $ARGUMENTS</p>
+<p>1. Corrija os erros de transcrição óbvios sem mudar o sentido.
+2. Separe em três blocos: TAREFAS (verbo no começo, com prazo se eu disse), E-MAILS/MENSAGENS (rascunho pronto, no meu tom, com destinatário) e IDEIAS DE POST.
+3. Acrescente as tarefas no fim de tarefas.md (crie se não existir), com a data de hoje.
+4. Não envie nada: mensagens e e-mails ficam como rascunho pra eu revisar.
+5. Se alguma parte ficou ambígua, liste no fim em &quot;Pra confirmar&quot;.</p>
+<h2>07 · 6. /reuniao — suas reuniões viram anotações</h2>
+<p>Ata, tarefas com prazo e resumo pro cliente</p>
+<p>Como funciona: o seu app de reunião (ou um app de anotação) grava e gera a transcrição. Isso não é do Claude: confira se o seu plano do Zoom, Meet ou Teams tem transcrição e avise quem participa que a conversa está sendo gravada.</p>
+<p>Como usar: salve a transcrição num arquivo e rode /reuniao seguido do nome do arquivo (por exemplo, reuniao.txt). Você presta atenção na pessoa e deixa o resto pro Claude.</p>
+<div class="lbl2">~/.claude/skills/reuniao/SKILL.md</div>
+<div class="code">---
+description: Lê a transcrição de uma reunião e gera ata, tarefas com prazo e o resumo pro cliente. Use quando eu mandar uma transcrição ou pedir ata ou recap de reunião.
+argument-hint: [arquivo da transcrição]
+---</div>
+<p>Transcrição: $ARGUMENTS</p>
+<p>1. Leia a transcrição inteira.
+2. Escreva a ata em reunioes/AAAA-MM-DD-&lt;assunto&gt;.md: participantes, decisões, pontos em aberto.
+3. Liste as tarefas: o que, quem e prazo. Se o prazo não foi dito, escreva [sem prazo] em vez de inventar.
+4. Escreva o e-mail de resumo pro cliente: curto, cordial, com as decisões e os próximos passos.
+5. Não envie nada e não invente o que não foi falado. Citações só se estiverem na transcrição.</p>
+<h2>08 · 7. /semana — você planeja pela sua energia</h2>
+<p>O trabalho pesado nos dias fortes, a burocracia nos fracos</p>
+<p>Como usar: crie um arquivo energia.md dizendo como costuma ser a sua semana (&quot;segunda e terça rendo muito, sexta à tarde não rendo nada&quot;) e rode /semana com as tarefas da semana.</p>
+<p>Resultado: um plano dia a dia que põe gravação, criação e decisões grandes nos dias fortes, e e-mail, financeiro e burocracia nos mais fracos. Anote toda sexta como foi, e o plano se ajusta.</p>
+<div class="lbl2">~/.claude/skills/semana/SKILL.md</div>
+<div class="code">---
+description: Monta o planejamento da semana de acordo com a minha energia. Use quando eu pedir pra planejar a semana, organizar a agenda ou priorizar tarefas.
+argument-hint: [tarefas e compromissos da semana]
+---</div>
+<p>Tarefas e compromissos: $ARGUMENTS</p>
+<p>1. Leia energia.md (como costuma ser minha energia em cada dia e horário) e semanas/, se existir, para ver como foram as últimas semanas.
+2. Classifique cada tarefa: PESADA (criar, gravar, decidir, vender), MÉDIA ou LEVE (e-mail, financeiro, organização).
+3. Coloque as pesadas nos dias e horários de mais energia, as leves nos de menos. Respeite os compromissos fixos.
+4. Deixe um respiro de pelo menos 1 hora por dia sem nada marcado.
+5. Entregue uma tabela por dia e salve em semanas/AAAA-MM-DD.md.
+6. No fim, faça 2 perguntas pra eu responder na sexta (o que rendeu, o que não rendeu) e use as respostas na próxima semana.
+Bônus: pra tirar o máximo das skills
+Comece por uma</p>
+<p>Você não precisa das sete. Instale a que resolve o trabalho que mais come a sua semana, use por uns dias e só depois vá pra próxima.</p>
+<p>Ajuste ao seu jeito</p>
+<p>A skill é só texto. Mudou alguma coisa no seu processo? Peça: &quot;atualiza a skill pauta pra sempre incluir um carrossel&quot;. O Claude edita o arquivo.</p>
+<p>Rascunho antes de enviar</p>
+<p>Todas as skills deste guia deixam mensagens e e-mails como rascunho. O Claude erra às vezes, e você confere antes de sair.</p>
+<p>Diga a verdade sobre as ferramentas</p>
+<p>O Claude escreve, organiza, monta páginas e painéis. Quem manda o direct é o ManyChat, quem grava a reunião é o seu app de reunião, e os números vêm da plataforma que você usa.</p>
+<p>Links oficiais
+Skills no Claude Code
+Documentação do Claude Code
+Instalar o Claude Code
+Documentação do Claude Code
+Ditado por voz (/voice)
+Documentação do Claude Code
+Tarefas agendadas no Claude Desktop
+Documentação do Claude Code
+Planos e preços do Claude
+claude.com
+ManyChat
+manychat.com
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Sempre que você se pegar explicando a mesma coisa pro Claude pela terceira vez, pare e transforme em skill. Em poucas semanas você tem um time inteiro de assistentes que já sabem como você trabalha.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m73/guia.pdf">https://guias.avoraai.io/m73/guia.pdf</a></td><td>Caminho padrão /m73/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m73</td><td><a href="https://guias.avoraai.io/m73/obrigado">https://guias.avoraai.io/m73/obrigado</a></td></tr><tr><td>Skills no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Ditado por voz (/voice) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/voice-dictation">https://code.claude.com/docs/en/voice-dictation</a></td></tr><tr><td>Tarefas agendadas no Claude Desktop Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">https://code.claude.com/docs/en/desktop-scheduled-tasks</a></td></tr><tr><td>Planos e preços do Claude claude.com</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>ManyChat manychat.com</td><td><a href="https://manychat.com">https://manychat.com</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: 7-skills-claude-code-favoritas.</footer></div></body></html>

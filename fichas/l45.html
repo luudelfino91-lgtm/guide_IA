@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l45 · O Code Mode do Claude Code, do zero ao teste — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O Code Mode do Claude Code, do zero ao teste</h1><p class="lead">Guia l45 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O Code Mode do Claude Code, do zero ao teste</p>
+<p>O Code Mode é um modo do Claude Code que vem desligado. Ele é oficial, está na documentação, mas ainda é experimental: pode mudar ou sair em qualquer versão.</p>
+<p>Sem ele, o Claude usa uma ferramenta por vez (busca um arquivo, lê o resultado, edita, lê de novo, roda um teste...). Com ele, o Claude escreve um pequeno código que faz essas chamadas de uma vez e devolve pra ele só a parte que importa.</p>
+<p>Este guia mostra o que é, como ligar, quando vale a pena, os números de quem já usa a mesma ideia e traz o prompt pro Claude sugerir 3 testes com o seu trabalho. Tudo conferido na documentação oficial e nos blogs das empresas em 22/11/2026.</p>
+<p>Do zero ao teste, passo a passo</p>
+<h2>01 · 1 · O que muda</h2>
+<p>Um código no lugar de várias idas e voltas</p>
+<p>Pensa num assistente que, pra cada coisinha, volta na sua mesa pra contar o que viu. Agora pensa num que faz a lista inteira de uma vez e só volta com o resumo. O Code Mode é o segundo.</p>
+<p>No exemplo da documentação, você pede pra mudar um limite no projeto. O Claude escreve um código que acha o arquivo, troca o número e roda os testes, e só lê o nome do arquivo e o resultado dos testes.</p>
+<p>Na tela você continua vendo as ações (o que ele editou, por exemplo). Pra ver o código que ele escreveu, aperta Ctrl+O e abre a linha Code. Aperta Ctrl+O de novo pra voltar.</p>
+<h2>02 · 2 · Os números de quem já usa a ideia</h2>
+<p>Código no lugar de ferramenta, em outros lugares</p>
+<p>A documentação do Claude Code não promete economia de tokens. Mas a mesma ideia (a IA escrever código pra usar as ferramentas, em vez de chamar uma por uma) já foi medida por outras empresas:</p>
+<p>Cloudflare (blog, 20/02/2026): a API deles tem mais de 2.500 ações. Com o Code Mode, viraram 2 ferramentas e uns 1.000 tokens. Sem ele, seriam 1,17 milhão de tokens: 99,9% a menos.</p>
+<p>Anthropic (blog de engenharia, 04/11/2025): num exemplo com código e MCP, o gasto caiu de 150.000 pra 2.000 tokens: 98,7% a menos.</p>
+<p>Datadog (blog, 22/09/2026): em 25 tarefas de monitoramento, a IA mandou 73% menos tokens de entrada (de uns 159 mil pra 43 mil por tarefa, na média de 4 modelos), e as respostas certas subiram de 74% pra 90%.</p>
+<p>São casos de outras ferramentas. No seu Claude Code, quem diz se economiza é o seu teste (passo 6).</p>
+<h2>03 · 3 · Antes de ligar</h2>
+<p>O que precisa e o que ainda não funciona</p>
+<p>Precisa: Claude Code 2.1.323 ou mais novo, na versão nativa (a do instalador oficial), uma assinatura do Claude ou conta do Console, e um destes modelos: Opus 5.5, Sonnet 5.5, Haiku 5.5 ou Fable 5.2. No Windows, precisa do Git for Windows instalado.</p>
+<p>Só no terminal: não funciona no painel do VS Code, no app de desktop nem nas sessões na nuvem.</p>
+<p>Ainda não dá pra usar junto: Remote Control, Claude in Chrome e uso do computador. A sessão também não pode ir pro app de desktop, e só volta (com --continue ou --resume) com o Code Mode ligado.</p>
+<p>Também não funciona por gateway, Amazon Bedrock, Google Cloud nem Microsoft Foundry, nem com algumas configurações ligadas (como DISABLE_TELEMETRY).</p>
+<h2>04 · 4 · Liga com uma linha</h2>
+<p>Mac, Linux e WSL</p>
+<p>Primeiro confere a versão com claude --version. Se for menor que 2.1.323, roda claude update.</p>
+<p>Depois abre o Claude Code com esta linha. Na primeira vez ele pergunta se você quer ligar: escolhe Yes, turn on Code Mode. Ele reinicia e mostra no topo: Code Mode (experimental) is on.</p>
+<div class="lbl2">Mac, Linux e WSL</div>
+<div class="code">claude update
+CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude
+05
+5 · No Windows e pra deixar sempre ligado</div>
+<p>PowerShell e o arquivo de configurações</p>
+<p>No Windows, abre o PowerShell e roda as duas linhas abaixo.</p>
+<p>Pra ligar em toda sessão nova, salva o bloco env no arquivo ~/.claude/settings.json (o arquivo de configurações do seu usuário) e abre o claude normalmente. Por segurança, o Claude Code ignora essa linha nas configurações de um projeto: um repositório que você baixa não liga o Code Mode por você.</p>
+<p>Pra desligar: apaga a variável do terminal e do settings.json (ou troca o 1 por 0) e abre uma sessão nova.</p>
+<div class="lbl2">Windows (PowerShell)</div>
+<div class="code">$env:CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = &quot;1&quot;
+claude
+06
+6 · O seu teste: com e sem</div>
+<p>Manda este guia pro Claude e ele sugere 3 testes</p>
+<p>O Code Mode rende mais em tarefa com muitos passos ligados: uma mudança que se repete em vários arquivos, uma busca que precisa de filtro antes de o Claude ler, ou vários comandos que podem rodar ao mesmo tempo.</p>
+<p>Cola o prompt abaixo numa conversa com o Claude, junto com este guia. Ele te faz perguntas e sugere 3 testes com o seu trabalho.</p>
+<p>Depois roda cada teste duas vezes, numa sessão nova cada: uma sem o Code Mode e outra com. No fim de cada uma, digita /usage e anota os tokens que aparecem no bloco Session. Usa o mesmo modelo nas duas.</p>
+<div class="lbl2">Prompt dos 3 testes</div>
+<div class="code">Vou testar o Code Mode do Claude Code (o modo em que você escreve um código que faz várias chamadas de ferramenta de uma vez). Quero saber se ele gasta menos tokens no MEU trabalho.</div>
+<p>1. Me faz até 5 perguntas sobre o que eu faço com o Claude Code no dia a dia.
+2. Sugere 3 testes com tarefas reais minhas, de preferência com muitos passos: uma mudança que se repete em vários arquivos, uma busca que precisa de filtro antes de você ler, ou comandos que podem rodar ao mesmo tempo.
+3. Pra cada teste, escreve um pedido completo e fixo (o mesmo pras duas rodadas) e diz o que conta como &quot;deu certo&quot;.
+4. Monta uma tabela pra eu preencher: teste | tokens sem Code Mode | tokens com Code Mode | deu certo nos dois?</p>
+<p>Não roda nada agora: só me entrega os 3 pedidos e a tabela.
+Pra testar com calma
+Veja o código antes de rodar</p>
+<p>Se quiser aprovar cada código antes de ele rodar, salva a regra &quot;ask&quot;: [&quot;REPL&quot;] nas permissões do ~/.claude/settings.json. REPL é o nome da ferramenta que roda o código.</p>
+<p>Comece num projeto que você conhece</p>
+<p>A documentação sugere um pedido assim pra estrear: Read every Markdown file in this project and list the links that point to local files that don&#x27;t exist. (lê os arquivos de texto do projeto e lista os links quebrados).</p>
+<p>Código longo para em 10 minutos</p>
+<p>Se o código demora (um teste grande, por exemplo), você espera ele terminar, e ele para em dez minutos. No modo automático, ele pode rodar em segundo plano por até duas horas.</p>
+<p>Links oficiais
+Code Mode
+Documentação do Claude Code
+Ver o gasto da sessão (/usage)
+Documentação do Claude Code
+Code execution with MCP
+Blog de engenharia da Anthropic
+Code Mode: give agents an entire API in 1,000 tokens
+Blog da Cloudflare
+Code Execution in the Datadog MCP Server
+Blog da Datadog
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não liga o Code Mode e esquece. Ele é experimental e não funciona com tudo (Remote Control e Claude in Chrome ficam de fora). Faz os 3 testes, olha os números no /usage e só deixa ligado de vez se ele economizar no seu trabalho.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l45/guia.pdf">https://guias.avoraai.io/l45/guia.pdf</a></td><td>Caminho padrão /l45/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l45</td><td><a href="https://guias.avoraai.io/l45/obrigado">https://guias.avoraai.io/l45/obrigado</a></td></tr><tr><td>Code Mode Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/code-mode">https://code.claude.com/docs/en/code-mode</a></td></tr><tr><td>Ver o gasto da sessão (/usage) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/costs">https://code.claude.com/docs/en/costs</a></td></tr><tr><td>Code execution with MCP Blog de engenharia da Anthropic</td><td><a href="https://www.anthropic.com/engineering/code-execution-with-mcp">https://www.anthropic.com/engineering/code-execution-with-mcp</a></td></tr><tr><td>Code Mode: give agents an entire API in 1,000 tokens Blog da Cloudflare</td><td><a href="https://blog.cloudflare.com/code-mode-mcp/">https://blog.cloudflare.com/code-mode-mcp/</a></td></tr><tr><td>Code Execution in the Datadog MCP Server Blog da Datadog</td><td><a href="https://www.datadoghq.com/blog/datadog-code-execution/">https://www.datadoghq.com/blog/datadog-code-execution/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgCZPSno1l0/">https://www.instagram.com/p/DgCZPSno1l0/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgCZPSno1l0//">instagram.com/p/DgCZPSno1l0/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: code-mode-claude-code.</footer></div></body></html>

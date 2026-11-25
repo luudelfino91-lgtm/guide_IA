@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m25 · Seu segundo cérebro com Claude + Obsidian — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Seu segundo cérebro com Claude + Obsidian</h1><p class="lead">Guia m25 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Seu segundo cérebro com Claude + Obsidian</p>
+<p>Todo mundo salva artigo, print e anotação que nunca mais abre. O claude-obsidian resolve isso: é um plugin (um pacote de funções extras) grátis pro Claude Code, criado pelo Agrici Daniel. Você joga um artigo, um texto ou as suas anotações numa pasta, e o Claude lê, escreve notas ligadas entre si, guarda de onde veio cada informação e depois responde às suas perguntas citando as suas próprias notas.</p>
+<p>Tudo fica no seu computador, em arquivos de texto comuns (Markdown), que o Obsidian abre como um mapa de ideias. É de código aberto (licença MIT), sem assinatura, e tinha 16.720 estrelas no GitHub em 23 de novembro de 2026.</p>
+<p>Antes de tudo: o plugin roda no Claude Code, que precisa de um plano Pro, Max, Ultra, Team, Enterprise ou de uma conta do Console (o plano grátis do Claude não inclui). As notas que o Claude lê vão pro Claude, como tudo o que você abre no Claude Code. O resto fica na sua máquina.</p>
+<p>Do zero ao primeiro segundo cérebro</p>
+<h2>01 · Confira o que o computador precisa</h2>
+<p>Claude Code, Python 3.11 ou mais novo e, pra ver o mapa, o Obsidian</p>
+<p>Abra o Terminal e veja a versão do Python. Precisa aparecer 3.11 ou maior:</p>
+<div class="lbl2">Terminal</div>
+<div class="code">python3 --version</div>
+<p>Se for mais antigo ou não existir, no Mac o caminho mais fácil é o Homebrew (brew install python). O Obsidian é grátis e se baixa em obsidian.md. Ele não é obrigatório, mas é a forma mais bonita de ver o resultado.</p>
+<p>No Windows: use o WSL (o Linux dentro do Windows) pra tudo que grava no cofre. No Windows direto, o plugin só consulta e mostra prévias.</p>
+<h2>02 · Instale o plugin em 2 comandos</h2>
+<p>O primeiro adiciona a loja do autor, o segundo instala</p>
+<p>No Terminal (fora do Claude Code), cole as duas linhas. A primeira ensina o Claude Code onde fica o plugin; a segunda instala:</p>
+<div class="lbl2">Terminal</div>
+<div class="code">claude plugin marketplace add AgriciDaniel/claude-obsidian
+claude plugin install claude-obsidian@agricidaniel-claude-obsidian</div>
+<p>Pra conferir se deu certo, rode claude plugin list: o claude-obsidian tem que aparecer na lista.</p>
+<h2>03 · Crie a pasta do seu segundo cérebro</h2>
+<p>No Obsidian, essa pasta se chama cofre (vault)</p>
+<p>Crie uma pasta nova pras suas notas e abra o Claude Code dentro dela. Use uma pasta só sua, separada de qualquer projeto:</p>
+<div class="lbl2">Terminal</div>
+<div class="code">mkdir ~/segundo-cerebro
+cd ~/segundo-cerebro
+claude</div>
+<p>Já dentro do Claude Code, digite /claude-obsidian:wiki pra montar o cofre. Ele mostra uma prévia do que vai criar e só cria depois que você aprovar.</p>
+<h2>04 · Salve e mande processar</h2>
+<p>Salva: o arquivo vai na inbox/. Processa: o Claude escreve e liga as notas</p>
+<p>Coloque na pasta inbox/ do cofre o que você quer guardar: um artigo copiado num arquivo de texto, as suas anotações, a transcrição de um vídeo. O plugin guarda uma cópia intacta de cada original, pra toda nota poder apontar de onde veio. Depois peça:</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/claude-obsidian:wiki-ingest</div>
+<p>O Claude lê cada arquivo, escreve as notas, liga as ideias novas às que você já tinha e mostra o plano antes de gravar. Também dá pra pedir em português comum: &quot;processa o que está na inbox e liga com as notas que eu já tenho&quot;.</p>
+<h2>05 · Pergunte e guarde as melhores respostas</h2>
+<p>Pergunta: a resposta mostra de qual nota veio</p>
+<p>Faça perguntas sobre o que você salvou. Nessa hora o plugin só lê, não muda nenhum arquivo, e cita as notas de onde tirou cada parte da resposta:</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/claude-obsidian:wiki-query o que os artigos que eu salvei dizem sobre [tema]? Cita as notas de onde veio cada parte.</div>
+<p>Gostou da resposta? Digite /claude-obsidian:save e ela vira uma nota nova do cofre. Isso só acontece quando você pede.</p>
+<h2>06 · Veja tudo como um mapa no Obsidian</h2>
+<p>Open folder as vault → Graph view</p>
+<p>Abra o Obsidian, escolha Open folder as vault (abrir pasta como cofre) e selecione a pasta segundo-cerebro. No Graph view (visualização em grafo) você vê as notas como estrelas ligadas, e o mapa cresce a cada artigo que você processa.</p>
+<p>Já usa o Obsidian? O /claude-obsidian:wiki também adota o seu cofre atual sem mudar as suas notas de lugar.</p>
+<p>Bônus: o que mais vale saber
+Faxina do cofre</p>
+<p>/claude-obsidian:wiki-lint procura links quebrados, notas soltas (sem ligação nenhuma) e partes vazias, antes de a bagunça crescer.</p>
+<p>Do seu jeito de organizar</p>
+<p>wiki-mode escolhe onde as notas novas vão: Generic (o padrão), LYT, PARA ou Zettelkasten. Trocar o modo nunca move as notas antigas.</p>
+<p>Nada se perde</p>
+<p>Antes de gravar, o Claude confere cada nota que vai mexer. Se você editar uma nota no Obsidian enquanto ele trabalha, ele para em vez de apagar o que você escreveu. Mesmo assim, mantenha backup.</p>
+<p>Os limites de hoje</p>
+<p>Arquivo de texto e Markdown ele lê inteiro. De PDF e EPUB, por enquanto, só guarda os dados do arquivo, sem tirar o texto. Página da web e YouTube precisam de uma ferramenta extra. Dica: copie o texto do artigo num arquivo e jogue na inbox/.</p>
+<p>Desinstalar não apaga nada</p>
+<p>Pra remover, rode claude plugin uninstall seguido do mesmo nome do passo 2. Isso tira só o plugin: as suas notas continuam na pasta.</p>
+<p>Os links oficiais
+claude-obsidian no GitHub
+Repositório oficial (MIT)
+Guia de instalação do autor
+Documento do repositório
+Obsidian
+Download grátis
+Plugins no Claude Code
+Documentação oficial do Claude Code
+Instalar o Claude Code
+Documentação oficial do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pequeno: jogue na inbox/ só 3 ou 4 artigos sobre um assunto que você estuda agora e faça uma pergunta que cruze os três. Quando ver a resposta citando as suas próprias notas, você entende na hora o valor da coisa. Depois crie o hábito de toda semana processar o que salvou.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m25/guia.pdf">https://guias.avoraai.io/m25/guia.pdf</a></td><td>Caminho padrão /m25/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m25</td><td><a href="https://guias.avoraai.io/m25/obrigado">https://guias.avoraai.io/m25/obrigado</a></td></tr><tr><td>claude-obsidian no GitHub Repositório oficial (MIT)</td><td><a href="https://github.com/AgriciDaniel/claude-obsidian">https://github.com/AgriciDaniel/claude-obsidian</a></td></tr><tr><td>Guia de instalação do autor Documento do repositório</td><td><a href="https://github.com/AgriciDaniel/claude-obsidian/blob/main/docs/install-guide.md">https://github.com/AgriciDaniel/claude-obsidian/blob/main/docs/install-guide.md</a></td></tr><tr><td>Obsidian Download grátis</td><td><a href="https://obsidian.md">https://obsidian.md</a></td></tr><tr><td>Plugins no Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/discover-plugins">https://code.claude.com/docs/en/discover-plugins</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgINPgzkSM_/">https://www.instagram.com/p/DgINPgzkSM_/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgINPgzkSM_//">instagram.com/p/DgINPgzkSM_/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: claude-obsidian-segundo-cerebro.</footer></div></body></html>

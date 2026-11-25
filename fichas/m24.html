@@ -1,0 +1,160 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m24 · Os 7 prompts pro Claude fazer o trabalho chato no Revit — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 7 prompts pro Claude fazer o trabalho chato no Revit</h1><p class="lead">Guia m24 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 7 prompts pro Claude fazer o trabalho chato no Revit</p>
+<p>O Revit é o programa da Autodesk onde arquitetos e engenheiros projetam o prédio inteiro em 3D: paredes, pisos, instalações, pranchas e tabelas saem do mesmo modelo. É poderoso, mas tem muita tarefa repetida: conferir aviso, montar prancha, pôr tag, levantar quantidade.</p>
+<p>Com um conector MCP (um &quot;plugue&quot; que deixa o Claude ler e mexer num programa), o Claude conversa com o Revit aberto no seu computador. Você pede em português e ele consulta o modelo, monta relatórios e, se você deixar, faz as mudanças.</p>
+<p>Este guia traz os 7 prompts completos do carrossel e, antes deles, como fazer a ligação. Todos os prompts seguem a mesma regra: o Claude faz algumas perguntas primeiro, trabalha e entrega um relatório no fim. Os que mudam o modelo mostram o plano e esperam o seu OK.</p>
+<p>A verdade antes: o Claude não vem ligado ao Revit. Você precisa de um conector, e o que cada prompt consegue fazer depende das ferramentas desse conector. Se faltar uma, o Claude avisa e entrega o que dá (por exemplo, a lista do que fazer à mão). Sempre trabalhe numa cópia do modelo.</p>
+<p>Passo a passo</p>
+<h2>01 · 0. Ligue o Claude ao Revit</h2>
+<p>Uma vez só, antes dos prompts</p>
+<p>Opção oficial (Revit 2027.2): a Autodesk tem o Revit Public MCP Server, em prévia técnica e só no Revit 2027.2. Ele vem em três versões: Read (só lê, nunca muda o modelo), Write (também faz mudanças controladas) e Experimental (com ferramentas novas). Instale o complemento seguindo a página de instalação da Autodesk (link nos recursos).</p>
+<p>No Claude Desktop (o app do Claude pro computador; o Revit só roda no Windows), ligue o modo de desenvolvedor nas configurações e vá em Settings &gt; Developer &gt; Edit Config, cole o trecho da Autodesk no arquivo claude_desktop_config.json, salve e reinicie o app. Abra um modelo no Revit e peça: &quot;Liste as ferramentas do Revit MCP disponíveis&quot;. Se aparecer a lista, está ligado.</p>
+<p>Opção gratuita pra versões anteriores: o projeto aberto MCP server for Revit (Python), que funciona pelo pyRevit (um complemento grátis do Revit). Ele mostra no Revit, pra você revisar, todo pedido que muda o modelo. Siga o README do projeto (link nos recursos).</p>
+<p>Comece pela versão que só lê. Os prompts 2, 5 e 6 funcionam só lendo. Para 1, 3, 4 e 7 (os que criam coisa no modelo), troque para a versão com escrita depois de testar.</p>
+<div class="lbl2">Primeiro teste depois de ligar</div>
+<div class="code">Liste as ferramentas do Revit MCP disponíveis e me diga, em português simples, o que cada uma faz e quais delas mudam o modelo.
+02
+1. MONTAR</div>
+<p>Um prédio a partir de uma descrição ou de fotos</p>
+<p>O que faz: monta a massa do prédio no Revit: níveis, paredes e pisos, a partir do que você descrever ou de fotos que você anexar na conversa. É um ponto de partida, não o projeto pronto.</p>
+<p>Muda o modelo: sim. Use num arquivo novo ou numa cópia.</p>
+<div class="lbl2">Prompt 1 · MONTAR</div>
+<div class="code">Você vai montar um prédio no Revit que está aberto, usando as ferramentas do Revit MCP.</div>
+<p>Antes de começar, me pergunte (uma pergunta por vez):
+1. O que é o prédio (uso, número de andares, altura de cada andar).
+2. As medidas da planta (ou se devo tirar das fotos que eu anexar).
+3. Que tipos de parede e de piso do modelo devo usar.</p>
+<p>Depois:
+- Liste as ferramentas que você tem pra criar níveis, paredes e pisos. Se faltar alguma, me diga o que vou precisar fazer à mão.
+- Me mostre o plano em tópicos: níveis com as cotas, contorno das paredes em metros, pisos. Espere eu responder OK.
+- Com o meu OK, monte nível por nível e confira cada um antes de seguir.</p>
+<p>No fim, me entregue um relatório: o que foi criado, o que ficou de fora e o que eu preciso revisar. Se não tiver certeza de uma medida, pergunte em vez de inventar.</p>
+<h2>03 · 2. AUDITORIA</h2>
+<p>Uma nota de 0 a 100 e as 10 correções primeiro</p>
+<p>O que faz: passa pelo modelo e junta os problemas de saúde dele: avisos do Revit, vistas fora de prancha, famílias sem uso, elementos duplicados, vínculos. Dá uma nota e ordena o que corrigir.</p>
+<p>Muda o modelo: não. Só lê.</p>
+<div class="lbl2">Prompt 2 · AUDITORIA</div>
+<div class="code">Você vai auditar o modelo do Revit que está aberto, usando só ferramentas de leitura do Revit MCP. Não mude nada no modelo.</div>
+<p>Antes, me pergunte:
+1. Em que fase o projeto está (estudo, projeto executivo, obra).
+2. Se existe alguma regra do escritório que eu quero que você leve em conta.</p>
+<p>Depois, levante o que as ferramentas permitirem:
+- avisos do Revit, agrupados por tipo;
+- vistas e tabelas que não estão em nenhuma prancha;
+- famílias e tipos carregados sem uso;
+- elementos duplicados ou sobrepostos;
+- vínculos e arquivos importados (CAD) no modelo;
+- nomes de níveis, vistas e pranchas fora de padrão.</p>
+<p>Entregue um relatório com:
+1. Uma nota de saúde de 0 a 100, explicando em 3 linhas como você chegou nela (os pesos que usou).
+2. Uma tabela por categoria: o que achou, quantos, gravidade.
+3. As 10 correções pra fazer primeiro, em ordem, com o ID dos elementos quando houver.
+Conte só o que a ferramenta devolveu. O que você não conseguiu verificar, liste à parte como &quot;não verificado&quot;.</p>
+<h2>04 · 3. PRANCHAS</h2>
+<p>Uma prancha completa por nível</p>
+<p>O que faz: cria uma prancha (a folha que vai pra impressão ou PDF) pra cada nível, com a planta, uma vista 3D, um corte, a legenda e as tabelas.</p>
+<p>Muda o modelo: sim, e você aprova antes.</p>
+<div class="lbl2">Prompt 3 · PRANCHAS</div>
+<div class="code">Você vai montar pranchas no Revit que está aberto, usando o Revit MCP.</div>
+<p>Antes, me pergunte:
+1. Qual carimbo (família de folha) usar e o padrão de numeração das pranchas (ex.: A-101, A-102).
+2. Quais tabelas entram (portas, janelas, ambientes...) e se uso a legenda que já existe.
+3. A escala das plantas.</p>
+<p>Depois:
+- Liste os níveis do modelo e as vistas que já existem pra cada um.
+- Me mostre o plano: uma prancha por nível com planta do nível, uma vista 3D, um corte, a legenda e as tabelas escolhidas. Diga quais vistas vai criar e quais vai reaproveitar.
+- Espere o meu OK. Comece por um nível só, me mostre o resultado e, com o meu OK, faça os outros.</p>
+<p>No fim, me entregue um relatório: pranchas criadas, vistas colocadas em cada uma e o que não coube ou faltou. Se uma ferramenta não existir, me diga o passo pra eu fazer à mão.</p>
+<h2>05 · 4. TAGS</h2>
+<p>Etiquetas que faltam, em lotes pequenos</p>
+<p>O que faz: acha os elementos sem tag (a etiqueta com a informação do elemento, tipo a medida de um duto) na vista aberta e põe as que faltam, em lotes pequenos. As tags que você já posicionou não saem do lugar.</p>
+<p>Muda o modelo: sim, lote a lote, com o seu OK.</p>
+<div class="lbl2">Prompt 4 · TAGS</div>
+<div class="code">Você vai colocar as tags que faltam na vista ativa do Revit, usando o Revit MCP.</div>
+<p>Antes, me pergunte:
+1. Quais categorias devo etiquetar (dutos, tubos, portas, ambientes...).
+2. Qual família de tag usar pra cada categoria.
+3. O tamanho do lote (sugira 20 elementos).</p>
+<p>Regras:
+- Nunca mova, apague ou troque uma tag que já existe.
+- Etiquete só elementos que estão sem tag nesta vista.
+- Evite colocar tag em cima de outra tag ou de uma cota.</p>
+<p>Faça assim:
+1. Conte quantos elementos de cada categoria estão sem tag nesta vista e me mostre.
+2. Coloque o primeiro lote, me diga quais IDs foram etiquetados e espere eu conferir e responder &quot;manter&quot; ou &quot;desfazer&quot;.
+3. Siga lote a lote até acabar ou até eu mandar parar.</p>
+<p>No fim, me entregue um relatório: quantas tags novas, por categoria, e a lista dos elementos que você não conseguiu etiquetar e por quê.</p>
+<h2>06 · 5. MEP</h2>
+<p>Revisão das instalações, piores problemas primeiro</p>
+<p>O que faz: revisa as instalações do modelo (MEP: ar-condicionado e ventilação, hidráulica e elétrica) e lista o que está solto: conectores abertos, dutos fora de sistema, difusores sem vazão, sistemas sem nome. Cada problema vem com o ID do elemento pra você achar no Revit.</p>
+<p>Muda o modelo: não. Só lê.</p>
+<div class="lbl2">Prompt 5 · MEP</div>
+<div class="code">Você vai revisar as instalações (MEP) do modelo do Revit que está aberto, usando só ferramentas de leitura do Revit MCP. Não mude nada.</div>
+<p>Antes, me pergunte:
+1. Quais disciplinas revisar (ar/ventilação, hidráulica, elétrica).
+2. Se é pra olhar o modelo inteiro ou só alguns níveis.</p>
+<p>Procure, conforme as ferramentas permitirem:
+- conectores abertos (dutos, tubos e conexões com uma ponta solta);
+- dutos e tubos que não pertencem a nenhum sistema;
+- difusores e terminais de ar sem vazão definida;
+- sistemas sem nome ou com nome fora do padrão;
+- equipamentos sem ligação a nenhum sistema.</p>
+<p>Entregue um relatório em tabela: gravidade (grave, médio, leve), problema, elemento, nível e ID. Ordene do pior pro mais leve e, no topo, um resumo de 3 linhas com o que resolver primeiro. Não invente números: o que você não conseguiu verificar vai numa lista à parte.</p>
+<h2>07 · 6. PADRÕES</h2>
+<p>O modelo conferido com o seu manual BIM</p>
+<p>O que faz: compara o modelo com o manual BIM do escritório (o documento com as regras de nomes, parâmetros, famílias e pranchas). Dá uma nota por capítulo do manual e monta o plano de correção.</p>
+<p>Muda o modelo: não. Só lê. Anexe o manual (PDF ou Word) na conversa.</p>
+<div class="lbl2">Prompt 6 · PADRÕES</div>
+<div class="code">Anexei o manual BIM do nosso escritório. Você vai conferir o modelo do Revit que está aberto contra esse manual, usando só ferramentas de leitura do Revit MCP. Não mude nada.</div>
+<p>Primeiro:
+1. Leia o manual e me mostre a lista de regras que dá pra conferir no modelo, separadas por capítulo. Marque as que você não consegue conferir com as ferramentas que tem.
+2. Me pergunte se quero tirar ou acrescentar alguma regra. Espere eu responder.</p>
+<p>Depois, confira regra por regra (nomes de vistas e pranchas, níveis e eixos, famílias e tipos, parâmetros obrigatórios, worksets e vínculos, carimbo...).</p>
+<p>Entregue um relatório:
+1. Uma nota de conformidade por capítulo (% de regras cumpridas), com o status: conforme, revisar ou ajustar.
+2. Para cada regra descumprida: a regra, o que está errado e exemplos com ID.
+3. Um plano de correção em ordem de prioridade.
+Nada de mudança no modelo: se eu quiser corrigir, eu peço depois.</p>
+<h2>08 · 7. QUANTITATIVOS</h2>
+<p>Levantamento completo, num Excel com gráficos</p>
+<p>O que faz: levanta as quantidades do modelo (metros de duto e tubo, área de parede e piso, contagem de portas, difusores e equipamentos) e monta uma planilha do Excel, com uma aba por categoria, gráficos por nível e uma coluna de preço pra você preencher.</p>
+<p>Muda o modelo: não. A saída é o arquivo do Excel, que o Claude cria e te entrega na conversa.</p>
+<div class="lbl2">Prompt 7 · QUANTITATIVOS</div>
+<div class="code">Você vai levantar os quantitativos do modelo do Revit que está aberto, usando só ferramentas de leitura do Revit MCP, e montar um arquivo do Excel.</div>
+<p>Antes, me pergunte:
+1. Quais categorias entram (dutos, tubos, paredes, pisos, portas, janelas, terminais de ar, equipamentos...).
+2. As unidades (metro, metro quadrado, unidade).
+3. Se é por nível, por sistema ou os dois.</p>
+<p>Depois monte o arquivo Quantitativos_modelo.xlsx com:
+- uma aba &quot;Resumo&quot; com o total de cada categoria;
+- uma aba por categoria, com nível, tipo, medida e quantidade;
+- uma aba &quot;Por nível&quot; com uma tabela e um gráfico de barras por nível;
+- uma coluna &quot;Preço unitário&quot; vazia e uma coluna &quot;Total&quot; com a fórmula pronta, pra eu preencher os preços;
+- uma aba &quot;Notas&quot; com o que você não conseguiu medir.</p>
+<p>Use só os números que a ferramenta devolveu. Não arredonde sem avisar e não invente preço.
+Bônus: cuidados com o seu modelo
+Sempre numa cópia</p>
+<p>Antes de qualquer prompt que muda o modelo, salve uma cópia. A própria Autodesk recomenda fazer backup antes das operações de escrita.</p>
+<p>Comece só lendo</p>
+<p>Ligue primeiro a versão que só lê e rode a auditoria. Só depois de confiar no resultado passe para a versão com escrita.</p>
+<p>Revise antes do OK</p>
+<p>Leia o plano que o Claude mostra antes de liberar. Os prompts foram escritos pra parar e esperar você.</p>
+<p>Projeto do cliente é sigiloso</p>
+<p>O que o Claude lê do modelo vai pra conversa. Confira as regras do contrato e do escritório antes de usar num projeto real.</p>
+<p>Links oficiais
+Revit Public MCP Server
+Ajuda da Autodesk
+Como instalar o Revit Public MCP Server
+Ajuda da Autodesk
+MCP server for Revit (Python)
+GitHub, código aberto
+pyRevit
+GitHub, complemento grátis do Revit
+Baixar o Claude Desktop
+claude.com
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela auditoria num projeto que você conhece bem. Como você já sabe onde estão os problemas, dá pra conferir se o Claude achou certo. Quando ele acertar, aí sim libere os prompts que mexem no modelo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m24/guia.pdf">https://guias.avoraai.io/m24/guia.pdf</a></td><td>Caminho padrão /m24/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m24</td><td><a href="https://guias.avoraai.io/m24/obrigado">https://guias.avoraai.io/m24/obrigado</a></td></tr><tr><td>Revit Public MCP Server Ajuda da Autodesk</td><td><a href="https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-RevitMcp/files/ADSKMCP_RevitMcp_revit_mcp_server_html.html">https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-RevitMcp/files/ADSKMCP_RevitMcp_revit_mcp_server_html.html</a></td></tr><tr><td>Como instalar o Revit Public MCP Server Ajuda da Autodesk</td><td><a href="https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-RevitMcp/files/ADSKMCP_RevitMcp_setting_up_revit_mcp_server_html.html">https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-RevitMcp/files/ADSKMCP_RevitMcp_setting_up_revit_mcp_server_html.html</a></td></tr><tr><td>MCP server for Revit (Python) GitHub, código aberto</td><td><a href="https://github.com/mcp-servers-for-revit/mcp-server-for-revit-python">https://github.com/mcp-servers-for-revit/mcp-server-for-revit-python</a></td></tr><tr><td>pyRevit GitHub, complemento grátis do Revit</td><td><a href="https://github.com/pyrevitlabs/pyRevit">https://github.com/pyrevitlabs/pyRevit</a></td></tr><tr><td>Baixar o Claude Desktop claude.com</td><td><a href="https://claude.com/download">https://claude.com/download</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgIJFgFkb_o/">https://www.instagram.com/p/DgIJFgFkb_o/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgIJFgFkb_o//">instagram.com/p/DgIJFgFkb_o/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: 7-prompts-claude-revit.</footer></div></body></html>

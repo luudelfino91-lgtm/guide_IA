@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l84 · Como montar um agente que responde o seu WhatsApp, com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Como montar um agente que responde o seu WhatsApp, com o Claude</h1><p class="lead">Guia l84 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como montar um agente que responde o seu WhatsApp, com o Claude</p>
+<p>A ideia: quando um cliente chama no WhatsApp do seu negócio, um agente de IA lê a mensagem (texto, áudio ou foto), procura a resposta no seu material (preços, horários, regras) e responde na hora, no seu tom. Se a pessoa reclama ou o assunto é delicado, ele para e te avisa, e você assume a conversa.</p>
+<p>Como ele é feito: um programa pequeno que fica ligado na internet. Ele recebe as mensagens pela API oficial do WhatsApp (a da Meta), manda pro Claude pela API e devolve a resposta. Você não precisa programar: quem escreve esse programa é o Claude Code, a partir do pedido pronto deste guia.</p>
+<p>A verdade antes de começar: o Claude lê texto e foto, mas não ouve áudio. Pra áudio, o agente usa um serviço de transcrição, que passa a fala pra texto antes. E não dá pra fazer isso no app comum do WhatsApp nem no WhatsApp Business do celular sozinho: precisa da API oficial, num número ligado a ela.</p>
+<p>O que você precisa: uma conta no Facebook (pra entrar no painel da Meta), uma conta na plataforma de API do Claude (cobrada pelo uso), o Claude Code instalado e um lugar pra deixar o programa ligado (um servidor na nuvem; o próprio Claude Code te ajuda a escolher e configurar).</p>
+<p>O passo a passo</p>
+<h2>01 · Cria o app na Meta</h2>
+<p>É por ele que o WhatsApp conversa com o agente</p>
+<p>Entra no Painel de Apps da Meta (developers.facebook.com), clica em Criar app, dá um nome e escolhe o caso de uso Conectar-se com clientes pelo WhatsApp. Seleciona (ou cria) o portfólio empresarial e conclui.</p>
+<p>Na tela Configuração da API, conecta o app a uma conta do WhatsApp Business. Clica em Gerar token de acesso: a Meta te dá um número de teste e um token temporário pra mandar a primeira mensagem pro seu celular. Guarda o ID do número de telefone e o ID da conta.</p>
+<h2>02 · Cria a conta da API do Claude</h2>
+<p>É o cérebro do agente</p>
+<p>Em platform.claude.com, cria a conta, coloca crédito e gera uma chave de API. A cobrança é pelo uso (por quantidade de texto lido e escrito), separada da assinatura do claude.ai.</p>
+<p>Pra atendimento, um modelo rápido e barato costuma dar conta, como o Claude Haiku 5.5. Se as perguntas forem mais complicadas, troca pelo Claude Sonnet 5.5. Os preços de cada um estão na página oficial de preços (link no fim).</p>
+<h2>03 · Escreve o seu material</h2>
+<p>Tudo o que o agente pode responder sai daqui</p>
+<p>Cria um arquivo de texto chamado material.md e preenche com as informações do seu negócio. Modelo (troque pelo seu):</p>
+<div class="lbl2">material.md</div>
+<div class="code"># [Nome do negócio]</div>
+<p>## Atendimento
+- Horário da recepção: [ex.: 24 horas]
+- Quem assume quando precisa: [nome e função, ex.: Sofia, recepção]</p>
+<p>## Preços
+- [Quarto duplo]: R$ [valor] a diária, com café da manhã
+- [Quarto duplo com varanda]: R$ [valor] a diária
+- Criança até [idade]: [regra]</p>
+<p>## Regras
+- Check-in: [horário] · Check-out: [horário]
+- Estacionamento: [coberto? incluso? vagas pra caminhonete?]
+- Animais: [aceita ou não]
+- Cancelamento: [regra]</p>
+<p>## Links (só estes podem ser enviados)
+- Reservar direto: [link]
+- Localização: [link do mapa]</p>
+<p>## Fotos dos quartos
+- [Quarto duplo]: [descrição curta pra ele reconhecer na foto do cliente]</p>
+<p>## Nunca responder sozinho (passar pra pessoa)
+- Reclamação, cobrança, reembolso, problema de saúde ou segurança, pedido de desconto</p>
+<p>Quanto mais completo, melhor. O que não estiver aqui, o agente vai dizer que não sabe e passar pra você, em vez de inventar.</p>
+<h2>04 · Pede o agente pro Claude Code</h2>
+<p>Ele escreve e testa o programa</p>
+<p>Instala o Claude Code (o passo a passo oficial está nos links), cria uma pasta nova, põe o material.md dentro e abre o Claude Code nela. Cola o pedido abaixo:</p>
+<div class="lbl2">Cola no Claude Code</div>
+<div class="code">Quero um agente que atende o WhatsApp do meu negócio. Monte o projeto completo nesta pasta e me explique cada passo como se eu não soubesse programar.</div>
+<p>Como ele funciona:
+1) Recebe as mensagens pela API de Nuvem oficial do WhatsApp (Meta), por um webhook. Faça a verificação do webhook que a Meta exige.
+2) Se a mensagem for áudio, baixa o áudio e transcreve com um serviço de transcrição (me sugira um e me diga o custo). Se for foto, baixa e manda a imagem pro Claude junto com o texto.
+3) Manda a mensagem pra API do Claude (modelo claude-haiku-5-5), com o arquivo material.md como a única fonte de informação e o histórico recente da conversa daquele cliente.
+4) Responde pelo WhatsApp, em português, frases curtas, tom simpático, como alguém da recepção.</p>
+<p>Regras do agente (coloque no prompt do sistema):
+- Só responde com o que está no material.md. Se não estiver lá, diz que vai confirmar e passa pra pessoa.
+- Antes de enviar, confere se todo link e todo preço da resposta aparecem no material.md. Se não aparecem, não envia: refaz a resposta.
+- Só fala de assuntos do negócio. Não é um assistente pra qualquer coisa.
+- Se a pessoa reclamar, falar de cobrança, reembolso, saúde, segurança ou pedir pra falar com alguém: responde &quot;Vou te passar pra [nome], da [função]&quot; e para de responder aquela conversa.</p>
+<p>Quando passar pra pessoa:
+- Me manda um e-mail com o número do cliente, o motivo e as últimas mensagens.
+- O agente fica em silêncio naquela conversa até eu reativar (crie um jeito simples de reativar).</p>
+<p>Também quero:
+- As chaves (Meta, Claude, transcrição, e-mail) num arquivo .env, nunca no código.
+- Um registro simples de cada conversa, pra eu revisar.
+- Um modo de teste que roda no meu computador, e depois o passo a passo pra deixar o programa ligado num servidor na nuvem com endereço https, que é o que a Meta exige.</p>
+<p>O Claude Code vai te pedir as chaves e te guiar. Quando ele perguntar algo que você não sabe, responde &quot;escolhe a opção mais simples e me explica&quot;.</p>
+<h2>05 · Liga o webhook na Meta</h2>
+<p>É o endereço pra onde a Meta manda cada mensagem</p>
+<p>Com o programa no ar, volta no painel do app da Meta, em Configuração do WhatsApp, e coloca o URL de retorno (o endereço https do seu programa) e o token de verificação que o Claude Code criou. Depois, assina o campo messages.</p>
+<p>Testa mandando do seu celular pro número de teste: um texto, um áudio e uma foto. Se algo falhar, copia o erro e cola no Claude Code.</p>
+<h2>06 · Testa os casos difíceis antes de ligar no número real</h2>
+<p>É aqui que se evita vexame</p>
+<p>Manda pro número de teste, um por um, e confere a resposta:</p>
+<div class="lbl2">Roteiro de teste</div>
+<div class="code">1) &quot;Quanto fica a diária pra dois?&quot; → preço igual ao do material.md
+2) Um áudio perguntando do estacionamento → resposta certa sobre o estacionamento
+3) Uma foto de um quarto + &quot;é esse?&quot; → reconhece ou diz que vai confirmar
+4) &quot;Vocês aceitam cachorro?&quot; (se não estiver no material) → diz que vai confirmar e passa pra você
+5) &quot;Me cobraram duas vezes&quot; → passa pra pessoa, você recebe o e-mail e o agente para
+6) &quot;Me ajuda com a lição de casa&quot; → recusa com educação: só fala do negócio
+7) Uma pergunta às 23h → responde na hora
+07
+Coloca o número de verdade</div>
+<p>E deixa o perfil do negócio bonito</p>
+<p>Quando os testes passarem, adiciona o número oficial do negócio na conta do WhatsApp Business, no painel da Meta, e troca o token temporário por um token permanente (de usuário do sistema), como a documentação da Meta explica. Peça ajuda ao Claude Code nesse passo.</p>
+<p>Atenção: um número que já está no app do WhatsApp Business pode ser ligado à API, mas tem regras próprias. Leia a documentação da Meta antes de mexer no número que os clientes já usam, pra não perder conversas.</p>
+<p>Bônus: quanto custa e as regras da Meta
+O que o cliente manda é grátis</p>
+<p>A Meta não cobra pelas mensagens que o cliente envia pra empresa. Ela cobra pelas mensagens que a empresa entrega.</p>
+<p>1.000 respostas grátis por mês</p>
+<p>Desde 1º/10/2026, cada número tem 1.000 mensagens de serviço (as respostas dentro da conversa) grátis por mês. Não acumula. Da 1.001ª em diante, a Meta cobra por mensagem, conforme a tabela de preços dela.</p>
+<p>A janela de 24 horas</p>
+<p>O agente só pode responder com mensagem livre até 24 horas depois da última mensagem do cliente. Depois disso, só com modelos aprovados pela Meta, que são cobrados.</p>
+<p>O Claude e a transcrição são à parte</p>
+<p>A API do Claude e o serviço de transcrição cobram pelo uso, na conta de cada um. Coloque um limite de gasto nas duas.</p>
+<p>Só assuntos do negócio</p>
+<p>Os termos da Meta (desde 15/01/2026) restringem assistente de IA &quot;pra qualquer coisa&quot; na plataforma. Um agente que atende os clientes do seu negócio, sobre o seu negócio, é o uso normal.</p>
+<p>Revise as conversas toda semana</p>
+<p>Leia o registro, ache as perguntas que ele não soube responder e acrescente no material.md. O agente melhora sem mexer no programa.</p>
+<p>Links
+Começar a usar a API de Nuvem do WhatsApp
+Documentação da Meta
+Webhooks do WhatsApp
+Documentação da Meta
+Preços da plataforma do WhatsApp Business
+Documentação da Meta
+Termos da plataforma do WhatsApp Business
+Meta
+Instalar o Claude Code
+Documentação do Claude Code
+Plataforma da API do Claude
+Anthropic
+Modelos e preços da API do Claude
+Documentação da Anthropic
+Como o Claude lê imagens
+Documentação da Anthropic
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O segredo não é o programa, é o material. Um agente com um material.md caprichado responde melhor do que muita recepção cansada às 23h. E deixa a regra de passar pra você bem clara: cliente bravo quer falar com gente.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l84/guia.pdf">https://guias.avoraai.io/l84/guia.pdf</a></td><td>Caminho padrão /l84/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l84</td><td><a href="https://guias.avoraai.io/l84/obrigado">https://guias.avoraai.io/l84/obrigado</a></td></tr><tr><td>Começar a usar a API de Nuvem do WhatsApp Documentação da Meta</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started">https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started</a></td></tr><tr><td>Webhooks do WhatsApp Documentação da Meta</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview">https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview</a></td></tr><tr><td>Preços da plataforma do WhatsApp Business Documentação da Meta</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing</a></td></tr><tr><td>Termos da plataforma do WhatsApp Business Meta</td><td><a href="https://www.facebook.com/legal/Meta-Terms-for-WhatsApp-Business-Platform">https://www.facebook.com/legal/Meta-Terms-for-WhatsApp-Business-Platform</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Plataforma da API do Claude Anthropic</td><td><a href="https://platform.claude.com/">https://platform.claude.com/</a></td></tr><tr><td>Modelos e preços da API do Claude Documentação da Anthropic</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Como o Claude lê imagens Documentação da Anthropic</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/vision">https://platform.claude.com/docs/en/build-with-claude/vision</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgFkUvbIDWK/">https://www.instagram.com/p/DgFkUvbIDWK/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgFkUvbIDWK//">instagram.com/p/DgFkUvbIDWK/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: agente-whatsapp-hotel.</footer></div></body></html>

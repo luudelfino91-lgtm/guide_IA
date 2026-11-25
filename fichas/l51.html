@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l51 · claude-mem na prática: memória entre sessões pro Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>claude-mem na prática: memória entre sessões pro Claude Code</h1><p class="lead">Guia l51 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>claude-mem na prática: memória entre sessões pro Claude Code</p>
+<p>Cada conversa nova do Claude Code começa do zero: ele não lembra o que vocês fizeram ontem, por que mudaram aquele arquivo nem o que já deu errado. O claude-mem resolve isso. É um plugin de código aberto (licença Apache 2.0), criado pelo Alex Newman (@thedotmack), com mais de 118 mil estrelas no GitHub.</p>
+<p>Enquanto o Claude trabalha, cada ação dele (ler um arquivo, editar, rodar um comando) vira uma nota curta, e no fim de cada resposta sai um resumo. A conversa seguinte começa com uma lista curta dessas notas, e o Claude só abre os detalhes quando precisa. Tudo fica no seu computador, na pasta ~/.claude-mem.</p>
+<p>O Claude Code já tem memória própria: o CLAUDE.md (instruções que você escreve) e a memória automática (notas que o Claude faz das suas correções e preferências). O claude-mem vai além: registra o que foi feito em cada sessão e deixa buscar. Os dois funcionam juntos.</p>
+<p>Conferido em 22/11/2026, na versão 16.0.3. O plugin muda rápido: se algo estiver diferente, vale o que está na documentação oficial (links no fim).</p>
+<p>Passo a passo</p>
+<h2>01 · Confira o que precisa</h2>
+<p>Node.js e Claude Code atualizados</p>
+<p>Você precisa do Node.js 20.19 ou mais novo (na linha 20) ou 22.12 ou mais novo. Se não tiver, baixe em nodejs.org e reinicie o terminal.</p>
+<p>E do Claude Code 2.1.139 ou mais novo. Pra ver a sua versão, rode no terminal:</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="code">claude --version</div>
+<p>O Bun e o uv, que o plugin também usa, o instalador baixa sozinho se faltarem.</p>
+<h2>02 · Instale com o seu plano do Claude</h2>
+<p>O jeito mais simples, sem cadastro e sem cartão</p>
+<p>O instalador pergunta quem vai escrever as notas. São três opções: o observador do claude-mem (30 dias de teste, pede forma de pagamento e depois é assinatura; sem assinar, a memória volta pro seu plano), o seu plano da Anthropic (usa o limite do seu plano do Claude) ou uma chave sua da OpenRouter ou do Gemini.</p>
+<p>Pra já escolher o seu plano da Anthropic e pular o cadastro, rode no terminal:</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="code">npx claude-mem install --provider claude</div>
+<p>Quer ver todas as opções na tela? Rode só npx claude-mem install. Ele acha os agentes do seu computador, pergunta quais configurar e abre a escolha no navegador.</p>
+<h2>03 · Ou instale de dentro do Claude Code</h2>
+<p>Pelo marketplace de plugins</p>
+<p>Se preferir, mande estes dois comandos dentro do Claude Code e depois feche e abra ele de novo:</p>
+<div class="lbl2">Comandos pra copiar</div>
+<div class="code">/plugin marketplace add thedotmack/claude-mem
+/plugin install claude-mem</div>
+<p>Não use npm install -g claude-mem: isso instala só a biblioteca, sem os ganchos, e a memória não liga.</p>
+<h2>04 · Confira se deu certo</h2>
+<p>Um comando que diagnostica tudo</p>
+<p>Rode no terminal:</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="code">npx claude-mem doctor</div>
+<p>Ele confere o Bun, o uv, o lançador dos ganchos e o serviço que roda no fundo, e diz o que arrumar. Se os ganchos reclamarem que não acham o claude-mem, rode esse comando e reinicie o terminal.</p>
+<h2>05 · Deixe as notas em português</h2>
+<p>Por padrão elas saem em inglês</p>
+<p>Abra o arquivo ~/.claude-mem/settings.json (ele é criado na primeira vez que o plugin roda) e ponha esta linha dentro das chaves. Se já tiver outras linhas, separe com vírgula:</p>
+<div class="lbl2">Linha pra copiar</div>
+<div class="code">&quot;CLAUDE_MEM_MODE&quot;: &quot;code--pt-br&quot;</div>
+<p>Feche e abra o Claude Code pra valer. Quer menos notas? O modo code--chill guarda só o que daria trabalho redescobrir.</p>
+<h2>06 · Trabalhe normal</h2>
+<p>Ele roda sozinho</p>
+<p>Não precisa fazer nada: as notas começam no primeiro pedido, e a partir da segunda sessão num projeto o Claude já abre com a memória da primeira.</p>
+<p>Quer que ele já conheça o projeto inteiro desde o começo? Mande /learn-codebase no Claude Code. Leva uns 5 minutos num projeto comum, e é opcional.</p>
+<h2>07 · Busque na memória</h2>
+<p>Pergunte normal, ele entende</p>
+<p>O Claude percebe quando a pergunta é sobre o que já foi feito e busca sozinho, em 3 etapas: primeiro uma lista curta (uns 50 a 100 tokens por resultado), depois o que aconteceu em volta e, só das notas escolhidas, o detalhe completo (uns 500 a 1.000 tokens cada). Assim ele gasta só com o que abre. Exemplos de pergunta:</p>
+<div class="lbl2">Perguntas pra copiar</div>
+<div class="code">o que a gente corrigiu na última sessão?
+como a gente fez o login?
+o que mudou no arquivo do checkout?
+por que a gente trocou a cor do botão?</div>
+<p>O /clear não apaga a memória: a conversa fica limpa, e o Claude recebe de novo o resumo das sessões recentes.</p>
+<h2>08 · Deixe segredo fora da memória</h2>
+<p>As marcas &lt;private&gt;</p>
+<p>Tudo o que você escrever entre &lt;private&gt; e &lt;/private&gt; o Claude usa na conversa, mas não vira nota. Use pra senha, endereço de banco de dados e dado de cliente:</p>
+<div class="lbl2">Modelo pra copiar</div>
+<div class="code">Analisa esse erro pra mim:
+&lt;private&gt;
+[cole aqui o que não pode ficar salvo]
+&lt;/private&gt;</div>
+<p>Quer ver o que ficou guardado? Abra o painel no endereço que aparece quando o serviço liga, em /viewer: estão lá as notas, as sessões e as configurações.</p>
+<p>Bônus: cuidados e erros comuns
+Instalou e nada acontece</p>
+<p>Se você usou npm install -g, instale de novo com npx claude-mem install. Se não, rode npx claude-mem doctor.</p>
+<p>A memória está gastando o seu plano</p>
+<p>É o observador escrevendo as notas. Use o modo code--chill, que grava menos, ou escolha uma chave sua de outro provedor.</p>
+<p>Dados de uso</p>
+<p>Vêm ligados e são anônimos. Pra desligar: npx claude-mem telemetry disable.</p>
+<p>Capturas de tela</p>
+<p>Ele guarda cópias das capturas de tela por padrão. Pra desligar, use a opção “Keep images” nas configurações do painel.</p>
+<p>Atualização</p>
+<p>Ele se atualiza sozinho uma vez por dia. Pra atualizar na hora: npx claude-mem update.</p>
+<p>Antes de usar no trabalho</p>
+<p>A memória guarda o que o Claude leu e fez. Em projeto com dado de cliente, use &lt;private&gt; e confira no painel o que ficou salvo. A cópia na nuvem só liga se você quiser.</p>
+<p>Links
+claude-mem no GitHub
+Repositório oficial
+Instalação do claude-mem
+Documentação oficial
+Como o claude-mem funciona
+Documentação oficial
+Marcas &lt;private&gt;
+Documentação oficial
+Memória do Claude Code (CLAUDE.md e memória automática)
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Faça o teste que convence: instale num projeto pequeno, trabalhe numa sessão, feche e abra outra no dia seguinte. Pergunte o que a gente fez ontem? e veja o Claude responder sem você explicar nada. Depois disso, deixe sempre as notas em português: fica muito mais fácil conferir no painel o que ele guardou.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l51/guia.pdf">https://guias.avoraai.io/l51/guia.pdf</a></td><td>Caminho padrão /l51/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l51</td><td><a href="https://guias.avoraai.io/l51/obrigado">https://guias.avoraai.io/l51/obrigado</a></td></tr><tr><td>claude-mem no GitHub Repositório oficial</td><td><a href="https://github.com/thedotmack/claude-mem">https://github.com/thedotmack/claude-mem</a></td></tr><tr><td>Instalação do claude-mem Documentação oficial</td><td><a href="https://docs.claude-mem.ai/installation">https://docs.claude-mem.ai/installation</a></td></tr><tr><td>Como o claude-mem funciona Documentação oficial</td><td><a href="https://docs.claude-mem.ai/usage/getting-started">https://docs.claude-mem.ai/usage/getting-started</a></td></tr><tr><td>Marcas &lt;private&gt; Documentação oficial</td><td><a href="https://docs.claude-mem.ai/usage/private-tags">https://docs.claude-mem.ai/usage/private-tags</a></td></tr><tr><td>Memória do Claude Code (CLAUDE.md e memória automática) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgDaKOhIJ9j/">https://www.instagram.com/p/DgDaKOhIJ9j/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgDaKOhIJ9j//">instagram.com/p/DgDaKOhIJ9j/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: claude-mem-memoria.</footer></div></body></html>

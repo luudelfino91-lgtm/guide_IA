@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m44 · Harness, Loop e Graph: os 3 conceitos além do prompt — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Harness, Loop e Graph: os 3 conceitos além do prompt</h1><p class="lead">Guia m44 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Harness, Loop e Graph: os 3 conceitos além do prompt</p>
+<p>Engenharia de prompt é saber escrever o pedido. Ela foi o primeiro passo. Só que hoje a IA não só responde: ela trabalha sozinha por vários passos, abre arquivos, usa ferramentas e confere o que fez. É o que a gente chama de agente, como o Claude Code.</p>
+<p>Num agente, o resultado depende de mais três coisas além do prompt: a estrutura em volta do modelo (harness), o ciclo que faz ele continuar até terminar (loop) e o mapa que decide qual etapa vem depois (graph). A própria Anthropic chama a engenharia de contexto de &quot;a evolução natural da engenharia de prompt&quot;.</p>
+<p>Este guia explica os três em palavras simples, mostra onde cada um aparece no Claude e traz os links oficiais pra você ir mais fundo. Tudo conferido na documentação do Claude Code e no blog de engenharia da Anthropic em 25 de novembro de 2026.</p>
+<p>Os 3 conceitos, um por um</p>
+<h2>01 · Harness: a estrutura em volta do modelo</h2>
+<p>Agente = Modelo + Harness</p>
+<p>O modelo é o cérebro: ele pensa e decide. O harness (&quot;arreio&quot;, em inglês) é tudo o que fica em volta dele e decide o que ele vê, o que ele pode mexer e como o trabalho dele é conferido. A documentação do Claude Code usa esse nome: o Claude Code é a camada em volta do modelo que dá as ferramentas e cuida do que o modelo vê, e é isso que se chama de agentic harness.</p>
+<p>Ele tem quatro partes. No Claude Code, cada uma tem nome:</p>
+<p>Regras (o que ele segue): o prompt de sistema e o arquivo CLAUDE.md, um texto com as regras do seu projeto que o Claude lê no começo de toda conversa. Se o projeto já tem um AGENTS.md, o Claude também lê.</p>
+<p>Contexto (o que ele vê): a memória (o Claude Code guarda sozinho o que aprende com você, a auto memory), a busca nos documentos certos e os arquivos em uso.</p>
+<p>Ferramentas (o que ele mexe): os conectores, as permissões (ele pede antes de fazer algo arriscado) e o sandbox, que limita quais arquivos e sites os comandos dele conseguem alcançar.</p>
+<p>Conferência (como é checado): testes, checagens automáticas (os hooks do Claude Code rodam um comando sozinhos depois de cada edição, por exemplo) e o registro de cada passo.</p>
+<p>Por isso o mesmo modelo pode render muito mais num lugar do que no outro: muda o harness, muda o agente.</p>
+<div class="lbl2">Comece pelo CLAUDE.md (no Claude Code)</div>
+<div class="code">/init</div>
+<p># O /init lê o seu projeto e cria o CLAUDE.md.
+# Depois, complete com o que só você sabe, por exemplo:</p>
+<p>## Regras do projeto
+- Escreva sempre em português.
+- Antes de dizer que terminou, rode os testes e mostre o resultado.
+- Nunca apague arquivos sem me perguntar.
+- Os materiais de marca ficam na pasta /marca.</p>
+<p>Pra editar depois, use /memory: ele abre o CLAUDE.md e mostra o que a memória automática já guardou.</p>
+<h2>02 · Contexto: a parte do harness que mais pesa</h2>
+<p>Menos informação, mais certeira</p>
+<p>O artigo da Anthropic sobre engenharia de contexto resume a ideia: o modelo tem uma atenção limitada, e quanto mais coisa entra na conversa, pior ele lembra de cada uma. Bom contexto é achar o menor conjunto de informações certeiras pra tarefa.</p>
+<p>Na prática, no Claude Code: um chat por tarefa, regras fixas no CLAUDE.md (e não repetidas a cada mensagem) e três comandos pra cuidar do espaço:</p>
+<div class="lbl2">Comandos de contexto</div>
+<div class="code">/context   # mostra o que está ocupando a conversa
+/compact   # resume a conversa e libera espaço, sem perder o fio
+/clear     # começa uma conversa nova, do zero
+03
+Loop: o ciclo que vai até terminar</div>
+<p>Observa → pensa → age → confere → decide</p>
+<p>Em vez de você pedir passo a passo, o agente gira num ciclo: observa a situação, pensa no próximo passo, age (edita, roda, usa uma ferramenta), confere o resultado e decide se para ou dá mais uma volta.</p>
+<p>O Claude Code já trabalha assim dentro de cada pedido: a documentação chama de agentic loop (juntar contexto, agir e verificar, de novo e de novo). A engenharia de loop é desenhar esse ciclo de propósito, com três coisas:</p>
+<p>Um objetivo claro, que dá pra provar (&quot;todos os testes passando&quot;, &quot;a fila de pedidos vazia&quot;).</p>
+<p>Uma conferência a cada volta, pra ele não achar que terminou antes da hora.</p>
+<p>Um limite pra parar: um número máximo de voltas, de tempo ou de gasto.</p>
+<p>No Claude Code, o comando /goal faz isso: você escreve a condição e ele continua trabalhando, volta após volta, até ela ser cumprida. A cada volta, um segundo modelo confere se o objetivo foi batido, então quem decide que acabou não é o mesmo que está fazendo.</p>
+<div class="lbl2">Exemplos de /goal pra copiar</div>
+<div class="code">/goal todos os testes passando e nenhum outro arquivo de teste alterado, ou pare após 10 voltas</div>
+<p>/goal o CHANGELOG.md tem uma linha para cada mudança desta semana</p>
+<p>/goal cada arquivo da pasta /textos revisado, com a lista do que mudou no fim</p>
+<p>Uma boa condição tem um fim que dá pra medir, como provar que chegou lá e o que não pode mudar no caminho. Pra pôr limite, escreva no texto: &quot;ou pare após 20 voltas&quot;.</p>
+<p>/goal sozinho mostra o andamento (tempo, voltas e gasto) e /goal clear cancela.</p>
+<p>Quer que ele trabalhe sem te pedir permissão a cada passo? Use o /goal no modo automático (troque com Shift+Tab). Senão ele continua pedindo o seu ok antes de cada ação.</p>
+<h2>04 · A memória entre as voltas</h2>
+<p>O que a Anthropic fez pra agentes que trabalham por horas</p>
+<p>Num trabalho longo, a conversa enche e o agente precisa começar uma janela nova, sem lembrar da anterior. No artigo sobre harness pra agentes de longa duração, a Anthropic resolveu assim: um arquivo de progresso com o que já foi feito, uma lista do que falta, e um git commit (um ponto salvo do projeto) ao fim de cada etapa. Cada sessão nova lê o progresso, escolhe um item e deixa tudo anotado pra próxima.</p>
+<p>Você pode pedir o mesmo pro Claude:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Antes de começar, crie um arquivo progresso.txt com a lista de tudo o que precisa ser feito.
+Trabalhe em UM item por vez.
+Ao terminar cada item: confira se funcionou, marque como feito no progresso.txt e faça um git commit com uma mensagem clara.
+Se a conversa for reiniciada, leia o progresso.txt primeiro e continue do próximo item.
+05
+Graph: o mapa das etapas</div>
+<p>Etapas fazem o trabalho, caminhos decidem o que vem depois</p>
+<p>No loop, o próprio agente decide o próximo passo. No graph (&quot;grafo&quot;, um mapa de caixinhas ligadas por setas), quem decide é um caminho desenhado de antemão. Cada caixinha é uma etapa (uma chamada à IA, uma ferramenta, uma pessoa aprovando), e as setas dizem o que roda depois. Um estado compartilhado leva as informações de uma etapa pra outra.</p>
+<p>A Anthropic separa isso no artigo Building effective agents: workflows seguem caminhos definidos em código; agentes decidem sozinhos o caminho. O exemplo do carrossel é o que ela chama de routing: classificar o pedido e mandar cada tipo pro lugar certo, como num atendimento que separa dúvida de reembolso.</p>
+<p>Por que desenhar o mapa? Porque prompts sugerem, caminhos obrigam. Se o reembolso sempre precisa de aprovação humana, isso vira uma etapa obrigatória do mapa, e não um pedido no prompt que a IA pode esquecer.</p>
+<p>No Claude Code, isso se chama dynamic workflows: o Claude escreve um roteiro que coordena vários subagentes, com as etapas, os caminhos e as voltas no próprio roteiro. Na tabela da documentação, a diferença é exatamente essa: nos subagentes, quem decide o próximo passo é o Claude; no workflow, é o roteiro. Está nos planos pagos; no Pro, você liga em /config.</p>
+<div class="lbl2">Peça um workflow (no Claude Code)</div>
+<div class="code">ultracode: leia todos os e-mails de clientes da pasta /atendimento, classifique cada um em dúvida, reclamação ou reembolso, escreva um rascunho de resposta pra cada tipo e confira cada rascunho antes de juntar tudo num relatório</div>
+<p># Ou rode o workflow que já vem pronto:
+/deep-research O que mudou nas regras de nota fiscal eletrônica em 2026?</p>
+<p>A palavra ultracode (ou só pedir &quot;use um workflow&quot;) faz o Claude montar o roteiro em vez de ir turno a turno. O /workflows mostra o andamento de cada etapa, e um workflow que deu certo pode ser salvo como comando seu.</p>
+<h2>06 · Onde entra a aprovação humana</h2>
+<p>A caixinha tracejada do mapa</p>
+<p>Em todo agente sério tem um ponto em que uma pessoa precisa dizer sim. No Claude Code, o jeito mais simples é o modo de planejamento: ele lê, monta o plano e não edita nada até você aprovar. Troque de modo com Shift+Tab durante a conversa, ou já abra nele:</p>
+<div class="lbl2">Abrir o Claude Code em modo de planejamento</div>
+<div class="code">claude --permission-mode plan</div>
+<p>E se der errado depois de aprovado, o /rewind volta a conversa e os arquivos pra um ponto anterior.</p>
+<p>Bônus: qual dos 3 usar
+Comece pelo harness</p>
+<p>Um CLAUDE.md bem escrito e o contexto limpo melhoram tudo o que vem depois. É o que dá mais resultado com menos esforço.</p>
+<p>Loop pra tarefa com fim claro</p>
+<p>Quando dá pra provar que acabou (testes passando, lista zerada, todos os arquivos revisados), use o /goal com um limite de voltas.</p>
+<p>Graph pra processo que se repete</p>
+<p>Quando as etapas são sempre as mesmas e alguma é obrigatória (aprovação, conferência), desenhe o caminho num workflow e salve pra rodar de novo.</p>
+<p>Simples primeiro</p>
+<p>A Anthropic recomenda começar pela solução mais simples e só somar camadas quando ela não der conta. Nem toda tarefa precisa dos 3.</p>
+<p>Os links oficiais
+Building effective agents
+Anthropic: workflows x agentes
+Effective context engineering for AI agents
+Anthropic: engenharia de contexto
+Effective harnesses for long-running agents
+Anthropic: harness e memória entre sessões
+Como o Claude Code funciona
+Documentação: agentic loop e harness
+CLAUDE.md e memória
+Documentação oficial
+O comando /goal
+Documentação: o loop até o objetivo
+Dynamic workflows
+Documentação: o mapa de etapas
+Modos de permissão
+Documentação: plano e aprovação
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de trocar de modelo achando que ele é o problema, olhe o harness. Na maioria das vezes o agente erra porque não tinha a regra certa, viu informação demais ou ninguém conferiu o trabalho dele. Arruma o CLAUDE.md, dá um objetivo que dá pra provar e põe um limite de voltas: o mesmo modelo vira outro agente.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m44/guia.pdf">https://guias.avoraai.io/m44/guia.pdf</a></td><td>Caminho padrão /m44/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m44</td><td><a href="https://guias.avoraai.io/m44/obrigado">https://guias.avoraai.io/m44/obrigado</a></td></tr><tr><td>Building effective agents Anthropic: workflows x agentes</td><td><a href="https://www.anthropic.com/engineering/building-effective-agents">https://www.anthropic.com/engineering/building-effective-agents</a></td></tr><tr><td>Effective context engineering for AI agents Anthropic: engenharia de contexto</td><td><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></td></tr><tr><td>Effective harnesses for long-running agents Anthropic: harness e memória entre sessões</td><td><a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents</a></td></tr><tr><td>Como o Claude Code funciona Documentação: agentic loop e harness</td><td><a href="https://code.claude.com/docs/en/how-claude-code-works">https://code.claude.com/docs/en/how-claude-code-works</a></td></tr><tr><td>CLAUDE.md e memória Documentação oficial</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>O comando /goal Documentação: o loop até o objetivo</td><td><a href="https://code.claude.com/docs/en/goal">https://code.claude.com/docs/en/goal</a></td></tr><tr><td>Dynamic workflows Documentação: o mapa de etapas</td><td><a href="https://code.claude.com/docs/en/workflows">https://code.claude.com/docs/en/workflows</a></td></tr><tr><td>Modos de permissão Documentação: plano e aprovação</td><td><a href="https://code.claude.com/docs/en/permission-modes">https://code.claude.com/docs/en/permission-modes</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgKDV94l3rV/">https://www.instagram.com/p/DgKDV94l3rV/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgKDV94l3rV//">instagram.com/p/DgKDV94l3rV/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: 3-conceitos-alem-do-prompt.</footer></div></body></html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k99 · A colinha do Antialgorithm — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>A colinha do Antialgorithm</h1><p class="lead">Guia k99 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>A colinha do Antialgorithm</p>
+<p>Peça a qualquer IA um pôster, um nome de marca ou uma legenda e você recebe a mesma resposta segura que todo mundo recebe: pôr do sol roxo, montanhas, letras maiúsculas bem espaçadas. A IA vai na escolha mais comum, porque é a média de tudo o que ela já viu.</p>
+<p>O Antialgorithm é uma skill (um pacote de instruções que o Claude segue) de código aberto, feita pelo desenvolvedor mankidev. Antes de responder, o Claude diz pra si mesmo qual seria a escolha óbvia e se afasta dela, por um motivo tirado do seu projeto. Ela vale pra nomes, textos, histórias, ideias de jogo, pôsteres e telas de app ou site.</p>
+<p>Antes de tudo: a skill é grátis, tem licença MIT e roda no Claude Code, que precisa de um plano Pro, Max, Ultra, Team, Enterprise ou de uma conta do Console (o plano grátis não inclui). Os scripts dela precisam do Python 3. No dia 20 de novembro de 2026, o repositório tinha 509 estrelas no GitHub, 6 dias depois de criado. Tudo foi conferido nas páginas oficiais nesse dia.</p>
+<p>A colinha, passo a passo</p>
+<h2>01 · Deixe o Claude Code instalado</h2>
+<p>É nele que a skill roda</p>
+<p>Abra o Terminal (no Mac, procure Terminal no Spotlight) e cole o comando de instalação oficial. Depois rode claude e entre com a sua conta.</p>
+<div class="lbl2">Terminal (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<p>No Windows, use o PowerShell: irm https://claude.ai/install.ps1 | iex.</p>
+<h2>02 · Instale a skill com uma linha</h2>
+<p>Ela vai pra pasta de skills do Claude</p>
+<p>Este é o comando do próprio repositório. Ele copia a skill pra pasta ~/.claude/skills, onde o Claude Code procura as skills de todos os seus projetos. Precisa do Git instalado (no Mac, o sistema oferece instalar na primeira vez).</p>
+<div class="lbl2">Terminal (Mac e Linux)</div>
+<div class="code">git clone https://github.com/mankidev/antialgorithm ~/.claude/skills/antialgorithm</div>
+<p>No Windows, rode o mesmo comando no PowerShell, trocando o fim (~/.claude/skills/antialgorithm) por &quot;$HOME\.claude\skills\antialgorithm&quot;.</p>
+<p>Pra conferir, abra o claude, digite / e procure antialgorithm na lista.</p>
+<h2>03 · Deixe ela entrar sozinha</h2>
+<p>Você não precisa fazer nada</p>
+<p>Com a skill instalada, o Claude usa ela por conta própria sempre que uma escolha criativa fica com ele: ideias, nomes, histórias, regras de jogo, estilo visual, cores, layout de pôster ou de página, telas de app e site, slogans, títulos e textos criativos.</p>
+<p>Ela fica de fora quando não é escolha criativa: nomes dentro do código, correção de erro, o que você já decidiu e textos com forma fixa, como um README ou uma nota de versão. As regras do seu CLAUDE.md sempre valem mais que a skill.</p>
+<h2>04 · As palavras que ativam na hora</h2>
+<p>Quando a resposta veio com cara de IA</p>
+<p>A skill também entra quando você reclama que ficou comum. A lista dela é em inglês: too generic, boring, typical AI, too safe, cliche, average, seen it before. O Claude entende pelo sentido, então em português costuma funcionar também:</p>
+<div class="lbl2">Frases pra usar</div>
+<div class="code">Tá genérico demais.
+Tá com cara de IA.
+Isso tá seguro demais, já vi mil vezes.
+Too generic.</div>
+<p>Quer ter certeza? Chame pelo nome: escreva /antialgorithm e, logo depois, o pedido, como &quot;cria 5 nomes pra minha marca de café&quot;.</p>
+<h2>05 · Sorteie um ponto de partida novo</h2>
+<p>Pra quando o seu pedido é curto demais</p>
+<p>Se você pede só &quot;faz um pôster&quot;, sem contar nada do projeto, a skill não sai do zero com o gosto do Claude: ela sorteia uma semente. A semente visual traz um jeito de fazer (carimbo, tela de LED, foto de raio-X…), cores, layout, tipo de letra e um cenário. A de texto traz uma voz e um registro. A de ideia traz um verbo, uma regra e uma pressão. O sorteio é aleatório de verdade, então duas pessoas com o mesmo pedido começam em lugares diferentes.</p>
+<p>O Claude roda o sorteio sozinho, mas você pode pedir. Os comandos ficam dentro da pasta da skill:</p>
+<div class="lbl2">Terminal</div>
+<div class="code">python3 ~/.claude/skills/antialgorithm/scripts/seed.py visual
+python3 ~/.claude/skills/antialgorithm/scripts/seed.py text
+python3 ~/.claude/skills/antialgorithm/scripts/seed.py idea</div>
+<p>Gostou de uma parte? Segure ela e sorteie o resto com --keep &quot;eixo=valor&quot;. Quer trocar só uma parte? Use --only &lt;eixo&gt;. Pra sortear sem guardar no histórico, --no-log. A skill guarda as últimas sementes e evita repetir, então você não cai sempre no mesmo lugar.</p>
+<h2>06 · Pedido pronto: pôster</h2>
+<p>O mesmo teste do repositório</p>
+<p>É o pedido do teste dos pôsteres do repositório, em português, com uma linha a mais pra você ver a escolha óbvia que o Claude deixou de lado. Troque o que está entre colchetes:</p>
+<div class="lbl2">Pedido pronto</div>
+<div class="code">Cria um pôster pro [festival de música / evento / lançamento] em SVG, 400x600. Salva o arquivo final como final.svg nesta pasta. Antes, me diz em uma linha qual seria a escolha óbvia e por que você foi pra outro lado.
+07
+Pedido pronto: nome de marca</div>
+<p>Opções diferentes de verdade, não 5 variações da mesma</p>
+<p>Quanto mais coisa real do projeto você der, mais o nome sai com a cara dele:</p>
+<div class="lbl2">Pedido pronto</div>
+<div class="code">Preciso de um nome pra [o que é o negócio], em [cidade/bairro], pra [quem compra]. O que tem de diferente: [um detalhe real]. Me dá opções diferentes entre si, uma recomendação e o motivo em uma frase. Se alguma for a escolha segura, avisa.
+08
+Pedido pronto: legenda de post</div>
+<p>Sem cara de texto de IA</p>
+<p>A skill corta as marcas de texto de IA: listas com emoji sem necessidade, frase final que resume tudo, três adjetivos seguidos, pergunta só pra gerar curiosidade.</p>
+<div class="lbl2">Pedido pronto</div>
+<div class="code">Escreve a legenda do meu post sobre [assunto]. Fatos reais pra usar: [2 ou 3 detalhes]. Até [número] frases, no tom de quem fala com um amigo. Nada de inventar dado que eu não te dei.
+Pra ir além
+Ela não repete o truque</div>
+<p>O script moves.py guarda a ideia principal de cada resposta fora do padrão. O Claude lê antes de mostrar a próxima, pra não reusar o que deu certo da última vez só porque deu certo.</p>
+<p>Conferência do pôster</p>
+<p>O check.py gera o SVG no tamanho cheio e no tamanho de ícone e aponta texto saindo da borda, escondido atrás de forma, com pouco contraste ou pequeno demais. Ele precisa de numpy, Pillow e rsvg-convert (ou cairosvg): pip3 install numpy pillow cairosvg.</p>
+<p>Cara de feito à mão</p>
+<p>O rough.py tira o jeito de &quot;desenhado por máquina&quot; de um SVG com visual de carimbo, tinta ou impressão, mexendo um pouco nas linhas e no espaçamento.</p>
+<p>Quer o comum? É só pedir</p>
+<p>Se você pedir a versão simples, padrão ou esperada, o Claude entrega. A skill só age nas escolhas que ficaram com ele.</p>
+<p>Atualizar e tirar</p>
+<p>Pra pegar a versão nova, entre na pasta com cd ~/.claude/skills/antialgorithm e rode git pull. Pra tirar a skill, apague a pasta ~/.claude/skills/antialgorithm.</p>
+<p>Os links
+Antialgorithm
+GitHub · mankidev/antialgorithm
+As instruções da skill (SKILL.md)
+GitHub · mankidev/antialgorithm
+Skills no Claude Code
+Documentação oficial do Claude Code
+Instalar o Claude Code
+Documentação oficial do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>A skill funciona melhor quando você dá coisa real do projeto: quem compra, onde fica, o que tem de estranho. Sem isso, ela sorteia um ponto de partida, o que já é melhor que o roxo de sempre, mas o resultado que ninguém mais teria sai dos detalhes que só você sabe.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k99/guia.pdf">https://guias.avoraai.io/k99/guia.pdf</a></td><td>Caminho padrão /k99/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k99</td><td><a href="https://guias.avoraai.io/k99/obrigado">https://guias.avoraai.io/k99/obrigado</a></td></tr><tr><td>Antialgorithm GitHub · mankidev/antialgorithm</td><td><a href="https://github.com/mankidev/antialgorithm">https://github.com/mankidev/antialgorithm</a></td></tr><tr><td>As instruções da skill (SKILL.md) GitHub · mankidev/antialgorithm</td><td><a href="https://github.com/mankidev/antialgorithm/blob/main/SKILL.md">https://github.com/mankidev/antialgorithm/blob/main/SKILL.md</a></td></tr><tr><td>Skills no Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df-22IUiSIO/">https://www.instagram.com/p/Df-22IUiSIO/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df-22IUiSIO//">instagram.com/p/Df-22IUiSIO/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: antialgoritmo.</footer></div></body></html>

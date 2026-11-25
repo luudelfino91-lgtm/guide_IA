@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l53 · Harness Engineering no Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Harness Engineering no Claude Code</h1><p class="lead">Guia l53 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Harness Engineering no Claude Code</p>
+<p>Primeiro a gente aprendeu a escrever o prompt certinho. Depois, a montar loops pra IA continuar trabalhando sozinha até terminar. Hoje o próprio modelo já faz isso: com um objetivo claro e as ferramentas certas, ele segue até o fim.</p>
+<p>O que sobra pra você é o harness: tudo o que fica em volta do modelo. Um estudo de 2026 sobre o tema (arXiv 2609.00006) resume assim: um agente é um modelo mais um harness, o programa que liga a IA ao mundo por um loop, ferramentas, gestão de contexto, controles de segurança, orquestração e extensões. Na prática: quem faz o quê, quem confere, com qual modelo e com quais regras.</p>
+<p>Abaixo estão os 5 passos do carrossel, cada um com o prompt pra colar no Claude Code e o jeito de ligar o recurso. Você não precisa saber programar: o Claude Code faz o trabalho, você diz o que quer e confere o resultado.</p>
+<p>Os 5 passos</p>
+<h2>01 · Passo 1: dá um objetivo, não um passo a passo</h2>
+<p>O /goal deixa o Claude trabalhando até bater a meta</p>
+<p>Quando você dita cada passo, o agente fica preso à sua ideia. Quando você dá um objetivo que dá pra conferir, ele procura o melhor caminho. No Claude Code, o comando /goal guarda essa condição: depois de cada rodada, um segundo modelo confere se ela já foi cumprida. Se não foi, o Claude continua sozinho, sem você precisar mandar outra mensagem.</p>
+<p>Escreva o objetivo como algo que dá pra provar (um teste que passa, um tempo, um número) e diga como ele deve conferir. Pra limitar, inclua algo como ou para depois de 20 rodadas. Com /goal sem nada, você vê o andamento; com /goal clear, cancela.</p>
+<p>Pra ele não esquecer as regras entre uma conversa e outra, use o CLAUDE.md (o arquivo de regras do projeto) e a memória automática, onde o próprio Claude anota o que aprendeu com as suas correções.</p>
+<div class="lbl2">Prompt 1 · cole no Claude Code</div>
+<div class="code">/goal a página inicial do site abre em menos de 200 ms. Confere você mesmo depois de cada mudança, medindo o tempo no navegador, e me mostra o número. Não mexe no visual da página. Ou para depois de 20 rodadas.
+02
+Passo 2: só divide o que é independente</div>
+<p>Subagentes lado a lado, um resumo no fim</p>
+<p>Subagentes são ajudantes que o Claude abre dentro da mesma conversa: cada um faz uma parte no próprio espaço e devolve só o resumo. Funcionam bem quando nenhuma tarefa depende do resultado da outra, como comparar 5 ferramentas ou procurar erros em pastas separadas.</p>
+<p>Não funciona bem picar um plano grande em tarefinhas que, na verdade, dependem umas das outras. A Anthropic escreveu que vê muita gente usando vários agentes quando um agente só faria melhor, e que vários agentes gastam bem mais (de 3 a 10 vezes mais tokens nos testes dela). Na dúvida, comece com um agente só.</p>
+<div class="lbl2">Prompt 2 · cole no Claude Code</div>
+<div class="code">Pesquisa estas 5 ferramentas com 5 subagentes, um pra cada: [ferramenta 1], [ferramenta 2], [ferramenta 3], [ferramenta 4], [ferramenta 5]. Cada subagente confere preço, plano grátis, pontos fortes e pontos fracos no site oficial. No fim, me dá uma comparação só, numa tabela, com a sua recomendação pro meu caso: [descreva o seu caso].
+03
+Passo 3: modelo forte só no que é difícil</div>
+<p>Sonnet no simples, Opus quando trava</p>
+<p>Cada subagente pode ter o próprio modelo. Num arquivo de subagente (em .claude/agents/ do projeto ou ~/.claude/agents/ pra todos), o campo model aceita sonnet, opus, haiku, fable ou inherit (o mesmo da conversa). Você não precisa escrever o arquivo: peça ao Claude que ele cria.</p>
+<p>Tem ainda o advisor, que está em teste (experimental): um modelo mais forte que o Claude consulta nos momentos difíceis, como antes de escolher o caminho ou quando o mesmo erro volta. Liga com /advisor opus e desliga com /advisor off. O advisor precisa ser igual ou mais forte que o modelo principal, e pode gastar mais tokens.</p>
+<p>Atenção ao Fable: dependendo do plano, o uso dele (inclusive como advisor) é cobrado em créditos extras, e o Claude Code pede a sua autorização uma vez antes.</p>
+<div class="lbl2">Prompt 3 · cole no Claude Code</div>
+<div class="code">Cria dois subagentes neste projeto, em .claude/agents/:
+- tradutor-simples (model: sonnet): faz traduções, atualiza textos e conferências simples;
+- resolve-dificil (model: opus): só entra quando a gente travar num erro que some e volta.
+Daqui pra frente, usa o tradutor-simples pras traduções e textos simples, e chama o resolve-dificil só se a gente travar. Me mostra os dois arquivos quando terminar.
+04
+Passo 4: um constrói, outro revisa</div>
+<p>Até 3 rodadas, e um verificador no fim</p>
+<p>Antes de começar, escreva numa especificação como deve funcionar: o que a pessoa clica, o que tem que aparecer, o que não pode acontecer. Um agente constrói, outro procura problemas, e o que o revisor acha volta pro mesmo construtor, que já conhece o trabalho. Limite em 3 rodadas pra não virar um vai e volta sem fim.</p>
+<p>No fim, um verificador abre o resultado no navegador e confere se faz o que a especificação pede.</p>
+<div class="lbl2">Prompt 4 · cole no Claude Code</div>
+<div class="code">Constrói pela minha especificação, que está em especificacao.md. Depois, abre um subagente revisor que confere o trabalho contra a especificação e te devolve o que achar. Corrige o que ele apontou e manda revisar de novo. Até 3 rodadas.
+No fim, um subagente verificador abre o resultado no navegador e testa cada item da seção &quot;como deve funcionar&quot;. Me entrega a lista do que passou e do que não passou.
+05
+Passo 5: um chat comanda o resto</div>
+<p>Você fala com um só, ele distribui</p>
+<p>Em vez de você abrir e acompanhar cada sessão, uma conversa principal faz esse papel de braço direito. No Claude Code, isso tem nome: Projetos. É uma conversa só, em claude.ai/code ou na aba Code do app do Claude, que abre uma sessão pra cada tarefa, passa as instruções do projeto pra todas e mostra quais terminaram e quais esperam você.</p>
+<p>Os Projetos estão em beta público nos planos Pro, Max e Ultra, liberados aos poucos (procure em Projects na barra lateral ou em More). Se ainda não aparecer pra você, o prompt abaixo funciona numa sessão normal, com subagentes.</p>
+<p>E o que você repete toda semana vira uma skill: uma receita salva que o Claude segue sempre do mesmo jeito. Se precisar de algo que rode sozinho em certos momentos (por exemplo, conferir o resultado quando ele termina), use hooks. Deixa o enxame de 15 agentes pra depois: gasta muito mais e se enrola quando o trabalho é amarrado.</p>
+<div class="lbl2">Prompt 5 · cole no Claude Code</div>
+<div class="code">Seja meu braço direito: cada tarefa numa sessão (ou num subagente, se Projetos não estiver disponível). As tarefas são: [tarefa 1], [tarefa 2], [tarefa 3]. Passa pra cada uma as regras do CLAUDE.md. Quando terminar, me diz o que ficou pronto, o que precisa de mim e qual é a próxima decisão que eu tenho que tomar.
+O que vale no seu plano e o que é teste
+/goal</div>
+<p>Comando do Claude Code, em qualquer plano que usa o Claude Code. Cada rodada a mais gasta do seu limite como uma mensagem normal: ponha um teto de rodadas no objetivo.</p>
+<p>Subagentes</p>
+<p>Fazem parte do Claude Code. Cada subagente aberto ao mesmo tempo soma uso, então rodar vários em paralelo gasta o limite mais rápido.</p>
+<p>Advisor</p>
+<p>Experimental: pode mudar de comportamento, preço e disponibilidade. Funciona com assinatura ou conta de API da Anthropic; não está no Amazon Bedrock, no Agent Platform do Google Cloud nem no Microsoft Foundry.</p>
+<p>Projetos</p>
+<p>Beta público nos planos Pro, Max e Ultra, liberado aos poucos. Ainda não existe nos planos Team e Enterprise.</p>
+<p>Fable</p>
+<p>Em alguns planos o Fable é cobrado em créditos extras, também quando é o advisor. Pra economizar, deixe o Opus ou o Sonnet como modelo principal.</p>
+<p>Links
+Manter o Claude trabalhando até um objetivo (/goal)
+Documentação oficial
+Criar subagentes
+Documentação oficial
+Advisor
+Documentação oficial
+Rodar agentes em paralelo
+Documentação oficial
+Projetos
+Documentação oficial
+Skills
+Documentação oficial
+Memória e CLAUDE.md
+Documentação oficial
+Building multi-agent systems
+Artigo da Anthropic
+Harness Engineering (arXiv 2609.00006)
+Estudo
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não liga os 5 passos de uma vez. Começa só com o passo 1: um objetivo que dá pra conferir e um teto de rodadas. Quando isso estiver redondo, divide o que é independente e põe um revisor. Mais agente não é sinônimo de mais resultado: um agente bem orientado ganha de cinco perdidos.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l53/guia.pdf">https://guias.avoraai.io/l53/guia.pdf</a></td><td>Caminho padrão /l53/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l53</td><td><a href="https://guias.avoraai.io/l53/obrigado">https://guias.avoraai.io/l53/obrigado</a></td></tr><tr><td>Manter o Claude trabalhando até um objetivo (/goal) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/goal">https://code.claude.com/docs/en/goal</a></td></tr><tr><td>Criar subagentes Documentação oficial</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Advisor Documentação oficial</td><td><a href="https://code.claude.com/docs/en/advisor">https://code.claude.com/docs/en/advisor</a></td></tr><tr><td>Rodar agentes em paralelo Documentação oficial</td><td><a href="https://code.claude.com/docs/en/agents">https://code.claude.com/docs/en/agents</a></td></tr><tr><td>Projetos Documentação oficial</td><td><a href="https://code.claude.com/docs/en/claude-projects">https://code.claude.com/docs/en/claude-projects</a></td></tr><tr><td>Skills Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Memória e CLAUDE.md Documentação oficial</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Building multi-agent systems Artigo da Anthropic</td><td><a href="https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them">https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them</a></td></tr><tr><td>Harness Engineering (arXiv 2609.00006) Estudo</td><td><a href="https://arxiv.org/abs/2609.00006">https://arxiv.org/abs/2609.00006</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgDe9i3INW5/">https://www.instagram.com/p/DgDe9i3INW5/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgDe9i3INW5//">instagram.com/p/DgDe9i3INW5/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: fim-loop-engineering.</footer></div></body></html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l86 · Os 7 sistemas com Claude pra vender a empresas — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 7 sistemas com Claude pra vender a empresas</h1><p class="lead">Guia l86 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 7 sistemas com Claude pra vender a empresas</p>
+<p>Todo negócio tem tarefa repetida que come o dia do dono: responder cliente no WhatsApp, correr atrás de contato antigo, pedir avaliação, cobrar, fazer anúncio toda semana. Cada uma delas vira um sistema que você monta com o Claude e entrega pronto pra empresa.</p>
+<p>Este guia mostra os 7 sistemas do carrossel: o que cada um faz, pra quem vender, as ferramentas e um prompt pronto pra colar no Claude Code, a versão do Claude que trabalha numa pasta do seu computador, cria os arquivos e roda os comandos. Você pede em português e acompanha.</p>
+<p>O que é pago: o Claude Code vem em todos os planos pagos do Claude (não no grátis). Quando o sistema fica ligado pro cliente, rodando sozinho, ele usa a API do Claude, cobrada por uso. As outras ferramentas (Instantly, HighLevel, Higgsfield, Stripe etc.) têm planos próprios: confira o preço do dia no site de cada uma antes de passar orçamento.</p>
+<p>Não existe número garantido de cliente nem de faturamento. O que você vende é tempo economizado e trabalho que deixa de cair no esquecimento. Comece com um sistema, num cliente, e só depois replique.</p>
+<p>Os 7 sistemas</p>
+<h2>01 · 1. Agente de WhatsApp</h2>
+<p>Pra quem recebe pedido e dúvida no WhatsApp</p>
+<p>O que faz: responde as perguntas de sempre (horário, preço da tabela, endereço, como funciona), entende o que o cliente quer e marca o horário na agenda. O que ele não sabe, passa pra uma pessoa.</p>
+<p>Ferramentas: Claude (pela API), a API oficial do WhatsApp (WhatsApp Cloud API, da Meta) e o Google Agenda.</p>
+<p>Cuidado: use a API oficial, não aplicativo pirata que &quot;clona&quot; o WhatsApp (o número pode ser banido). Fora da conversa que o cliente começou, a Meta exige mensagem modelo aprovada e o consentimento do cliente.</p>
+<div class="lbl2">Prompt pra colar no Claude Code</div>
+<div class="code">Quero montar um agente de atendimento no WhatsApp para um negócio de [tipo de negócio].</div>
+<p>O que ele faz:
+- Responde dúvidas usando SÓ as informações do arquivo info_negocio.md (horários, serviços, preços da tabela, endereço).
+- Quando o cliente quer marcar, consulta os horários livres no Google Agenda e confirma.
+- Quando não souber a resposta ou o cliente pedir uma pessoa, avisa que vai passar pro atendente e me notifica.</p>
+<p>Use a API oficial do WhatsApp (WhatsApp Cloud API) e a API do Claude.
+Antes de escrever código, me explique o plano em passos simples, me diga quais contas e chaves eu preciso criar e onde. Nunca invente preço ou informação que não esteja no arquivo.</p>
+<h2>02 · 2. Agente de e-mail</h2>
+<p>Prospecção pra negócio novo que precisa de cliente</p>
+<p>O que faz: pesquisa o site de cada empresa da sua lista, escreve um primeiro e-mail personalizado de verdade (não aquele &quot;Olá, {nome}&quot;) e organiza as respostas que chegam, com o rascunho da resposta pronto pra você revisar.</p>
+<p>Ferramentas: Claude; Firecrawl, que lê o conteúdo de um site e entrega em texto limpo pro Claude; e Instantly, que dispara as campanhas de e-mail e acompanha as respostas.</p>
+<p>Cuidado (LGPD): nada de comprar lista. Mande só pra contato profissional com interesse legítimo, diga quem você é e deixe fácil sair da lista. Comece com poucos envios por dia pra não cair no spam.</p>
+<div class="lbl2">Prompt pra colar no Claude Code</div>
+<div class="code">Quero um sistema de prospecção por e-mail para [o que o cliente vende] voltado a [tipo de empresa].</div>
+<p>1. Leia a lista empresas.csv (nome, site, e-mail profissional).
+2. Para cada site, use o Firecrawl para ler a página inicial e a página &quot;sobre&quot;.
+3. Escreva um e-mail curto (até 90 palavras) que cite algo real do site, diga em uma frase como [o que o cliente vende] ajuda e termine com uma pergunta simples. Sem exagero, sem promessa de resultado.
+4. Salve tudo em rascunhos.csv para eu revisar antes de subir no Instantly.</p>
+<p>Se o site não tiver informação suficiente, marque [PULAR] em vez de inventar.</p>
+<h2>03 · 3. IA local instalada</h2>
+<p>Pra advogado, clínica e quem precisa de privacidade total</p>
+<p>A verdade primeiro: o Claude não roda no computador de ninguém, ele roda nos servidores da Anthropic. O que roda local é um modelo aberto (como Gemma, Qwen ou gpt-oss), baixado pelo Ollama num computador do próprio escritório, como um Mac mini. Os documentos não saem de lá.</p>
+<p>Onde entra o Claude: você usa o Claude Code pra instalar, configurar e deixar tudo pronto pro cliente. E o próprio Claude Code pode trabalhar com o modelo local: o Ollama tem o comando ollama launch claude, que liga o Claude Code a um modelo aberto em vez do Claude.</p>
+<p>Se o cliente topar a nuvem: nas contas comerciais (API, Team e Enterprise), a Anthropic diz que não treina modelos com os dados enviados, salvo se o cliente aderir a um programa de compartilhamento. Mostre a página oficial e deixe o cliente decidir.</p>
+<p>Cuidado: modelo local é menos capaz que o Claude e precisa de um computador com bastante memória. Venda pelo que é: privacidade, não &quot;o Claude de graça&quot;.</p>
+<div class="lbl2">Comandos (Mac e Linux) e prompt pro Claude Code</div>
+<div class="code"># 1. Instale o Claude Code (no seu computador, pra fazer a instalação):
+curl -fsSL https://claude.ai/install.sh | bash</div>
+<p># 2. No computador do cliente, com o Ollama instalado (ollama.com/download),
+#    abra o Claude Code ligado a um modelo local:
+ollama launch claude</p>
+<p># 3. Prompt:
+Quero deixar este computador pronto para o escritório usar IA sem mandar documento pra internet.
+Verifique quanta memória ele tem, me sugira o maior modelo aberto do Ollama que roda bem aqui,
+crie uma pasta &quot;documentos&quot; e um passo a passo simples, em português, para a equipe fazer
+perguntas sobre os arquivos dessa pasta. Não envie nenhum arquivo para fora deste computador.</p>
+<h2>04 · 4. Agente de avaliações do Google</h2>
+<p>Pra negócio que vive das avaliações</p>
+<p>O que faz: depois de cada atendimento, manda um e-mail pedindo a avaliação no Google, e rascunha uma resposta educada e pessoal pra cada avaliação que chega, boa ou ruim, pro dono aprovar.</p>
+<p>Ferramentas: Claude, o Perfil da Empresa no Google (a API dele permite ler e responder avaliações) e o Gmail.</p>
+<p>Cuidado (regra do Google): é proibido oferecer desconto ou brinde em troca de avaliação, desencorajar avaliação negativa ou pedir avaliação só pros clientes satisfeitos. Peça pra todos, do mesmo jeito.</p>
+<div class="lbl2">Prompt pra colar no Claude Code</div>
+<div class="code">Quero um agente de avaliações do Google para [nome do negócio], um(a) [tipo de negócio].</div>
+<p>1. Todo dia, leia a planilha atendimentos.csv (nome, e-mail, data) e mande pelo Gmail um pedido de avaliação curto e simpático para quem foi atendido ontem, com o link da nossa página no Google. Mande para todos, sem oferecer nada em troca.
+2. Para cada avaliação nova no Perfil da Empresa no Google, escreva um rascunho de resposta: agradeça pelo nome, cite algo do comentário e, se for negativa, peça desculpas e convide para resolver por [canal].
+3. Não publique nada sozinho: guarde os rascunhos para eu aprovar.</p>
+<p>Antes de começar, me diga quais acessos eu preciso liberar e como.</p>
+<h2>05 · 5. Agente de reativação de leads</h2>
+<p>Pra quem tem um monte de contato antigo parado no CRM</p>
+<p>O que faz: separa os contatos que pediram orçamento e sumiram, escreve uma mensagem pessoal pra cada um (lembrando o que ele procurou) e leva quem responder de volta pro funil, já com o histórico.</p>
+<p>Ferramentas: Claude, um CRM como o HighLevel (onde os contatos estão) e o WhatsApp.</p>
+<p>Cuidado: fale só com quem já teve contato com a empresa e pode receber mensagem dela. No WhatsApp, mensagem fora de conversa aberta precisa de modelo aprovado pela Meta. Quem pedir pra sair, sai na hora.</p>
+<div class="lbl2">Prompt pra colar no Claude Code</div>
+<div class="code">Quero reativar os contatos parados do CRM de [nome do negócio].</div>
+<p>1. Leia o arquivo contatos.csv (exportado do CRM): nome, telefone, o que pediu, data do último contato, status.
+2. Separe quem pediu orçamento há mais de 60 dias e não fechou. Ignore quem pediu para não receber mensagens.
+3. Para cada um, escreva uma mensagem curta de WhatsApp, em tom humano, que lembre o que a pessoa procurou e faça uma pergunta simples. Sem desconto inventado, sem pressão.
+4. Salve em reativacao.csv (nome, telefone, mensagem) para eu revisar antes de enviar.</p>
+<p>Depois me explique como ligar isso direto no CRM para rodar toda semana.</p>
+<h2>06 · 6. Máquina de anúncios na Meta</h2>
+<p>Pra quem precisa de anúncio rodando toda semana</p>
+<p>O que faz: toda semana, o Claude escreve as variações de texto e roteiro dos anúncios, a imagem ou o vídeo sai de uma ferramenta de geração, e a campanha é montada na Meta (Facebook e Instagram) pra você revisar e ligar.</p>
+<p>Ferramentas: Claude (textos, roteiros e o conector da Meta, que lê e monta campanhas conversando), e Higgsfield pras imagens e vídeos. O Claude não gera imagem nem vídeo: essa parte é do Higgsfield, que também tem conector pro Claude e cobra por crédito.</p>
+<p>Cuidado: a campanha só sai do rascunho com o seu ok, e o orçamento é do cliente. Siga as regras de anúncio da Meta (nada de promessa de resultado nem antes e depois enganoso).</p>
+<div class="lbl2">Prompt pra colar no Claude</div>
+<div class="code">Você é o redator de anúncios de [nome do negócio], que vende [produto/serviço] para [público] em [cidade/região].</div>
+<p>Monte o pacote da semana:
+1. 5 textos de anúncio curtos (até 125 caracteres no texto principal), cada um com um ângulo diferente: dor, benefício, prova, oferta e curiosidade.
+2. 3 roteiros de vídeo vertical de 15 segundos (cena por cena).
+3. 3 descrições de imagem para eu gerar no Higgsfield.
+4. Uma sugestão de público e de orçamento diário para eu aprovar.</p>
+<p>Use só as informações abaixo. Nada de promessa de resultado. Onde faltar dado, escreva [CONFERIR].</p>
+<p>Informações:
+[cole aqui]</p>
+<h2>07 · 7. Bastidores no automático</h2>
+<p>Cobrança, cadastro de cliente novo e contabilidade</p>
+<p>O que faz: quando um cliente paga, ele já recebe o e-mail de boas-vindas com os próximos passos; cobrança atrasada vira lembrete educado; e, no fim do mês, sai a planilha organizada pro contador.</p>
+<p>Ferramentas: Claude, Stripe (pagamentos e cobranças; tem conector pro Claude) e Trigger.dev, que roda essas tarefas sozinho, no horário ou quando algo acontece, como um pagamento novo.</p>
+<p>Cuidado: comece no modo de teste do Stripe, com dados de mentira. O Claude organiza e confere, mas imposto e nota fiscal continuam com o contador.</p>
+<div class="lbl2">Prompt pra colar no Claude Code</div>
+<div class="code">Quero automatizar os bastidores de [nome do negócio] usando Stripe e Trigger.dev.</div>
+<p>1. Quando entrar um pagamento novo no Stripe, mande um e-mail de boas-vindas com os próximos passos (texto no arquivo boas_vindas.md).
+2. Toda segunda, liste as cobranças atrasadas e mande um lembrete educado para cada cliente.
+3. No dia 1º de cada mês, gere uma planilha com as vendas do mês anterior (data, cliente, valor, status) para o contador.</p>
+<p>Use o modo de teste do Stripe até eu aprovar. Antes de escrever código, me explique o plano em passos simples e quais chaves eu preciso criar.
+Bônus: antes de vender
+Comece por um</p>
+<p>Escolha o sistema que mais combina com quem você já conhece, monte pra um cliente (ou pra você mesmo) e só depois transforme num pacote.</p>
+<p>Venda o resultado, sem número inventado</p>
+<p>Mostre a tarefa que some do dia do cliente. Não prometa faturamento, quantidade de cliente nem nota no Google.</p>
+<p>Dado de cliente é sério (LGPD)</p>
+<p>Use só os dados que a empresa já tem e pode usar, guarde as chaves e senhas fora da conversa e combine por escrito o que o sistema acessa.</p>
+<p>Rascunho antes de enviar</p>
+<p>Nas primeiras semanas, todo e-mail, mensagem, resposta e anúncio passa por uma pessoa antes de sair. O Claude erra, e você confere.</p>
+<p>Diga a verdade sobre as ferramentas</p>
+<p>O Claude pensa, escreve, organiza e monta o sistema. Imagem e vídeo vêm do Higgsfield, o disparo de e-mail do Instantly e a IA local de um modelo aberto. Cada uma tem o seu custo.</p>
+<p>Links oficiais
+Planos e preços do Claude
+claude.com
+Instalar o Claude Code
+Documentação do Claude Code
+Como a Anthropic usa os dados
+Documentação do Claude Code
+WhatsApp Cloud API
+Meta for Developers
+Política do WhatsApp Business
+WhatsApp
+Firecrawl
+Documentação
+Instantly
+Central de ajuda
+Claude Code com o Ollama
+Documentação do Ollama
+Responder avaliações pela API
+Google Business Profile
+Regras das avaliações do Google
+Ajuda do Google
+HighLevel
+Documentação para desenvolvedores
+Higgsfield
+higgsfield.ai
+Stripe no Claude (MCP)
+Documentação do Stripe
+Trigger.dev
+Documentação
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece vendendo os 7. Olhe pra uma empresa que você conhece bem, ache a tarefa que mais toma o tempo do dono e monte só o sistema que resolve ela. Um sistema funcionando num cliente de verdade vende mais que qualquer lista.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l86/guia.pdf">https://guias.avoraai.io/l86/guia.pdf</a></td><td>Caminho padrão /l86/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l86</td><td><a href="https://guias.avoraai.io/l86/obrigado">https://guias.avoraai.io/l86/obrigado</a></td></tr><tr><td>Planos e preços do Claude claude.com</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Como a Anthropic usa os dados Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/data-usage">https://code.claude.com/docs/en/data-usage</a></td></tr><tr><td>WhatsApp Cloud API Meta for Developers</td><td><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started">https://developers.facebook.com/docs/whatsapp/cloud-api/get-started</a></td></tr><tr><td>Política do WhatsApp Business WhatsApp</td><td><a href="https://business.whatsapp.com/policy">https://business.whatsapp.com/policy</a></td></tr><tr><td>Firecrawl Documentação</td><td><a href="https://docs.firecrawl.dev">https://docs.firecrawl.dev</a></td></tr><tr><td>Instantly Central de ajuda</td><td><a href="https://help.instantly.ai">https://help.instantly.ai</a></td></tr><tr><td>Claude Code com o Ollama Documentação do Ollama</td><td><a href="https://docs.ollama.com/integrations/claude-code">https://docs.ollama.com/integrations/claude-code</a></td></tr><tr><td>Responder avaliações pela API Google Business Profile</td><td><a href="https://developers.google.com/my-business/content/review-data">https://developers.google.com/my-business/content/review-data</a></td></tr><tr><td>Regras das avaliações do Google Ajuda do Google</td><td><a href="https://support.google.com/contributionpolicy/answer/7400114">https://support.google.com/contributionpolicy/answer/7400114</a></td></tr><tr><td>HighLevel Documentação para desenvolvedores</td><td><a href="https://marketplace.gohighlevel.com/docs/">https://marketplace.gohighlevel.com/docs/</a></td></tr><tr><td>Higgsfield higgsfield.ai</td><td><a href="https://higgsfield.ai">https://higgsfield.ai</a></td></tr><tr><td>Stripe no Claude (MCP) Documentação do Stripe</td><td><a href="https://docs.stripe.com/mcp">https://docs.stripe.com/mcp</a></td></tr><tr><td>Trigger.dev Documentação</td><td><a href="https://trigger.dev/docs">https://trigger.dev/docs</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgFs0LZoGTW/">https://www.instagram.com/p/DgFs0LZoGTW/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgFs0LZoGTW//">instagram.com/p/DgFs0LZoGTW/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: 7-sistemas-claude-para-empresas.</footer></div></body></html>

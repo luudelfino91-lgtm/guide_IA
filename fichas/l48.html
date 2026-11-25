@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l48 · Domine o n8n em 2 semanas, com o Claude do lado — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Domine o n8n em 2 semanas, com o Claude do lado</h1><p class="lead">Guia l48 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Domine o n8n em 2 semanas, com o Claude do lado</p>
+<p>O n8n é uma ferramenta de automação: você liga apps (planilha, e-mail, WhatsApp, IA) em blocos, e o fluxo roda sozinho toda vez que algo acontece. Cada bloco se chama nó. O fluxo começa num gatilho (chegou um e-mail, alguém preencheu um formulário, deu 9h) e passa de nó em nó.</p>
+<p>O Claude é o seu professor e o seu ajudante nesse caminho: ele explica cada conceito, escreve o código que você não sabe escrever e monta fluxos inteiros em JSON, o formato que o n8n usa, pra você colar direto no editor. E dá pra ir além: ligado ao n8n, ele cria e edita fluxos sozinho.</p>
+<p>Onde rodar o n8n. Hoje (22/11/2026) são dois caminhos. O n8n Cloud roda no site deles: tem teste grátis de 14 dias, sem cartão, com até 1.000 execuções, e depois os planos começam em 20 € por mês (Starter, no plano anual). A Community Edition é grátis pra sempre, mas você instala e mantém no seu computador ou num servidor. Pra aprender, comece pelo teste do Cloud; no passo 14 você aprende a hospedar a sua.</p>
+<p>Reserve de 1 a 2 horas por dia. Em cada bloco abaixo tem o que estudar e um prompt pro Claude. Cole o prompt numa conversa nova e siga com ele.</p>
+<p>O plano de 14 dias</p>
+<h2>01 · Dias 1 a 3: acerte o básico</h2>
+<p>Passos 1 a 4</p>
+<p>Passo 1, conheça as ferramentas. n8n, Zapier e Make fazem a mesma coisa: ligam apps. O n8n cobra por execução do fluxo inteiro, não por etapa, e pode rodar no seu próprio servidor.</p>
+<p>Passo 2, crie seu primeiro fluxo. Abra o teste grátis do n8n Cloud, crie um fluxo com o gatilho manual e um nó que escreve “Olá, mundo”. Clique em executar e veja o resultado.</p>
+<p>Passo 3, entenda o essencial. Gatilho (o que inicia), JSON (o formato dos dados), itens (cada linha de dados que passa pelo fluxo), testar e publicar.</p>
+<p>Passo 4, domine os nós do dia a dia. Webhook (recebe dados de outro site), HTTP Request (busca dados em qualquer lugar), If e Switch (escolhem o caminho), Merge (junta dois caminhos) e Wait (espera um tempo).</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Você é meu professor de n8n e eu nunca automatizei nada. Nos próximos 3 dias quero aprender: o que é gatilho, JSON, itens, testar e publicar um fluxo, e os nós Webhook, HTTP Request, If, Switch, Merge e Wait. Explique um conceito por vez, com um exemplo do dia a dia, e no fim de cada um me passe um exercício pequeno pra eu fazer no n8n. Espere eu dizer que terminei antes de seguir.
+02
+Dias 4 a 6: monte fluxos de verdade</div>
+<p>Passos 5 a 8</p>
+<p>Passo 5, conecte seus apps favoritos. Google Planilhas, Gmail, Slack, Telegram, WhatsApp e Notion têm nó pronto no n8n. Cada um pede uma credencial: você faz o login uma vez e o n8n guarda.</p>
+<p>Passo 6, organize qualquer dado. Expressões (pegar um campo de um nó anterior), datas, textos, filtros e tirar linhas duplicadas.</p>
+<p>Passo 7, coloque lógica e repetição. Caminhos com várias condições, repetir uma ação pra cada item e subfluxos que você reaproveita em vários fluxos.</p>
+<p>Passo 8, converse com qualquer API. Quando o app não tem nó pronto, o HTTP Request resolve: GET busca, POST envia, e você aprende login, cabeçalhos, páginas de resultado e limite de uso.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero montar meu primeiro fluxo útil no n8n: toda vez que uma linha nova entrar numa planilha do Google Planilhas, mandar um e-mail pelo Gmail com os dados dela, mas só se a coluna Status for igual a Novo. Me explique cada nó, como conectar a minha conta Google no n8n e como escrever a expressão que pega o e-mail da planilha. Depois me entregue o fluxo em JSON pra colar no editor, sem nenhuma senha dentro.
+03
+Dias 7 a 9: o superpoder da IA</div>
+<p>Passos 9 a 12</p>
+<p>Passo 9, escreva código simples com o Claude. O nó Code aceita JavaScript ou Python. Você não precisa saber programar: descreva o que quer e o Claude escreve e explica cada linha.</p>
+<p>Passo 10, fluxos que não quebram. Ligue as novas tentativas automáticas no nó, crie um fluxo de erro que te avisa quando algo falhar e aprenda a abrir uma execução pra ver onde travou.</p>
+<p>Passo 11, traga o Claude pro n8n. O nó Anthropic Chat Model coloca o Claude dentro do fluxo (também tem OpenAI e Gemini). Peça a resposta num formato fixo, como JSON, pra o próximo nó usar.</p>
+<p>Passo 12, monte seu próprio agente de IA. O nó AI Agent junta um modelo, ferramentas (planilha, e-mail, busca), memória da conversa e o Chat Trigger, que abre um chat pra conversar com ele. Com MCP, o agente usa ferramentas de outros sistemas.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">No n8n, quero um agente de IA com o nó AI Agent, usando o Claude pelo nó Anthropic Chat Model. Ele conversa pelo Chat Trigger, lembra das últimas mensagens e tem uma ferramenta: consultar uma planilha do Google Planilhas com a lista dos meus produtos e preços, pra responder dúvidas de clientes. Me explique cada parte, escreva as instruções do agente em português e me entregue o fluxo em JSON pra colar no editor, sem chaves nem senhas.
+04
+Bônus dos dias 7 a 9: ligue o Claude ao seu n8n</div>
+<p>O Claude cria e edita fluxos sozinho</p>
+<p>O n8n tem um servidor MCP próprio. Ligado a ele, o Claude procura os seus fluxos, roda os que você liberar e, desde a versão 2.13.0 do n8n, cria e edita fluxos direto no editor.</p>
+<p>No n8n, abra Settings &gt; Instance-level MCP, ligue o acesso e copie a Server URL em Connect a client (ela termina em /mcp-server/http). No Claude Desktop, vá em Configurações &gt; Conectores &gt; Adicionar conector personalizado, cole a URL e aprove o acesso. No Claude Code, use o comando abaixo e depois rode /mcp pra fazer o login.</p>
+<p>Por segurança, o Claude só roda os fluxos que você marcar como disponíveis no MCP.</p>
+<div class="lbl2">Comando no Claude Code</div>
+<div class="code">claude mcp add --transport http n8n https://SEU-DOMINIO-N8N/mcp-server/http</div>
+<p>Troque SEU-DOMINIO-N8N pelo endereço da sua Server URL (no n8n Cloud é algo como seu-nome.app.n8n.cloud). O jeito mais seguro é colar a URL inteira que o n8n mostra.</p>
+<h2>05 · Dias 10 a 12: suba pro nível pro</h2>
+<p>Passos 13 a 15</p>
+<p>Passo 13, converse com seus documentos. É o tal do RAG: o n8n quebra os seus arquivos em pedaços, guarda num banco de busca (Pinecone, Supabase ou Qdrant) e o agente procura ali a resposta antes de falar.</p>
+<p>Passo 14, hospede o n8n no seu servidor. A Community Edition roda grátis num servidor alugado (VPS) com Docker. Você aprende domínio, cadeado de segurança (SSL) e backup. A própria documentação do n8n avisa: é pra quem já tem prática com servidor. Se não tem, fique no Cloud.</p>
+<p>Passo 15, aguente muito volume. Modo fila com vários workers dividindo o trabalho, banco Postgres e monitoramento. Só vale quando os seus fluxos rodam milhares de vezes.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero que um agente de IA no n8n responda perguntas usando os meus documentos (PDFs com as regras e os preços da minha empresa). Me explique em palavras simples como funciona o RAG, o que é um embedding e um banco vetorial, e qual escolher entre Pinecone, Supabase e Qdrant pra começar. Depois monte comigo, passo a passo, dois fluxos: um que guarda os documentos e outro com o agente que responde no chat.
+06
+Dias 13 e 14: construa e lance</div>
+<p>Passos 16 a 18</p>
+<p>Passo 16, trabalhe como profissional. Dê nomes claros aos nós, escreva uma nota explicando cada fluxo, guarde senhas só nas credenciais do n8n e teste com dados de mentira antes de ligar de verdade.</p>
+<p>Passo 17, faça 10 projetos reais. Estão logo abaixo, cada um com o prompt pronto pro Claude.</p>
+<p>Passo 18, use no seu negócio ou venda. Comece automatizando o que você faz todo dia. Depois, ofereça como serviço: mostre os projetos que você fez e resolva um problema de verdade pro primeiro cliente.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Revise este fluxo do n8n como um profissional faria. Diga o que renomear, onde falta tratamento de erro, se tem senha ou dado sensível exposto e como testar antes de ligar. Fluxo em JSON: [COLE AQUI O JSON DO SEU FLUXO, SEM AS CREDENCIAIS]
+07
+Projeto 1: ideias pro Instagram</div>
+<p>Toda segunda, uma lista de ideias na sua planilha</p>
+<p>Gatilho por horário, o Claude gera as ideias e o fluxo salva numa planilha.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero montar no n8n um fluxo que toda segunda às 8h peça ao Claude (nó Anthropic Chat Model) 10 ideias de post pro Instagram sobre [SEU NICHO] e salve cada ideia numa linha nova de uma planilha do Google Planilhas, com a data.</div>
+<p>Eu não sou programador. Me explique, em passos curtos, quais nós usar e como configurar cada um. Depois me entregue o fluxo completo em JSON pra eu colar direto no editor do n8n. Não coloque senhas nem chaves no JSON: deixe as credenciais pra eu conectar no próprio n8n. No fim, me diga como testar.</p>
+<h2>08 · Projeto 2: leads do WhatsApp</h2>
+<p>Quem chama no WhatsApp vira linha na planilha</p>
+<p>Usa o nó do WhatsApp Business Cloud, que pede uma conta do WhatsApp Business na Meta.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero montar no n8n um fluxo que receba as mensagens novas do WhatsApp Business Cloud, use o Claude pra tirar o nome, o interesse e a urgência de cada mensagem, salve numa planilha do Google Planilhas e responda com uma mensagem de boas-vindas.</div>
+<p>Eu não sou programador. Me explique, em passos curtos, quais nós usar e como configurar cada um. Depois me entregue o fluxo completo em JSON pra eu colar direto no editor do n8n. Não coloque senhas nem chaves no JSON: deixe as credenciais pra eu conectar no próprio n8n. No fim, me diga como testar.</p>
+<h2>09 · Projeto 3: resposta automática de e-mail</h2>
+<p>O Claude escreve o rascunho, você só confere</p>
+<p>Começar com rascunho em vez de envio direto evita resposta errada pro cliente.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero montar no n8n um fluxo que leia cada e-mail novo do Gmail com o marcador Clientes, peça ao Claude uma resposta educada em português com base nas informações da minha empresa e salve como rascunho no Gmail, sem enviar.</div>
+<p>Eu não sou programador. Me explique, em passos curtos, quais nós usar e como configurar cada um. Depois me entregue o fluxo completo em JSON pra eu colar direto no editor do n8n. Não coloque senhas nem chaves no JSON: deixe as credenciais pra eu conectar no próprio n8n. No fim, me diga como testar.</p>
+<h2>10 · Projeto 4: agenda de posts</h2>
+<p>A planilha vira o seu calendário</p>
+<p>Bom pra lembrar de postar e já ter a legenda pronta na hora.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero montar no n8n um fluxo que todo dia às 9h leia a planilha do Google Planilhas com o meu calendário de posts, pegue o post do dia, peça ao Claude uma legenda curta e me mande tudo no Telegram.</div>
+<p>Eu não sou programador. Me explique, em passos curtos, quais nós usar e como configurar cada um. Depois me entregue o fluxo completo em JSON pra eu colar direto no editor do n8n. Não coloque senhas nem chaves no JSON: deixe as credenciais pra eu conectar no próprio n8n. No fim, me diga como testar.</p>
+<h2>11 · Projeto 5: YouTube vira blog</h2>
+<p>Vídeo novo no canal, artigo pronto</p>
+<p>Usa o feed RSS do canal, que avisa quando sai vídeo novo.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero montar no n8n um fluxo que quando sair um vídeo novo no feed RSS do meu canal do YouTube, pegue o título e a descrição, peça ao Claude um artigo de blog em português e salve como documento novo no Google Docs.</div>
+<p>Eu não sou programador. Me explique, em passos curtos, quais nós usar e como configurar cada um. Depois me entregue o fluxo completo em JSON pra eu colar direto no editor do n8n. Não coloque senhas nem chaves no JSON: deixe as credenciais pra eu conectar no próprio n8n. No fim, me diga como testar.</p>
+<h2>12 · Projeto 6: lembrete de cobranças</h2>
+<p>Ninguém esquece de pagar</p>
+<p>Confira com o Claude o tom da mensagem: lembrete educado funciona melhor que cobrança seca.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero montar no n8n um fluxo que todo dia às 10h leia a planilha do Google Planilhas com as minhas cobranças, encontre as que vencem em 3 dias e ainda não foram pagas e mande um e-mail de lembrete educado pelo Gmail pra cada cliente.</div>
+<p>Eu não sou programador. Me explique, em passos curtos, quais nós usar e como configurar cada um. Depois me entregue o fluxo completo em JSON pra eu colar direto no editor do n8n. Não coloque senhas nem chaves no JSON: deixe as credenciais pra eu conectar no próprio n8n. No fim, me diga como testar.</p>
+<h2>13 · Projeto 7: radar de notícias</h2>
+<p>As notícias do seu tema, resumidas</p>
+<p>Funciona com o feed RSS de qualquer site de notícias.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero montar no n8n um fluxo que toda manhã leia os feeds RSS de [SITES DE NOTÍCIAS], filtre só as notícias sobre [SEU TEMA], peça ao Claude um resumo de 3 linhas de cada uma e me mande tudo numa mensagem só no Telegram.</div>
+<p>Eu não sou programador. Me explique, em passos curtos, quais nós usar e como configurar cada um. Depois me entregue o fluxo completo em JSON pra eu colar direto no editor do n8n. Não coloque senhas nem chaves no JSON: deixe as credenciais pra eu conectar no próprio n8n. No fim, me diga como testar.</p>
+<h2>14 · Projeto 8: triagem de currículos</h2>
+<p>O Claude lê e organiza, você decide</p>
+<p>A decisão de quem chamar continua sua: o Claude só resume e aponta o que bate com a vaga.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero montar no n8n um fluxo que receba currículos em PDF por um formulário do n8n, extraia o texto, peça ao Claude um resumo e uma lista do que bate e do que falta em relação à vaga [DESCREVA A VAGA], e salve tudo numa planilha do Google Planilhas.</div>
+<p>Eu não sou programador. Me explique, em passos curtos, quais nós usar e como configurar cada um. Depois me entregue o fluxo completo em JSON pra eu colar direto no editor do n8n. Não coloque senhas nem chaves no JSON: deixe as credenciais pra eu conectar no próprio n8n. No fim, me diga como testar.</p>
+<h2>15 · Projeto 9: alerta de pedidos</h2>
+<p>Pedido novo, aviso na hora</p>
+<p>Quase toda loja virtual manda um aviso (webhook) quando entra pedido. O nó Webhook do n8n recebe esse aviso.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero montar no n8n um fluxo que receba pelo nó Webhook os pedidos novos da minha loja virtual, mande um aviso no Telegram com o produto, o valor e o nome do cliente, e salve o pedido numa planilha do Google Planilhas.</div>
+<p>Eu não sou programador. Me explique, em passos curtos, quais nós usar e como configurar cada um. Depois me entregue o fluxo completo em JSON pra eu colar direto no editor do n8n. Não coloque senhas nem chaves no JSON: deixe as credenciais pra eu conectar no próprio n8n. No fim, me diga como testar.</p>
+<h2>16 · Projeto 10: assistente de IA</h2>
+<p>Um chat que conhece o seu negócio</p>
+<p>É o agente dos dias 7 a 9, agora com as informações reais da sua empresa.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="code">Quero montar no n8n um fluxo que crie um assistente com o nó AI Agent e o Claude, aberto pelo Chat Trigger, que responde dúvidas sobre [MEU NEGÓCIO] usando uma planilha do Google Planilhas com as perguntas frequentes, lembra das últimas mensagens e avisa no Telegram quando não souber responder.</div>
+<p>Eu não sou programador. Me explique, em passos curtos, quais nós usar e como configurar cada um. Depois me entregue o fluxo completo em JSON pra eu colar direto no editor do n8n. Não coloque senhas nem chaves no JSON: deixe as credenciais pra eu conectar no próprio n8n. No fim, me diga como testar.
+Bônus: pra não travar no caminho
+Deu erro? Mande o erro pro Claude</p>
+<p>Abra a execução que falhou, copie a mensagem de erro e o JSON do nó e cole na conversa com o Claude. Quase sempre ele acha o problema na hora.</p>
+<p>Colar fluxo no n8n</p>
+<p>O JSON que o Claude entrega se cola direto no editor do n8n com Ctrl+V (Cmd+V no Mac). Depois é só conectar as suas credenciais em cada nó.</p>
+<p>Nunca cole senha na conversa</p>
+<p>Chaves de API e senhas ficam só nas credenciais do n8n. Antes de mandar um fluxo pro Claude ou pra alguém, confira se não tem senha dentro.</p>
+<p>Use os modelos prontos</p>
+<p>A galeria de modelos do n8n tem milhares de fluxos prontos. Achou um parecido com o que você quer? Peça ao Claude pra adaptar.</p>
+<p>Links
+Planos e preços do n8n
+Página oficial
+Teste grátis do n8n Cloud
+Documentação do n8n
+Cloud ou Community Edition
+Documentação do n8n
+Ligar o Claude ao n8n (MCP)
+Documentação do n8n
+Nó Anthropic Chat Model
+Documentação do n8n
+Modelos de fluxos prontos
+Galeria do n8n
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente decorar nó nenhum. Escolha uma tarefa chata que você faz toda semana, peça ao Claude o fluxo e coloque pra rodar. A primeira automação que te poupa uma hora ensina mais do que os 14 dias de teoria.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l48/guia.pdf">https://guias.avoraai.io/l48/guia.pdf</a></td><td>Caminho padrão /l48/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l48</td><td><a href="https://guias.avoraai.io/l48/obrigado">https://guias.avoraai.io/l48/obrigado</a></td></tr><tr><td>Planos e preços do n8n Página oficial</td><td><a href="https://n8n.io/pricing/">https://n8n.io/pricing/</a></td></tr><tr><td>Teste grátis do n8n Cloud Documentação do n8n</td><td><a href="https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial">https://docs.n8n.io/deploy/use-n8n-cloud/start-your-free-trial</a></td></tr><tr><td>Cloud ou Community Edition Documentação do n8n</td><td><a href="https://docs.n8n.io/choose-how-to-use-n8n">https://docs.n8n.io/choose-how-to-use-n8n</a></td></tr><tr><td>Ligar o Claude ao n8n (MCP) Documentação do n8n</td><td><a href="https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-client-examples">https://docs.n8n.io/connect/connect-to-n8n-mcp-server/mcp-client-examples</a></td></tr><tr><td>Nó Anthropic Chat Model Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/">https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/</a></td></tr><tr><td>Modelos de fluxos prontos Galeria do n8n</td><td><a href="https://n8n.io/workflows/">https://n8n.io/workflows/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgCl8TQDX9I/">https://www.instagram.com/p/DgCl8TQDX9I/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgCl8TQDX9I//">instagram.com/p/DgCl8TQDX9I/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: guia-n8n-2-semanas.</footer></div></body></html>

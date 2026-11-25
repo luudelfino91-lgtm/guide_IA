@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l63 · Gaste menos tokens com o Fable 5.2 — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Gaste menos tokens com o Fable 5.2</h1><p class="lead">Guia l63 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Gaste menos tokens com o Fable 5.2</p>
+<p>O Claude Fable 5.2 é o modelo mais capaz do Claude, feito pras tarefas mais difíceis e mais longas. Só que ele também é o que mais gasta: na API, cada token do Fable 5.2 custa o dobro do Opus 5.5, e nos planos ele consome o seu limite mais rápido que os outros modelos.</p>
+<p>A saída é dividir o serviço. O Opus 5.5 faz o trabalho do dia a dia, e o Fable 5.2 vira o conselheiro: o Claude Code chama o Fable só nos momentos-chave (antes de decidir o caminho, quando trava num erro que se repete e antes de dar a tarefa como pronta). O conselheiro lê a conversa inteira, dá a orientação e o Opus segue o trabalho.</p>
+<p>Você precisa do Claude Code atualizado (o Fable 5.2 pede a versão 2.1.321 ou mais nova; se não aparecer, rode claude update) e de um plano pago do Claude. O conselheiro é um recurso experimental da Anthropic e funciona com a conta do Claude ou com a API direta.</p>
+<p>Os 4 passos</p>
+<h2>01 · Passo 1: libere o Fable uma vez</h2>
+<p>Só precisa fazer isso uma vez</p>
+<p>Abra o terminal, inicie o Claude Code e escolha o Fable. Em alguns planos (como o Pro), o Fable é cobrado em créditos de uso, e aí o Claude Code pergunta se você quer continuar no Fable usando créditos. Escolha continuar: é esse OK que libera o Fable como conselheiro depois. Se ele não perguntar nada, o seu plano já inclui o Fable e está tudo pronto.</p>
+<p>Detalhe: o /model salva a escolha pras próximas conversas. Por isso o passo 2 troca de volta pro Opus.</p>
+<div class="lbl2">Cole no terminal, um por vez</div>
+<div class="code">claude
+/model fable
+02
+Passo 2: o Opus faz o trabalho</div>
+<p>O modelo principal do dia a dia</p>
+<p>Troque o modelo principal pro Opus. Confira a resposta Set model to Opus 5.5. A escolha fica salva, então as próximas conversas já começam no Opus.</p>
+<p>Por que o Opus: ele aceita o Fable como conselheiro e custa a metade do Fable por token na API. Se você quiser gastar ainda menos, o Sonnet 5.5 também aceita o Fable como conselheiro (/model sonnet).</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">/model opus
+03
+Passo 3: o Fable vira o conselheiro</div>
+<p>Ele só entra nas decisões difíceis</p>
+<p>Ligue o Fable como conselheiro. O Claude Code responde Advisor set to Fable 5.2 e salva a escolha. A partir daí, aparece o aviso de que o conselheiro está ligado e pode gastar mais tokens: ele gasta, mas só quando é chamado.</p>
+<p>A regra: o conselheiro tem que ser igual ou mais forte que o modelo principal. O Fable aconselha o Opus e o Sonnet. O contrário não funciona: com o Fable como modelo principal, o Claude Code não aplica o Opus nem o Sonnet como conselheiro.</p>
+<p>Pra desligar quando quiser: /advisor off.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">/advisor fable
+04
+Passo 4: dê o serviço grande</div>
+<p>E peça a revisão com todas as letras</p>
+<p>O conselheiro rende mais em tarefa longa, com várias etapas: uma função nova, um bug que não sai, um app inteiro. Em tarefa curta, ele quase não faz diferença.</p>
+<p>Quem decide a hora de chamar o conselheiro é o Claude, mas você pode pedir. Acrescente a frase abaixo no fim do seu pedido. Durante a consulta, aparece a linha Advising com o nome do Fable. Quando ela termina, aperte Ctrl+O pra ler o que o conselheiro disse.</p>
+<div class="lbl2">Exemplo de pedido · cole no Claude Code</div>
+<div class="code">Cria um app simples de lista de tarefas no index.html. Consulte o conselheiro antes de começar e antes de dar como pronto.
+Quanto o Fable custa e 6 jeitos de gastar menos
+Max e Ultra</div>
+<p>O Fable faz parte do plano. Você pode usar até 50% do seu limite semanal no Fable sem custo extra, e ele gasta esse limite mais rápido que os outros modelos. Passou disso, dá pra seguir no Fable com créditos de uso ou trocar de modelo. Vale também pros assentos premium de Team e Enterprise.</p>
+<p>Pro e assentos padrão de Team</p>
+<p>O Fable não entra no limite do plano: ele roda com créditos de uso, pagos à parte, desde a primeira mensagem. O conselheiro Fable é cobrado do mesmo jeito. Você liga os créditos e põe um teto de gasto em claude.ai, em Configurações › Uso.</p>
+<p>API (preço por milhão de tokens)</p>
+<p>Fable 5.2: US$ 8 de entrada e US$ 40 de saída. Opus 5.5: US$ 4 e US$ 20. Sonnet 5.5: US$ 2 e US$ 10. Na API, cada consulta ao conselheiro é cobrada no preço do Fable, além do modelo principal.</p>
+<p>1. Veja o que está gastando: /usage</p>
+<p>Mostra o uso da conversa e, nos planos, o quanto você já gastou do limite. O uso do conselheiro entra nessa conta.</p>
+<p>2. Veja o que pesa na conversa: /context</p>
+<p>Mostra o que está ocupando o espaço da conversa (arquivos, ferramentas, instruções). O que você não usa, desliga.</p>
+<p>3. Assunto novo, conversa nova: /clear</p>
+<p>Cada mensagem reenvia a conversa inteira. Mudou de tarefa? Use /clear, que não custa nada. Antes, dê um nome com /rename pra voltar depois com /resume.</p>
+<p>4. Resuma nos intervalos: /compact</p>
+<p>O /compact resume a conversa pra continuar com menos peso. Ele lê tudo pra resumir, então use nas pausas entre tarefas, não no meio. Dá pra dizer o que guardar: escreva o pedido depois do /compact, como guarde as decisões e os arquivos alterados.</p>
+<p>5. Escolha o modelo no começo</p>
+<p>Cada modelo tem o seu cache (a memória que barateia o que se repete). Trocar de modelo no meio da conversa faz a próxima mensagem reler tudo sem desconto. Ligar ou desligar o /advisor não estraga o cache do modelo principal.</p>
+<p>6. Esforço menor nas tarefas simples: /effort</p>
+<p>O Fable 5.2 e o Opus 5.5 começam no esforço médio. Pra tarefa simples, baixe com /effort; guarde o esforço alto pro que é difícil de verdade.</p>
+<p>Links
+O conselheiro (advisor) no Claude Code
+Documentação oficial
+Modelos e o Fable no Claude Code
+Documentação oficial
+Gastar menos no Claude Code
+Documentação oficial
+O Fable no seu plano
+Central de Ajuda do Claude
+Preços da API
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Faça os passos 1, 2 e 3 uma vez só e esqueça: ficam salvos. No dia a dia, o hábito que mais economiza é um assunto por conversa. Terminou a tarefa, /clear. E se o plano for Pro, ponha um teto nos créditos de uso antes de testar o Fable: assim você nunca leva susto na fatura.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l63/guia.pdf">https://guias.avoraai.io/l63/guia.pdf</a></td><td>Caminho padrão /l63/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l63</td><td><a href="https://guias.avoraai.io/l63/obrigado">https://guias.avoraai.io/l63/obrigado</a></td></tr><tr><td>O conselheiro (advisor) no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/advisor">https://code.claude.com/docs/en/advisor</a></td></tr><tr><td>Modelos e o Fable no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/model-config">https://code.claude.com/docs/en/model-config</a></td></tr><tr><td>Gastar menos no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/costs">https://code.claude.com/docs/en/costs</a></td></tr><tr><td>O Fable no seu plano Central de Ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan</a></td></tr><tr><td>Preços da API Documentação oficial</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgD3HOuoDGS/">https://www.instagram.com/p/DgD3HOuoDGS/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgD3HOuoDGS//">instagram.com/p/DgD3HOuoDGS/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: guia-tokens-fable.</footer></div></body></html>

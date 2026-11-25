@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l93 · Skill, conector e plugin: o passo a passo de cada um — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Skill, conector e plugin: o passo a passo de cada um</h1><p class="lead">Guia l93 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Skill, conector e plugin: o passo a passo de cada um</p>
+<p>No Claude, o menu Personalizar (na barra da esquerda; em inglês, Customize) tem três abas: Skills, Conectores e Plugins. Elas parecem a mesma coisa, mas cada uma faz um trabalho diferente.</p>
+<p>Skill é o seu método. É um manual escrito de como fazer uma tarefa, do seu jeito. Ex.: o formato do comentário de variação que o seu financeiro usa. O Claude lê a skill e segue o seu processo.</p>
+<p>Conector é o seu acesso. É uma ligação ao vivo com uma ferramenta ou fonte de dados, como Google Drive, Slack ou BigQuery. Com ele, o Claude lê e age dentro dessas ferramentas, sempre com as permissões da sua conta.</p>
+<p>Plugin é os dois num clique. É um pacote que já vem com skills, conectores e comandos montados pra uma função. Ex.: o plugin Finance da Anthropic, pra fechamento, conciliação e variação.</p>
+<p>Na prática: você pede, o Claude lê a skill (como fazer), chama o conector (onde fazer), e o plugin junta os dois. Você não precisa de plugin pra nada: dá pra usar uma skill ou um conector sozinho.</p>
+<p>O passo a passo</p>
+<h2>01 · Passo 1 · Ligue as skills</h2>
+<p>Todos os planos, inclusive o grátis</p>
+<p>Vá em Configurações → Capacidades e ligue Criar e editar arquivos (em algumas telas aparece como &quot;Execução de código e criação de arquivos&quot;). Sem isso, as skills não funcionam.</p>
+<p>Abra Personalizar → Skills. Lá estão as skills da Anthropic (planilha de Excel, documento de Word, apresentação de PowerPoint e PDF) e as que você criar. Ligue ou desligue cada uma no botão ao lado.</p>
+<p>Pra usar, é só pedir: a skill entra sozinha quando a tarefa combina com ela. Se quiser escolher na mão, digite / na conversa (ou clique no +) e escolha a skill.</p>
+<h2>02 · Passo 2 · Crie a sua skill</h2>
+<p>Exemplo pronto: o comentário da variação do mês</p>
+<p>Uma skill é uma pasta com um arquivo de texto chamado SKILL.md. No seu computador, crie uma pasta chamada comentario-variacao, crie dentro dela o arquivo SKILL.md (atenção às maiúsculas) e cole o texto abaixo. Troque os limites e o formato pelo padrão do seu time.</p>
+<p>Compacte a pasta em .zip (no Mac: botão direito → Comprimir; no Windows: botão direito → Enviar para → Pasta compactada).</p>
+<p>No Claude, vá em Personalizar → Skills, clique no +, depois em Criar skill e Enviar uma skill (Upload a skill), e escolha o .zip. Ela aparece na sua lista: deixe ligada.</p>
+<p>Pra testar, mande a planilha do mês e peça: faz o comentário da variação de outubro.</p>
+<div class="lbl2">SKILL.md — skill de comentário da variação</div>
+<div class="code">---
+name: comentario-variacao
+description: Escreve o comentário da variação do mês (realizado x orçado e x mês anterior) no padrão do nosso financeiro. Use quando eu pedir o comentário de variação, o fechamento comentado ou a explicação de um desvio.
+---</div>
+<p># Comentário da variação do mês</p>
+<p>## O que você recebe
+Uma planilha ou tabela com, por linha (conta ou centro de custo): realizado do mês, orçado do mês e realizado do mês anterior.</p>
+<p>## Passo a passo
+1. Calcule, pra cada linha, a variação em R$ e em % contra o orçado e contra o mês anterior.
+2. Marque como relevante a linha com variação acima de R$ 10.000 ou acima de 10% (o que vier primeiro). Ignore o resto.
+3. Pra cada linha relevante, escreva uma frase com: o que mudou, quanto mudou e o motivo provável. Se o motivo não estiver nos dados, escreva &quot;motivo a confirmar com [área]&quot; e não invente.
+4. Separe o que é pontual (não se repete) do que é recorrente (vai continuar nos próximos meses).</p>
+<p>## Formato da resposta
+- Título: &quot;Comentário da variação — [mês/ano]&quot;
+- Resumo em 3 linhas: resultado do mês, maior desvio e o que pede ação.
+- Tabela: Conta | Realizado | Orçado | Var. R$ | Var. % | Comentário
+- No fim: &quot;Pontos pra confirmar&quot;, com cada dúvida e a área responsável.</p>
+<p>## Regras
+- Valores em R$, com ponto no milhar e sem centavos.
+- Tom direto, sem adjetivo.
+- Nunca invente motivo, número ou data que não esteja nos dados.</p>
+<h2>03 · Passo 3 · Conecte uma ferramenta</h2>
+<p>Conectores do diretório, em todos os planos</p>
+<p>Vá em Personalizar → Conectores e clique no + pra ver o diretório. Escolha a ferramenta (Google Drive, Gmail, Slack...), clique em Conectar e faça login na conta dela. O Claude só enxerga o que a sua conta já enxerga lá.</p>
+<p>Pra usar numa conversa, clique no + (ou digite /), passe o mouse em Conectores e ligue os que quiser naquela conversa.</p>
+<p>Quer que o Claude peça licença antes de usar uma ferramenta? Nos planos pagos (o recurso está chegando aos poucos), vá em Personalizar → Conectores, escolha o conector, abra a aba Permissões e marque Sempre perguntar na ação que quiser.</p>
+<div class="lbl2">Pedido pra testar (com o Google Drive conectado)</div>
+<div class="code">Procura no meu Google Drive a planilha do orçamento de 2026 e me diz quais centros de custo já passaram de 80% do orçado do ano.
+04
+Passo 4 · Conector próprio pela URL</div>
+<p>Quando a ferramenta não está no diretório</p>
+<p>Algumas empresas e serviços oferecem um servidor MCP, que é o endereço que liga uma ferramenta ao Claude. Se o fornecedor te passar essa URL, dá pra adicionar.</p>
+<p>Vá em Personalizar → Conectores, clique em Adicionar, passe o mouse em Personalizado e escolha Web. Dê um nome, cole a URL exatamente como o fornecedor mandou e siga o login.</p>
+<p>No plano grátis, dá pra ter um conector próprio. Só adicione endereço de quem você confia: o conector age com o acesso que você der.</p>
+<h2>05 · Passo 5 · Instale um plugin</h2>
+<p>Planos pagos: Pro, Max, Ultra, Team e Enterprise</p>
+<p>Vá em Personalizar → Plugins e abra a aba Descobrir (Discover). Escolha o plugin e clique em Adicionar. As skills e os comandos dele ficam prontos na hora.</p>
+<p>O plugin fica salvo na sua conta: vale no chat, no Cowork e no Claude Code entrando com a mesma conta.</p>
+<p>Atenção: adicionar o plugin não faz login nas ferramentas por você. Se ele tiver conectores, conecte cada um quando o Claude pedir (ou em Personalizar → Conectores).</p>
+<p>Pra usar, digite / ou clique no + na conversa e escolha uma skill do plugin. Pra tirar, abra o plugin e clique em Remover.</p>
+<h2>06 · Passo 6 · O plugin Finance da Anthropic</h2>
+<p>Fechamento, conciliação e variação num pacote</p>
+<p>É um plugin gratuito e aberto da Anthropic, feito pra rotina de finanças e contabilidade. Ele traz skills de fechamento do mês, lançamentos contábeis, conciliação de contas, demonstrativos (DRE, balanço e fluxo de caixa), análise de variação e apoio a auditoria.</p>
+<p>Ele vem do marketplace Knowledge Work, que já vem adicionado: procure &quot;Finance&quot; em Personalizar → Plugins → Descobrir e clique em Adicionar. Ele foi feito principalmente pro Cowork, mas as skills funcionam também no chat.</p>
+<p>Ele já vem preparado pra conectores como BigQuery, Snowflake e Slack. Sem eles, você manda a planilha ou cola os dados na conversa e funciona igual.</p>
+<p>O plugin está em inglês e segue o padrão contábil americano. Peça a resposta em português e revise tudo com quem responde pela contabilidade antes de usar em relatório oficial.</p>
+<div class="lbl2">Pedido pra testar (com o plugin Finance)</div>
+<div class="code">Responda em português. Faz a conciliação do saldo bancário de outubro: a planilha 1 é o extrato do banco e a planilha 2 é o razão da conta. Lista as diferenças, separa por tipo e diz o que precisa de lançamento.
+07
+Passo 7 · Team e Enterprise: quem libera</div>
+<p>O que muda na conta da empresa</p>
+<p>Conectores: o proprietário da conta libera o conector pra empresa em Configurações da organização → Conectores. Depois, cada pessoa conecta a própria conta, e o Claude só vê o que ela já vê.</p>
+<p>Skills e plugins: o proprietário pode deixar uma skill disponível pra todo mundo, e cada pessoa pode compartilhar as suas com colegas ou publicar pra empresa, se o proprietário permitir.</p>
+<p>Não achou uma opção? Fale com o proprietário da conta: ele decide o que fica liberado.</p>
+<p>Bônus: qual usar em cada caso e pedidos prontos pro financeiro
+Use uma skill quando</p>
+<p>Você quer que o Claude siga o seu processo: o seu formato de relatório, o seu checklist de fechamento, o seu jeito de comentar a variação.</p>
+<p>Use um conector quando</p>
+<p>Você quer que o Claude leia e aja nas suas ferramentas: achar a planilha no Drive, resumir o canal do Slack, puxar números do BigQuery.</p>
+<p>Use um plugin quando</p>
+<p>Você quer vários instalados e compartilhados como um só, prontos pra uma função inteira, como o Finance.</p>
+<p>Pedido: checklist de fechamento</p>
+<p>&quot;Monta o checklist do fechamento de novembro pro meu time, em ordem, com prazo por dia útil e quem faz cada etapa. Somos 3 pessoas: [nomes e funções].&quot;</p>
+<p>Pedido: desvio do orçamento</p>
+<p>&quot;Com essa planilha de realizado x orçado, me mostra os 5 maiores desvios do mês e escreve uma pergunta pra área responsável por cada um.&quot;</p>
+<p>Pedido: resumo pra diretoria</p>
+<p>&quot;Transforma esse fechamento num resumo de uma página pra diretoria: resultado, 3 destaques, 3 riscos e o que precisa de decisão.&quot;</p>
+<p>Links
+Usar skills no Claude
+Central de ajuda oficial
+Usar conectores
+Central de ajuda oficial
+Conector próprio (MCP remoto)
+Central de ajuda oficial
+Usar plugins no Claude
+Central de ajuda oficial
+Plugin Finance
+GitHub da Anthropic (em inglês)
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela skill. É ela que faz o Claude trabalhar do seu jeito, e funciona até no plano grátis. Pega a tarefa que você mais repete no mês, escreve o passo a passo dela num SKILL.md e testa. Quando a skill estiver boa, liga o conector pra ela buscar os dados sozinha. Plugin fica pra quando você quiser entregar tudo pronto pro time.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l93/guia.pdf">https://guias.avoraai.io/l93/guia.pdf</a></td><td>Caminho padrão /l93/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l93</td><td><a href="https://guias.avoraai.io/l93/obrigado">https://guias.avoraai.io/l93/obrigado</a></td></tr><tr><td>Usar skills no Claude Central de ajuda oficial</td><td><a href="https://support.claude.com/pt/articles/12512180-use-skills-in-claude">https://support.claude.com/pt/articles/12512180-use-skills-in-claude</a></td></tr><tr><td>Usar conectores Central de ajuda oficial</td><td><a href="https://support.claude.com/pt/articles/11176164-use-connectors-to-extend-claude-s-capabilities">https://support.claude.com/pt/articles/11176164-use-connectors-to-extend-claude-s-capabilities</a></td></tr><tr><td>Conector próprio (MCP remoto) Central de ajuda oficial</td><td><a href="https://support.claude.com/pt/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">https://support.claude.com/pt/articles/11175166-get-started-with-custom-connectors-using-remote-mcp</a></td></tr><tr><td>Usar plugins no Claude Central de ajuda oficial</td><td><a href="https://support.claude.com/pt/articles/13837440-use-plugins-in-claude">https://support.claude.com/pt/articles/13837440-use-plugins-in-claude</a></td></tr><tr><td>Plugin Finance GitHub da Anthropic (em inglês)</td><td><a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/finance">https://github.com/anthropics/knowledge-work-plugins/tree/main/finance</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgGKhTfoL3F/">https://www.instagram.com/p/DgGKhTfoL3F/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgGKhTfoL3F//">instagram.com/p/DgGKhTfoL3F/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: skill-conector-plugin-diferenca.</footer></div></body></html>

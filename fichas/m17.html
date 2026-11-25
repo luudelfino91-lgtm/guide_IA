@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m17 · O agente de reativação de leads, passo a passo — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O agente de reativação de leads, passo a passo</h1><p class="lead">Guia m17 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O agente de reativação de leads, passo a passo</p>
+<p>Toda empresa tem uma lista de gente que já pediu orçamento, já comprou uma vez ou só perguntou o preço e sumiu. Esse povo já conhece a empresa, só esfriou. O agente de reativação pega essa lista e faz uma oferta nova pra ela, por SMS, WhatsApp e e-mail, responde quem voltar e marca a reunião na agenda.</p>
+<p>No carrossel, o conjunto de ferramentas é: HighLevel (o CRM, onde ficam os contatos e a agenda), Claude (a IA que escreve e responde), Twilio (que manda SMS e WhatsApp) e Kit (o antigo ConvertKit, que manda e-mail). O HighLevel já envia SMS e e-mail por dentro; o Twilio e o Kit entram se o seu cliente já usa ou se você montar fora dele.</p>
+<p>O que é pago: o HighLevel, o Twilio e o Kit têm planos próprios; confira o preço do dia no site de cada um. O conector do Claude com o HighLevel funciona em todos os planos do Claude (no plano grátis, só 1 conector personalizado).</p>
+<p>Não existe número garantido. O resultado depende do tamanho da lista, da oferta e do nicho. O que você entrega é uma lista parada voltando a conversar com a empresa.</p>
+<p>O passo a passo</p>
+<h2>01 · 1. Junte e limpe a lista</h2>
+<p>Clientes antigos, orçamentos e contatos que pararam</p>
+<p>Peça ao cliente pra exportar do CRM ou da planilha uma lista com nome, telefone, e-mail, o que a pessoa procurou e a data do último contato.</p>
+<p>Fale só com quem já teve contato com a empresa. Tire da lista quem pediu pra não receber mensagens, os números repetidos e os inválidos. Nada de lista comprada.</p>
+<div class="lbl2">Prompt 1: limpar a lista (cole no Claude junto com o arquivo)</div>
+<div class="code">Anexei a lista de contatos antigos de [nome da empresa], um(a) [tipo de negócio].</div>
+<p>1. Tire os repetidos, os telefones e e-mails inválidos e quem pediu para não receber mensagens.
+2. Separe em 3 grupos: já comprou, pediu orçamento e não fechou, só perguntou.
+3. Para cada grupo, me diga quantos contatos tem e o que eles mais procuraram.
+4. Me devolva uma planilha limpa com uma coluna &quot;grupo&quot;.</p>
+<p>Não invente dado que não esteja no arquivo.</p>
+<h2>02 · 2. Crie a oferta nova</h2>
+<p>Um motivo de verdade pra pessoa responder</p>
+<p>A oferta é o coração do agente. Pode ser uma condição especial por tempo limitado, um serviço novo, uma avaliação grátis ou um bônus. Ela tem que ser real e aprovada pelo dono da empresa.</p>
+<div class="lbl2">Prompt 2: criar a oferta</div>
+<div class="code">Você é especialista em marketing para [tipo de negócio].</div>
+<p>A empresa [nome] tem contatos antigos que pediram orçamento de [serviço] e não fecharam.
+O dono topa oferecer: [o que ele aceita dar: condição, bônus, prazo].</p>
+<p>Me proponha 3 ofertas de reativação diferentes, cada uma com:
+- o nome da oferta em uma frase;
+- por que ela faz a pessoa responder agora;
+- o prazo.</p>
+<p>Use só o que o dono aceita dar. Nada de desconto ou promessa que eu não listei.</p>
+<h2>03 · 3. Escreva as mensagens</h2>
+<p>SMS ou WhatsApp + e-mail, em poucos toques</p>
+<p>Mensagem curta, em tom de gente, que lembra o que a pessoa procurou e termina com uma pergunta simples (&quot;ainda faz sentido pra você?&quot;). Sempre com um jeito fácil de sair da lista.</p>
+<p>No WhatsApp: mensagem que a empresa manda primeiro, fora de uma conversa aberta pelo cliente, precisa ser um modelo aprovado pela Meta e a pessoa precisa ter aceitado receber. O Twilio ajuda a criar e aprovar esses modelos.</p>
+<div class="lbl2">Prompt 3: a sequência de mensagens</div>
+<div class="code">Crie uma sequência de reativação para a oferta abaixo.</div>
+<p>Oferta: [cole a oferta escolhida]
+Público: contatos que pediram orçamento de [serviço] e não fecharam.</p>
+<p>Quero:
+- Dia 1: SMS ou WhatsApp com até 300 caracteres, usando {nome} e {o que procurou}, terminando com uma pergunta de sim ou não.
+- Dia 2: e-mail curto (até 120 palavras) com assunto.
+- Dia 4: segunda mensagem curta, mais leve.
+- Dia 7: último e-mail, avisando o fim do prazo da oferta.</p>
+<p>Tom humano, sem pressão, sem letras maiúsculas gritando. Toda mensagem termina com como parar de receber (ex.: &quot;responda SAIR&quot;).</p>
+<h2>04 · 4. Ligue o Claude ao HighLevel</h2>
+<p>O conector oficial, sem chave pra copiar</p>
+<p>O HighLevel tem um conector oficial (MCP) pro Claude. Com ele, o Claude consegue procurar contatos, ler as conversas e ver a agenda da conta, conversando em português.</p>
+<p>No Claude (site ou app): Configurações &gt; Conectores &gt; Adicionar conector personalizado, cole o endereço abaixo, clique em Conectar, entre na sua conta do HighLevel, escolha a subconta do cliente e aprove.</p>
+<p>No Claude Code: rode o comando abaixo, depois digite /mcp e siga o login.</p>
+<div class="lbl2">Endereço do conector e comando do Claude Code</div>
+<div class="code"># Endereço do conector (Claude):
+https://services.leadconnectorhq.com/mcp/anthropic/v2</div>
+<p># No Claude Code:
+claude mcp add --transport http highlevel https://services.leadconnectorhq.com/mcp/anthropic/v2</p>
+<h2>05 · 5. Rode a campanha</h2>
+<p>Disparo pelo HighLevel, com tudo revisado antes</p>
+<p>Suba a lista limpa no HighLevel com uma etiqueta (ex.: reativacao-natal) e monte um fluxo automático com a sequência do passo 3: mensagem no dia 1, e-mail no dia 2, e assim por diante. Quem responder sai do fluxo.</p>
+<p>Se o cliente não usa HighLevel, o mesmo vale com o Twilio (SMS e WhatsApp) e o Kit (e-mail).</p>
+<p>Comece com uma parte pequena da lista, confira as respostas e só depois mande pro resto.</p>
+<h2>06 · 6. Responda quem voltar e marque a reunião</h2>
+<p>Aqui o Claude vira o agente</p>
+<p>Com o conector ligado, o Claude lê quem respondeu, separa quem quer conversar, sugere a resposta de cada um e oferece os horários livres da agenda. Nas primeiras semanas, você aprova cada resposta antes de sair.</p>
+<div class="lbl2">Prompt 4: triagem das respostas (com o conector do HighLevel ligado)</div>
+<div class="code">Na subconta [nome da empresa] do HighLevel, veja os contatos com a etiqueta &quot;reativacao-natal&quot; que responderam nas últimas 24 horas.</div>
+<p>Para cada um:
+1. Classifique: quer marcar / tem dúvida / não tem interesse / pediu para sair.
+2. Para &quot;quer marcar&quot; e &quot;tem dúvida&quot;, escreva uma resposta curta e humana, oferecendo 2 horários livres da agenda [nome da agenda].
+3. Para &quot;pediu para sair&quot;, marque o contato para não receber mais nada.</p>
+<p>Me mostre tudo numa lista e NÃO envie nenhuma mensagem antes de eu aprovar.</p>
+<h2>07 · 7. Cobre do jeito certo</h2>
+<p>Por reunião marcada ou % do faturamento</p>
+<p>Cobrar por reunião marcada ou uma % do que a campanha faturar tira o risco do cliente: ele só paga se der resultado. Isso torna a oferta fácil de aceitar.</p>
+<p>Combine por escrito o que conta como reunião marcada (ex.: compareceu) e como o faturamento é medido.</p>
+<div class="lbl2">Prompt 5: proposta pro cliente</div>
+<div class="code">Escreva uma proposta de 1 página para [nome da empresa], um(a) [tipo de negócio], oferecendo uma campanha de reativação dos contatos antigos.</div>
+<p>Modelo de cobrança: [R$ X por reunião marcada e comparecida] OU [Y% do faturamento vindo da campanha].</p>
+<p>Inclua: o que eu faço, o que a empresa precisa me passar (lista, oferta aprovada, agenda), prazo da campanha, como medimos o resultado e os cuidados com LGPD.
+Não prometa número de reuniões nem de faturamento.</p>
+<h2>08 · 8. Escolha o nicho, faça o upsell e repita por temporada</h2>
+<p>Como uma campanha vira cliente fixo</p>
+<p>Nichos que costumam funcionar: os que têm muito lead parado e ticket alto, como energia solar, reformas, advogados e clínicas.</p>
+<p>Upsell: a reativação é a oferta de entrada. Depois dela, ofereça outros serviços, como máquina de anúncios, agente de avaliações e agente de WhatsApp.</p>
+<p>Temporadas: a mesma lista recebe uma oferta nova a cada data: Natal, Dia das Mães, Black Friday e as datas fortes do nicho.</p>
+<div class="lbl2">Prompt 6: calendário de ofertas do ano</div>
+<div class="code">Monte um calendário de campanhas de reativação para os próximos 12 meses para [nome da empresa], um(a) [tipo de negócio] em [cidade].</div>
+<p>Para cada mês: a data comemorativa ou época mais forte do nicho, uma ideia de oferta (usando só o que o dono aceita dar: [lista]) e o grupo da lista que mais combina com ela.</p>
+<p>Entregue numa tabela.
+Bônus: os cuidados
+LGPD</p>
+<p>Use só contatos que a empresa já tem e pode usar, diga quem está falando e deixe sempre um jeito fácil de sair. Quem pedir pra sair, sai na hora.</p>
+<p>Regras do WhatsApp</p>
+<p>Use a API oficial (pelo Twilio ou pelo HighLevel), nunca aplicativo que clona o WhatsApp. Mensagem fora de conversa aberta precisa de modelo aprovado pela Meta.</p>
+<p>Teste pequeno primeiro</p>
+<p>Mande pra uma parte da lista, leia as respostas e ajuste a mensagem antes de mandar pra todo mundo.</p>
+<p>Sem número inventado</p>
+<p>Não prometa reuniões nem faturamento. Mostre o processo e combine a cobrança pelo resultado.</p>
+<p>Links oficiais
+Conector do HighLevel pro Claude (MCP)
+Documentação do HighLevel
+Conectores personalizados no Claude
+Ajuda do Claude
+Conectar ferramentas ao Claude Code
+Documentação do Claude Code
+HighLevel
+gohighlevel.com
+WhatsApp pelo Twilio
+Twilio
+SMS pelo Twilio
+Twilio
+Kit (antigo ConvertKit)
+kit.com
+Política do WhatsApp Business
+WhatsApp
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de vender pra alguém, rode o agente numa lista que você já tem: seus próprios contatos, clientes antigos de um amigo, qualquer coisa real. Uma campanha pequena funcionando, com as respostas na mão, vende o serviço melhor que qualquer promessa.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m17/guia.pdf">https://guias.avoraai.io/m17/guia.pdf</a></td><td>Caminho padrão /m17/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m17</td><td><a href="https://guias.avoraai.io/m17/obrigado">https://guias.avoraai.io/m17/obrigado</a></td></tr><tr><td>Conector do HighLevel pro Claude (MCP) Documentação do HighLevel</td><td><a href="https://marketplace.gohighlevel.com/docs/other/mcp/index.html">https://marketplace.gohighlevel.com/docs/other/mcp/index.html</a></td></tr><tr><td>Conectores personalizados no Claude Ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp</a></td></tr><tr><td>Conectar ferramentas ao Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr><tr><td>HighLevel gohighlevel.com</td><td><a href="https://www.gohighlevel.com">https://www.gohighlevel.com</a></td></tr><tr><td>WhatsApp pelo Twilio Twilio</td><td><a href="https://www.twilio.com/en-us/messaging/channels/whatsapp">https://www.twilio.com/en-us/messaging/channels/whatsapp</a></td></tr><tr><td>SMS pelo Twilio Twilio</td><td><a href="https://www.twilio.com/en-us/messaging/channels/sms">https://www.twilio.com/en-us/messaging/channels/sms</a></td></tr><tr><td>Kit (antigo ConvertKit) kit.com</td><td><a href="https://kit.com">https://kit.com</a></td></tr><tr><td>Política do WhatsApp Business WhatsApp</td><td><a href="https://business.whatsapp.com/policy">https://business.whatsapp.com/policy</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgHrVZ4jERc/">https://www.instagram.com/p/DgHrVZ4jERc/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgHrVZ4jERc//">instagram.com/p/DgHrVZ4jERc/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: agente-reativacao-leads.</footer></div></body></html>

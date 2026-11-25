@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m65 · The Agency: a agência de IA no Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>The Agency: a agência de IA no Claude Code</h1><p class="lead">Guia m65 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>The Agency: a agência de IA no Claude Code</p>
+<p>O The Agency (repositório agency-agents) é um projeto gratuito e aberto, com licença MIT e mais de 170 mil estrelas no GitHub. Ele reúne mais de 280 agentes, cada um com uma função de empresa: dev, designer, revisor de qualidade, auditor de segurança, gente de marketing, de vendas, de finanças e por aí vai, em 18 áreas.</p>
+<p>Cada agente é um arquivo de texto com as instruções de um especialista: como ele pensa, como trabalha e o que entrega. Dentro do Claude Code, esses arquivos viram subagentes: ajudantes que o Claude chama pra fazer uma parte do trabalho. Não são 280 funcionários trabalhando sozinhos. O resultado depende do que você pede e de como você confere.</p>
+<p>Você precisa do Claude Code, que faz parte dos planos pagos do Claude (Pro, Max, Ultra, Team ou Enterprise). O plano grátis não inclui o Claude Code.</p>
+<p>Do zero até a equipe trabalhando</p>
+<h2>01 · Instale o Claude Code</h2>
+<p>Se você ainda não tem</p>
+<p>No Mac ou no Linux, abra o Terminal, cole o comando abaixo e aperte Enter. No Windows, o comando de instalação está na página oficial de instalação (link no fim do guia). Depois, digite claude e entre com a sua conta.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+02
+Jeito 1: o app, com um clique</div>
+<p>O mais fácil, sem terminal</p>
+<p>O criador do projeto fez um app grátis, o Agency Agents (Mac, Windows e Linux). Baixe em agencyagents.app, abra, escolha os agentes por área e mande instalar no Claude Code. Ele também mostra o que cada agente faz antes de instalar e atualiza quando sai versão nova.</p>
+<p>No Mac, se você usa o Homebrew, dá pra instalar o app com este comando:</p>
+<div class="lbl2">Instalar o app pelo Homebrew (opcional)</div>
+<div class="code">brew install --cask msitarzewski/agency-agents/agency-agents
+03
+Jeito 2: pelo terminal</div>
+<p>Baixa o projeto e roda o instalador</p>
+<p>Cole os comandos abaixo, um por vez. O primeiro baixa o projeto, o segundo entra na pasta e o terceiro copia os agentes pra pasta de agentes do Claude Code no seu computador (~/.claude/agents/). A partir daí, eles valem em todos os seus projetos.</p>
+<div class="lbl2">Instalar todos os agentes</div>
+<div class="code">git clone https://github.com/msitarzewski/agency-agents.git
+cd agency-agents
+./scripts/install.sh --tool claude-code
+04
+Ou só as áreas que você quer</div>
+<p>Menos agentes, lista mais limpa</p>
+<p>Não precisa instalar a empresa inteira. O primeiro comando mostra todas as áreas e quantos agentes cada uma tem. O segundo instala só engenharia e marketing (troque pelas áreas que você quer).</p>
+<div class="lbl2">Ver as áreas e instalar só algumas</div>
+<div class="code">./scripts/install.sh --list teams
+./scripts/install.sh --tool claude-code --division engineering,marketing
+05
+Chame um agente pelo nome</div>
+<p>Os 6 primeiros contratados do carrossel</p>
+<p>Abra o Claude Code na pasta do seu projeto e peça em português mesmo, citando o nome do agente em inglês, do jeito que está no projeto. Os nomes dos 6 do carrossel: Frontend Developer (monta as telas), UI Designer (padrão visual e componentes), Reality Checker (só aprova o que funciona de verdade), AI-Generated Code Security Auditor (acha senha exposta e brecha de segurança), Reddit Community Builder (conversa com as comunidades do Reddit) e Ad Creative Strategist (escreve e testa texto de anúncio).</p>
+<div class="lbl2">Prompts pra copiar (um de cada vez)</div>
+<div class="code">Use o agente Frontend Developer pra montar a tela inicial do meu site, com cabeçalho, seção de serviços e botão de contato.</div>
+<p>Use o agente UI Designer pra criar um padrão visual pro meu site: cores, fontes, botões e cartões.</p>
+<p>Use o agente Reality Checker pra conferir se o site está pronto pra ir ao ar e me diga o que ainda falta.</p>
+<p>Use o agente AI-Generated Code Security Auditor pra procurar senhas expostas e brechas de segurança neste projeto.</p>
+<p>Use o agente Reddit Community Builder pra sugerir em quais comunidades do Reddit falar do meu produto e como participar sem parecer propaganda.</p>
+<p>Use o agente Ad Creative Strategist pra escrever 5 versões de texto de anúncio pro meu produto e dizer como testar qual funciona melhor.</p>
+<h2>06 · Ponha o chefe pra trabalhar</h2>
+<p>O Agents Orchestrator</p>
+<p>O Agents Orchestrator é o agente que coordena os outros. Você dá um objetivo e ele divide o trabalho: planeja as tarefas, chama o agente certo pra cada uma, manda revisar e só passa pra próxima quando a anterior foi aprovada. Ele foi feito pra projetos de software (site, app, sistema).</p>
+<p>Escreva antes, num arquivo de texto, o que você quer construir. Depois peça:</p>
+<div class="lbl2">Prompt do orquestrador</div>
+<div class="code">Use o agente Agents Orchestrator pra tocar o projeto descrito no arquivo projeto.md, do começo ao fim: divida em tarefas, chame o agente certo pra cada uma, mande revisar cada tarefa antes de seguir e no fim peça ao Reality Checker a conferência final. Me mostre o andamento a cada etapa.
+Bônus: pra tirar mais da equipe
+As áreas da empresa</div>
+<p>Engenharia (66 agentes), Especialistas (58: estratégia, operações, finanças, jurídico, RH), Marketing (37) e mais 15 áreas, como design, segurança, vendas, anúncios, produto, testes, suporte, finanças e jogos. Contagem feita na lista do projeto em 25/11/2026; ela cresce com o tempo.</p>
+<p>Confira o que foi instalado</p>
+<p>Os agentes ficam em arquivos na pasta ~/.claude/agents/ do seu computador, e dá pra abrir e ler cada um. Ou pergunte ao próprio Claude Code: quais agentes estão instalados? Se ele não achar um agente recém-instalado, feche e abra o Claude Code de novo.</p>
+<p>Comece pequeno</p>
+<p>Instalar centenas de agentes deixa a lista enorme. Comece com as áreas que você usa e vá aumentando.</p>
+<p>Você continua no comando</p>
+<p>Os agentes erram. Leia o que eles entregam, teste antes de publicar e peça ajustes na mesma conversa.</p>
+<p>Links
+The Agency (agency-agents)
+Repositório oficial no GitHub
+Agency Agents
+App grátis pra instalar com um clique
+Instalar o Claude Code
+Documentação oficial
+Subagentes no Claude Code
+Documentação oficial
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pela empresa inteira. Instale só engenharia e testes, peça uma página simples pro seu negócio com o Frontend Developer e depois mande o Reality Checker revisar. Quando você pegar o jeito de chamar um agente de cada vez, aí sim vale soltar o orquestrador num projeto maior.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m65/guia.pdf">https://guias.avoraai.io/m65/guia.pdf</a></td><td>Caminho padrão /m65/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m65</td><td><a href="https://guias.avoraai.io/m65/obrigado">https://guias.avoraai.io/m65/obrigado</a></td></tr><tr><td>The Agency (agency-agents) Repositório oficial no GitHub</td><td><a href="https://github.com/msitarzewski/agency-agents">https://github.com/msitarzewski/agency-agents</a></td></tr><tr><td>Agency Agents App grátis pra instalar com um clique</td><td><a href="https://agencyagents.app">https://agencyagents.app</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Subagentes no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: the-agency-equipe-ia-open-source.</footer></div></body></html>

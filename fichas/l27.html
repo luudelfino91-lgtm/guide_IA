@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l27 · O kit do motionmaxxing: vídeo de IA com cara de motion designer — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O kit do motionmaxxing: vídeo de IA com cara de motion designer</h1><p class="lead">Guia l27 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O kit do motionmaxxing: vídeo de IA com cara de motion designer</p>
+<p>Vídeo feito por IA costuma ter cara de apresentação de slides: etiqueta no canto, título à esquerda, cartão no meio e tudo aparecendo devagar. O motionmaxxing é uma skill (um pacote de instruções e ferramentas que o Claude Code segue) criada pelo Tejas Makwana pra fugir disso.</p>
+<p>Você dá o link de um site e ela captura a marca (cores, fontes, logo oficial), acha uma ideia pro filme, mostra o roteiro, anima com tempos medidos quadro a quadro em 53 cenas de profissionais e, no fim, confere o próprio vídeo com scripts antes de te entregar. Tudo roda no seu computador. É grátis, de código aberto (licença Apache-2.0) e tinha 1.725 estrelas no GitHub em 20 de novembro de 2026, criado em 6 de outubro.</p>
+<p>Antes de tudo: a skill roda no Claude Code, que precisa de um plano Pro, Max, Ultra, Team, Enterprise ou de uma conta do Console (o plano grátis não inclui). Ela também funciona em outros agentes que leem a pasta de uma skill (SKILL.md). O próprio autor avisa que é uma versão inicial: funciona de ponta a ponta, mas ainda está sendo melhorada.</p>
+<p>Do zero ao primeiro filme</p>
+<h2>01 · Confira o que o computador precisa</h2>
+<p>Node 22 ou mais novo, Python 3, ffmpeg e Google Chrome</p>
+<p>O vídeo é montado em HTML e gravado quadro a quadro pelo Chrome, e o ffmpeg junta tudo num MP4. No Mac, se faltar algo, o jeito mais rápido é o Homebrew. Abra o Terminal e cole:</p>
+<div class="lbl2">Terminal (Mac, com Homebrew)</div>
+<div class="code">brew install node ffmpeg</div>
+<p>Não sabe se já tem? Pule pro passo 2: o instalador da skill confere tudo e diz o que falta, sem instalar nada no sistema. Se preferir, peça ao próprio Claude Code: &quot;confere se eu tenho Node 22+, Python 3, ffmpeg e Chrome e me ajuda a instalar o que faltar&quot;.</p>
+<h2>02 · Instale a skill em 2 comandos</h2>
+<p>Ela vai pra pasta de skills pessoais do Claude Code</p>
+<p>O primeiro comando baixa a skill pra pasta ~/.claude/skills/motionmaxxing, onde o Claude Code procura as skills que valem em todos os seus projetos. O segundo confere os requisitos:</p>
+<div class="lbl2">Terminal (Mac e Linux)</div>
+<div class="code">git clone https://github.com/Tejashmakwana/motionmaxxing ~/.claude/skills/motionmaxxing
+bash ~/.claude/skills/motionmaxxing/install.sh</div>
+<p>O install.sh mostra [ok] em cada item que você já tem e [miss] no que falta. Depois abra o Claude Code (claude) numa pasta nova pro seu filme. A skill aparece como /motionmaxxing e também é chamada sozinha quando você pede um vídeo animado.</p>
+<p>Opcional: com uma chave da ElevenLabs (ELEVENLABS_API_KEY), ela também escreve e grava narração, efeitos e trilha. Sem a chave, o filme sai sem som.</p>
+<h2>03 · Pedido pronto: filme de lançamento a partir de um link</h2>
+<p>O caso principal da skill</p>
+<p>Troque o link pelo do seu site ou produto. Pedir pra ver a ideia e o roteiro antes evita que ela gaste tempo num caminho que você não queria:</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/motionmaxxing faz um filme de lançamento de 20 segundos pra https://seusite.com.br.
+Quero ver a ideia e o roteiro antes de você construir.</div>
+<p>Ela entrega uma pasta film/ com o final.mp4, o index.html (o código do filme, que dá pra editar e gerar de novo), o STORYBOARD.md (o plano, cena por cena) e o NOTE.md, com o que é real, o que foi gerado e as notas dos testes.</p>
+<h2>04 · Pedido pronto: uma vinheta curta da sua marca</h2>
+<p>Um momento só, de poucos segundos</p>
+<p>Bom pra abertura de Reels, fim de vídeo ou anúncio. Troque a frase e o nome da marca:</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/motionmaxxing uma vinheta de 6 segundos com texto animado pra minha marca [nome]:
+a frase &quot;[sua frase]&quot; com o logo em 3D de verdade. Pode ser sem som.
+05
+Pedido pronto: dar nota e consertar um vídeo mediano</div>
+<p>Slop (lixo), mid (mediano) ou maxxed (caprichado)</p>
+<p>Já tem um vídeo feito com IA que ficou com cara de slide? Coloque o MP4 e o HTML dele na pasta e peça:</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/motionmaxxing aqui está o draft.mp4 e o index.html dele.
+Dá a nota (slop, mid ou maxxed), roda os testes, me diz o que reprovou e conserta.</div>
+<p>Os testes são 6 portões, do G0 ao G5. Quatro têm script (o vídeo existe e se mexe, nenhum trecho parado, final curto, nada de etiqueta de slide) e dois são conferidos no olho (texto legível e um destaque por quadro). Portão que reprova é corrigido, não justificado.</p>
+<p>As regras dos profissionais (o que a skill mediu)
+Chega freando, sai acelerando</p>
+<p>58% das entradas desaceleram no fim; nas saídas, o movimento acelera. A mesma peça na curva errada parece boiando ou arremessada.</p>
+<p>Movimento, não esmaecer</p>
+<p>Nas cenas medidas foram 3.392 entradas por movimento contra 584 por transparência. E 96% usam corte seco, no meio do movimento.</p>
+<p>Nada cresce do zero</p>
+<p>As coisas chegam diminuindo de um tamanho maior que o real ou entram pela borda. O movimento típico dura uns 10 quadros (0,33 s).</p>
+<p>Cara de slide = slop</p>
+<p>Nome da marca no canto, contador tipo &quot;02 / 05&quot;, barra de progresso e título à esquerda com cartão do lado são os sinais que a skill reprova.</p>
+<p>Licenças</p>
+<p>A skill é Apache-2.0, mas traz junto o GSAP (biblioteca de animação), que tem licença própria e não é código aberto. Leia o arquivo NOTICE do repositório antes de usar comercialmente.</p>
+<p>Os links oficiais
+motionmaxxing no GitHub
+Repositório oficial (Apache-2.0)
+Como a skill foi construída
+Documento do autor
+Limites conhecidos
+Documento do autor
+Skills no Claude Code
+Documentação oficial do Claude Code
+Instalar o Claude Code
+Documentação oficial do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não pule a etapa do roteiro. Peça sempre pra ver a ideia e o storyboard antes de ela construir: corrigir uma frase no plano custa segundos, refazer um filme gerado quadro a quadro custa minutos. E leia o NOTE.md no fim, porque é ali que ela conta o que ainda não ficou bom.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l27/guia.pdf">https://guias.avoraai.io/l27/guia.pdf</a></td><td>Caminho padrão /l27/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l27</td><td><a href="https://guias.avoraai.io/l27/obrigado">https://guias.avoraai.io/l27/obrigado</a></td></tr><tr><td>motionmaxxing no GitHub Repositório oficial (Apache-2.0)</td><td><a href="https://github.com/Tejashmakwana/motionmaxxing">https://github.com/Tejashmakwana/motionmaxxing</a></td></tr><tr><td>Como a skill foi construída Documento do autor</td><td><a href="https://github.com/Tejashmakwana/motionmaxxing/blob/main/docs/HOW-IT-WAS-BUILT.md">https://github.com/Tejashmakwana/motionmaxxing/blob/main/docs/HOW-IT-WAS-BUILT.md</a></td></tr><tr><td>Limites conhecidos Documento do autor</td><td><a href="https://github.com/Tejashmakwana/motionmaxxing/blob/main/docs/KNOWN-LIMITS.md">https://github.com/Tejashmakwana/motionmaxxing/blob/main/docs/KNOWN-LIMITS.md</a></td></tr><tr><td>Skills no Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgAl3HvIFfV/">https://www.instagram.com/p/DgAl3HvIFfV/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgAl3HvIFfV//">instagram.com/p/DgAl3HvIFfV/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: skill-motion-open-source.</footer></div></body></html>

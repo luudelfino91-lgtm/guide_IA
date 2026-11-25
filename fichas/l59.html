@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l59 · Chegou o Fable 5.2: o que muda no seu dia a dia — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Chegou o Fable 5.2: o que muda no seu dia a dia</h1><p class="lead">Guia l59 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Chegou o Fable 5.2: o que muda no seu dia a dia</p>
+<p>O Claude Fable 5.2 saiu em 9 de novembro de 2026. É o modelo mais forte do Claude, feito pro trabalho técnico mais difícil e aberto. O Opus 5.5 continua sendo o modelo do dia a dia.</p>
+<p>Este guia é pra quem já usa o Claude e quer saber o que muda na prática: o que ficou melhor, como gastar menos, em qual plano ele está, como pedir pra ele e quando usar cada modelo.</p>
+<p>Todos os números vêm do anúncio da Anthropic, da central de ajuda e da documentação oficial do Claude Code, conferidos em 22/11/2026. Os links estão no fim.</p>
+<p>O que muda, passo a passo</p>
+<h2>01 · 1 · Até 30% mais rápido</h2>
+<p>E um modo rápido opcional</p>
+<p>Segundo a Anthropic, o Fable 5.2 escreve a resposta até 30% mais rápido que o Fable 5.1. Código longo e relatório grande chegam antes.</p>
+<p>Tem ainda o modo rápido, que deixa a resposta até 2,5 vezes mais veloz, com a mesma qualidade, mas cobra o dobro: na API, US$ 16 por milhão de tokens que você manda e US$ 80 por milhão que ele escreve (o normal é US$ 8 e US$ 40).</p>
+<p>Ele funciona no Claude Code e na API, não no app. Na assinatura (Pro, Max, Ultra, Team), o modo rápido sai só dos créditos de uso, que você paga à parte: ele não entra no limite do plano. No Team e no Enterprise, o dono da conta precisa liberar antes.</p>
+<div class="lbl2">Modo rápido no Claude Code (versão 2.1.321 ou mais nova)</div>
+<div class="code">/model fable   → troca pro Fable 5.2
+/fast          → liga ou desliga o modo rápido (espaço, depois Enter)
+02
+2 · Recorde em programação</div>
+<p>E o pulo do gato: metade do custo</p>
+<p>No FrontierCode 2.0, um teste que mede se as mudanças de código que o modelo faz seriam aprovadas pelos donos de projetos abertos, o Fable 5.2 fez 49,1% no esforço Xhigh. É a maior nota entre os modelos já lançados que a Anthropic testou. O Opus 5.5 fez 45,5%, o GPT-6 Astra 42,8%, o Gemini 4 Carbon 41,1% e o Fable 5.1 32,4%.</p>
+<p>O pulo do gato: no esforço High, um degrau abaixo, o Fable 5.2 fez 45,3%, praticamente a melhor nota do Opus 5.5 (45,5%, no esforço máximo), por mais ou menos metade do custo por tarefa.</p>
+<h2>03 · 3 · Mesmo resultado, gastando menos</h2>
+<p>O nível de esforço é o seu botão de economia</p>
+<p>O esforço diz quanto o modelo pensa antes de responder. Esforço baixo é mais rápido e mais barato; esforço alto pensa mais fundo e gasta mais. No Fable os níveis são low, medium, high, xhigh e max.</p>
+<p>Nos testes do anúncio, o Fable 5.2 alcança a melhor nota do Opus 5.5 com esforço mais baixo: no Humanity&#x27;s Last Exam (perguntas de nível de especialista), no esforço Low, por menos de um décimo do custo por tarefa; no Chartography (ler gráficos), no Medium, também por menos de um décimo; no WANDR (juntar dados em pesquisas grandes), no Medium, por uns 40% do custo; e no FrontierCode 2.0, no High, por mais ou menos metade.</p>
+<p>O médio já é o padrão nos apps do Claude e no Claude Code. A regra prática: fica no médio e só sobe o esforço quando ele travar numa tarefa. No Claude Code, troca com o comando abaixo. O max vale só pra sessão atual.</p>
+<div class="lbl2">Esforço no Claude Code</div>
+<div class="code">/effort          → abre a régua pra escolher o nível
+/effort medium   → volta pro padrão
+/effort high     → pensa mais fundo
+/effort status   → mostra o nível que está valendo
+04
+4 · Ele comanda um time de agentes</div>
+<p>Conselheiro e orquestrador</p>
+<p>Num experimento, um engenheiro da Anthropic pediu pro Fable 5.2 criar um sistema operacional a partir de uma pasta vazia. Ele coordenou mais de 1.000 subagentes (cópias menores que fazem partes do trabalho) por 8 dias, escrevendo, testando e revisando código. O sistema liga num notebook, com tela de login, janelas e instalador.</p>
+<p>Pra quem usa no dia a dia, o que importa são os dois papéis que ele pode fazer: conselheiro, em que o Haiku, o Sonnet ou o Opus consultam o Fable nas partes difíceis, e orquestrador, em que ele distribui as tarefas mais simples pra modelos menores.</p>
+<p>No Claude Code, o conselheiro é o /advisor. Você trabalha com o Opus 5.5 e ele chama o Fable só nos momentos-chave: antes de escolher um caminho, quando trava num erro que se repete e antes de dar a tarefa por terminada. O recurso ainda é experimental. No Pro, o Fable conselheiro também sai dos créditos de uso.</p>
+<div class="lbl2">Conselheiro no Claude Code</div>
+<div class="code">/model opus      → o Opus 5.5 faz o trabalho
+/advisor fable   → o Fable 5.2 vira o conselheiro
+/advisor off     → desliga o conselheiro
+05
+5 · Ele diz &quot;não sei&quot;</div>
+<p>E bloqueia menos à toa</p>
+<p>Um testador da Cognition contou que o Fable 5.2 diz que não sabe em vez de inventar. Numa hora, ele avisou que a estimativa anterior estava errada e que não daria um número antes de medir a mudança.</p>
+<p>Na prática: quando faltar um dado, ele tende a pedir o dado. Manda a planilha, o documento ou o print junto com o pedido e você ganha tempo.</p>
+<p>O Fable tem travas de segurança pra assuntos de cibersegurança e biologia. Nos primeiros testes, elas barraram uns 55% menos pedidos que no Fable 5.1 (uns 60% menos em cibersegurança e 40% menos em biologia). Quando um pedido é barrado, outro modelo do Claude responde no lugar.</p>
+<h2>06 · 6 · Em qual plano ele está</h2>
+<p>O grátis não tem</p>
+<p>Grátis: não tem o Fable.</p>
+<p>Pro (e assento padrão do Team): o Fable não entra no limite do plano. Ele sai dos créditos de uso, que você paga à parte, conforme usa. No Claude Code, o seletor mostra &quot;Requires usage credits&quot; e pede a sua confirmação.</p>
+<p>Max e Ultra (e assento premium do Team e do Enterprise): o Fable vem incluído até metade do seu limite semanal. Ele gasta o limite mais rápido que os outros modelos. Passou da metade, ou você continua com créditos de uso, ou troca de modelo.</p>
+<p>Bônus de lançamento que ainda vale: quem já assinava Max, Ultra ou assento premium antes de 9/11/2026 ganhou de 1 a 3 zeradas no limite do Fable (1 com menos de 6 meses de assinatura, 2 de 6 a 12 meses, 3 com mais de 12). Elas valem até 08/03/2027. Pra usar: Configurações → Uso (Settings &gt; Usage), em &quot;Limit resets&quot;, clica em &quot;Reset for free&quot;. A semana grátis do Pro acabou em 16/11/2026.</p>
+<h2>07 · 7 · Como pedir pro Fable</h2>
+<p>As 4 dicas da documentação</p>
+<p>A documentação do Claude Code dá 4 dicas pra tirar o máximo do Fable:</p>
+<p>Diz o resultado, não os passos. Fala o que você quer no fim e deixa ele planejar o caminho. Dá o problema confuso. Investigar a causa de um erro, decidir entre caminhos: é aí que ele vale o preço. Não precisa pedir revisão. Ele já confere o próprio trabalho sem você lembrar. Manda a tarefa inteira. O que você normalmente quebraria em pedaços, entrega de uma vez: ele segura sessões longas sem perder o fio.</p>
+<p>No Claude Code, dá pra ir além com o /goal: você escreve a condição de pronto e ele continua trabalhando até ela ser cumprida. Use o modelo abaixo no app ou no Claude Code e troca o que está entre colchetes.</p>
+<div class="lbl2">Prompt pronto pro Fable</div>
+<div class="code">O que eu quero no fim: [descreve o resultado, como se já estivesse pronto]</div>
+<p>Pra quem é: [quem vai usar e o que essa pessoa precisa]</p>
+<p>Como eu sei que ficou pronto:
+- [critério 1, algo que dá pra conferir]
+- [critério 2]
+- [critério 3]</p>
+<p>O que você tem: [cola ou anexa os materiais: planilha, texto, prints, arquivos]</p>
+<p>Planeja o caminho sozinho. Se faltar algum dado, me pergunta antes de supor qualquer número. Quando terminar, confere cada critério e me diz o que ficou de fora.</p>
+<h2>08 · 8 · Quando usar cada modelo</h2>
+<p>A regra da própria Anthropic</p>
+<p>No anúncio, a recomendação é: pra maioria das tarefas de programação e de conhecimento, comece pelo Opus 5.5. Suba pro Fable 5.2 quando o trabalho for grande, difícil e aberto, e desça pro Sonnet 5.5 ou o Haiku 5.5 quando for simples.</p>
+<p>Regra de bolso: tarefa aberta, de vários dias ou difícil de verdade? Aí é com o Fable. Escrever, tirar dúvida, resumir, montar uma planilha: o Opus dá conta, gastando menos.</p>
+<p>No app (web, computador e celular), escolhe o modelo no seletor de modelo da conversa. No Claude Code, digita o comando abaixo. O Fable 5.2 pede o Claude Code na versão 2.1.321 ou mais nova (claude update atualiza).</p>
+<div class="lbl2">Trocar de modelo no Claude Code</div>
+<div class="code">/model fable    → Fable 5.2, pro trabalho difícil
+/model opus     → Opus 5.5, comece por aqui
+/model sonnet   → Sonnet 5.5, tarefas mais leves
+/model haiku    → Haiku 5.5, rápidas e simples
+Pra gastar menos com o Fable
+Testa no Opus primeiro</div>
+<p>Roda a tarefa no Opus 5.5. Só se ficar aquém, repete no Fable 5.2. E no Fable, começa no esforço médio antes de subir.</p>
+<p>Fica de olho no uso</p>
+<p>O Fable gasta o limite mais rápido que os outros modelos. Acompanha em Configurações → Uso (Settings &gt; Usage) pra não ser pego de surpresa.</p>
+<p>Uma conversa por tarefa</p>
+<p>Cada mensagem faz o Claude reler a conversa inteira. Terminou uma tarefa, abre uma conversa nova.</p>
+<p>Links oficiais
+Anúncio do Claude Fable 5.2
+Site da Anthropic
+Os modelos Fable no seu plano
+Central de ajuda do Claude
+Bônus de lançamento do Fable 5.2
+Central de ajuda do Claude
+Modelo e esforço no Claude Code
+Documentação do Claude Code
+Modo rápido (/fast)
+Documentação do Claude Code
+O conselheiro (/advisor)
+Documentação do Claude Code
+Trabalhar até a meta (/goal)
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não troca tudo pro Fable só porque ele é o mais novo. Deixa o Opus 5.5 como padrão e guarda o Fable pra quando o Opus travar ou a tarefa for grande de verdade. E quando usar o Fable, usa o prompt do passo 7: resultado claro e critério de pronto fazem ele render muito mais.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l59/guia.pdf">https://guias.avoraai.io/l59/guia.pdf</a></td><td>Caminho padrão /l59/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l59</td><td><a href="https://guias.avoraai.io/l59/obrigado">https://guias.avoraai.io/l59/obrigado</a></td></tr><tr><td>Anúncio do Claude Fable 5.2 Site da Anthropic</td><td><a href="https://www.anthropic.com/claude-fable-and-mythos-5-2">https://www.anthropic.com/claude-fable-and-mythos-5-2</a></td></tr><tr><td>Os modelos Fable no seu plano Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan</a></td></tr><tr><td>Bônus de lançamento do Fable 5.2 Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers">https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers</a></td></tr><tr><td>Modelo e esforço no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/model-config">https://code.claude.com/docs/en/model-config</a></td></tr><tr><td>Modo rápido (/fast) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/fast-mode">https://code.claude.com/docs/en/fast-mode</a></td></tr><tr><td>O conselheiro (/advisor) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/advisor">https://code.claude.com/docs/en/advisor</a></td></tr><tr><td>Trabalhar até a meta (/goal) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/goal">https://code.claude.com/docs/en/goal</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgDtiYLIPEc/">https://www.instagram.com/p/DgDtiYLIPEc/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgDtiYLIPEc//">instagram.com/p/DgDtiYLIPEc/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: fable-5-2-chegou.</footer></div></body></html>

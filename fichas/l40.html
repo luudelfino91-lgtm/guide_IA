@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l40 · Como dominar o Claude em um fim de semana — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Como dominar o Claude em um fim de semana</h1><p class="lead">Guia l40 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Como dominar o Claude em um fim de semana</p>
+<p>Quase todo mundo usa o Claude numa aba do navegador: faz uma pergunta, recebe a resposta e pronto. Funciona, mas toda conversa começa do zero, e você repete as mesmas explicações sempre.</p>
+<p>O Claude Code é o mesmo Claude trabalhando dentro de uma pasta do seu computador. Ele lê e cria arquivos, guarda as suas instruções, usa ferramentas e roda tarefas sozinho. Não precisa saber programar: você conversa, e quem escreve é ele.</p>
+<p>Ele vem nos planos pagos do Claude (Pro, Max, Ultra, Team e Enterprise), não no plano Free. Os comandos que começam com / você digita dentro do Claude Code. Tudo aqui foi conferido na documentação oficial em 20/11/2026.</p>
+<p>Os 8 passos</p>
+<h2>01 · 01 · Baixa o Claude Code</h2>
+<p>Sábado de manhã</p>
+<p>Jeito mais fácil: instale o app do Claude pro computador (claude.com/download), entre com a sua conta e abra a aba Code. Escolha uma pasta, por exemplo uma pasta nova chamada meu-claude, e comece a conversar.</p>
+<p>Pelo terminal: no Mac ou Linux, abra o Terminal e cole o comando abaixo. No Windows, abra o PowerShell e use irm https://claude.ai/install.ps1 | iex. Depois feche e abra o terminal, entre na pasta (cd meu-claude), digite claude e faça login.</p>
+<div class="lbl2">Instalar no Mac e Linux</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+02
+02 · Escolhe o modo certo</div>
+<p>Cada um pra uma coisa</p>
+<p>Chat: pra perguntas soltas. Bom pra tirar dúvida, ruim pra construir qualquer coisa.</p>
+<p>Projetos: no navegador, juntam arquivos e instruções num lugar. Bons pra tarefas repetidas simples.</p>
+<p>Claude no app do computador: trabalha com os seus arquivos e entrega documento, planilha e apresentação.</p>
+<p>Claude Code: é onde entram as skills, os plugins, os MCPs e as tarefas agendadas. É aqui que você monta um sistema que trabalha do seu jeito. Os próximos passos são todos nele.</p>
+<h2>03 · 03 · Para de reescrever o mesmo prompt</h2>
+<p>Sua primeira skill</p>
+<p>Uma skill é um arquivo SKILL.md com as instruções de uma tarefa. O nome da pasta vira comando: a skill na pasta email vira /email. E o Claude também usa ela sozinho quando o seu pedido combina com a descrição.</p>
+<p>Antigamente isso se chamava comando personalizado. Hoje os comandos viraram skills, e os arquivos antigos continuam funcionando.</p>
+<p>Comece por uma de voz. Separe 3 a 5 textos seus (posts, e-mails, legendas) numa pasta e cole o pedido abaixo no Claude Code. Ele cria a skill pra você. Depois é só digitar /minha-voz antes de pedir um texto.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Leia os textos da pasta exemplos/ e crie uma skill em ~/.claude/skills/minha-voz/SKILL.md que ensine você a escrever do meu jeito: tom, tamanho das frases, palavras que eu uso e as que eu nunca uso, como eu começo e como eu termino. Na description, diga pra usar sempre que eu pedir um post, e-mail, legenda ou roteiro.
+04
+04 · Faz rodar sem você</div>
+<p>Tarefas agendadas com o /schedule</p>
+<p>Digite /schedule no Claude Code e descreva a tarefa e o horário. O Claude faz algumas perguntas e salva. Ela roda na nuvem da Anthropic, então continua funcionando com o notebook fechado. Você acompanha e edita em claude.ai/code/routines.</p>
+<p>Pra tarefa ler o seu e-mail ou a sua agenda, ela precisa dos conectores desses apps (passo 06). Na criação, deixe marcados só os que ela usa.</p>
+<p>Bom saber: está nos planos Pro, Max, Ultra, Team e Enterprise, roda no máximo de hora em hora e gasta do seu limite de uso. Se preferir rodar no seu computador, o app do Claude tem tarefas agendadas locais, que só funcionam com o computador ligado.</p>
+<div class="lbl2">Exemplo</div>
+<div class="code">/schedule todo dia às 8h, leia meus e-mails e minha agenda e me mande um resumo do dia anterior: o que chegou, o que ficou sem resposta e os compromissos de hoje
+05
+05 · Escolhe um plugin</div>
+<p>Um pacote pronto de skills</p>
+<p>Um plugin junta skills, comandos e conexões num pacote só. A Anthropic tem uma loja de plugins pra trabalho do dia a dia (knowledge-work-plugins). Cadastre a loja uma vez com o primeiro comando abaixo e instale só o que combina com você:</p>
+<p>Quem cria conteúdo: marketing (conteúdo, campanhas e voz da marca) e brand-voice (descobre a voz da sua marca nos seus textos e cria as regras).</p>
+<p>Dono de negócio: small-business (rotinas prontas de pequena empresa) e sales (preparar reuniões, follow-up e funil).</p>
+<p>Quem vive de dados: data (explorar planilhas e bases, gráficos e painéis).</p>
+<p>Pra ver tudo o que tem, digite /plugin e navegue na aba Discover. O /plugin install abre a tela pra você confirmar antes de instalar.</p>
+<div class="lbl2">Dentro do Claude Code (troque marketing pelo que quiser)</div>
+<div class="code">/plugin marketplace add anthropics/knowledge-work-plugins
+/plugin install marketing@knowledge-work-plugins
+06
+06 · Conecta suas ferramentas com MCPs</div>
+<p>Gmail, Drive, Notion, Slack</p>
+<p>Um MCP é uma ponte entre o Claude e outro app. Com ele, o Claude não só fala do seu Gmail ou do seu Drive: ele busca, lê e faz coisas lá dentro, quando você pede.</p>
+<p>Jeito mais fácil: conecte os apps no site do Claude, em claude.ai/customize/connectors. Entrando no Claude Code com a mesma conta, esses conectores já aparecem lá, sem configurar nada.</p>
+<p>Pelo comando: o claude mcp add (no terminal) cadastra um app pelo endereço que o próprio app informa. O exemplo abaixo conecta a busca na documentação do Claude Code, um bom primeiro teste. Depois, dentro do Claude Code, digite /mcp pra ver se conectou.</p>
+<div class="lbl2">No terminal (exemplo)</div>
+<div class="code">claude mcp add --transport http claude-code-docs https://code.claude.com/docs/mcp
+07
+07 · Os dois arquivos que mandam na sua IA</div>
+<p>CLAUDE.md e anti-estilo.md</p>
+<p>O CLAUDE.md fica na pasta do projeto e o Claude lê no começo de toda sessão. É onde você conta quem é, o que faz e pra quem. Pra começar rápido, digite /init e ele monta um rascunho. Mantenha curto: até umas 200 linhas.</p>
+<p>O anti-estilo.md é a lista do que o Claude nunca pode escrever. Pra ele ler junto, escreva @anti-estilo.md numa linha do CLAUDE.md. Use os modelos abaixo (os dois arquivos, um depois do outro) e troque o que está entre colchetes.</p>
+<p>Sempre que o Claude soltar uma frase que você odeia, abra o anti-estilo.md e acrescente. Em poucas semanas, o texto dele para de ter cara de IA.</p>
+<div class="lbl2">Modelos: CLAUDE.md e anti-estilo.md</div>
+<div class="code">===== arquivo CLAUDE.md =====</div>
+<p># Quem sou eu
+[Seu nome], [o que você faz] pra [pra quem você vende].</p>
+<p># O que eu vendo
+[Produto ou serviço, preço e diferencial]</p>
+<p># Como eu escrevo
+Use a skill minha-voz em todo texto.
+@anti-estilo.md</p>
+<p># O que importa nesta semana
+- [prioridade 1]
+- [prioridade 2]</p>
+<p>===== arquivo anti-estilo.md =====</p>
+<p># Nunca escreva
+- &quot;No mundo de hoje&quot;, &quot;Imagine que&quot;, &quot;Vamos mergulhar&quot;
+- &quot;Não é só X, é Y&quot;
+- Pergunta retórica no começo do texto
+- Lista de 3 adjetivos seguidos
+- Emoji no meio da frase
+- Promessa de resultado que eu não posso provar
+- [as frases que você odeia]</p>
+<h2>08 · 08 · Faz o Claude trabalhar pra todo mundo</h2>
+<p>Uma pasta por marca</p>
+<p>Trabalha com várias marcas ou clientes? Crie uma pasta pra cada uma, com o próprio CLAUDE.md (briefing, voz, público) e os conteúdos antigos. Quem abrir o Claude Code dentro dessa pasta começa com o mesmo contexto que você, sem explicar nada de novo.</p>
+<p>Pra equipe usar, deixe as pastas num lugar que todos acessam, como uma pasta sincronizada do Google Drive ou do Dropbox. Preferência pessoal que não é da marca vai num CLAUDE.local.md, que vale só pra você.</p>
+<div class="lbl2">Exemplo de organização</div>
+<div class="code">clientes/
+  marca-a/
+    CLAUDE.md
+    anti-estilo.md
+    conteudos-antigos/
+  marca-b/
+    CLAUDE.md
+    conteudos-antigos/
+Bônus: o roteiro do fim de semana
+Sábado de manhã</div>
+<p>Passos 01 e 02: instale, abra numa pasta nova e converse um pouco pra se acostumar.</p>
+<p>Sábado à tarde</p>
+<p>Passos 07 e 03: escreva o seu CLAUDE.md e o anti-estilo.md e crie a skill de voz.</p>
+<p>Domingo de manhã</p>
+<p>Passos 05 e 06: um plugin e um conector só. Teste antes de pôr o próximo.</p>
+<p>Domingo à tarde</p>
+<p>Passos 04 e 08: agende a primeira tarefa e organize as pastas por marca.</p>
+<p>Links oficiais
+Instalar o Claude Code
+Documentação do Claude Code
+Skills
+Documentação do Claude Code
+Tarefas agendadas (/schedule)
+Documentação do Claude Code
+Instalar plugins
+Documentação do Claude Code
+Plugins de trabalho da Anthropic
+GitHub
+Conectar apps (MCP)
+Documentação do Claude Code
+CLAUDE.md e memória
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente montar os 8 passos de uma vez. Se for fazer só uma coisa neste fim de semana, faça o CLAUDE.md: é ele que faz o Claude parar de começar do zero toda vez. O resto você vai somando, um passo por semana.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l40/guia.pdf">https://guias.avoraai.io/l40/guia.pdf</a></td><td>Caminho padrão /l40/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l40</td><td><a href="https://guias.avoraai.io/l40/obrigado">https://guias.avoraai.io/l40/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Skills Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Tarefas agendadas (/schedule) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/routines">https://code.claude.com/docs/en/routines</a></td></tr><tr><td>Instalar plugins Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/plugins/install">https://code.claude.com/docs/en/plugins/install</a></td></tr><tr><td>Plugins de trabalho da Anthropic GitHub</td><td><a href="https://github.com/anthropics/knowledge-work-plugins">https://github.com/anthropics/knowledge-work-plugins</a></td></tr><tr><td>Conectar apps (MCP) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/mcp-quickstart">https://code.claude.com/docs/en/mcp-quickstart</a></td></tr><tr><td>CLAUDE.md e memória Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgBbq5MIJV_/">https://www.instagram.com/p/DgBbq5MIJV_/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgBbq5MIJV_//">instagram.com/p/DgBbq5MIJV_/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: claude-fora-do-navegador.</footer></div></body></html>

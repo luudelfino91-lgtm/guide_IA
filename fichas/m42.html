@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m42 · Crie sua primeira skill no Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Crie sua primeira skill no Claude</h1><p class="lead">Guia m42 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Crie sua primeira skill no Claude</p>
+<p>Skill é uma pasta com instruções (e, se precisar, exemplos, arquivos e scripts) que ensina o Claude a fazer uma tarefa do seu jeito. Você escreve uma vez e o Claude abre a skill sozinho quando a tarefa aparece, sem você colar as mesmas instruções toda vez.</p>
+<p>No Claude, as skills existem nos planos Free, Pro, Max, Ultra, Team e Enterprise, e também no Claude Code e na API (em beta). No ChatGPT, hoje elas ficam nos planos Business, Enterprise, Healthcare e Edu. Este guia é sobre o Claude; o resumo do ChatGPT está no fim.</p>
+<p>Skill simples não precisa de código: é um texto bem escrito. Comece pequeno e melhore com o uso.</p>
+<p>Passo a passo</p>
+<h2>01 · 1. Ligue as skills</h2>
+<p>Elas dependem da execução de código</p>
+<p>Free, Pro, Max e Ultra: vá em Configurações → Capacidades e ligue Criar e editar arquivos (Code execution and file creation). Sem isso, as skills ficam apagadas.</p>
+<p>Team e Enterprise: quem é dono da organização confere em Organization settings → Plugins &amp; skills, aba Policy, se execução de código e Skills estão ligadas.</p>
+<h2>02 · 2. Teste as skills prontas</h2>
+<p>Pra ver como funciona antes de criar a sua</p>
+<p>Abra Personalizar → Skills (Customize → Skills). A Anthropic já deixa skills prontas pra Excel, Word, PowerPoint e PDF, e o Claude usa sozinho quando faz sentido. Peça, por exemplo: crie uma apresentação de 5 slides sobre o resultado do mês.</p>
+<p>No + e depois em Browse skills você vê o diretório, com skills de parceiros como Notion, Figma e Atlassian.</p>
+<h2>03 · 3. Escolha uma tarefa que você repete</h2>
+<p>Uma skill, um processo</p>
+<p>As melhores skills resolvem uma tarefa específica e repetida, com instruções claras e exemplos. Bons começos: o modelo do seu relatório semanal, o jeito de responder cliente, a revisão de um texto com a voz da marca, a ata de reunião no formato da empresa.</p>
+<p>Evite a skill que faz tudo. Várias skills pequenas funcionam melhor juntas do que uma gigante.</p>
+<h2>04 · 4. Escreva o skill.md</h2>
+<p>O arquivo principal da skill</p>
+<p>Toda skill é uma pasta com, no mínimo, um arquivo skill.md. Ele começa com um cabeçalho com name (até 64 caracteres) e description (até 200 caracteres). A descrição é o que o Claude lê pra decidir quando usar a skill, então diga com todas as letras quando ela vale.</p>
+<div class="lbl2">Modelo de skill.md pra copiar</div>
+<div class="code">---
+name: [Nome da skill, ex.: Relatório semanal]
+description: [O que ela faz e quando usar. Ex.: Monta o relatório semanal de vendas no formato da empresa. Use quando eu pedir o relatório da semana.]
+---</div>
+<p># [Nome da skill]</p>
+<p>## Quando usar
+[Situações em que o Claude deve abrir esta skill.]</p>
+<p>## Passo a passo
+1. [Primeiro passo]
+2. [Segundo passo]
+3. [Terceiro passo]</p>
+<p>## Regras
+- [Tom de voz, tamanho, o que nunca fazer]
+- [Formato da resposta: tópicos, tabela, documento]</p>
+<p>## Exemplo de resultado bom
+[Cole aqui um exemplo real de como você quer que fique.]</p>
+<p>Tem material demais pra um arquivo só? Coloque em outro arquivo dentro da pasta (por exemplo, REFERENCIA.md) e cite ele no skill.md: o Claude só abre quando precisa.</p>
+<h2>05 · 5. Ou peça pro Claude montar com você</h2>
+<p>Mais rápido pra primeira vez</p>
+<p>Com Criar e editar arquivos ligado, o Claude escreve os arquivos e entrega a pasta zipada pra você baixar. Mande o prompt abaixo e responda as perguntas dele.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Quero criar uma skill do Claude para esta tarefa: [DESCREVA A TAREFA QUE VOCÊ REPETE].</div>
+<p>Antes de escrever, me faça até 5 perguntas sobre como eu faço essa tarefa hoje, o formato que eu quero no resultado e o que nunca pode acontecer.</p>
+<p>Depois, crie a pasta da skill com um arquivo skill.md que comece com name (até 64 caracteres) e description (até 200 caracteres, dizendo o que a skill faz e quando usar), seguido do passo a passo, das regras e de um exemplo de resultado bom. Escreva tudo em português. Por fim, compacte a pasta num arquivo ZIP com a pasta na raiz, para eu enviar em Personalizar &gt; Skills.</p>
+<h2>06 · 6. Empacote e envie</h2>
+<p>ZIP com a pasta na raiz</p>
+<p>O nome da pasta tem que ser igual ao nome da skill. Compacte a pasta (não os arquivos soltos): dentro do ZIP fica minha-skill/skill.md.</p>
+<p>No Claude: Personalizar → Skills, clique em +, depois em + Create skill e em Upload a skill. Escolha o ZIP. A skill aparece na lista e você liga ou desliga quando quiser.</p>
+<h2>07 · 7. Teste e ajuste</h2>
+<p>É na descrição que quase tudo se resolve</p>
+<p>Mande 3 ou 4 pedidos diferentes que deveriam ativar a skill e veja, no raciocínio do Claude, se ele carregou. Se não usar quando devia, deixe a description mais específica. Se usar quando não devia, diga nela quando não usar.</p>
+<p>Pra mudar o texto, abra os arquivos da skill ao lado da conversa, selecione o trecho e clique em Edit with Claude.</p>
+<h2>08 · 8. Leve pro Claude Code</h2>
+<p>A mesma skill no terminal</p>
+<p>As skills ligadas na sua conta também aparecem no Claude Code quando você entra com a mesma conta (versão 2.1.273 ou mais nova). Digite /skills pra ver a lista.</p>
+<p>Também dá pra criar direto no computador: a pasta vai em ~/.claude/skills/nome-da-skill/ com um arquivo SKILL.md. No Claude Code, você chama a skill digitando /nome-da-skill, ou deixa ele usar sozinho quando fizer sentido.</p>
+<div class="lbl2">Comando pra criar a pasta (Mac ou Linux)</div>
+<div class="code">mkdir -p ~/.claude/skills/relatorio-semanal
+Bônus: Claude x ChatGPT e cuidados
+Onde fica cada uma</div>
+<p>No Claude: Personalizar → Skills, nos planos Free, Pro, Max, Ultra, Team e Enterprise. No ChatGPT: barra lateral → Plugins → aba Skills, nos planos Business, Enterprise, Healthcare e Edu.</p>
+<p>Quando usar cada uma</p>
+<p>Claude se você quer skill em qualquer plano, até no grátis, e usa o Claude Code. ChatGPT se a equipe já vive no ChatGPT Business ou Enterprise e quer o admin no controle. As duas se a equipe usa as duas ferramentas.</p>
+<p>Um formato que viaja</p>
+<p>As skills do Claude seguem o padrão aberto Agent Skills (agentskills.io), feito pra funcionar em outras ferramentas que adotam o padrão.</p>
+<p>Skill de terceiros: leia antes de ligar</p>
+<p>Skill pode rodar código. Antes de ativar uma que você baixou ou recebeu, leia os arquivos, principalmente scripts e qualquer instrução que mande acessar sites de fora.</p>
+<p>Nada de senha na skill</p>
+<p>Não escreva chaves, senhas nem dados de cliente no skill.md. Pra ligar o Claude a outros serviços, use os conectores.</p>
+<p>Gravar a tela vira skill (só no Mac)</p>
+<p>Nos planos Pro, Max, Ultra e Team, o Cowork do app do Claude pra Mac grava você fazendo a tarefa (até uns 10 minutos) e propõe a skill. Não grava no chat, no Windows nem nos planos Free e Enterprise.</p>
+<p>Links
+O que são skills
+Central de ajuda do Claude
+Como criar skills personalizadas
+Central de ajuda do Claude
+Usar skills no Claude
+Central de ajuda do Claude
+Skills no Claude Code
+Documentação do Claude Code
+Skills de exemplo da Anthropic
+GitHub
+Padrão aberto Agent Skills
+agentskills.io
+Skills no ChatGPT
+Central de ajuda da OpenAI
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Sua primeira skill tem que ser chata: aquela tarefa que você explica pro Claude toda semana do mesmo jeito. Escreva o passo a passo como se fosse pra um estagiário novo, cole um exemplo real de resultado bom e teste. Em uma semana você vai querer uma skill pra cada processo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m42/guia.pdf">https://guias.avoraai.io/m42/guia.pdf</a></td><td>Caminho padrão /m42/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m42</td><td><a href="https://guias.avoraai.io/m42/obrigado">https://guias.avoraai.io/m42/obrigado</a></td></tr><tr><td>O que são skills Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512176-what-are-skills">https://support.claude.com/en/articles/12512176-what-are-skills</a></td></tr><tr><td>Como criar skills personalizadas Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">https://support.claude.com/en/articles/12512198-how-to-create-custom-skills</a></td></tr><tr><td>Usar skills no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">https://support.claude.com/en/articles/12512180-use-skills-in-claude</a></td></tr><tr><td>Skills no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Skills de exemplo da Anthropic GitHub</td><td><a href="https://github.com/anthropics/skills">https://github.com/anthropics/skills</a></td></tr><tr><td>Padrão aberto Agent Skills agentskills.io</td><td><a href="https://agentskills.io">https://agentskills.io</a></td></tr><tr><td>Skills no ChatGPT Central de ajuda da OpenAI</td><td><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">https://help.openai.com/en/articles/20001066-skills-in-chatgpt</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgJVmBaFVnH/">https://www.instagram.com/p/DgJVmBaFVnH/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgJVmBaFVnH//">instagram.com/p/DgJVmBaFVnH/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: skills-claude-vs-chatgpt.</footer></div></body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l74 · A aula de 28 minutos do criador do Claude Code, resumida — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>A aula de 28 minutos do criador do Claude Code, resumida</h1><p class="lead">Guia l74 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>A aula de 28 minutos do criador do Claude Code, resumida</p>
+<p>A aula se chama Mastering Claude Code in 30 minutes e está no canal oficial da Anthropic no YouTube. Quem fala é o Boris Cherny, o engenheiro que criou o Claude Code. Tem 28 minutos, é em inglês (dá pra ligar a legenda traduzida no YouTube) e foi gravada ao vivo no evento Code with Claude, em maio de 2025.</p>
+<p>O jeito de trabalhar que ele ensina continua valendo. Alguns atalhos mudaram desde a gravação: nos passos abaixo eles já estão como funcionam hoje, conferidos na documentação oficial do Claude Code (code.claude.com/docs).</p>
+<p>O Claude Code é o Claude trabalhando direto nos arquivos do seu computador: ele lê o projeto, cria e edita arquivos e roda comandos, sempre pedindo licença antes do que muda alguma coisa.</p>
+<p>As dicas da aula, uma por uma</p>
+<h2>01 · Instale e deixe do seu jeito</h2>
+<p>Do minuto 2 ao 4</p>
+<p>Ele começa pelo básico: instalar e ajustar o terminal. Na aula aparece a instalação pelo npm. Hoje o jeito recomendado é o instalador oficial, que se atualiza sozinho (no Mac, no Linux e no WSL):</p>
+<div class="lbl2">Instalar o Claude Code</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<p>Depois, dentro do Claude Code: /terminal-setup deixa o Shift+Enter pular linha (nos terminais que ainda não fazem isso sozinhos), /theme troca as cores (claro, escuro e versões pra daltônicos) e /permissions libera de vez as ações que você aprova toda hora, pra ele parar de perguntar.</p>
+<p>Ele também conta que fala os pedidos em vez de digitar. Na aula ele usa o ditado do Mac. Hoje o Claude Code tem ditado próprio: digite /voice e segure a barra de espaço pra falar (precisa estar logado com a conta do Claude).</p>
+<h2>02 · Comece perguntando, não pedindo código</h2>
+<p>Do minuto 4 ao 8</p>
+<p>A dica número um dele: antes de mandar o Claude mexer em qualquer coisa, faça perguntas sobre o projeto. É assim que os novatos da Anthropic aprendem a base de código no primeiro dia, e ele diz que isso derrubou o tempo de adaptação de duas ou três semanas pra poucos dias.</p>
+<p>Perguntando, você aprende a pedir e descobre o que o Claude acerta de primeira e onde ele precisa de mais ajuda. Ele também lembra que o Claude Code não manda o seu código pra nenhum banco de dados: tudo fica no seu computador e não precisa preparar nada antes.</p>
+<div class="lbl2">Perguntas pra começar (exemplos da aula)</div>
+<div class="code">Como esta parte do código é usada? Me mostre exemplos de onde ela aparece.</div>
+<p>Olhe o histórico do git e me explique por que esta função tem tantos parâmetros e quem os adicionou.</p>
+<p>O que eu entreguei nesta semana? Faça um resumo pra eu levar na reunião.</p>
+<h2>03 · Peça um plano antes do código</h2>
+<p>Do minuto 8 ao 10</p>
+<p>Quando o pedido é grande, às vezes o Claude acerta de primeira, mas às vezes entrega algo bem diferente do que você queria. O jeito mais fácil de evitar isso, segundo ele, é pedir que pense antes: levantar ideias, montar um plano e esperar a sua aprovação.</p>
+<p>Não precisa de recurso especial, basta pedir. Hoje também dá pra usar o modo plano: aperte Shift+Tab até aparecer plan embaixo da caixa de texto, e o Claude só planeja, sem mexer em nada, até você aprovar.</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="code">Antes de escrever qualquer código, investigue o que precisa mudar, me mostre um plano e espere a minha aprovação.</div>
+<p>Outro pedido que ele usa todo dia: commit, push, pr. O Claude salva a mudança no git, manda pro GitHub e abre o pedido de revisão, seguindo o padrão que já existe no projeto.</p>
+<h2>04 · Dê um jeito do Claude conferir o próprio trabalho</h2>
+<p>Do minuto 10 ao 12</p>
+<p>Para ele, é aqui que o Claude Code brilha. Primeiro, conte ao Claude quais ferramentas a sua equipe já usa (programas de linha de comando e servidores MCP, que ligam o Claude a outros sistemas) e ele passa a usar sozinho.</p>
+<p>Depois, dê a ele uma forma de ver o resultado: testes automáticos, um print da tela do app ou do site. Com um modelo de tela, ele diz que a primeira versão sai boa, mas que depois de duas ou três voltas conferindo sozinho fica quase perfeita.</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="code">Faça a mudança, rode os testes e confira o resultado. Se algo falhar, leia o erro, corrija e rode de novo até passar. Só me chame quando estiver tudo funcionando.
+05
+Dê contexto com o CLAUDE.md</div>
+<p>Do minuto 12 ao 18</p>
+<p>Quanto mais contexto, melhores as decisões. O jeito mais simples é o arquivo CLAUDE.md na pasta do projeto: o Claude lê esse arquivo no começo de toda conversa. Coloque nele os comandos que você usa sempre, as decisões importantes, os arquivos principais e o estilo da equipe.</p>
+<p>A regra dele: mantenha curto. Arquivo longo gasta espaço da conversa e ajuda pouco (a documentação de hoje sugere menos de 200 linhas). O CLAUDE.md vai junto com o projeto pra equipe toda. O que é só seu vai no CLAUDE.local.md, que fica fora do git. Também dá pra ter um CLAUDE.md em subpastas, que o Claude lê quando trabalha nelas.</p>
+<p>Pra criar e editar: /init monta um CLAUDE.md inicial olhando o projeto, e /memory mostra e abre todos os arquivos de memória que estão valendo. Na aula aparece o atalho de começar a mensagem com # pra salvar algo na memória: ele não existe mais. Hoje é só pedir lembre que… ou editar pelo /memory.</p>
+<p>Também valem: arrastar um arquivo pra conversa com @, criar comandos próprios da equipe (hoje eles viraram as skills, em .claude/skills/) e guardar os servidores MCP do projeto num .mcp.json, pra quem abrir o projeto já receber o convite pra instalar.</p>
+<div class="lbl2">Exemplo de CLAUDE.md curto</div>
+<div class="code"># Comandos
+- npm run dev: sobe o site local
+- npm test: roda os testes</div>
+<p># Regras do projeto
+- Textos do site em português
+- Antes de terminar, rode os testes</p>
+<p># Arquivos principais
+- src/app: páginas
+- src/lib: funções compartilhadas</p>
+<h2>06 · Os atalhos de teclado</h2>
+<p>Do minuto 18 ao 20</p>
+<p>A parte que mais mudou desde a gravação. Aqui está como funciona hoje:</p>
+<p>Shift+Tab alterna os modos: Manual (pede licença), aceitar edições sozinho e modo plano. Esc para o Claude na hora, sem estragar nada: você corrige o rumo e ele continua. Esc duas vezes, com a caixa de texto vazia, abre o /rewind, que volta a conversa e os arquivos pra um ponto anterior.</p>
+<p>! no começo roda um comando direto no terminal, e o Claude vê o resultado. @ menciona um arquivo ou pasta. Ctrl+O abre a transcrição com tudo o que o Claude fez (na aula era o Ctrl+R, que hoje busca no seu histórico de mensagens).</p>
+<div class="lbl2">Voltar a uma conversa</div>
+<div class="code"># abre a última conversa desta pasta
+claude --continue</div>
+<p># mostra a lista pra você escolher
+claude --resume</p>
+<h2>07 · Use o Claude dentro de automações</h2>
+<p>Do minuto 20 ao 22</p>
+<p>Com claude -p, o Claude Code responde sem abrir a conversa: você manda o pedido e recebe o resultado, até em JSON. A Anthropic usa isso em automações, na revisão de código e quando algo quebra em produção. Dá pra mandar a saída de outro comando pra ele, como um log gigante, e pedir que ache o que importa.</p>
+<div class="lbl2">Exemplo</div>
+<div class="code">cat erros.log | claude -p &quot;Resuma os erros mais importantes deste log&quot; --output-format json
+08
+Rode várias sessões ao mesmo tempo</div>
+<p>Do minuto 22 ao 23</p>
+<p>Ele se diz um usuário normal: um Claude por vez. Mas conta que quem mais usa na Anthropic deixa vários Claudes trabalhando em paralelo, cada um numa cópia separada do projeto, pra um não atrapalhar o outro.</p>
+<p>Na aula ele diz que estavam trabalhando pra facilitar isso. Hoje já tem atalho: claude -w abre uma sessão numa cópia isolada do projeto (um worktree do git). O app do Claude no computador também roda várias sessões lado a lado.</p>
+<div class="lbl2">Duas sessões, cada uma na sua cópia</div>
+<div class="code">claude -w tela-de-login
+claude -w relatorio-mensal
+Bônus: as perguntas do público (minuto 24 em diante)
+O Claude Code entende imagem</div>
+<p>Arraste uma imagem pra conversa, cole ou passe o caminho do arquivo. Ele usa isso com um modelo de tela: manda construir e deixa o Claude conferir com prints até ficar igual.</p>
+<p>Por que no terminal</p>
+<p>Na Anthropic cada um usa um editor diferente, e o terminal funciona com todos. Ele também diz que os modelos melhoram tão rápido que não valia investir numa interface pesada.</p>
+<p>A parte mais difícil de construir</p>
+<p>Deixar os comandos do terminal seguros sem pedir licença pra cada um. A solução foi um sistema de permissões em níveis, com listas do que liberar e do que bloquear.</p>
+<p>Quem usa na Anthropic</p>
+<p>Ele conta que cerca de 80% do pessoal técnico da Anthropic usava o Claude Code todo dia na época, incluindo pesquisadores.</p>
+<p>Links
+Mastering Claude Code in 30 minutes (a aula)
+Canal oficial da Anthropic no YouTube
+Boas práticas do Claude Code
+Documentação oficial
+Atalhos de teclado
+Documentação oficial
+CLAUDE.md e memória
+Documentação oficial
+Instalar o Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Faça como ele ensina e comece perguntando. Abra o Claude Code numa pasta sua e peça me explique o que tem aqui e como está organizado. Depois rode o /init pra criar o CLAUDE.md e corte tudo que não for essencial. Dez linhas boas valem mais que duzentas.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l74/guia.pdf">https://guias.avoraai.io/l74/guia.pdf</a></td><td>Caminho padrão /l74/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l74</td><td><a href="https://guias.avoraai.io/l74/obrigado">https://guias.avoraai.io/l74/obrigado</a></td></tr><tr><td>Mastering Claude Code in 30 minutes (a aula) Canal oficial da Anthropic no YouTube</td><td><a href="https://www.youtube.com/watch?v=6eBSHbLKuN0">https://www.youtube.com/watch?v=6eBSHbLKuN0</a></td></tr><tr><td>Boas práticas do Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/best-practices">https://code.claude.com/docs/en/best-practices</a></td></tr><tr><td>Atalhos de teclado Documentação oficial</td><td><a href="https://code.claude.com/docs/en/interactive-mode">https://code.claude.com/docs/en/interactive-mode</a></td></tr><tr><td>CLAUDE.md e memória Documentação oficial</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgE5snroKd-/">https://www.instagram.com/p/DgE5snroKd-/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgE5snroKd-//">instagram.com/p/DgE5snroKd-/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: video-criador-claude-code.</footer></div></body></html>

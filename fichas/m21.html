@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m21 · O agente do Claude que corrige bug sozinho — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O agente do Claude que corrige bug sozinho</h1><p class="lead">Guia m21 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O agente do Claude que corrige bug sozinho</p>
+<p>A ideia é simples: alguém relata um problema no projeto, marca @claude, e o Claude lê o código, escreve a correção e abre um pedido de mudança (o famoso pull request) pra você aprovar. Nada entra no ar sem o seu ok.</p>
+<p>Isso é o Claude Code no GitHub, um agente oficial da Anthropic com código aberto (licença MIT). Ele roda num computador do próprio GitHub, então funciona com o seu notebook desligado.</p>
+<p>Sobre o &quot;grátis&quot;: o código do agente é grátis, mas o trabalho do Claude é pago. Você usa o seu plano do Claude (Pro, Max, Ultra, Team ou Enterprise) ou paga por uso na API. O computador do GitHub é grátis em projeto público; em projeto privado, ele gasta a cota mensal que vem no seu plano do GitHub.</p>
+<p>Passo a passo</p>
+<h2>01 · 1. O que você precisa ter</h2>
+<p>Antes de começar</p>
+<p>Um projeto no GitHub em que você seja administrador (o &quot;repositório&quot;, a pasta do projeto na nuvem do GitHub).</p>
+<p>O Claude Code instalado no computador e um plano pago do Claude (ou uma chave da API, criada em platform.claude.com).</p>
+<p>O GitHub CLI, o programinha que conecta o terminal à sua conta do GitHub. Instale em cli.github.com e entre na conta com o comando abaixo.</p>
+<div class="lbl2">No terminal</div>
+<div class="code">gh auth login
+02
+2. Instale com um comando</div>
+<p>O /install-github-app faz quase tudo</p>
+<p>Abra o terminal dentro da pasta do projeto, digite claude pra abrir o Claude Code e, lá dentro, rode o comando abaixo.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/install-github-app</div>
+<p>Ele abre a página do app do Claude no GitHub: instale e dê acesso ao seu projeto. Volte pro terminal e aperte Enter.</p>
+<p>Escolha Set up GitHub Actions workflows. Na lista, deixe marcado o agente que responde a @claude (o de revisão automática é opcional).</p>
+<h2>03 · 3. Escolha como pagar o Claude</h2>
+<p>Plano ou API</p>
+<p>O instalador pergunta qual credencial usar. Com plano (Pro, Max, Ultra, Team ou Enterprise), ele cria um código de acesso de longa duração e o trabalho do agente sai do seu plano. Com chave da API, você paga por uso.</p>
+<p>A chave fica guardada como segredo do GitHub, escondida. Nunca cole chave dentro do código do projeto.</p>
+<p>Se preferir gerar o código do plano à mão, é este comando no terminal:</p>
+<div class="lbl2">No terminal (opcional)</div>
+<div class="code">claude setup-token
+04
+4. Aprove o pedido que liga o agente</div>
+<p>O último clique</p>
+<p>Confirme com Yes, make these changes. O Claude Code prepara um pedido de mudança com o arquivo do agente e abre o GitHub com ele pronto.</p>
+<p>Crie e junte (merge) esse pedido. A partir daí, o agente está ligado no projeto.</p>
+<h2>05 · 5. Relate o bug e marque @claude</h2>
+<p>É aqui que a mágica acontece</p>
+<p>Abra um relato (issue) no GitHub ou comente num já aberto, descreva o problema do jeito que você explicaria pra uma pessoa e marque @claude. Quanto mais claro o pedido, menos voltas ele dá (e menos gasta).</p>
+<p>Só quem tem permissão de escrita no projeto consegue acionar o agente. O Claude responde no próprio relato e vai atualizando o andamento.</p>
+<div class="lbl2">Exemplo pra copiar</div>
+<div class="code">@claude o botão de pagar não funciona no celular: no iPhone, quando clico, nada acontece (no computador funciona). Descubra a causa, corrija e abra um pedido de mudança explicando em linguagem simples o que você mudou.</div>
+<p>Outros pedidos que funcionam: @claude corrija o erro que aparece no painel do usuário, @claude implemente o que está descrito neste relato e @claude explique como esta parte do código funciona.</p>
+<h2>06 · 6. Escreva as regras no CLAUDE.md</h2>
+<p>O manual do projeto pro agente</p>
+<p>Crie um arquivo chamado CLAUDE.md na pasta principal do projeto. O Claude lê esse arquivo toda vez que roda e segue as regras dele. Deixe curto: ele é lido em toda execução.</p>
+<div class="lbl2">Modelo de CLAUDE.md</div>
+<div class="code"># Regras do projeto</div>
+<p>- Explique cada mudança em português simples no pedido de mudança.
+- Faça a menor mudança que resolve o problema. Não reescreva o que já funciona.
+- Rode os testes antes de abrir o pedido e diga o resultado.
+- Nunca coloque senha, chave ou dado de cliente no código.
+- Se o relato estiver confuso, pergunte antes de mudar.</p>
+<h2>07 · 7. Peça direto do Slack (opcional)</h2>
+<p>Relata no chat, recebe a correção</p>
+<p>Com o app do Claude instalado no Slack e a conta do Claude conectada, marque @Claude no canal do bug. Ele abre uma sessão do Claude Code na nuvem, avisa o andamento na conversa e, no fim, o botão Create PR abre o pedido de mudança.</p>
+<p>Requisitos: plano Pro, Max ou Ultra, GitHub conectado em claude.ai/code e o Claude convidado pro canal com /invite @Claude. Funciona em canais, não em mensagem direta. Pra equipes nos planos Team e Enterprise, o caminho novo é o Claude Tag.</p>
+<h2>08 · 8. Deixe uma tarefa agendada (opcional)</h2>
+<p>Roda sozinho no horário marcado</p>
+<p>As tarefas agendadas (antes chamadas de routines) rodam na nuvem da Anthropic: num horário, quando chega um evento do GitHub (como um relato novo) ou por chamada de API. Crie em claude.ai/code/routines ou, no Claude Code, com /schedule. Estão em fase de prévia e funcionam nos planos Pro, Max, Ultra, Team e Enterprise.</p>
+<div class="lbl2">Tarefa pronta pra copiar</div>
+<div class="code">Leia os relatos de bug abertos hoje neste projeto. Para cada um, descubra a causa, faça a menor correção possível, rode os testes e abra um pedido de mudança explicando em português simples o que mudou. Se não tiver certeza da causa, só comente no relato o que encontrou.
+09
+9. Ligue o auto-fix no pedido de mudança</div>
+<p>Conserta o que o teste reprovou</p>
+<p>Com o auto-fix, o Claude acompanha um pedido de mudança: quando uma verificação automática falha ou alguém comenta, ele investiga e manda o ajuste quando a correção está clara. Se o pedido for ambíguo, ele pergunta antes.</p>
+<p>Precisa do app do Claude instalado no projeto. No terminal, na branch do pedido, rode:</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/autofix-pr
+Bônus: custo e segurança
+O que é grátis</div>
+<p>O código do agente (licença MIT) e o computador do GitHub em projeto público. Em projeto privado, o GitHub desconta da cota mensal do seu plano.</p>
+<p>O que é pago</p>
+<p>O trabalho do Claude: sai do seu plano (a partir do Pro) ou é cobrado por uso na API. Pedido claro e CLAUDE.md curto gastam menos.</p>
+<p>Ponha um limite</p>
+<p>No arquivo do agente, --max-turns no claude_args limita quantas voltas ele dá por pedido. Um tempo máximo no trabalho evita execução sem fim.</p>
+<p>Revise antes de juntar</p>
+<p>O agente abre o pedido, mas quem decide é você. Leia o resumo, veja se os testes passaram e só então aprove.</p>
+<p>Chave sempre escondida</p>
+<p>A chave da API ou o código do plano ficam só nos segredos do GitHub. Nunca no código do projeto.</p>
+<p>Links
+Claude Code no GitHub (passo a passo oficial)
+Documentação do Claude Code
+Código do agente (claude-code-action)
+GitHub da Anthropic
+App do Claude no GitHub
+GitHub
+GitHub CLI
+Site oficial
+Claude Code no Slack
+Documentação do Claude Code
+Tarefas agendadas
+Documentação do Claude Code
+Auto-fix de pedidos de mudança
+Documentação do Claude Code
+Subagentes
+Documentação do Claude Code
+Planos e preços do Claude
+Site oficial
+Cobrança do GitHub Actions
+Documentação do GitHub
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece com um bug pequeno e bem descrito: o que acontece, onde e o que deveria acontecer. Veja como o Claude resolve, ajuste o seu CLAUDE.md e só depois passe tarefas maiores. O agente é rápido, mas a aprovação continua sendo sua.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m21/guia.pdf">https://guias.avoraai.io/m21/guia.pdf</a></td><td>Caminho padrão /m21/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m21</td><td><a href="https://guias.avoraai.io/m21/obrigado">https://guias.avoraai.io/m21/obrigado</a></td></tr><tr><td>Claude Code no GitHub (passo a passo oficial) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/github-actions">https://code.claude.com/docs/en/github-actions</a></td></tr><tr><td>Código do agente (claude-code-action) GitHub da Anthropic</td><td><a href="https://github.com/anthropics/claude-code-action">https://github.com/anthropics/claude-code-action</a></td></tr><tr><td>App do Claude no GitHub GitHub</td><td><a href="https://github.com/apps/claude">https://github.com/apps/claude</a></td></tr><tr><td>GitHub CLI Site oficial</td><td><a href="https://cli.github.com">https://cli.github.com</a></td></tr><tr><td>Claude Code no Slack Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/slack">https://code.claude.com/docs/en/slack</a></td></tr><tr><td>Tarefas agendadas Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/routines">https://code.claude.com/docs/en/routines</a></td></tr><tr><td>Auto-fix de pedidos de mudança Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/claude-code-on-the-web#auto-fix-pull-requests">https://code.claude.com/docs/en/claude-code-on-the-web#auto-fix-pull-requests</a></td></tr><tr><td>Subagentes Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Planos e preços do Claude Site oficial</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Cobrança do GitHub Actions Documentação do GitHub</td><td><a href="https://docs.github.com/en/billing/concepts/product-billing/github-actions">https://docs.github.com/en/billing/concepts/product-billing/github-actions</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgH8XQ1nCnW/">https://www.instagram.com/p/DgH8XQ1nCnW/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgH8XQ1nCnW//">instagram.com/p/DgH8XQ1nCnW/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: agente-corrige-bug-sozinho.</footer></div></body></html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k91 · Coloque o Claude no WhatsApp do seu negócio — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Coloque o Claude no WhatsApp do seu negócio</h1><p class="lead">Guia k91 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Coloque o Claude no WhatsApp do seu negócio</p>
+<p>A ideia é simples: o seu negócio ganha um número de WhatsApp atendido por um agente de IA. O cliente manda mensagem, o Claude lê, entende e responde, a qualquer hora. Ele pode tirar dúvidas, marcar horário, anotar pedido e chamar você quando precisar de gente.</p>
+<p>Três peças fazem isso funcionar. O WhatsApp é onde o cliente conversa. A Kapso é a ponte oficial com o WhatsApp (ela usa a API oficial da Meta): dá o número, recebe e envia as mensagens. O Claude é o cérebro que escreve as respostas, e o Claude Code é quem monta tudo pra você.</p>
+<p>Você não precisa ser programador. Precisa de paciência pra seguir os passos, de um computador e de saber explicar bem o seu negócio. O código, quem escreve é o Claude Code.</p>
+<p>O que é cada termo: webhook é um aviso automático que a Kapso manda pro seu agente toda vez que chega mensagem. Servidor é um computador ligado 24 horas onde o agente fica rodando. Chave de API é uma senha que deixa um programa usar a sua conta.</p>
+<p>O passo a passo</p>
+<h2>01 · Antes · Separe o que você vai precisar</h2>
+<p>Três contas e um programa</p>
+<p>Claude Code instalado no seu computador (precisa de um plano pago do Claude ou de uma conta na plataforma de desenvolvedores da Anthropic). O passo a passo de instalação está em code.claude.com/docs.</p>
+<p>Node.js instalado (nodejs.org, versão LTS). É ele que roda o comando que instala as skills.</p>
+<p>Uma conta da Kapso (kapso.com, grátis) e uma conta do Facebook com acesso ao seu negócio, porque a Meta pede isso pra ligar o número.</p>
+<p>Uma chave da API do Claude (platform.claude.com). É ela que o agente usa pra pensar em cada resposta, e o uso é cobrado à parte, conforme o volume.</p>
+<h2>02 · Passo 1 · Pegue um número</h2>
+<p>Na Kapso, em poucos minutos</p>
+<p>Crie a conta em kapso.com e um projeto. Depois vá em Connected numbers → Connect new number e escolha uma das três opções:</p>
+<p>Instant setup (número da Kapso): um número dos EUA, já verificado. O plano grátis dá um, uma vez por conta. É o jeito mais rápido de testar. Atenção: se o número não tiver mensagens de verdade em 30 dias, a Kapso devolve ele.</p>
+<p>WhatsApp Business App: você conecta o número que já usa no app WhatsApp Business e continua usando o app no celular. É a melhor opção pra quem já atende pelo WhatsApp no Brasil.</p>
+<p>Seu próprio chip: qualquer número, de qualquer país, com uma verificação só. Use um chip separado só pra isso.</p>
+<p>Nas três, a Kapso abre uma janela da Meta. Faça login no Facebook, escolha (ou crie) a conta do negócio e confirme. A Meta ainda pode pedir verificação da empresa e revisar o nome que aparece pro cliente.</p>
+<p>No fim, crie a chave da Kapso em Integrations → API keys e guarde num lugar seguro.</p>
+<h2>03 · Passo 2 · Ensine o Claude Code a usar a Kapso</h2>
+<p>As skills da Kapso, num comando só</p>
+<p>Skills são pacotes de instruções que ensinam o Claude Code a fazer uma coisa específica. A Kapso tem quatro: integrate-whatsapp (conectar, receber e enviar), automate-whatsapp (fluxos e agentes), observe-whatsapp (ler os registros e achar erros) e integrate-whatsapp-calling (chamadas de voz).</p>
+<p>Crie uma pasta pro projeto, abra o terminal dentro dela e rode os comandos abaixo. Troque sua-chave pela chave da Kapso do passo 1.</p>
+<div class="lbl2">Terminal — instalar as skills e configurar a chave</div>
+<div class="code"># instala as 4 skills da Kapso (ensina o Claude Code a mexer no WhatsApp)
+npx skills add gokapso/agent-skills</div>
+<p># a chave da sua conta Kapso e o endereço da API
+export KAPSO_API_KEY=&quot;sua-chave&quot;
+export KAPSO_API_BASE_URL=&quot;https://api.kapso.ai&quot;</p>
+<p># abre o Claude Code nesta pasta
+claude</p>
+<h2>04 · Passo 2b (opcional) · Conecte a Kapso por MCP</h2>
+<p>Pro Claude Code mexer no seu WhatsApp direto</p>
+<p>MCP é o jeito oficial de ligar o Claude a outros programas. Com o MCP da Kapso, o Claude Code consegue ler as conversas, mandar mensagens, criar modelos de mensagem e configurar avisos, tudo pedindo em português.</p>
+<p>Rode o comando abaixo e, dentro do Claude Code, digite /mcp pra fazer login na Kapso pelo navegador. Na tela de permissões, comece com Read only (só leitura) e libere o envio de mensagens só quando estiver tudo testado.</p>
+<div class="lbl2">Terminal — conectar o MCP da Kapso</div>
+<div class="code">claude mcp add --transport http kapso https://api.kapso.ai/mcp
+05
+Passo 3 · Peça o agente pro Claude Code</div>
+<p>O prompt pronto pra copiar</p>
+<p>Dentro do Claude Code, cole o prompt abaixo. Troque tudo o que está entre [colchetes] pelos dados reais do seu negócio. Quanto mais detalhe você der (horários, preços, regras), melhor o agente responde.</p>
+<p>O Claude Code vai fazer perguntas, criar os arquivos, instalar o pacote da Kapso e montar o webhook. Leia o que ele propõe antes de aprovar cada passo.</p>
+<div class="lbl2">Prompt — o agente do seu WhatsApp</div>
+<div class="code">Quero criar um agente de atendimento no WhatsApp do meu negócio usando a Kapso e o Claude. Use as skills da Kapso que estão instaladas.</div>
+<p>Sobre o negócio:
+- Nome: [nome do negócio]
+- O que fazemos: [o que você vende ou atende]
+- Horário de funcionamento: [dias e horários]
+- Preços e serviços: [lista com valores]
+- Regras importantes: [ex.: cancelamento com 24h de antecedência]</p>
+<p>O que o agente deve fazer:
+1. Responder toda mensagem em português, de um jeito simpático e curto.
+2. Tirar dúvidas usando só as informações acima. Se não souber, dizer que vai chamar uma pessoa, e não inventar.
+3. [Marcar horários / anotar pedidos / mandar lembretes: escolha o que fizer sentido]
+4. Quando o cliente pedir pra falar com uma pessoa, ou ficar irritado, parar de responder e me avisar.</p>
+<p>Como montar:
+- Receba as mensagens por webhook da Kapso e responda com a API do Claude (a chave fica na variável ANTHROPIC_API_KEY).
+- Use o pacote @kapso/whatsapp-cloud-api pra enviar as respostas.
+- Guarde as chaves só em variáveis de ambiente, nunca no código.
+- Comece pelo número de teste e me mostre como testar antes de ligar no número de verdade.
+- Me explique cada passo em linguagem simples, porque eu não sou programador, e me diga onde deixar o agente ligado 24 horas.</p>
+<h2>06 · Passo 4 · Entenda o que o Claude montou</h2>
+<p>Mandar mensagem leva poucas linhas</p>
+<p>Não precisa decorar nada, mas ajuda saber ler. Este é o código que manda uma mensagem pelo pacote da Kapso (é o exemplo da documentação oficial). Ele cria a conexão com a sua chave e envia um texto pro número do cliente.</p>
+<p>Pra receber, a Kapso manda um webhook (o aviso automático) pro seu agente a cada mensagem. O agente pega o texto, pede a resposta ao Claude e devolve com o código abaixo. Quem liga as duas pontas é o Claude Code.</p>
+<p>O &lt;ID_DO_NUMERO&gt; aparece no painel da Kapso ou com o comando kapso whatsapp numbers list. O número do cliente vai com código do país e DDD, sem espaço nem sinal: 5511999999999.</p>
+<div class="lbl2">enviar.ts — mandar uma mensagem pela Kapso</div>
+<div class="code">// instale antes: npm install @kapso/whatsapp-cloud-api
+import { WhatsAppClient } from &quot;@kapso/whatsapp-cloud-api&quot;;</div>
+<p>// a conexão com a Kapso, usando a sua chave
+const client = new WhatsAppClient({
+  baseUrl: &quot;https://api.kapso.ai/meta/whatsapp&quot;,
+  kapsoApiKey: process.env.KAPSO_API_KEY!,
+});</p>
+<p>// manda um texto pro cliente
+await client.messages.sendText({
+  phoneNumberId: &quot;&lt;ID_DO_NUMERO&gt;&quot;,
+  to: &quot;5511999999999&quot;,
+  body: &quot;Oi! Como posso te ajudar?&quot;,
+});</p>
+<h2>07 · Passo 5 · Deixe o agente ligado 24 horas</h2>
+<p>Um lugar pra ele rodar</p>
+<p>Pra responder de madrugada, o agente precisa rodar num servidor, não no seu computador. Peça ao Claude Code: &quot;me ajuda a colocar esse agente no ar num servidor barato e me explica cada passo&quot;.</p>
+<p>Outra opção: a Kapso roda funções na nuvem dela (5 no plano grátis). A skill automate-whatsapp sabe usar isso; pergunte ao Claude Code se dá pra hospedar o seu agente lá.</p>
+<p>Quando algo der errado (&quot;por que essa mensagem não chegou?&quot;), peça ao Claude Code pra investigar: a skill observe-whatsapp lê os registros da Kapso e acha o erro.</p>
+<p>Checklist antes de ligar no número de verdade
+Testou no número de teste</p>
+<p>Mande perguntas fáceis, difíceis e estranhas. Veja se o agente responde certo e se diz &quot;vou chamar uma pessoa&quot; quando não sabe.</p>
+<p>As informações estão certas</p>
+<p>Preço, horário, endereço e regras conferidos. O agente só sabe o que você passou pra ele.</p>
+<p>Ele não inventa</p>
+<p>Pergunte algo que não está nas informações. Ele tem que admitir que não sabe, e não chutar.</p>
+<p>A passagem pra você funciona</p>
+<p>Peça &quot;quero falar com uma pessoa&quot; e confira se o aviso chega pra você e se o agente para de responder.</p>
+<p>As chaves estão guardadas</p>
+<p>Chave da Kapso e do Claude só em variáveis de ambiente. Nunca mande pra ninguém nem cole em print.</p>
+<p>Você sabe quanto vai gastar</p>
+<p>Kapso: o plano Free tem 2.000 mensagens por mês; o Pro custa US$ 25 por mês, com 100.000 mensagens. As taxas da Meta são à parte (a Kapso repassa sem acréscimo), e o uso da API do Claude também. Valores de 20/11/2026: confira em kapso.com/pricing.</p>
+<p>Está dentro das regras do WhatsApp</p>
+<p>O agente atende os clientes do seu negócio. Siga as políticas do WhatsApp Business e não mande mensagem pra quem não pediu.</p>
+<p>Links
+Kapso
+A ponte oficial com o WhatsApp
+Preços da Kapso
+Planos e limites atualizados
+Build with AI
+Documentação da Kapso pra Claude Code (em inglês)
+Conectar o WhatsApp
+As 3 opções de número (em inglês)
+Skills da Kapso
+Repositório oficial no GitHub
+Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pequeno: um agente que só tira dúvidas, com as informações do seu negócio bem escritas. Rode uns dias no número de teste, leia as conversas e ajuste. Agenda, pedidos e lembretes vêm depois. Agente bom é o que sabe a hora de chamar você.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k91/guia.pdf">https://guias.avoraai.io/k91/guia.pdf</a></td><td>Caminho padrão /k91/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k91</td><td><a href="https://guias.avoraai.io/k91/obrigado">https://guias.avoraai.io/k91/obrigado</a></td></tr><tr><td>Kapso A ponte oficial com o WhatsApp</td><td><a href="https://kapso.com">https://kapso.com</a></td></tr><tr><td>Preços da Kapso Planos e limites atualizados</td><td><a href="https://kapso.com/pricing">https://kapso.com/pricing</a></td></tr><tr><td>Build with AI Documentação da Kapso pra Claude Code (em inglês)</td><td><a href="https://docs.kapso.ai/docs/build-with-ai">https://docs.kapso.ai/docs/build-with-ai</a></td></tr><tr><td>Conectar o WhatsApp As 3 opções de número (em inglês)</td><td><a href="https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp">https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp</a></td></tr><tr><td>Skills da Kapso Repositório oficial no GitHub</td><td><a href="https://github.com/gokapso/agent-skills">https://github.com/gokapso/agent-skills</a></td></tr><tr><td>Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs">https://code.claude.com/docs</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df-V5GqkZt6/">https://www.instagram.com/p/Df-V5GqkZt6/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df-V5GqkZt6//">instagram.com/p/Df-V5GqkZt6/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: agente-conversas.</footer></div></body></html>

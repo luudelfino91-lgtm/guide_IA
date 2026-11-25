@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l12 · Os 8 níveis da IA: do chat aos agentes — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 8 níveis da IA: do chat aos agentes</h1><p class="lead">Guia l12 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 8 níveis da IA: do chat aos agentes</p>
+<p>Quase todo mundo começa igual: abre o chat e pede &quot;faz um app pra mim&quot;. Funciona até certo ponto. Depois disso, quem vai mais longe não é quem sabe programar, e sim quem aprende a dar contexto, ferramentas e autonomia pra IA.</p>
+<p>Este mapa tem 8 níveis. Você não precisa chegar no 8 pra criar coisa útil: cada degrau já muda o que dá pra fazer. Ache o seu nível, faça o próximo passo dele e só depois suba de novo.</p>
+<p>Antes de tudo: do nível 3 pra cima, o mapa usa o Claude Code, que precisa de um plano Pro, Max, Ultra, Team, Enterprise ou de uma conta do Console (o plano grátis não inclui). Recursos marcados como prévia ou experimental podem mudar. Tudo foi conferido na documentação oficial em 20 de novembro de 2026.</p>
+<p>Os 8 níveis e como subir cada um</p>
+<h2>01 · Nível 1: o Empolgado</h2>
+<p>Pede &quot;faz um app pra mim&quot; no chat (Claude, ChatGPT, Gemini)</p>
+<p>Você pede tudo numa frase e recebe um código que não sabe onde colar. O problema não é a IA: é que ela não sabe o que você quer.</p>
+<p>Pra subir: pare de pedir o resultado e peça as perguntas. Cole isto no Claude, trocando o que está entre colchetes:</p>
+<div class="lbl2">Pedido pronto</div>
+<div class="code">Quero criar [um app que organiza os pedidos da minha loja]. Não sou programador.
+Antes de fazer qualquer coisa, me faça as 5 perguntas mais importantes sobre o que eu preciso.
+Depois, me mostre um plano simples em tópicos e só então monte a primeira versão.
+02
+Nível 2: o Turista</div>
+<p>Gera site pronto num prompt (Lovable, Replit, Artifacts do Claude)</p>
+<p>Você já vê o app funcionando na tela: no Claude, ele aparece como um Artifact ao lado da conversa. Mas tudo mora dentro da ferramenta, e mudar algo grande vira briga.</p>
+<p>Pra subir: instale o Claude Code, a versão do Claude que trabalha direto nos arquivos do seu computador. No Mac ou Linux, abra o Terminal e cole:</p>
+<div class="lbl2">Terminal (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<p>No Windows, use o PowerShell: irm https://claude.ai/install.ps1 | iex. Prefere sem terminal? Instale o app do Claude pra computador e abra a aba Code.</p>
+<h2>03 · Nível 3: o Vibe Coder</h2>
+<p>Claude Code + GitHub (guarda o código) + Vercel (põe o site no ar)</p>
+<p>Agora o projeto é seu: fica numa pasta, o Claude edita os arquivos e você publica. Crie uma pasta pro projeto, abra o Terminal nela e digite claude.</p>
+<p>Pra subir: aprenda a guardar e publicar. Peça ao Claude pra fazer com você, um passo de cada vez:</p>
+<div class="lbl2">Pedido pronto</div>
+<div class="code">Me ajuda a salvar este projeto no GitHub e a publicar o site na Vercel.
+Vai um passo de cada vez, me explica em palavras simples o que cada comando faz antes de rodar
+e me avisa quando eu precisar fazer login ou clicar em algo no navegador.
+04
+Nível 4: &quot;Aquele Cara&quot;</div>
+<p>Descobriu que contexto é tudo: CLAUDE.md, conectores, modo plano</p>
+<p>O Claude esquece tudo a cada conversa nova, a não ser o que você escreve no CLAUDE.md: o arquivo com as regras fixas do projeto (do que se trata, como rodar, o que nunca fazer). Dentro do Claude Code, rode:</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/init</div>
+<p>O Claude lê a pasta e escreve um CLAUDE.md inicial pra você revisar e completar.</p>
+<p>Mais dois hábitos desse nível: aperte Shift+Tab até aparecer plan mode on (o modo plano: ele lê e propõe um plano antes de mexer em qualquer arquivo) e ligue conectores MCP, que dão ao Claude acesso às suas ferramentas (claude mcp add …; a lista dos conectados aparece com /mcp). No app do Claude, os Projetos fazem o mesmo papel do CLAUDE.md: instruções e arquivos que valem pra todas as conversas dele.</p>
+<h2>05 · Nível 5: o Viciado</h2>
+<p>Subagentes, worktrees, comandos próprios, várias janelas</p>
+<p>Você já roda mais de uma coisa ao mesmo tempo. Três peças desse nível:</p>
+<p>Subagentes: ajudantes que fazem uma tarefa paralela com memória própria e devolvem só o resumo. Peça &quot;cria um subagente que revisa meu código&quot;, e o Claude grava o arquivo em .claude/agents/.</p>
+<p>Comandos próprios: um pedido que você repete vira um atalho /nome. Hoje eles são skills: um arquivo SKILL.md dentro de .claude/skills/&lt;nome&gt;/.</p>
+<p>Worktrees: uma cópia separada do projeto pra cada tarefa, pra duas janelas do Claude não brigarem pelo mesmo arquivo:</p>
+<div class="lbl2">Terminal (dentro da pasta do projeto)</div>
+<div class="code">claude --worktree pagina-de-login</div>
+<p>Abra outra janela do Terminal com outro nome (claude --worktree checkout) e as duas tarefas andam juntas.</p>
+<h2>06 · Nível 6: o Irrecuperável</h2>
+<p>Hooks, skills, memória automática, agentes em paralelo, /loop</p>
+<p>Aqui o Claude passa a ter rotinas. Hooks são ações automáticas em momentos certos (formatar o arquivo depois de cada edição, avisar quando ele precisa de você); veja e crie em /hooks. Skills são receitas que o Claude segue sozinho quando o assunto aparece. A memória automática já vem ligada: o Claude anota o que aprendeu com as suas correções (veja em /memory).</p>
+<p>E o /loop repete um pedido de tempos em tempos enquanto a sessão está aberta:</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/loop 5m confere se o site terminou de publicar e me conta o que aconteceu</div>
+<p>Pra várias tarefas ao mesmo tempo no seu computador, claude agents abre a visão de agentes (prévia): uma tela pra mandar e acompanhar sessões rodando em segundo plano.</p>
+<h2>07 · Nível 7: o Caído</h2>
+<p>Tarefas agendadas, Claude sem tela, agent teams, ultrathink</p>
+<p>O Claude trabalha sem você olhar. As tarefas agendadas (antes chamadas de routines, em prévia) rodam na nuvem da Anthropic num horário, por chamada ou por evento do GitHub, com o seu computador desligado. Crie em claude.ai/code/routines ou com /schedule (planos Pro, Max, Ultra, Team e Enterprise).</p>
+<p>O Claude Code sem tela roda um pedido direto por comando, sem conversa, bom pra encaixar em automações:</p>
+<div class="lbl2">Terminal</div>
+<div class="code">claude -p &quot;Lê o arquivo vendas.csv e me resume as vendas da semana&quot;</div>
+<p>Agent teams põem vários Claudes num time com um líder, lista de tarefas e mensagens entre eles. São experimentais e vêm desligados: ligue com CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 nas configurações. E escreva ultrathink no pedido quando quiser que o Claude pense mais fundo só naquela resposta.</p>
+<h2>08 · Nível 8: o Ascendido</h2>
+<p>Workflows dinâmicos, /batch, Claude no GitHub, Projetos</p>
+<p>Você deixa de mandar tarefa e passa a desenhar o sistema. Os workflows dinâmicos são um roteiro que o Claude escreve pra comandar dezenas de subagentes e conferir os resultados de um contra o outro (no Pro, ligue na linha Dynamic workflows do /config). O /batch divide uma mudança grande em 5 a 30 partes, mostra o plano e, depois do seu ok, põe um agente em cada uma:</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/batch troca todos os textos do site de inglês pra português</div>
+<p>Pra o Claude trabalhar no GitHub quando alguém marca @claude numa tarefa ou mudança, rode /install-github-app (só repositórios do github.com). E os Projetos do Claude Code (beta pública nos planos Pro, Max e Ultra) guardam uma conversa contínua em que o Claude abre sessões paralelas na nuvem por dias ou semanas e mostra quais precisam de você.</p>
+<p>Pra subir sem se queimar
+Um nível por vez</p>
+<p>Pular do 2 pro 7 não funciona: sem CLAUDE.md (nível 4), agente nenhum sabe o que fazer sozinho. Fique em cada degrau até ele virar hábito.</p>
+<p>Revise antes de soltar</p>
+<p>Quanto mais autonomia, mais importante é o modo plano e um projeto de teste. Deixe o Claude mostrar o plano antes de mexer em coisa real.</p>
+<p>Vários agentes gastam mais</p>
+<p>A documentação avisa: rodar várias sessões ou subagentes ao mesmo tempo multiplica o uso do plano. Comece com dois.</p>
+<p>Se algo não carregar</p>
+<p>/context, /hooks, /mcp e /memory mostram o que o Claude realmente carregou na sessão.</p>
+<p>Os links oficiais
+Instalar o Claude Code
+Documentação oficial do Claude Code
+CLAUDE.md e memória
+Documentação oficial do Claude Code
+Conectar MCP
+Documentação oficial do Claude Code
+Subagentes
+Documentação oficial do Claude Code
+Worktrees
+Documentação oficial do Claude Code
+Skills
+Documentação oficial do Claude Code
+Hooks
+Documentação oficial do Claude Code
+/loop e tarefas na sessão
+Documentação oficial do Claude Code
+Tarefas agendadas na nuvem
+Documentação oficial do Claude Code
+Agentes em paralelo (visão geral)
+Documentação oficial do Claude Code
+Claude Code no GitHub Actions
+Documentação oficial do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>O salto que mais muda o jogo é do nível 3 pro 4. Antes de ir atrás de agente e automação, gaste uma tarde escrevendo um bom CLAUDE.md e usando o modo plano. Com contexto certo, até o nível 3 parece mágica; sem ele, nem o nível 8 salva.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l12/guia.pdf">https://guias.avoraai.io/l12/guia.pdf</a></td><td>Caminho padrão /l12/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l12</td><td><a href="https://guias.avoraai.io/l12/obrigado">https://guias.avoraai.io/l12/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>CLAUDE.md e memória Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Conectar MCP Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr><tr><td>Subagentes Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Worktrees Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/worktrees">https://code.claude.com/docs/en/worktrees</a></td></tr><tr><td>Skills Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Hooks Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/hooks-guide">https://code.claude.com/docs/en/hooks-guide</a></td></tr><tr><td>/loop e tarefas na sessão Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/scheduled-tasks">https://code.claude.com/docs/en/scheduled-tasks</a></td></tr><tr><td>Tarefas agendadas na nuvem Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/routines">https://code.claude.com/docs/en/routines</a></td></tr><tr><td>Agentes em paralelo (visão geral) Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/agents">https://code.claude.com/docs/en/agents</a></td></tr><tr><td>Claude Code no GitHub Actions Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/github-actions">https://code.claude.com/docs/en/github-actions</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df_DWEJFV5F/">https://www.instagram.com/p/Df_DWEJFV5F/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df_DWEJFV5F//">instagram.com/p/Df_DWEJFV5F/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: niveis-ia.</footer></div></body></html>

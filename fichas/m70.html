@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m70 · Monte seu próprio JARVIS em 4 partes — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Monte seu próprio JARVIS em 4 partes</h1><p class="lead">Guia m70 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Monte seu próprio JARVIS em 4 partes</p>
+<p>A ideia é juntar 4 programas gratuitos num assistente que você comanda pela voz: o Claude Code como cérebro, rodando um modelo aberto pelo Ollama; o Obsidian como memória; o Handy como ouvido; e o Kokoro como voz. As 4 peças rodam no seu notebook.</p>
+<p>Antes de começar, o combinado honesto: o modelo local não é o Claude. É um modelo aberto (aqui, o Qwen 3.5) trabalhando dentro do Claude Code. Ele é mais fraco que o Claude e depende da força do seu computador. A integração é documentada pelo Ollama, mas a Anthropic não dá suporte a usar o Claude Code com modelos que não são Claude. Se quiser a inteligência do Claude de verdade, é só abrir o Claude Code normal, com a sua conta: o resto do projeto continua igual.</p>
+<p>Os comandos foram conferidos em 25/11/2026 na documentação oficial de cada um. Eles estão no jeito do Mac; onde o Windows muda, o guia avisa.</p>
+<p>As 4 partes, passo a passo</p>
+<h2>01 · Parte 1 · Instala o Ollama e baixa o modelo</h2>
+<p>O programa que roda o modelo aberto no seu notebook</p>
+<p>Baixe o Ollama em ollama.com/download e instale como qualquer programa. Depois, no terminal, baixe o modelo. O Qwen 3.5 aceita ferramentas (o que o Claude Code precisa pra mexer em arquivos) e a versão padrão ocupa uns 6,6 GB.</p>
+<div class="lbl2">No terminal</div>
+<div class="code">ollama pull qwen3.5</div>
+<p>Ajuste o contexto. O contexto é quanto texto o modelo consegue ter na cabeça de uma vez. O Ollama recomenda pelo menos 64 mil tokens pra agentes como o Claude Code, mas começa com só 4 mil em computadores com menos de 24 GB de memória de vídeo. No app do Ollama, mude a barra de contexto nas configurações. Pelo terminal, é assim: OLLAMA_CONTEXT_LENGTH=64000 ollama serve.</p>
+<p>Pra conferir o contexto e se o modelo está usando a placa de vídeo, rode ollama ps com o modelo aberto. Contexto maior pede mais memória: se o notebook engasgar, teste uma versão menor do modelo, como qwen3.5:4b.</p>
+<h2>02 · Parte 1 · Abre o Claude Code com o modelo local</h2>
+<p>Um comando do próprio Ollama faz a ligação</p>
+<p>Se ainda não tem o Claude Code, instale com o comando oficial (no Windows, no PowerShell: irm https://claude.ai/install.ps1 | iex). Depois, abra pelo Ollama, já com o modelo escolhido:</p>
+<div class="lbl2">No terminal</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<p>ollama launch claude --model qwen3.5</p>
+<p># ou, do jeito manual (dá no mesmo):
+export ANTHROPIC_AUTH_TOKEN=ollama
+export ANTHROPIC_API_KEY=&quot;&quot;
+export ANTHROPIC_BASE_URL=http://localhost:11434
+claude --model qwen3.5</p>
+<p>Pra ficar 100% local, escolha um modelo sem :cloud no nome: os que têm :cloud rodam nos servidores do Ollama.</p>
+<p>O jeito manual, com as variáveis, é o caminho da documentação do Ollama. Dentro do Claude Code, /status mostra pra onde ele está ligado.</p>
+<h2>03 · Parte 1 · Uma skill por tarefa</h2>
+<p>Pedidos pequenos e certeiros em vez de um promptão</p>
+<p>Skill é um arquivo de instruções que o Claude Code usa quando o pedido combina com a descrição dela, ou quando você chama pelo nome (/resumo-do-dia). Cada uma fica numa pasta própria dentro de ~/.claude/skills/, num arquivo chamado SKILL.md. Modelo local se perde menos com instruções curtas, então faça uma skill por tarefa. As 3 do carrossel estão aqui, prontas pra copiar.</p>
+<p>Dentro de ~/.claude/skills/, crie uma pasta pra cada skill: resumo-do-dia, anotar-ideia e lista-de-tarefas. Depois salve cada texto abaixo como SKILL.md dentro da pasta com o mesmo nome.</p>
+<div class="lbl2">~/.claude/skills/resumo-do-dia/SKILL.md</div>
+<div class="code">---
+description: Resume o dia a partir das notas do cofre. Use quando eu pedir o resumo do dia, o que rolou hoje ou o que ficou pendente.
+---</div>
+<p>Leia a nota de hoje em diario/ (nome no formato AAAA-MM-DD.md) e, se existir, a de ontem.
+Responda em no máximo 5 frases curtas, em português, do jeito que se fala:
+1. o que foi feito;
+2. o que ficou pendente;
+3. a coisa mais importante pra amanhã.
+Sem listas longas e sem markdown, porque a resposta vai ser lida em voz alta.</p>
+<h2>04 · Parte 1 · Skill 2: anotar uma ideia</h2>
+<p>Guarda o que você falar no lugar certo da memória</p>
+<p>Salve como SKILL.md dentro da pasta anotar-ideia.</p>
+<div class="lbl2">~/.claude/skills/anotar-ideia/SKILL.md</div>
+<div class="code">---
+description: Salva uma ideia, um lembrete ou uma informação na memória. Use quando eu disser anota, lembra disso ou guarda isso.
+---</div>
+<p>Acrescente o que eu disse no fim da nota de hoje em diario/AAAA-MM-DD.md (crie a nota se não existir), com a hora na frente.
+Se for sobre uma pessoa, acrescente também em memoria/pessoas.md. Se for sobre um projeto, em memoria/projetos.md.
+Nunca apague nem reescreva o que já está nas notas.
+Responda só com uma frase curta confirmando onde anotou.</p>
+<h2>05 · Parte 1 · Skill 3: lista de tarefas</h2>
+<p>Adiciona, conclui e lê as suas tarefas</p>
+<p>Salve como SKILL.md dentro da pasta lista-de-tarefas.</p>
+<div class="lbl2">~/.claude/skills/lista-de-tarefas/SKILL.md</div>
+<div class="code">---
+description: Cuida da minha lista de tarefas. Use quando eu pedir pra adicionar, concluir ou ler as tarefas.
+---</div>
+<p>Mantenha a lista em memoria/tarefas.md, uma tarefa por linha: - [ ] para aberta e - [x] para feita.
+Para adicionar, acrescente no fim.
+Para concluir, marque com x, sem apagar a linha.
+Para ler, diga só as abertas, no máximo 5, da mais urgente para a menos urgente, em frases curtas.</p>
+<h2>06 · Parte 2 · O Obsidian vira a memória</h2>
+<p>Sem banco de dados: só arquivos de texto que você lê</p>
+<p>Baixe o Obsidian em obsidian.md (grátis, sem cadastro) e crie um cofre (vault) chamado Jarvis na pasta Documentos. Dentro dele, crie as pastas memoria e diario, e as notas memoria/pessoas.md e memoria/projetos.md. O cofre é só uma pasta comum: o Claude Code lê e escreve nos mesmos arquivos que você abre no Obsidian.</p>
+<p>Na raiz do cofre, crie o arquivo CLAUDE.md. O Claude Code lê esse arquivo sozinho no começo de toda conversa aberta nessa pasta. Troque o que está entre colchetes:</p>
+<div class="lbl2">Jarvis/CLAUDE.md</div>
+<div class="code"># Jarvis</div>
+<p>Você é o meu assistente pessoal. Eu falo com você pela voz, e cada resposta sua é lida em voz alta.</p>
+<p>## Sobre mim
+- Nome: [SEU NOME]
+- Trabalho: [O QUE VOCÊ FAZ]
+- Rotina: [HORÁRIOS, PRIORIDADES]</p>
+<p>## Memória
+- Este cofre do Obsidian é a sua memória. Tudo fica em arquivos .md.
+- diario/AAAA-MM-DD.md: o que aconteceu em cada dia.
+- memoria/pessoas.md: pessoas e o que importa sobre cada uma.
+- memoria/projetos.md: projetos, prazos e o andamento.
+- Antes de responder sobre algo do passado, procure nesses arquivos.
+- Quando eu contar algo novo que valha lembrar, anote no lugar certo.
+- Nunca apague nada sem eu pedir.</p>
+<p>## Como responder
+- Em português, frases curtas, do jeito que se fala.
+- Sem markdown, listas longas ou código na resposta: ela vai virar áudio.
+- Se não souber, diga que não sabe.</p>
+<p>A partir de agora, abra o Claude Code sempre de dentro do cofre: cd ~/Documents/Jarvis e depois ollama launch claude --model qwen3.5. No Windows, a pasta é %USERPROFILE%\Documents\Jarvis.</p>
+<h2>07 · Parte 3 · O Handy escuta você</h2>
+<p>Fala vira texto onde o cursor estiver, sem internet</p>
+<p>O Handy é um app gratuito e de código aberto (licença MIT, mais de 40 mil estrelas no GitHub) que transforma a sua fala em texto no próprio computador: o áudio não vai pra nuvem. Funciona no Windows, no Mac e no Linux.</p>
+<p>Baixe em handy.computer ou na página de versões do GitHub. No Mac também dá pelo Homebrew, e no Windows pelo winget (esses dois pacotes não são mantidos pelo time do Handy):</p>
+<div class="lbl2">No terminal (opcional)</div>
+<div class="code">brew install --cask handy</div>
+<p>winget install cjpais.Handy</p>
+<p>Abra o Handy e libere o microfone e a acessibilidade quando ele pedir. Nas configurações, escolha o atalho de teclado e o modelo de transcrição: o Parakeet V3 roda bem só no processador e detecta o idioma sozinho; os modelos Whisper usam a placa de vídeo quando ela existe.</p>
+<p>Pra usar: clique no terminal do Claude Code, segure o atalho, fale e solte. O texto aparece ali, pronto pra você apertar Enter.</p>
+<h2>08 · Parte 4 · O Kokoro fala com você</h2>
+<p>Voz aberta e leve, com sotaque brasileiro</p>
+<p>O Kokoro é um modelo de voz aberto, com 82 milhões de parâmetros e licença Apache-2.0. Ele tem 3 vozes em português do Brasil: pf_dora (feminina), pm_alex e pm_santa (masculinas). Ele pede Python 3.10, 3.11 ou 3.12 e o espeak-ng, que cuida da pronúncia em português.</p>
+<p>Crie uma pasta pra ele dentro do cofre (o Obsidian ignora o que não é nota) e instale num ambiente separado:</p>
+<div class="lbl2">No terminal (Mac)</div>
+<div class="code">brew install espeak-ng</div>
+<p>cd ~/Documents/Jarvis
+mkdir -p .claude/voz &amp;&amp; cd .claude/voz
+python3 -m venv venv
+source venv/bin/activate
+pip install kokoro soundfile</p>
+<p>No Linux, o espeak-ng sai com sudo apt-get install espeak-ng. No Windows, o README do Kokoro manda baixar o instalador .msi do espeak-ng na página de versões do projeto.</p>
+<p>Deixe esse terminal aberto pro próximo passo: o ambiente venv precisa estar ativo.</p>
+<h2>09 · Parte 4 · Testa a voz em português</h2>
+<p>Um arquivo de 5 linhas pra ouvir o Kokoro</p>
+<p>Salve o arquivo abaixo como teste.py na pasta .claude/voz e rode python teste.py. Na primeira vez ele baixa o modelo. O lang_code=&#x27;p&#x27; é o português do Brasil.</p>
+<div class="lbl2">teste.py</div>
+<div class="code">from kokoro import KPipeline
+import soundfile as sf</div>
+<p>pipeline = KPipeline(lang_code=&#x27;p&#x27;)
+for i, (gs, ps, audio) in enumerate(pipeline(&#x27;Oi! Eu sou o seu Jarvis, rodando no seu notebook.&#x27;, voice=&#x27;pf_dora&#x27;)):
+    sf.write(f&#x27;teste_{i}.wav&#x27;, audio, 24000)</p>
+<p>Pra ouvir no Mac: afplay teste_0.wav. Troque pf_dora por pm_alex ou pm_santa pra testar as vozes masculinas.</p>
+<h2>10 · Juntando tudo · Um prompt liga as 4 partes</h2>
+<p>O hook Stop faz o Claude Code ler cada resposta em voz alta</p>
+<p>Hook é um comando que o Claude Code roda sozinho em certos momentos. O Stop roda quando ele termina de responder e recebe o texto da resposta no campo last_assistant_message, que é o que a documentação indica pra hooks de leitura em voz alta. Não precisa escrever nada: abra o Claude Code dentro do cofre e cole este pedido.</p>
+<div class="lbl2">Prompt pra colar no Claude Code</div>
+<div class="code">Cria um hook Stop neste projeto que pega a última resposta (last_assistant_message) e lê em voz alta com o Kokoro, voz pf_dora, em português.</div>
+<p>Detalhes:
+1. Escreva o script em .claude/voz/falar.py. Ele lê o JSON da entrada padrão, pega o campo last_assistant_message, tira markdown e blocos de código e gera o áudio com KPipeline(lang_code=&#x27;p&#x27;) e a voz pf_dora.
+2. Toque o áudio no fim (no Mac, com afplay) e apague os arquivos temporários.
+3. Registre o hook em .claude/settings.json, no evento Stop, do tipo command, com &quot;async&quot;: true, chamando o Python do ambiente .claude/voz/venv.
+4. Se a resposta estiver vazia, não faça nada.
+5. Me mostre o settings.json no final e me diga como desligar a voz.</p>
+<p>No fim, o Claude Code registra no settings.json um bloco Stop com o comando que chama o falar.py. O &quot;async&quot;: true deixa a voz tocar sem travar o Claude Code.</p>
+<p>Pronto: segure o atalho do Handy, fale o pedido, aperte Enter e ouça a resposta. Pra desligar a voz, apague o bloco Stop do settings.json.</p>
+<p>Bônus: ajustes finos
+Resposta curta soa melhor</p>
+<p>O que vira áudio precisa ser curto. Se ele começar a responder com listas e títulos, reforce no CLAUDE.md: frases curtas, sem markdown.</p>
+<p>Ficou lento? Troque o modelo</p>
+<p>Rode ollama ps pra ver se o modelo está na placa de vídeo. Se estiver dividido com o processador, use uma versão menor (qwen3.5:4b) ou um contexto menor.</p>
+<p>Quer o Claude de verdade?</p>
+<p>Abra o Claude Code normal, com a sua conta, dentro do mesmo cofre. Memória, skills, Handy e Kokoro continuam funcionando: só o cérebro muda.</p>
+<p>Links
+Claude Code com Ollama
+Documentação do Ollama
+Tamanho do contexto
+Documentação do Ollama
+Modelo Qwen 3.5
+Biblioteca do Ollama
+Skills do Claude Code
+Documentação do Claude Code
+CLAUDE.md e memória
+Documentação do Claude Code
+Hooks do Claude Code
+Documentação do Claude Code
+Obsidian
+Site oficial
+Handy
+GitHub (MIT)
+Kokoro
+GitHub (Apache-2.0)
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Monte uma parte por vez e teste antes de seguir: primeiro o Claude Code com o modelo local, depois o cofre, depois o Handy e por último a voz. E comece com 2 ou 3 skills que você usaria todo dia. Um assistente que faz bem três coisas vale mais que um que tenta fazer tudo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m70/guia.pdf">https://guias.avoraai.io/m70/guia.pdf</a></td><td>Caminho padrão /m70/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m70</td><td><a href="https://guias.avoraai.io/m70/obrigado">https://guias.avoraai.io/m70/obrigado</a></td></tr><tr><td>Claude Code com Ollama Documentação do Ollama</td><td><a href="https://docs.ollama.com/integrations/claude-code">https://docs.ollama.com/integrations/claude-code</a></td></tr><tr><td>Tamanho do contexto Documentação do Ollama</td><td><a href="https://docs.ollama.com/context-length">https://docs.ollama.com/context-length</a></td></tr><tr><td>Modelo Qwen 3.5 Biblioteca do Ollama</td><td><a href="https://ollama.com/library/qwen3.5">https://ollama.com/library/qwen3.5</a></td></tr><tr><td>Skills do Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>CLAUDE.md e memória Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Hooks do Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/hooks">https://code.claude.com/docs/en/hooks</a></td></tr><tr><td>Obsidian Site oficial</td><td><a href="https://obsidian.md">https://obsidian.md</a></td></tr><tr><td>Handy GitHub (MIT)</td><td><a href="https://github.com/cjpais/Handy">https://github.com/cjpais/Handy</a></td></tr><tr><td>Kokoro GitHub (Apache-2.0)</td><td><a href="https://github.com/hexgrad/kokoro">https://github.com/hexgrad/kokoro</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: jarvis-local-4-partes.</footer></div></body></html>

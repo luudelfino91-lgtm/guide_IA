@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l83 · 5 projetos de IA pra construir de verdade — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>5 projetos de IA pra construir de verdade</h1><p class="lead">Guia l83 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>5 projetos de IA pra construir de verdade</p>
+<p>Toda lista de projeto de programação tem o mesmo app de tarefas e o mesmo app de previsão do tempo. Estes 5 são diferentes: cada um tem um vídeo completo no YouTube, de gente que construiu o projeto de verdade, e o código aberto pra você seguir.</p>
+<p>Os vídeos são em inglês, mas o YouTube gera legenda em português. E você não precisa seguir sozinho: o Claude Code trabalha dentro da sua pasta, escreve o código com você, roda e explica cada linha em português. Ele pede um plano do Claude (Pro, Max, Ultra, Team ou Enterprise). A instalação está no fim dos projetos.</p>
+<p>Escolha um projeto pro fim de semana. Vídeos, números e links conferidos nas páginas oficiais em 23 de novembro de 2026.</p>
+<p>Os 5 projetos, um por vez</p>
+<h2>01 · Monte seu próprio mini ChatGPT</h2>
+<p>Let&#x27;s build GPT, do Andrej Karpathy (1h56, 8,3 milhões de visualizações)</p>
+<p>O vídeo: o Karpathy, um dos fundadores da OpenAI, programa um GPT pequeno do zero, em Python e PyTorch, escrevendo cada linha na tela. O modelo aprende a escrever no estilo de um texto: no vídeo, as obras de Shakespeare (o arquivo Tiny Shakespeare).</p>
+<p>O que você aprende: como um modelo de linguagem lê o texto uma letra por vez e tenta adivinhar a próxima, e como a atenção deixa ele olhar pra tudo o que veio antes. É o coração de todo chatbot, o Claude incluído.</p>
+<p>Trechos que valem: 22:11 (o modelo mais simples possível), 1:02:00 (a autoatenção, o ponto central do vídeo) e 1:48:53 (a ligação com o ChatGPT de verdade).</p>
+<p>O código: o repositório karpathy/ng-video-lecture tem o gpt.py do vídeo. Um dos exercícios sugeridos na descrição é treinar o GPT com um texto à sua escolha. Num computador comum, use uma versão menor do modelo, ou rode no Google Colab, que o próprio vídeo recomenda.</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="code">Estou assistindo o vídeo &quot;Let&#x27;s build GPT&quot; do Andrej Karpathy e quero construir o mini GPT junto, aprendendo.</div>
+<p>1. Baixa o gpt.py do repositório karpathy/ng-video-lecture e o texto de treino que ele usa.
+2. Me explica em português, parte por parte, o que cada trecho faz.
+3. Ajusta o tamanho do modelo pra treinar em poucos minutos no meu computador e roda o treino.
+4. Me mostra o texto que ele gera antes e depois de treinar.
+5. Depois troca o texto de treino por este arquivo meu: [nome do arquivo].</p>
+<p>Vai uma etapa por vez e espera eu confirmar antes de seguir.</p>
+<h2>02 · Crie um detector de texto de IA</h2>
+<p>AI Detector, do Xander Gouws (8 min, 57 mil visualizações)</p>
+<p>O vídeo: o Xander montou o próprio detector de texto de IA pra ver se dava certo. É o caminho inteiro de um projeto de machine learning num projeto pequeno: juntar dados, treinar e testar.</p>
+<p>Como funciona: ele junta parágrafos da Wikipédia (o texto humano) e pede pra uma IA reescrever cada um. Os 9.970 pares estão abertos no Hugging Face. Depois ele ajusta um modelo pequeno, o bert-base-cased, com LoRA, uma técnica que treina só umas matrizes pequenas ao lado do modelo, que fica congelado. Por isso o treino sai barato.</p>
+<p>Funciona? Na validação, acertou 96%. No teste público RAID, foi bem em resenhas de filmes (uns 90% de acerto com 1% de alarme falso) e mal em poesia, receitas e Reddit. Ele só viu texto no estilo Wikipédia, reescrito pelo GPT-5 Nano, então teste nos seus textos também.</p>
+<p>O código: gouwsxander/slop-detector no GitHub, com o conjunto de dados e o modelo pronto no Hugging Face (links no fim).</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="code">Quero construir um detector de texto de IA, seguindo o projeto gouwsxander/slop-detector (GitHub) e aprendendo cada etapa.</div>
+<p>1. Primeiro testa o modelo pronto (gouwsxander/slop-detector-bert, no Hugging Face) com estes 4 parágrafos: [cole 2 textos seus e 2 escritos por IA]. Me explica o resultado.
+2. Depois me ajuda a treinar o meu, com o conjunto de dados gouwsxander/wikipedia-human-ai.
+3. Me explica em português o que o LoRA faz e por que o treino fica barato.
+4. Mede quanto o meu modelo acerta num pedaço dos dados que ele não viu.</p>
+<p>Vai uma etapa por vez e espera eu confirmar antes de seguir.</p>
+<h2>03 · Construa o seu próprio Shazam</h2>
+<p>Shazam do zero, do Chigozirim (12 min, 1,1 milhão de visualizações)</p>
+<p>O vídeo: o Chigozirim recriou o algoritmo do Shazam em Go, porque ninguém estava contratando desenvolvedor júnior. O código é aberto: o seek-tune, com 5,6 mil estrelas no GitHub.</p>
+<p>Como funciona: a música vira um espectrograma, o mapa das frequências ao longo do tempo. O programa guarda só os picos mais fortes e salva pares de picos como impressões digitais num banco de dados. Pra achar uma música, ele tira a impressão de uns segundos do trecho e procura os pares no banco: a música certa é aquela em que muitos pares batem com a mesma diferença de tempo. Por isso uns segundos com barulho bastam.</p>
+<p>Trechos que valem: 1:02 (como o algoritmo funciona) e 3:28 (como o áudio vira impressão digital).</p>
+<p>O que precisa pra rodar o seek-tune: Go, FFmpeg, Node e yt-dlp instalados, mais uma chave grátis da API do Spotify pra buscar as músicas. O Claude Code instala e configura com você.</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="code">Quero entender como o Shazam reconhece músicas construindo uma versão minha, em Python, do jeito mais simples.</div>
+<p>1. Me explica em português o que é um espectrograma e o que são os picos.
+2. Escreve uma função que transforma um arquivo de áudio em impressões digitais (pares de picos com a diferença de tempo).
+3. Monta um banco com estas músicas: [pasta com arquivos de áudio seus].
+4. Testa com um trecho de 5 segundos gravado no celular, com barulho, e me mostra se ele acerta a música.</p>
+<p>Vai uma função por vez e espera eu confirmar antes de seguir.</p>
+<h2>04 · Ensine uma IA a reconhecer desenhos</h2>
+<p>Neural Network to Identify Doodles, do Sebastian Lague (55 min, 2,2 milhões de visualizações)</p>
+<p>O vídeo: o Sebastian programa uma rede neural do zero, sem biblioteca pronta, e ensina ela a reconhecer números escritos à mão, peças de roupa e desenhos. Tudo é mostrado em animação: pesos, viés, camadas escondidas, funções de ativação e o custo, que mede o tamanho do erro.</p>
+<p>O que você aprende: o gradiente descendente, que ajusta os pesos pra errar menos, e a retropropagação, que calcula quanto cada peso tem de culpa no erro. É como toda rede neural aprende.</p>
+<p>Trechos que valem: 7:45 (programando a rede), 19:55 (gradiente descendente), 33:14 (retropropagação), 43:56 (desenhando os próprios números) e 48:25 (os desenhos).</p>
+<p>O código: SebLague/Neural-Network-Experiments no GitHub, em C# (Unity). Se você prefere Python, o Claude Code te ajuda a refazer a mesma rede.</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="code">Quero programar uma rede neural do zero, em Python, só com NumPy, como no vídeo do Sebastian Lague sobre reconhecer desenhos.</div>
+<p>1. Me explica em português o que são pesos, viés, camadas e função de ativação, com um exemplo de números pequenos.
+2. Escreve a rede e o treino com gradiente descendente e retropropagação, comentando cada linha.
+3. Treina com a base MNIST (números escritos à mão) e me mostra quantos ela acerta.
+4. Faz uma janelinha simples onde eu desenho um número com o mouse e a rede tenta adivinhar.</p>
+<p>Vai uma etapa por vez e espera eu confirmar antes de seguir.</p>
+<h2>05 · Treine uma IA pra estacionar um carro</h2>
+<p>AI Learns to Park, do Samuel Arzt (11 min, 3,1 milhões de visualizações)</p>
+<p>O vídeo: uma IA aprende a estacionar um carro numa simulação 3D feita no Unity, com o ML-Agents. Ela só enxerga oito sensores de distância, a velocidade e onde fica a vaga, e controla o motor, o freio e a direção. A rede tem 3 camadas de 128 neurônios, e o treino mostrado no vídeo levou umas 23 horas.</p>
+<p>Como ela aprende: por reforço, com o algoritmo PPO. Não tem resposta certa pra copiar, só uma nota depois de cada ação: ganha um pouco quando chega perto da vaga, muito quando para dentro dela (mais ainda se parar reta) e perde quando se afasta ou bate.</p>
+<p>A lição: a recompensa é o projeto inteiro. Se ela tiver um furo, a IA acha um jeito barato de ganhar ponto sem fazer o que você queria.</p>
+<p>Pra construir o seu: o ML-Agents é de código aberto (Apache 2.0) e vem com ambientes de exemplo prontos. Você precisa do Unity instalado no computador.</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="code">Quero treinar uma IA por reforço, como no vídeo &quot;AI Learns to Park&quot;, mas começando simples, em Python.</div>
+<p>1. Me explica em português o que é aprendizado por reforço, recompensa e o algoritmo PPO.
+2. Monta um ambiente pequeno em 2D: um carrinho que precisa chegar numa vaga e parar dentro dela, sem bater.
+3. Escreve a recompensa comigo: ganha ao chegar perto, ganha mais ao parar reto na vaga, perde ao se afastar ou bater.
+4. Treina com PPO e me mostra um vídeo ou gráfico do carrinho antes e depois do treino.
+5. Me ajuda a achar furos na recompensa que a IA possa estar explorando.</p>
+<p>Vai uma etapa por vez e espera eu confirmar antes de seguir.
+Bônus: instalar o Claude Code e começar
+Mac e Linux</p>
+<p>Copie o comando de instalação da página oficial (link Instalar o Claude Code, no fim do guia) e cole no terminal. Depois abra um terminal novo e rode claude --version pra conferir.</p>
+<p>Windows</p>
+<p>No PowerShell: irm https://claude.ai/install.ps1 | iex.</p>
+<p>Primeiro uso</p>
+<p>Crie uma pasta pro projeto, entre nela pelo terminal, rode claude e faça o login. Aí cole o prompt do projeto que você escolheu.</p>
+<p>Quando travar</p>
+<p>Cole o erro inteiro e peça pro Claude explicar o que aconteceu antes de consertar. Você aprende mais assim.</p>
+<p>Links oficiais
+Let&#x27;s build GPT: from scratch, in code, spelled out.
+Andrej Karpathy no YouTube
+ng-video-lecture (código do vídeo)
+GitHub
+I used to think AI detectors couldn&#x27;t work. Then I built one.
+Xander Gouws no YouTube
+slop-detector
+GitHub
+Conjunto de dados wikipedia-human-ai
+Hugging Face
+Modelo slop-detector-bert
+Hugging Face
+I Recreated Shazam&#x27;s Algorithm from Scratch
+Chigozirim no YouTube
+seek-tune
+GitHub
+I Tried Coding a Neural Network to Identify Doodles
+Sebastian Lague no YouTube
+Neural-Network-Experiments
+GitHub
+AI Learns to Park - Deep Reinforcement Learning
+Samuel Arzt no YouTube
+ML-Agents
+Unity no GitHub
+Instalar o Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente fazer os 5. Escolhe o que mais te deu curiosidade, assiste o vídeo uma vez inteiro só pra entender a ideia e depois constrói com o Claude Code, uma etapa por vez. Terminar um projeto pequeno ensina mais que começar cinco.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l83/guia.pdf">https://guias.avoraai.io/l83/guia.pdf</a></td><td>Caminho padrão /l83/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l83</td><td><a href="https://guias.avoraai.io/l83/obrigado">https://guias.avoraai.io/l83/obrigado</a></td></tr><tr><td>Let&#x27;s build GPT: from scratch, in code, spelled out. Andrej Karpathy no YouTube</td><td><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">https://www.youtube.com/watch?v=kCc8FmEb1nY</a></td></tr><tr><td>ng-video-lecture (código do vídeo) GitHub</td><td><a href="https://github.com/karpathy/ng-video-lecture">https://github.com/karpathy/ng-video-lecture</a></td></tr><tr><td>I used to think AI detectors couldn&#x27;t work. Then I built one. Xander Gouws no YouTube</td><td><a href="https://www.youtube.com/watch?v=10XNXASCgNs">https://www.youtube.com/watch?v=10XNXASCgNs</a></td></tr><tr><td>slop-detector GitHub</td><td><a href="https://github.com/gouwsxander/slop-detector">https://github.com/gouwsxander/slop-detector</a></td></tr><tr><td>Conjunto de dados wikipedia-human-ai Hugging Face</td><td><a href="https://huggingface.co/datasets/gouwsxander/wikipedia-human-ai">https://huggingface.co/datasets/gouwsxander/wikipedia-human-ai</a></td></tr><tr><td>Modelo slop-detector-bert Hugging Face</td><td><a href="https://huggingface.co/gouwsxander/slop-detector-bert">https://huggingface.co/gouwsxander/slop-detector-bert</a></td></tr><tr><td>I Recreated Shazam&#x27;s Algorithm from Scratch Chigozirim no YouTube</td><td><a href="https://www.youtube.com/watch?v=a0CVCcb0RJM">https://www.youtube.com/watch?v=a0CVCcb0RJM</a></td></tr><tr><td>seek-tune GitHub</td><td><a href="https://github.com/cgzirim/seek-tune">https://github.com/cgzirim/seek-tune</a></td></tr><tr><td>I Tried Coding a Neural Network to Identify Doodles Sebastian Lague no YouTube</td><td><a href="https://www.youtube.com/watch?v=hfMk-kjRv4c">https://www.youtube.com/watch?v=hfMk-kjRv4c</a></td></tr><tr><td>Neural-Network-Experiments GitHub</td><td><a href="https://github.com/SebLague/Neural-Network-Experiments">https://github.com/SebLague/Neural-Network-Experiments</a></td></tr><tr><td>AI Learns to Park - Deep Reinforcement Learning Samuel Arzt no YouTube</td><td><a href="https://www.youtube.com/watch?v=VMp6pq6_QjI">https://www.youtube.com/watch?v=VMp6pq6_QjI</a></td></tr><tr><td>ML-Agents Unity no GitHub</td><td><a href="https://github.com/Unity-Technologies/ml-agents">https://github.com/Unity-Technologies/ml-agents</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgFgCLsoJSQ/">https://www.instagram.com/p/DgFgCLsoJSQ/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgFgCLsoJSQ//">instagram.com/p/DgFgCLsoJSQ/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: 5-projetos-ia-diferentes.</footer></div></body></html>

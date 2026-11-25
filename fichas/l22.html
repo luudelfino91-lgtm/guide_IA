@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l22 · Um número de WhatsApp só pro seu agente do Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Um número de WhatsApp só pro seu agente do Claude</h1><p class="lead">Guia l22 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Um número de WhatsApp só pro seu agente do Claude</p>
+<p>A ideia: em vez de o Claude mexer no seu WhatsApp pessoal, ele ganha um número próprio. Os clientes falam com esse número, e o agente que o Claude montou responde, olha a agenda e marca horário.</p>
+<p>Quem dá o número e a ligação com o WhatsApp é o Kapso, uma plataforma de WhatsApp pra quem constrói. Por baixo roda a API oficial do WhatsApp, da Meta. O Claude entra como quem escreve a integração pra você, usando as skills do Kapso no Claude Code.</p>
+<p>Precisa de: uma conta no Kapso (app.kapso.ai), uma conta no Facebook pra conectar o número na Meta, o Claude Code e o Node.js instalados. O agente precisa rodar em algum lugar que receba mensagens (um servidor ou serviço na nuvem); o Claude te ajuda a escolher e configurar.</p>
+<p>Passo a passo</p>
+<h2>01 · 1. Crie o projeto no Kapso</h2>
+<p>Isso uma pessoa faz, não o agente</p>
+<p>Entre em app.kapso.ai e crie uma conta e um projeto. A própria documentação avisa: o projeto tem que ser criado por uma pessoa; depois disso o agente consegue trabalhar sozinho com o programa de terminal, as skills e a API.</p>
+<h2>02 · 2. Pegue o número</h2>
+<p>Uns 5 minutos, pelo cadastro da Meta</p>
+<p>No Kapso, vá em Connected numbers e depois Connect new number. São três opções:</p>
+<p>Instant setup: um número americano (+1) já verificado, sem chip e sem código por SMS. No plano grátis, o primeiro sai sem custo (um por pessoa). Se ele ficar 30 dias sem mensagem de verdade, o Kapso recolhe o número.</p>
+<p>Bring your own SIM: um chip seu, só pra isso. É o caminho pra ter um número +55.</p>
+<p>WhatsApp Business App: conecta o número que você já usa no app WhatsApp Business, e o app continua funcionando junto.</p>
+<p>O cadastro abre uma janela da Meta. Conectar não pula as regras da Meta: verificação da empresa, revisão do nome e outras checagens podem segurar o envio.</p>
+<div class="lbl2">No terminal: instalar o programa do Kapso e conectar um número</div>
+<div class="code">curl -fsSL https://kapso.ai/install.sh | bash
+kapso setup
+kapso whatsapp numbers list
+03
+3. Instale as skills no Claude Code</div>
+<p>Uma vez só</p>
+<p>Skills são pastas de instruções que ensinam o Claude a fazer uma tarefa do jeito certo. As do Kapso são quatro: conectar o WhatsApp e mandar mensagens (integrate-whatsapp), montar automações e agentes (automate-whatsapp), olhar os registros e achar erros (observe-whatsapp) e atender chamadas de voz (integrate-whatsapp-calling). Estão em versão alpha, então mudam rápido.</p>
+<p>Rode o comando na pasta do seu projeto. Depois crie uma chave de API no Kapso (Integrations → API keys) e deixe ela guardada no seu computador, sem colar em conversa nem em print.</p>
+<div class="lbl2">No terminal, na pasta do projeto</div>
+<div class="code">npx skills add gokapso/agent-skills</div>
+<p># opcional: o Claude consulta a documentação do Kapso sempre atualizada
+claude mcp add --transport http kapso-docs https://docs.kapso.ai/mcp</p>
+<h2>04 · 4. Peça pro Claude montar o atendente</h2>
+<p>Você descreve, ele escreve o código</p>
+<p>Abra o Claude Code na pasta do projeto e mande o pedido abaixo, trocando o que está entre colchetes. Ele vai usar as skills, perguntar o que faltar e escrever a integração.</p>
+<div class="lbl2">Pedido pronto pro Claude Code</div>
+<div class="code">Use as skills do Kapso pra montar um atendente de WhatsApp no meu número conectado no Kapso.</div>
+<p>O negócio: [o que você vende, endereço e horário de funcionamento].</p>
+<p>O atendente deve:
+1. Responder dúvidas sobre preços, horários e endereço, usando só as informações acima.
+2. Olhar a minha agenda [Google Agenda ou outra] e oferecer os horários livres.
+3. Marcar o horário que a pessoa escolher e confirmar por mensagem.
+4. Passar a conversa pra mim quando não souber responder.</p>
+<p>Antes de escrever o código, me explique em passos simples o que vai montar, onde ele vai rodar e o que eu preciso configurar. Teste primeiro no número de teste (sandbox) do Kapso.</p>
+<h2>05 · 5. Teste antes de abrir pros clientes</h2>
+<p>Sandbox e registros</p>
+<p>O Kapso tem um número de teste (sandbox): em WhatsApp → Sandbox, cadastre o seu celular e mande o código de ativação que aparece. Assim você conversa com o agente sem mexer no número de verdade.</p>
+<p>Quando algo não funcionar, peça pro Claude usar a skill observe-whatsapp: ela procura nos registros, confere os webhooks (o aviso que o Kapso manda quando chega mensagem) e acha o erro.</p>
+<h2>06 · 6. Quanto custa</h2>
+<p>Kapso e Meta cobram separado</p>
+<p>Kapso, plano grátis: 2.000 mensagens por mês (contam as que você manda e as que recebe), 1 número conectado e o número de teste. O Pro custa US$ 25 por mês, com 100 mil mensagens (preços de kapso.ai/pricing em 21/11/2026).</p>
+<p>Meta, à parte: desde 1º de outubro de 2026, as respostas comuns (fora de modelo) são cobradas depois das 1.000 grátis por mês de cada número. Mensagens de modelo, as que você usa pra puxar conversa ou voltar a falar depois de 24 horas, são sempre pagas. O preço muda pelo tipo de mensagem e pelo país de quem recebe. Dá pra pagar com créditos do Kapso ou com cartão direto na Meta.</p>
+<p>Bônus: cuidados que economizam tempo
+Formulários dentro do chat</p>
+<p>Os WhatsApp Flows abrem uma telinha no próprio chat, pra agendamento, pedido ou cadastro. Exigem a empresa verificada na Meta.</p>
+<p>Janela de 24 horas</p>
+<p>Fora de modelo, o agente só responde dentro de 24 horas depois da última mensagem do cliente. Pra puxar conversa, precisa de um modelo aprovado.</p>
+<p>Número americano e cliente brasileiro</p>
+<p>O número +1 conversa com qualquer país, mas o cliente vê um número de fora. Pra atender no Brasil com cara de local, use um chip +55 ou o app WhatsApp Business.</p>
+<p>Chave guardada</p>
+<p>A chave de API do Kapso dá acesso ao seu número. Guarde no computador e nunca mande em conversa, print ou repositório público.</p>
+<p>Links
+Kapso
+Site e planos
+Build with AI
+Documentação do Kapso
+Conectar o WhatsApp
+Documentação do Kapso
+Kapso agent skills
+Repositório no GitHub
+Preços do WhatsApp
+Documentação da Meta
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pequeno: primeiro um agente que só responde dúvidas, testado no sandbox. Quando ele acertar, aí você libera a agenda e o número de verdade.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l22/guia.pdf">https://guias.avoraai.io/l22/guia.pdf</a></td><td>Caminho padrão /l22/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l22</td><td><a href="https://guias.avoraai.io/l22/obrigado">https://guias.avoraai.io/l22/obrigado</a></td></tr><tr><td>Kapso Site e planos</td><td><a href="https://kapso.ai/pricing">https://kapso.ai/pricing</a></td></tr><tr><td>Build with AI Documentação do Kapso</td><td><a href="https://docs.kapso.ai/docs/build-with-ai">https://docs.kapso.ai/docs/build-with-ai</a></td></tr><tr><td>Conectar o WhatsApp Documentação do Kapso</td><td><a href="https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp">https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp</a></td></tr><tr><td>Kapso agent skills Repositório no GitHub</td><td><a href="https://github.com/gokapso/agent-skills">https://github.com/gokapso/agent-skills</a></td></tr><tr><td>Preços do WhatsApp Documentação da Meta</td><td><a href="https://developers.facebook.com/docs/whatsapp/pricing">https://developers.facebook.com/docs/whatsapp/pricing</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgARNs0gEXy/">https://www.instagram.com/p/DgARNs0gEXy/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgARNs0gEXy//">instagram.com/p/DgARNs0gEXy/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: claude-numero-whatsapp.</footer></div></body></html>

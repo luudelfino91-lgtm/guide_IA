@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l35 · 5 ferramentas pra seus sistemas não quebrarem no Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>5 ferramentas pra seus sistemas não quebrarem no Claude Code</h1><p class="lead">Guia l35 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>5 ferramentas pra seus sistemas não quebrarem no Claude Code</p>
+<p>Quando você pede pro Claude Code montar um sistema (um site, uma automação, uma ferramenta pro seu negócio), o que mais faz a coisa quebrar é pular etapa: começar a construir sem entender o pedido, sem plano e sem revisão. Essas 5 ferramentas gratuitas colocam essas etapas no meio do caminho.</p>
+<p>Quatro delas são pacotes de skills: instruções que o Claude lê sozinho quando a tarefa pede. A quinta, o SkillSpector, é um verificador que analisa skills antes de você instalar.</p>
+<p>Onde rodar: os comandos que começam com / você cola dentro do Claude Code, na caixa de mensagem. Os outros vão no terminal (no Mac, o app Terminal). Se você ainda não tem o Claude Code, ele precisa de um plano pago do Claude.</p>
+<p>Instalação, uma por uma</p>
+<h2>01 · Superpowers</h2>
+<p>Entende o pedido, monta o plano e põe agentes pra trabalhar</p>
+<p>O Superpowers muda o jeito que o Claude Code trabalha. Antes de escrever qualquer coisa, ele te faz perguntas pra entender o que você quer de verdade, mostra o desenho em partes curtas pra você aprovar, monta um plano em tarefas pequenas e, quando você manda seguir, põe agentes pra fazer cada tarefa, com revisão depois de cada uma. Segundo o projeto, não é raro ele trabalhar umas duas horas sozinho sem sair do plano.</p>
+<p>Está no marketplace oficial da Anthropic. Dentro do Claude Code, cole:</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">/plugin install superpowers@claude-plugins-official</div>
+<p>Abre uma tela de confirmação: escolha onde instalar e confirme. Depois, abra uma sessão nova e peça algo como &quot;quero criar uma página de agendamento pro meu negócio&quot;. Ele começa pelas perguntas, sem você chamar nada.</p>
+<h2>02 · Elephant Goldfish</h2>
+<p>O elefante lembra de tudo; os peixinhos revisam sem dó</p>
+<p>Projeto de código aberto do Google (o próprio repositório avisa que não é um produto oficial do Google). A ideia: o elefante é o Claude que conversou com você e conhece o projeto, e escreve a especificação (o documento que diz o que vai ser construído). Os peixinhos dourados são revisores sem memória: leem só o documento, sem a conversa, e apontam o que ficou subentendido, confuso ou arriscado. Você decide o que corrigir e aprova antes de construir.</p>
+<p>Instale pelo terminal:</p>
+<div class="lbl2">Cole no terminal</div>
+<div class="code">claude plugin marketplace add google/elephant-goldfish-model
+claude plugin install egm@egm</div>
+<p>Abra uma sessão nova do Claude Code. O caminho completo tem 3 comandos: /egm:egm-brainstorm seguido da sua ideia (conversa e gera um resumo), /egm:egm-draft (escreve o documento, parte por parte) e /egm:egm-review seguido do nome do documento (os peixinhos revisam). Dá pra usar só a revisão num documento que você já tem.</p>
+<h2>03 · Skill Creator</h2>
+<p>A oficial da Anthropic pra criar as suas skills</p>
+<p>Uma skill é uma pasta com instruções que ensinam o Claude a fazer uma tarefa sempre do mesmo jeito: o padrão das suas propostas, o checklist do seu atendimento, o formato dos seus relatórios. O Skill Creator te ajuda a escrever essa skill, cria testes, roda e mostra o resultado pra você melhorar até ficar bom.</p>
+<p>Dentro do Claude Code, cole:</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">/plugin install skill-creator@claude-plugins-official</div>
+<p>Depois é só pedir: &quot;quero criar uma skill que escreve as propostas comerciais no padrão da minha empresa&quot;. Ele faz as perguntas, monta a skill e sugere os testes.</p>
+<p>No app do Claude (claude.ai), segundo o repositório da Anthropic, os exemplos de skills dela já estão disponíveis nos planos pagos.</p>
+<h2>04 · n8n skills</h2>
+<p>14 skills pro Claude montar suas automações no n8n</p>
+<p>O n8n é uma ferramenta de automação (ligar formulário, planilha, e-mail, WhatsApp e afins). Essas 14 skills ensinam o Claude a montar os fluxos do jeito certo: a escrita das expressões, os padrões de fluxo, a configuração de cada bloco, o tratamento de erro e a validação antes de rodar.</p>
+<p>Elas trabalham junto com o n8n-mcp, um conector gratuito que dá ao Claude a documentação dos blocos do n8n. Os três comandos abaixo vão no terminal, um de cada vez (precisa do Node.js, em nodejs.org): o primeiro liga o conector, os outros dois instalam as skills.</p>
+<div class="lbl2">Cole no terminal</div>
+<div class="code">claude mcp add n8n-mcp -e MCP_MODE=stdio -e LOG_LEVEL=error -e DISABLE_CONSOLE_OUTPUT=true -- npx n8n-mcp
+claude plugin marketplace add czlonkowski/n8n-skills
+claude plugin install n8n-mcp-skills@n8n-mcp-skills</div>
+<p>Abra uma sessão nova do Claude Code e peça o fluxo em palavras, como &quot;monta um fluxo no n8n que pega o formulário do site e manda no meu e-mail&quot;.</p>
+<p>Pra o Claude criar o fluxo direto no seu n8n, e não só te entregar pronto pra importar, o guia do n8n-mcp mostra como incluir o endereço e a chave de API do seu n8n (link no fim).</p>
+<h2>05 · SkillSpector</h2>
+<p>Analisa qualquer skill antes de você instalar</p>
+<p>Skill roda com acesso ao seu computador, então skill de origem desconhecida pode esconder instrução perigosa: mandar seus dados pra fora, apagar arquivo, pegar senha. O SkillSpector, da NVIDIA, procura 71 tipos de problema e te dá uma nota de risco de 0 a 100 antes de você instalar.</p>
+<p>Ele precisa do uv (um instalador de programas em Python). No terminal do Mac, rode os comandos abaixo, um de cada vez: o primeiro instala o uv, o segundo instala o SkillSpector e o terceiro analisa uma skill (troque o endereço pelo da skill que você quer conferir).</p>
+<div class="lbl2">Cole no terminal</div>
+<div class="code">curl -LsSf https://astral.sh/uv/install.sh | sh
+uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git
+skillspector scan https://github.com/dono/repositorio --no-llm</div>
+<p>Antes do terceiro comando, feche e abra o terminal. O --no-llm faz a análise rápida, sem precisar de chave de IA. No Windows, o comando do uv é outro: está no site astral.sh/uv.</p>
+<p>Bônus: pra tirar o máximo delas
+Comece por uma</p>
+<p>Se você está começando, instale só o Superpowers e use por uma semana. Depois some as outras conforme a necessidade.</p>
+<p>Analise antes de instalar</p>
+<p>Achou uma skill nova num post ou num grupo? Passe o SkillSpector nela antes. Vale até pras que todo mundo está usando.</p>
+<p>Plano e revisão não são perda de tempo</p>
+<p>As perguntas do Superpowers e a revisão dos peixinhos parecem atrasar no começo, mas são elas que evitam refazer tudo depois.</p>
+<p>Transforme o que se repete em skill</p>
+<p>Fez a mesma explicação pro Claude três vezes? Peça pro Skill Creator transformar isso numa skill.</p>
+<p>Reinicie depois de instalar</p>
+<p>Plugin e conector novos entram numa sessão nova do Claude Code. Se algo não aparecer, feche e abra de novo.</p>
+<p>Links
+Superpowers
+Repositório oficial
+Elephant Goldfish
+Repositório oficial
+Skill Creator
+Repositório da Anthropic
+n8n skills
+Repositório oficial
+n8n-mcp no Claude Code
+Guia de instalação
+SkillSpector
+Repositório da NVIDIA
+Instalar plugins no Claude Code
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Sistema que quebra quase nunca é falta de IA boa: é falta de etapa. Entender o pedido, planejar, revisar e conferir o que entra. Essas ferramentas só obrigam o Claude a fazer o que um bom profissional faria. Instala o Superpowers hoje e pede pra ele o próximo sistema do seu negócio: você vai sentir a diferença já nas primeiras perguntas.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l35/guia.pdf">https://guias.avoraai.io/l35/guia.pdf</a></td><td>Caminho padrão /l35/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l35</td><td><a href="https://guias.avoraai.io/l35/obrigado">https://guias.avoraai.io/l35/obrigado</a></td></tr><tr><td>Superpowers Repositório oficial</td><td><a href="https://github.com/obra/superpowers">https://github.com/obra/superpowers</a></td></tr><tr><td>Elephant Goldfish Repositório oficial</td><td><a href="https://github.com/google/elephant-goldfish-model">https://github.com/google/elephant-goldfish-model</a></td></tr><tr><td>Skill Creator Repositório da Anthropic</td><td><a href="https://github.com/anthropics/skills/tree/main/skills/skill-creator">https://github.com/anthropics/skills/tree/main/skills/skill-creator</a></td></tr><tr><td>n8n skills Repositório oficial</td><td><a href="https://github.com/czlonkowski/n8n-skills">https://github.com/czlonkowski/n8n-skills</a></td></tr><tr><td>n8n-mcp no Claude Code Guia de instalação</td><td><a href="https://github.com/czlonkowski/n8n-mcp/blob/main/docs/CLAUDE_CODE_SETUP.md">https://github.com/czlonkowski/n8n-mcp/blob/main/docs/CLAUDE_CODE_SETUP.md</a></td></tr><tr><td>SkillSpector Repositório da NVIDIA</td><td><a href="https://github.com/NVIDIA/SkillSpector">https://github.com/NVIDIA/SkillSpector</a></td></tr><tr><td>Instalar plugins no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/discover-plugins">https://code.claude.com/docs/en/discover-plugins</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgBG98RFXpL/">https://www.instagram.com/p/DgBG98RFXpL/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgBG98RFXpL//">instagram.com/p/DgBG98RFXpL/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: sistemas-negocio-claude.</footer></div></body></html>

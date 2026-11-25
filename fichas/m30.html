@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m30 · Os 6 truques pro Claude parar de comer seus tokens — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 6 truques pro Claude parar de comer seus tokens</h1><p class="lead">Guia m30 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 6 truques pro Claude parar de comer seus tokens</p>
+<p>A cada mensagem, o Claude Code manda a conversa inteira de novo. Por isso uma pergunta de uma linha, numa sessão aberta desde cedo, ainda pesa como a conversa toda. Quanto mais longa a sessão, mais tentativas erradas e contexto velho vão junto em cada pedido.</p>
+<p>Os truques abaixo atacam isso de seis jeitos. Quatro deles já vêm no Claude Code (/doctor, /rewind, /compact, /context e /clear) e dois são skills gratuitas do GitHub (Ponytail e Handoff). Os comandos são digitados na caixa de mensagem do Claude Code, com a barra na frente.</p>
+<p>Os 6 truques, um por um</p>
+<h2>01 · 1. /doctor</h2>
+<p>Faz um checkup e mostra o que pesa sem uso</p>
+<p>Já vem no Claude Code. Ele confere a instalação e as configurações e compara as skills, os servidores MCP e os plugins que você não usa com o quanto eles ocupam no contexto. Também aponta o que dá pra tirar do seu CLAUDE.md, o arquivo de instruções que o Claude lê em toda conversa.</p>
+<p>Ele mostra o que achou e só muda alguma coisa depois que você confirma. Nos planos Pro, Max, Ultra, Team e Enterprise, ele também traz as sugestões do /usage pra gastar menos do plano.</p>
+<div class="lbl2">Digite no Claude Code</div>
+<div class="code">/doctor
+02
+2. Ponytail</div>
+<p>Faz o Claude escrever menos código e menos explicação</p>
+<p>Skill gratuita (licença MIT) com 197 mil estrelas no GitHub. Ela faz o Claude agir como um programador experiente e econômico: antes de escrever, ele confere se aquilo já existe no projeto e escreve só o que a tarefa precisa, sem cortar validação nem segurança.</p>
+<p>Resposta mais curta gasta menos tokens, e você lê e revisa mais rápido. No teste do próprio autor, no Claude Code, o código caiu 53% e os tokens 45%. É a medição dele, não uma garantia.</p>
+<div class="lbl2">Instale com dois comandos no Claude Code</div>
+<div class="code">/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail</div>
+<p>Depois de instalar, ela fica ligada em toda sessão. /ponytail lite, /ponytail full e /ponytail ultra mudam a intensidade, e /ponytail off desliga. Instale só do repositório DietrichGebert/ponytail: o próprio autor avisa que cópia com arquivo .exe ou .dll não é dele.</p>
+<h2>03 · 3. /rewind</h2>
+<p>Volta pra antes do erro em vez de corrigir por dez mensagens</p>
+<p>Já vem no Claude Code. Quando o Claude pega o caminho errado, cada mensagem de correção leva junto todo o desvio. Com o /rewind, você volta pra antes do erro e pede de novo, do jeito certo.</p>
+<p>Também abre apertando Esc duas vezes com a caixa de mensagem vazia. Ele lista as suas mensagens; escolha o ponto e uma das opções: voltar o código e a conversa, só a conversa ou só o código. Tem ainda Resumir daqui (Summarize from here), que compacta o trecho depois daquele ponto.</p>
+<div class="lbl2">Digite no Claude Code</div>
+<div class="code">/rewind
+04
+4. /compact</div>
+<p>Resume a conversa e libera espaço</p>
+<p>Já vem no Claude Code. Ele resume a conversa até ali e troca o histórico pelo resumo, pra você não arrastar tudo em cada mensagem. Dá pra dizer o que o resumo tem que manter.</p>
+<p>Um cuidado: pra resumir, o /compact lê a conversa inteira, então numa sessão enorme ele mesmo é um pedido grande. Se você não precisa continuar o assunto, o /clear (truque 6) sai de graça.</p>
+<div class="lbl2">Com instrução do que manter</div>
+<div class="code">/compact Foque nas decisões tomadas e no código que mudou
+05
+5. /handoff</div>
+<p>Passa só o que importa pra uma sessão nova</p>
+<p>Skill gratuita (licença MIT) do repositório REMvisual/claude-handoff. Antes de fechar uma sessão, ela escreve um arquivo de passagem com o objetivo, as decisões, o que você já tentou (e por que não deu certo), onde parou e os próximos passos.</p>
+<p>No fim, ela te dá um texto pronto pra colar numa sessão nova. O Claude lê o arquivo e continua dali, sem precisar da conversa velha inteira. O /handoffplan faz o mesmo e ainda escreve um plano por fases.</p>
+<div class="lbl2">Instale no terminal (Mac ou Linux)</div>
+<div class="code">git clone https://github.com/REMvisual/claude-handoff.git
+cp -r claude-handoff/skills/handoff ~/.claude/skills/
+cp -r claude-handoff/skills/handoffplan ~/.claude/skills/</div>
+<p>Pra conferir, digite /handoff no Claude Code: ele tem que aparecer na lista de sugestões.</p>
+<h2>06 · 6. /context e /clear</h2>
+<p>Mostra o que pesa e começa do zero quando muda de assunto</p>
+<p>Os dois já vêm no Claude Code. O /context desenha um quadro colorido com o que está ocupando o contexto (instruções, ferramentas, skills, conversa) e sugere o que enxugar.</p>
+<p>O /clear começa uma conversa nova, com o contexto vazio. Use sempre que mudar pra um assunto que não tem nada a ver com o anterior: contexto velho gasta tokens em toda mensagem seguinte. A conversa antiga não some: ela volta pelo /resume.</p>
+<div class="lbl2">Digite no Claude Code</div>
+<div class="code">/context
+/clear
+Bônus: pra gastar menos no dia a dia
+Veja o gasto da sessão</div>
+<p>O /usage mostra o custo da sessão e o uso do seu plano. Nos planos pagos, ele aponta o que mais está pesando e sugere o que mudar.</p>
+<p>Dê nome antes de limpar</p>
+<p>Use /rename antes do /clear pra achar a conversa depois, no /resume.</p>
+<p>Ensine o /compact a resumir</p>
+<p>No seu CLAUDE.md, crie uma seção Compact instructions dizendo o que o resumo tem que manter, como os resultados dos testes e o código que mudou.</p>
+<p>Pedido específico gasta menos</p>
+<p>Diga o arquivo e o que mudar. Pedido vago faz o Claude sair vasculhando o projeto, e cada arquivo lido vira token.</p>
+<p>Links
+Como reduzir o gasto de tokens
+Documentação do Claude Code
+Lista de comandos do Claude Code
+Documentação do Claude Code
+/rewind e os pontos de restauração
+Documentação do Claude Code
+Ponytail
+GitHub · DietrichGebert/ponytail
+Claude Handoff
+GitHub · REMvisual/claude-handoff
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Faça do /clear um hábito: uma tarefa, uma conversa. Terminou ou mudou de assunto, limpa. E quando a tarefa é longa e você precisa continuar amanhã, rode o /handoff antes de fechar. É o que mais economiza, porque o problema quase nunca é o tamanho da pergunta, e sim o tamanho da conversa que vai junto.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m30/guia.pdf">https://guias.avoraai.io/m30/guia.pdf</a></td><td>Caminho padrão /m30/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m30</td><td><a href="https://guias.avoraai.io/m30/obrigado">https://guias.avoraai.io/m30/obrigado</a></td></tr><tr><td>Como reduzir o gasto de tokens Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/costs">https://code.claude.com/docs/en/costs</a></td></tr><tr><td>Lista de comandos do Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/commands">https://code.claude.com/docs/en/commands</a></td></tr><tr><td>/rewind e os pontos de restauração Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/checkpointing">https://code.claude.com/docs/en/checkpointing</a></td></tr><tr><td>Ponytail GitHub · DietrichGebert/ponytail</td><td><a href="https://github.com/DietrichGebert/ponytail">https://github.com/DietrichGebert/ponytail</a></td></tr><tr><td>Claude Handoff GitHub · REMvisual/claude-handoff</td><td><a href="https://github.com/REMvisual/claude-handoff">https://github.com/REMvisual/claude-handoff</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgIikrxiYF9/">https://www.instagram.com/p/DgIikrxiYF9/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgIikrxiYF9//">instagram.com/p/DgIikrxiYF9/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: claude-gasta-seus-tokens.</footer></div></body></html>
