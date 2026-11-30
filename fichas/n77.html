@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n77 · Os 3 modelos do Claude trabalhando juntos — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 3 modelos do Claude trabalhando juntos</h1><p class="lead">Guia n77 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Os 3 modelos do Claude trabalhando juntos</p>
-<p>O Claude tem três modelos: o Opus, o mais forte e o mais caro; o Sonnet, o do meio; e o Haiku, o mais rápido e o mais barato. Usar o Opus pra tudo, até pra procurar um arquivo, é o jeito mais rápido de gastar o seu limite.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n77 · Os 3 modelos do Claude trabalhando juntos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 3 modelos do Claude trabalhando juntos</h1><p class="meta-line"><span class="id">n77</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/n77/obrigado">ver original</a></p><div class="raw"><p>O Claude tem três modelos: o Opus, o mais forte e o mais caro; o Sonnet, o do meio; e o Haiku, o mais rápido e o mais barato. Usar o Opus pra tudo, até pra procurar um arquivo, é o jeito mais rápido de gastar o seu limite.</p>
 <p>A própria Anthropic tem um jeito de juntar os três no Claude Code: o Sonnet faz o trabalho do dia a dia, o Opus vira o conselheiro e só entra nos momentos difíceis, e as tarefas pequenas ficam com os ajudantes no Haiku. Em vez de rodar o Opus o tempo todo, ele só pensa quando importa.</p>
 <p>Tudo aqui foi conferido na documentação oficial do Claude Code e no blog da Anthropic em 28 de novembro de 2026. O conselheiro ainda é um recurso experimental: se algum passo não bater, vale o que está no link oficial.</p>
 <p>Passo a passo</p>
@@ -13,39 +11,39 @@
 <p>Dentro do Claude Code</p>
 <p>Digite no Claude Code o comando abaixo. A economia vem daqui: quem faz o trabalho pesado é o Sonnet. Se o principal continuar no Opus, o conselheiro Opus vira só uma segunda opinião e não economiza.</p>
 <div class="lbl2">No Claude Code</div>
-<div class="code">/model sonnet
-03
-3 · Ajuste 2: o Opus como conselheiro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/model sonnet</div></div>
+<h2>03 · 3 · Ajuste 2: o Opus como conselheiro</h2>
 <p>Um comando, e ele fica salvo</p>
 <p>Digite o comando abaixo. O Claude Code confirma com Advisor set to e o nome do modelo. A escolha fica salva nas suas configurações e vale nas próximas sessões.</p>
 <div class="lbl2">No Claude Code</div>
-<div class="code">/advisor opus</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/advisor opus</div></div>
 <p>Quando o Claude consultar o conselheiro, aparece uma linha Advising com o nome do modelo. Quando ele termina, a linha mostra Reviewed.</p>
 <p>Ao ligar, o Claude Code avisa que o conselheiro é experimental e pode usar mais tokens. É normal: cada consulta também conta.</p>
 <h2>04 · 4 · Ajuste 3: os ajudantes no Haiku</h2>
 <p>Uma configuração, colada uma vez</p>
 <p>Esse ajuste não é um comando: é um bloco que vai no arquivo de configurações do Claude Code, o settings.json (o seu fica em ~/.claude/settings.json). Se o arquivo já tiver outras coisas, junte só a parte do env. Se preferir, peça pro próprio Claude: &quot;coloca esse bloco env no meu settings.json&quot;.</p>
 <div class="lbl2">~/.claude/settings.json</div>
-<div class="code">{
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
   &quot;env&quot;: {
     &quot;CLAUDE_CODE_SUBAGENT_MODEL&quot;: &quot;haiku&quot;,
     &quot;CLAUDE_CODE_SUBAGENT_MODEL_FORCE&quot;: &quot;1&quot;
   }
-}</div>
+}</div></div>
 <p>Com as duas linhas, todos os ajudantes passam a rodar no Haiku, inclusive o de explorar arquivos, que por padrão usaria o modelo da conversa. Precisa do Claude Code 2.1.257 ou mais novo. Feche e abra o Claude Code depois de salvar.</p>
 <h2>05 · 5 · Confira se está funcionando</h2>
 <p>Gasto e modelo de cada ajudante</p>
 <p>Pra ver quanto você está gastando (o conselheiro entra nesse total), use o comando abaixo. Pra ver em qual modelo cada ajudante está rodando, use /tasks enquanto um ajudante estiver trabalhando: o modelo aparece na linha dele.</p>
 <div class="lbl2">No Claude Code</div>
-<div class="code">/usage</div>
-<p>/tasks</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/usage
+
+/tasks</div></div>
 <h2>06 · 6 · Pra desligar quando quiser</h2>
 <p>Volta tudo como era</p>
 <p>O conselheiro desliga com o comando abaixo. Pra voltar o principal pro Opus, use /model opus. Pros ajudantes, apague o bloco env que você colou no settings.json.</p>
 <div class="lbl2">No Claude Code</div>
-<div class="code">/advisor off
-Bônus: cuidados antes de usar
-É experimental</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/advisor off</div></div>
+<p>Bônus: cuidados antes de usar
+É experimental</p>
 <p>O conselheiro ainda é experimental. A própria Anthropic avisa que o jeito de funcionar, o preço e onde ele está disponível podem mudar.</p>
 <p>A consulta conta no limite</p>
 <p>No plano por assinatura, cada consulta ao conselheiro conta no limite do plano. A conta fecha porque ele só entra em alguns momentos, em vez de o Opus rodar o tempo todo.</p>
@@ -65,4 +63,4 @@ Reel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Faça os três ajustes e trabalhe normal por uns dias. Depois abra o /usage e compare com a semana anterior: é ali que você vê se o seu limite está durando mais.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n77/guia.pdf">https://guias.avoraai.io/n77/guia.pdf</a></td><td>Caminho padrão /n77/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n77</td><td><a href="https://guias.avoraai.io/n77/obrigado">https://guias.avoraai.io/n77/obrigado</a></td></tr><tr><td>O conselheiro (advisor) Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/advisor">https://code.claude.com/docs/en/advisor</a></td></tr><tr><td>Ajudantes (subagentes) Documentação oficial: modelo dos ajudantes</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>The advisor strategy Blog da Anthropic, abril de 2026</td><td><a href="https://claude.com/blog/the-advisor-strategy">https://claude.com/blog/the-advisor-strategy</a></td></tr><tr><td>Reel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/reel/DgVAHD2A2ry/">https://www.instagram.com/reel/DgVAHD2A2ry/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/DgVAHD2A2ry//">instagram.com/reel/DgVAHD2A2ry/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: tres-modelos-economia.</footer></div></body></html>
+<p>Faça os três ajustes e trabalhe normal por uns dias. Depois abra o /usage e compare com a semana anterior: é ali que você vê se o seu limite está durando mais.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/advisor">O conselheiro (advisor) Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Ajudantes (subagentes) Documentação oficial: modelo dos ajudantes</a><span>code.claude.com</span></li><li><a href="https://claude.com/blog/the-advisor-strategy">The advisor strategy Blog da Anthropic, abril de 2026</a><span>claude.com</span></li><li><a href="https://www.instagram.com/reel/DgVAHD2A2ry/">Reel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

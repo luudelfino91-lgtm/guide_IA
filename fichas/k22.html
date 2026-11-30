@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k22 · Monte o seu Jarvis com o Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Monte o seu Jarvis com o Claude Code</h1><p class="lead">Guia k22 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Monte o seu Jarvis com o Claude Code</p>
-<p>A ideia do carrossel: em vez de abrir um chat e digitar tudo de novo todo dia, você monta um assistente que mora no seu computador. Ele sabe fazer as suas tarefas repetidas (skills), lembra dos seus projetos (memória), ouve e responde em voz alta (voz), escolhe o modelo certo pra cada pedido (roteador) e tem uma página com botões (painel).</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k22 · Monte o seu Jarvis com o Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Monte o seu Jarvis com o Claude Code</h1><p class="meta-line"><span class="id">k22</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/k22/obrigado">ver original</a></p><div class="raw"><p>A ideia do carrossel: em vez de abrir um chat e digitar tudo de novo todo dia, você monta um assistente que mora no seu computador. Ele sabe fazer as suas tarefas repetidas (skills), lembra dos seus projetos (memória), ouve e responde em voz alta (voz), escolhe o modelo certo pra cada pedido (roteador) e tem uma página com botões (painel).</p>
 <p>Quem faz o trabalho pesado é o Claude Code, o Claude que trabalha com arquivos e programas no seu computador. Você não precisa saber programar: em cada passo, você cola um prompt e o Claude Code monta a parte que falta.</p>
 <p>Sendo honesto: o programa do Jarvis roda no seu computador, mas o Claude responde pela internet. O áudio da sua voz pode ficar no computador (passo 3), o texto do pedido vai pro Claude. E monte um passo de cada vez: cada passo já funciona sozinho.</p>
 <p>Os 5 passos</p>
@@ -10,75 +8,86 @@
 <p>Instalar o Claude Code: abra o Terminal e cole o comando oficial (no bloco abaixo: um pra Mac e Linux, outro pro Windows, no PowerShell). Num terminal novo, claude --version tem que mostrar um número.</p>
 <p>Criar a casa do Jarvis: os últimos comandos do bloco criam uma pasta jarvis na sua pasta pessoal, entram nela e abrem o Claude Code. Tudo o que você montar daqui pra frente fica dentro dessa pasta.</p>
 <div class="lbl2">Comandos (um por vez, no Terminal)</div>
-<div class="code"># Instalar o Claude Code (Mac e Linux)
-curl -fsSL https://claude.ai/install.sh | bash</div>
-<p># Instalar o Claude Code (Windows, no PowerShell)
-irm https://claude.ai/install.ps1 | iex</p>
-<p># Criar a pasta do Jarvis e abrir o Claude nela
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Instalar o Claude Code (Mac e Linux)
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Instalar o Claude Code (Windows, no PowerShell)
+irm https://claude.ai/install.ps1 | iex
+
+# Criar a pasta do Jarvis e abrir o Claude nela
 mkdir ~/jarvis
 cd ~/jarvis
-claude</p>
+claude</div></div>
 <h2>02 · 1. Ensine suas skills</h2>
 <p>Tarefa escrita uma vez, repetida sempre</p>
 <p>Uma skill é um arquivo de instruções (SKILL.md) que ensina uma tarefa ao Claude. Depois de criada, você chama pelo nome, tipo /roteiro-reel, ou o Claude usa sozinho quando faz sentido.</p>
 <p>Achar o que você repete: se você já usa o Claude Code, rode /insights. Ele analisa as suas sessões recentes neste computador e gera um relatório (fica em ~/.claude/usage-data/report.html). Depois, cole o prompt abaixo. Se você está começando agora, troque a primeira linha por uma lista das tarefas que você faz toda semana.</p>
 <p>Os nomes do carrossel (/resumo-manha, /roteiro-reel, /relatorio, /estudo, /responde-email, /planeja-dia) são exemplos. Os seus vão sair do que você faz de verdade.</p>
 <div class="lbl2">Prompt 1 (achar e criar as skills)</div>
-<div class="code">Leia o relatório do /insights em ~/.claude/usage-data/report.html.</div>
-<p>1. Liste as tarefas que eu repito com mais frequência (no máximo 6), com uma frase sobre cada uma.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia o relatório do /insights em ~/.claude/usage-data/report.html.
+
+1. Liste as tarefas que eu repito com mais frequência (no máximo 6), com uma frase sobre cada uma.
 2. Para cada tarefa, proponha uma skill: nome curto em minúsculas com hífen, o que ela recebe, o que ela entrega e onde salva o resultado.
-3. Espere eu escolher quais criar.</p>
-<p>Depois que eu escolher, crie cada skill em ~/.claude/skills/&lt;nome&gt;/SKILL.md, seguindo a documentação oficial de skills do Claude Code. Escreva as instruções em português, passo a passo, e me mostre como chamar cada uma.</p>
+3. Espere eu escolher quais criar.
+
+Depois que eu escolher, crie cada skill em ~/.claude/skills/&lt;nome&gt;/SKILL.md, seguindo a documentação oficial de skills do Claude Code. Escreva as instruções em português, passo a passo, e me mostre como chamar cada uma.</div></div>
 <h2>03 · 2. Dê uma memória</h2>
 <p>Um cofre de notas e o CLAUDE.md</p>
 <p>A memória do Jarvis são pastas comuns com arquivos de texto. Dá pra abrir e organizar tudo no Obsidian, um app de notas grátis (obsidian.md) que lê essas pastas como um &quot;cofre&quot; e mostra as ligações entre as notas num mapa.</p>
 <p>O arquivo mais importante é o CLAUDE.md: o Claude Code lê esse arquivo no começo de toda sessão. É ali que fica quem você é, como as pastas estão organizadas e onde cada coisa deve ser salva. Pra editar depois, use /memory dentro do Claude Code.</p>
 <p>Com isso, cada plano, roteiro e resumo que o Jarvis faz vira uma nota no cofre, e você pode perguntar depois: &quot;o que eu decidi na segunda?&quot;.</p>
 <div class="lbl2">Prompt 2 (o cofre e o CLAUDE.md)</div>
-<div class="code">Monte a memória do meu assistente dentro desta pasta:</div>
-<p>1. Crie a pasta cofre/ com as subpastas entrada/ (tudo que eu anoto), notas/ (o que eu sei, organizado por assunto) e saidas/ (o que você entrega: roteiros, resumos, planos).
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monte a memória do meu assistente dentro desta pasta:
+
+1. Crie a pasta cofre/ com as subpastas entrada/ (tudo que eu anoto), notas/ (o que eu sei, organizado por assunto) e saidas/ (o que você entrega: roteiros, resumos, planos).
 2. Crie o CLAUDE.md desta pasta, em português, com:
    - quem eu sou e o meu trabalho: [ESCREVA 2 OU 3 LINHAS SOBRE VOCÊ]
    - como o cofre está organizado e o que vai em cada pasta;
    - a regra: todo plano, roteiro ou resumo que você fizer vira uma nota em cofre/saidas/, com a data no nome do arquivo;
    - antes de responder sobre algo que eu já fiz ou decidi, procure primeiro no cofre.
-3. Mantenha o CLAUDE.md curto: só o que vale para toda sessão.</p>
+3. Mantenha o CLAUDE.md curto: só o que vale para toda sessão.</div></div>
 <h2>04 · 3. Dê uma voz</h2>
 <p>Do jeito simples ao Jarvis completo</p>
 <p>Jeito simples (já vem no Claude Code): digite /voice e depois segure a barra de espaço enquanto fala. O que você fala vira texto no Claude Code. Precisa de conta do Claude.ai, o áudio é transcrito nos servidores da Anthropic e a transcrição não gasta o seu plano. Mas ele não responde em voz alta.</p>
 <p>Jeito Jarvis (ouve e fala, com o áudio no seu computador): são dois modelos abertos e grátis. O faster-whisper transforma a sua fala em texto, e o Kokoro (pelo pacote kokoro-onnx) transforma a resposta em fala. O Kokoro tem vozes em português do Brasil (pf_dora, pm_alex e pm_santa). No meio, o seu texto vai pro Claude com o comando claude -p, que roda o Claude Code sem abrir a tela de conversa, já com as suas skills e a sua memória.</p>
 <p>Precisa do Python instalado (python.org). O Claude Code instala o resto: é só colar o prompt abaixo. A voz em português do Kokoro é boa, mas não é perfeita: teste e escolha a voz de que você gosta mais.</p>
 <div class="lbl2">Prompt 3 (o Jarvis que ouve e fala)</div>
-<div class="code">Crie um assistente de voz em Python nesta pasta, chamado jarvis.py:</div>
-<p>1. Enquanto eu seguro uma tecla de atalho, ele grava o microfone. Quando eu solto, transcreve com o faster-whisper (modelo small, idioma português), tudo local.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um assistente de voz em Python nesta pasta, chamado jarvis.py:
+
+1. Enquanto eu seguro uma tecla de atalho, ele grava o microfone. Quando eu solto, transcreve com o faster-whisper (modelo small, idioma português), tudo local.
 2. Manda o texto para o Claude Code com: claude -p &quot;&lt;texto&gt;&quot;, rodando nesta pasta (assim ele usa as minhas skills e o CLAUDE.md).
 3. Lê a resposta em voz alta com o kokoro-onnx, voz pf_dora, em português do Brasil. Baixe os arquivos do modelo indicados no README do kokoro-onnx.
-4. Fala só um resumo curto da resposta; o texto completo fica salvo em cofre/saidas/.</p>
-<p>Use um ambiente separado do Python (venv), me diga a tecla de atalho e como ligar o assistente. Se algo precisar de permissão do sistema (microfone, teclado), me explique onde liberar.</p>
+4. Fala só um resumo curto da resposta; o texto completo fica salvo em cofre/saidas/.
+
+Use um ambiente separado do Python (venv), me diga a tecla de atalho e como ligar o assistente. Se algo precisar de permissão do sistema (microfone, teclado), me explique onde liberar.</div></div>
 <h2>05 · 4. Separe cada pedido</h2>
 <p>Rápido quando é fácil, esperto quando é difícil</p>
 <p>Nem todo pedido precisa do modelo mais forte. O roteador olha o pedido e escolhe o caminho:</p>
 <p>Na hora: abrir, tocar ou mostrar algo que já existe (&quot;abre o resumo de hoje&quot;). Não chama modelo nenhum: é só abrir o arquivo. Rápido: pergunta curta, resposta curta. Vai pro Claude Haiku 5.5, o modelo rápido do Claude, com claude -p --model haiku. Profundo: trabalho de verdade (roteiro, relatório, pesquisa). Vai pro Claude Code completo, com as skills.</p>
 <p>Assim o Jarvis responde mais rápido no dia a dia e gasta menos do seu plano.</p>
 <div class="lbl2">Prompt 4 (o roteador)</div>
-<div class="code">Adicione um roteador ao jarvis.py. Antes de chamar o Claude, ele classifica o pedido em 3 níveis:</div>
-<p>1. NA HORA: pedidos de abrir, tocar ou mostrar algo que já existe no cofre (ex.: &quot;abre o resumo de hoje&quot;). Resolva sem modelo: ache o arquivo mais recente que combina e abra ou leia em voz alta.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Adicione um roteador ao jarvis.py. Antes de chamar o Claude, ele classifica o pedido em 3 níveis:
+
+1. NA HORA: pedidos de abrir, tocar ou mostrar algo que já existe no cofre (ex.: &quot;abre o resumo de hoje&quot;). Resolva sem modelo: ache o arquivo mais recente que combina e abra ou leia em voz alta.
 2. RÁPIDO: perguntas curtas que pedem resposta curta. Use: claude -p --model haiku &quot;&lt;pedido&gt;&quot;.
-3. PROFUNDO: tarefas que pedem uma skill ou trabalho longo (roteiro, relatório, pesquisa). Use: claude -p &quot;&lt;pedido&gt;&quot; nesta pasta, com as skills.</p>
-<p>Comece com regras simples por palavras-chave para o nível 1. Para separar o 2 do 3, use o próprio Haiku com uma pergunta curta de classificação. Registre em cofre/saidas/log.md cada pedido e o nível escolhido, para eu ajustar depois.</p>
+3. PROFUNDO: tarefas que pedem uma skill ou trabalho longo (roteiro, relatório, pesquisa). Use: claude -p &quot;&lt;pedido&gt;&quot; nesta pasta, com as skills.
+
+Comece com regras simples por palavras-chave para o nível 1. Para separar o 2 do 3, use o próprio Haiku com uma pergunta curta de classificação. Registre em cofre/saidas/log.md cada pedido e o nível escolhido, para eu ajustar depois.</div></div>
 <h2>06 · 5. Dê um rosto</h2>
 <p>Uma página com botões, sem terminal</p>
 <p>O último passo é um painel: uma página que abre no seu navegador (no endereço localhost:3000, que só existe no seu computador) com um botão pra cada skill, as notas do dia e uma barra pra falar.</p>
 <p>Um toque roda a skill, o resultado vai pro cofre, e você não precisa abrir o terminal.</p>
 <div class="lbl2">Prompt 5 (o painel)</div>
-<div class="code">Crie um painel local para o meu assistente, que abre em http://localhost:3000:</div>
-<p>1. Tela &quot;Hoje&quot; com &quot;Bom dia&quot;, o número de tarefas do dia e as últimas notas de cofre/saidas/.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um painel local para o meu assistente, que abre em http://localhost:3000:
+
+1. Tela &quot;Hoje&quot; com &quot;Bom dia&quot;, o número de tarefas do dia e as últimas notas de cofre/saidas/.
 2. Um botão para cada skill de ~/.claude/skills/. Ao clicar, roda a skill com claude -p, mostra &quot;rodando&quot; e depois &quot;pronto, salvo no cofre&quot;.
 3. Menu lateral: Hoje, Skills, Cofre (lista as notas e abre cada uma), Relatórios e Voz.
 4. Uma barra embaixo que liga o mesmo atalho de voz do jarvis.py.
-5. Visual simples e limpo, fundo claro, com uma cor de destaque.</p>
-<p>Só deve funcionar no meu computador (sem acesso de fora). Me diga o comando para abrir o painel.
-Bônus: antes de usar todo dia
+5. Visual simples e limpo, fundo claro, com uma cor de destaque.
+
+Só deve funcionar no meu computador (sem acesso de fora). Me diga o comando para abrir o painel.</div></div>
+<p>Bônus: antes de usar todo dia
 O que fica no computador</p>
 <p>No jeito Jarvis, o áudio da sua voz e a voz da resposta ficam no seu computador. O texto de cada pedido vai pro Claude pela internet. No /voice do Claude Code, o áudio vai pra Anthropic ser transcrito.</p>
 <p>O que gasta do seu plano</p>
@@ -87,28 +96,5 @@ O que fica no computador</p>
 <p>O Claude Code pede permissão antes de mexer em arquivos e rodar comandos. Libere só o que o Jarvis precisa, e só dentro da pasta dele.</p>
 <p>Um passo de cada vez</p>
 <p>Cada passo funciona sozinho. Só skills + memória já trocam o &quot;explica tudo de novo&quot; por &quot;faz do jeito de sempre&quot;. A voz e o painel são o acabamento.</p>
-<p>Links
-Instalar o Claude Code
-Documentação oficial
-Skills do Claude Code
-Documentação oficial
-Memória e CLAUDE.md
-Documentação oficial
-Falar com o Claude Code (/voice)
-Documentação oficial
-Rodar o Claude Code por comando (claude -p)
-Documentação oficial
-Obsidian
-App de notas grátis
-faster-whisper (fala → texto)
-GitHub
-kokoro-onnx (texto → fala)
-GitHub
-Vozes do Kokoro
-Hugging Face
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pelo passo 1 e pelo 2 e use por uma semana sem voz. Toda vez que você explicar a mesma coisa duas vezes pro Claude, peça pra ele guardar isso no CLAUDE.md ou virar uma skill. Quando o Jarvis já souber fazer o seu trabalho do jeito certo, aí sim vale dar voz e rosto pra ele.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k22/guia.pdf">https://guias.avoraai.io/k22/guia.pdf</a></td><td>Caminho padrão /k22/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k22</td><td><a href="https://guias.avoraai.io/k22/obrigado">https://guias.avoraai.io/k22/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Skills do Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Memória e CLAUDE.md Documentação oficial</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Falar com o Claude Code (/voice) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/voice-dictation">https://code.claude.com/docs/en/voice-dictation</a></td></tr><tr><td>Rodar o Claude Code por comando (claude -p) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/headless">https://code.claude.com/docs/en/headless</a></td></tr><tr><td>Obsidian App de notas grátis</td><td><a href="https://obsidian.md/">https://obsidian.md/</a></td></tr><tr><td>faster-whisper (fala → texto) GitHub</td><td><a href="https://github.com/SYSTRAN/faster-whisper">https://github.com/SYSTRAN/faster-whisper</a></td></tr><tr><td>kokoro-onnx (texto → fala) GitHub</td><td><a href="https://github.com/thewh1teagle/kokoro-onnx">https://github.com/thewh1teagle/kokoro-onnx</a></td></tr><tr><td>Vozes do Kokoro Hugging Face</td><td><a href="https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md">https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df4i38kACHl/">https://www.instagram.com/p/Df4i38kACHl/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df4i38kACHl//">instagram.com/p/Df4i38kACHl/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: jarvis-claude-code.</footer></div></body></html>
+<p>Comece pelo passo 1 e pelo 2 e use por uma semana sem voz. Toda vez que você explicar a mesma coisa duas vezes pro Claude, peça pra ele guardar isso no CLAUDE.md ou virar uma skill. Quando o Jarvis já souber fazer o seu trabalho do jeito certo, aí sim vale dar voz e rosto pra ele.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills do Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">Memória e CLAUDE.md Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/voice-dictation">Falar com o Claude Code (/voice) Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/headless">Rodar o Claude Code por comando (claude -p) Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://obsidian.md/">Obsidian App de notas grátis</a><span>obsidian.md</span></li><li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper (fala → texto) GitHub</a><span>github.com</span></li><li><a href="https://github.com/thewh1teagle/kokoro-onnx">kokoro-onnx (texto → fala) GitHub</a><span>github.com</span></li><li><a href="https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md">Vozes do Kokoro Hugging Face</a><span>huggingface.co</span></li><li><a href="https://www.instagram.com/p/Df4i38kACHl/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

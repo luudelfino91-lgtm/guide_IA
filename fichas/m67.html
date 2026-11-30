@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m67 · O Code Mode do Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O Code Mode do Claude Code</h1><p class="lead">Guia m67 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O Code Mode do Claude Code</p>
-<p>Do jeito normal, o Claude Code usa uma ferramenta por vez: lê um arquivo, roda um comando, edita outro arquivo. A cada uma, ele lê o resultado inteiro e só então decide o próximo passo. Dez ferramentas, dez idas e voltas, e tudo o que ele leu fica na conversa.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m67 · O Code Mode do Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Code Mode do Claude Code</h1><p class="meta-line"><span class="id">m67</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/m67/obrigado">ver original</a></p><div class="raw"><p>Do jeito normal, o Claude Code usa uma ferramenta por vez: lê um arquivo, roda um comando, edita outro arquivo. A cada uma, ele lê o resultado inteiro e só então decide o próximo passo. Dez ferramentas, dez idas e voltas, e tudo o que ele leu fica na conversa.</p>
 <p>No Code Mode, o Claude escreve um pequeno programa em JavaScript que faz essas chamadas por ele. Um programa só pode rodar vários comandos ao mesmo tempo, usar um resultado no passo seguinte e devolver pro Claude só a parte que interessa. Você continua pedindo do mesmo jeito, em português; a diferença está em como o trabalho é feito por trás.</p>
 <p>Importante: é um recurso experimental, que vem desligado e pode mudar ou sumir em qualquer versão. Ele não deixa o Claude mais inteligente. Ele tira o excesso da conversa. Por isso, o passo 4 mostra como testar no seu projeto antes de adotar.</p>
 <p>Passo a passo</p>
@@ -10,67 +8,62 @@
 <p>Abra o terminal na pasta do seu projeto e inicie o Claude Code com a linha abaixo. Na primeira vez, ele pede uma confirmação: escolha Yes, turn on Code Mode. O Claude Code reinicia e mostra no topo a linha Code Mode (experimental) is on.</p>
 <p>Funciona só no claude dentro do terminal. O painel do VS Code, o app Desktop e as sessões na nuvem ignoram. E, ligado assim, ele vale só pra essa sessão: da próxima vez que você digitar só claude, ele volta desligado.</p>
 <div class="lbl2">Cole só as linhas do seu sistema</div>
-<div class="code"># Mac, Linux ou WSL
-CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude</div>
-<p># Windows (PowerShell)
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Mac, Linux ou WSL
+CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude
+
+# Windows (PowerShell)
 $env:CLAUDE_CODE_EXPERIMENTAL_CODE_MODE = &quot;1&quot;
-claude</p>
+claude</div></div>
 <h2>02 · Passo 1b: deixa ligado em toda sessão</h2>
 <p>No settings.json do seu usuário</p>
 <p>Pra não digitar a linha toda vez, coloque o bloco abaixo no arquivo ~/.claude/settings.json (se o arquivo já tiver outras configurações, junte o env com elas) e abra o claude normalmente.</p>
 <p>Tem que ser no settings do seu usuário. O Claude Code ignora essa variável no settings de um projeto, pra que um repositório baixado da internet não ligue o Code Mode por você.</p>
 <p>No Windows, use as duas linhas do PowerShell do passo 1 (ou este mesmo arquivo). No Windows ele também precisa do Git for Windows instalado.</p>
 <div class="lbl2">~/.claude/settings.json</div>
-<div class="code">{
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
   &quot;env&quot;: {
     &quot;CLAUDE_CODE_EXPERIMENTAL_CODE_MODE&quot;: &quot;1&quot;
   }
-}
-03
-Passo 2: passa a tarefa grande de uma vez</div>
+}</div></div>
+<h2>03 · Passo 2: passa a tarefa grande de uma vez</h2>
 <p>Mais passos, mais vantagem</p>
 <p>Cada ferramenta a mais é uma ida e volta que o Code Mode junta num programa só. Por isso ele rende mais em tarefas com muitos passos parecidos: a mesma mudança em vários arquivos, uma busca que precisa de filtro, vários comandos que podem rodar juntos.</p>
 <p>Mande a tarefa inteira num pedido só, não um passo por vez, e peça os testes no mesmo pedido, pra ele conferir o próprio trabalho. Troque o exemplo abaixo pela sua tarefa.</p>
 <p>No modo auto (ou no bypassPermissions), o programa roda do começo ao fim sem pedir permissão a cada passo, e dá pra seguir conversando enquanto ele roda em segundo plano (até 2 horas). Nos outros modos, você espera terminar, e ele para em 10 minutos. Antes de soltar uma tarefa grande, faça um git commit: se algo sair errado, você desfaz tudo de uma vez.</p>
 <div class="lbl2">Pedido 1 · tarefa grande</div>
-<div class="code">Troca o telefone antigo pelo novo em todas as páginas do site. Depois roda os testes e corrige o que falhar. No fim, me mostra a lista dos arquivos que mudaram.
-04
-Passo 3: busca em tudo, lê menos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Troca o telefone antigo pelo novo em todas as páginas do site. Depois roda os testes e corrige o que falhar. No fim, me mostra a lista dos arquivos que mudaram.</div></div>
+<h2>04 · Passo 3: busca em tudo, lê menos</h2>
 <p>O programa lê os arquivos; o Claude lê só o resultado</p>
 <p>Numa busca grande, o programa abre os arquivos, filtra e devolve só o resumo. O Claude não precisa ler cada arquivo inteiro na conversa.</p>
 <p>Pra isso funcionar bem, peça sempre um formato curto de volta: uma contagem, uma lista ou uma tabela, nunca o conteúdo inteiro. Diga o formato: top 10, agrupado por pasta, uma linha cada.</p>
 <div class="lbl2">Pedido 2 · busca com filtro</div>
-<div class="code">Acha todas as páginas do site que estão sem descrição. Agrupa por pasta e me mostra as 10 primeiras, uma linha cada, com o caminho do arquivo.
-05
-Passo 4: confere se valeu a pena</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Acha todas as páginas do site que estão sem descrição. Agrupa por pasta e me mostra as 10 primeiras, uma linha cada, com o caminho do arquivo.</div></div>
+<h2>05 · Passo 4: confere se valeu a pena</h2>
 <p>O mesmo pedido, ligado e desligado</p>
 <p>Economizar não adianta se o trabalho piorar. Faça o teste no seu próprio projeto, com uma tarefa real:</p>
 <p>1. Faça um git commit pra ter um ponto de volta. 2. Abra o claude sem o Code Mode, mande o pedido abaixo e anote quantos testes passaram e quanto tempo levou. Rode /usage e anote o uso de tokens da sessão (bloco Session). 3. Desfaça as mudanças (git checkout . ou git stash), feche e abra com o Code Mode ligado. 4. Mande o mesmo pedido e anote os mesmos três números.</p>
 <p>Compare: testes passando, tokens e tempo. Se os testes continuam passando e os outros números caem, ele vale pra esse tipo de tarefa. Se não muda nada, use o claude normal. Pra ver o programa que o Claude escreveu, aperte Ctrl+O e abra a linha Code; aperte de novo pra voltar.</p>
 <div class="lbl2">Pedido 3 · teste de qualidade</div>
-<div class="code">Faz essa mudança, roda todos os testes e me mostra quantos passaram e quanto tempo levou.
-06
-Passo 5: faz em lote, testa 2 antes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faz essa mudança, roda todos os testes e me mostra quantos passaram e quanto tempo levou.</div></div>
+<h2>06 · Passo 5: faz em lote, testa 2 antes</h2>
 <p>Onde ele mais rende</p>
 <p>O Code Mode brilha quando a mesma tarefa se repete muitas vezes. Mas, antes de mandar ele mexer em 100 páginas, peça 2 primeiro, confira e só então libere o resto usando essas 2 como modelo.</p>
 <p>Bom pra: a mesma mudança em muitas páginas, buscar e trocar em todos os arquivos, listas grandes com o top 10 de volta, vários comandos de uma vez. Não é pra: pergunta rápida de 1 passo, tarefa em que você quer decidir cada passo, nada que precise do Claude no Chrome ou do uso do computador, e sessão que você quer continuar no app ou no VS Code.</p>
 <div class="lbl2">Pedido 4 · trabalho em lote</div>
-<div class="code">Atualiza essas 2 páginas primeiro e para, pra eu conferir. Quando eu aprovar, usa elas de modelo pras outras 98.
-07
-Atalho: cm liga, claude não</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Atualiza essas 2 páginas primeiro e para, pra eu conferir. Quando eu aprovar, usa elas de modelo pras outras 98.</div></div>
+<h2>07 · Atalho: cm liga, claude não</h2>
 <p>Uma palavra no terminal</p>
 <p>Pra escolher na hora, crie um atalho. Cole a linha abaixo no fim do arquivo ~/.zshrc (no Mac) ou ~/.bashrc (no Linux), feche e abra o terminal. Daí em diante, cm abre o Claude Code com o Code Mode, e claude abre normal, quando você precisar do Chrome ou do uso do computador.</p>
 <div class="lbl2">~/.zshrc</div>
-<div class="code">alias cm=&#x27;CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude&#x27;
-08
-Desligar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">alias cm=&#x27;CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1 claude&#x27;</div></div>
+<h2>08 · Desligar</h2>
 <p>Um 0 vence qualquer 1</p>
 <p>Tire a variável do terminal, do ~/.claude/settings.json e de qualquer arquivo passado com --settings, e abra uma sessão nova. Ou troque o valor por 0: com um 0 em qualquer um desses lugares, o Code Mode fica desligado mesmo que haja um 1 em outro.</p>
 <p>Atenção: uma sessão que começou no Code Mode só pode ser retomada (claude --continue ou claude --resume) com ele ligado.</p>
 <div class="lbl2">Abrir sem o Code Mode</div>
-<div class="code">CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=0 claude
-Os limites e o que fazer quando não liga
-O que para no Code Mode</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=0 claude</div></div>
+<p>Os limites e o que fazer quando não liga
+O que para no Code Mode</p>
 <p>Claude no Chrome, uso do computador e Remote Control não funcionam. Também não dá pra levar a sessão pro app Desktop nem virar sessão em segundo plano.</p>
 <p>Sandbox</p>
 <p>Só os comandos do terminal rodam dentro da sandbox. O próprio programa e o que ele faz em arquivos, na web e em MCP rodam fora dela.</p>
@@ -80,18 +73,5 @@ O que para no Code Mode</div>
 <p>O motivo vem na mesma linha e no /status. Versão antiga: claude update. &quot;Isn&#x27;t open to your account yet&quot;: confira a internet e tente outro dia. &quot;Only works with Opus 5.5, Sonnet 5.5…&quot;: escolha um modelo da lista com --model claude-opus-5-5. &quot;API key helper&quot;: tire o apiKeyHelper e entre com login normal.</p>
 <p>Nenhuma linha sobre o Code Mode</p>
 <p>Confira a versão e se a variável está em 1 no terminal ou no settings do seu usuário, sem nenhum 0 esquecido em outro lugar.</p>
-<p>Links
-Code Mode
-Documentação oficial
-Variáveis de ambiente
-Documentação oficial
-Acompanhar o uso (/usage)
-Documentação oficial
-Modos de permissão (modo auto)
-Documentação oficial
-Instalar e atualizar o Claude Code
-Documentação oficial
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não deixa o Code Mode ligado pra tudo logo de cara. Cria o atalho cm e usa só nas tarefas repetitivas, aquelas de mexer em dezenas de arquivos. Faz o teste do passo 4 uma vez com uma tarefa sua: o número que vale é o do seu projeto, não o de ninguém na internet.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m67/guia.pdf">https://guias.avoraai.io/m67/guia.pdf</a></td><td>Caminho padrão /m67/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m67</td><td><a href="https://guias.avoraai.io/m67/obrigado">https://guias.avoraai.io/m67/obrigado</a></td></tr><tr><td>Code Mode Documentação oficial</td><td><a href="https://code.claude.com/docs/en/code-mode">https://code.claude.com/docs/en/code-mode</a></td></tr><tr><td>Variáveis de ambiente Documentação oficial</td><td><a href="https://code.claude.com/docs/en/env-vars">https://code.claude.com/docs/en/env-vars</a></td></tr><tr><td>Acompanhar o uso (/usage) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/costs">https://code.claude.com/docs/en/costs</a></td></tr><tr><td>Modos de permissão (modo auto) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/permission-modes">https://code.claude.com/docs/en/permission-modes</a></td></tr><tr><td>Instalar e atualizar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: claude-code-rele-chat-economia.</footer></div></body></html>
+<p>Não deixa o Code Mode ligado pra tudo logo de cara. Cria o atalho cm e usa só nas tarefas repetitivas, aquelas de mexer em dezenas de arquivos. Faz o teste do passo 4 uma vez com uma tarefa sua: o número que vale é o do seu projeto, não o de ninguém na internet.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/code-mode">Code Mode Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/env-vars">Variáveis de ambiente Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/costs">Acompanhar o uso (/usage) Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permission-modes">Modos de permissão (modo auto) Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar e atualizar o Claude Code Documentação oficial</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

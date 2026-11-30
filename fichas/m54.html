@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m54 · A skill do Claude que deixa seu vídeo com cara de cinema — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>A skill do Claude que deixa seu vídeo com cara de cinema</h1><p class="lead">Guia m54 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>A skill do Claude que deixa seu vídeo com cara de cinema</p>
-<p>Uma skill é um arquivo de instruções que você dá pro Claude uma vez e ele passa a seguir sempre que precisar. Esta aqui ensina o Claude a aplicar 10 efeitos de cinema num vídeo gravado no celular: você manda o clipe, escolhe os efeitos pelo nome e ele faz o resto.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m54 · A skill do Claude que deixa seu vídeo com cara de cinema</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A skill do Claude que deixa seu vídeo com cara de cinema</h1><p class="meta-line"><span class="id">m54</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/m54/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um arquivo de instruções que você dá pro Claude uma vez e ele passa a seguir sempre que precisar. Esta aqui ensina o Claude a aplicar 10 efeitos de cinema num vídeo gravado no celular: você manda o clipe, escolhe os efeitos pelo nome e ele faz o resto.</p>
 <p>Onde roda: no Claude Code, o Claude que trabalha direto no seu computador, com o ffmpeg, um programa gratuito de edição de vídeo por comando. O Claude escreve e roda os comandos por você. Seu vídeo não sai do seu computador.</p>
 <p>O que precisa: uma conta paga do Claude (Pro, Max, Ultra, Team ou Enterprise) ou uma conta da Console. As imagens de depois do carrossel saíram deste mesmo script, testado no Mac. No Windows, o script precisa do Git for Windows instalado, que traz o Bash.</p>
 <p>Do zero até o vídeo pronto</p>
@@ -9,26 +7,28 @@
 <p>Abre o Terminal (no Mac, aperta Cmd + Espaço e digita Terminal), cola o comando abaixo e aperta Enter. No Windows, o comando de instalação fica no link oficial, lá nos links do fim do guia.</p>
 <p>Quando terminar, abre uma janela nova do Terminal e digita claude. Na primeira vez ele pede pra você entrar com a sua conta do Claude.</p>
 <div class="lbl2">Comando pra copiar (Mac e Linux)</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash
-02
-Instala o ffmpeg</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · Instala o ffmpeg</h2>
 <p>Pede pro próprio Claude</p>
 <p>Com o Claude Code aberto, manda a frase abaixo. Ele confere se o ffmpeg já está no computador e, se não estiver, instala (no Mac, pelo Homebrew). Aprove os comandos quando ele pedir.</p>
 <div class="lbl2">Frase pra mandar no Claude Code</div>
-<div class="code">Confere se o ffmpeg está instalado com ffmpeg -version. Se não estiver, instala pra mim e me avisa quando terminar.
-03
-Salva a skill (arquivo 1 de 2)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Confere se o ffmpeg está instalado com ffmpeg -version. Se não estiver, instala pra mim e me avisa quando terminar.</div></div>
+<h2>03 · Salva a skill (arquivo 1 de 2)</h2>
 <p>As instruções pro Claude</p>
 <p>A skill mora numa pasta: ~/.claude/skills/efeitos-cinema/. O jeito mais fácil é pedir pro Claude criar. Manda: cria a pasta ~/.claude/skills/efeitos-cinema e salva o texto abaixo como SKILL.md lá dentro, e cola o bloco inteiro logo depois.</p>
 <div class="lbl2">SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: efeitos-cinema
 description: Aplica efeitos de cinema num vídeo de celular (bokeh, noir, holofote, cinema, brilho, janela, halo, contorno, bloom, grão) com o ffmpeg. Use quando a pessoa mandar um clipe e pedir efeitos pelo nome ou &quot;cinema completo&quot;.
----</div>
-<p># Efeitos de cinema</p>
-<p>A pessoa manda um clipe e escolhe os efeitos pelo nome. Você aplica com o script `efeitos.sh`, que fica nesta pasta.</p>
-<p>## Efeitos</p>
-<p>| Nome | O que faz |
+---
+
+# Efeitos de cinema
+
+A pessoa manda um clipe e escolhe os efeitos pelo nome. Você aplica com o script `efeitos.sh`, que fica nesta pasta.
+
+## Efeitos
+
+| Nome | O que faz |
 | --- | --- |
 | bokeh | desfoca o fundo e deixa você nítido (a área nítida é um oval em volta do rosto e do tronco) |
 | noir | preto e branco com contraste forte e cantos escuros |
@@ -40,9 +40,11 @@ description: Aplica efeitos de cinema num vídeo de celular (bokeh, noir, holofo
 | contorno | luz na borda do rosto, de um lado |
 | bloom | brilho suave nas partes claras, como um filtro difusor |
 | grao | grão de filme, sempre por último |
-| cinema-completo | cinema + janela + holofote + bloom + grão |</p>
-<p>## Passo a passo</p>
-<p>1. Confira se o ffmpeg está instalado: `ffmpeg -version`. Se não estiver, instale (no Mac: `brew install ffmpeg`).
+| cinema-completo | cinema + janela + holofote + bloom + grão |
+
+## Passo a passo
+
+1. Confira se o ffmpeg está instalado: `ffmpeg -version`. Se não estiver, instale (no Mac: `brew install ffmpeg`).
 2. Ache o rosto: tire um quadro do vídeo e olhe para ele.
    `ffmpeg -v error -y -ss 1 -i ENTRADA -frames:v 1 /tmp/quadro.png`
    Estime o centro do rosto como fração da largura (cx) e da altura (cy), de 0 a 1. Exemplo: rosto no meio, um pouco
@@ -53,17 +55,19 @@ description: Aplica efeitos de cinema num vídeo de celular (bokeh, noir, holofo
    `bash ~/.claude/skills/efeitos-cinema/efeitos.sh ENTRADA SAIDA &quot;bokeh,cinema&quot; cx cy`
    O áudio é copiado sem mudar. O grão vai sempre por último, mesmo se pedirem antes.
 5. Se a pessoa achar forte ou fraco, ajuste os números do efeito no `efeitos.sh` (por exemplo, o `sigma` do desfoque
-   ou o `all_opacity` do brilho) e gere a prévia de novo.</p>
-<p>## Limites (diga a verdade)</p>
-<p>- O bokeh não recorta a pessoa: ele usa um oval em volta do rosto e do tronco. Se a pessoa se mexer muito pelo quadro,
+   ou o `all_opacity` do brilho) e gere a prévia de novo.
+
+## Limites (diga a verdade)
+
+- O bokeh não recorta a pessoa: ele usa um oval em volta do rosto e do tronco. Se a pessoa se mexer muito pelo quadro,
   ajuste cx e cy ou use outro efeito.
 - Janela, halo e contorno são luzes pintadas por cima da imagem, não luz de verdade.
-- Tudo roda no computador da pessoa, pelo ffmpeg. Nada é enviado para fora.</p>
+- Tudo roda no computador da pessoa, pelo ffmpeg. Nada é enviado para fora.</div></div>
 <h2>04 · Salva o script (arquivo 2 de 2)</h2>
 <p>O que aplica os efeitos</p>
 <p>Agora manda: salva o texto abaixo como efeitos.sh na mesma pasta ~/.claude/skills/efeitos-cinema, e cola o bloco inteiro. É esse script que monta os efeitos no ffmpeg.</p>
 <div class="lbl2">efeitos.sh</div>
-<div class="code">#!/usr/bin/env bash
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">#!/usr/bin/env bash
 # Efeitos de cinema com ffmpeg. Uso:
 #   bash efeitos.sh entrada.mp4 saida.mp4 &quot;bokeh,cinema,grao&quot; [cx] [cy] [segundos]
 # cx e cy: centro do rosto, de 0 a 1 (padrão 0.5 e 0.42). segundos: gera só o começo (prévia).
@@ -72,13 +76,15 @@ set -euo pipefail
 IN=&quot;$1&quot;; OUT=&quot;$2&quot;; FX=&quot;$3&quot;; CX=&quot;${4:-0.5}&quot;; CY=&quot;${5:-0.42}&quot;; SEG=&quot;${6:-}&quot;
 [ &quot;$FX&quot; = &quot;cinema-completo&quot; ] &amp;&amp; FX=&quot;cinema,janela,holofote,bloom,grao&quot;
 # grão sempre por último
-if [[ &quot;,$FX,&quot; == *&quot;,grao,&quot;* ]]; then FX=&quot;$(echo &quot;,$FX,&quot; | sed &#x27;s/,grao,/,/g; s/^,//; s/,$//&#x27;)&quot;; FX=&quot;${FX:+$FX,}grao&quot;; fi</div>
-<p>read W H &lt; &lt;(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x &quot;$IN&quot; | tr x &#x27; &#x27;)
+if [[ &quot;,$FX,&quot; == *&quot;,grao,&quot;* ]]; then FX=&quot;$(echo &quot;,$FX,&quot; | sed &#x27;s/,grao,/,/g; s/^,//; s/,$//&#x27;)&quot;; FX=&quot;${FX:+$FX,}grao&quot;; fi
+
+read W H &lt; &lt;(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=x &quot;$IN&quot; | tr x &#x27; &#x27;)
 DUR=&quot;$(ffprobe -v error -show_entries format=duration -of csv=p=0 &quot;$IN&quot; 2&gt;/dev/null || true)&quot;
 [ -n &quot;$SEG&quot; ] &amp;&amp; DUR=&quot;$SEG&quot;
 T=&quot;$(mktemp -d)&quot;; trap &#x27;rm -rf &quot;$T&quot;&#x27; EXIT
-X=$(awk &quot;BEGIN{print int($CX*$W)}&quot;); Y=$(awk &quot;BEGIN{print int($CY*$H)}&quot;)</p>
-<p># máscara: oval branca suave em volta de (x, y), raio rx × ry
+X=$(awk &quot;BEGIN{print int($CX*$W)}&quot;); Y=$(awk &quot;BEGIN{print int($CY*$H)}&quot;)
+
+# máscara: oval branca suave em volta de (x, y), raio rx × ry
 mascara() { # nome x y rx ry
   ffmpeg -v error -y -f lavfi -i &quot;color=black:s=${W}x${H}&quot; -vf \
     &quot;format=gray,geq=lum=&#x27;st(0,clip((1-hypot((X-$2)/$4,(Y-$3)/$5))/0.5,0,1));255*ld(0)*ld(0)*(3-2*ld(0))&#x27;&quot; \
@@ -91,8 +97,9 @@ mascara_pessoa() { # x y
     -frames:v 1 &quot;$T/pessoa.png&quot;
 }
 INPUTS=(-i &quot;$IN&quot;); N=1; G=&quot;[0:v]format=gbrp[v0]&quot;; i=0
-usa_mascara() { if [ &quot;$1&quot; = pessoa ]; then mascara_pessoa $2 $3; else mascara &quot;$@&quot;; fi; INPUTS+=(-loop 1 -i &quot;$T/$1.png&quot;); M=&quot;m$N&quot;; G=&quot;$G;[$N:v]format=gbrp[$M]&quot;; N=$((N+1)); }</p>
-<p>IFS=&#x27;,&#x27; read -ra LISTA &lt;&lt;&lt; &quot;$FX&quot;
+usa_mascara() { if [ &quot;$1&quot; = pessoa ]; then mascara_pessoa $2 $3; else mascara &quot;$@&quot;; fi; INPUTS+=(-loop 1 -i &quot;$T/$1.png&quot;); M=&quot;m$N&quot;; G=&quot;$G;[$N:v]format=gbrp[$M]&quot;; N=$((N+1)); }
+
+IFS=&#x27;,&#x27; read -ra LISTA &lt;&lt;&lt; &quot;$FX&quot;
 for e in &quot;${LISTA[@]}&quot;; do
   a=&quot;v$i&quot;; b=&quot;v$((i+1))&quot;
   case &quot;$e&quot; in
@@ -115,18 +122,19 @@ for e in &quot;${LISTA[@]}&quot;; do
   esac
   i=$((i+1))
 done
-G=&quot;$G;[v$i]format=yuv420p[sai]&quot;</p>
-<p>ARGS=(-map &quot;[sai]&quot;)
+G=&quot;$G;[v$i]format=yuv420p[sai]&quot;
+
+ARGS=(-map &quot;[sai]&quot;)
 if [[ &quot;$OUT&quot; =~ \.(png|jpg)$ ]]; then ARGS+=(-frames:v 1)
 else ARGS+=(-map &#x27;0:a?&#x27; -c:v libx264 -crf 18 -preset medium -c:a copy -movflags +faststart -t &quot;$DUR&quot;); fi
 ffmpeg -v error -y &quot;${INPUTS[@]}&quot; -filter_complex &quot;$G&quot; &quot;${ARGS[@]}&quot; &quot;$OUT&quot;
-echo &quot;pronto: $OUT ($FX)&quot;</p>
+echo &quot;pronto: $OUT ($FX)&quot;</div></div>
 <h2>05 · Usa no seu vídeo</h2>
 <p>Escolhe os efeitos pelo nome</p>
 <p>Fecha e abre o Claude Code de novo, pra ele carregar a skill. Depois digita /efeitos-cinema e diz qual vídeo e quais efeitos você quer. Se preferir, é só pedir em palavras normais: o Claude reconhece o pedido e usa a skill sozinho.</p>
 <p>Ele tira um quadro do vídeo pra achar seu rosto, faz uma prévia de 3 segundos, te mostra e, com o seu ok, gera o vídeo inteiro ao lado do original, com o áudio intacto.</p>
 <div class="lbl2">Exemplo de pedido</div>
-<div class="code">/efeitos-cinema aplica bokeh, cinema e grão no vídeo ~/Downloads/meu-video.mov</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/efeitos-cinema aplica bokeh, cinema e grão no vídeo ~/Downloads/meu-video.mov</div></div>
 <p>Quer tudo de uma vez? Peça cinema completo: cinema + janela + holofote + bloom + grão.</p>
 <p>Os 10 efeitos (o nome pra pedir)
 01. Bokeh</p>
@@ -149,16 +157,5 @@ echo &quot;pronto: $OUT ($FX)&quot;</p>
 <p>Brilho suave nas partes claras, como um filtro difusor na lente.</p>
 <p>10. Grão</p>
 <p>Grão de filme. Vai sempre por último: se você pedir antes, o script coloca no fim.</p>
-<p>Links
-Instalar o Claude Code (Mac, Windows e Linux)
-Documentação oficial
-Como funcionam as skills
-Documentação do Claude Code
-ffmpeg
-Site oficial (download)
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Menos é mais: dois ou três efeitos já mudam o vídeo. Comece por cinema e grão, veja a prévia e só depois teste os outros. E se achar um efeito forte demais, pede pro Claude: deixa o brilho mais fraco. Ele ajusta o número no script e refaz a prévia.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m54/guia.pdf">https://guias.avoraai.io/m54/guia.pdf</a></td><td>Caminho padrão /m54/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m54</td><td><a href="https://guias.avoraai.io/m54/obrigado">https://guias.avoraai.io/m54/obrigado</a></td></tr><tr><td>Instalar o Claude Code (Mac, Windows e Linux) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Como funcionam as skills Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>ffmpeg Site oficial (download)</td><td><a href="https://ffmpeg.org/download.html">https://ffmpeg.org/download.html</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgKt8z_oXcC/">https://www.instagram.com/p/DgKt8z_oXcC/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgKt8z_oXcC//">instagram.com/p/DgKt8z_oXcC/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: skill-claude-efeitos-video.</footer></div></body></html>
+<p>Menos é mais: dois ou três efeitos já mudam o vídeo. Comece por cinema e grão, veja a prévia e só depois teste os outros. E se achar um efeito forte demais, pede pro Claude: deixa o brilho mais fraco. Ele ajusta o número no script e refaz a prévia.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code (Mac, Windows e Linux) Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Como funcionam as skills Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://ffmpeg.org/download.html">ffmpeg Site oficial (download)</a><span>ffmpeg.org</span></li><li><a href="https://www.instagram.com/p/DgKt8z_oXcC/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

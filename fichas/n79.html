@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n79 · 3 skills grátis: um estúdio de animação no Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>3 skills grátis: um estúdio de animação no Claude</h1><p class="lead">Guia n79 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>3 skills grátis: um estúdio de animação no Claude</p>
-<p>Skill é um pacote de instruções que ensina o Claude a fazer uma coisa nova. Essas três, juntas, viram um estúdio: a Lemo-Opuscar faz o filme animado (história, desenhos, trilha e narração), o Blender Skills põe 3D de verdade com o Blender, e o earshot escuta o vídeo e coloca os efeitos sonoros.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n79 · 3 skills grátis: um estúdio de animação no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>3 skills grátis: um estúdio de animação no Claude</h1><p class="meta-line"><span class="id">n79</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/n79/obrigado">ver original</a></p><div class="raw"><p>Skill é um pacote de instruções que ensina o Claude a fazer uma coisa nova. Essas três, juntas, viram um estúdio: a Lemo-Opuscar faz o filme animado (história, desenhos, trilha e narração), o Blender Skills põe 3D de verdade com o Blender, e o earshot escuta o vídeo e coloca os efeitos sonoros.</p>
 <p>As três são grátis e abertas no GitHub. O que conta é o uso do Claude: um filme leva tempo e consome bastante do seu plano.</p>
 <p>Tudo aqui foi conferido nos repositórios oficiais em 28 de novembro de 2026. Se algum comando mudar, vale o que está no link oficial de cada uma.</p>
 <p>Passo a passo</p>
@@ -15,40 +13,46 @@
 <p>Filmes animados em 99 estilos</p>
 <p>Ensina o Claude a fazer filmes animados em 99 estilos, de quadro branco a desenho animado e aquarela, tudo feito em código (sem gerador de vídeo). Rode os dois comandos abaixo no terminal, um de cada vez.</p>
 <div class="lbl2">No terminal</div>
-<div class="code">claude plugin marketplace add lemomo-ai/lemo-opuscar</div>
-<p>claude plugin install lemo-opuscar@lemolab</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add lemomo-ai/lemo-opuscar
+
+claude plugin install lemo-opuscar@lemolab</div></div>
 <p>Depois, dentro do Claude Code, digite /lemo-opuscar:lemo-opuscar e mais nada: ele pergunta o idioma e o que você quer fazer. Antes de começar, ele também pergunta se você tem voz, música ou outro material seu e se quer ver o storyboard (os desenhos das cenas) antes do filme pronto.</p>
 <p>No primeiro uso, ele baixa os guias e as ferramentas para a pasta ~/lemo-opuscar. Cada filme fica na pasta em que você abriu o Claude Code.</p>
 <h2>03 · 3 · Skill 2: ligue o Claude ao Blender</h2>
 <p>Uma vez só, antes do Blender Skills</p>
 <p>O Blender Skills usa o MCP for Blender (o antigo BlenderMCP) pra o Claude mexer no Blender. O instalador oficial acha o Claude Code no seu computador e instala o complemento do Blender. No Mac, rode:</p>
 <div class="lbl2">No terminal (Mac)</div>
-<div class="code">curl -LsSf https://www.mcp-for-blender.com/install.sh | sh</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -LsSf https://www.mcp-for-blender.com/install.sh | sh</div></div>
 <p>No Windows e no passo a passo manual, os comandos estão no repositório oficial: github.com/ahujasid/blender-mcp.</p>
 <p>Depois, feche e abra o Claude Code e abra o Blender. Se aparecer a aba BlenderMCP na barra lateral (tecla N), clique em Connect to Claude.</p>
 <h2>04 · 4 · Skill 2: copie as 94 skills do Blender</h2>
 <p>94 habilidades pro Claude mexer no Blender</p>
 <p>Abra o terminal dentro da pasta do seu projeto e rode os dois comandos abaixo. Eles baixam o Blender Skills e copiam as 94 skills pra pasta de skills do projeto.</p>
 <div class="lbl2">No terminal, na pasta do projeto</div>
-<div class="code">git clone https://github.com/arjun988/blender-skills.git</div>
-<p>mkdir -p .claude/skills &amp;&amp; cp -r blender-skills/.claude/skills/* .claude/skills/</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/arjun988/blender-skills.git
+
+mkdir -p .claude/skills &amp;&amp; cp -r blender-skills/.claude/skills/* .claude/skills/</div></div>
 <p>Feche e abra o Claude Code nessa pasta. Pra conferir, peça: &quot;quais skills do Blender você tem?&quot;</p>
 <h2>05 · 5 · Skill 3: earshot</h2>
 <p>Efeitos sonoros na hora certa</p>
 <p>Dá ouvido pro Claude: ele escuta o vídeo, mede o som contra os cortes e coloca o efeito certo. Tem um banco de 252 efeitos de filme guardados como código, um catálogo de 922 sons, e cria um som novo quando falta. Rode os três comandos, um de cada vez:</p>
 <div class="lbl2">No terminal</div>
-<div class="code">npx skills add Leonxlnx/earshot</div>
-<p>pip install &quot;earshot @ git+https://github.com/Leonxlnx/earshot&quot;</p>
-<p>pip install &quot;earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot&quot;</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Leonxlnx/earshot
+
+pip install &quot;earshot @ git+https://github.com/Leonxlnx/earshot&quot;
+
+pip install &quot;earshot[listen,mcp] @ git+https://github.com/Leonxlnx/earshot&quot;</div></div>
 <p>O primeiro instala a skill, o segundo instala a ferramenta e o terceiro, a parte que escuta o seu vídeo. No primeiro uso, ela baixa os modelos de escuta (cerca de 1,1 GB).</p>
 <h2>06 · 6 · 3 pedidos prontos pra testar</h2>
 <p>Copie, troque o que está entre &lt; &gt; e mande no Claude Code</p>
 <p>Um pra cada skill. Comece pelo primeiro: é o que mostra o estúdio inteiro funcionando.</p>
 <div class="lbl2">Pedidos</div>
-<div class="code">1 · Faz um filme de 45 segundos no estilo watercolor sobre &lt;o seu tema&gt;. Me mostra o storyboard antes. Eu vou mandar a minha própria narração em português.</div>
-<p>2 · Com o Blender aberto, monta uma cena 3D de &lt;uma rua à noite com chuva e luzes neon&gt; e anima a câmera dando uma volta lenta de 5 segundos.</p>
-<p>3 · Usa o earshot pra escutar o vídeo &lt;nome-do-arquivo.mp4&gt; e coloca os efeitos sonoros certos nos cortes. Se faltar algum som, cria um novo.
-Bônus: cuidados antes de usar
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1 · Faz um filme de 45 segundos no estilo watercolor sobre &lt;o seu tema&gt;. Me mostra o storyboard antes. Eu vou mandar a minha própria narração em português.
+
+2 · Com o Blender aberto, monta uma cena 3D de &lt;uma rua à noite com chuva e luzes neon&gt; e anima a câmera dando uma volta lenta de 5 segundos.
+
+3 · Usa o earshot pra escutar o vídeo &lt;nome-do-arquivo.mp4&gt; e coloca os efeitos sonoros certos nos cortes. Se faltar algum som, cria um novo.</div></div>
+<p>Bônus: cuidados antes de usar
 Voz em português</p>
 <p>A narração automática da Lemo-Opuscar é em inglês ou chinês. Pra um filme em português, grave a sua voz e mande o arquivo: a skill usa a sua gravação no lugar.</p>
 <p>Tempo e consumo</p>
@@ -73,4 +77,4 @@ Reel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Instale a Lemo-Opuscar primeiro e faça um filme de 30 segundos. Quando ele sair, passe o vídeo pro earshot colocar os efeitos. O Blender entra depois, quando você quiser uma cena em 3D.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n79/guia.pdf">https://guias.avoraai.io/n79/guia.pdf</a></td><td>Caminho padrão /n79/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n79</td><td><a href="https://guias.avoraai.io/n79/obrigado">https://guias.avoraai.io/n79/obrigado</a></td></tr><tr><td>Lemo-Opuscar Repositório oficial no GitHub</td><td><a href="https://github.com/lemomo-ai/lemo-opuscar">https://github.com/lemomo-ai/lemo-opuscar</a></td></tr><tr><td>Galeria dos 99 estilos Site oficial da Lemo-Opuscar</td><td><a href="https://lemomo-ai.github.io/lemo-opuscar/">https://lemomo-ai.github.io/lemo-opuscar/</a></td></tr><tr><td>Blender Skills Repositório oficial no GitHub</td><td><a href="https://github.com/arjun988/blender-skills">https://github.com/arjun988/blender-skills</a></td></tr><tr><td>MCP for Blender Liga o Claude ao Blender</td><td><a href="https://github.com/ahujasid/blender-mcp">https://github.com/ahujasid/blender-mcp</a></td></tr><tr><td>earshot Repositório oficial no GitHub</td><td><a href="https://github.com/Leonxlnx/earshot">https://github.com/Leonxlnx/earshot</a></td></tr><tr><td>Reel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/reel/DgVbjHGAVcE/">https://www.instagram.com/reel/DgVbjHGAVcE/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/DgVbjHGAVcE//">instagram.com/reel/DgVbjHGAVcE/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: 3-skills-animacao.</footer></div></body></html>
+<p>Instale a Lemo-Opuscar primeiro e faça um filme de 30 segundos. Quando ele sair, passe o vídeo pro earshot colocar os efeitos. O Blender entra depois, quando você quiser uma cena em 3D.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar Repositório oficial no GitHub</a><span>github.com</span></li><li><a href="https://lemomo-ai.github.io/lemo-opuscar/">Galeria dos 99 estilos Site oficial da Lemo-Opuscar</a><span>lemomo-ai.github.io</span></li><li><a href="https://github.com/arjun988/blender-skills">Blender Skills Repositório oficial no GitHub</a><span>github.com</span></li><li><a href="https://github.com/ahujasid/blender-mcp">MCP for Blender Liga o Claude ao Blender</a><span>github.com</span></li><li><a href="https://github.com/Leonxlnx/earshot">earshot Repositório oficial no GitHub</a><span>github.com</span></li><li><a href="https://www.instagram.com/reel/DgVbjHGAVcE/">Reel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

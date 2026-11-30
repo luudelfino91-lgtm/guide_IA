@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k58 · Os 6 prompts de segurança pro app que você fez com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 6 prompts de segurança pro app que você fez com o Claude</h1><p class="lead">Guia k58 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Os 6 prompts de segurança pro app que você fez com o Claude</p>
-<p>O Claude Code monta um app inteiro num fim de semana: cadastro, login, pagamento, painel. Ele faz exatamente o que você pede. O problema é que quase ninguém pede as trancas: quem mais consegue entrar, ver os dados ou gastar o seu dinheiro.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k58 · Os 6 prompts de segurança pro app que você fez com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 6 prompts de segurança pro app que você fez com o Claude</h1><p class="meta-line"><span class="id">k58</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/k58/obrigado">ver original</a></p><div class="raw"><p>O Claude Code monta um app inteiro num fim de semana: cadastro, login, pagamento, painel. Ele faz exatamente o que você pede. O problema é que quase ninguém pede as trancas: quem mais consegue entrar, ver os dados ou gastar o seu dinheiro.</p>
 <p>Este guia tem 6 testes. Em cada um você encontra o furo explicado em palavras simples, o prompt pra achar o problema e o prompt pra corrigir. Abra o Claude Code na pasta do seu projeto e cole um de cada vez, na caixa onde você conversa com ele.</p>
 <p>Uma regra vale pra todos: quando o Claude achar alguma coisa, peça pra ele explicar antes de mudar e confira o que ele vai fazer antes de aprovar. E nada de colar senha ou chave de verdade na conversa: o prompt pede os valores escondidos.</p>
 <p>Os 6 testes</p>
@@ -9,18 +7,20 @@
 <p>O furo: o seu app guarda as chaves (a senha que libera a IA, o pagamento, o banco de dados) num arquivo chamado .env. No Next.js, tudo que começa com NEXT_PUBLIC_ vai junto com o site pro navegador de quem visita. No Vite, o mesmo vale pra VITE_. Qualquer pessoa abre as ferramentas do navegador e lê. Se a chave da IA estiver ali, outra pessoa usa e a conta chega pra você.</p>
 <p>Como corrigir: chave secreta fica só no servidor, sem o prefixo público. O site pede ao servidor, e o servidor fala com a IA. Chave que já foi pro ar conta como vazada: gere uma nova no painel do serviço e apague a antiga.</p>
 <div class="lbl2">Cole no Claude Code: primeiro acha, depois corrige</div>
-<div class="code">Acha todo segredo que vai parar no navegador e me diz quais não são seguros. Olha os arquivos .env, as variáveis com NEXT_PUBLIC_ ou VITE_ e qualquer chave escrita direto no código. Mostra os valores escondidos, só o começo de cada um.</div>
-<p># Depois, pra corrigir:
-Move as chaves secretas que você achou pro servidor: tira o prefixo público, cria uma rota no servidor que faz a chamada e muda o site pra usar essa rota. Me diz quais chaves eu preciso trocar no painel de cada serviço.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Acha todo segredo que vai parar no navegador e me diz quais não são seguros. Olha os arquivos .env, as variáveis com NEXT_PUBLIC_ ou VITE_ e qualquer chave escrita direto no código. Mostra os valores escondidos, só o começo de cada um.
+
+# Depois, pra corrigir:
+Move as chaves secretas que você achou pro servidor: tira o prefixo público, cria uma rota no servidor que faz a chamada e muda o site pra usar essa rota. Me diz quais chaves eu preciso trocar no painel de cada serviço.</div></div>
 <p>Pode ficar público: a URL e a chave pública (anon) do Supabase são feitas pra ir pro navegador. Quem protege os dados nesse caso é o teste 3.</p>
 <h2>02 · Teste 2: login que só existe no navegador</h2>
 <p>Rotas da API</p>
 <p>O furo: esconder o botão de admin da tela não protege nada. O botão chama um endereço do seu servidor (uma rota), e qualquer pessoa consegue chamar esse endereço direto, pelo terminal, sem passar pela tela. Se o servidor não confere quem está pedindo, ele obedece: apaga usuário, muda preço, mostra dados de outra pessoa.</p>
 <p>Como corrigir: toda rota que mexe em dado confere no servidor se a pessoa está logada e se ela tem permissão pra aquilo. A tela só esconde o botão; quem decide é o servidor.</p>
 <div class="lbl2">Cole no Claude Code: primeiro acha, depois corrige</div>
-<div class="code">Lista toda rota que o servidor não protege e mostra o comando (curl) que entraria em cada uma. Pra cada rota, me diz: precisa estar logado? Confere se a pessoa é dona do dado ou é admin? Isso é conferido no servidor ou só na tela?</div>
-<p># Depois, pra corrigir:
-Coloca a conferência de login e de permissão no servidor em todas as rotas que você listou, do mesmo jeito em todas. Depois me mostra o mesmo curl voltando erro 401 ou 403.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Lista toda rota que o servidor não protege e mostra o comando (curl) que entraria em cada uma. Pra cada rota, me diz: precisa estar logado? Confere se a pessoa é dona do dado ou é admin? Isso é conferido no servidor ou só na tela?
+
+# Depois, pra corrigir:
+Coloca a conferência de login e de permissão no servidor em todas as rotas que você listou, do mesmo jeito em todas. Depois me mostra o mesmo curl voltando erro 401 ou 403.</div></div>
 <p>Pra testar: rode o curl que ele mostrar no seu app rodando no seu computador, nunca no app de outra pessoa.</p>
 <h2>03 · Teste 3: regras do banco de dados</h2>
 <p>Supabase e Firebase</p>
@@ -28,36 +28,41 @@ Coloca a conferência de login e de permissão no servidor em todas as rotas que
 <p>Caso real: foi assim no Moltbook, a rede social de agentes de IA. Em janeiro de 2026, a empresa de segurança Wiz achou a chave do Supabase no código do site e o RLS desligado. O banco estava aberto, com cerca de 1,5 milhão de chaves de API dos agentes. O furo foi fechado em poucas horas, depois do aviso.</p>
 <p>Como corrigir: ligue o RLS em todas as tabelas e crie uma regra pra cada uso (por exemplo, cada pessoa só lê e muda as próprias linhas). No Firebase, nada de regra que libera tudo (allow read, write: if true).</p>
 <div class="lbl2">Cole no Claude Code: primeiro acha, depois corrige</div>
-<div class="code">Lista toda tabela do Supabase ou regra do Firebase que deixa qualquer pessoa ler ou alterar os dados. Pra cada uma, me diz se o RLS está ligado, quais regras existem e o que um visitante sem login consegue fazer.</div>
-<p># Depois, pra corrigir:
-Escreve as regras que faltam: liga o RLS em todas as tabelas e cria regras pra cada pessoa só ver e mudar o que é dela. Me explica cada regra em uma frase antes de aplicar.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Lista toda tabela do Supabase ou regra do Firebase que deixa qualquer pessoa ler ou alterar os dados. Pra cada uma, me diz se o RLS está ligado, quais regras existem e o que um visitante sem login consegue fazer.
+
+# Depois, pra corrigir:
+Escreve as regras que faltam: liga o RLS em todas as tabelas e cria regras pra cada pessoa só ver e mudar o que é dela. Me explica cada regra em uma frase antes de aplicar.</div></div>
 <p>Confira no painel: no Supabase, o Security Advisor do painel também avisa quando uma tabela está sem RLS.</p>
 <h2>04 · Teste 4: sem limite de uso</h2>
 <p>Rotas que custam dinheiro</p>
 <p>O furo: se o seu app chama a IA (ou manda e-mail, SMS, cobrança), cada chamada custa. Sem limite de uso, um robô chama a sua rota a noite inteira e você paga cada uma. O mesmo vale pro login: sem limite, dá pra tentar milhares de senhas seguidas.</p>
 <p>Como corrigir: coloque um limite de uso (rate limit): no máximo tantas chamadas por minuto por pessoa ou por endereço. Na conta do serviço de IA, defina também um teto de gasto e um alerta.</p>
 <div class="lbl2">Cole no Claude Code: primeiro acha, depois corrige</div>
-<div class="code">Acha toda rota que me custa dinheiro ou faz login e não tem limite de uso. Pra cada uma, me diz quanto uma pessoa consegue chamar por minuto hoje e o que acontece se um robô chamar sem parar.</div>
-<p># Depois, pra corrigir:
-Coloca limite de uso nessas rotas: um número razoável de chamadas por minuto por usuário e por IP, com erro 429 quando passar. Usa o que a hospedagem do meu app já oferece, se tiver, e me explica o limite que você escolheu.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Acha toda rota que me custa dinheiro ou faz login e não tem limite de uso. Pra cada uma, me diz quanto uma pessoa consegue chamar por minuto hoje e o que acontece se um robô chamar sem parar.
+
+# Depois, pra corrigir:
+Coloca limite de uso nessas rotas: um número razoável de chamadas por minuto por usuário e por IP, com erro 429 quando passar. Usa o que a hospedagem do meu app já oferece, se tiver, e me explica o limite que você escolheu.</div></div>
 <h2>05 · Teste 5: senhas no histórico do Git</h2>
 <p>Git e GitHub</p>
 <p>O furo: o Git guarda todas as versões do projeto. Se uma chave entrou numa versão e você apagou na seguinte, ela continua lá, a um comando de distância. Se o projeto está no GitHub, quem tem acesso ao repositório vê.</p>
 <p>Como corrigir: a chave que apareceu no histórico conta como vazada. O primeiro passo é trocar a chave no painel do serviço. Limpar o histórico vem depois e não substitui a troca. Daqui pra frente, o .env entra no .gitignore pra nunca mais ir junto.</p>
 <div class="lbl2">Cole no Claude Code: primeiro acha, depois corrige</div>
-<div class="code">Procura no histórico inteiro do Git chaves, tokens e arquivos .env, com os valores escondidos. Me diz em que versão cada um entrou e de qual serviço ele parece ser.</div>
-<p># Depois, pra corrigir:
-Me dá a lista de chaves que eu preciso trocar e onde trocar cada uma. Coloca o .env e os arquivos de segredo no .gitignore. Depois me explica, passo a passo, como limpar o histórico, e não roda nada que reescreva o histórico sem eu aprovar.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Procura no histórico inteiro do Git chaves, tokens e arquivos .env, com os valores escondidos. Me diz em que versão cada um entrou e de qual serviço ele parece ser.
+
+# Depois, pra corrigir:
+Me dá a lista de chaves que eu preciso trocar e onde trocar cada uma. Coloca o .env e os arquivos de segredo no .gitignore. Depois me explica, passo a passo, como limpar o histórico, e não roda nada que reescreva o histórico sem eu aprovar.</div></div>
 <p>No GitHub: o secret scanning do GitHub também avisa quando acha chave conhecida no repositório. O link da documentação está no fim.</p>
 <h2>06 · Teste 6: um agente que pode rodar qualquer coisa</h2>
 <p>As permissões do Claude Code</p>
 <p>O furo: o Claude Code roda comandos no seu computador. Escrever &quot;nunca leia o .env&quot; no CLAUDE.md é um pedido: a documentação oficial diz que o Claude trata o CLAUDE.md como contexto, não como regra obrigatória. O que bloqueia de verdade é a regra de bloqueio (deny) nas permissões.</p>
 <p>Como corrigir: crie o arquivo .claude/settings.json na pasta do projeto com as regras de bloqueio. Com elas, o Claude Code nem tenta ler o .env, apagar pastas inteiras ou forçar o envio pro GitHub. O comando /permissions mostra e edita essas regras, e o /sandbox liga o isolamento dos comandos (no macOS, Linux e WSL2).</p>
 <div class="lbl2">Cole no Claude Code: primeiro acha, depois corrige</div>
-<div class="code">Mostra minhas permissões e o sandbox, e propõe regras de bloqueio pra segredos e comandos destrutivos. Me explica o que cada regra impede.</div>
-<p># Depois, pra corrigir:
-Cria o arquivo .claude/settings.json com as regras de bloqueio que você propôs, neste formato:</p>
-<p>{
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Mostra minhas permissões e o sandbox, e propõe regras de bloqueio pra segredos e comandos destrutivos. Me explica o que cada regra impede.
+
+# Depois, pra corrigir:
+Cria o arquivo .claude/settings.json com as regras de bloqueio que você propôs, neste formato:
+
+{
   &quot;permissions&quot;: {
     &quot;deny&quot;: [
       &quot;Read(./.env)&quot;,
@@ -66,7 +71,7 @@ Cria o arquivo .claude/settings.json com as regras de bloqueio que você propôs
       &quot;Bash(git push --force *)&quot;
     ]
   }
-}</p>
+}</div></div>
 <p>Por que a regra de bloqueio ganha: o Claude Code confere primeiro o bloqueio, depois o &quot;perguntar&quot; e por último o &quot;liberar&quot;. Uma regra de liberar não abre exceção numa de bloqueio.</p>
 <p>Bônus: as trancas que já vêm no Claude Code
 /security-review antes de cada envio</p>
@@ -77,30 +82,5 @@ Cria o arquivo .claude/settings.json com as regras de bloqueio que você propôs
 <p>Os testes valem pra qualquer app feito com IA, não só com o Claude. Repita sempre que adicionar login, pagamento ou uma rota nova.</p>
 <p>Teste só o que é seu</p>
 <p>Os comandos de teste (como o curl) são pro seu app. Testar o sistema de outra pessoa sem autorização pode ser crime.</p>
-<p>Links
-Permissões do Claude Code
-Documentação oficial
-Sandbox do Claude Code
-Documentação oficial
-Segurança no Claude Code
-Documentação oficial
-Plugin security-guidance
-Documentação oficial
-Variáveis de ambiente no Next.js
-Documentação oficial
-Variáveis de ambiente no Vite
-Documentação oficial
-RLS no Supabase
-Documentação oficial
-Security Rules do Firebase
-Documentação oficial
-Tirar dados sensíveis do repositório
-Documentação do GitHub
-Secret scanning do GitHub
-Documentação do GitHub
-O caso Moltbook
-Relatório da Wiz (em inglês)
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Cria o .claude/settings.json com as regras de bloqueio no primeiro dia do projeto, antes de pedir qualquer coisa. E quando o Claude terminar uma parte com login ou pagamento, pede: agora me mostra como alguém mal-intencionado tentaria entrar aqui. É a pergunta que ninguém faz e que acha os furos.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k58/guia.pdf">https://guias.avoraai.io/k58/guia.pdf</a></td><td>Caminho padrão /k58/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k58</td><td><a href="https://guias.avoraai.io/k58/obrigado">https://guias.avoraai.io/k58/obrigado</a></td></tr><tr><td>Permissões do Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/permissions">https://code.claude.com/docs/en/permissions</a></td></tr><tr><td>Sandbox do Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/sandboxing">https://code.claude.com/docs/en/sandboxing</a></td></tr><tr><td>Segurança no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/security">https://code.claude.com/docs/en/security</a></td></tr><tr><td>Plugin security-guidance Documentação oficial</td><td><a href="https://code.claude.com/docs/en/security-guidance">https://code.claude.com/docs/en/security-guidance</a></td></tr><tr><td>Variáveis de ambiente no Next.js Documentação oficial</td><td><a href="https://nextjs.org/docs/app/guides/environment-variables">https://nextjs.org/docs/app/guides/environment-variables</a></td></tr><tr><td>Variáveis de ambiente no Vite Documentação oficial</td><td><a href="https://vite.dev/guide/env-and-mode">https://vite.dev/guide/env-and-mode</a></td></tr><tr><td>RLS no Supabase Documentação oficial</td><td><a href="https://supabase.com/docs/guides/database/postgres/row-level-security">https://supabase.com/docs/guides/database/postgres/row-level-security</a></td></tr><tr><td>Security Rules do Firebase Documentação oficial</td><td><a href="https://firebase.google.com/docs/rules">https://firebase.google.com/docs/rules</a></td></tr><tr><td>Tirar dados sensíveis do repositório Documentação do GitHub</td><td><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a></td></tr><tr><td>Secret scanning do GitHub Documentação do GitHub</td><td><a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning">https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning</a></td></tr><tr><td>O caso Moltbook Relatório da Wiz (em inglês)</td><td><a href="https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys">https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: prompts-seguranca-claude.</footer></div></body></html>
+<p>Cria o .claude/settings.json com as regras de bloqueio no primeiro dia do projeto, antes de pedir qualquer coisa. E quando o Claude terminar uma parte com login ou pagamento, pede: agora me mostra como alguém mal-intencionado tentaria entrar aqui. É a pergunta que ninguém faz e que acha os furos.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/permissions">Permissões do Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sandboxing">Sandbox do Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/security">Segurança no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/security-guidance">Plugin security-guidance Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://nextjs.org/docs/app/guides/environment-variables">Variáveis de ambiente no Next.js Documentação oficial</a><span>nextjs.org</span></li><li><a href="https://vite.dev/guide/env-and-mode">Variáveis de ambiente no Vite Documentação oficial</a><span>vite.dev</span></li><li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security">RLS no Supabase Documentação oficial</a><span>supabase.com</span></li><li><a href="https://firebase.google.com/docs/rules">Security Rules do Firebase Documentação oficial</a><span>firebase.google.com</span></li><li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">Tirar dados sensíveis do repositório Documentação do GitHub</a><span>docs.github.com</span></li><li><a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning">Secret scanning do GitHub Documentação do GitHub</a><span>docs.github.com</span></li><li><a href="https://www.wiz.io/blog/exposed-moltbook-database-reveals-millions-of-api-keys">O caso Moltbook Relatório da Wiz (em inglês)</a><span>wiz.io</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

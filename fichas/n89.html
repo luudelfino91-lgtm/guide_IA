@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n89 · As novas regras do Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>As novas regras do Claude Code</h1><p class="lead">Guia n89 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>As novas regras do Claude Code</p>
-<p>Muita dica de Claude Code que circula por aí foi escrita pra modelos mais antigos. A própria Anthropic atualizou o guia de boas práticas da documentação, e o recado é: os modelos de hoje precisam de bem menos empurrão e de mais regra clara onde ela importa.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n89 · As novas regras do Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As novas regras do Claude Code</h1><p class="meta-line"><span class="id">n89</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/n89/obrigado">ver original</a></p><div class="raw"><p>Muita dica de Claude Code que circula por aí foi escrita pra modelos mais antigos. A própria Anthropic atualizou o guia de boas práticas da documentação, e o recado é: os modelos de hoje precisam de bem menos empurrão e de mais regra clara onde ela importa.</p>
 <p>Este guia resume esse material em 5 regras, sem jargão. O jeito mais rápido de usar: baixe o PDF, anexe numa conversa com o Claude Code (botão + ou arrastando o arquivo) e mande o pedido do último passo. Ele olha o seu jeito de usar e diz o que vale mudar.</p>
 <p>As 5 regras e como aplicar</p>
 <h2>01 · Instruções: você precisa de bem menos</h2>
@@ -9,9 +7,8 @@
 <p>O CLAUDE.md é o arquivo de instruções que o Claude lê no começo de toda conversa. Tire dele os GRITOS EM MAIÚSCULAS e os &quot;IMPORTANTE!!!&quot;: os modelos atuais seguem uma frase simples, e ênfase demais faz o Claude aplicar a regra até onde não devia. Se uma linha vive sendo ignorada, o arquivo está longo demais, ou ela é uma regra que não pode ter exceção (regra 3).</p>
 <p>Pra fazer a faxina, rode o comando abaixo numa sessão. Ele procura instrução escrita pra modelo antigo, arquivo que não existe mais e regras que se contradizem, e te mostra as sugestões. Nada muda até você pedir. Precisa do Claude Code na versão 2.1.283 ou mais nova (pra atualizar: claude update no terminal).</p>
 <div class="lbl2">Faxina das instruções</div>
-<div class="code">/doctor prompt-audit
-02
-Aprovação: deixe o modo auto decidir</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/doctor prompt-audit</div></div>
+<h2>02 · Aprovação: deixe o modo auto decidir</h2>
 <p>Regra 2</p>
 <p>No modo auto, o Claude trabalha sem te pedir &quot;posso?&quot; a cada passo. Antes de cada ação, um segundo modelo confere e barra o que parece arriscado: apagar coisa importante, mandar dados pra fora, publicar algo de verdade, fazer o que você não pediu. Desde a versão 2.1.283 ele é o modo inicial no terminal e no VS Code, em todos os planos. No app do Claude, escolha Auto no seletor de modo embaixo da caixa de mensagem; no terminal, Shift+Tab troca o modo.</p>
 <p>Por que confiar? Num teste da Anthropic com 1.053 testadores pagos, um comando perigoso aparecia no meio da sessão (num ambiente de teste, sem risco real). As pessoas barraram só 13,6% deles; o modo auto barrou 89%. A explicação: quem aprova pedido o dia inteiro acaba clicando sem ler.</p>
@@ -21,26 +18,23 @@ Aprovação: deixe o modo auto decidir</div>
 <p>Faça uma pergunta pra cada coisa que o Claude pode fazer: se ele errar uma vez, dá pra desfazer? Se dá, deixe o modo auto decidir. Se não dá, transforme em regra de bloqueio (deny). Ela vale em todos os modos, até no auto, e não depende de o Claude lembrar de nada.</p>
 <p>As regras ficam no arquivo .claude/settings.json, dentro da pasta do projeto. O exemplo abaixo impede o Claude de ler os arquivos de senhas e chaves. Você também pode só pedir pro Claude criar a regra (pedido logo abaixo).</p>
 <div class="lbl2">.claude/settings.json</div>
-<div class="code">{
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
   &quot;permissions&quot;: {
     &quot;deny&quot;: [&quot;Read(./.env)&quot;, &quot;Read(./.env.local)&quot;, &quot;Read(./secrets/**)&quot;]
   }
-}
-04
-Peça a regra de bloqueio pro Claude</div>
+}</div></div>
+<h2>04 · Peça a regra de bloqueio pro Claude</h2>
 <p>Sem mexer em arquivo</p>
 <p>Troque o exemplo entre [colchetes] pelo que, no seu caso, não tem volta.</p>
 <div class="lbl2">Pedido da regra de bloqueio</div>
-<div class="code">Quero uma regra de bloqueio (deny) neste projeto: você nunca pode [ex.: ler o arquivo .env / apagar a pasta clientes / publicar o site]. Crie a regra no .claude/settings.json, me mostre como ficou e me explique em uma frase o que ela bloqueia.
-05
-Conferência: diga como é o pronto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero uma regra de bloqueio (deny) neste projeto: você nunca pode [ex.: ler o arquivo .env / apagar a pasta clientes / publicar o site]. Crie a regra no .claude/settings.json, me mostre como ficou e me explique em uma frase o que ela bloqueia.</div></div>
+<h2>05 · Conferência: diga como é o pronto</h2>
 <p>Regra 4</p>
 <p>O Claude para quando o trabalho parece pronto. Se ele não tem como conferir, quem vira o conferente é você. Então, em cada pedido, diga o que é &quot;pronto&quot; e dê uma checagem que responde sim ou não: um teste, uma lista de requisitos, um print ao lado do modelo. E peça a prova: o que ele rodou e o resultado.</p>
 <p>No fim, peça uma revisão por um agente novo, que não viu a conversa e por isso não se deixa levar pelo raciocínio de quem fez. Em projeto de código, o comando /code-review faz isso. Pra qualquer outro trabalho, use o pedido abaixo. Deixe o &quot;ignore detalhes de estilo&quot;: revisor que procura problema sempre acha alguma coisa.</p>
 <div class="lbl2">Pedido de revisão</div>
-<div class="code">Use um subagente novo, que não viu esta conversa, pra revisar o que você fez contra o que eu pedi: [cole o pedido ou o arquivo com os requisitos]. Ele deve conferir cada item, dizer o que falta ou está errado e ignorar detalhes de estilo. Depois, me mostre o relatório dele e o que você vai corrigir.
-06
-Várias sessões: uma sessão principal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use um subagente novo, que não viu esta conversa, pra revisar o que você fez contra o que eu pedi: [cole o pedido ou o arquivo com os requisitos]. Ele deve conferir cada item, dizer o que falta ou está errado e ignorar detalhes de estilo. Depois, me mostre o relatório dele e o que você vai corrigir.</div></div>
+<h2>06 · Várias sessões: uma sessão principal</h2>
 <p>Regra 5</p>
 <p>Quando tem muita coisa ao mesmo tempo, em vez de você ficar pulando entre conversas, uma conversa principal coordena: abre uma conversa pra cada tarefa, acompanha e te mostra o que terminou e o que precisa de você.</p>
 <p>No Claude Code isso tem nome: Projects (em claude.ai/code ou na aba Code do app, em beta público nos planos Pro, Max e Ultra, liberando aos poucos). Você manda as tarefas numa conversa só, o Claude abre uma thread pra cada uma e o painel Overview mostra o que está pronto e o que espera você. No terminal, claude agents abre uma tela com todas as sessões rodando em segundo plano (ainda em prévia).</p>
@@ -52,9 +46,9 @@ Várias sessões: uma sessão principal</div>
 <p>Uma passada só</p>
 <p>Anexe o PDF deste guia numa conversa do Claude Code, dentro da pasta do seu projeto, e mande:</p>
 <div class="lbl2">Pedido pra aplicar as regras</div>
-<div class="code">Anexei um guia com 5 regras novas de uso do Claude Code. Olhe este projeto (o CLAUDE.md, o .claude/settings.json e como eu costumo pedir as coisas) e me diga, regra por regra, o que eu já faço, o que vale mudar e o que não se aplica a mim. Depois, me proponha as mudanças numa lista só, em ordem de importância, e só aplique cada uma depois que eu aprovar.
-Bônus: o que você pode parar de fazer
-Pedir &quot;pensa bem&quot; e &quot;capricha&quot;</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Anexei um guia com 5 regras novas de uso do Claude Code. Olhe este projeto (o CLAUDE.md, o .claude/settings.json e como eu costumo pedir as coisas) e me diga, regra por regra, o que eu já faço, o que vale mudar e o que não se aplica a mim. Depois, me proponha as mudanças numa lista só, em ordem de importância, e só aplique cada uma depois que eu aprovar.</div></div>
+<p>Bônus: o que você pode parar de fazer
+Pedir &quot;pensa bem&quot; e &quot;capricha&quot;</p>
 <p>Isso é texto comum, não aumenta o raciocínio. Quem controla é o esforço (/effort). Pra uma pergunta difícil só, escreva ultrathink no pedido.</p>
 <p>Mandar &quot;não para até terminar&quot;</p>
 <p>Os modelos atuais seguem até o fim sozinhos, e essa frase costuma gerar trabalho a mais. Se ele parar antes, diga continue.</p>
@@ -62,22 +56,5 @@ Pedir &quot;pensa bem&quot; e &quot;capricha&quot;</div>
 <p>O Claude lê os arquivos sozinho. Escreva só o que não dá pra descobrir olhando a pasta.</p>
 <p>Corrigir pela terceira vez</p>
 <p>Errou duas vezes a mesma coisa? Use /clear e escreva um pedido novo, já com o que aprendeu. Funciona melhor quase sempre.</p>
-<p>Links
-Boas práticas do Claude Code
-Documentação do Claude Code
-Modos de permissão (Auto, Manual, Plan)
-Documentação do Claude Code
-Regras de permissão (allow, ask, deny)
-Documentação do Claude Code
-CLAUDE.md e a faxina com /doctor prompt-audit
-Documentação do Claude Code
-Projects: uma conversa que coordena as outras
-Documentação do Claude Code
-Modo auto vira padrão (o teste dos 89%)
-Blog do Claude
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pela regra 3. Liste as 3 coisas que, se der errado, não têm volta no seu projeto, e peça pro Claude transformar em regra de bloqueio. Com isso no lugar, você deixa o modo auto trabalhar tranquilo e só confere o resultado no fim.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n89/guia.pdf">https://guias.avoraai.io/n89/guia.pdf</a></td><td>Caminho padrão /n89/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n89</td><td><a href="https://guias.avoraai.io/n89/obrigado">https://guias.avoraai.io/n89/obrigado</a></td></tr><tr><td>Boas práticas do Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/best-practices">https://code.claude.com/docs/en/best-practices</a></td></tr><tr><td>Modos de permissão (Auto, Manual, Plan) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/permission-modes">https://code.claude.com/docs/en/permission-modes</a></td></tr><tr><td>Regras de permissão (allow, ask, deny) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/permissions">https://code.claude.com/docs/en/permissions</a></td></tr><tr><td>CLAUDE.md e a faxina com /doctor prompt-audit Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Projects: uma conversa que coordena as outras Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/claude-projects">https://code.claude.com/docs/en/claude-projects</a></td></tr><tr><td>Modo auto vira padrão (o teste dos 89%) Blog do Claude</td><td><a href="https://claude.com/blog/auto-mode-default-in-claude-code">https://claude.com/blog/auto-mode-default-in-claude-code</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgU2oQpISGL/">https://www.instagram.com/p/DgU2oQpISGL/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgU2oQpISGL//">instagram.com/p/DgU2oQpISGL/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: novas-regras-claude-code.</footer></div></body></html>
+<p>Comece pela regra 3. Liste as 3 coisas que, se der errado, não têm volta no seu projeto, e peça pro Claude transformar em regra de bloqueio. Com isso no lugar, você deixa o modo auto trabalhar tranquilo e só confere o resultado no fim.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/best-practices">Boas práticas do Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permission-modes">Modos de permissão (Auto, Manual, Plan) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permissions">Regras de permissão (allow, ask, deny) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md e a faxina com /doctor prompt-audit Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/claude-projects">Projects: uma conversa que coordena as outras Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/blog/auto-mode-default-in-claude-code">Modo auto vira padrão (o teste dos 89%) Blog do Claude</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DgU2oQpISGL/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

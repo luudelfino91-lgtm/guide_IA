@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b14 · Dê ao Claude um WhatsApp próprio — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Dê ao Claude um WhatsApp próprio</h1><p class="lead">Guia b14 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Dê ao Claude um WhatsApp próprio</p>
-<p>Aqui você monta um agente de atendimento no WhatsApp com o Claude Opus 5.5 como cérebro: ele responde os clientes, tira dúvidas e marca horários, sem você escrever código. São três peças: a API oficial do WhatsApp, da Meta; a API do Claude; e o n8n, uma ferramenta de automação visual que liga uma coisa na outra.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b14 · Dê ao Claude um WhatsApp próprio</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Dê ao Claude um WhatsApp próprio</h1><p class="meta-line"><span class="id">b14</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/b14/obrigado">ver original</a></p><div class="raw"><p>Aqui você monta um agente de atendimento no WhatsApp com o Claude Opus 5.5 como cérebro: ele responde os clientes, tira dúvidas e marca horários, sem você escrever código. São três peças: a API oficial do WhatsApp, da Meta; a API do Claude; e o n8n, uma ferramenta de automação visual que liga uma coisa na outra.</p>
 <p>O exemplo é uma recepcionista de agendamentos, mas o caminho serve pra pedidos, dúvidas frequentes e retornos. Comece com uma função só e acrescente outras depois que essa estiver redonda.</p>
 <p>Tudo foi conferido nas documentações oficiais da Meta, da Anthropic e do n8n em 19 de outubro de 2026. Telas, nomes e preços mudam, então confira no link de cada passo antes de pagar qualquer coisa.</p>
 <p>O passo a passo, clique a clique</p>
@@ -22,9 +20,9 @@
 <p>Abra as configurações do negócio (business.facebook.com/latest/settings) e clique em System users. Clique em Add e crie o usuário. Depois, selecione esse usuário e clique em Assign assets: no seu app, ligue Manage app em controle total (Full control); na sua conta do WhatsApp, ligue Manage WhatsApp Business accounts em controle total. Confirme em Assign assets.</p>
 <p>Clique em Generate token, escolha o seu app e a validade (a que não vence, se aparecer) e marque as 3 permissões abaixo:</p>
 <div class="lbl2">As 3 permissões do token</div>
-<div class="code">business_management
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">business_management
 whatsapp_business_messaging
-whatsapp_business_management</div>
+whatsapp_business_management</div></div>
 <p>Copie o token na hora e guarde num lugar seguro: ele dá acesso ao seu WhatsApp. Se vazar, revogue e gere outro.</p>
 <h2>04 · Crie a chave da API do Claude</h2>
 <p>No Console do Claude, em platform.claude.com</p>
@@ -32,7 +30,7 @@ whatsapp_business_management</div>
 <p>Créditos: sem plano ou no Pro, compre créditos na página Billing do Console, no botão Buy credits. Os planos Max e Team trazem créditos de API todo mês: no claude.ai, em Settings &gt; Billing, procure API credits e clique em Link organization pra ligar a sua organização do Console. Esse crédito aparece depois de 7 dias no plano.</p>
 <p>Depois, abra a página API keys (platform.claude.com/settings/keys), clique em Create key, dê um nome como agente-whatsapp e copie a chave, que começa com sk-ant-. Ela só aparece uma vez.</p>
 <div class="lbl2">O ID do Claude Opus 5.5 na API</div>
-<div class="code">claude-opus-5-5</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude-opus-5-5</div></div>
 <p>Preço do Opus 5.5 na API: US$ 4 por milhão de tokens de entrada e US$ 20 por milhão de saída. Se o volume crescer, o Claude Sonnet 5.5 (claude-sonnet-5-5, US$ 2 e US$ 10) e o Claude Haiku 5.5 (claude-haiku-5-5, a partir de US$ 0,10 e US$ 0,50) custam menos. Dá pra trocar o modelo no n8n a qualquer hora.</p>
 <h2>05 · Monte o fluxo no n8n</h2>
 <p>WhatsApp Trigger → AI Agent → WhatsApp</p>
@@ -40,23 +38,25 @@ whatsapp_business_management</div>
 <p>Credenciais. No app da Meta, em App settings &gt; Basic, copie o App ID e o App Secret. No n8n, crie a credencial do gatilho (WhatsApp OAuth API), com o App ID em Client ID e o App Secret em Client Secret. A credencial do envio (WhatsApp API) leva o token fixo do passo 3 em Access Token e o ID da conta do WhatsApp em Business Account ID. A documentação do n8n pede ainda, no app da Meta, as URLs de política de privacidade e de termos e o app no modo Live.</p>
 <p>Crie a credencial do Claude (Anthropic) com a chave do passo 4. Depois, monte os nós nesta ordem:</p>
 <div class="lbl2">O fluxo no n8n, nó por nó</div>
-<div class="code">1. WhatsApp Trigger
-Trigger On: Messages
-Options &gt; Receive Message Status Updates: tire o All</div>
-<p>2. AI Agent
-Source for Prompt: Define below
-Prompt (User Message): {{ $json.messages[0].text.body }}
-Options &gt; System Message: o prompt do passo 6
-Chat Model: Anthropic Chat Model, modelo claude-opus-5-5
-Memory: Simple Memory
-Session ID: Define below
-Key: {{ $(&#x27;WhatsApp Trigger&#x27;).item.json.messages[0].from }}
-Tools: ver_horarios, marcar_horario e chamar_equipe (passo 6)</p>
-<p>3. WhatsApp Business Cloud
-Operation: Send
-Sender Phone Number (or ID): o Phone Number ID
-Recipient&#x27;s Phone Number: {{ $(&#x27;WhatsApp Trigger&#x27;).item.json.messages[0].from }}
-Text Body: {{ $json.output }}</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1. WhatsApp Trigger
+   Trigger On: Messages
+   Options &gt; Receive Message Status Updates: tire o All
+
+2. AI Agent
+   Source for Prompt: Define below
+   Prompt (User Message): {{ $json.messages[0].text.body }}
+   Options &gt; System Message: o prompt do passo 6
+   Chat Model: Anthropic Chat Model, modelo claude-opus-5-5
+   Memory: Simple Memory
+     Session ID: Define below
+     Key: {{ $(&#x27;WhatsApp Trigger&#x27;).item.json.messages[0].from }}
+   Tools: ver_horarios, marcar_horario e chamar_equipe (passo 6)
+
+3. WhatsApp Business Cloud
+   Operation: Send
+   Sender Phone Number (or ID): o Phone Number ID
+   Recipient&#x27;s Phone Number: {{ $(&#x27;WhatsApp Trigger&#x27;).item.json.messages[0].from }}
+   Text Body: {{ $json.output }}</div></div>
 <p>Por que tirar o All do Receive Message Status Updates (a opção fica vazia): a Meta avisa o n8n a cada mensagem enviada, entregue e lida. Com a lista vazia, só mensagem nova de cliente aciona o agente. Áudio e foto chegam sem texto: nesse fluxo, o agente responde só a mensagens de texto.</p>
 <p>Teste e publique. A Meta aceita um webhook por app, então o endereço de teste substitui o de produção. Teste com o fluxo despublicado, mandando mensagem do seu WhatsApp pro número de teste. Quando estiver tudo certo, clique em Publish e mande outra mensagem pra conferir se a execução aparece no n8n.</p>
 <h2>06 · Cole o prompt do agente</h2>
@@ -64,37 +64,42 @@ Text Body: {{ $json.output }}</p>
 <p>Este é o prompt pronto do exemplo do carrossel, escrito pra este guia: uma recepcionista que só cuida de agendamentos. Cole em AI Agent &gt; Options &gt; System Message, deixe o campo em Expression (pra data de hoje funcionar) e troque tudo o que está entre colchetes pelos dados do seu negócio.</p>
 <p>Escreva só o que é verdade: o agente vai repetir isso pros seus clientes.</p>
 <div class="lbl2">System Message (copie e adapte)</div>
-<div class="code"># Papel
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Papel
 Você é a recepcionista virtual da [Nome do negócio], [tipo de negócio] em [cidade].
 Você atende pelo WhatsApp e só ajuda com agendamentos: marcar, remarcar e tirar dúvidas sobre horários e serviços.
-Na primeira mensagem de cada conversa, diga que é uma assistente virtual (uma IA).</div>
-<p># Jeito de falar
+Na primeira mensagem de cada conversa, diga que é uma assistente virtual (uma IA).
+
+# Jeito de falar
 - Português do Brasil, simpático e direto, como numa conversa de WhatsApp.
 - No máximo 3 frases por mensagem e no máximo um emoji.
-- Uma pergunta por vez.</p>
-<p># Informações do negócio (use só o que está aqui)
+- Uma pergunta por vez.
+
+# Informações do negócio (use só o que está aqui)
 - Serviços: [serviço 1, duração e preço]; [serviço 2, duração e preço]
 - Horário de atendimento: [dias e horários]
 - Endereço: [endereço completo]
 - Formas de pagamento: [formas]
 - Remarcação e cancelamento: [regra]
-- Agora são {{ $now.setZone(&#x27;America/Sao_Paulo&#x27;).toFormat(&#x27;dd/MM/yyyy HH:mm&#x27;) }} (horário de Brasília).</p>
-<p># Agendamentos
+- Agora são {{ $now.setZone(&#x27;America/Sao_Paulo&#x27;).toFormat(&#x27;dd/MM/yyyy HH:mm&#x27;) }} (horário de Brasília).
+
+# Agendamentos
 - Antes de oferecer horários, consulte a agenda com a ferramenta ver_horarios. Nunca invente horário livre.
 - Ofereça no máximo 3 opções.
 - Antes de marcar, confirme com o cliente o serviço, o dia, o horário e o nome.
 - Só marque depois que o cliente confirmar, com a ferramenta marcar_horario.
 - Só diga que está agendado depois que a ferramenta marcar_horario funcionar. Se der erro, peça desculpas e use a ferramenta chamar_equipe.
-- Depois de marcar, mande um resumo com o serviço, o dia, o horário e o endereço.</p>
-<p># Limites
+- Depois de marcar, mande um resumo com o serviço, o dia, o horário e o endereço.
+
+# Limites
 - Responda dúvidas só com as informações acima. Se a resposta não estiver aqui, diga que vai confirmar com a equipe e use a ferramenta chamar_equipe.
 - Assunto fora do negócio: explique com gentileza que você só cuida de agendamentos.
 - Nunca invente preço, prazo, desconto ou regra.
-- Não peça documento, senha nem dados de cartão.</p>
-<p># Transferência pra uma pessoa
+- Não peça documento, senha nem dados de cartão.
+
+# Transferência pra uma pessoa
 Use a ferramenta chamar_equipe quando o cliente pedir pra falar com uma pessoa, quando ele estiver insatisfeito ou quando você não tiver certeza da resposta.
 Na chamada, mande um resumo curto: nome, número, o que a pessoa quer e o que já foi combinado.
-Depois, avise o cliente que alguém da equipe vai responder por aqui.</p>
+Depois, avise o cliente que alguém da equipe vai responder por aqui.</div></div>
 <p>As 3 ferramentas são nós ligados ao Tool do AI Agent, com estes nomes (o nome do nó é o que o Claude enxerga). ver_horarios: o nó Google Calendar na operação Availability, que diz se um horário está livre. marcar_horario: o mesmo nó na operação Create, que cria o evento. chamar_equipe: um nó que avisa a equipe, como um e-mail pelo Gmail, com o resumo que o agente escrever.</p>
 <p>Pra pausar o robô depois da transferência, o chamar_equipe também anota o número do cliente numa tabela (uma planilha ou uma tabela do próprio n8n). Antes do AI Agent, ponha um nó If que confere se o número está na tabela: se estiver, o fluxo para ali e a equipe responde. Tire o número da tabela quando o atendimento humano acabar.</p>
 <h2>07 · Teste antes de ligar</h2>
@@ -119,34 +124,5 @@ Janela de 24 horas</p>
 <p>A API do Claude cobra por uso. Cada resposta lê o prompt e a conversa, então prompts e conversas longas custam mais. Acompanhe o gasto no Console e, se o volume crescer, teste o Sonnet 5.5 ou o Haiku 5.5. Some ainda o n8n, se você usar a versão paga.</p>
 <p>Uma pessoa por perto</p>
 <p>Deixe claro pro cliente como falar com a equipe e olhe as execuções com erro no n8n todo dia, principalmente na primeira semana.</p>
-<p>Links oficiais
-Primeiros passos na Cloud API
-WhatsApp · Meta for Developers
-Números de telefone
-WhatsApp · Meta for Developers
-Chaves de acesso (tokens)
-WhatsApp · Meta for Developers
-Preços do WhatsApp
-WhatsApp · Meta for Developers
-Permissão (opt-in)
-WhatsApp · Meta for Developers
-Chave da API do Claude
-Documentação do Claude
-Claude Opus 5.5
-Documentação do Claude
-Créditos de API do Max e do Team
-Central de ajuda do Claude
-WhatsApp Trigger
-Documentação do n8n
-Credenciais do WhatsApp no n8n
-Documentação do n8n
-AI Agent
-Documentação do n8n
-Anthropic Chat Model
-Documentação do n8n
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Antes de ligar o número da empresa, converse com o agente pelo número de teste por uns dias, fingindo ser cliente. Cada vez que ele errar, ajuste o prompt: é ali que mora a maior parte da qualidade do atendimento. E comece com uma função só: um agente que agenda bem vale mais que um que faz tudo mais ou menos.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b14/guia.pdf">https://guias.avoraai.io/b14/guia.pdf</a></td><td>Caminho padrão /b14/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b14</td><td><a href="https://guias.avoraai.io/b14/obrigado">https://guias.avoraai.io/b14/obrigado</a></td></tr><tr><td>Primeiros passos na Cloud API WhatsApp · Meta for Developers</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started">https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started</a></td></tr><tr><td>Números de telefone WhatsApp · Meta for Developers</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers">https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers</a></td></tr><tr><td>Chaves de acesso (tokens) WhatsApp · Meta for Developers</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens">https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens</a></td></tr><tr><td>Preços do WhatsApp WhatsApp · Meta for Developers</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing</a></td></tr><tr><td>Permissão (opt-in) WhatsApp · Meta for Developers</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in">https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in</a></td></tr><tr><td>Chave da API do Claude Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/get-api-key">https://platform.claude.com/docs/en/get-api-key</a></td></tr><tr><td>Claude Opus 5.5 Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/models/opus-5-5/overview">https://platform.claude.com/docs/en/models/opus-5-5/overview</a></td></tr><tr><td>Créditos de API do Max e do Team Central de ajuda do Claude</td><td><a href="https://support[TRUNCATED]">https://support[TRUNCATED]</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Detp_tKFtxE/">instagram.com/p/Detp_tKFtxE</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: agentes-whatsapp-claude.</footer></div></body></html>
+<p>Antes de ligar o número da empresa, converse com o agente pelo número de teste por uns dias, fingindo ser cliente. Cada vez que ele errar, ajuste o prompt: é ali que mora a maior parte da qualidade do atendimento. E comece com uma função só: um agente que agenda bem vale mais que um que faz tudo mais ou menos.</p></div><h2>Links</h2><ul class="links"><li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started">Primeiros passos na Cloud API WhatsApp · Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers">Números de telefone WhatsApp · Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens">Chaves de acesso (tokens) WhatsApp · Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">Preços do WhatsApp WhatsApp · Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in">Permissão (opt-in) WhatsApp · Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://platform.claude.com/docs/en/get-api-key">Chave da API do Claude Documentação do Claude</a><span>platform.claude.com</span></li><li><a href="https://platform.claude.com/docs/en/models/opus-5-5/overview">Claude Opus 5.5 Documentação do Claude</a><span>platform.claude.com</span></li><li><a href="https://support[TRUNCATED]">Créditos de API do Max e do Team Central de ajuda do Claude</a><span>support[TRUNCATED]</span></li><li><a href="https://www.instagram.com/p/Detp_tKFtxE">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

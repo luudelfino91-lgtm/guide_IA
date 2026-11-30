@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n42 · As 8 partes do seu conteúdo que o Claude toca — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>As 8 partes do seu conteúdo que o Claude toca</h1><p class="lead">Guia n42 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>As 8 partes do seu conteúdo que o Claude toca</p>
-<p>Criar conteúdo tem muito trabalho repetido: escrever o roteiro, editar, testar gancho, transformar o reel em carrossel, postar, responder comentário, montar página e olhar número. O Claude pode cuidar dessas 8 partes. As ideias, a estratégia e a visão continuam com você.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n42 · As 8 partes do seu conteúdo que o Claude toca</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 8 partes do seu conteúdo que o Claude toca</h1><p class="meta-line"><span class="id">n42</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/n42/obrigado">ver original</a></p><div class="raw"><p>Criar conteúdo tem muito trabalho repetido: escrever o roteiro, editar, testar gancho, transformar o reel em carrossel, postar, responder comentário, montar página e olhar número. O Claude pode cuidar dessas 8 partes. As ideias, a estratégia e a visão continuam com você.</p>
 <p>Quase tudo aqui usa o Claude Code, a versão do Claude que trabalha numa pasta do seu computador: cria arquivos, roda programas e segue instruções salvas. Ele vem nos planos pagos do Claude. Cada parte tem uma skill: um arquivo de instruções (SKILL.md) que você escreve uma vez e chama com /nome.</p>
 <p>Não precisa instalar as 8 de uma vez. Comece pela parte que mais come a sua semana.</p>
 <p>Como instalar e as 8 partes</p>
@@ -12,136 +10,151 @@
 <p>Atalho: cole o texto no Claude Code e peça: &quot;salve isso como a skill roteiro em ~/.claude/skills&quot;. Ele cria a pasta e o arquivo.</p>
 <p>Dica: crie também um arquivo marca.md na pasta do seu projeto, com o seu público, o seu tom de voz, as suas cores e fontes. Todas as skills abaixo leem esse arquivo.</p>
 <div class="lbl2">Comando (Mac e Linux) pra criar as 8 pastas</div>
-<div class="code">mkdir -p ~/.claude/skills/{roteiro,edicao,ganchos,carrossel,postagem,direct,pagina,metricas}
-02
-1. Roteiro: você fala, o Claude escreve o rascunho</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">mkdir -p ~/.claude/skills/{roteiro,edicao,ganchos,carrossel,postagem,direct,pagina,metricas}</div></div>
+<h2>02 · 1. Roteiro: você fala, o Claude escreve o rascunho</h2>
 <p>Da nota de voz ao roteiro com 5 ganchos</p>
 <p>Fale do jeito que vier. No celular, o ditado do próprio teclado já serve. No Claude Code, digite /voice e segure a barra de espaço enquanto fala (precisa de conta do claude.ai e microfone no computador; a transcrição não gasta o seu limite).</p>
 <p>Como usar: /roteiro seguido do que você falou. Ele devolve o roteiro e 5 ganchos pra testar. Você reescreve o que quiser.</p>
 <div class="lbl2">~/.claude/skills/roteiro/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 description: Transforma uma fala bagunçada (nota de voz, ditado) num roteiro de reel com 5 ganchos. Use quando eu mandar uma ideia falada ou pedir um roteiro.
 argument-hint: [o que eu falei]
----</div>
-<p>O que eu falei: $ARGUMENTS</p>
-<p>1. Leia marca.md (público, tom de voz). Se não existir, use um tom simples e direto.
+---
+
+O que eu falei: $ARGUMENTS
+
+1. Leia marca.md (público, tom de voz). Se não existir, use um tom simples e direto.
 2. Corrija erros óbvios de transcrição sem mudar o sentido.
 3. Escreva o roteiro: gancho, 3 a 5 pontos curtos e a chamada final. Frases curtas, de falar em voz alta, sem jargão.
 4. Proponha 5 ganchos diferentes (pergunta, número, erro comum, resultado, contraste), cada um com no máximo 12 palavras.
 5. Não invente número, fato ou resultado que eu não falei. Onde faltar, escreva [PREENCHER].
-6. Salve em roteiros/AAAA-MM-DD-&lt;tema&gt;.md.</p>
+6. Salve em roteiros/AAAA-MM-DD-&lt;tema&gt;.md.</div></div>
 <h2>03 · 2. Edição: o Claude corta, você revisa</h2>
 <p>Vídeo bruto vira reel com cortes, legenda e som</p>
 <p>Como funciona: o Claude Code edita usando programas gratuitos que rodam no seu computador, como o ffmpeg (corta e junta vídeo) e um transcritor (acha o tempo de cada palavra). Peça na primeira vez: &quot;instala o que precisar pra essa skill funcionar&quot;.</p>
 <p>Como usar: salve o vídeo bruto na pasta do projeto e rode /edicao bruto.mov. Assista ao resultado e anote os ajustes na própria skill (&quot;pausas mais curtas&quot;, &quot;legenda maior&quot;). Ela melhora a cada vídeo.</p>
 <div class="lbl2">~/.claude/skills/edicao/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 description: Edita um vídeo bruto de fala para reel: escolhe as melhores gravações, corta pausas, põe legenda e efeito sonoro. Use quando eu mandar um vídeo bruto pra editar.
 argument-hint: [arquivo do vídeo]
----</div>
-<p>Vídeo: $ARGUMENTS</p>
-<p>1. Transcreva o vídeo palavra por palavra, com o tempo de cada palavra.
+---
+
+Vídeo: $ARGUMENTS
+
+1. Transcreva o vídeo palavra por palavra, com o tempo de cada palavra.
 2. Se eu repeti uma frase, fique com a última gravação completa. Tire falsos começos e frases pela metade.
 3. Corte pausas maiores que 0,3 s. Nunca corte no meio de uma palavra: deixe uma folga curta antes e depois.
 4. Formato vertical 1080x1920. Legenda queimada de 2 a 3 palavras por vez, grande e legível, longe das bordas.
 5. Efeito sonoro curto só nas trocas de assunto, baixo, sem cobrir a voz.
 6. Antes de me entregar, confira: os cortes não picotam palavra, não há quadro preto, o áudio não estala.
-7. Salve como editado.mp4 e me diga a duração final.</p>
-<p>Meus ajustes (atualize esta lista quando eu pedir):
-- </p>
+7. Salve como editado.mp4 e me diga a duração final.
+
+Meus ajustes (atualize esta lista quando eu pedir):
+-</div></div>
 <h2>04 · 3. Teste de ganchos: um reel, quatro começos</h2>
 <p>Reels de teste mostram o vídeo primeiro pra quem não te segue</p>
 <p>Como funciona: grave os 4 ganchos de uma vez, um atrás do outro, e depois o resto do vídeo. O Claude monta uma versão pra cada gancho.</p>
 <p>No Instagram: ao postar, ligue a opção de reel de teste. Ele vai primeiro pra quem ainda não te segue. Depois de uns dias, compare as versões e compartilhe com todo mundo a que segurou mais gente (veja a parte 8).</p>
 <div class="lbl2">~/.claude/skills/ganchos/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 description: Monta várias versões do mesmo reel, uma para cada gancho gravado. Use quando eu pedir teste de ganchos ou versões de um reel.
 argument-hint: [vídeo editado e arquivo com os ganchos gravados]
----</div>
-<p>Arquivos: $ARGUMENTS</p>
-<p>1. Encontre no vídeo bruto cada gancho que eu gravei (transcreva e procure as frases).
+---
+
+Arquivos: $ARGUMENTS
+
+1. Encontre no vídeo bruto cada gancho que eu gravei (transcreva e procure as frases).
 2. Para cada gancho, monte uma versão: aquele gancho no começo + o corpo do reel editado. Mesmo corte, mesma legenda, mesmo som.
 3. Nomeie versao-A.mp4, versao-B.mp4… e crie ganchos.md com a frase de cada versão.
-4. Não mude nada além do gancho: assim a comparação é justa.</p>
+4. Não mude nada além do gancho: assim a comparação é justa.</div></div>
 <h2>05 · 4. Carrossel: dois posts do mesmo dia de gravação</h2>
 <p>O reel vira slides no seu estilo</p>
 <p>Como usar: com o reel aprovado, rode /carrossel com o roteiro do reel. O Claude escreve os slides e monta cada um em HTML (uma página simples) e depois em imagem 1080x1350, o tamanho do Instagram.</p>
 <p>Seu estilo: ponha no marca.md as suas cores, fontes e o caminho das suas fotos. Na primeira vez, mostre um carrossel seu de que goste e peça pra ele copiar o visual.</p>
 <div class="lbl2">~/.claude/skills/carrossel/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 description: Transforma o roteiro de um reel num carrossel de Instagram no meu estilo. Use quando eu pedir um carrossel a partir de um reel ou roteiro.
 argument-hint: [arquivo do roteiro]
----</div>
-<p>Roteiro: $ARGUMENTS</p>
-<p>1. Leia marca.md (cores, fontes, fotos, tom).
+---
+
+Roteiro: $ARGUMENTS
+
+1. Leia marca.md (cores, fontes, fotos, tom).
 2. Planeje de 6 a 10 slides: capa com a promessa, um slide por ideia, slide final com a chamada.
 3. Texto curto: no máximo 40 palavras por slide. Nada que não esteja no roteiro.
 4. Monte cada slide como um arquivo HTML de 1080x1350 e gere a imagem JPG de cada um.
 5. Confira cada imagem: texto cortado, acento, contraste. Corrija antes de me mostrar.
-6. Escreva também a legenda do post em legenda.txt.</p>
+6. Escreva também a legenda do post em legenda.txt.</div></div>
 <h2>06 · 5. Postagem: sai sozinha, no dia marcado</h2>
 <p>API oficial do Instagram + tarefa agendada do Claude</p>
 <p>O que precisa: conta profissional no Instagram (comercial ou de criador de conteúdo) e um app no painel de desenvolvedores da Meta, que dá a chave de acesso. Peça ao Claude: &quot;me guia passo a passo pra conseguir a chave da API do Instagram pra publicar os meus posts&quot;.</p>
 <p>Como funciona: a skill escreve um pequeno programa que lê o seu calendário e publica pela API. No app Claude Desktop, crie uma tarefa agendada que roda /postagem todo dia. A tarefa local só roda com o app aberto e o computador acordado.</p>
 <p>Cuidado: a chave é como uma senha. Guarde num arquivo .env e nunca cole em post, print ou conversa com outras pessoas.</p>
 <div class="lbl2">~/.claude/skills/postagem/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 description: Publica no Instagram os posts do calendário que estão marcados para agora. Use quando eu pedir pra postar ou na tarefa agendada de postagem.
----</div>
-<p>1. Leia calendario.md: cada linha tem data, hora, tipo (reel ou carrossel), arquivo(s) e legenda.
+---
+
+1. Leia calendario.md: cada linha tem data, hora, tipo (reel ou carrossel), arquivo(s) e legenda.
 2. Se ainda não existir, crie publicar.py, que publica pela API oficial do Instagram (Graph API) com a chave do arquivo .env. Nunca mostre a chave na tela.
 3. Publique só o que está marcado para agora ou já passou e ainda não foi postado.
 4. Depois de cada post, marque a linha como POSTADO com o link. Se der erro, marque ERRO com o motivo e não tente mais de 3 vezes.
-5. Nunca poste o mesmo arquivo duas vezes.</p>
+5. Nunca poste o mesmo arquivo duas vezes.</div></div>
 <h2>07 · 6. Direct automático: o Claude monta o fluxo no ManyChat</h2>
 <p>Quem comenta a palavra recebe o link no direct</p>
 <p>Quem manda o direct é o ManyChat, uma ferramenta de mensagem automática do Instagram. O Claude monta o fluxo pra você dentro dele.</p>
 <p>Como: instale a extensão Claude in Chrome e abra o Claude Code com claude --chrome pra conectar. Entre no ManyChat no seu Chrome e rode /direct com a palavra e o link. Ele abre as abas e clica por você; em tela de login ou CAPTCHA, ele para e pede pra você fazer. A extensão funciona nos planos Pro, Max, Ultra, Team e Enterprise.</p>
 <p>Você confere e liga: a automação fica desligada até você revisar.</p>
 <div class="lbl2">~/.claude/skills/direct/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 description: Monta no ManyChat a automação de comentário com palavra-chave e direct com link, pelo Claude in Chrome. Use quando eu pedir uma automação de direct ou de comentário.
 argument-hint: [palavra-chave e link]
----</div>
-<p>Pedido: $ARGUMENTS</p>
-<p>1. Abra o ManyChat no meu Chrome (eu já estou logado). Se aparecer login ou CAPTCHA, pare e me peça.
+---
+
+Pedido: $ARGUMENTS
+
+1. Abra o ManyChat no meu Chrome (eu já estou logado). Se aparecer login ou CAPTCHA, pare e me peça.
 2. Crie uma automação nova: gatilho &quot;comentário no post ou reel&quot; que contém a palavra-chave.
 3. Resposta pública ao comentário: 3 versões curtas pra variar (ex.: &quot;Te mandei no direct!&quot;).
 4. Direct: uma frase no meu tom (marca.md) e o link com utm_source=instagram&amp;utm_medium=dm&amp;utm_campaign=&lt;palavra&gt;.
-5. NÃO ative a automação. Deixe salva e me mostre um resumo pra eu conferir e ligar.</p>
+5. NÃO ative a automação. Deixe salva e me mostre um resumo pra eu conferir e ligar.</div></div>
 <h2>08 · 7. Páginas: isca, página de venda e Stripe</h2>
 <p>A página do material grátis ou do produto, do zero</p>
 <p>Como usar: /pagina e o que ela precisa fazer (&quot;página pra baixar meu guia de receitas&quot; ou &quot;página de venda da minha mentoria&quot;). Ele monta o texto e o design. Revise as palavras: o toque humano ainda faz diferença.</p>
 <p>Pagamento: conecte o servidor oficial da Stripe ao Claude Code (comando abaixo; na primeira vez ele abre o navegador pra você autorizar). Aí o Claude cria o produto e o link de pagamento e põe na página.</p>
 <p>Pra pôr no ar: peça ao Claude o passo a passo pra publicar num serviço de hospedagem de site (vários têm plano grátis).</p>
 <div class="lbl2">Conectar a Stripe + ~/.claude/skills/pagina/SKILL.md</div>
-<div class="code"># No terminal, uma vez só:
-claude mcp add --transport http stripe https://mcp.stripe.com</div>
-<p>---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># No terminal, uma vez só:
+claude mcp add --transport http stripe https://mcp.stripe.com
+
+---
 description: Monta uma página de captura ou de venda e, se for produto pago, cria o link de pagamento na Stripe. Use quando eu pedir uma página, landing page ou link de pagamento.
 argument-hint: [o que a página precisa fazer]
----</p>
-<p>Página: $ARGUMENTS</p>
-<p>1. Leia marca.md. Se faltar algo essencial, faça no máximo 3 perguntas curtas.
+---
+
+Página: $ARGUMENTS
+
+1. Leia marca.md. Se faltar algo essencial, faça no máximo 3 perguntas curtas.
 2. Crie um único arquivo HTML, bonito no celular primeiro: promessa, o que a pessoa recebe, chamada pra ação.
 3. Se for produto pago: crie o produto e o link de pagamento na Stripe (pergunte o preço; nunca invente) e ponha o link no botão.
 4. Crie um link rastreado por rede: &lt;link&gt;?utm_source=&lt;rede&gt;&amp;utm_medium=bio&amp;utm_campaign=&lt;nome-da-pagina&gt;, e liste todos em links.md.
-5. Nunca invente depoimento, número ou garantia. Onde faltar, escreva [PREENCHER].</p>
+5. Nunca invente depoimento, número ou garantia. Onde faltar, escreva [PREENCHER].</div></div>
 <h2>09 · 8. Métricas: cada link, cada reel</h2>
 <p>Os números do Instagram pela API, sem achismo</p>
 <p>O que puxar: a mesma chave da parte 5 dá acesso às estatísticas de cada post: visualizações (views), taxa de pulo (reels_skip_rate, quem passou o reel nos 3 primeiros segundos), tempo médio assistido (ig_reels_avg_watch_time) e salvamentos (saved).</p>
 <p>Como usar: rode /metricas toda semana (ou numa tarefa agendada). A taxa de pulo mostra qual gancho perde gente logo no começo: é o que decide o teste da parte 3.</p>
 <div class="lbl2">~/.claude/skills/metricas/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 description: Puxa as estatísticas dos meus posts do Instagram pela API e escreve o resumo da semana. Use quando eu pedir métricas, resultado dos posts ou qual gancho foi melhor.
----</div>
-<p>1. Pela API oficial do Instagram (chave no .env, nunca mostre), liste os posts dos últimos 30 dias.
+---
+
+1. Pela API oficial do Instagram (chave no .env, nunca mostre), liste os posts dos últimos 30 dias.
 2. Para cada reel, puxe: views, reels_skip_rate, ig_reels_avg_watch_time, saved e shares. Para carrossel: views, saved e shares.
 3. Monte uma tabela em metricas/AAAA-MM-DD.md, do melhor para o pior.
 4. Para os reels de teste (versões A, B, C…), compare a taxa de pulo e diga qual gancho venceu.
 5. Escreva 5 linhas: o que subiu, o que caiu, o melhor post, o pior, e uma sugestão do que testar.
-6. Use só os números da API. Se faltar dado, diga que falta; nunca estime.
-Bônus: pra não se perder
+6. Use só os números da API. Se faltar dado, diga que falta; nunca estime.</div></div>
+<p>Bônus: pra não se perder
 Comece pequeno</p>
 <p>Uma parte por semana. Escolha uma tarefa que você faz toda semana, monte a skill e use por uns dias antes de ir pra próxima. No começo leva um tempo de teste, mas compensa.</p>
 <p>As ideias ficam com você</p>
@@ -150,28 +163,5 @@ Comece pequeno</p>
 <p>Revise roteiro, legenda e página antes de publicar. A automação do direct fica desligada até você conferir. O Claude erra às vezes.</p>
 <p>O que é de outra ferramenta</p>
 <p>Quem manda o direct é o ManyChat, quem cobra é a Stripe, quem publica e dá os números é o Instagram. O Claude monta, conecta e organiza tudo isso.</p>
-<p>Links oficiais
-Skills no Claude Code
-Documentação do Claude Code
-Instalar o Claude Code
-Documentação do Claude Code
-Ditado por voz (/voice)
-Documentação do Claude Code
-Claude Code com o Chrome
-Documentação do Claude Code
-Tarefas agendadas no Claude Desktop
-Documentação do Claude Code
-Servidor MCP da Stripe
-docs.stripe.com
-Estatísticas de mídia do Instagram
-Meta for Developers
-Reels de teste
-Instagram para criadores
-ManyChat
-manychat.com
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não tente entregar tudo pro Claude no primeiro dia. Monte uma parte, use até ficar redondo e só então vá pra próxima. Em dois meses você tem as 8 rodando, e o seu tempo vai pro que só você faz: ter as ideias.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n42/guia.pdf">https://guias.avoraai.io/n42/guia.pdf</a></td><td>Caminho padrão /n42/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n42</td><td><a href="https://guias.avoraai.io/n42/obrigado">https://guias.avoraai.io/n42/obrigado</a></td></tr><tr><td>Skills no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Ditado por voz (/voice) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/voice-dictation">https://code.claude.com/docs/en/voice-dictation</a></td></tr><tr><td>Claude Code com o Chrome Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/chrome">https://code.claude.com/docs/en/chrome</a></td></tr><tr><td>Tarefas agendadas no Claude Desktop Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">https://code.claude.com/docs/en/desktop-scheduled-tasks</a></td></tr><tr><td>Servidor MCP da Stripe docs.stripe.com</td><td><a href="https://docs.stripe.com/mcp">https://docs.stripe.com/mcp</a></td></tr><tr><td>Estatísticas de mídia do Instagram Meta for Developers</td><td><a href="https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights">https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights</a></td></tr><tr><td>Reels de teste Instagram para criadores</td><td><a href="https://creators.instagram.com/blog/instagram-trial-reels">https://creators.instagram.com/blog/instagram-trial-reels</a></td></tr><tr><td>ManyChat manychat.com</td><td><a href="https://manychat.com">https://manychat.com</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgQ3IPoocNJ/">https://www.instagram.com/p/DgQ3IPoocNJ/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgQ3IPoocNJ//">instagram.com/p/DgQ3IPoocNJ/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: claude-cuida-8-partes-conteudo.</footer></div></body></html>
+<p>Não tente entregar tudo pro Claude no primeiro dia. Monte uma parte, use até ficar redondo e só então vá pra próxima. Em dois meses você tem as 8 rodando, e o seu tempo vai pro que só você faz: ter as ideias.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/voice-dictation">Ditado por voz (/voice) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/chrome">Claude Code com o Chrome Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Tarefas agendadas no Claude Desktop Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://docs.stripe.com/mcp">Servidor MCP da Stripe docs.stripe.com</a><span>docs.stripe.com</span></li><li><a href="https://developers.facebook.com/docs/instagram-platform/reference/instagram-media/insights">Estatísticas de mídia do Instagram Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://creators.instagram.com/blog/instagram-trial-reels">Reels de teste Instagram para criadores</a><span>creators.instagram.com</span></li><li><a href="https://manychat.com">ManyChat manychat.com</a><span>manychat.com</span></li><li><a href="https://www.instagram.com/p/DgQ3IPoocNJ/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

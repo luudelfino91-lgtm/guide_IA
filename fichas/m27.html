@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m27 · Carrosséis prontos enquanto você dorme — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Carrosséis prontos enquanto você dorme</h1><p class="lead">Guia m27 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Carrosséis prontos enquanto você dorme</p>
-<p>A ideia é simples: em vez de pedir um carrossel de cada vez e ficar esperando, você deixa uma fila de pedidos. De madrugada, um programa pega cada pedido e entrega pro Claude Code, que trabalha sozinho numa pasta com tudo o que ele precisa saber. De manhã, os carrosséis estão esperando a sua revisão.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m27 · Carrosséis prontos enquanto você dorme</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Carrosséis prontos enquanto você dorme</h1><p class="meta-line"><span class="id">m27</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/m27/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: em vez de pedir um carrossel de cada vez e ficar esperando, você deixa uma fila de pedidos. De madrugada, um programa pega cada pedido e entrega pro Claude Code, que trabalha sozinho numa pasta com tudo o que ele precisa saber. De manhã, os carrosséis estão esperando a sua revisão.</p>
 <p>São quatro peças: a ficha (um arquivo curto com o pedido), o runner (o programa que lê as fichas e põe na fila), a oficina (a pasta onde o Claude Code trabalha, com as instruções e o método) e as lições (um arquivo onde cada erro vira regra, pra não se repetir).</p>
 <p>A verdade sobre as imagens: o Claude não desenha imagem. Ele escreve cada slide como uma página web (HTML) e um programa abre essa página num navegador invisível e salva a foto em 1080×1350. Pra foto de pessoa ou cenário, você usa uma ferramenta de imagem à parte.</p>
 <p>O que é pago: o Claude Code vem nos planos pagos do Claude (não no grátis), e o que roda de madrugada conta no limite do seu plano. Se você usar uma chave da API em vez da assinatura, paga por uso. Comece com um pedido só e veja quanto gasta antes de encher a fila.</p>
@@ -11,96 +9,106 @@
 <p>No servidor não tem navegador pra fazer login. Por isso, no seu computador, rode claude setup-token: ele abre o login no navegador e mostra um token que vale 1 ano e usa a sua assinatura. No servidor, guarde esse token na variável CLAUDE_CODE_OAUTH_TOKEN. Se preferir pagar por uso, use uma chave da API em ANTHROPIC_API_KEY.</p>
 <p>Trate esse token como senha: não cole em conversa, não suba pro GitHub.</p>
 <div class="lbl2">Comandos (Mac e Linux)</div>
-<div class="code"># 1. Instale o Claude Code (no servidor e no seu computador):
-curl -fsSL https://claude.ai/install.sh | bash</div>
-<p># 2. No SEU computador, gere o token (abre o login no navegador):
-claude setup-token</p>
-<p># 3. No servidor, guarde o token (troque pelo seu):
-echo &#x27;export CLAUDE_CODE_OAUTH_TOKEN=seu-token&#x27; &gt;&gt; ~/.bashrc</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Instale o Claude Code (no servidor e no seu computador):
+curl -fsSL https://claude.ai/install.sh | bash
+
+# 2. No SEU computador, gere o token (abre o login no navegador):
+claude setup-token
+
+# 3. No servidor, guarde o token (troque pelo seu):
+echo &#x27;export CLAUDE_CODE_OAUTH_TOKEN=seu-token&#x27; &gt;&gt; ~/.bashrc</div></div>
 <h2>02 · 2. Monte a pasta do projeto</h2>
 <p>Fila, oficinas e prontos</p>
 <p>Tudo mora numa pasta só: fila/ (os pedidos esperando), oficinas/ (uma pasta por tipo de trabalho), prontos/ (o que ficou pronto) e o runner.log (o diário do runner). Peça pro Claude Code criar a estrutura e o primeiro esboço da oficina.</p>
 <div class="lbl2">Prompt pra colar no Claude Code</div>
-<div class="code">Crie nesta pasta a estrutura de uma fila de produção de carrosséis para Instagram:</div>
-<p>- fila/ (pedidos esperando, um arquivo .json por pedido)
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie nesta pasta a estrutura de uma fila de produção de carrosséis para Instagram:
+
+- fila/ (pedidos esperando, um arquivo .json por pedido)
 - fila/feitos/ (pedidos já processados)
 - oficinas/carrossel/ com os arquivos CLAUDE.md, metodo.md e licoes.md (vazio) e a pasta modelos/
-- prontos/ (cada carrossel numa subpasta com o número do pedido)</p>
-<p>Não escreva o runner ainda. No fim, me mostre a árvore de pastas e explique em uma frase pra que serve cada uma.</p>
+- prontos/ (cada carrossel numa subpasta com o número do pedido)
+
+Não escreva o runner ainda. No fim, me mostre a árvore de pastas e explique em uma frase pra que serve cada uma.</div></div>
 <h2>03 · 3. A oficina: quem ela é e como trabalha</h2>
 <p>O CLAUDE.md e o metodo.md</p>
 <p>O CLAUDE.md é lido pelo Claude Code toda vez que ele abre a pasta. É ali que você diz quem é a oficina, o seu estilo e as regras que nunca mudam. O metodo.md é o passo a passo de um carrossel, do pedido ao arquivo final.</p>
 <p>Coloque em modelos/ um ou dois carrosséis seus de que você gosta (em HTML ou com as cores, fontes e medidas anotadas). Quanto mais concreto o modelo, mais o resultado fica com a sua cara.</p>
 <div class="lbl2">Prompt pra colar no Claude Code (dentro de oficinas/carrossel)</div>
-<div class="code">Escreva o CLAUDE.md e o metodo.md desta oficina.</div>
-<p>CLAUDE.md:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva o CLAUDE.md e o metodo.md desta oficina.
+
+CLAUDE.md:
 - Você é a oficina de carrosséis do perfil [@seu_perfil], que fala de [tema] para [público].
 - Tom: [ex.: direto, em português falado, sem jargão].
 - Visual: siga os modelos da pasta modelos/ (cores, fontes, margens).
 - Formato: slides 1080x1350, no máximo 10, capa + conteúdo + slide final com a chamada.
 - Nunca invente número, preço ou fato: o que não estiver no pedido ou na fonte, deixe de fora.
 - Antes de começar, leia licoes.md e siga todas as regras de lá.
-- Ao terminar, se algo deu errado, escreva uma regra curta em licoes.md.</p>
-<p>metodo.md (passo a passo):
+- Ao terminar, se algo deu errado, escreva uma regra curta em licoes.md.
+
+metodo.md (passo a passo):
 1. Ler o pedido.
 2. Escrever o texto de cada slide e conferir.
 3. Montar cada slide em HTML a partir dos modelos.
 4. Gerar as imagens 1080x1350 com um navegador invisível (Playwright) e conferir cada uma.
-5. Salvar em ../../prontos/&lt;número do pedido&gt;/ junto com a legenda.</p>
-<p>Me mostre os dois arquivos antes de salvar.</p>
+5. Salvar em ../../prontos/&lt;número do pedido&gt;/ junto com a legenda.
+
+Me mostre os dois arquivos antes de salvar.</div></div>
 <h2>04 · 4. A ficha: cada ideia vira um pedido</h2>
 <p>Um arquivo curto que o runner sabe ler</p>
 <p>Cada ideia vira um arquivo .json dentro de fila/. Ele diz qual oficina, qual formato e qual referência. Pode escrever à mão ou pedir pro Claude transformar uma lista de ideias em fichas.</p>
 <div class="lbl2">Modelo de ficha (fila/pedido-carrossel-042.json)</div>
-<div class="code">{
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
   &quot;numero&quot;: &quot;042&quot;,
   &quot;oficina&quot;: &quot;carrossel&quot;,
   &quot;formato&quot;: &quot;8 slides, 1080x1350&quot;,
   &quot;referencia&quot;: &quot;link do post que serve de inspiração&quot;,
   &quot;tema&quot;: &quot;5 atalhos do Claude&quot;,
   &quot;observacoes&quot;: &quot;capa com o título grande; slide final pedindo pra salvar&quot;
-}
-05
-5. O runner: o programa que não dorme</div>
+}</div></div>
+<h2>05 · 5. O runner: o programa que não dorme</h2>
 <p>Lê a fila, abre as oficinas e anota tudo</p>
 <p>O runner é um script curto. Pra cada ficha da fila, ele entra na pasta da oficina e chama o Claude Code em modo automático (claude -p, sem conversa), anota no runner.log e move a ficha pra fila/feitos/. Você não precisa escrever: o Claude Code escreve pra você.</p>
 <p>Permissões: com --permission-mode acceptEdits o Claude cria e edita arquivos sozinho, mas comando de terminal só roda se estiver liberado. Libere só o que a oficina precisa (por exemplo, o comando que gera as imagens) com --allowedTools. Nunca rode tudo liberado num servidor.</p>
 <div class="lbl2">Prompt pra colar no Claude Code (na pasta do projeto)</div>
-<div class="code">Escreva um runner em Python (runner.py) para esta fila:</div>
-<p>1. Liste os .json de fila/ em ordem de nome.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva um runner em Python (runner.py) para esta fila:
+
+1. Liste os .json de fila/ em ordem de nome.
 2. Para cada ficha, leia o campo &quot;oficina&quot; e rode, dentro de oficinas/&lt;oficina&gt;/:
    claude -p &quot;Faça o pedido descrito neste JSON seguindo o CLAUDE.md e o metodo.md: &lt;conteúdo da ficha&gt;&quot; --output-format json --permission-mode acceptEdits --allowedTools &quot;Bash(npx playwright *)&quot; --max-turns 80
 3. Rode no máximo 3 oficinas ao mesmo tempo; quando uma termina, comece a próxima.
 4. Guarde o session_id de cada execução (vem no JSON da resposta) em fila/sessoes.json.
 5. Anote no runner.log, com a hora: pedido novo, oficina aberta, terminou, deu erro.
-6. Quando terminar bem, mova a ficha para fila/feitos/.</p>
-<p>Explique em português simples como testar com uma ficha só antes de deixar rodando.</p>
+6. Quando terminar bem, mova a ficha para fila/feitos/.
+
+Explique em português simples como testar com uma ficha só antes de deixar rodando.</div></div>
 <h2>06 · 6. Quando uma fica pela metade</h2>
 <p>Retomar em vez de começar do zero</p>
 <p>Às vezes uma execução para no meio (queda de rede, limite do plano, tempo). Como o runner guardou o session_id, ele pode chamar o Claude Code de novo com --resume e a oficina continua a mesma conversa, de onde parou.</p>
 <p>Ponha um limite de tentativas (por exemplo, 3). Passou disso, o runner deixa a ficha na fila e anota no log, pra você olhar de manhã.</p>
 <div class="lbl2">O que o runner faz por baixo (exemplo da documentação)</div>
-<div class="code"># guarda o id da sessão quando começa
-session_id=$(claude -p &quot;Faça o pedido 042&quot; --output-format json | jq -r &#x27;.session_id&#x27;)</div>
-<p># se parar no meio, retoma a mesma sessão
-claude -p &quot;Continue o pedido de onde parou&quot; --resume &quot;$session_id&quot;</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># guarda o id da sessão quando começa
+session_id=$(claude -p &quot;Faça o pedido 042&quot; --output-format json | jq -r &#x27;.session_id&#x27;)
+
+# se parar no meio, retoma a mesma sessão
+claude -p &quot;Continue o pedido de onde parou&quot; --resume &quot;$session_id&quot;</div></div>
 <h2>07 · 7. Cada erro vira uma regra</h2>
 <p>O arquivo de lições</p>
 <p>O licoes.md é a memória da oficina. O CLAUDE.md manda ler antes de começar e escrever depois de errar. Assim, o erro de hoje (um acento encostando na linha de cima, um texto estourando a margem) vira uma regra, e a próxima peça já nasce sabendo.</p>
 <p>De manhã, quando você corrigir algo na revisão, peça pro Claude transformar a sua correção em regra também.</p>
 <div class="lbl2">Prompt pra colar no Claude Code (depois da revisão)</div>
-<div class="code">Revisei o carrossel do pedido 042 e corrigi isto: [o que você mudou e por quê].</div>
-<p>Transforme cada correção numa regra curta e clara em oficinas/carrossel/licoes.md, no formato:
-- [data] [regra em uma frase] (motivo: [o que deu errado])</p>
-<p>Se já existir uma regra parecida, atualize em vez de repetir.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Revisei o carrossel do pedido 042 e corrigi isto: [o que você mudou e por quê].
+
+Transforme cada correção numa regra curta e clara em oficinas/carrossel/licoes.md, no formato:
+- [data] [regra em uma frase] (motivo: [o que deu errado])
+
+Se já existir uma regra parecida, atualize em vez de repetir.</div></div>
 <h2>08 · 8. Ligar de madrugada</h2>
 <p>Agendar o runner</p>
 <p>No servidor: o jeito mais simples é o agendador do próprio Linux (cron). A linha abaixo roda o runner todo dia à 1h da manhã (no horário do servidor) e guarda o diário.</p>
 <p>Sem servidor: o Claude Code no app Desktop tem tarefas agendadas que rodam no seu computador (ele precisa estar ligado). E as tarefas agendadas na nuvem do Claude Code rodam com o computador desligado, nos planos Pro, Max, Ultra, Team e Enterprise. Elas ainda estão em prévia, rodam no máximo uma vez por hora e trabalham numa cópia nova de um repositório do GitHub, sem acesso aos arquivos do seu computador.</p>
 <div class="lbl2">Agendar no servidor (rode crontab -e e cole a linha)</div>
-<div class="code">0 1 * * * cd /home/voce/fila-carrosseis &amp;&amp; python3 runner.py &gt;&gt; runner.log 2&gt;&amp;1
-09
-9. De manhã: você escolhe e publica</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">0 1 * * * cd /home/voce/fila-carrosseis &amp;&amp; python3 runner.py &gt;&gt; runner.log 2&gt;&amp;1</div></div>
+<h2>09 · 9. De manhã: você escolhe e publica</h2>
 <p>Nada sai sem a sua revisão</p>
 <p>Abra a pasta prontos/, olhe cada carrossel e a legenda, corrija o que precisar e escolha o que vai pro ar. Deixe a IA fazer o trabalho pesado, mas a decisão do que publicar é sua.</p>
 <p>Leia o runner.log pra ver o que travou e o que ficou na fila.</p>
@@ -115,22 +123,5 @@ Comece com uma ficha</p>
 <p>Número, preço e fato vão na ficha ou num link oficial. A oficina não deve inventar o que não recebeu.</p>
 <p>Uma oficina por tipo de trabalho</p>
 <p>Carrossel, legenda e roteiro trabalham melhor em pastas separadas, cada uma com o próprio CLAUDE.md e as próprias lições.</p>
-<p>Links
-Rodar o Claude Code em modo automático (claude -p)
-Documentação do Claude Code
-Login e token pra scripts (claude setup-token)
-Documentação do Claude Code
-Como o Claude lembra do projeto (CLAUDE.md)
-Documentação do Claude Code
-Tarefas agendadas na nuvem
-Documentação do Claude Code
-Comparar as formas de agendar
-Documentação do Claude Code
-Planos do Claude
-Página oficial
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>O segredo não é o runner, é a oficina. Gaste a primeira semana escrevendo um CLAUDE.md caprichado e alimentando o licoes.md com cada correção da revisão. A fila só multiplica o que a oficina sabe fazer: se ela faz um carrossel bom, faz dez.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m27/guia.pdf">https://guias.avoraai.io/m27/guia.pdf</a></td><td>Caminho padrão /m27/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m27</td><td><a href="https://guias.avoraai.io/m27/obrigado">https://guias.avoraai.io/m27/obrigado</a></td></tr><tr><td>Rodar o Claude Code em modo automático (claude -p) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/headless">https://code.claude.com/docs/en/headless</a></td></tr><tr><td>Login e token pra scripts (claude setup-token) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/authentication">https://code.claude.com/docs/en/authentication</a></td></tr><tr><td>Como o Claude lembra do projeto (CLAUDE.md) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Tarefas agendadas na nuvem Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/routines">https://code.claude.com/docs/en/routines</a></td></tr><tr><td>Comparar as formas de agendar Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/scheduled-tasks">https://code.claude.com/docs/en/scheduled-tasks</a></td></tr><tr><td>Planos do Claude Página oficial</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgIV0QADCfM/">https://www.instagram.com/p/DgIV0QADCfM/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgIV0QADCfM//">instagram.com/p/DgIV0QADCfM/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: carrosseis-feitos-dormindo.</footer></div></body></html>
+<p>O segredo não é o runner, é a oficina. Gaste a primeira semana escrevendo um CLAUDE.md caprichado e alimentando o licoes.md com cada correção da revisão. A fila só multiplica o que a oficina sabe fazer: se ela faz um carrossel bom, faz dez.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/headless">Rodar o Claude Code em modo automático (claude -p) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/authentication">Login e token pra scripts (claude setup-token) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">Como o Claude lembra do projeto (CLAUDE.md) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/routines">Tarefas agendadas na nuvem Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/scheduled-tasks">Comparar as formas de agendar Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Página oficial</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DgIV0QADCfM/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

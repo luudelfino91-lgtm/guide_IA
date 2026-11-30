@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c97 · Claude Code + Graphify + Obsidian: a memória do seu negócio — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Claude Code + Graphify + Obsidian: a memória do seu negócio</h1><p class="lead">Guia c97 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Claude Code + Graphify + Obsidian: a memória do seu negócio</p>
-<p>A ideia é simples: em vez de a IA ler um documento de cada vez e chutar o resto, você entrega um mapa de tudo o que a sua empresa sabe. Cada ideia (uma regra, um preço, uma decisão) vira um ponto, e as que se conectam ficam ligadas.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c97 · Claude Code + Graphify + Obsidian: a memória do seu negócio</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Claude Code + Graphify + Obsidian: a memória do seu negócio</h1><p class="meta-line"><span class="id">c97</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/c97/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: em vez de a IA ler um documento de cada vez e chutar o resto, você entrega um mapa de tudo o que a sua empresa sabe. Cada ideia (uma regra, um preço, uma decisão) vira um ponto, e as que se conectam ficam ligadas.</p>
 <p>São três ferramentas. O Graphify lê os documentos e monta o mapa. O Obsidian mostra esse mapa como notas ligadas entre si, que você pode abrir e editar. E o Claude Code consulta o mapa pra responder e fazer o trabalho.</p>
 <p>O que custa: o Graphify (a versão que roda no seu computador) e o Obsidian são grátis. O Claude Code precisa de uma assinatura do Claude, a partir do plano Pro. O Graphify lê os documentos usando o seu próprio Claude, então uma pasta grande gasta parte do uso do seu plano.</p>
 <p>O passo a passo</p>
@@ -8,15 +6,15 @@
 <p>O Claude que trabalha dentro das pastas do seu computador</p>
 <p>Abra o Terminal (no Mac) ou o PowerShell (no Windows), cole o comando do seu sistema e aperte Enter. Depois, digite claude pra abrir e entre com a sua conta do Claude.</p>
 <div class="lbl2">Mac ou Linux</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
 <p>No Windows, use este no PowerShell: irm https://claude.ai/install.ps1 | iex</p>
 <h2>02 · Instale o Graphify</h2>
 <p>Quem transforma os documentos no mapa</p>
 <p>O Graphify precisa do Python 3.10 ou mais novo e do uv, um instalador de programas em Python. No Mac, com o Homebrew, os dois saem com brew install python@3.12 uv. No Windows, winget install astral-sh.uv.</p>
 <p>Depois, instale o Graphify com a leitura de PDF, Word e Excel e registre ele no Claude Code. O nome do pacote tem dois y mesmo: graphifyy. O comando continua sendo graphify.</p>
 <div class="lbl2">Comandos pra copiar</div>
-<div class="code">uv tool install &quot;graphifyy[pdf,office]&quot;
-graphify install --platform claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uv tool install &quot;graphifyy[pdf,office]&quot;
+graphify install --platform claude</div></div>
 <p>Se o terminal disser que não acha o graphify, rode uv tool update-shell e abra um terminal novo.</p>
 <p>Tem gravações de áudio ou vídeo (ligações de venda, reuniões)? Troque pdf,office por pdf,office,video. A transcrição roda no seu computador.</p>
 <h2>03 · Junte tudo numa pasta</h2>
@@ -28,9 +26,10 @@ graphify install --platform claude</div>
 <p>Um comando dentro da pasta</p>
 <p>No terminal, entre na pasta e abra o Claude Code. Depois, digite o comando do Graphify na conversa com o Claude (não no terminal):</p>
 <div class="lbl2">No terminal, e depois dentro do Claude Code</div>
-<div class="code">cd &quot;Documentos da empresa&quot;
-claude</div>
-<p>/graphify .</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cd &quot;Documentos da empresa&quot;
+claude
+
+/graphify .</div></div>
 <p>Quando terminar, aparece a pasta graphify-out com três arquivos: graph.html (o mapa pra abrir no navegador e clicar), GRAPH_REPORT.md (o resumo, com as ideias principais e perguntas sugeridas) e graph.json (o mapa completo, que o Claude consulta).</p>
 <p>Cada ligação vem marcada: EXTRACTED quando está escrita no documento e INFERRED quando o Graphify deduziu. Trate as deduzidas como pista, não como fato.</p>
 <p>Mudou ou acrescentou documento? Rode /graphify . --update pra ler só o que mudou.</p>
@@ -38,16 +37,19 @@ claude</div>
 <p>As ideias viram notas ligadas entre si</p>
 <p>Baixe o Obsidian grátis em obsidian.md. Depois, rode o comando abaixo no terminal, dentro da mesma pasta, trocando o caminho pelo da pasta onde você quer o cofre (o &quot;vault&quot; do Obsidian):</p>
 <div class="lbl2">Comando pra copiar</div>
-<div class="code">graphify export obsidian --dir ~/MeuCofre</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">graphify export obsidian --dir ~/MeuCofre</div></div>
 <p>Abra o Obsidian, escolha Open folder as vault e selecione a pasta MeuCofre. O Graph view do Obsidian mostra o mapa inteiro. Se a pasta já for um cofre seu, o Graphify foi feito pra manter as suas notas e configurações. Mesmo assim, faça uma cópia antes da primeira vez.</p>
 <h2>06 · Pergunte pro Claude</h2>
 <p>Os prompts pra copiar</p>
 <p>Abra o Claude Code na pasta dos documentos e pergunte. Peça sempre as fontes: o próprio Graphify avisa que o mapa é uma pista, e a palavra final é do documento.</p>
 <div class="lbl2">Perguntas pra copiar</div>
-<div class="code">Use o Graphify pra me explicar por que a gente faz o reembolso desse jeito. Siga as ligações entre as regras, os preços e os casos de clientes, cite os documentos de onde tirou cada parte e separe o que está escrito do que foi deduzido.</div>
-<p>Use o Graphify pra listar as ideias que estão sem ligação com nada. Pra cada uma, diga o que falta documentar.</p>
-<p>Use o Graphify pra mostrar os 5 pontos mais conectados do mapa e explicar por que tudo depende deles. Algum deles parece um gargalo?</p>
-<p>Leia o GRAPH_REPORT.md e me diga as 3 perguntas mais úteis que eu deveria fazer sobre o meu negócio.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o Graphify pra me explicar por que a gente faz o reembolso desse jeito. Siga as ligações entre as regras, os preços e os casos de clientes, cite os documentos de onde tirou cada parte e separe o que está escrito do que foi deduzido.
+
+Use o Graphify pra listar as ideias que estão sem ligação com nada. Pra cada uma, diga o que falta documentar.
+
+Use o Graphify pra mostrar os 5 pontos mais conectados do mapa e explicar por que tudo depende deles. Algum deles parece um gargalo?
+
+Leia o GRAPH_REPORT.md e me diga as 3 perguntas mais úteis que eu deveria fazer sobre o meu negócio.</div></div>
 <p>Também dá pra perguntar direto no terminal, sem abrir o Claude: graphify query &quot;regra de reembolso&quot; mostra o pedaço do mapa ligado a esse assunto.</p>
 <p>Bônus: o efeito colateral
 Ideias sem ligação</p>
@@ -58,20 +60,5 @@ Ideias sem ligação</p>
 <p>Depois de mexer nos documentos, rode /graphify . --update e exporte pro Obsidian de novo. Assim o Claude não responde com regra velha.</p>
 <p>Ligue em outros agentes</p>
 <p>O Graphify também tem um servidor MCP (o pacote extra mcp), pra outros programas de IA consultarem o mesmo mapa. Os detalhes estão na documentação oficial.</p>
-<p>Links
-Graphify no GitHub
-Repositório oficial (grátis, Apache-2.0)
-Graphify com o Claude Code
-Documentação oficial
-Exportar pro Obsidian
-Documentação oficial
-Baixar o Obsidian
-Site oficial (grátis)
-Instalar o Claude Code
-Documentação oficial
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece por um assunto só, tipo atendimento ou reembolso, com uns dez documentos bons. Faça as perguntas do passo 6 e confira as respostas com quem conhece o processo. Quando o mapa acertar ali, aí sim você joga a empresa inteira. E lembra: o mapa só sabe o que está escrito, então documento velho vira resposta velha.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c97/guia.pdf">https://guias.avoraai.io/c97/guia.pdf</a></td><td>Caminho padrão /c97/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c97</td><td><a href="https://guias.avoraai.io/c97/obrigado">https://guias.avoraai.io/c97/obrigado</a></td></tr><tr><td>Graphify no GitHub Repositório oficial (grátis, Apache-2.0)</td><td><a href="https://github.com/Graphify-Labs/graphify">https://github.com/Graphify-Labs/graphify</a></td></tr><tr><td>Graphify com o Claude Code Documentação oficial</td><td><a href="https://docs.graphify.com/integrations/claude-code">https://docs.graphify.com/integrations/claude-code</a></td></tr><tr><td>Exportar pro Obsidian Documentação oficial</td><td><a href="https://docs.graphify.com/guides/exports">https://docs.graphify.com/guides/exports</a></td></tr><tr><td>Baixar o Obsidian Site oficial (grátis)</td><td><a href="https://obsidian.md/download">https://obsidian.md/download</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De8zoDwHAyZ/">instagram.com/p/De8zoDwHAyZ</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-code-graphify-obsidian.</footer></div></body></html>
+<p>Comece por um assunto só, tipo atendimento ou reembolso, com uns dez documentos bons. Faça as perguntas do passo 6 e confira as respostas com quem conhece o processo. Quando o mapa acertar ali, aí sim você joga a empresa inteira. E lembra: o mapa só sabe o que está escrito, então documento velho vira resposta velha.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Graphify-Labs/graphify">Graphify no GitHub Repositório oficial (grátis, Apache-2.0)</a><span>github.com</span></li><li><a href="https://docs.graphify.com/integrations/claude-code">Graphify com o Claude Code Documentação oficial</a><span>docs.graphify.com</span></li><li><a href="https://docs.graphify.com/guides/exports">Exportar pro Obsidian Documentação oficial</a><span>docs.graphify.com</span></li><li><a href="https://obsidian.md/download">Baixar o Obsidian Site oficial (grátis)</a><span>obsidian.md</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/De8zoDwHAyZ">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

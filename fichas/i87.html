@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i87 · Os 20 efeitos de vídeo pro Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 20 efeitos de vídeo pro Claude</h1><p class="lead">Guia i87 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Os 20 efeitos de vídeo pro Claude</p>
-<p>A ideia é simples: você grava um take só, do jeito que já grava, e o Claude Code monta o efeito por cima. Ele não usa editor nenhum: escreve um código que acha o seu rosto quadro a quadro, recorta você do fundo e monta cada camada com o FFmpeg, o programa que grava vídeo. O som original fica intacto.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i87 · Os 20 efeitos de vídeo pro Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 20 efeitos de vídeo pro Claude</h1><p class="meta-line"><span class="id">i87</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/i87/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: você grava um take só, do jeito que já grava, e o Claude Code monta o efeito por cima. Ele não usa editor nenhum: escreve um código que acha o seu rosto quadro a quadro, recorta você do fundo e monta cada camada com o FFmpeg, o programa que grava vídeo. O som original fica intacto.</p>
 <p>Cada efeito vira uma skill: um arquivo de instruções que ensina o Claude a fazer uma tarefa. Depois de criada, é só chamar pelo nome, tipo /holofote, e dizer em que segundo ela entra. As skills do criador gringo que inspirou o carrossel não são públicas, então aqui você cria as suas com um prompt só, e no último passo tem um atalho: um pacote pronto e grátis.</p>
 <p>Precisa do Claude Code, a versão do Claude que trabalha com arquivos no seu computador (pede plano pago do Claude). Os efeitos são versões iniciais: confira o resultado antes de postar e peça ajuste em palavras simples, tipo &quot;o texto está cobrindo meu rosto&quot; ou &quot;deixa mais lento&quot;.</p>
 <p>Passo a passo</p>
@@ -9,30 +7,35 @@
 <p>Abra o Claude Code numa pasta onde você vai guardar os vídeos e cole o prompt abaixo. Ele confere o que já existe e instala o que falta: o FFmpeg (lê e grava vídeo), o Node e o Python com os pacotes que acham o rosto e recortam a pessoa do fundo. Tudo é grátis.</p>
 <p>Se aparecer pedido de permissão pra instalar, leia e aceite. No Windows, o Claude adapta os comandos sozinho.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Quero editar vídeos com efeitos feitos em código aqui no Claude Code. Confere se este computador tem tudo o que precisa e instala o que faltar, me explicando cada passo em palavras simples:</div>
-<p>1. FFmpeg (o programa que lê e grava vídeo).
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero editar vídeos com efeitos feitos em código aqui no Claude Code. Confere se este computador tem tudo o que precisa e instala o que faltar, me explicando cada passo em palavras simples:
+
+1. FFmpeg (o programa que lê e grava vídeo).
 2. Node.js 18 ou mais novo.
-3. Python 3.10 ou mais novo, com os pacotes opencv-python, mediapipe, numpy e pillow.</p>
-<p>No fim, me diz em uma frase o que foi instalado e se está tudo pronto.</p>
+3. Python 3.10 ou mais novo, com os pacotes opencv-python, mediapipe, numpy e pillow.
+
+No fim, me diz em uma frase o que foi instalado e se está tudo pronto.</div></div>
 <h2>02 · Crie as 20 skills</h2>
 <p>Um prompt, 20 pastas em ~/.claude/skills</p>
 <p>Cole o prompt abaixo inteiro. O Claude cria uma pasta por efeito em ~/.claude/skills/, cada uma com o seu SKILL.md: o nome, o que o efeito faz e a receita. As skills ficam valendo em todos os seus projetos.</p>
 <p>O disable-model-invocation: true faz a skill rodar só quando você chamar pelo nome, pra o Claude não aplicar efeito sem você pedir. O $ARGUMENTS é o lugar onde entra o que você escrever depois do nome (o vídeo e o tempo). As duas coisas vêm da documentação oficial de skills do Claude Code.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Cria 20 skills pessoais de efeitos de vídeo, cada uma em ~/.claude/skills/&lt;nome&gt;/SKILL.md, com os nomes exatos da lista abaixo.</div>
-<p>Em todas, o frontmatter tem:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria 20 skills pessoais de efeitos de vídeo, cada uma em ~/.claude/skills/&lt;nome&gt;/SKILL.md, com os nomes exatos da lista abaixo.
+
+Em todas, o frontmatter tem:
 - name: o nome da skill
 - description: o que o efeito faz, em uma frase
-- disable-model-invocation: true (só roda quando eu chamar com /nome)</p>
-<p>O corpo de todas segue estas regras:
+- disable-model-invocation: true (só roda quando eu chamar com /nome)
+
+O corpo de todas segue estas regras:
 - Entrada: $ARGUMENTS traz o vídeo (arquivo arrastado ou caminho) e quando o efeito entra (&quot;de 2 a 5 segundos&quot;, &quot;quando eu falo &#x27;olha isso&#x27;&quot;). Se eu der uma frase, transcreve o áudio e acha o segundo exato. Sem tempo, usa os 3 primeiros segundos.
 - Ferramentas: Python (OpenCV pra achar o rosto quadro a quadro, MediaPipe Selfie Segmentation pra recortar a pessoa do fundo) e FFmpeg pra montar. Remotion só se o efeito pedir 3D ou interface.
 - Nada cobre o rosto: o que passaria na frente do rosto vai pra trás da cabeça, usando o recorte da pessoa por cima.
 - Entrada e saída do efeito com movimento suave (ease-in-out), nunca linear.
 - Áudio original intacto e mesma resolução, proporção e fps do vídeo.
 - Antes de entregar, tira 3 quadros do resultado (começo, meio e fim do efeito), olha e corrige o que estiver errado.
-- Salva como &lt;nome do vídeo&gt;_&lt;efeito&gt;.mp4 do lado do original e me diz onde ficou.</p>
-<p>As 20 receitas:
+- Salva como &lt;nome do vídeo&gt;_&lt;efeito&gt;.mp4 do lado do original e me diz onde ficou.
+
+As 20 receitas:
 1. mural: a câmera recua e o vídeo vira um quadrinho num mural inclinado de dezenas de cópias dele mesmo; depois mergulha de volta no quadrinho do centro.
 2. titulo-orbita: um texto (o título que eu passar) gira numa elipse em volta da cabeça; a metade de trás passa atrás da cabeça, a da frente na frente.
 3. lupa: um disco de vidro com borda clara desliza pelo quadro e aumenta 2x o que está embaixo, com reflexo e sombra.
@@ -52,20 +55,20 @@
 17. bastidores: a câmera recua e o vídeo aparece dentro de um editor de vídeo, com linha do tempo e cursor andando.
 18. faixa: uma faixa colorida com uma frase minha dá a volta na pessoa, passando atrás das costas e na frente do peito.
 19. chat-voando: balões de um chat com o Claude voam pra dentro do vídeo, com rastro de movimento, e param do lado da cabeça.
-20. cabeca-pra-fora: o vídeo encolhe pra dentro de um painel colorido e a cabeça pula pra fora da borda de cima do painel.</p>
-<p>Depois de criar, lista as 20 com o comando de cada uma.</p>
+20. cabeca-pra-fora: o vídeo encolhe pra dentro de um painel colorido e a cabeça pula pra fora da borda de cima do painel.
+
+Depois de criar, lista as 20 com o comando de cada uma.</div></div>
 <h2>03 · Use no seu vídeo</h2>
 <p>Arraste o vídeo, chame o efeito, diga quando</p>
 <p>Arraste o vídeo pra conversa (ou ponha na pasta) e digite / com o nome do efeito, o arquivo e o momento. Dá pra marcar o tempo em segundos ou por uma frase que você fala.</p>
 <p>Na primeira vez, o Claude escreve o código do efeito e testa: demora alguns minutos. Nas próximas, ele reaproveita e vai mais rápido. O vídeo pronto aparece do lado do original, com o nome do efeito no fim.</p>
 <p>Vídeo em pé, com você no meio do quadro, dá o melhor resultado. Rosto pequeno ou cortado atrapalha o recorte.</p>
 <div class="lbl2">Exemplos</div>
-<div class="code">/cabeca-pra-fora meu-video.mp4 de 0 a 3 segundos
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/cabeca-pra-fora meu-video.mp4 de 0 a 3 segundos
 /holofote meu-video.mp4 quando eu falo &quot;presta atenção&quot;
 /titulo-orbita meu-video.mp4 de 1 a 4 segundos, com o texto CLAUDE CODE
-/estilhaco meu-video.mp4 no segundo 12, como transição
-04
-Os 20 efeitos, um por um</div>
+/estilhaco meu-video.mp4 no segundo 12, como transição</div></div>
+<h2>04 · Os 20 efeitos, um por um</h2>
 <p>Separados pelo que fazem no vídeo</p>
 <p>Ganchos (5), pra prender nos primeiros segundos: /titulo-orbita (seu título gira em volta da cabeça), /portal (um anel de luz que você atravessa), /clones (cópias suas aparecem atrás de você), /vertigem (a sala estica, você não) e /holofote (uma luz de teatro acha o seu rosto).</p>
 <p>Transições (7), pra passar de uma parte pra outra: /mural (você vira um quadrinho num mural de vídeos), /lupa (uma lente de vidro passa por cima de você), /zoom-infinito (quadros dentro de quadros), /cubo (o vídeo gira como um cubo), /vidro-liquido (uma gota de vidro vira um painel), /tunel (um túnel de azulejos se abre atrás de você) e /estilhaco (o vídeo racha como vidro).</p>
@@ -80,26 +83,13 @@ Os 20 efeitos, um por um</div>
 <p>O Claude Video Effects é um projeto público e grátis (licença MIT) da criadora @vibha.in.progress, com 51 efeitos prontos: tem holofote, leque de celulares, túnel, órbita de reels e muitos outros. Tinha 804 estrelas no GitHub em 9 de novembro de 2026.</p>
 <p>Cole a linha abaixo no Terminal, feche e abra o Claude Code e use assim: /effects spotlight de 3 a 6 segundos. Na primeira vez ele se prepara sozinho (uns 2 minutos). Os nomes dos efeitos são em inglês: a lista completa está no link dos recursos. No Windows, troque ~/.claude/skills/effects por $HOME\.claude\skills\effects.</p>
 <div class="lbl2">Cole no Terminal (do README)</div>
-<div class="code">git clone https://github.com/Vibha-Ramprakash/claude-video-effects ~/.claude/skills/effects
-Bônus: antes de postar
-Só pelo link oficial</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/Vibha-Ramprakash/claude-video-effects ~/.claude/skills/effects</div></div>
+<p>Bônus: antes de postar
+Só pelo link oficial</p>
 <p>Tem cópia de pacote de efeitos espalhada pelo GitHub. Use o link deste guia, que foi conferido, e confira o dono do projeto antes de instalar qualquer coisa.</p>
 <p>Sem som nem legenda</p>
 <p>Nem as suas 20 skills nem o pacote põem trilha ou legenda. Monte o efeito no Claude e finalize no seu editor de sempre, como o CapCut.</p>
 <p>Rascunho primeiro</p>
 <p>O Claude entrega um rascunho e você aprova. Assista inteiro antes de postar e peça ajuste do que não ficou bom: ele refaz em cima do mesmo código.</p>
-<p>Links úteis
-Claude Video Effects
-Pacote pronto com 51 efeitos (MIT)
-Skills no Claude Code
-Documentação oficial
-Claude Code
-Como instalar
-FFmpeg
-O programa que grava o vídeo
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Grave pensando no efeito: deixe um espaço acima da cabeça e fique no meio do quadro. Os efeitos que passam atrás de você (/titulo-orbita, /faixa, /tunel) dependem de um recorte limpo, então grave com luz de frente e fundo sem bagunça. E comece com um efeito por vídeo: o que prende é a sua fala, o efeito só dá o empurrão.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/i87/guia.pdf">https://guias.avoraai.io/i87/guia.pdf</a></td><td>Caminho padrão /i87/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia i87</td><td><a href="https://guias.avoraai.io/i87/obrigado">https://guias.avoraai.io/i87/obrigado</a></td></tr><tr><td>Claude Video Effects Pacote pronto com 51 efeitos (MIT)</td><td><a href="https://github.com/Vibha-Ramprakash/claude-video-effects">https://github.com/Vibha-Ramprakash/claude-video-effects</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Claude Code Como instalar</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>FFmpeg O programa que grava o vídeo</td><td><a href="https://ffmpeg.org/download.html">https://ffmpeg.org/download.html</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Dfht87HG6ot/">https://www.instagram.com/p/Dfht87HG6ot/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Dfht87HG6ot//">instagram.com/p/Dfht87HG6ot/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 20-efeitos-video-claude.</footer></div></body></html>
+<p>Grave pensando no efeito: deixe um espaço acima da cabeça e fique no meio do quadro. Os efeitos que passam atrás de você (/titulo-orbita, /faixa, /tunel) dependem de um recorte limpo, então grave com luz de frente e fundo sem bagunça. E comece com um efeito por vídeo: o que prende é a sua fala, o efeito só dá o empurrão.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Vibha-Ramprakash/claude-video-effects">Claude Video Effects Pacote pronto com 51 efeitos (MIT)</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/overview">Claude Code Como instalar</a><span>code.claude.com</span></li><li><a href="https://ffmpeg.org/download.html">FFmpeg O programa que grava o vídeo</a><span>ffmpeg.org</span></li><li><a href="https://www.instagram.com/p/Dfht87HG6ot/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

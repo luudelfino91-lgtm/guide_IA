@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j35 · O passo a passo pra editar vídeo com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O passo a passo pra editar vídeo com o Claude</h1><p class="lead">Guia j35 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O passo a passo pra editar vídeo com o Claude</p>
-<p>A ideia do carrossel: você não precisa de editor nem de programa de edição. Você fala com o Claude como falaria com um editor de vídeo, e ele mexe no arquivo de verdade, no seu computador. Corta os silêncios, aplica o filtro de cor, escreve textos na tela, cria animações e põe efeitos sonoros.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j35 · O passo a passo pra editar vídeo com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O passo a passo pra editar vídeo com o Claude</h1><p class="meta-line"><span class="id">j35</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/j35/obrigado">ver original</a></p><div class="raw"><p>A ideia do carrossel: você não precisa de editor nem de programa de edição. Você fala com o Claude como falaria com um editor de vídeo, e ele mexe no arquivo de verdade, no seu computador. Corta os silêncios, aplica o filtro de cor, escreve textos na tela, cria animações e põe efeitos sonoros.</p>
 <p>Pra isso funcionar, são três peças: o Claude Code (o Claude que trabalha nas pastas do seu computador), o FFmpeg (um programa gratuito que corta, junta e muda a cor do vídeo) e o Remotion (uma ferramenta gratuita que cria textos, legendas e animações por código, que o Claude escreve por você). Na capa estão os dois principais, o Claude e o Remotion; o FFmpeg é o ajudante que trabalha por baixo.</p>
 <p>E o CapCut? Até hoje (15/11/2026) não existe conector oficial do CapCut no Claude. Existem projetos não oficiais na internet, mas este guia não depende deles: tudo aqui roda com ferramentas oficiais e o vídeo final sai pronto pra postar.</p>
 <p>Passo a passo</p>
@@ -15,103 +13,83 @@
 <p>No Mac, abre o app Terminal. No Windows, abre o PowerShell. Cola o comando do seu sistema e aperta Enter. Quando terminar, fecha e abre o Terminal de novo.</p>
 <p>Depois digita claude e aperta Enter: o navegador abre pra você entrar na sua conta do Claude. Pra conferir se instalou, claude --version mostra o número da versão.</p>
 <div class="lbl2">Comando · instalar o Claude Code</div>
-<div class="code"># Mac ou Linux (Terminal)
-curl -fsSL https://claude.ai/install.sh | bash</div>
-<p># Windows (PowerShell)
-irm https://claude.ai/install.ps1 | iex</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Mac ou Linux (Terminal)
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Windows (PowerShell)
+irm https://claude.ai/install.ps1 | iex</div></div>
 <h2>03 · Passo 3 · Instalar o FFmpeg</h2>
 <p>O programa que corta e muda a cor do vídeo</p>
 <p>No Mac, o jeito mais fácil é pelo Homebrew (brew.sh). No Windows, pelo winget, que já vem no Windows 10 e 11. Pra conferir, ffmpeg -version mostra a versão.</p>
 <p>Se travar, abre o Claude Code e pede: &quot;instala o FFmpeg neste computador pra mim e confere se funcionou&quot;. Ele te guia.</p>
 <div class="lbl2">Comando · instalar o FFmpeg</div>
-<div class="code"># Mac (com Homebrew)
-brew install ffmpeg</div>
-<p># Windows (PowerShell)
-winget install --id Gyan.FFmpeg</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Mac (com Homebrew)
+brew install ffmpeg
+
+# Windows (PowerShell)
+winget install --id Gyan.FFmpeg</div></div>
 <h2>04 · Passo 4 · Criar a pasta do Remotion</h2>
 <p>Com as habilidades oficiais pro Claude</p>
 <p>Esses comandos criam uma pasta de projeto chamada meus-videos, colocam nela as habilidades oficiais do Remotion (instruções que ensinam o Claude a fazer vídeo do jeito certo) e abrem o Claude dentro dela.</p>
 <p>Coloca o seu vídeo bruto e o arquivo do filtro de cor (LUT, o arquivo .cube) dentro da pasta meus-videos. É com essa pasta que o Claude vai trabalhar.</p>
 <p>Pra ver a prévia do vídeo no navegador, pede pro Claude rodar npm run dev.</p>
 <div class="lbl2">Comandos · criar o projeto e abrir o Claude</div>
-<div class="code">npx create-video --yes --blank meus-videos
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx create-video --yes --blank meus-videos
 cd meus-videos
 npx remotion skills add
-claude
-05
-Passo 5 · Cortar os silêncios e aplicar o filtro de cor</div>
+claude</div></div>
+<h2>05 · Passo 5 · Cortar os silêncios e aplicar o filtro de cor</h2>
 <p>O pedido do slide 3, pronto pra copiar</p>
 <p>Troca o nome dos arquivos pelos seus. O Claude mostra o que vai fazer e pede sua permissão antes de rodar os comandos: é só aprovar.</p>
 <p>Ele não apaga o original: o vídeo editado sai como um arquivo novo.</p>
 <div class="lbl2">Prompt 1 · silêncios + filtro de cor</div>
-<div class="code">Tenho um vídeo nesta pasta: [bruto.mp4].
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Tenho um vídeo nesta pasta: [bruto.mp4].
 1. Corta os silêncios maiores que 0,5 segundo e deixa com um ritmo natural e fluido.
    Não corta no meio de palavra e deixa uma pequena folga antes e depois de cada fala.
 2. Aplica o filtro de cor (LUT) que está na mesma pasta: [meu-filtro.cube].
 3. Salva o resultado como &quot;editado.mp4&quot;, sem mexer no original.
-No fim, me diz quanto tempo o vídeo tinha e quanto ficou.
-06
-Passo 6 · Legenda na tela</div>
+No fim, me diz quanto tempo o vídeo tinha e quanto ficou.</div></div>
+<h2>06 · Passo 6 · Legenda na tela</h2>
 <p>O Claude transcreve a sua fala e escreve a legenda</p>
 <p>Pra legenda, o Claude precisa transcrever o áudio. O Remotion tem uma ferramenta oficial pra isso (o Whisper, que roda no seu computador); o Claude instala e usa sozinho.</p>
 <p>Confere a legenda antes de exportar: a transcrição erra nome próprio e palavra técnica.</p>
 <div class="lbl2">Prompt 2 · legenda</div>
-<div class="code">Usa o Remotion. Transcreve a fala do &quot;editado.mp4&quot; e cria uma legenda na tela:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Remotion. Transcreve a fala do &quot;editado.mp4&quot; e cria uma legenda na tela:
 - de 2 a 4 palavras por vez, sincronizada com a fala;
 - letra branca grossa com contorno preto, no terço de baixo do vídeo;
 - a palavra que está sendo falada em destaque na cor [ex.: amarelo].
-Antes de gerar o vídeo, me mostra o texto da legenda pra eu corrigir.
-07
-Passo 7 · Textos, animações e a sua marca</div>
+Antes de gerar o vídeo, me mostra o texto da legenda pra eu corrigir.</div></div>
+<h2>07 · Passo 7 · Textos, animações e a sua marca</h2>
 <p>Título, chamadas e cores do seu perfil</p>
 <p>Coloca o seu logo e a fonte da marca dentro da pasta public do projeto. Assim o Claude usa os seus materiais em vez de inventar.</p>
 <div class="lbl2">Prompt 3 · textos e animações com a marca</div>
-<div class="code">Usa o Remotion e o &quot;editado.mp4&quot; com a legenda.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Remotion e o &quot;editado.mp4&quot; com a legenda.
 Minha marca: cores [ex.: azul #1d8fd0 e branco], fonte [nome da fonte], logo em public/[logo.png].
 1. Cria um título animado nos 3 primeiros segundos com o texto: [o gancho do vídeo].
 2. Quando eu falar de [assunto], mostra uma chamada na tela com: [texto curto].
 3. Põe o meu logo pequeno no canto de cima, o vídeo todo.
-Animações suaves, nada piscando. Me mostra a prévia antes de exportar.
-08
-Passo 8 · Efeitos sonoros</div>
+Animações suaves, nada piscando. Me mostra a prévia antes de exportar.</div></div>
+<h2>08 · Passo 8 · Efeitos sonoros</h2>
 <p>Com os sons que você escolher</p>
 <p>O Claude não cria som: ele usa os arquivos que você põe na pasta. Baixa efeitos livres de direitos autorais (whoosh, clique, pop) e coloca em public/sons.</p>
 <div class="lbl2">Prompt 4 · efeitos sonoros</div>
-<div class="code">Usa os sons da pasta public/sons.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa os sons da pasta public/sons.
 Põe um &quot;whoosh&quot; quando o título entra, um &quot;pop&quot; em cada chamada na tela
 e um clique quando o logo aparece.
-O volume dos efeitos fica baixo, sem atrapalhar a minha voz.
-09
-Passo 9 · Exportar pro Reels</div>
+O volume dos efeitos fica baixo, sem atrapalhar a minha voz.</div></div>
+<h2>09 · Passo 9 · Exportar pro Reels</h2>
 <p>Vertical, pronto pra postar</p>
 <p>No fim, o Claude gera o arquivo final. Abre e assiste inteiro antes de postar.</p>
 <div class="lbl2">Prompt 5 · exportar</div>
-<div class="code">Exporta o vídeo final com tudo (cortes, filtro de cor, legenda, textos, animações e sons)
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Exporta o vídeo final com tudo (cortes, filtro de cor, legenda, textos, animações e sons)
 em 1080x1920, vertical, 30 quadros por segundo, em MP4, com o nome &quot;final.mp4&quot;.
-Depois confere se a duração bate e se o áudio está sincronizado com a imagem.
-Pra sair do jeito que você quer
-Um pedido de cada vez</div>
+Depois confere se a duração bate e se o áudio está sincronizado com a imagem.</div></div>
+<p>Pra sair do jeito que você quer
+Um pedido de cada vez</p>
 <p>Primeiro os cortes, depois a legenda, depois os textos. Se algo sair errado, você sabe em qual passo foi e pede pra ajustar só aquilo.</p>
 <p>Salve o seu jeito de editar</p>
 <p>Quando ficar do jeito que você gosta, pede: &quot;anota no CLAUDE.md desta pasta como eu gosto dos cortes, da legenda e das cores&quot;. Nos próximos vídeos, ele já começa sabendo.</p>
 <p>Assista antes de postar</p>
 <p>O Claude confere duração e sincronia, mas quem decide se ficou bom é você. Assiste o vídeo inteiro antes de publicar.</p>
-<p>Links oficiais
-Instalar o Claude Code
-Documentação do Claude Code
-Fazer vídeo com o Claude Code no Remotion
-Documentação do Remotion
-Habilidades oficiais do Remotion
-GitHub
-Licença do Remotion (quem usa grátis)
-remotion.dev
-Baixar o FFmpeg
-ffmpeg.org
-Baixar o Node.js
-nodejs.org
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não começa pelo vídeo mais importante. Testa com um vídeo curto, de 30 segundos, até acertar o seu estilo de corte e de legenda. Depois que estiver anotado no CLAUDE.md, os próximos saem muito mais rápido.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j35/guia.pdf">https://guias.avoraai.io/j35/guia.pdf</a></td><td>Caminho padrão /j35/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j35</td><td><a href="https://guias.avoraai.io/j35/obrigado">https://guias.avoraai.io/j35/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Fazer vídeo com o Claude Code no Remotion Documentação do Remotion</td><td><a href="https://www.remotion.dev/docs/ai/claude-code">https://www.remotion.dev/docs/ai/claude-code</a></td></tr><tr><td>Habilidades oficiais do Remotion GitHub</td><td><a href="https://github.com/remotion-dev/skills">https://github.com/remotion-dev/skills</a></td></tr><tr><td>Licença do Remotion (quem usa grátis) remotion.dev</td><td><a href="https://www.remotion.dev/docs/license">https://www.remotion.dev/docs/license</a></td></tr><tr><td>Baixar o FFmpeg ffmpeg.org</td><td><a href="https://ffmpeg.org/download.html">https://ffmpeg.org/download.html</a></td></tr><tr><td>Baixar o Node.js nodejs.org</td><td><a href="https://nodejs.org/">https://nodejs.org/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfxqSfMj1fN/">https://www.instagram.com/p/DfxqSfMj1fN/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfxqSfMj1fN//">instagram.com/p/DfxqSfMj1fN/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: claude-capcut-sem-editor.</footer></div></body></html>
+<p>Não começa pelo vídeo mais importante. Testa com um vídeo curto, de 30 segundos, até acertar o seu estilo de corte e de legenda. Depois que estiver anotado no CLAUDE.md, os próximos saem muito mais rápido.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.remotion.dev/docs/ai/claude-code">Fazer vídeo com o Claude Code no Remotion Documentação do Remotion</a><span>remotion.dev</span></li><li><a href="https://github.com/remotion-dev/skills">Habilidades oficiais do Remotion GitHub</a><span>github.com</span></li><li><a href="https://www.remotion.dev/docs/license">Licença do Remotion (quem usa grátis) remotion.dev</a><span>remotion.dev</span></li><li><a href="https://ffmpeg.org/download.html">Baixar o FFmpeg ffmpeg.org</a><span>ffmpeg.org</span></li><li><a href="https://nodejs.org/">Baixar o Node.js nodejs.org</a><span>nodejs.org</span></li><li><a href="https://www.instagram.com/p/DfxqSfMj1fN/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

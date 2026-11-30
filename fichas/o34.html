@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o34 · Monte o seu editor de vídeo com o Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Monte o seu editor de vídeo com o Claude Code</h1><p class="lead">Guia o34 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Monte o seu editor de vídeo com o Claude Code</p>
-<p>A ideia é simples: você grava, o Claude Code edita. Você solta o vídeo bruto numa pasta, conversa com o Claude e recebe o vídeo pronto, no seu estilo.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o34 · Monte o seu editor de vídeo com o Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Monte o seu editor de vídeo com o Claude Code</h1><p class="meta-line"><span class="id">o34</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o34/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: você grava, o Claude Code edita. Você solta o vídeo bruto numa pasta, conversa com o Claude e recebe o vídeo pronto, no seu estilo.</p>
 <p>O Claude Code é o Claude que trabalha nas pastas do seu computador (pelo terminal ou pelo app de computador). Ele precisa de uma assinatura do Claude.</p>
 <p>Quem ensina o Claude a editar é o video-use, um editor de código aberto e grátis (licença MIT, mais de 31 mil estrelas no GitHub em 29/11/2026). O Claude não assiste o vídeo: ele lê a transcrição palavra por palavra, com o segundo exato de cada uma, e olha imagens do vídeo só nos pontos de corte. Quem corta e junta os trechos é o ffmpeg, um programa grátis.</p>
 <p>A transcrição é feita pela ElevenLabs. Você precisa de uma chave dela. O plano grátis inclui transcrição, com uma cota de créditos por mês; vídeo longo ou muito vídeo pede plano pago.</p>
@@ -10,57 +8,52 @@
 <p>No Mac ou no Linux, abra o Terminal e cole o comando abaixo. No Windows, use o PowerShell com o comando irm https://claude.ai/install.ps1 | iex.</p>
 <p>Depois abra uma janela nova do terminal, digite claude e faça o login na sua conta.</p>
 <div class="lbl2">No terminal (Mac e Linux)</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash
-02
-2. Instale o editor de vídeo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · 2. Instale o editor de vídeo</h2>
 <p>O Claude Code faz a instalação pra você</p>
 <p>Abra o Claude Code e cole o pedido abaixo. Ele baixa o video-use, instala o ffmpeg e o resto do que precisa, registra o editor como skill e pede a sua chave da ElevenLabs (você cria em elevenlabs.io, em Settings, API Keys).</p>
 <p>É a tradução do pedido de instalação do próprio repositório.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Instala pra mim o https://github.com/browser-use/video-use.</div>
-<p>Lê primeiro o install.md pra instalar o repositório, configurar o ffmpeg, registrar a skill aqui no Claude Code e configurar a chave da ElevenLabs (me pede pra colar a chave quando precisar). Depois lê o SKILL.md pro uso do dia a dia e a pasta helpers/, onde ficam os scripts de edição. Depois de instalar, não transcreve nada sozinho: só me avisa que está pronto e espera eu colocar os vídeos numa pasta.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instala pra mim o https://github.com/browser-use/video-use.
+
+Lê primeiro o install.md pra instalar o repositório, configurar o ffmpeg, registrar a skill aqui no Claude Code e configurar a chave da ElevenLabs (me pede pra colar a chave quando precisar). Depois lê o SKILL.md pro uso do dia a dia e a pasta helpers/, onde ficam os scripts de edição. Depois de instalar, não transcreve nada sozinho: só me avisa que está pronto e espera eu colocar os vídeos numa pasta.</div></div>
 <h2>03 · 3. Separe o vídeo numa pasta</h2>
 <p>Uma pasta por vídeo</p>
 <p>Crie uma pasta pro vídeo (por exemplo, meu-reel) e coloque nela o bruto, do jeito que saiu do celular. Pode ter várias tentativas da mesma fala: o editor escolhe a melhor.</p>
 <p>Abra o Claude Code dentro dessa pasta. Tudo o que ele criar vai pra uma subpasta edit/, e o seu bruto fica intacto.</p>
 <div class="lbl2">No terminal</div>
-<div class="code">cd ~/Desktop/meu-reel
-claude
-04
-4. Passo 1: corta o tempo morto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cd ~/Desktop/meu-reel
+claude</div></div>
+<h2>04 · 4. Passo 1: corta o tempo morto</h2>
 <p>Pausas, &quot;éé&quot;, tentativas repetidas</p>
 <p>O corte sai das pausas da sua voz, sempre na fronteira entre uma palavra e outra. Como o som e a imagem são cortados juntos, a boca continua sincronizada com a voz. Ele também põe uma transição de som curtinha em cada corte, pra não estalar.</p>
 <div class="lbl2">Pedido pronto</div>
-<div class="code">Usa o video-use pra editar o vídeo desta pasta num Reel vertical. Tira todas as pausas, os &quot;éé&quot; e as tentativas repetidas, e fica com a melhor versão de cada frase. Nunca corta no meio de uma palavra. Mantém a duração natural da fala, sem passar de 1 minuto e meio.
-05
-5. Passo 2: legenda em cada palavra</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o video-use pra editar o vídeo desta pasta num Reel vertical. Tira todas as pausas, os &quot;éé&quot; e as tentativas repetidas, e fica com a melhor versão de cada frase. Nunca corta no meio de uma palavra. Mantém a duração natural da fala, sem passar de 1 minuto e meio.</div></div>
+<h2>05 · 5. Passo 2: legenda em cada palavra</h2>
 <p>Cada palavra no segundo em que você falou</p>
 <p>A transcrição já vem com o tempo de cada palavra, então a legenda entra no segundo exato. Diga como quer: quantas palavras por vez, maiúscula ou não, onde fica na tela.</p>
 <p>Peça pra ele conferir a grafia de nomes e termos técnicos: a transcrição erra marca e palavra em inglês.</p>
 <div class="lbl2">Pedido pronto</div>
-<div class="code">Coloca legenda queimada no vídeo, de 2 a 3 palavras por vez, cada palavra entrando no segundo em que eu falei. Letra branca grossa com contorno preto, no terço de baixo da tela, longe do rosto. Antes, me mostra a lista das palavras pra eu corrigir os nomes e termos que a transcrição errou.
-06
-6. Passo 3: um visual só seu</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Coloca legenda queimada no vídeo, de 2 a 3 palavras por vez, cada palavra entrando no segundo em que eu falei. Letra branca grossa com contorno preto, no terço de baixo da tela, longe do rosto. Antes, me mostra a lista das palavras pra eu corrigir os nomes e termos que a transcrição errou.</div></div>
+<h2>06 · 6. Passo 3: um visual só seu</h2>
 <p>Aprende com os criadores que você curte</p>
 <p>Separe de 3 a 8 vídeos de criadores cujo estilo você gosta e coloque numa pasta refs. O Claude tira imagens de cada vídeo, estuda quadro a quadro e escreve um arquivo com o seu padrão: cores, fontes, tamanho da legenda, como os elementos entram na tela.</p>
 <p>Use as referências pra aprender o estilo, não pra copiar: as cores, as fontes e a marca são as suas. Esse arquivo vale pra todos os próximos vídeos.</p>
 <div class="lbl2">Pedido pronto</div>
-<div class="code">Na pasta refs tem vídeos de criadores que eu gosto. Tira imagens de cada um (com o ffmpeg, umas 2 por segundo), estuda quadro a quadro e escreve um PADRAO.md com o estilo: cores (em código hex), fontes, tamanho e posição da legenda, como os textos e as janelas entram na tela e o ritmo dos cortes. Usa as minhas cores [SUAS CORES] e a minha fonte [SUA FONTE] no lugar das deles. Depois aplica esse padrão no meu vídeo.
-07
-7. Passo 4: primeiro o plano, depois o vídeo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Na pasta refs tem vídeos de criadores que eu gosto. Tira imagens de cada um (com o ffmpeg, umas 2 por segundo), estuda quadro a quadro e escreve um PADRAO.md com o estilo: cores (em código hex), fontes, tamanho e posição da legenda, como os textos e as janelas entram na tela e o ritmo dos cortes. Usa as minhas cores [SUAS CORES] e a minha fonte [SUA FONTE] no lugar das deles. Depois aplica esse padrão no meu vídeo.</div></div>
+<h2>07 · 7. Passo 4: primeiro o plano, depois o vídeo</h2>
 <p>Você aprova cada cena no papel</p>
 <p>O video-use já trabalha assim: ele olha o material, propõe a estratégia e só começa a cortar depois do seu ok. Peça o plano cena por cena e mude o que quiser antes de gerar qualquer coisa. Mudar o plano é de graça; refazer o vídeo leva tempo.</p>
 <div class="lbl2">Pedido pronto</div>
-<div class="code">Antes de gerar o vídeo, me mostra o plano numa tabela: cada cena com o tempo de início, o que eu falo, o que aparece na tela (meu rosto, print, texto, animação) e a legenda. Espera eu aprovar ou pedir mudança. Só gera depois do meu ok, e antes de me mostrar confere cada corte (imagem preta, estalo, legenda escondida).
-08
-8. Passo 5: som e formatos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Antes de gerar o vídeo, me mostra o plano numa tabela: cada cena com o tempo de início, o que eu falo, o que aparece na tela (meu rosto, print, texto, animação) e a legenda. Espera eu aprovar ou pedir mudança. Só gera depois do meu ok, e antes de me mostrar confere cada corte (imagem preta, estalo, legenda escondida).</div></div>
+<h2>08 · 8. Passo 5: som e formatos</h2>
 <p>Volume certo e cada versão do mesmo projeto</p>
 <p>O volume do vídeo é medido em LUFS. Os meus Reels saem do mix final em −14 LUFS: a voz chega alta e limpa, sem ninguém precisar aumentar o som.</p>
 <p>Do mesmo projeto saem todas as versões: com música, sem música (pra usar um som do próprio Instagram) e a capa, que nos meus Reels é o primeiro quadro do vídeo, já com o título.</p>
 <div class="lbl2">Pedido pronto</div>
-<div class="code">Acerta o volume da minha voz pra −14 LUFS, com pico máximo de −1,5 dB. Se tiver música de fundo, deixa ela baixa e abaixa ainda mais quando eu estiver falando. Depois gera, do mesmo projeto: o Reel 9:16 com música, o mesmo Reel sem música e a capa: o título do vídeo inteiro e nítido já no primeiro quadro, pra servir de capa do post. Salva tudo na pasta edit/.
-Bônus: pra editar melhor a cada vídeo
-Ele lembra das suas decisões</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Acerta o volume da minha voz pra −14 LUFS, com pico máximo de −1,5 dB. Se tiver música de fundo, deixa ela baixa e abaixa ainda mais quando eu estiver falando. Depois gera, do mesmo projeto: o Reel 9:16 com música, o mesmo Reel sem música e a capa: o título do vídeo inteiro e nítido já no primeiro quadro, pra servir de capa do post. Salva tudo na pasta edit/.</div></div>
+<p>Bônus: pra editar melhor a cada vídeo
+Ele lembra das suas decisões</p>
 <p>O video-use anota cada sessão num project.md dentro da pasta edit/. Na semana seguinte, ele retoma de onde parou e segue o mesmo padrão.</p>
 <p>Peça mudanças com palavras normais</p>
 <p>&quot;Corta mais seco no começo&quot;, &quot;a legenda tá cobrindo meu queixo&quot;, &quot;deixa a música mais baixa&quot;. Ele refaz o corte sem transcrever o vídeo de novo.</p>
@@ -68,20 +61,5 @@ Ele lembra das suas decisões</div>
 <p>O editor também cria animações (gráfico, número subindo, texto animado) e encaixa no segundo em que você fala delas. Peça junto com o plano do passo 4.</p>
 <p>Confira antes de postar</p>
 <p>Assista o vídeo inteiro uma vez antes de postar: ouça os cortes, leia a legenda e confira se nenhum nome saiu errado.</p>
-<p>Links
-video-use (o editor)
-Repositório no GitHub
-Instalar o Claude Code
-Documentação do Claude Code
-Skills no Claude Code
-Documentação do Claude Code
-Chave da ElevenLabs
-Site oficial
-Planos da ElevenLabs
-Site oficial
-ffmpeg
-Site oficial
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não tente acertar tudo no primeiro vídeo. Comece só pelo corte e pela legenda, poste e vá ajustando o seu PADRAO.md vídeo a vídeo. Em uma semana o Claude já edita do jeito que você gosta, sem você explicar de novo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/o34/guia.pdf">https://guias.avoraai.io/o34/guia.pdf</a></td><td>Caminho padrão /o34/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia o34</td><td><a href="https://guias.avoraai.io/o34/obrigado">https://guias.avoraai.io/o34/obrigado</a></td></tr><tr><td>video-use (o editor) Repositório no GitHub</td><td><a href="https://github.com/browser-use/video-use">https://github.com/browser-use/video-use</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Skills no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Chave da ElevenLabs Site oficial</td><td><a href="https://elevenlabs.io/app/settings/api-keys">https://elevenlabs.io/app/settings/api-keys</a></td></tr><tr><td>Planos da ElevenLabs Site oficial</td><td><a href="https://elevenlabs.io/pricing">https://elevenlabs.io/pricing</a></td></tr><tr><td>ffmpeg Site oficial</td><td><a href="https://ffmpeg.org">https://ffmpeg.org</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: claude-code-edita-videos.</footer></div></body></html>
+<p>Não tente acertar tudo no primeiro vídeo. Comece só pelo corte e pela legenda, poste e vá ajustando o seu PADRAO.md vídeo a vídeo. Em uma semana o Claude já edita do jeito que você gosta, sem você explicar de novo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/browser-use/video-use">video-use (o editor) Repositório no GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://elevenlabs.io/app/settings/api-keys">Chave da ElevenLabs Site oficial</a><span>elevenlabs.io</span></li><li><a href="https://elevenlabs.io/pricing">Planos da ElevenLabs Site oficial</a><span>elevenlabs.io</span></li><li><a href="https://ffmpeg.org">ffmpeg Site oficial</a><span>ffmpeg.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

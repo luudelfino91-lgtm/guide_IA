@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j67 · Ligue o Scrapling no seu Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Ligue o Scrapling no seu Claude</h1><p class="lead">Guia j67 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Ligue o Scrapling no seu Claude</p>
-<p>O Scrapling é um coletor de dados de sites grátis e de código aberto, com mais de 103 mil estrelas no GitHub. Ele abre páginas de verdade, clica, rola, tira print e devolve o conteúdo como texto limpo, sem o código bagunçado do site.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j67 · Ligue o Scrapling no seu Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Ligue o Scrapling no seu Claude</h1><p class="meta-line"><span class="id">j67</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/j67/obrigado">ver original</a></p><div class="raw"><p>O Scrapling é um coletor de dados de sites grátis e de código aberto, com mais de 103 mil estrelas no GitHub. Ele abre páginas de verdade, clica, rola, tira print e devolve o conteúdo como texto limpo, sem o código bagunçado do site.</p>
 <p>O que faz ele virar ferramenta do Claude é o conector MCP que vem junto: depois de ligado, você pede em português o que quer (&quot;pega o nome e o preço dos produtos desta loja&quot;) e o Claude usa o Scrapling pra abrir as páginas e trazer os dados. Funciona no Claude Code e no app do Claude no computador.</p>
 <p>Tudo aqui foi conferido no repositório oficial, na documentação do Scrapling e na do Claude Code em 16 de novembro de 2026. O Scrapling está em inglês, então os nomes dos comandos aparecem do jeito que estão lá.</p>
 <p>Do zero aos primeiros dados</p>
@@ -8,69 +6,71 @@
 <p>O Scrapling pede a versão 3.10 ou mais nova</p>
 <p>Abra o Terminal (no Mac, procure Terminal no Spotlight) e rode python3 --version. O Mac costuma vir com a 3.9, que é velha demais. Se aparecer 3.9 ou nada, instale uma nova pelo site oficial (python.org/downloads, link no fim do guia) ou, se você usa o Homebrew, com o comando abaixo.</p>
 <div class="lbl2">Terminal (Mac com Homebrew)</div>
-<div class="code">brew install python@3.13</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">brew install python@3.13</div></div>
 <p>No Windows, baixe o instalador no python.org e marque a opção Add python.exe to PATH antes de instalar.</p>
 <h2>02 · Instale o Scrapling numa pasta só dele</h2>
 <p>Três comandos, um de cada vez</p>
 <p>O primeiro cria uma pasta separada pro Scrapling (assim ele não mexe no resto do seu computador). O segundo instala o Scrapling com o conector MCP. O terceiro baixa os navegadores que ele usa pra abrir as páginas, e pode levar alguns minutos.</p>
 <div class="lbl2">Terminal (Mac e Linux)</div>
-<div class="code">python3 -m venv ~/scrapling-env
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">python3 -m venv ~/scrapling-env
 ~/scrapling-env/bin/pip install &quot;scrapling[ai]&quot;
-~/scrapling-env/bin/scrapling install</div>
+~/scrapling-env/bin/scrapling install</div></div>
 <p>Se o Mac usar o Python novo com outro nome, troque python3 por python3.13 na primeira linha. No Windows, ou se travar em algum ponto, use o pedido do próximo passo e deixe o Claude Code fazer com você.</p>
 <h2>03 · Ou peça pro Claude Code instalar com você</h2>
 <p>Se você já usa o Claude Code</p>
 <p>O Claude Code precisa de uma assinatura paga do Claude (Pro, Max ou superior; o plano grátis não inclui). Com ele aberto no Terminal (comando claude), cole este pedido:</p>
 <div class="lbl2">Pedido 1: instalar</div>
-<div class="code">Instala o Scrapling pra mim. Cria um ambiente Python em ~/scrapling-env com o Python 3.10 ou mais novo, instala o pacote &quot;scrapling[ai]&quot;, roda o &quot;scrapling install&quot; pra baixar os navegadores e depois adiciona o servidor MCP do Scrapling no Claude Code com o nome scrapling, valendo pra todos os meus projetos. Fala comigo em português e me explica com palavras simples cada passo antes de rodar.
-04
-Ligue no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instala o Scrapling pra mim. Cria um ambiente Python em ~/scrapling-env com o Python 3.10 ou mais novo, instala o pacote &quot;scrapling[ai]&quot;, roda o &quot;scrapling install&quot; pra baixar os navegadores e depois adiciona o servidor MCP do Scrapling no Claude Code com o nome scrapling, valendo pra todos os meus projetos. Fala comigo em português e me explica com palavras simples cada passo antes de rodar.</div></div>
+<h2>04 · Ligue no Claude Code</h2>
 <p>Uma linha só</p>
 <p>Se você instalou pelos comandos do passo 2, rode a linha abaixo no Terminal. Ela registra o Scrapling no Claude Code pra todos os seus projetos (--scope user).</p>
 <div class="lbl2">Terminal</div>
-<div class="code">claude mcp add --scope user --transport stdio scrapling -- ~/scrapling-env/bin/scrapling-mcp</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --scope user --transport stdio scrapling -- ~/scrapling-env/bin/scrapling-mcp</div></div>
 <p>Pra conferir, rode claude mcp list: o scrapling tem que aparecer como Connected. Dentro do Claude Code, o comando /mcp mostra a mesma coisa.</p>
 <h2>05 · Ou ligue no app do Claude</h2>
 <p>O app do Claude no computador (Mac ou Windows)</p>
 <p>Primeiro descubra o caminho completo do Scrapling: no Terminal, rode echo ~/scrapling-env/bin/scrapling-mcp e copie o que aparecer: começa com /Users/ e termina em scrapling-mcp.</p>
 <p>No app, abra Configurações → Desenvolvedor → Editar configuração (Settings → Developer → Edit Config). Isso abre o arquivo claude_desktop_config.json. Se ele estiver vazio, cole o bloco abaixo, trocando o caminho pelo seu. Se já tiver outros conectores, acrescente só a parte do &quot;scrapling&quot; dentro do &quot;mcpServers&quot;.</p>
 <div class="lbl2">claude_desktop_config.json</div>
-<div class="code">{
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
   &quot;mcpServers&quot;: {
     &quot;scrapling&quot;: {
       &quot;command&quot;: &quot;/Users/seunome/scrapling-env/bin/scrapling-mcp&quot;
     }
   }
-}</div>
+}</div></div>
 <p>Salve, feche o app de vez (não só a janela) e abra de novo. O Scrapling aparece no menu de ferramentas da caixa de mensagem.</p>
 <h2>06 · Monte uma lista de contatos</h2>
 <p>Empresas de um diretório público</p>
 <p>Abra uma página que lista empresas (um guia de negócios da sua cidade, a lista de expositores de uma feira, um diretório do seu setor) e copie o link. Depois cole este pedido no Claude, com o link no final:</p>
 <div class="lbl2">Pedido 2: contatos</div>
-<div class="code">Usa o Scrapling pra abrir esta página de diretório. Monta uma tabela com nome, telefone, site e cidade de cada empresa desta página do diretório. Pega só o que estiver público na página, deixa em branco o que não tiver e não inventa nada. No fim, me entrega a tabela num formato que eu possa colar numa planilha.</div>
-<p>Link: [cole o link aqui]</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Scrapling pra abrir esta página de diretório. Monta uma tabela com nome, telefone, site e cidade de cada empresa desta página do diretório. Pega só o que estiver público na página, deixa em branco o que não tiver e não inventa nada. No fim, me entrega a tabela num formato que eu possa colar numa planilha.
+
+Link: [cole o link aqui]</div></div>
 <h2>07 · Acompanhe preços</h2>
 <p>Os produtos que você quer vigiar</p>
 <p>Junte os links das páginas de produto (os seus e os dos concorrentes) e cole no fim deste pedido:</p>
 <div class="lbl2">Pedido 3: preços</div>
-<div class="code">Usa o Scrapling pra visitar estas 3 páginas de produto, uma de cada vez, e me dá o nome, o preço e se tem em estoque. Abre um navegador só pra todas e fecha ele no fim. Monta uma tabela com uma linha por produto e o link de cada página.</div>
-<p>Links:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Scrapling pra visitar estas 3 páginas de produto, uma de cada vez, e me dá o nome, o preço e se tem em estoque. Abre um navegador só pra todas e fecha ele no fim. Monta uma tabela com uma linha por produto e o link de cada página.
+
+Links:
 1. [link]
 2. [link]
-3. [link]</p>
+3. [link]</div></div>
 <p>Quer acompanhar todo dia? Salve esse pedido num bloco de notas e cole de novo quando quiser conferir. Pra ver o que mudou, peça no fim: &quot;compara com a tabela de ontem&quot; e cole a tabela anterior.</p>
 <h2>08 · Resuma uma pesquisa</h2>
 <p>Vários artigos de uma vez</p>
 <p>Bom pra estudar um assunto, um concorrente ou um mercado. Cole os links no fim:</p>
 <div class="lbl2">Pedido 4: pesquisa</div>
-<div class="code">Usa o Scrapling pra ler estes 5 links e me devolve um resumo de cada um em tópicos, com o link da fonte. Pega as páginas em Markdown, pra vir só o texto. Depois junta tudo num resumo final de 5 linhas com o que os artigos têm em comum.</div>
-<p>Links:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Scrapling pra ler estes 5 links e me devolve um resumo de cada um em tópicos, com o link da fonte. Pega as páginas em Markdown, pra vir só o texto. Depois junta tudo num resumo final de 5 linhas com o que os artigos têm em comum.
+
+Links:
 1. [link]
 2. [link]
 3. [link]
 4. [link]
-5. [link]
-Pra coletar do jeito certo
+5. [link]</div></div>
+<p>Pra coletar do jeito certo
 Diga qual ferramenta usar</p>
 <p>A própria documentação recomenda: se a página é simples, peça &quot;usa uma requisição simples&quot;; se ela só carrega dentro do navegador, peça &quot;abre um navegador&quot;. O Claude não precisa adivinhar, e o resultado sai mais rápido e mais igual toda vez.</p>
 <p>Feche o navegador no fim</p>
@@ -103,4 +103,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pequeno: uma página, poucos campos, e veja a tabela que volta. Quando estiver do jeito que você quer, aí sim aumenta pra várias páginas. E guarde os pedidos que funcionaram num bloco de notas: na próxima vez é só trocar o link e colar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j67/guia.pdf">https://guias.avoraai.io/j67/guia.pdf</a></td><td>Caminho padrão /j67/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j67</td><td><a href="https://guias.avoraai.io/j67/obrigado">https://guias.avoraai.io/j67/obrigado</a></td></tr><tr><td>Scrapling (repositório oficial) GitHub · D4Vinci/Scrapling</td><td><a href="https://github.com/D4Vinci/Scrapling">https://github.com/D4Vinci/Scrapling</a></td></tr><tr><td>Leia-me do Scrapling em português GitHub · docs/README_PT_BR.md</td><td><a href="https://github.com/D4Vinci/Scrapling/blob/main/docs/README_PT_BR.md">https://github.com/D4Vinci/Scrapling/blob/main/docs/README_PT_BR.md</a></td></tr><tr><td>O conector MCP do Scrapling (em inglês) Documentação do Scrapling</td><td><a href="https://scrapling.readthedocs.io/en/latest/ai/mcp-server.html">https://scrapling.readthedocs.io/en/latest/ai/mcp-server.html</a></td></tr><tr><td>Conectores MCP no Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Conectores no app do Claude (em inglês) modelcontextprotocol.io</td><td><a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">https://modelcontextprotocol.io/docs/develop/connect-local-servers</a></td></tr><tr><td>Baixar o app do Claude claude.ai</td><td><a href="https://claude.ai/download">https://claude.ai/download</a></td></tr><tr><td>Baixar o Python python.org</td><td><a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df0XXTjoF9i/">https://www.instagram.com/p/Df0XXTjoF9i/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df0XXTjoF9i//">instagram.com/p/Df0XXTjoF9i/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: scrapling-claude.</footer></div></body></html>
+<p>Comece pequeno: uma página, poucos campos, e veja a tabela que volta. Quando estiver do jeito que você quer, aí sim aumenta pra várias páginas. E guarde os pedidos que funcionaram num bloco de notas: na próxima vez é só trocar o link e colar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/D4Vinci/Scrapling">Scrapling (repositório oficial) GitHub · D4Vinci/Scrapling</a><span>github.com</span></li><li><a href="https://github.com/D4Vinci/Scrapling/blob/main/docs/README_PT_BR.md">Leia-me do Scrapling em português GitHub · docs/README_PT_BR.md</a><span>github.com</span></li><li><a href="https://scrapling.readthedocs.io/en/latest/ai/mcp-server.html">O conector MCP do Scrapling (em inglês) Documentação do Scrapling</a><span>scrapling.readthedocs.io</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectores MCP no Claude Code Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">Conectores no app do Claude (em inglês) modelcontextprotocol.io</a><span>modelcontextprotocol.io</span></li><li><a href="https://claude.ai/download">Baixar o app do Claude claude.ai</a><span>claude.ai</span></li><li><a href="https://www.python.org/downloads/">Baixar o Python python.org</a><span>python.org</span></li><li><a href="https://www.instagram.com/p/Df0XXTjoF9i/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

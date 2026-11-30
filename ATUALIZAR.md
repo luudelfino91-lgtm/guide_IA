@@ -71,3 +71,10 @@ Abra `index.html` no navegador e busque por um guia novo (ex.: `GTA 6`, `k44`). 
 - O Console do navegador devolve ao Claude só ~1,5 KB por chamada; por isso o arquivo é baixado inteiro e entregue como anexo, em vez de ser copiado por mensagens.
 - URLs de e-mail/Instagram com `?mcp_token=` são pessoais: não são necessárias (o conteúdo sai sem token) e não devem ir para o repositório.
 - A ficha usa `utm` e `ig` só como metadado de origem; nenhum rastreador é incluído nas fichas.
+
+## Comandos extras (fichas e prompts)
+
+- `python3 -I fonte/arquivar.py --todas` regera todas as fichas a partir de `fonte/data/raw_*.json` (as 137 antigas, sem raw, não são alteradas).
+- `python3 -I fonte/arquivar.py --codigos <coleta.json>` grava em cada raw os prompts exatos (campo `codigos`), usados pelo botão **Copiar**. Para gerar esse JSON, rode `coletar.js` no navegador com `window.__SO_CODIGOS = true`.
+- Guias novos já trazem `codigos` automaticamente (a coleta diária inclui).
+- Depois de qualquer um deles: `python3 -I fonte/arquivar.py --teste && python3 -I fonte/gerar_indice.py`.

@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l13 · O time de conteúdo de GTA 6 com 7 agentes do Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O time de conteúdo de GTA 6 com 7 agentes do Claude</h1><p class="lead">Guia l13 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O time de conteúdo de GTA 6 com 7 agentes do Claude</p>
-<p>Um canal sobre um jogo que todo mundo está esperando pede o mesmo trabalho todo dia: achar o assunto, escrever, gravar a voz, editar, fazer a capa, postar em cada rede e ver o que deu certo. Este guia transforma cada etapa num agente do Claude Code, como se fosse um time.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l13 · O time de conteúdo de GTA 6 com 7 agentes do Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O time de conteúdo de GTA 6 com 7 agentes do Claude</h1><p class="meta-line"><span class="id">l13</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/l13/obrigado">ver original</a></p><div class="raw"><p>Um canal sobre um jogo que todo mundo está esperando pede o mesmo trabalho todo dia: achar o assunto, escrever, gravar a voz, editar, fazer a capa, postar em cada rede e ver o que deu certo. Este guia transforma cada etapa num agente do Claude Code, como se fosse um time.</p>
 <p>Cada agente é um arquivo de texto com as instruções dele, que o Claude chama na hora certa. Um passa o trabalho pro outro: tendência → roteiro → voz → vídeo → capa → publicação → análise. E a análise volta pro começo, pra próxima pauta sair melhor. Você entra pra conferir e aprovar.</p>
 <p>A verdade sobre o que é de quem: o Claude pesquisa, escreve, organiza e comanda os programas do seu computador. A voz sai de uma ferramenta de voz (aqui, a ElevenLabs), a edição sai do ffmpeg, um programa gratuito de vídeo, e a postagem é sua, em cada rede. O gameplay também é seu: grave os seus próprios trechos do jogo.</p>
 <p>Montando o time</p>
@@ -15,8 +13,9 @@
 <p>Crie uma pasta chamada time-gta6, abra o Claude Code dentro dela e cole o pedido abaixo. Ele monta as pastas, confere o ffmpeg e escreve o arquivo de regras do canal.</p>
 <p>Depois, coloque os seus vídeos de gameplay dentro da pasta gameplay.</p>
 <div class="lbl2">Cole no Claude Code, dentro da pasta time-gta6</div>
-<div class="code">Prepare esta pasta para um time de conteúdo sobre GTA 6.</div>
-<p>1. Crie as pastas: gameplay, pautas, roteiros, audio, videos, capas, publicacao, metricas, relatorios.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Prepare esta pasta para um time de conteúdo sobre GTA 6.
+
+1. Crie as pastas: gameplay, pautas, roteiros, audio, videos, capas, publicacao, metricas, relatorios.
 2. Veja se o ffmpeg está instalado (ffmpeg -version). Se não estiver, me explique como instalar no meu sistema e instale com a minha autorização.
 3. Crie um arquivo .env com a linha ELEVENLABS_API_KEY= (eu mesmo vou colar a chave depois) e um .gitignore com .env dentro.
 4. Crie um CLAUDE.md com as regras do canal:
@@ -26,103 +25,119 @@
 - Só fatos com fonte oficial ou de veículo confiável. Boato sempre aparece como boato.
 - Nada de vazamento, pirataria, arte oficial do jogo ou conteúdo de outro canal.
 - Gameplay só da pasta gameplay (gravações do dono do canal).
-- Nada é publicado sem a aprovação do dono.</p>
+- Nada é publicado sem a aprovação do dono.</div></div>
 <h2>03 · Agente 1: o caçador de tendências</h2>
 <p>Acha o assunto de GTA 6 em alta</p>
 <p>Agora os 7 agentes. Cada um é um arquivo .md dentro de .claude/agents/. Você pode criar os arquivos você mesmo ou colar o texto no Claude Code e pedir: salve isto como .claude/agents/&lt;nome&gt;.md.</p>
 <p>O caçador usa a busca na web do Claude Code, separa o que é oficial do que é boato e lê o último relatório do analista antes de sugerir.</p>
 <div class="lbl2">.claude/agents/cacador-de-tendencias.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: cacador-de-tendencias
 description: Pesquisa o que está em alta sobre GTA 6 e sugere pautas. Use no começo de cada vídeo.
 tools: WebSearch, WebFetch, Read, Write
----</div>
-<p>Você é o caçador de tendências de um time de conteúdo sobre GTA 6.</p>
-<p>1. Leia o relatório mais recente da pasta relatorios (se existir) para saber o que funcionou.
+---
+
+Você é o caçador de tendências de um time de conteúdo sobre GTA 6.
+
+1. Leia o relatório mais recente da pasta relatorios (se existir) para saber o que funcionou.
 2. Pesquise na web as notícias e anúncios oficiais mais recentes do jogo, o que as pessoas estão perguntando e o que está sendo comentado em comunidades e vídeos.
 3. Separe o que é OFICIAL (com a fonte) do que é BOATO.
 4. Sugira 5 ideias de vídeo, ranqueadas da melhor para a pior. Para cada uma: título provisório, por que pode chamar atenção agora, a fonte e se é oficial ou boato.
 5. Evite assunto que o canal já fez: confira a pasta pautas.
-6. Salve em pautas/AAAA-MM-DD.md e devolva a ideia número 1 em uma linha.</p>
+6. Salve em pautas/AAAA-MM-DD.md e devolva a ideia número 1 em uma linha.</div></div>
 <h2>04 · Agente 2: o roteirista</h2>
 <p>Transforma a pauta em roteiro que prende</p>
 <p>O roteiro tem três partes: o gancho nos 3 primeiros segundos, o corpo e o final com uma pergunta pra gerar comentário.</p>
 <div class="lbl2">.claude/agents/roteirista.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: roteirista
 description: Escreve o roteiro do vídeo a partir da pauta escolhida. Use depois do cacador-de-tendencias.
 tools: Read, Write
----</div>
-<p>Você escreve roteiros sobre GTA 6, em português do Brasil falado.</p>
-<p>Vídeo curto (padrão, 25 a 35 segundos):
+---
+
+Você escreve roteiros sobre GTA 6, em português do Brasil falado.
+
+Vídeo curto (padrão, 25 a 35 segundos):
 - GANCHO (0 a 3 s): uma frase que faz a pessoa parar de rolar.
 - CORPO: 3 ou 4 frases curtas, uma informação por frase.
 - FINAL: uma pergunta que convida a comentar.
-- No máximo 85 palavras no total.</p>
-<p>Vídeo longo (só quando o dono pedir): gancho, 3 a 5 blocos com um assunto cada e um final com pergunta.</p>
-<p>Regras:
+- No máximo 85 palavras no total.
+
+Vídeo longo (só quando o dono pedir): gancho, 3 a 5 blocos com um assunto cada e um final com pergunta.
+
+Regras:
 - Só use fatos que estão na pauta, com a fonte. Boato é dito como boato.
-- Escreva como se fala: frases curtas, sem palavras difíceis.</p>
-<p>Salve em roteiros/&lt;nome-curto&gt;.md com o texto da narração e, embaixo, frases curtas para a legenda na tela.</p>
+- Escreva como se fala: frases curtas, sem palavras difíceis.
+
+Salve em roteiros/&lt;nome-curto&gt;.md com o texto da narração e, embaixo, frases curtas para a legenda na tela.</div></div>
 <h2>05 · Agente 3: o narrador</h2>
 <p>Gera a voz sem você gravar</p>
 <p>O narrador manda o texto do roteiro para a API de voz da ElevenLabs e salva o áudio. A chave fica no arquivo .env, nunca no agente.</p>
 <p>Escolha a voz na biblioteca da ElevenLabs e troque o ID_DA_VOZ pelo código dela.</p>
 <div class="lbl2">.claude/agents/narrador.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: narrador
 description: Gera a narração em áudio de um roteiro pela API da ElevenLabs. Use depois do roteirista.
 tools: Read, Bash, Write
----</div>
-<p>Você transforma o roteiro em áudio.</p>
-<p>1. Leia o roteiro em roteiros/ e pegue só o texto da narração (sem títulos nem marcações).
+---
+
+Você transforma o roteiro em áudio.
+
+1. Leia o roteiro em roteiros/ e pegue só o texto da narração (sem títulos nem marcações).
 2. Carregue a chave com: set -a; source .env; set +a
 3. Gere o áudio com a API de texto para fala da ElevenLabs:
 curl -s -X POST &quot;https://api.elevenlabs.io/v1/text-to-speech/ID_DA_VOZ?output_format=mp3_44100_128&quot; -H &quot;xi-api-key: $ELEVENLABS_API_KEY&quot; -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;text&quot;: &quot;&lt;texto&gt;&quot;, &quot;model_id&quot;: &quot;eleven_multilingual_v2&quot;}&#x27; -o audio/&lt;nome-curto&gt;.mp3
 4. Confira se o arquivo saiu e a duração dele (ffprobe). No vídeo curto, se passar de 35 segundos, avise e peça ao roteirista para cortar.
-5. Nunca mostre a chave na tela.</p>
+5. Nunca mostre a chave na tela.</div></div>
 <h2>06 · Agente 4: o editor de vídeo</h2>
 <p>Junta gameplay, voz e legenda</p>
 <p>O editor usa o ffmpeg para cortar o gameplay, colocar a narração e escrever a legenda na tela. Ele faz o vertical por padrão e o horizontal quando você pede vídeo longo.</p>
 <div class="lbl2">.claude/agents/editor-de-video.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: editor-de-video
 description: Monta o vídeo final com gameplay, narração e legenda usando o ffmpeg. Use depois do narrador.
 tools: Read, Bash, Write
----</div>
-<p>Você edita vídeos com o ffmpeg.</p>
-<p>1. Meça a duração do áudio em audio/ com o ffprobe.
+---
+
+Você edita vídeos com o ffmpeg.
+
+1. Meça a duração do áudio em audio/ com o ffprobe.
 2. Escolha trechos dos vídeos da pasta gameplay que somem essa duração. Varie os trechos e evite tela de menu ou de carregamento.
 3. Vídeo curto: corte e redimensione para 1080x1920 (9:16), preenchendo a tela sem faixas pretas. Vídeo longo: 1920x1080 (16:9).
 4. Coloque a narração como áudio principal e o som do jogo bem baixo por baixo.
 5. Escreva as frases de legenda do roteiro na tela, uma por vez, distribuídas pela duração, em letra grande e branca com contorno preto.
-6. Exporte em MP4 (H.264, AAC) em videos/&lt;nome-curto&gt;.mp4 e confira a duração final.</p>
-<p>Se algum comando do ffmpeg falhar, leia o erro e corrija antes de seguir.</p>
+6. Exporte em MP4 (H.264, AAC) em videos/&lt;nome-curto&gt;.mp4 e confira a duração final.
+
+Se algum comando do ffmpeg falhar, leia o erro e corrija antes de seguir.</div></div>
 <h2>07 · Agente 5: o designer de capas</h2>
 <p>Capas que dão vontade de clicar</p>
 <p>O Claude não desenha imagem: o designer tira as melhores cenas do próprio vídeo e escreve o título por cima com o ffmpeg. Ele faz versões diferentes pra você escolher.</p>
 <div class="lbl2">.claude/agents/designer-de-capas.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: designer-de-capas
 description: Cria as capas e 3 opções de título para o vídeo. Use depois do editor-de-video.
 tools: Read, Bash, Write
----</div>
-<p>Você cria as capas e os títulos.</p>
-<p>1. Tire 5 imagens do vídeo em videos/ com o ffmpeg, em momentos diferentes, e escolha as 2 mais fortes (cena clara, com ação).
+---
+
+Você cria as capas e os títulos.
+
+1. Tire 5 imagens do vídeo em videos/ com o ffmpeg, em momentos diferentes, e escolha as 2 mais fortes (cena clara, com ação).
 2. Em cada uma, escreva por cima, com o ffmpeg, um texto de no máximo 4 palavras: grande, em maiúsculas, branco com contorno preto e uma palavra em destaque colorido.
 3. Salve as versões em capas/&lt;nome-curto&gt;-1.jpg e capas/&lt;nome-curto&gt;-2.jpg, no formato do vídeo (1080x1920 ou 1280x720).
-4. Sugira 3 títulos de até 60 caracteres, sem promessa falsa e sem dizer que é vazamento se não for. Salve em capas/&lt;nome-curto&gt;.md.</p>
+4. Sugira 3 títulos de até 60 caracteres, sem promessa falsa e sem dizer que é vazamento se não for. Salve em capas/&lt;nome-curto&gt;.md.</div></div>
 <h2>08 · Agente 6: o publicador</h2>
 <p>Um vídeo, quatro redes</p>
 <p>O publicador adapta o texto pra cada rede e monta a agenda. Ele não posta sozinho: você sobe o vídeo em cada rede e agenda pelo próprio app quando ele tiver essa opção, ou posta no horário sugerido.</p>
 <div class="lbl2">.claude/agents/publicador.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: publicador
 description: Prepara o texto de cada rede e a agenda de postagem do vídeo. Use depois do designer-de-capas.
 tools: Read, Write
----</div>
-<p>Você prepara a publicação em quatro redes.</p>
-<p>1. Leia o roteiro, os títulos sugeridos e a pauta (com as fontes).
+---
+
+Você prepara a publicação em quatro redes.
+
+1. Leia o roteiro, os títulos sugeridos e a pauta (com as fontes).
 2. Escreva uma versão para cada rede:
 - YouTube: título, descrição de 2 a 3 frases com as fontes no fim e de 3 a 5 tags.
 - TikTok: legenda curta com uma pergunta e de 3 a 5 hashtags.
@@ -130,20 +145,23 @@ tools: Read, Write
 - X: um post de até 280 caracteres que chame pro vídeo.
 3. Monte a agenda da semana: um vídeo por dia, no mesmo horário, e diga em que ordem postar nas redes.
 4. Diga se o vídeo tem conteúdo realista gerado por IA que precise ser marcado no envio.
-5. Salve tudo em publicacao/&lt;nome-curto&gt;.md e termine com: PRONTO PARA APROVAR.</p>
-<p>Você não publica nada. Quem aprova e posta é o dono do canal.</p>
+5. Salve tudo em publicacao/&lt;nome-curto&gt;.md e termine com: PRONTO PARA APROVAR.
+
+Você não publica nada. Quem aprova e posta é o dono do canal.</div></div>
 <h2>09 · Agente 7: o analista de resultados</h2>
 <p>Mostra o que funcionou e fecha o ciclo</p>
 <p>Uma vez por semana, copie do painel de cada rede os números de cada vídeo (visualizações, retenção, comentários e seguidores ganhos) para um arquivo metricas/AAAA-MM-DD.csv, com uma linha por vídeo e por rede. O analista lê esse arquivo.</p>
 <p>O relatório vai pra pasta relatorios, que o caçador de tendências lê antes de sugerir as próximas pautas.</p>
 <div class="lbl2">.claude/agents/analista.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: analista
 description: Lê os números da semana e escreve o relatório do que funcionou. Use uma vez por semana.
 tools: Read, Write
----</div>
-<p>Você é o analista de resultados do time.</p>
-<p>1. Leia o arquivo mais recente da pasta metricas (uma linha por vídeo e por rede: título, rede, visualizações, retenção, comentários, seguidores ganhos).
+---
+
+Você é o analista de resultados do time.
+
+1. Leia o arquivo mais recente da pasta metricas (uma linha por vídeo e por rede: título, rede, visualizações, retenção, comentários, seguidores ganhos).
 2. Use só os números do arquivo. Nunca invente nem estime um número que não está lá.
 3. Escreva o relatório da semana:
 - os vídeos que mais seguraram a atenção (pela retenção) e os que mais trouxeram seguidores;
@@ -151,20 +169,22 @@ tools: Read, Write
 - o que repetir na próxima pauta;
 - o que parar de fazer.
 4. Termine com 3 sugestões de pauta para o cacador-de-tendencias.
-5. Salve em relatorios/AAAA-MM-DD.md.</p>
+5. Salve em relatorios/AAAA-MM-DD.md.</div></div>
 <h2>10 · O prompt que roda tudo</h2>
 <p>Uma frase e o time trabalha em sequência</p>
 <p>Com os 7 arquivos salvos, abra o Claude Code na pasta e cole o pedido abaixo. Ele chama um agente de cada vez e passa o resultado de um pro outro.</p>
 <p>Para chamar um agente sozinho, digite @ e escolha na lista, ou escreva, por exemplo, @agent-analista.</p>
 <div class="lbl2">Cole no Claude Code (o prompt mestre)</div>
-<div class="code">Faz o vídeo de hoje. Use os subagentes nesta ordem, passando o resultado de um para o outro:</div>
-<p>1. cacador-de-tendencias: me mostre as 5 ideias e siga com a número 1 (ou com a que eu escolher).
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faz o vídeo de hoje. Use os subagentes nesta ordem, passando o resultado de um para o outro:
+
+1. cacador-de-tendencias: me mostre as 5 ideias e siga com a número 1 (ou com a que eu escolher).
 2. roteirista: roteiro da pauta escolhida.
 3. narrador: áudio do roteiro.
 4. editor-de-video: vídeo vertical com gameplay, narração e legenda.
 5. designer-de-capas: 2 capas e 3 títulos.
-6. publicador: texto de cada rede e a agenda.</p>
-<p>No fim, me mostre um resumo com o caminho de cada arquivo e espere a minha aprovação. Não publique nada.</p>
+6. publicador: texto de cada rede e a agenda.
+
+No fim, me mostre um resumo com o caminho de cada arquivo e espere a minha aprovação. Não publique nada.</div></div>
 <p>Uma vez por semana, depois de copiar os números: analista, faz o relatório da semana.</p>
 <p>Assista ao vídeo antes de postar. Se algo não ficou bom, peça só aquela etapa de novo: editor-de-video, troca o trecho do começo por um mais movimentado.</p>
 <p>Bônus: os cuidados de quem posta todo dia
@@ -176,20 +196,5 @@ O que o YouTube não paga</p>
 <p>Use gravações suas e confira as regras do jogo para vídeos. Logo, arte e trailer oficiais têm dono, e vazamento, além de arriscar o canal, costuma estar errado.</p>
 <p>Números de verdade</p>
 <p>O analista só trabalha com o que você copiou dos painéis. Se uma rede não mostra algum número, deixe a coluna vazia: é melhor um relatório menor do que um relatório inventado.</p>
-<p>Links oficiais
-Subagentes do Claude Code
-Documentação do Claude Code
-Texto para fala (API)
-Documentação da ElevenLabs
-ffmpeg (download gratuito)
-Site oficial
-Políticas de monetização
-Ajuda do YouTube
-Transparência sobre conteúdo de IA
-Ajuda do YouTube
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>O agente que mais vale é o último. Sem ele, o time só produz; com ele, cada semana sai melhor que a anterior. Comece com o caçador, o roteirista e o analista, e só depois automatize a edição e as capas.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l13/guia.pdf">https://guias.avoraai.io/l13/guia.pdf</a></td><td>Caminho padrão /l13/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l13</td><td><a href="https://guias.avoraai.io/l13/obrigado">https://guias.avoraai.io/l13/obrigado</a></td></tr><tr><td>Subagentes do Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Texto para fala (API) Documentação da ElevenLabs</td><td><a href="https://elevenlabs.io/docs/api-reference/text-to-speech/convert">https://elevenlabs.io/docs/api-reference/text-to-speech/convert</a></td></tr><tr><td>ffmpeg (download gratuito) Site oficial</td><td><a href="https://ffmpeg.org/download.html">https://ffmpeg.org/download.html</a></td></tr><tr><td>Políticas de monetização Ajuda do YouTube</td><td><a href="https://support.google.com/youtube/answer/1311392?hl=pt-BR">https://support.google.com/youtube/answer/1311392?hl=pt-BR</a></td></tr><tr><td>Transparência sobre conteúdo de IA Ajuda do YouTube</td><td><a href="https://support.google.com/youtube/answer/14328491?hl=pt-BR">https://support.google.com/youtube/answer/14328491?hl=pt-BR</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df_Hfd7lY8y/">https://www.instagram.com/p/Df_Hfd7lY8y/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df_Hfd7lY8y//">instagram.com/p/Df_Hfd7lY8y/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: time-conteudo-gta6-agentes.</footer></div></body></html>
+<p>O agente que mais vale é o último. Sem ele, o time só produz; com ele, cada semana sai melhor que a anterior. Comece com o caçador, o roteirista e o analista, e só depois automatize a edição e as capas.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes do Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://elevenlabs.io/docs/api-reference/text-to-speech/convert">Texto para fala (API) Documentação da ElevenLabs</a><span>elevenlabs.io</span></li><li><a href="https://ffmpeg.org/download.html">ffmpeg (download gratuito) Site oficial</a><span>ffmpeg.org</span></li><li><a href="https://support.google.com/youtube/answer/1311392?hl=pt-BR">Políticas de monetização Ajuda do YouTube</a><span>support.google.com</span></li><li><a href="https://support.google.com/youtube/answer/14328491?hl=pt-BR">Transparência sobre conteúdo de IA Ajuda do YouTube</a><span>support.google.com</span></li><li><a href="https://www.instagram.com/p/Df_Hfd7lY8y/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

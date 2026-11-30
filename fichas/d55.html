@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d55 · AutoResearchClaw no Claude Code: da ideia ao artigo — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>AutoResearchClaw no Claude Code: da ideia ao artigo</h1><p class="lead">Guia d55 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>AutoResearchClaw no Claude Code: da ideia ao artigo</p>
-<p>O AutoResearchClaw é um projeto de código aberto do AIMING Lab (aiming-lab, no GitHub) que pega uma ideia de pesquisa e passa por 23 etapas: busca artigos reais, cria hipóteses, escreve e roda o código dos experimentos, analisa os resultados e escreve o artigo no modelo das conferências NeurIPS, ICML e ICLR. Hoje ele tem 14,7 mil estrelas no GitHub.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d55 · AutoResearchClaw no Claude Code: da ideia ao artigo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>AutoResearchClaw no Claude Code: da ideia ao artigo</h1><p class="meta-line"><span class="id">d55</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/d55/obrigado">ver original</a></p><div class="raw"><p>O AutoResearchClaw é um projeto de código aberto do AIMING Lab (aiming-lab, no GitHub) que pega uma ideia de pesquisa e passa por 23 etapas: busca artigos reais, cria hipóteses, escreve e roda o código dos experimentos, analisa os resultados e escreve o artigo no modelo das conferências NeurIPS, ICML e ICLR. Hoje ele tem 14,7 mil estrelas no GitHub.</p>
 <p>O programa é grátis (licença MIT). Quem faz o trabalho pesado é uma IA, e aqui ela é o Claude Code: o projeto tem até um arquivo de instruções feito pra ele. O Claude Code precisa de um plano pago do Claude (Pro, Max, Team ou Enterprise) ou de créditos de API, e cada pesquisa consome o limite desse plano.</p>
 <p>O resultado é um rascunho. Ele vem com citações conferidas e experimentos de verdade, mas quem assina o artigo é você: leia, confira e ajuste antes de mandar pra qualquer lugar.</p>
 <p>O passo a passo</p>
@@ -8,44 +6,46 @@
 <p>Se você já usa, pule pro passo 2</p>
 <p>Abra o Terminal (no Mac) ou o PowerShell (no Windows), cole o comando do seu sistema e aperte Enter. Depois digite claude e entre com a sua conta do Claude.</p>
 <div class="lbl2">Mac e Linux</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
 <p>No Windows, use este no PowerShell: irm https://claude.ai/install.ps1 | iex.</p>
 <p>O AutoResearchClaw também precisa do Python 3.11 ou mais novo e do Git. Se não tiver, o Claude Code instala pra você no próximo passo: é só autorizar quando ele pedir.</p>
 <h2>02 · Peça pro Claude Code instalar tudo</h2>
 <p>Uma pasta nova, um prompt</p>
 <p>Crie uma pasta vazia (por exemplo, pesquisas), abra o Terminal dentro dela, digite claude e cole o prompt abaixo. Ele baixa o projeto, cria um ambiente separado pro Python e instala o AutoResearchClaw.</p>
 <div class="lbl2">Prompt pra colar no Claude Code</div>
-<div class="code">Quero usar o AutoResearchClaw (https://github.com/aiming-lab/AutoResearchClaw). Faça assim:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero usar o AutoResearchClaw (https://github.com/aiming-lab/AutoResearchClaw). Faça assim:
 1. Clone o repositório nesta pasta e entre na pasta dele.
 2. Confira se tenho Python 3.11 ou mais novo. Se não tiver, me diga como instalar antes de seguir.
 3. Crie um ambiente virtual (.venv), ative e rode pip install -e .
 4. Leia o README.md e o RESEARCHCLAW_CLAUDE.md pra entender como o projeto funciona.
 5. Rode researchclaw setup e me explique, em palavras simples, o que ele encontrou e o que ficou faltando.
-Não rode nenhuma pesquisa ainda. Só me avise quando estiver pronto.
-03
-Faça ele usar o Claude Code como cérebro</div>
+Não rode nenhuma pesquisa ainda. Só me avise quando estiver pronto.</div></div>
+<h2>03 · Faça ele usar o Claude Code como cérebro</h2>
 <p>Sem chave de API de outra IA</p>
 <p>Por padrão, o exemplo de configuração usa uma chave da OpenAI. O AutoResearchClaw também aceita um agente como o Claude Code no lugar dela (o modo acp): ele usa o login que você já fez. Peça pro Claude Code criar o arquivo de configuração com este trecho:</p>
 <div class="lbl2">Trecho do config.arc.yaml</div>
-<div class="code">project:
-name: &quot;minha-pesquisa&quot;</div>
-<p>research:
-topic: &quot;Sua ideia de pesquisa aqui&quot;</p>
-<p>llm:
-provider: &quot;acp&quot;
-acp:
-agent: &quot;claude&quot;
-cwd: &quot;.&quot;</p>
-<p>experiment:
-mode: &quot;sandbox&quot;
-sandbox:
-python_path: &quot;.venv/bin/python&quot;</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">project:
+  name: &quot;minha-pesquisa&quot;
+
+research:
+  topic: &quot;Sua ideia de pesquisa aqui&quot;
+
+llm:
+  provider: &quot;acp&quot;
+  acp:
+    agent: &quot;claude&quot;
+    cwd: &quot;.&quot;
+
+experiment:
+  mode: &quot;sandbox&quot;
+  sandbox:
+    python_path: &quot;.venv/bin/python&quot;</div></div>
 <p>Um jeito fácil: cole o trecho na conversa e diga crie o config.arc.yaml a partir do config.researchclaw.example.yaml com estas mudanças. O resto do arquivo pode ficar como está no exemplo.</p>
 <h2>04 · Rode a primeira pesquisa no modo co-pilot</h2>
 <p>Você aprova as decisões importantes</p>
 <p>No modo co-pilot, a ferramenta para nos pontos que mais pesam (as hipóteses, o desenho do experimento e a escrita) e espera você aprovar, rejeitar ou dar uma orientação. Nas outras etapas ela segue sozinha. Pra começar, é o modo mais seguro.</p>
 <div class="lbl2">Comando (troque o tema)</div>
-<div class="code">researchclaw run --config config.arc.yaml --topic &quot;Sua ideia de pesquisa aqui&quot; --mode co-pilot</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">researchclaw run --config config.arc.yaml --topic &quot;Sua ideia de pesquisa aqui&quot; --mode co-pilot</div></div>
 <p>Se preferir, peça em português: rode o AutoResearchClaw no modo co-pilot com o tema [sua ideia] e me avise em cada pausa o que ele está pedindo.</p>
 <p>Quer que ele rode tudo sozinho, sem pausas? Troque --mode co-pilot por --auto-approve. Só faça isso depois de conhecer a ferramenta.</p>
 <h2>05 · Pegue o artigo pronto</h2>
@@ -70,18 +70,5 @@ A. Entende o tema (1–2)</p>
 <p>Faz o roteiro, escreve seção por seção, passa por uma revisão de vários agentes e corrige.</p>
 <p>H. Confere e exporta (20–23)</p>
 <p>Passa pelo último ponto de aprovação, guarda o que aprendeu, exporta no modelo da conferência e confere as citações.</p>
-<p>Links
-AutoResearchClaw
-Repositório oficial no GitHub
-Instruções do projeto pro Claude Code
-RESEARCHCLAW_CLAUDE.md
-Instalar o Claude Code
-Documentação oficial
-Overleaf
-Editor on-line de artigos
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece com um tema pequeno e bem específico, e no modo co-pilot: você aprende o que cada fase faz e gasta menos do seu plano. E trate o resultado como o primeiro rascunho de um assistente muito rápido: leia cada citação, confira os números e veja as regras da sua faculdade ou da revista sobre uso de IA antes de enviar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d55/guia.pdf">https://guias.avoraai.io/d55/guia.pdf</a></td><td>Caminho padrão /d55/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d55</td><td><a href="https://guias.avoraai.io/d55/obrigado">https://guias.avoraai.io/d55/obrigado</a></td></tr><tr><td>AutoResearchClaw Repositório oficial no GitHub</td><td><a href="https://github.com/aiming-lab/AutoResearchClaw">https://github.com/aiming-lab/AutoResearchClaw</a></td></tr><tr><td>Instruções do projeto pro Claude Code RESEARCHCLAW_CLAUDE.md</td><td><a href="https://github.com/aiming-lab/AutoResearchClaw/blob/main/RESEARCHCLAW_CLAUDE.md">https://github.com/aiming-lab/AutoResearchClaw/blob/main/RESEARCHCLAW_CLAUDE.md</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Overleaf Editor on-line de artigos</td><td><a href="https://www.overleaf.com/">https://www.overleaf.com/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De9CmhPET85/">instagram.com/p/De9CmhPET85</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: autoresearchclaw-artigo.</footer></div></body></html>
+<p>Comece com um tema pequeno e bem específico, e no modo co-pilot: você aprende o que cada fase faz e gasta menos do seu plano. E trate o resultado como o primeiro rascunho de um assistente muito rápido: leia cada citação, confira os números e veja as regras da sua faculdade ou da revista sobre uso de IA antes de enviar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/aiming-lab/AutoResearchClaw">AutoResearchClaw Repositório oficial no GitHub</a><span>github.com</span></li><li><a href="https://github.com/aiming-lab/AutoResearchClaw/blob/main/RESEARCHCLAW_CLAUDE.md">Instruções do projeto pro Claude Code RESEARCHCLAW_CLAUDE.md</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.overleaf.com/">Overleaf Editor on-line de artigos</a><span>overleaf.com</span></li><li><a href="https://www.instagram.com/p/De9CmhPET85">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

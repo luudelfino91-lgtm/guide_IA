@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l61 · 5 repositórios que transformam o Claude no seu editor de vídeo — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>5 repositórios que transformam o Claude no seu editor de vídeo</h1><p class="lead">Guia l61 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>5 repositórios que transformam o Claude no seu editor de vídeo</p>
-<p>O Claude não grava nem edita vídeo numa linha do tempo, como um programa de edição. O que ele faz muito bem é escrever o código que gera o vídeo: animação, legenda, cena 3D, abertura. Esses 5 repositórios dão a ele o conhecimento e as ferramentas pra isso.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l61 · 5 repositórios que transformam o Claude no seu editor de vídeo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>5 repositórios que transformam o Claude no seu editor de vídeo</h1><p class="meta-line"><span class="id">l61</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/l61/obrigado">ver original</a></p><div class="raw"><p>O Claude não grava nem edita vídeo numa linha do tempo, como um programa de edição. O que ele faz muito bem é escrever o código que gera o vídeo: animação, legenda, cena 3D, abertura. Esses 5 repositórios dão a ele o conhecimento e as ferramentas pra isso.</p>
 <p>Quase todos são skills: pastas com instruções que o Claude lê sozinho quando o seu pedido combina com elas. Você instala uma vez e depois é só pedir em português.</p>
 <p>Tudo aqui roda no Claude Code, a versão do Claude que trabalha com arquivos no seu computador (no terminal ou na aba Code do app do computador, que pede um plano pago). Os 5 são gratuitos e de código aberto. Os números de estrelas foram conferidos em 22/11/2026.</p>
 <p>Repositório por repositório, com os pedidos</p>
@@ -10,108 +8,99 @@
 <p>Como instalar: escolha o pacote na tabela do README (por exemplo, o de vídeos verticais, tiktok-video-skills) e rode no terminal o primeiro comando abaixo. Ou, dentro do Claude Code, use o segundo.</p>
 <p>Bom saber: as skills geram o vídeo com Remotion ou Manim e conferem o próprio resultado tirando print de alguns quadros. A empresa por trás (iArt) tem um app pago; as skills são grátis e não dependem dele.</p>
 <div class="lbl2">Instalação (pacote de vídeos verticais)</div>
-<div class="code">npx skills add iart-ai/tiktok-video-skills</div>
-<p># ou, dentro do Claude Code:
-/plugin marketplace add iart-ai/tiktok-video-skills</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add iart-ai/tiktok-video-skills
+
+# ou, dentro do Claude Code:
+/plugin marketplace add iart-ai/tiktok-video-skills</div></div>
 <h2>02 · Pedido pronto: texto animado pro Reels</h2>
 <p>Motion Skills</p>
 <p>Troque o que está entre [colchetes] e cole no Claude Code.</p>
 <div class="lbl2">Pedido pronto: texto animado pro Reels</div>
-<div class="code">Usando as skills de motion graphics que eu instalei, cria um vídeo vertical (1080x1920) de 15 segundos pro meu Reels com o texto abaixo aparecendo em tipografia animada, uma frase por vez, no ritmo de leitura.</div>
-<p>Texto:
-[COLE AQUI 3 A 5 FRASES CURTAS]</p>
-<p>Cores: fundo [COR] e destaque [COR]. Antes de entregar, tira print de alguns quadros e confere se nenhum texto saiu cortado.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usando as skills de motion graphics que eu instalei, cria um vídeo vertical (1080x1920) de 15 segundos pro meu Reels com o texto abaixo aparecendo em tipografia animada, uma frase por vez, no ritmo de leitura.
+
+Texto:
+[COLE AQUI 3 A 5 FRASES CURTAS]
+
+Cores: fundo [COR] e destaque [COR]. Antes de entregar, tira print de alguns quadros e confere se nenhum texto saiu cortado.</div></div>
 <h2>03 · Whisper</h2>
 <p>github.com/openai/whisper · ~113 mil estrelas · licença MIT</p>
 <p>O que é: o modelo gratuito da OpenAI que transforma fala em texto. Roda no seu computador, entende português e é a base pra legenda, transcrição e corte pela fala.</p>
 <p>Como instalar: rode os comandos abaixo no terminal. O Whisper precisa do ffmpeg (o comando com brew é pro Mac). A última linha transcreve um vídeo.</p>
 <p>Bom saber: o Whisper só traduz pro inglês, e o modelo turbo não traduz (pra isso, use o medium ou o large). O mais fácil é pedir pro Claude Code rodar tudo por você.</p>
 <div class="lbl2">Instalação e primeiro teste</div>
-<div class="code">pip install -U openai-whisper
-brew install ffmpeg</div>
-<p>whisper video.mp4 --model turbo --language Portuguese</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pip install -U openai-whisper
+brew install ffmpeg
+
+whisper video.mp4 --model turbo --language Portuguese</div></div>
 <h2>04 · Pedido pronto: legenda e lista de cortes</h2>
 <p>Whisper</p>
 <p>Abra o Claude Code na pasta do vídeo e mande o pedido.</p>
 <div class="lbl2">Pedido pronto: legenda e lista de cortes</div>
-<div class="code">Tenho o vídeo [NOME DO ARQUIVO].mp4 nesta pasta. Usa o Whisper (modelo turbo) pra transcrever a fala em português e me entrega:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Tenho o vídeo [NOME DO ARQUIVO].mp4 nesta pasta. Usa o Whisper (modelo turbo) pra transcrever a fala em português e me entrega:
 1. a legenda em .srt, com frases curtas de no máximo 2 linhas;
 2. o texto corrido da fala, num arquivo .txt;
-3. uma lista dos trechos com pausa longa, erro de fala ou repetição, com o tempo de cada um, pra eu cortar.</div>
-<p>Se o Whisper ou o ffmpeg não estiverem instalados, me diz o comando antes de rodar.</p>
+3. uma lista dos trechos com pausa longa, erro de fala ou repetição, com o tempo de cada um, pra eu cortar.
+
+Se o Whisper ou o ffmpeg não estiverem instalados, me diz o comando antes de rodar.</div></div>
 <h2>05 · Awesome Claude Video Skills</h2>
 <p>github.com/zhuyansen/awesome-claude-video-skills · ~2,5 mil estrelas</p>
 <p>O que é: uma lista organizada com mais de 500 repositórios que deixam o Claude fazer vídeo, separados por tipo: edição, motion graphics, vídeos explicativos, Reels e Shorts, avatares, histórias animadas e clipes de música. Cada um tem uma nota de segurança.</p>
 <p>Como usar: não instala nada. Abra a lista, filtre pelo tipo de vídeo que você quer e veja os testados no topo. A mesma lista tem uma versão com filtros em agentskillshub.top, atualizada a cada 8 horas.</p>
 <p>Bom saber: antes de instalar qualquer repositório de uma lista, confira a nota de segurança e se ele foi atualizado nos últimos meses. O pedido abaixo faz isso por você.</p>
 <div class="lbl2">Pedido pronto: escolher na lista</div>
-<div class="code">Lê a lista em https://github.com/zhuyansen/awesome-claude-video-skills e me indica 3 repositórios pra este objetivo: [EX.: CORTAR MEUS VÍDEOS DE CÂMERA E COLOCAR LEGENDA].</div>
-<p>Pra cada um: o que faz em uma frase, a nota de segurança da lista, se está ativo (último commit) e o comando de instalação tirado do README dele. Não instala nada antes de eu escolher.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Lê a lista em https://github.com/zhuyansen/awesome-claude-video-skills e me indica 3 repositórios pra este objetivo: [EX.: CORTAR MEUS VÍDEOS DE CÂMERA E COLOCAR LEGENDA].
+
+Pra cada um: o que faz em uma frase, a nota de segurança da lista, se está ativo (último commit) e o comando de instalação tirado do README dele. Não instala nada antes de eu escolher.</div></div>
 <h2>06 · Three.js Skills</h2>
 <p>github.com/CloudAI-X/threejs-skills · ~4,3 mil estrelas · licença MIT</p>
 <p>O que é: 13 skills que ensinam o Claude Code a versão atual do three.js, a biblioteca mais usada pra 3D no navegador: cena, câmera, luz, sombra, materiais, animação e efeitos. Sem elas, o Claude mistura versões antigas e o código quebra.</p>
 <p>Como instalar: rode o comando abaixo no terminal. Ou baixe o repositório e copie a pasta skills pra ~/.claude/skills/ (vale pra todos os seus projetos).</p>
 <p>Bom saber: o resultado é uma página que roda no navegador. Pra virar vídeo, grave a tela ou peça pro Claude levar a cena pro HyperFrames.</p>
 <div class="lbl2">Instalação</div>
-<div class="code">npx skills add cloudai-x/threejs-skills
-07
-Pedido pronto: cena 3D</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add cloudai-x/threejs-skills</div></div>
+<h2>07 · Pedido pronto: cena 3D</h2>
 <p>Three.js Skills</p>
 <p>Troque o exemplo entre [colchetes] pela sua ideia.</p>
 <div class="lbl2">Pedido pronto: cena 3D</div>
-<div class="code">Usando as skills de three.js, cria uma página com uma cena 3D: [EX.: O LOGO DA MINHA MARCA GIRANDO DEVAGAR SOBRE UM PISO ESPELHADO], com luz de estúdio suave e a câmera dando meia volta em 8 segundos.</div>
-<p>Abre no navegador pra eu ver e me explica, sem jargão, onde eu troco as cores e a velocidade.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usando as skills de three.js, cria uma página com uma cena 3D: [EX.: O LOGO DA MINHA MARCA GIRANDO DEVAGAR SOBRE UM PISO ESPELHADO], com luz de estúdio suave e a câmera dando meia volta em 8 segundos.
+
+Abre no navegador pra eu ver e me explica, sem jargão, onde eu troco as cores e a velocidade.</div></div>
 <h2>08 · HyperFrames</h2>
 <p>github.com/heygen-com/hyperframes · ~88 mil estrelas · licença Apache 2.0</p>
 <p>O que é: da HeyGen, grátis e de código aberto. Transforma uma página da web (HTML, CSS e animação) em vídeo MP4, quadro a quadro. Ideal pra vídeo explicativo, anúncio e demonstração de produto. Tem também um app de computador grátis, o HyperFrames Studio.</p>
 <p>Como instalar: rode os 2 comandos abaixo no terminal. Precisa do Node.js 22 ou mais novo e do FFmpeg.</p>
 <p>Como usar: no Claude Code, comece o pedido com /hyperframes e descreva o vídeo. Ele planeja, monta, mostra a prévia e gera o MP4.</p>
 <div class="lbl2">Instalação (plugin do Claude Code)</div>
-<div class="code">claude plugin marketplace add heygen-com/hyperframes
-claude plugin install hyperframes@hyperframes
-09
-Pedido pronto: vídeo do produto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</div></div>
+<h2>09 · Pedido pronto: vídeo do produto</h2>
 <p>HyperFrames</p>
 <p>Troque o que está entre [colchetes] e cole no Claude Code.</p>
 <div class="lbl2">Pedido pronto: vídeo do produto</div>
-<div class="code">Usando o /hyperframes, cria um vídeo de 20 segundos, vertical (1080x1920), apresentando o meu produto [NOME]:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usando o /hyperframes, cria um vídeo de 20 segundos, vertical (1080x1920), apresentando o meu produto [NOME]:
 - abertura com o nome do produto aparecendo com um fade;
 - 3 telas com os benefícios: [BENEFÍCIO 1], [BENEFÍCIO 2], [BENEFÍCIO 3];
-- fechamento com a frase &quot;[CHAMADA FINAL]&quot;.</div>
-<p>Me mostra a prévia antes de gerar o MP4 final.</p>
+- fechamento com a frase &quot;[CHAMADA FINAL]&quot;.
+
+Me mostra a prévia antes de gerar o MP4 final.</div></div>
 <h2>10 · Juntando tudo num Reels</h2>
 <p>Whisper + HyperFrames no mesmo pedido</p>
 <p>Com o Whisper e o HyperFrames instalados, o Claude Code faz o caminho todo: transcreve, corta, legenda e coloca abertura e fechamento. Grave o vídeo, coloque numa pasta, abra o Claude Code nela e mande o pedido abaixo.</p>
 <div class="lbl2">Pedido pronto: do vídeo gravado ao Reels</div>
-<div class="code">Quero montar um Reels de 30 a 45 segundos a partir do vídeo [NOME DO ARQUIVO].mp4, em que eu falo pra câmera.</div>
-<p>1. Transcreve a fala com o Whisper e corta pausas longas e repetições.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero montar um Reels de 30 a 45 segundos a partir do vídeo [NOME DO ARQUIVO].mp4, em que eu falo pra câmera.
+
+1. Transcreve a fala com o Whisper e corta pausas longas e repetições.
 2. Gera a legenda e queima no vídeo, em frases curtas, no terço de baixo.
 3. Com o HyperFrames, cria uma abertura de 3 segundos com o título &quot;[TÍTULO]&quot; e um fechamento com &quot;[CHAMADA FINAL]&quot;.
-4. Junta tudo num MP4 vertical 1080x1920.</p>
-<p>Antes de cada etapa, me diz o que vai fazer. No fim, me mostra 4 quadros do vídeo pra eu conferir.
-Bônus: pra sair certo de primeira
+4. Junta tudo num MP4 vertical 1080x1920.
+
+Antes de cada etapa, me diz o que vai fazer. No fim, me mostra 4 quadros do vídeo pra eu conferir.</div></div>
+<p>Bônus: pra sair certo de primeira
 Instale um de cada vez</p>
 <p>Comece pelo que resolve o seu problema hoje (legenda? Whisper. Vídeo de produto? HyperFrames). Skill demais confunde o Claude na hora de escolher.</p>
 <p>Peça a prévia antes do vídeo final</p>
 <p>Gerar o MP4 demora. Peça prints de alguns quadros, ajuste e só depois mande gerar.</p>
 <p>Deu erro? Cole o erro</p>
 <p>Copie a mensagem do terminal e cole no Claude Code. Na maioria das vezes falta o ffmpeg ou a versão do Node.</p>
-<p>Links
-Motion Skills
-GitHub · iart-ai
-Whisper
-GitHub · OpenAI
-Awesome Claude Video Skills
-GitHub · zhuyansen
-Three.js Skills
-GitHub · CloudAI-X
-HyperFrames
-GitHub · HeyGen
-Como funcionam as skills
-Documentação do Claude Code
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não comece pela ferramenta, comece pelo vídeo. Escolha um Reels que você gosta, descreva em 3 linhas o que acontece nele (texto, cortes, ritmo) e peça pro Claude refazer com o seu conteúdo. A skill certa entra sozinha.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l61/guia.pdf">https://guias.avoraai.io/l61/guia.pdf</a></td><td>Caminho padrão /l61/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l61</td><td><a href="https://guias.avoraai.io/l61/obrigado">https://guias.avoraai.io/l61/obrigado</a></td></tr><tr><td>Motion Skills GitHub · iart-ai</td><td><a href="https://github.com/iart-ai/motion-skills">https://github.com/iart-ai/motion-skills</a></td></tr><tr><td>Whisper GitHub · OpenAI</td><td><a href="https://github.com/openai/whisper">https://github.com/openai/whisper</a></td></tr><tr><td>Awesome Claude Video Skills GitHub · zhuyansen</td><td><a href="https://github.com/zhuyansen/awesome-claude-video-skills">https://github.com/zhuyansen/awesome-claude-video-skills</a></td></tr><tr><td>Three.js Skills GitHub · CloudAI-X</td><td><a href="https://github.com/CloudAI-X/threejs-skills">https://github.com/CloudAI-X/threejs-skills</a></td></tr><tr><td>HyperFrames GitHub · HeyGen</td><td><a href="https://github.com/heygen-com/hyperframes">https://github.com/heygen-com/hyperframes</a></td></tr><tr><td>Como funcionam as skills Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgDyWkDoFhi/">https://www.instagram.com/p/DgDyWkDoFhi/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgDyWkDoFhi//">instagram.com/p/DgDyWkDoFhi/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: 5-repos-edicao-video.</footer></div></body></html>
+<p>Não comece pela ferramenta, comece pelo vídeo. Escolha um Reels que você gosta, descreva em 3 linhas o que acontece nele (texto, cortes, ritmo) e peça pro Claude refazer com o seu conteúdo. A skill certa entra sozinha.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/iart-ai/motion-skills">Motion Skills GitHub · iart-ai</a><span>github.com</span></li><li><a href="https://github.com/openai/whisper">Whisper GitHub · OpenAI</a><span>github.com</span></li><li><a href="https://github.com/zhuyansen/awesome-claude-video-skills">Awesome Claude Video Skills GitHub · zhuyansen</a><span>github.com</span></li><li><a href="https://github.com/CloudAI-X/threejs-skills">Three.js Skills GitHub · CloudAI-X</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames GitHub · HeyGen</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Como funcionam as skills Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DgDyWkDoFhi/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

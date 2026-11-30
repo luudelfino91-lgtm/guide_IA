@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b92 · As 8 regras pra criar skills que o Claude segue — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>As 8 regras pra criar skills que o Claude segue</h1><p class="lead">Guia b92 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>As 8 regras pra criar skills que o Claude segue</p>
-<p>Uma skill é um manual de uma tarefa que você entrega pro Claude: uma pasta com um arquivo SKILL.md (as instruções) e, se precisar, outros arquivos, como modelos, exemplos e scripts. O Claude só vê o nome e a descrição de cada skill. Quando um pedido seu combina com ela, ele abre o manual e segue.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b92 · As 8 regras pra criar skills que o Claude segue</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 8 regras pra criar skills que o Claude segue</h1><p class="meta-line"><span class="id">b92</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/b92/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um manual de uma tarefa que você entrega pro Claude: uma pasta com um arquivo SKILL.md (as instruções) e, se precisar, outros arquivos, como modelos, exemplos e scripts. O Claude só vê o nome e a descrição de cada skill. Quando um pedido seu combina com ela, ele abre o manual e segue.</p>
 <p>As 8 regras deste guia saíram do guia oficial da Anthropic sobre como escrever skills e da documentação do Claude Code. Pra cada uma, você vê o que ela pede, por que funciona e um exemplo pronto. Todos usam a mesma skill de exemplo do carrossel: uma skill que monta e envia as cobranças do mês.</p>
 <p>Onde fica a skill: no Claude Code, numa pasta ~/.claude/skills/&lt;nome-da-skill&gt;/SKILL.md (vale em todos os seus projetos) ou .claude/skills/&lt;nome-da-skill&gt;/SKILL.md dentro de um projeto. No app do Claude, você compacta a pasta num ZIP e sobe em Customize &gt; Skills, no menu de personalização.</p>
 <p>Tudo foi conferido na documentação oficial em 21 de outubro de 2026. Recursos mudam, então, na dúvida, confira nos links do fim.</p>
@@ -10,108 +8,119 @@
 <p>O Claude só lê a skill inteira quando precisa dela, e cada linha que ele lê ocupa espaço na conversa. Por isso a Anthropic recomenda deixar o corpo do SKILL.md com menos de 500 linhas. Passou disso? Separe o resto em arquivos e diga no SKILL.md quando abrir cada um.</p>
 <p>O cuidado é a profundidade: **todo arquivo extra deve ser chamado direto do SKILL.md**. Quando um arquivo aponta pra outro, que aponta pra outro, o Claude pode ler só o começo dos que estão mais fundo e ficar sem a informação completa.</p>
 <div class="lbl2">SKILL.md: os arquivos extras ligados direto</div>
-<div class="code">## Cobrança do mês</div>
-<p>**Preços e pacotes**: veja [precos.md](precos.md)
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">## Cobrança do mês
+
+**Preços e pacotes**: veja [precos.md](precos.md)
 **Dados dos clientes**: veja [clientes.md](clientes.md)
-**Exemplos de e-mail**: veja [exemplos.md](exemplos.md)</p>
+**Exemplos de e-mail**: veja [exemplos.md](exemplos.md)</div></div>
 <p>Evite: o SKILL.md chama o precos.md, que chama o descontos.md, que tem a informação de verdade. Ponha o descontos.md direto na lista do SKILL.md.</p>
 <h2>02 · Índice no topo dos arquivos longos</h2>
 <p>Mais de 100 linhas? Comece com o índice</p>
 <p>Em arquivo grande, o Claude às vezes dá uma olhada só no começo antes de decidir o que ler. Com um índice no topo, ele vê de cara tudo o que tem no arquivo e vai direto na parte certa.</p>
 <p>A regra da documentação é simples: arquivo de consulta com mais de 100 linhas ganha um índice no começo.</p>
 <div class="lbl2">precos.md</div>
-<div class="code"># Preços</div>
-<p>## Conteúdo
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Preços
+
+## Conteúdo
 - Valor da hora
 - Pacotes de projeto
 - Taxa de urgência
 - Formas de pagamento
-- Descontos</p>
-<p>## Valor da hora
-| Serviço | Valor |
+- Descontos
+
+## Valor da hora
+| Serviço     | Valor  |
 | Consultoria | R$ 300 |
-| Design | R$ 180 |</p>
+| Design      | R$ 180 |</div></div>
 <h2>03 · Liberdade na medida do risco</h2>
 <p>Solto onde tanto faz, travado onde não pode errar</p>
 <p>Nem todo passo precisa do mesmo cuidado. Onde várias respostas servem (escrever um e-mail, revisar um texto), dê a direção e deixe o Claude decidir. Onde um erro sai caro (valores, contratos, dados), dê o caminho exato: um script pronto e a ordem de não mexer.</p>
 <p>A Anthropic compara com um robô andando: numa ponte estreita, com abismo dos dois lados, ele precisa de corrimão e instrução exata. Num campo aberto, basta apontar a direção.</p>
 <div class="lbl2">SKILL.md: solto, travado e solto na mesma skill</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: cobranca
 description: Gera as cobranças mensais dos clientes e envia os e-mails de cobrança. Use quando o usuário pedir pra fechar o mês, cobrar clientes ou enviar cobranças.
----</div>
-<p>## 1. Junte os itens
-Use o modelo em precos.md. Ajuste as observações se precisar.</p>
-<p>## 2. Gere a cobrança
+---
+
+## 1. Junte os itens
+Use o modelo em precos.md. Ajuste as observações se precisar.
+
+## 2. Gere a cobrança
 Rode exatamente: python scripts/gerar_cobranca.py
-Nunca mude os valores.</p>
-<p>## 3. Escreva o e-mail
-Escreva um e-mail simpático pro cliente, com as suas palavras.</p>
+Nunca mude os valores.
+
+## 3. Escreva o e-mail
+Escreva um e-mail simpático pro cliente, com as suas palavras.</div></div>
 <h2>04 · Teste em cada modelo que você usa</h2>
 <p>O que funciona num pode não funcionar no outro</p>
 <p>A skill funciona junto com o modelo, então o resultado muda de um pro outro. O guia oficial sugere uma pergunta pra cada um: no Haiku (rápido e barato), a skill dá orientação suficiente? No Sonnet (equilíbrio), ela está clara e direta? No Opus (raciocínio forte), ela explica demais? Se você também usa o Fable, o modelo da Anthropic pro trabalho mais difícil, teste nele do mesmo jeito.</p>
 <p>Skill antiga nos modelos novos: a Anthropic avisa que os modelos novos seguem as instruções com mais atenção. Pedidos escritos em tom de alarme pros modelos antigos, como “CRÍTICO: você DEVE usar isto sempre”, podem fazer o modelo novo exagerar. A correção é falar normal: “Use isto quando…”.</p>
 <div class="lbl2">Pra testar no Claude Code, abra uma sessão em cada modelo</div>
-<div class="code">claude --model haiku
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --model haiku
 claude --model sonnet
-claude --model opus</div>
+claude --model opus</div></div>
 <p>Em cada sessão, faça o mesmo pedido que deveria acionar a skill e compare o resultado. No Claude Code, a skill /claude-api tem o comando prompt-audit, que aponta instruções escritas pra modelos antigos nos seus prompts e skills.</p>
 <h2>05 · Escreva menos, e na terceira pessoa</h2>
 <p>Corte o que o Claude já sabe</p>
 <p>O Claude já sabe o que é uma cobrança, um PDF ou um e-mail. Cada explicação dessas só ocupa espaço. Antes de cada parágrafo, a Anthropic sugere perguntar: o Claude precisa mesmo disso? Deixe só o que é seu: os seus preços, os seus passos, o seu jeito.</p>
 <p>A descrição (description) é o que o Claude lê pra decidir se usa a skill, e ela entra junto com as instruções dele. Por isso a regra oficial é escrever sempre na terceira pessoa: “Gera as cobranças…”, e nunca “Eu posso te ajudar…” nem “Você pode usar isto…”. Diga também quando usar, com as palavras que você costuma pedir.</p>
 <div class="lbl2">A descrição certa</div>
-<div class="code">description: Gera as cobranças mensais dos clientes e envia os e-mails de cobrança. Use quando o usuário pedir pra fechar o mês, cobrar clientes ou enviar cobranças.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">description: Gera as cobranças mensais dos clientes e envia os e-mails de cobrança. Use quando o usuário pedir pra fechar o mês, cobrar clientes ou enviar cobranças.</div></div>
 <p>Evite: “Eu posso te ajudar com cobranças” (primeira pessoa e vago) e “## O que é uma cobrança?” no meio da skill (o Claude já sabe).</p>
 <h2>06 · Checklist com caminho de volta</h2>
 <p>O Claude marca cada passo e sabe pra onde voltar</p>
 <p>Em tarefa de muitos passos, dê um checklist que o Claude copia na resposta e vai marcando. Assim ele não pula etapa, e você vê onde ele está.</p>
 <p>O pulo do gato é a linha de volta: diga o que fazer se a conferência falhar. No exemplo, se algum total não bater, ele volta ao passo 2 em vez de seguir e enviar cobrança errada.</p>
 <div class="lbl2">SKILL.md</div>
-<div class="code">## Cobrança do mês</div>
-<p>Copie este checklist e marque o progresso:</p>
-<p>- [ ] Passo 1: Puxe os serviços feitos no mês
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">## Cobrança do mês
+
+Copie este checklist e marque o progresso:
+
+- [ ] Passo 1: Puxe os serviços feitos no mês
 - [ ] Passo 2: Ligue cada serviço ao cliente e ao preço
 - [ ] Passo 3: Gere as cobranças
 - [ ] Passo 4: Confira cada total com a lista de serviços
-- [ ] Passo 5: Envie as cobranças</p>
-<p>Se algum total não bater com a lista, volte ao Passo 2.</p>
+- [ ] Passo 5: Envie as cobranças
+
+Se algum total não bater com a lista, volte ao Passo 2.</div></div>
 <h2>07 · Ciclo de revisão: confere, corrige, repete</h2>
 <p>Só termina quando tudo passar</p>
 <p>O padrão que a Anthropic diz que “melhora muito a qualidade” é este: faz, confere, corrige o que falhou e confere de novo. O conferidor pode ser um script ou uma lista de critérios num arquivo, como um guia de estilo.</p>
 <p>O importante é a última linha: só seguir quando tudo passar.</p>
 <div class="lbl2">SKILL.md</div>
-<div class="code">## Revisão do texto</div>
-<p>1. Escreva o rascunho seguindo o GUIA_DE_ESTILO.md
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">## Revisão do texto
+
+1. Escreva o rascunho seguindo o GUIA_DE_ESTILO.md
 2. Confira com o checklist:
-- Os termos são sempre os mesmos?
-- Os exemplos seguem o formato padrão?
-- Todas as seções obrigatórias estão lá?
+   - Os termos são sempre os mesmos?
+   - Os exemplos seguem o formato padrão?
+   - Todas as seções obrigatórias estão lá?
 3. Achou problema? Anote, corrija e confira o checklist de novo.
 4. Só siga quando tudo passar.
-5. Finalize e salve.</p>
+5. Finalize e salve.</div></div>
 <h2>08 · Hook pra regra obrigatória</h2>
 <p>Roda toda vez, mesmo se o Claude esquecer a skill</p>
 <p>A skill é uma instrução: o Claude segue com bom senso, e numa conversa longa ele pode deixar algo de lado. Pra regra que não pode falhar nunca, a documentação do Claude Code manda usar um hook: um comando que o próprio Claude Code roda toda vez que um evento acontece, como antes de cada comando, siga o Claude a skill ou não.</p>
 <p>Dá pra pôr o hook dentro da própria skill. Ele passa a valer quando a skill é usada e fica ligado até o fim da sessão. No exemplo, um script confere os totais antes de cada comando, e um script de hook que sai com o código 2 bloqueia o comando.</p>
 <div class="lbl2">No começo do SKILL.md (só no Claude Code)</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: cobranca
 description: Gera as cobranças mensais dos clientes e envia os e-mails de cobrança. Use quando o usuário pedir pra fechar o mês, cobrar clientes ou enviar cobranças.
 hooks:
-PreToolUse:
-- matcher: &quot;Bash&quot;
-hooks:
-- type: command
-command: &quot;./scripts/conferir_totais.sh&quot;
----</div>
+  PreToolUse:
+    - matcher: &quot;Bash&quot;
+      hooks:
+        - type: command
+          command: &quot;./scripts/conferir_totais.sh&quot;
+---</div></div>
 <p>O conferir_totais.sh é um script seu: ele recebe o comando que o Claude vai rodar e sai com o código 2 quando quer barrar. Hooks são do Claude Code, não do app. Peça pro próprio Claude escrever o script com a sua regra.</p>
 <h2>09 · Bônus: confira todas as suas skills</h2>
 <p>Mande este guia pro seu Claude</p>
 <p>Abra o Claude Code na pasta das suas skills (ou uma conversa no app com os arquivos da skill anexados), anexe o PDF deste guia e cole o pedido abaixo. Ele revisa cada skill, regra por regra, e só muda alguma coisa depois que você aprovar.</p>
 <div class="lbl2">Cole junto com o PDF</div>
-<div class="code">Anexei um guia com 8 regras pra escrever skills, tiradas da documentação oficial da Anthropic. Revise todas as minhas skills (as pastas em ~/.claude/skills/ e .claude/skills/, ou os arquivos que anexei).</div>
-<p>Pra cada skill:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Anexei um guia com 8 regras pra escrever skills, tiradas da documentação oficial da Anthropic. Revise todas as minhas skills (as pastas em ~/.claude/skills/ e .claude/skills/, ou os arquivos que anexei).
+
+Pra cada skill:
 1. Conte as linhas do corpo do SKILL.md e diga se passa de 500.
 2. Veja se todo arquivo extra é chamado direto do SKILL.md, sem arquivo que chama outro.
 3. Aponte os arquivos de consulta com mais de 100 linhas e sem índice no topo.
@@ -120,9 +129,10 @@ command: &quot;./scripts/conferir_totais.sh&quot;
 6. Marque o que o Claude já sabe e pode sair, e confira se a description está na terceira pessoa e diz quando usar.
 7. Veja se as tarefas de muitos passos têm checklist com caminho de volta.
 8. Veja se a skill confere o próprio trabalho antes de terminar.
-9. Liste as regras que precisam valer toda vez e que deveriam virar hook.</p>
-<p>Monte uma tabela com cada skill, o que está fora das regras e a correção, e diga por qual skill começar. Não mude nenhum arquivo antes de eu aprovar.
-Mais cuidados do guia oficial
+9. Liste as regras que precisam valer toda vez e que deveriam virar hook.
+
+Monte uma tabela com cada skill, o que está fora das regras e a correção, e diga por qual skill começar. Não mude nenhum arquivo antes de eu aprovar.</div></div>
+<p>Mais cuidados do guia oficial
 Nome que diz o que faz</p>
 <p>O name aceita só letras minúsculas, números e hífen, até 64 caracteres, e não pode ter as palavras “anthropic” nem “claude”. Prefira o que a skill faz (gerando-cobrancas, cobranca-mensal) a nomes vagos como ajudante ou arquivos.</p>
 <p>Nada com data de validade</p>
@@ -151,4 +161,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não precisa reescrever tudo de uma vez. Rode o pedido do bônus e comece pela skill que você mais usa: quase sempre a melhora maior vem de cortar (o que o Claude já sabe e os avisos em caixa alta) e de deixar a description dizendo quando usar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b92/guia.pdf">https://guias.avoraai.io/b92/guia.pdf</a></td><td>Caminho padrão /b92/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b92</td><td><a href="https://guias.avoraai.io/b92/obrigado">https://guias.avoraai.io/b92/obrigado</a></td></tr><tr><td>Como escrever boas skills Guia oficial da Anthropic</td><td><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Hooks no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/hooks-guide">https://code.claude.com/docs/en/hooks-guide</a></td></tr><tr><td>Hooks dentro de skills Documentação oficial</td><td><a href="https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents">https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents</a></td></tr><tr><td>Boas práticas de prompt Documentação oficial</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</a></td></tr><tr><td>Os modelos do Claude Documentação oficial</td><td><a href="https://platform.claude.com/docs/en/about-claude/models/overview">https://platform.claude.com/docs/en/about-claude/models/overview</a></td></tr><tr><td>Criar skills no app do Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">https://support.claude.com/en/articles/12512198-how-to-create-custom-skills</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Dexaz78AGPW/">instagram.com/p/Dexaz78AGPW</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 10-regras-skills.</footer></div></body></html>
+<p>Não precisa reescrever tudo de uma vez. Rode o pedido do bônus e comece pela skill que você mais usa: quase sempre a melhora maior vem de cortar (o que o Claude já sabe e os avisos em caixa alta) e de deixar a description dizendo quando usar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Como escrever boas skills Guia oficial da Anthropic</a><span>platform.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/hooks-guide">Hooks no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents">Hooks dentro de skills Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Boas práticas de prompt Documentação oficial</a><span>platform.claude.com</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Os modelos do Claude Documentação oficial</a><span>platform.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">Criar skills no app do Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.instagram.com/p/Dexaz78AGPW">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

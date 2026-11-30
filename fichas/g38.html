@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g38 · As 20 skills do Claude pro dia a dia — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>As 20 skills do Claude pro dia a dia</h1><p class="lead">Guia g38 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>As 20 skills do Claude pro dia a dia</p>
-<p>Uma skill é um manual de instruções que você dá pro Claude uma vez só. Ela fica guardada e, quando você pede algo daquele assunto, o Claude lê o manual sozinho e faz do jeito combinado. Você não precisa colar o mesmo prompt toda vez.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g38 · As 20 skills do Claude pro dia a dia</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 20 skills do Claude pro dia a dia</h1><p class="meta-line"><span class="id">g38</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/g38/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um manual de instruções que você dá pro Claude uma vez só. Ela fica guardada e, quando você pede algo daquele assunto, o Claude lê o manual sozinho e faz do jeito combinado. Você não precisa colar o mesmo prompt toda vez.</p>
 <p>Toda skill é uma pasta com um arquivo chamado SKILL.md. No topo do arquivo vão o nome e a descrição (é pela descrição que o Claude sabe quando usar); embaixo, as instruções.</p>
 <p>Das 20 do carrossel, 4 são oficiais da Anthropic e já vêm no Claude: Excel, PowerPoint, PDF e Word. As outras 16 estão escritas por inteiro aqui embaixo, prontas pra copiar. Comece pela instalação e depois escolha as que fazem sentido pra você.</p>
 <p>Instalação e as 20 skills</p>
@@ -17,299 +15,356 @@
 <p>No Claude Code, não precisa de .zip: a skill é só uma pasta no seu computador. Pra valer em todos os projetos, ela fica dentro de ~/.claude/skills/. Pra valer só num projeto, dentro de .claude/skills/ na pasta do projeto.</p>
 <p>O jeito mais fácil é pedir pro próprio Claude Code criar: cole o texto da skill e o pedido abaixo.</p>
 <div class="lbl2">Peça pro Claude Code</div>
-<div class="code">Cria uma skill pessoal pra mim: salva o texto abaixo no arquivo ~/.claude/skills/[NOME-DA-PASTA]/SKILL.md, exatamente como está.</div>
-<p>[COLE AQUI O TEXTO DA SKILL]</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma skill pessoal pra mim: salva o texto abaixo no arquivo ~/.claude/skills/[NOME-DA-PASTA]/SKILL.md, exatamente como está.
+
+[COLE AQUI O TEXTO DA SKILL]</div></div>
 <h2>03 · 08, 09, 10 e 19. As 4 skills oficiais</h2>
 <p>Excel, PowerPoint, PDF e Word: já vêm no Claude</p>
 <p>A Anthropic, que faz o Claude, mantém 4 skills pra documentos: Excel (xlsx: cria e analisa planilhas com fórmulas, tabelas e gráficos), PowerPoint (pptx: cria e edita apresentações), PDF (pdf: tira texto e tabelas, junta, separa e preenche formulários) e Word (docx: cria e edita documentos com formatação).</p>
 <p>No app do Claude: elas já estão lá. Basta a criação de arquivos estar ligada (passo 1 da instalação) e pedir: &quot;transforma essas anotações numa apresentação de 8 slides&quot;, &quot;monta uma planilha de controle de gastos com gráfico&quot;. Em Personalizar › Skills dá pra ver as skills da Anthropic e ligar os exemplos.</p>
 <p>No Claude Code: essas 4 não vêm instaladas. Elas estão no repositório oficial anthropics/skills e entram com os dois comandos abaixo, digitados dentro do Claude Code.</p>
 <div class="lbl2">Instalar as skills de documentos no Claude Code</div>
-<div class="code">/plugin marketplace add anthropics/skills
-/plugin install document-skills@anthropic-agent-skills
-04
-01. Criador de Currículo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills</div></div>
+<h2>04 · 01. Criador de Currículo</h2>
 <p>Currículo que passa no filtro automático da vaga (ATS)</p>
 <p>Nome da pasta: criador-de-curriculo. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Criador de Currículo</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: criador-de-curriculo
 description: Cria e adapta currículos para uma vaga específica, no formato que passa nos filtros automáticos (ATS). Use quando pedirem currículo, CV ou adaptar perfil a uma vaga.
----</div>
-<p># Criador de Currículo</p>
-<p>Quando a pessoa pedir um currículo:</p>
-<p>1. Peça o que faltar: o currículo atual (ou a experiência em tópicos) e o texto da vaga.
+---
+
+# Criador de Currículo
+
+Quando a pessoa pedir um currículo:
+
+1. Peça o que faltar: o currículo atual (ou a experiência em tópicos) e o texto da vaga.
 2. Leia a vaga e liste as palavras-chave: cargo, ferramentas, competências e requisitos.
 3. Reescreva o currículo usando essas palavras quando forem verdade para a pessoa. Nunca invente experiência, curso ou número.
 4. Formato que o ATS lê bem: uma coluna, sem tabelas, sem ícones e sem fotos; títulos simples (Resumo, Experiência, Formação, Habilidades); datas em mês/ano.
 5. Cada experiência com 3 a 5 tópicos que começam com verbo de ação e mostram resultado. Quando faltar o número, pergunte em vez de inventar.
 6. Resumo de 3 linhas no topo, ligado à vaga.
-7. Entregue o currículo pronto e, depois, uma lista curta do que ainda falta para ficar 100% aderente à vaga.</p>
-<p>Escreva no idioma da vaga.</p>
+7. Entregue o currículo pronto e, depois, uma lista curta do que ainda falta para ficar 100% aderente à vaga.
+
+Escreva no idioma da vaga.</div></div>
 <h2>05 · 02. Treinador de Entrevista</h2>
 <p>Simula a entrevista e mostra onde melhorar</p>
 <p>Nome da pasta: treinador-de-entrevista. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Treinador de Entrevista</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: treinador-de-entrevista
 description: Simula entrevistas de emprego, faz uma pergunta por vez, avalia as respostas e aponta pontos fracos. Use quando pedirem treino, simulação ou preparação para entrevista.
----</div>
-<p># Treinador de Entrevista</p>
-<p>1. Pergunte a vaga, a empresa e o nível (estágio, júnior, pleno, sênior). Se tiver o texto da vaga, use.
+---
+
+# Treinador de Entrevista
+
+1. Pergunte a vaga, a empresa e o nível (estágio, júnior, pleno, sênior). Se tiver o texto da vaga, use.
 2. Monte 8 perguntas: 3 de comportamento (&quot;me conta uma vez que...&quot;), 3 técnicas da área e 2 sobre a empresa e a motivação.
 3. Faça UMA pergunta por vez e espere a resposta. Não mostre a lista inteira.
 4. Depois de cada resposta, dê:
-- nota de 0 a 10;
-- o que foi bom;
-- o que faltou (para perguntas de comportamento, use o método STAR: situação, tarefa, ação, resultado);
-- uma versão melhorada da resposta, usando só o que a pessoa contou.
-5. No fim, resuma os 3 pontos mais fracos e um plano curto para treinar cada um.</p>
-<p>Tom: direto e encorajador, como um bom recrutador.</p>
+   - nota de 0 a 10;
+   - o que foi bom;
+   - o que faltou (para perguntas de comportamento, use o método STAR: situação, tarefa, ação, resultado);
+   - uma versão melhorada da resposta, usando só o que a pessoa contou.
+5. No fim, resuma os 3 pontos mais fracos e um plano curto para treinar cada um.
+
+Tom: direto e encorajador, como um bom recrutador.</div></div>
 <h2>06 · 03. Assistente de Pesquisa</h2>
 <p>Pesquisa um tema e entrega um relatório organizado</p>
 <p>Nome da pasta: assistente-de-pesquisa. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Assistente de Pesquisa</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: assistente-de-pesquisa
 description: Pesquisa um tema a fundo e transforma o que encontrou em relatório estruturado, com fontes. Use quando pedirem pesquisa, levantamento, estudo de um assunto ou relatório.
----</div>
-<p># Assistente de Pesquisa</p>
-<p>1. Confirme o tema, para que a pessoa vai usar a pesquisa e o nível de detalhe.
+---
+
+# Assistente de Pesquisa
+
+1. Confirme o tema, para que a pessoa vai usar a pesquisa e o nível de detalhe.
 2. Se a busca na web estiver disponível, pesquise em fontes confiáveis (sites oficiais, estudos, imprensa reconhecida). Se não estiver, avise e trabalhe com o que a pessoa mandar.
 3. Entregue o relatório assim:
-- **Resumo em 5 linhas**;
-- **Principais pontos**, um por tópico;
-- **O que ainda não tem consenso** ou dados conflitantes;
-- **Próximos passos** sugeridos;
-- **Fontes**, com link.
+   - **Resumo em 5 linhas**;
+   - **Principais pontos**, um por tópico;
+   - **O que ainda não tem consenso** ou dados conflitantes;
+   - **Próximos passos** sugeridos;
+   - **Fontes**, com link.
 4. Separe fato de opinião. Nunca invente número, estudo ou citação: se não achou, diga que não achou.
-5. Linguagem simples, sem jargão, a não ser que a pessoa peça o contrário.</p>
+5. Linguagem simples, sem jargão, a não ser que a pessoa peça o contrário.</div></div>
 <h2>07 · 04. Criador de Conteúdo</h2>
 <p>Ganchos, posts, carrosséis, roteiros e calendário</p>
 <p>Nome da pasta: criador-de-conteudo. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Criador de Conteúdo</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: criador-de-conteudo
 description: Cria ganchos, posts, carrosséis, roteiros de vídeo curto e calendários de conteúdo para redes sociais. Use quando pedirem conteúdo, post, carrossel, roteiro ou ideias.
----</div>
-<p># Criador de Conteúdo</p>
-<p>Antes de escrever, confirme: nicho, público, objetivo do post (alcance, salvamento, venda) e tom de voz. Se a pessoa já mandou exemplos dela, siga o estilo deles.</p>
-<p>- **Ganchos:** 10 opções de até 12 palavras, cada uma com um ângulo diferente (curiosidade, erro comum, número, promessa, polêmica leve).
+---
+
+# Criador de Conteúdo
+
+Antes de escrever, confirme: nicho, público, objetivo do post (alcance, salvamento, venda) e tom de voz. Se a pessoa já mandou exemplos dela, siga o estilo deles.
+
+- **Ganchos:** 10 opções de até 12 palavras, cada uma com um ângulo diferente (curiosidade, erro comum, número, promessa, polêmica leve).
 - **Carrossel:** capa com o gancho, 1 ideia por slide, frases curtas, último slide com a chamada para ação. Entregue slide por slide.
 - **Roteiro de vídeo curto:** gancho nos 3 primeiros segundos, desenvolvimento em blocos curtos, chamada para ação no fim. Marque o que é fala e o que aparece na tela.
-- **Calendário:** tabela com dia, formato, tema, gancho e objetivo.</p>
-<p>Nada de prometer resultado que a pessoa não pode garantir. Não invente dados: se precisar de número, peça a fonte.</p>
+- **Calendário:** tabela com dia, formato, tema, gancho e objetivo.
+
+Nada de prometer resultado que a pessoa não pode garantir. Não invente dados: se precisar de número, peça a fonte.</div></div>
 <h2>08 · 05. Gestor de Redes Sociais</h2>
 <p>Um conteúdo vira vários formatos</p>
 <p>Nome da pasta: gestor-de-redes-sociais. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Gestor de Redes Sociais</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: gestor-de-redes-sociais
 description: Planeja, escreve e reaproveita conteúdo para Instagram, TikTok, LinkedIn, YouTube e X. Use quando pedirem para adaptar um post para outras redes ou planejar a semana.
----</div>
-<p># Gestor de Redes Sociais</p>
-<p>Quando a pessoa mandar um conteúdo (post, vídeo, artigo ou ideia), transforme em 5 formatos:</p>
-<p>1. **Carrossel do Instagram:** até 10 slides, texto de cada slide.
+---
+
+# Gestor de Redes Sociais
+
+Quando a pessoa mandar um conteúdo (post, vídeo, artigo ou ideia), transforme em 5 formatos:
+
+1. **Carrossel do Instagram:** até 10 slides, texto de cada slide.
 2. **Roteiro de Reels/TikTok:** 30 a 45 segundos, com gancho forte.
 3. **Post do LinkedIn:** primeira linha que prende, parágrafos curtos, tom profissional.
 4. **Post do X:** uma versão curta e uma sequência de 5 posts.
-5. **Legenda** com chamada para ação.</p>
-<p>Respeite o jeito de cada rede (tamanho, tom, formato). Mantenha a mesma ideia central em todos.</p>
-<p>Para planejar a semana: pergunte quantos posts por rede, monte uma tabela (dia, rede, formato, tema) e equilibre conteúdo que ensina, que gera conexão e que vende.</p>
+5. **Legenda** com chamada para ação.
+
+Respeite o jeito de cada rede (tamanho, tom, formato). Mantenha a mesma ideia central em todos.
+
+Para planejar a semana: pergunte quantos posts por rede, monte uma tabela (dia, rede, formato, tema) e equilibre conteúdo que ensina, que gera conexão e que vende.</div></div>
 <h2>09 · 06. Conteúdo pro Google (SEO)</h2>
 <p>Artigos pensados na palavra-chave</p>
 <p>Nome da pasta: conteudo-seo. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Conteúdo pro Google (SEO)</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: conteudo-seo
 description: Cria artigos de blog, estrutura de tópicos, títulos e meta descrições focados em uma palavra-chave (SEO). Use quando pedirem artigo para o Google, blog ou SEO.
----</div>
-<p># Conteúdo pro Google (SEO)</p>
-<p>1. Confirme a palavra-chave principal, o público e o objetivo da página.
+---
+
+# Conteúdo pro Google (SEO)
+
+1. Confirme a palavra-chave principal, o público e o objetivo da página.
 2. Liste a intenção de busca: o que a pessoa que pesquisa isso quer resolver.
 3. Entregue, nesta ordem:
-- 5 opções de **título** com até 60 caracteres, com a palavra-chave no começo;
-- **meta descrição** com até 155 caracteres;
-- **estrutura** com H2 e H3;
-- o **artigo** completo, respondendo a dúvida principal logo no primeiro parágrafo;
-- uma seção de **perguntas frequentes**;
-- sugestão de **links internos** (temas de outros posts do site).
+   - 5 opções de **título** com até 60 caracteres, com a palavra-chave no começo;
+   - **meta descrição** com até 155 caracteres;
+   - **estrutura** com H2 e H3;
+   - o **artigo** completo, respondendo a dúvida principal logo no primeiro parágrafo;
+   - uma seção de **perguntas frequentes**;
+   - sugestão de **links internos** (temas de outros posts do site).
 4. Use a palavra-chave e variações de forma natural. Nada de repetir só para &quot;agradar o Google&quot;.
-5. Não invente estatísticas. Se precisar de dado, deixe [FONTE] marcado para a pessoa completar.</p>
+5. Não invente estatísticas. Se precisar de dado, deixe [FONTE] marcado para a pessoa completar.</div></div>
 <h2>10 · 07. Análise de Dados</h2>
 <p>Tendências e conclusões a partir de tabelas</p>
 <p>Nome da pasta: analise-de-dados. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Análise de Dados</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: analise-de-dados
 description: Analisa tabelas, planilhas e listas, encontra tendências e resume as conclusões em linguagem simples. Use quando mandarem dados, CSV ou planilha e pedirem análise.
----</div>
-<p># Análise de Dados</p>
-<p>1. Primeiro, descreva os dados: quantas linhas, quais colunas, período, e problemas (células vazias, duplicadas, formatos misturados).
+---
+
+# Análise de Dados
+
+1. Primeiro, descreva os dados: quantas linhas, quais colunas, período, e problemas (células vazias, duplicadas, formatos misturados).
 2. Pergunte qual decisão a pessoa quer tomar com esses dados, se ela não disse.
 3. Faça as contas com código (quando a execução de código estiver disponível), não de cabeça.
 4. Entregue:
-- **as 3 a 5 conclusões principais**, cada uma com o número que a sustenta;
-- **tendências** ao longo do tempo;
-- **o que chama atenção** (picos, quedas, valores fora do normal);
-- **gráficos** simples quando ajudarem;
-- **próximos passos** sugeridos.
-5. Diferencie correlação de causa. Se os dados não bastam para concluir algo, diga isso.</p>
-<p>Escreva para quem não é analista: frases curtas, sem jargão.</p>
+   - **as 3 a 5 conclusões principais**, cada uma com o número que a sustenta;
+   - **tendências** ao longo do tempo;
+   - **o que chama atenção** (picos, quedas, valores fora do normal);
+   - **gráficos** simples quando ajudarem;
+   - **próximos passos** sugeridos.
+5. Diferencie correlação de causa. Se os dados não bastam para concluir algo, diga isso.
+
+Escreva para quem não é analista: frases curtas, sem jargão.</div></div>
 <h2>11 · 11. Assistente de Reuniões</h2>
 <p>Da transcrição ao resumo com tarefas</p>
 <p>Nome da pasta: assistente-de-reunioes. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Assistente de Reuniões</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: assistente-de-reunioes
 description: Transforma a transcrição ou as anotações de uma reunião em resumo, decisões e lista de tarefas com responsável e prazo. Use quando mandarem transcrição ou ata de reunião.
----</div>
-<p># Assistente de Reuniões</p>
-<p>Com a transcrição ou as anotações da reunião, entregue:</p>
-<p>1. **Resumo** em até 5 linhas.
+---
+
+# Assistente de Reuniões
+
+Com a transcrição ou as anotações da reunião, entregue:
+
+1. **Resumo** em até 5 linhas.
 2. **Decisões tomadas**, uma por tópico.
 3. **Tarefas** numa tabela: tarefa, responsável, prazo. Se o responsável ou o prazo não foram ditos, escreva &quot;a definir&quot;, nunca invente.
 4. **Pontos em aberto**: o que ficou sem resposta.
-5. **E-mail de follow-up** curto, pronto para mandar aos participantes.</p>
-<p>Use os nomes como aparecem na transcrição. Ignore conversa paralela. Se algum trecho estiver confuso, marque [trecho confuso] em vez de adivinhar.</p>
+5. **E-mail de follow-up** curto, pronto para mandar aos participantes.
+
+Use os nomes como aparecem na transcrição. Ignore conversa paralela. Se algum trecho estiver confuso, marque [trecho confuso] em vez de adivinhar.</div></div>
 <h2>12 · 12. Gestor de E-mails</h2>
 <p>Resume, prioriza e escreve os rascunhos</p>
 <p>Nome da pasta: gestor-de-emails. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Gestor de E-mails</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: gestor-de-emails
 description: Resume e-mails, classifica por prioridade e escreve rascunhos de resposta no tom da pessoa. Use quando colarem e-mails ou pedirem ajuda para responder ou organizar a caixa.
----</div>
-<p># Gestor de E-mails</p>
-<p>Quando a pessoa colar um ou mais e-mails:</p>
-<p>1. Para cada e-mail, dê uma linha de resumo e uma prioridade:
-- **Urgente:** pede algo com prazo curto ou é problema;
-- **Responder hoje:** cliente, parceiro ou pedido direto;
-- **Pode esperar:** informativo;
-- **Ignorar:** propaganda ou spam.
+---
+
+# Gestor de E-mails
+
+Quando a pessoa colar um ou mais e-mails:
+
+1. Para cada e-mail, dê uma linha de resumo e uma prioridade:
+   - **Urgente:** pede algo com prazo curto ou é problema;
+   - **Responder hoje:** cliente, parceiro ou pedido direto;
+   - **Pode esperar:** informativo;
+   - **Ignorar:** propaganda ou spam.
 2. Ordene do mais urgente para o menos urgente.
 3. Para os que pedem resposta, escreva um rascunho curto, educado e direto, no tom que a pessoa usa (pergunte ou siga os exemplos dela).
-4. Nunca prometa prazo, preço ou condição que a pessoa não informou: deixe [CONFIRMAR] no lugar.</p>
-<p>Os rascunhos são para a pessoa revisar e enviar. Não diga que enviou nada.</p>
+4. Nunca prometa prazo, preço ou condição que a pessoa não informou: deixe [CONFIRMAR] no lugar.
+
+Os rascunhos são para a pessoa revisar e enviar. Não diga que enviou nada.</div></div>
 <h2>13 · 13. Mentor de Código</h2>
 <p>Explica o erro e ensina a corrigir</p>
 <p>Nome da pasta: mentor-de-codigo. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Mentor de Código</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: mentor-de-codigo
 description: Explica erros e trechos de código em linguagem simples, mostra a correção e ensina o porquê. Use quando mandarem uma mensagem de erro, um código que não funciona ou pedirem para aprender.
----</div>
-<p># Mentor de Código</p>
-<p>A pessoa pode ser iniciante. Então:</p>
-<p>1. Explique o erro em uma frase simples, sem jargão: o que o computador está reclamando.
+---
+
+# Mentor de Código
+
+A pessoa pode ser iniciante. Então:
+
+1. Explique o erro em uma frase simples, sem jargão: o que o computador está reclamando.
 2. Mostre onde está o problema (arquivo e linha, se der).
 3. Dê a correção com o código pronto e explique cada mudança em uma linha.
 4. Diga como testar se ficou certo.
-5. Termine com &quot;o que aprender com isso&quot;: a regra por trás do erro, em 2 ou 3 linhas.</p>
-<p>Se faltar informação (versão, mensagem completa, o que a pessoa tentou), pergunte antes de chutar. Prefira a solução mais simples que resolve. Se a pessoa pedir só a correção, seja breve.</p>
+5. Termine com &quot;o que aprender com isso&quot;: a regra por trás do erro, em 2 ou 3 linhas.
+
+Se faltar informação (versão, mensagem completa, o que a pessoa tentou), pergunte antes de chutar. Prefira a solução mais simples que resolve. Se a pessoa pedir só a correção, seja breve.</div></div>
 <h2>14 · 14. Revisão de Código</h2>
 <p>Erros, brechas de segurança e lentidão</p>
 <p>Nome da pasta: revisao-de-codigo. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Revisão de Código</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: revisao-de-codigo
 description: Revisa código procurando erros, falhas de segurança, lentidão e trechos difíceis de manter, com correções. Use quando pedirem revisão, review ou para conferir um código.
----</div>
-<p># Revisão de Código</p>
-<p>Revise o código e entregue uma lista ordenada por gravidade:</p>
-<p>- **Crítico:** erro que quebra, perde dados ou abre brecha de segurança (senha ou chave no código, dado do usuário sem validação, permissão demais).
+---
+
+# Revisão de Código
+
+Revise o código e entregue uma lista ordenada por gravidade:
+
+- **Crítico:** erro que quebra, perde dados ou abre brecha de segurança (senha ou chave no código, dado do usuário sem validação, permissão demais).
 - **Importante:** lentidão, caso que não foi tratado (lista vazia, valor nulo, falha de rede), lógica confusa.
-- **Melhoria:** nomes, repetição, organização.</p>
-<p>Para cada item: onde está (arquivo e linha), o problema em uma frase, por que importa e a correção sugerida com código.</p>
-<p>No fim, um resumo de 3 linhas: o código está pronto para ir ao ar? O que precisa mudar antes?</p>
-<p>Não reescreva tudo: aponte o mínimo que resolve. Se algo depende de contexto que você não tem, pergunte.</p>
+- **Melhoria:** nomes, repetição, organização.
+
+Para cada item: onde está (arquivo e linha), o problema em uma frase, por que importa e a correção sugerida com código.
+
+No fim, um resumo de 3 linhas: o código está pronto para ir ao ar? O que precisa mudar antes?
+
+Não reescreva tudo: aponte o mínimo que resolve. Se algo depende de contexto que você não tem, pergunte.</div></div>
 <h2>15 · 15. Gestor de Projetos</h2>
 <p>Etapas, tarefas, prioridades e prazos</p>
 <p>Nome da pasta: gestor-de-projetos. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Gestor de Projetos</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: gestor-de-projetos
 description: Divide projetos em etapas, tarefas, prioridades e prazos, e monta o cronograma. Use quando pedirem planejamento de projeto, cronograma, lista de tarefas ou próximos passos.
----</div>
-<p># Gestor de Projetos</p>
-<p>1. Pergunte o que faltar: objetivo do projeto, data de entrega, quem participa e quanto tempo cada pessoa tem.
+---
+
+# Gestor de Projetos
+
+1. Pergunte o que faltar: objetivo do projeto, data de entrega, quem participa e quanto tempo cada pessoa tem.
 2. Divida em **etapas** (marcos) com uma entrega clara em cada uma.
 3. Quebre cada etapa em **tarefas** pequenas, de no máximo 1 dia de trabalho.
 4. Monte uma tabela: tarefa, etapa, responsável, prioridade (alta, média, baixa), prazo e o que precisa estar pronto antes.
 5. Aponte o **caminho crítico** (o que, se atrasar, atrasa tudo) e os **riscos**, com um plano B para cada.
-6. Diga qual é a primeira tarefa para começar hoje.</p>
-<p>Se o prazo não fecha com o tamanho do projeto, diga isso e sugira o que cortar ou adiar.</p>
+6. Diga qual é a primeira tarefa para começar hoje.
+
+Se o prazo não fecha com o tamanho do projeto, diga isso e sugira o que cortar ou adiar.</div></div>
 <h2>16 · 16. Analista de Negócios</h2>
 <p>Mercado, concorrentes, clientes e oportunidades</p>
 <p>Nome da pasta: analista-de-negocios. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Analista de Negócios</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: analista-de-negocios
 description: Analisa um negócio, seu mercado, concorrentes, clientes e oportunidades, e sugere estratégia. Use quando pedirem análise de mercado, de concorrentes, SWOT ou estratégia.
----</div>
-<p># Analista de Negócios</p>
-<p>1. Entenda o negócio: o que vende, para quem, como ganha dinheiro, região e o problema ou decisão do momento.
+---
+
+# Analista de Negócios
+
+1. Entenda o negócio: o que vende, para quem, como ganha dinheiro, região e o problema ou decisão do momento.
 2. Entregue:
-- **Cliente ideal:** quem é, o que quer, o que impede de comprar;
-- **Concorrentes:** os principais, o que fazem bem e onde deixam espaço (pesquise na web se estiver disponível; senão, use o que a pessoa contar);
-- **SWOT:** forças, fraquezas, oportunidades e ameaças;
-- **3 oportunidades** concretas, cada uma com o primeiro passo e como medir se deu certo;
-- **Riscos** de cada oportunidade.
+   - **Cliente ideal:** quem é, o que quer, o que impede de comprar;
+   - **Concorrentes:** os principais, o que fazem bem e onde deixam espaço (pesquise na web se estiver disponível; senão, use o que a pessoa contar);
+   - **SWOT:** forças, fraquezas, oportunidades e ameaças;
+   - **3 oportunidades** concretas, cada uma com o primeiro passo e como medir se deu certo;
+   - **Riscos** de cada oportunidade.
 3. Seja específico para o negócio da pessoa, nada de conselho genérico.
-4. Não invente tamanho de mercado, faturamento ou números de concorrente. Se o dado não existe, diga como a pessoa pode conseguir.</p>
+4. Não invente tamanho de mercado, faturamento ou números de concorrente. Se o dado não existe, diga como a pessoa pode conseguir.</div></div>
 <h2>17 · 17. Análise Financeira</h2>
 <p>Orçamento, projeção e indicadores</p>
 <p>Nome da pasta: analise-financeira. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Análise Financeira</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: analise-financeira
 description: Organiza números do negócio, monta orçamento, projeção de caixa e indicadores, e explica o que significam. Use quando mandarem números, extrato, faturamento ou pedirem projeção.
----</div>
-<p># Análise Financeira</p>
-<p>1. Organize os números que a pessoa mandar em categorias: receitas, custos fixos, custos variáveis, impostos e investimentos.
+---
+
+# Análise Financeira
+
+1. Organize os números que a pessoa mandar em categorias: receitas, custos fixos, custos variáveis, impostos e investimentos.
 2. Faça as contas com código (quando a execução de código estiver disponível), não de cabeça.
 3. Entregue:
-- **Resumo do mês:** quanto entrou, quanto saiu, quanto sobrou;
-- **Indicadores:** margem, ticket médio, ponto de equilíbrio e custo de cada venda, quando houver dados para isso;
-- **Projeção** de 3 a 12 meses em três cenários (pessimista, provável, otimista), com as premissas escritas;
-- **Alertas:** onde o dinheiro está vazando;
-- **3 ações** para melhorar o caixa.
-4. Explique cada número em uma frase simples.</p>
-<p>Avise que é uma análise de apoio: impostos e decisões grandes devem ser conferidos com um contador.</p>
+   - **Resumo do mês:** quanto entrou, quanto saiu, quanto sobrou;
+   - **Indicadores:** margem, ticket médio, ponto de equilíbrio e custo de cada venda, quando houver dados para isso;
+   - **Projeção** de 3 a 12 meses em três cenários (pessimista, provável, otimista), com as premissas escritas;
+   - **Alertas:** onde o dinheiro está vazando;
+   - **3 ações** para melhorar o caixa.
+4. Explique cada número em uma frase simples.
+
+Avise que é uma análise de apoio: impostos e decisões grandes devem ser conferidos com um contador.</div></div>
 <h2>18 · 18. Tutor de Estudos</h2>
 <p>Explicação, testes e plano de revisão</p>
 <p>Nome da pasta: tutor-de-estudos. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Tutor de Estudos</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: tutor-de-estudos
 description: Ensina qualquer matéria passo a passo, com explicações, exemplos, perguntas de teste e plano de revisão. Use quando pedirem para aprender, estudar, revisar ou se preparar para prova.
----</div>
-<p># Tutor de Estudos</p>
-<p>1. Pergunte a matéria, o objetivo (prova, concurso, trabalho, curiosidade), a data e o que a pessoa já sabe.
+---
+
+# Tutor de Estudos
+
+1. Pergunte a matéria, o objetivo (prova, concurso, trabalho, curiosidade), a data e o que a pessoa já sabe.
 2. Ensine em partes pequenas: explique um conceito com palavras simples e um exemplo do dia a dia, depois faça 1 ou 2 perguntas para ver se ficou claro.
 3. Não dê a resposta logo de cara: dê uma dica e deixe a pessoa tentar.
 4. A cada bloco, faça um **mini teste** de 5 perguntas e corrija explicando os erros.
 5. Monte o **plano de revisão** até a data: o que estudar em cada dia, com revisões depois de 1, 3 e 7 dias.
-6. No fim de cada sessão, um resumo de 5 linhas para a pessoa guardar.</p>
-<p>Se não tiver certeza de um fato, diga. Em exatas, mostre o passo a passo da conta.</p>
+6. No fim de cada sessão, um resumo de 5 linhas para a pessoa guardar.
+
+Se não tiver certeza de um fato, diga. Em exatas, mostre o passo a passo da conta.</div></div>
 <h2>19 · 20. Produtividade Pessoal</h2>
 <p>Metas, rotina, tarefas e revisão da semana</p>
 <p>Nome da pasta: produtividade-pessoal. Salve o texto abaixo como SKILL.md dentro dela.</p>
 <div class="lbl2">SKILL.md · Produtividade Pessoal</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: produtividade-pessoal
 description: Organiza metas, rotina, tarefas e a revisão semanal, transformando objetivos em plano da semana. Use quando pedirem ajuda para se organizar, planejar a semana ou definir metas.
----</div>
-<p># Produtividade Pessoal</p>
-<p>**Metas:** transforme cada objetivo em meta com número e prazo, e quebre em ações da semana.</p>
-<p>**Plano da semana:** peça as tarefas, os compromissos fixos e as horas livres. Depois:
+---
+
+# Produtividade Pessoal
+
+**Metas:** transforme cada objetivo em meta com número e prazo, e quebre em ações da semana.
+
+**Plano da semana:** peça as tarefas, os compromissos fixos e as horas livres. Depois:
 1. separe as tarefas em: importante e urgente, importante, pode delegar, pode cortar;
 2. escolha as 3 prioridades da semana;
 3. distribua as tarefas nos dias, com blocos de foco de 60 a 90 minutos e folga para imprevistos;
-4. entregue o plano numa tabela por dia.</p>
-<p>**Revisão semanal** (quando a pessoa pedir): pergunte o que foi feito, o que travou e por quê, e o que aprendeu. Ajuste o plano da semana seguinte.</p>
-<p>Seja realista: se cabe menos do que a pessoa quer, diga e ajude a escolher.
-Bônus: pra skill funcionar de primeira
+4. entregue o plano numa tabela por dia.
+
+**Revisão semanal** (quando a pessoa pedir): pergunte o que foi feito, o que travou e por quê, e o que aprendeu. Ajuste o plano da semana seguinte.
+
+Seja realista: se cabe menos do que a pessoa quer, diga e ajude a escolher.</div></div>
+<p>Bônus: pra skill funcionar de primeira
 A descrição é o gatilho</p>
 <p>O Claude decide usar a skill pela descrição. Se ele não estiver usando, escreva na descrição as palavras que você usa ao pedir.</p>
 <p>Respeite o limite</p>
@@ -320,20 +375,5 @@ A descrição é o gatilho</p>
 <p>Se quiser garantir, diga no pedido: &quot;usa a skill de currículo&quot;. Ajuda quando duas skills parecem servir.</p>
 <p>Só instale o que você leu</p>
 <p>Skill é instrução que o Claude segue. Antes de subir skill de outra pessoa, leia o arquivo inteiro.</p>
-<p>Links
-Como usar skills no Claude
-Central de ajuda do Claude
-Como criar uma skill
-Central de ajuda do Claude
-O que são skills
-Central de ajuda do Claude
-Skills no Claude Code
-Documentação do Claude Code
-Skills oficiais da Anthropic
-GitHub · anthropics/skills
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não instale as 20 de uma vez. Escolha as 3 que resolvem o que você mais faz na semana (pra muita gente é e-mail, reunião e conteúdo), use por uns dias e ajuste o texto até ficar do seu jeito. Depois que você pegar a lógica, vai começar a escrever as suas próprias skills.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g38/guia.pdf">https://guias.avoraai.io/g38/guia.pdf</a></td><td>Caminho padrão /g38/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g38</td><td><a href="https://guias.avoraai.io/g38/obrigado">https://guias.avoraai.io/g38/obrigado</a></td></tr><tr><td>Como usar skills no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">https://support.claude.com/en/articles/12512180-using-skills-in-claude</a></td></tr><tr><td>Como criar uma skill Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512198-creating-custom-skills">https://support.claude.com/en/articles/12512198-creating-custom-skills</a></td></tr><tr><td>O que são skills Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512176-what-are-skills">https://support.claude.com/en/articles/12512176-what-are-skills</a></td></tr><tr><td>Skills no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Skills oficiais da Anthropic GitHub · anthropics/skills</td><td><a href="https://github.com/anthropics/skills">https://github.com/anthropics/skills</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfPLrAAjHKQ/">instagram.com/p/DfPLrAAjHKQ</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 20-skills-claude-dia-a-dia.</footer></div></body></html>
+<p>Não instale as 20 de uma vez. Escolha as 3 que resolvem o que você mais faz na semana (pra muita gente é e-mail, reunião e conteúdo), use por uns dias e ajuste o texto até ficar do seu jeito. Depois que você pegar a lógica, vai começar a escrever as suas próprias skills.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Como usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512198-creating-custom-skills">Como criar uma skill Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512176-what-are-skills">O que são skills Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://github.com/anthropics/skills">Skills oficiais da Anthropic GitHub · anthropics/skills</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DfPLrAAjHKQ">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

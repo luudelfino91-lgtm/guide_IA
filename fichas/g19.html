@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g19 · De vídeos a skills com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>De vídeos a skills com o Claude</h1><p class="lead">Guia g19 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>De vídeos a skills com o Claude</p>
-<p>O Claude entende imagem e texto. Quem dá olhos pra ele num vídeo é o /watch, um projeto grátis e de código aberto (bradautomates/claude-video, mais de 19 mil estrelas no GitHub): ele baixa o vídeo, tira imagens dos momentos importantes, com o horário de cada uma, pega tudo o que é falado e entrega pro Claude. Aí o Claude responde sobre o vídeo como se tivesse assistido.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g19 · De vídeos a skills com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>De vídeos a skills com o Claude</h1><p class="meta-line"><span class="id">g19</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/g19/obrigado">ver original</a></p><div class="raw"><p>O Claude entende imagem e texto. Quem dá olhos pra ele num vídeo é o /watch, um projeto grátis e de código aberto (bradautomates/claude-video, mais de 19 mil estrelas no GitHub): ele baixa o vídeo, tira imagens dos momentos importantes, com o horário de cada uma, pega tudo o que é falado e entrega pro Claude. Aí o Claude responde sobre o vídeo como se tivesse assistido.</p>
 <p>A parte boa vem depois: o que o Claude aprendeu num tutorial pode virar uma skill, que é um arquivo de instruções que fica salvo no seu computador. Da próxima vez que você pedir aquela tarefa, o Claude usa a skill sozinho, sem você explicar de novo.</p>
 <p>Onde funciona: no Claude Code, seja na aba Code do app do Claude, no VS Code ou no terminal. Não funciona no chat comum do Claude nem no Cowork. O Claude Code pede um plano pago (Pro, Max, Team ou Enterprise) ou uma conta do Console. Tudo aqui foi conferido no GitHub do projeto e na documentação do Claude Code em 1º de novembro de 2026.</p>
 <p>O passo a passo</p>
@@ -8,8 +6,8 @@
 <p>Dentro do Claude Code, um comando de cada vez</p>
 <p>Abra o terminal, digite claude pra abrir o Claude Code e mande estes dois comandos, um de cada vez:</p>
 <div class="lbl2">Comandos no Claude Code</div>
-<div class="code">/plugin marketplace add bradautomates/claude-video
-/plugin install watch@claude-video</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add bradautomates/claude-video
+/plugin install watch@claude-video</div></div>
 <p>O primeiro adiciona a loja de plugins do autor. O segundo abre o painel do plugin pra você escolher onde instalar (pra você, em todos os projetos, ou só neste) e confirmar.</p>
 <p>Sem terminal, pelo app do Claude: clique em Customize na barra do lado, entre em Plugins › Add › Add marketplace › Add from a repository, cole no campo URL o endereço do projeto no GitHub (é o primeiro link no fim deste guia) e clique em Sync. Depois ache o Watch na lista e instale (só adicionar a loja não instala). Use numa sessão da aba Code.</p>
 <p>No VS Code: no painel do Claude Code, digite /plugins, vá em Marketplaces, adicione bradautomates/claude-video, volte em Plugins, ache o watch e escolha Install for you.</p>
@@ -18,7 +16,7 @@
 <p>Só na primeira vez</p>
 <p>Na primeira vez que você usar, o /watch confere os programas que ele precisa (Python, FFmpeg e yt-dlp). No Mac, ele instala o que faltar pelo Homebrew. Se algo der errado, peça ajuda ao próprio Claude:</p>
 <div class="lbl2">Prompt</div>
-<div class="code">Use o setup.py que vem com a skill watch pra conferir as dependências nesta sessão. Me diga quais programas estão faltando e me ajude a instalar aqui.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o setup.py que vem com a skill watch pra conferir as dependências nesta sessão. Me diga quais programas estão faltando e me ajude a instalar aqui.</div></div>
 <p>Depois ele pergunta como você quer ver os vídeos. Escolha local: as imagens e a fala são tiradas no seu computador e é o Claude quem assiste. Não precisa de chave nenhuma.</p>
 <p>A outra opção, gemini, manda o vídeo pro modelo de vídeo do Google (pede uma chave grátis do Google AI Studio) e o Claude só repassa a resposta. Use só se quiser; dá pra trocar depois.</p>
 <p>No modo local, ele ainda pergunta o nível de detalhe (fique com balanced, o recomendado) e como transcrever vídeo sem legenda (comece com none: ele usa a legenda que o vídeo já tem).</p>
@@ -26,35 +24,36 @@
 <p>O link e a pergunta no mesmo comando</p>
 <p>Digite /watch, escolha /watch:watch na lista, cole o link e escreva o que você quer saber. Também vale um arquivo de vídeo de uma pasta que o Claude Code esteja enxergando.</p>
 <div class="lbl2">Exemplo</div>
-<div class="code">/watch:watch https://youtu.be/seu-video
-quais passos ele segue?</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/watch:watch https://youtu.be/seu-video
+quais passos ele segue?</div></div>
 <p>Funciona melhor com vídeo de até 10 minutos. Num vídeo longo, olhe só um trecho: acrescente --start 2:15 --end 2:45 depois do link.</p>
 <p>O link precisa abrir sem login, como um vídeo público do YouTube.</p>
 <h2>04 · 4. Só quer o que é falado?</h2>
 <p>Mais rápido, sem imagens</p>
 <p>Em aula, podcast ou entrevista, o que importa é a fala. Acrescente --detail transcript: ele pega só a transcrição, sem imagens, e quando o vídeo tem legenda nem baixa o vídeo.</p>
 <div class="lbl2">Exemplo</div>
-<div class="code">/watch:watch https://youtu.be/seu-video --detail transcript
-resume o que é falado em tópicos
-05
-5. Transforme o vídeo em skill (versão curta)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/watch:watch https://youtu.be/seu-video --detail transcript
+resume o que é falado em tópicos</div></div>
+<h2>05 · 5. Transforme o vídeo em skill (versão curta)</h2>
 <p>O prompt do carrossel</p>
 <p>Achou um tutorial que ensina um jeito de fazer alguma coisa? Cole no Claude Code o prompt abaixo, trocando o final pelo link do vídeo:</p>
 <div class="lbl2">Prompt curto</div>
-<div class="code">Assiste este vídeo com o /watch:watch e transforma o método dele numa skill. Me mostra os passos antes de escrever e testa no fim: (cola o link)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Assiste este vídeo com o /watch:watch e transforma o método dele numa skill. Me mostra os passos antes de escrever e testa no fim: (cola o link)</div></div>
 <p>Ele tira o método do vídeo, te mostra os passos antes de escrever, cria a skill e testa.</p>
 <h2>06 · 6. Transforme o vídeo em skill (versão completa)</h2>
 <p>Mais controle sobre o resultado</p>
 <p>Esta versão diz exatamente o que tirar do vídeo, onde salvar e como testar. Troque o que está entre [colchetes]:</p>
 <div class="lbl2">Prompt completo</div>
-<div class="code">Assiste este vídeo com o /watch:watch: [LINK DO VÍDEO]</div>
-<p>Quero transformar o método ensinado nele numa skill do Claude Code.</p>
-<p>1. Tira do vídeo o passo a passo que a pessoa ensina, na ordem, com os detalhes que fazem diferença (ferramentas, valores, cuidados e erros comuns). Ignora propaganda, enrolação e pedidos de inscrição.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Assiste este vídeo com o /watch:watch: [LINK DO VÍDEO]
+
+Quero transformar o método ensinado nele numa skill do Claude Code.
+
+1. Tira do vídeo o passo a passo que a pessoa ensina, na ordem, com os detalhes que fazem diferença (ferramentas, valores, cuidados e erros comuns). Ignora propaganda, enrolação e pedidos de inscrição.
 2. Me mostra esse passo a passo em tópicos curtos e espera eu aprovar antes de escrever qualquer arquivo.
 3. Depois que eu aprovar, cria a skill em ~/.claude/skills/[nome-curto]/SKILL.md, com:
-- no topo, entre linhas ---, o name (curto, em minúsculas, com hífens) e a description: o que a skill faz e quando usar, com as palavras que eu usaria pra pedir essa tarefa;
-- embaixo, o passo a passo escrito como instruções pro Claude seguir.
-4. Testa a skill com um exemplo real: [EXEMPLO DE TAREFA]. Me mostra o resultado e ajusta o que não ficou bom.</p>
+   - no topo, entre linhas ---, o name (curto, em minúsculas, com hífens) e a description: o que a skill faz e quando usar, com as palavras que eu usaria pra pedir essa tarefa;
+   - embaixo, o passo a passo escrito como instruções pro Claude seguir.
+4. Testa a skill com um exemplo real: [EXEMPLO DE TAREFA]. Me mostra o resultado e ajusta o que não ficou bom.</div></div>
 <p>Se o vídeo não mostrar algum detalhe, peça pro Claude marcar como a conferir em vez de inventar.</p>
 <h2>07 · 7. Onde a skill fica</h2>
 <p>Pra todos os projetos ou só um</p>
@@ -66,9 +65,10 @@ resume o que é falado em tópicos
 <p>Teste: peça a tarefa com as suas palavras, sem citar a skill. O Claude lê a description de cada skill e usa a que combina com o pedido. Se ele não usar, chame direto com /nome-da-skill ou peça pra deixar a description mais clara.</p>
 <p>Melhore: achou outro vídeo bom sobre o mesmo assunto? Mande pro Claude atualizar a skill:</p>
 <div class="lbl2">Prompt pra melhorar a skill</div>
-<div class="code">Assiste este vídeo com o /watch:watch: [LINK DO VÍDEO]</div>
-<p>Compara o que ele ensina com a minha skill [NOME DA SKILL]. Me lista o que esse vídeo acrescenta ou faz melhor e o que contradiz a skill. Espera eu escolher o que entra e só então atualiza o SKILL.md.
-Bônus: pra skill sair boa
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Assiste este vídeo com o /watch:watch: [LINK DO VÍDEO]
+
+Compara o que ele ensina com a minha skill [NOME DA SKILL]. Me lista o que esse vídeo acrescenta ou faz melhor e o que contradiz a skill. Espera eu escolher o que entra e só então atualiza o SKILL.md.</div></div>
+<p>Bônus: pra skill sair boa
 Um vídeo, uma tarefa</p>
 <p>Skill boa faz uma coisa só. Se o vídeo ensina três coisas, peça três skills.</p>
 <p>Escolha vídeo curto e direto</p>
@@ -77,16 +77,5 @@ Um vídeo, uma tarefa</p>
 <p>Em aula falada, --detail transcript é mais rápido e gasta menos. Use imagens quando o que importa aparece na tela.</p>
 <p>Respeite o autor</p>
 <p>A skill é pra você usar o método. Não publique o conteúdo do vídeo como se fosse seu.</p>
-<p>Links
-/watch (claude-video)
-GitHub
-Skills no Claude Code
-Documentação do Claude Code
-Instalar plugins
-Documentação do Claude Code
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pelo tutorial que você mais revisita. Se você já assistiu três vezes o mesmo vídeo pra lembrar como faz, ele é a sua primeira skill: transforma, testa uma vez e nunca mais precisa voltar nele.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g19/guia.pdf">https://guias.avoraai.io/g19/guia.pdf</a></td><td>Caminho padrão /g19/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g19</td><td><a href="https://guias.avoraai.io/g19/obrigado">https://guias.avoraai.io/g19/obrigado</a></td></tr><tr><td>/watch (claude-video) GitHub</td><td><a href="https://github.com/bradautomates/claude-video">https://github.com/bradautomates/claude-video</a></td></tr><tr><td>Skills no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Instalar plugins Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/discover-plugins">https://code.claude.com/docs/en/discover-plugins</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfNjyE3G9Gm/">instagram.com/p/DfNjyE3G9Gm</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-ve-videos.</footer></div></body></html>
+<p>Comece pelo tutorial que você mais revisita. Se você já assistiu três vezes o mesmo vídeo pra lembrar como faz, ele é a sua primeira skill: transforma, testa uma vez e nunca mais precisa voltar nele.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/bradautomates/claude-video">/watch (claude-video) GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Instalar plugins Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DfNjyE3G9Gm">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

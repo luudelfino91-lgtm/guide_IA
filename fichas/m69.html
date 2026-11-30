@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m69 · O sistema pro Claude editar os seus Reels — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O sistema pro Claude editar os seus Reels</h1><p class="lead">Guia m69 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O sistema pro Claude editar os seus Reels</p>
-<p>A ideia é simples: você só grava e corta. O resto vira uma linha de montagem que o Claude Code toca sozinho: o Whisper anota cada palavra com o segundo exato, o Claude monta o plano cena por cena, escreve as animações no Remotion, encaixa os efeitos de som e deixa a legenda do post pronta.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m69 · O sistema pro Claude editar os seus Reels</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O sistema pro Claude editar os seus Reels</h1><p class="meta-line"><span class="id">m69</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/m69/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: você só grava e corta. O resto vira uma linha de montagem que o Claude Code toca sozinho: o Whisper anota cada palavra com o segundo exato, o Claude monta o plano cena por cena, escreve as animações no Remotion, encaixa os efeitos de som e deixa a legenda do post pronta.</p>
 <p>Tudo isso roda no seu computador. As ferramentas são grátis; o Claude Code entra no seu plano do Claude (Pro, Max ou Ultra). Você não precisa saber programar: em cada passo tem um prompt pronto pra colar no Claude Code, e ele instala e roda o que precisar.</p>
 <p>A preparação e os 6 passos</p>
 <h2>01 · Prepare a pasta</h2>
@@ -9,16 +7,15 @@
 <p>O ffmpeg corta e converte vídeo e áudio. O whisper.cpp é a versão do Whisper, o modelo de transcrição grátis, que roda no seu computador (licença MIT, 55 mil estrelas no GitHub). O Remotion transforma código em vídeo; ele tem um plugin oficial pro Claude Code com as boas práticas.</p>
 <p>No app do Claude: abra Code, vá em Customize → Plugins → Discover, busque remotion e clique em Add. Pelo terminal, são os dois comandos abaixo. Depois, reinicie o Claude Code.</p>
 <div class="lbl2">Plugin do Remotion pelo terminal</div>
-<div class="code">claude plugin marketplace add remotion-dev/claude-code-plugin
-claude plugin install remotion@remotion</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add remotion-dev/claude-code-plugin
+claude plugin install remotion@remotion</div></div>
 <p>O resto o Claude instala pra você. Cole este prompt no Claude Code:</p>
 <h2>02 · Instale o resto com um prompt</h2>
 <p>Cole no Claude Code, dentro da pasta dos Reels</p>
 <p>No Mac, ele usa o Homebrew (as fórmulas se chamam ffmpeg e whisper.cpp). No Windows, ele te guia pelo instalador de cada um.</p>
 <div class="lbl2">Prompt</div>
-<div class="code">Quero montar nesta pasta um sistema pra editar meus Reels com você. Instale o ffmpeg e o whisper.cpp, baixe um modelo do Whisper bom pra português e crie um projeto do Remotion em 1080x1920 a 30 fps. Me explique em uma frase o que cada coisa faz e me avise quando estiver tudo pronto.
-03
-Passo 1: grave e corte (a única parte à mão)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero montar nesta pasta um sistema pra editar meus Reels com você. Instale o ffmpeg e o whisper.cpp, baixe um modelo do Whisper bom pra português e crie um projeto do Remotion em 1080x1920 a 30 fps. Me explique em uma frase o que cada coisa faz e me avise quando estiver tudo pronto.</div></div>
+<h2>03 · Passo 1: grave e corte (a única parte à mão)</h2>
 <p>Vídeo vertical, fala limpa, sem pausas longas</p>
 <p>Grave em pé de vídeo (9:16), com a luz na frente e o microfone perto. Corte os erros e as pausas grandes no app que você já usa e salve o arquivo na pasta brutos.</p>
 <p>Quer que o Claude corte também? Dá: com as palavras e os tempos do passo 2, ele acha os silêncios e as frases repetidas e corta com o ffmpeg. Só confira cada corte ouvindo, porque o fim de uma palavra pode ficar picotado.</p>
@@ -26,36 +23,32 @@ Passo 1: grave e corte (a única parte à mão)</div>
 <p>Cada palavra com o segundo exato em que você fala</p>
 <p>O whisper.cpp só lê áudio WAV de 16 kHz, então o Claude converte o áudio com o ffmpeg antes (o comando está no README do whisper.cpp). Depois ele gera um arquivo com cada palavra e o tempo dela. Esses tempos são a base de tudo: legenda, troca de cena e efeitos se prendem a eles.</p>
 <div class="lbl2">Prompt</div>
-<div class="code">Transcreva o vídeo brutos/video1.mp4 com o whisper.cpp, em português, com o tempo de cada palavra. Converta o áudio pra WAV 16 kHz mono antes. Salve as palavras com início e fim em edit/palavras.json e me mostre as 10 primeiras. Corrija nomes de ferramentas que ele escrever errado.
-05
-Passo 3: o Claude monta o plano, cena por cena</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Transcreva o vídeo brutos/video1.mp4 com o whisper.cpp, em português, com o tempo de cada palavra. Converta o áudio pra WAV 16 kHz mono antes. Salve as palavras com início e fim em edit/palavras.json e me mostre as 10 primeiras. Corrija nomes de ferramentas que ele escrever errado.</div></div>
+<h2>05 · Passo 3: o Claude monta o plano, cena por cena</h2>
 <p>O que entra na tela, de que segundo até qual</p>
 <p>Com a fala e os tempos, o Claude divide o vídeo em cenas e decide o layout de cada uma: tela dividida (gráfico em cima, você embaixo), tela cheia com a prova (site, print, número) ou só o seu rosto. Você lê o plano e aprova antes de ele animar qualquer coisa.</p>
 <div class="lbl2">Prompt</div>
-<div class="code">Leia edit/palavras.json e monte o plano do Reel em edit/plano.json: uma cena a cada 2 a 4 segundos, com início, fim, layout (tela dividida, tela cheia ou rosto) e o que aparece na tela. Toda troca de cena cai entre duas palavras. Me mostre o plano em uma tabela e espere eu aprovar.
-06
-Passo 4: o Remotion anima (o Claude escreve o código)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia edit/palavras.json e monte o plano do Reel em edit/plano.json: uma cena a cada 2 a 4 segundos, com início, fim, layout (tela dividida, tela cheia ou rosto) e o que aparece na tela. Toda troca de cena cai entre duas palavras. Me mostre o plano em uma tabela e espere eu aprovar.</div></div>
+<h2>06 · Passo 4: o Remotion anima (o Claude escreve o código)</h2>
 <p>Cada cena vira um componente; o Remotion gera o vídeo</p>
 <p>Com o plano aprovado, o Claude escreve cada cena em React e o Remotion transforma em vídeo. Como é código, mudar é pedir: &quot;deixa o título maior&quot;, &quot;troca a cor&quot;, &quot;entra mais rápido&quot;. O Remotion Studio abre uma prévia no navegador pra você ver antes de gerar.</p>
 <p>Licença: o Remotion é grátis pra pessoa física, empresa com até 3 pessoas e organização sem fins lucrativos, mesmo pra uso comercial. Empresa maior precisa da licença paga.</p>
 <div class="lbl2">Prompt</div>
-<div class="code">/remotion:remotion-create Monte o Reel do edit/plano.json no projeto do Remotion: o meu vídeo embaixo nas cenas de tela dividida, as animações em cima, legenda grande com 2 a 3 palavras por vez presa aos tempos do edit/palavras.json. Fundo claro, uma cor de destaque e fonte sem serifa. Abra a prévia no Remotion Studio.
-07
-Passo 5: som de verdade</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/remotion:remotion-create Monte o Reel do edit/plano.json no projeto do Remotion: o meu vídeo embaixo nas cenas de tela dividida, as animações em cima, legenda grande com 2 a 3 palavras por vez presa aos tempos do edit/palavras.json. Fundo claro, uma cor de destaque e fonte sem serifa. Abra a prévia no Remotion Studio.</div></div>
+<h2>07 · Passo 5: som de verdade</h2>
 <p>Um efeito gravado em cada batida da animação</p>
 <p>Nada de bipe gerado por código: baixe uns 6 a 8 efeitos gravados (whoosh, pop, clique, tecla, contador) de uma biblioteca com licença livre, como o Freesound ou o Pixabay, e confira a licença de cada som antes de usar. Salve na pasta sfx.</p>
 <p>O Claude põe cada efeito no quadro exato em que a animação bate (um título que entra, um item que aparece) e deixa o volume baixo, por baixo da voz.</p>
 <div class="lbl2">Prompt</div>
-<div class="code">Use os sons da pasta sfx e ponha um efeito em cada movimento das animações: whoosh na troca de cena, pop quando um elemento aparece, clique quando algo é destacado. Volume baixo, sem cobrir a voz. Me mostre a lista com o segundo e o som de cada um antes de gerar o vídeo.
-08
-Passo 6: pronto pra postar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use os sons da pasta sfx e ponha um efeito em cada movimento das animações: whoosh na troca de cena, pop quando um elemento aparece, clique quando algo é destacado. Volume baixo, sem cobrir a voz. Me mostre a lista com o segundo e o som de cada um antes de gerar o vídeo.</div></div>
+<h2>08 · Passo 6: pronto pra postar</h2>
 <p>Vídeo final, legenda e resposta automática</p>
 <p>O Claude gera o vídeo final em 1080x1920, confere as trocas de cena (quadro preto, estalo no áudio, legenda escondida) e escreve a legenda do post a partir do que você falou.</p>
 <p>Pra publicar no horário, o caminho mais simples é agendar no Meta Business Suite, de graça. Dá também pra o Claude postar pela API oficial do Instagram (conta profissional), mas isso pede configurar um app na Meta. A resposta automática do comentário fica numa ferramenta de automação de Instagram, como o ManyChat.</p>
 <div class="lbl2">Prompt</div>
-<div class="code">Gere o vídeo final em 1080x1920 e confira cada troca de cena: quadro preto, estalo no áudio e legenda escondida. Depois escreva a legenda do post em 3 partes: a chamada pra comentar a palavra-chave, um resumo de 2 frases do que eu falei (sem inventar nada) e um segundo convite pra comentar.
-Bônus: pra sair melhor a cada Reel
-Escreva o seu padrão</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Gere o vídeo final em 1080x1920 e confira cada troca de cena: quadro preto, estalo no áudio e legenda escondida. Depois escreva a legenda do post em 3 partes: a chamada pra comentar a palavra-chave, um resumo de 2 frases do que eu falei (sem inventar nada) e um segundo convite pra comentar.</div></div>
+<p>Bônus: pra sair melhor a cada Reel
+Escreva o seu padrão</p>
 <p>Peça pro Claude salvar num arquivo (por exemplo, padrao.md) as cores, fontes, tamanho da legenda e os tipos de cena que você aprovou. No próximo Reel, ele começa daí.</p>
 <p>Aprove o plano antes</p>
 <p>Mudar o plano custa uma frase; mudar o vídeo pronto custa gerar tudo de novo. Sempre peça a tabela do plano primeiro.</p>
@@ -63,20 +56,5 @@ Escreva o seu padrão</div>
 <p>Print do site, número do GitHub, página oficial: peça pro Claude abrir e capturar a fonte em vez de inventar um gráfico.</p>
 <p>Confira os cortes ouvindo</p>
 <p>Transcrição erra o fim das palavras. Antes de postar, ouça cada corte: é ali que aparece a palavra picotada.</p>
-<p>Links
-whisper.cpp
-GitHub · ggml-org/whisper.cpp
-Remotion
-GitHub · remotion-dev/remotion
-Plugin do Remotion pro Claude Code
-Documentação do Remotion
-Licença do Remotion
-Quem usa de graça
-ffmpeg
-Site oficial
-Claude Code nos planos Pro, Max e Ultra
-Central de ajuda do Claude
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pequeno: um Reel de 30 segundos com 3 tipos de cena. Quando sair bom, peça pro Claude escrever o padrão num arquivo e use esse arquivo em todo Reel novo. O que deixa o sistema rápido não é a ferramenta, é o padrão que ele já conhece. E nunca pule a conferência: olhe cada troca de cena e ouça cada corte antes de postar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m69/guia.pdf">https://guias.avoraai.io/m69/guia.pdf</a></td><td>Caminho padrão /m69/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m69</td><td><a href="https://guias.avoraai.io/m69/obrigado">https://guias.avoraai.io/m69/obrigado</a></td></tr><tr><td>whisper.cpp GitHub · ggml-org/whisper.cpp</td><td><a href="https://github.com/ggml-org/whisper.cpp">https://github.com/ggml-org/whisper.cpp</a></td></tr><tr><td>Remotion GitHub · remotion-dev/remotion</td><td><a href="https://github.com/remotion-dev/remotion">https://github.com/remotion-dev/remotion</a></td></tr><tr><td>Plugin do Remotion pro Claude Code Documentação do Remotion</td><td><a href="https://www.remotion.dev/docs/agents/claude-code-plugin">https://www.remotion.dev/docs/agents/claude-code-plugin</a></td></tr><tr><td>Licença do Remotion Quem usa de graça</td><td><a href="https://github.com/remotion-dev/remotion/blob/main/LICENSE.md">https://github.com/remotion-dev/remotion/blob/main/LICENSE.md</a></td></tr><tr><td>ffmpeg Site oficial</td><td><a href="https://ffmpeg.org/">https://ffmpeg.org/</a></td></tr><tr><td>Claude Code nos planos Pro, Max e Ultra Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan">https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: claude-edita-meus-reels.</footer></div></body></html>
+<p>Comece pequeno: um Reel de 30 segundos com 3 tipos de cena. Quando sair bom, peça pro Claude escrever o padrão num arquivo e use esse arquivo em todo Reel novo. O que deixa o sistema rápido não é a ferramenta, é o padrão que ele já conhece. E nunca pule a conferência: olhe cada troca de cena e ouça cada corte antes de postar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp GitHub · ggml-org/whisper.cpp</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/remotion">Remotion GitHub · remotion-dev/remotion</a><span>github.com</span></li><li><a href="https://www.remotion.dev/docs/agents/claude-code-plugin">Plugin do Remotion pro Claude Code Documentação do Remotion</a><span>remotion.dev</span></li><li><a href="https://github.com/remotion-dev/remotion/blob/main/LICENSE.md">Licença do Remotion Quem usa de graça</a><span>github.com</span></li><li><a href="https://ffmpeg.org/">ffmpeg Site oficial</a><span>ffmpeg.org</span></li><li><a href="https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan">Claude Code nos planos Pro, Max e Ultra Central de ajuda do Claude</a><span>support.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h50 · O LTX-2.5 no seu computador — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O LTX-2.5 no seu computador</h1><p class="lead">Guia h50 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O LTX-2.5 no seu computador</p>
-<p>O LTX-2.5 é um gerador de vídeo com IA da Lightricks que você baixa inteiro e roda no seu próprio computador. Ele gera vídeo e som juntos, faz várias cenas num pedido só (mantendo personagem, luz e voz) e não cobra por vídeo gerado.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>h50 · O LTX-2.5 no seu computador</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O LTX-2.5 no seu computador</h1><p class="meta-line"><span class="id">h50</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/h50/obrigado">ver original</a></p><div class="raw"><p>O LTX-2.5 é um gerador de vídeo com IA da Lightricks que você baixa inteiro e roda no seu próprio computador. Ele gera vídeo e som juntos, faz várias cenas num pedido só (mantendo personagem, luz e voz) e não cobra por vídeo gerado.</p>
 <p>Por dentro, quem lê o seu pedido é um Gemma 4 (uma IA do Google) ajustado pro LTX: ele segura pedido complicado, com vários personagens, movimento de câmera e luz.</p>
 <p>Antes de tudo, o aviso honesto: não roda em qualquer computador. O download passa de 60 GB e ele foi feito pra placa de vídeo forte. Se o seu computador for simples, leia o passo 1 antes de baixar.</p>
 <p>Tudo foi conferido no GitHub e no Hugging Face em 5 de novembro de 2026. Projeto assim muda rápido: se algum passo não bater, vale o que está nos links oficiais.</p>
@@ -16,36 +14,33 @@
 <p>O modelo fica no Hugging Face, o site onde as empresas publicam modelos de IA. Crie uma conta grátis, entre na página do LTX-2.5 e clique em aceitar os termos de uso (a licença está no passo 6).</p>
 <p>Se o download der erro 401 ou 403, é isso: falta aceitar os termos ou entrar com a sua conta. Pra baixar pelo terminal, crie um token de leitura em Settings → Access Tokens do Hugging Face.</p>
 <div class="lbl2">A página do modelo</div>
-<div class="code">https://huggingface.co/Lightricks/LTX-2.5
-03
-3 · O jeito mais fácil: ComfyUI</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://huggingface.co/Lightricks/LTX-2.5</div></div>
+<h2>03 · 3 · O jeito mais fácil: ComfyUI</h2>
 <p>Sem programar, com os modelos prontos</p>
 <p>O ComfyUI é um programa grátis pra gerar imagem e vídeo com IA no seu computador, montando o fluxo com blocos na tela. Ele já vem com os fluxos oficiais do LTX-2.5 (os templates): você abre o modelo pronto, escreve o pedido e gera.</p>
 <p>A Lightricks publica também uma versão mais leve, chamada int8, feita só pro ComfyUI. Ela ajuda quem tem menos memória na placa de vídeo. Esses arquivos aparecem na página do modelo com comfy-int8 no nome.</p>
 <p>Instale o ComfyUI pelo site oficial, abra a lista de templates, procure LTX-2.5 e siga o que ele pede pra baixar. As instruções completas estão no link ComfyUI integration da página do modelo.</p>
 <div class="lbl2">O site do ComfyUI</div>
-<div class="code">https://www.comfy.org
-04
-4 · Pelo terminal (pra quem já usa)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://www.comfy.org</div></div>
+<h2>04 · 4 · Pelo terminal (pra quem já usa)</h2>
 <p>O início rápido do README oficial</p>
 <p>Você precisa do git, do uv (o instalador de Python que o projeto usa) e da ferramenta do Hugging Face (o comando hf). Primeiro, baixe o código e instale:</p>
 <div class="lbl2">No terminal</div>
-<div class="code">git clone https://github.com/Lightricks/LTX-2.git
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/Lightricks/LTX-2.git
 cd LTX-2
-uv sync --extra natten
-05
-5 · Baixe o modelo e gere o primeiro vídeo</div>
+uv sync --extra natten</div></div>
+<h2>05 · 5 · Baixe o modelo e gere o primeiro vídeo</h2>
 <p>Uns 66 GB, ainda pelo terminal</p>
 <p>Dentro da pasta LTX-2, entre com a sua conta do Hugging Face (hf auth login, com o token de leitura do passo 2) e baixe as partes do modelo que o início rápido usa:</p>
 <div class="lbl2">No terminal, dentro da pasta LTX-2</div>
-<div class="code">hf auth login
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">hf auth login
 hf download Lightricks/LTX-2.5 \
-diffusion_models/ltx-2.5-22b-distilled-transformer-bf16.safetensors \
-text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors \
-vae/ltx-2.5-video-vae-bf16.safetensors \
-vae/ltx-2.5-audio-vae-bf16.safetensors \
-latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors \
---local-dir models/ltx-2.5</div>
+  diffusion_models/ltx-2.5-22b-distilled-transformer-bf16.safetensors \
+  text_encoders/gemma4-12b-with-proj-ltx-2.5-bf16.safetensors \
+  vae/ltx-2.5-video-vae-bf16.safetensors \
+  vae/ltx-2.5-audio-vae-bf16.safetensors \
+  latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors \
+  --local-dir models/ltx-2.5</div></div>
 <p>Pra gerar, o comando é o uv run python -m ltx_pipelines.distilled, apontando cada arquivo baixado, com o seu pedido em --prompt e o nome do vídeo em --output-path. Ele está completo, pronto pra copiar, no README do repositório, na seção Quick Start.</p>
 <p>Pouca memória de vídeo: acrescente --quantization fp8-cast --offload cpu no fim do comando. Fica mais lento, mas cabe em placa menor.</p>
 <p>Escreva o pedido em inglês e com detalhes: quem aparece, o que faz, a câmera e a luz.</p>
@@ -84,4 +79,4 @@ Reel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Antes de baixar 66 GB, confira a placa de vídeo do seu computador. Se ela for fraca, comece pelo ComfyUI com a versão int8, ou alugue por algumas horas uma máquina na nuvem com placa forte: você testa o LTX sem gastar com computador novo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/h50/guia.pdf">https://guias.avoraai.io/h50/guia.pdf</a></td><td>Caminho padrão /h50/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia h50</td><td><a href="https://guias.avoraai.io/h50/obrigado">https://guias.avoraai.io/h50/obrigado</a></td></tr><tr><td>LTX-2.5 no Hugging Face A página do modelo (aceite os termos aqui)</td><td><a href="https://huggingface.co/Lightricks/LTX-2.5">https://huggingface.co/Lightricks/LTX-2.5</a></td></tr><tr><td>Lightricks/LTX-2 O repositório oficial no GitHub</td><td><a href="https://github.com/Lightricks/LTX-2">https://github.com/Lightricks/LTX-2</a></td></tr><tr><td>Site do LTX ltx.io/model</td><td><a href="https://ltx.io/model">https://ltx.io/model</a></td></tr><tr><td>ltx-trainer O treino de estilo (avançado)</td><td><a href="https://github.com/Lightricks/LTX-2/tree/main/packages/ltx-trainer">https://github.com/Lightricks/LTX-2/tree/main/packages/ltx-trainer</a></td></tr><tr><td>ComfyUI O jeito mais fácil de usar</td><td><a href="https://www.comfy.org">https://www.comfy.org</a></td></tr><tr><td>Licença do LTX-2.x LTX-2.x Community License</td><td><a href="https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x">https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/DfXx9V4ALM8/">instagram.com/reel/DfXx9V4ALM8</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: ltx-video-ia-no-seu-pc.</footer></div></body></html>
+<p>Antes de baixar 66 GB, confira a placa de vídeo do seu computador. Se ela for fraca, comece pelo ComfyUI com a versão int8, ou alugue por algumas horas uma máquina na nuvem com placa forte: você testa o LTX sem gastar com computador novo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://huggingface.co/Lightricks/LTX-2.5">LTX-2.5 no Hugging Face A página do modelo (aceite os termos aqui)</a><span>huggingface.co</span></li><li><a href="https://github.com/Lightricks/LTX-2">Lightricks/LTX-2 O repositório oficial no GitHub</a><span>github.com</span></li><li><a href="https://ltx.io/model">Site do LTX ltx.io/model</a><span>ltx.io</span></li><li><a href="https://github.com/Lightricks/LTX-2/tree/main/packages/ltx-trainer">ltx-trainer O treino de estilo (avançado)</a><span>github.com</span></li><li><a href="https://www.comfy.org">ComfyUI O jeito mais fácil de usar</a><span>comfy.org</span></li><li><a href="https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x">Licença do LTX-2.x LTX-2.x Community License</a><span>github.com</span></li><li><a href="https://www.instagram.com/reel/DfXx9V4ALM8">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

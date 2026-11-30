@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d61 · 7 repositórios do GitHub que dão superpoderes pro seu agente de IA — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>7 repositórios do GitHub que dão superpoderes pro seu agente de IA</h1><p class="lead">Guia d61 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>7 repositórios do GitHub que dão superpoderes pro seu agente de IA</p>
-<p>Agente de IA é a IA que faz o trabalho no seu computador, não só responde: o Claude Code é o exemplo mais conhecido. Os 7 projetos abaixo são complementos grátis e de código aberto que deixam esse agente mais econômico, mais esperto e com habilidades novas.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d61 · 7 repositórios do GitHub que dão superpoderes pro seu agente de IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>7 repositórios do GitHub que dão superpoderes pro seu agente de IA</h1><p class="meta-line"><span class="id">d61</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/d61/obrigado">ver original</a></p><div class="raw"><p>Agente de IA é a IA que faz o trabalho no seu computador, não só responde: o Claude Code é o exemplo mais conhecido. Os 7 projetos abaixo são complementos grátis e de código aberto que deixam esse agente mais econômico, mais esperto e com habilidades novas.</p>
 <p>A maioria se instala com um comando no Terminal (no Mac, abra o app Terminal; no Windows, o PowerShell). Antes de cada comando está o que precisa estar no computador. Se você nunca usou o Terminal, pode pedir ao próprio Claude Code: instala o [nome] pra mim seguindo o README oficial.</p>
 <p>Tudo aqui foi conferido nos repositórios oficiais em 26/10/2026. Projeto novo muda rápido: se um comando não funcionar, abra o link do repositório e veja a versão mais nova do passo a passo.</p>
 <p>Os 7, um por um</p>
@@ -9,14 +7,17 @@
 <p>Monta um mapa de todo o código do projeto, de quem chama quem, e o agente consulta esse mapa numa pergunta só em vez de abrir arquivo por arquivo. No teste do próprio projeto, com o Claude Code em 7 projetos reais, foram 88% menos chamadas de ferramenta, 62% menos tokens e respostas 53% mais rápidas. O mapa fica no seu computador e se atualiza sozinho quando o código muda.</p>
 <p>Precisa: nada além do Terminal (o instalador já traz tudo). Funciona com Claude Code, Codex, Cursor, Gemini e outros.</p>
 <div class="lbl2">Instalar, conectar ao agente e montar o mapa do projeto</div>
-<div class="code"># Mac ou Linux:
-curl -fsSL https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.sh | sh</div>
-<p># Windows (PowerShell):
-irm https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.ps1 | iex</p>
-<p># abra um Terminal novo e rode:
-codegraph install</p>
-<p># dentro da pasta do seu projeto:
-codegraph init</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Mac ou Linux:
+curl -fsSL https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.sh | sh
+
+# Windows (PowerShell):
+irm https://raw.githubusercontent.com/colbymchenry/codegraph/main/install.ps1 | iex
+
+# abra um Terminal novo e rode:
+codegraph install
+
+# dentro da pasta do seu projeto:
+codegraph init</div></div>
 <p>Pra desfazer tudo: codegraph uninstall.</p>
 <p>Um cuidado do próprio README: o CodeGraph gasta menos tokens pra achar a resposta, mas deixa mais texto na conversa no fim. Em conversas muito longas, comece uma nova de vez em quando.</p>
 <h2>02 · 2. Caveman</h2>
@@ -24,59 +25,65 @@ codegraph init</p>
 <p>Faz o agente responder curto e direto, como um homem das cavernas: sem “Claro! Fico feliz em ajudar…”, com o código e os comandos intactos. No exemplo do README, a mesma correção caiu de 63 pra 20 tokens. A versão completa também encolhe arquivos grandes (logs, planilhas CSV, JSON) antes de o agente ler: 33,2% menos tokens lidos por sessão, no teste do projeto.</p>
 <p>Precisa: Node.js 22.13 ou mais novo (baixe em nodejs.org). Funciona com Claude Code, Codex, Gemini CLI e mais de 30 agentes.</p>
 <div class="lbl2">Instalar, versão completa e como tirar</div>
-<div class="code"># só a skill (respostas curtas):
-npx skills add JuliusBrussee/caveman -g</div>
-<p># versão completa (mostra o que muda antes de aplicar):
-npx @caveman-ai/cli@latest</p>
-<p># pra tirar a skill:
-npx skills remove JuliusBrussee/caveman -g</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># só a skill (respostas curtas):
+npx skills add JuliusBrussee/caveman -g
+
+# versão completa (mostra o que muda antes de aplicar):
+npx @caveman-ai/cli@latest
+
+# pra tirar a skill:
+npx skills remove JuliusBrussee/caveman -g</div></div>
 <p>Depois, no Claude Code, digite /caveman se ele não começar sozinho. Pra voltar ao normal, escreva stop caveman.</p>
 <h2>03 · 3. Future AGI</h2>
 <p>Agentes que pegam as próprias alucinações</p>
 <p>Uma plataforma aberta pra quem cria agentes de IA: registra cada passo que o agente dá, dá nota às respostas com mais de 50 métricas (alucinação, tom, dado pessoal), simula situações antes de lançar e bloqueia resposta perigosa na hora. Junta num lugar só o que antes pedia várias ferramentas, como Langfuse, Braintrust, Helicone e Guardrails AI.</p>
 <p>Precisa: é a mais técnica da lista. Pra instalar no seu servidor, precisa do Docker (com 2 processadores e 4 GB de memória livres pra ele). Quem não quer instalar nada pode usar a versão na nuvem, que tem plano grátis.</p>
 <div class="lbl2">Instalar no seu computador ou servidor</div>
-<div class="code">git clone https://github.com/future-agi/future-agi.git
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/future-agi/future-agi.git
 cd future-agi
-./bin/install</div>
+./bin/install</div></div>
 <p>Quando terminar, abra http://localhost:3000 no navegador e crie a sua conta. Os números do slide (cerca de 29 mil pedidos por segundo e até 21 ms de atraso com a proteção ligada) são do gateway, medidos pelo próprio projeto.</p>
 <h2>04 · 4. Whisper</h2>
 <p>Seu agente ganhou ouvidos</p>
 <p>O modelo de reconhecimento de fala da OpenAI, grátis e aberto, que roda no seu computador. Transcreve áudio e vídeo em dezenas de línguas, português incluso, e traduz a fala pra inglês. Tem 6 tamanhos de modelo: o menor (tiny) tem 39 milhões de parâmetros e o maior (large), 1,55 bilhão. O turbo é cerca de 8 vezes mais rápido que o large, quase sem perder precisão.</p>
 <p>Precisa: Python e o programa ffmpeg (no Mac, brew install ffmpeg). Num computador sem placa de vídeo, os modelos grandes ficam lentos: comece pelo turbo ou pelo small.</p>
 <div class="lbl2">Instalar, transcrever e traduzir</div>
-<div class="code">pip install -U openai-whisper</div>
-<p># transcrever em português:
-whisper audio.mp3 --model turbo --language Portuguese</p>
-<p># traduzir a fala pro inglês (o turbo não traduz):
-whisper audio.mp3 --model medium --task translate</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pip install -U openai-whisper
+
+# transcrever em português:
+whisper audio.mp3 --model turbo --language Portuguese
+
+# traduzir a fala pro inglês (o turbo não traduz):
+whisper audio.mp3 --model medium --task translate</div></div>
 <p>Dica: peça ao Claude Code pra rodar o Whisper numa pasta de áudios e depois resumir as transcrições.</p>
 <h2>05 · 5. AI Marketing Skills</h2>
 <p>O manual de uma agência inteira, aberto</p>
 <p>29 categorias de skills pro Claude Code de marketing e vendas: experimentos de crescimento, prospecção, conteúdo com nota de qualidade, e-mail frio, SEO, finanças, podcast, vídeo e mais. Cada categoria é uma pasta com o arquivo SKILL.md e os scripts.</p>
 <p>Precisa: Claude Code e, em várias categorias, Python e chaves de API dos serviços que elas usam (cada pasta tem o próprio passo a passo).</p>
 <div class="lbl2">Baixar e copiar uma categoria pro seu projeto (exemplo: Growth Engine)</div>
-<div class="code">git clone https://github.com/ericosiu/ai-marketing-skills.git</div>
-<p># dentro do seu projeto, copie a pasta inteira da categoria:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/ericosiu/ai-marketing-skills.git
+
+# dentro do seu projeto, copie a pasta inteira da categoria:
 mkdir -p .claude/skills
-cp -R ai-marketing-skills/growth-engine .claude/skills/growth-engine</p>
+cp -R ai-marketing-skills/growth-engine .claude/skills/growth-engine</div></div>
 <p>Copie a pasta inteira, não só o SKILL.md: o README avisa que sem os scripts a skill fica incompleta. Depois, peça ao Claude Code em português, por exemplo: roda um experimento comparando carrossel e post de imagem única no Instagram.</p>
 <h2>06 · 6. OpenWiki</h2>
 <p>Seu código escreve a própria documentação</p>
 <p>Lê o projeto e escreve uma wiki em Markdown, com páginas ligadas entre si, pra o agente (e você) entender o código. Ele guarda de onde tirou cada informação, então nas próximas vezes atualiza só o que mudou. Funciona dentro do Claude Code e de mais 9 agentes, usando o login que você já tem.</p>
 <p>Precisa: Node.js 22.22 ou mais novo.</p>
 <div class="lbl2">Instalar, conectar ao Claude Code e criar a wiki</div>
-<div class="code">npm install -g openwiki
-openwiki integrations install claude</div>
-<p># reinicie o Claude Code, abra o projeto e peça:
-Initialize this repository&#x27;s OpenWiki from the current source and tests.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npm install -g openwiki
+openwiki integrations install claude
+
+# reinicie o Claude Code, abra o projeto e peça:
+Initialize this repository&#x27;s OpenWiki from the current source and tests.</div></div>
 <p>A wiki fica na pasta openwiki/. Pra manter atualizada sozinha, o repositório tem um modelo de GitHub Actions que abre um pedido de atualização de tempos em tempos.</p>
 <h2>07 · 7. Skills For Real Engineers</h2>
 <p>Seu agente pergunta o que você quer antes</p>
 <p>A coleção de skills do Matt Pocock, com mais de 300 mil estrelas no GitHub. As mais usadas: grill-me, que te entrevista sobre o plano até não sobrar dúvida; tdd, que escreve o teste antes do código; code-review, que revisa as mudanças pelos padrões do projeto; e improve-codebase-architecture, que acha onde melhorar a estrutura e mostra num relatório.</p>
 <p>Precisa: Claude Code. Está no marketplace oficial de plugins do Claude Code e se atualiza sozinho.</p>
 <div class="lbl2">Instalar no Claude Code</div>
-<div class="code">claude plugin install mattpocock-skills@claude-plugins-official</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin install mattpocock-skills@claude-plugins-official</div></div>
 <p>Depois, em cada projeto, rode uma vez /setup-matt-pocock-skills (ele pergunta onde você anota as tarefas e onde salvar os documentos). Pra começar, peça /grill-me antes de qualquer mudança grande: serve até pra plano que não é código.</p>
 <p>Bônus: por qual começar
 Usa o Claude Code todo dia?</p>
@@ -89,26 +96,5 @@ Usa o Claude Code todo dia?</p>
 <p>Escolha uma categoria do AI Marketing Skills de cada vez, comece pela que resolve uma dor de hoje.</p>
 <p>Cuidado com programa de terceiros</p>
 <p>São projetos abertos de outras pessoas, não da Anthropic. Instale só o que vai usar, leia o que o instalador mostra antes de confirmar e nunca rode comando postado em comentário de desconhecido.</p>
-<p>Links oficiais
-CodeGraph
-Repositório no GitHub
-Caveman
-Repositório no GitHub
-Future AGI
-Repositório no GitHub
-Whisper
-Repositório no GitHub
-AI Marketing Skills
-Repositório no GitHub
-OpenWiki
-Repositório no GitHub
-Skills For Real Engineers
-Repositório no GitHub
-Skills no Claude Code
-Documentação oficial
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não instale os 7 de uma vez. Escolha um, use por uma semana e veja se faz diferença no seu dia. E quando travar num comando, cole o erro no próprio Claude Code e peça pra ele resolver: é pra isso que ele serve.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d61/guia.pdf">https://guias.avoraai.io/d61/guia.pdf</a></td><td>Caminho padrão /d61/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d61</td><td><a href="https://guias.avoraai.io/d61/obrigado">https://guias.avoraai.io/d61/obrigado</a></td></tr><tr><td>CodeGraph Repositório no GitHub</td><td><a href="https://github.com/colbymchenry/codegraph">https://github.com/colbymchenry/codegraph</a></td></tr><tr><td>Caveman Repositório no GitHub</td><td><a href="https://github.com/JuliusBrussee/caveman">https://github.com/JuliusBrussee/caveman</a></td></tr><tr><td>Future AGI Repositório no GitHub</td><td><a href="https://github.com/future-agi/future-agi">https://github.com/future-agi/future-agi</a></td></tr><tr><td>Whisper Repositório no GitHub</td><td><a href="https://github.com/openai/whisper">https://github.com/openai/whisper</a></td></tr><tr><td>AI Marketing Skills Repositório no GitHub</td><td><a href="https://github.com/ericosiu/ai-marketing-skills">https://github.com/ericosiu/ai-marketing-skills</a></td></tr><tr><td>OpenWiki Repositório no GitHub</td><td><a href="https://github.com/langchain-ai/openwiki">https://github.com/langchain-ai/openwiki</a></td></tr><tr><td>Skills For Real Engineers Repositório no GitHub</td><td><a href="https://github.com/mattpocock/skills">https://github.com/mattpocock/skills</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De9g-qzFRWe/">instagram.com/p/De9g-qzFRWe</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 7-repos-superpoderes-agente.</footer></div></body></html>
+<p>Não instale os 7 de uma vez. Escolha um, use por uma semana e veja se faz diferença no seu dia. E quando travar num comando, cole o erro no próprio Claude Code e peça pra ele resolver: é pra isso que ele serve.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/colbymchenry/codegraph">CodeGraph Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/JuliusBrussee/caveman">Caveman Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/future-agi/future-agi">Future AGI Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/openai/whisper">Whisper Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/ericosiu/ai-marketing-skills">AI Marketing Skills Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/langchain-ai/openwiki">OpenWiki Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/mattpocock/skills">Skills For Real Engineers Repositório no GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/De9g-qzFRWe">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

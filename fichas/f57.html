@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f57 · 7 repos do GitHub pra achar clientes que pagam bem — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>7 repos do GitHub pra achar clientes que pagam bem</h1><p class="lead">Guia f57 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>7 repos do GitHub pra achar clientes que pagam bem</p>
-<p>Achar cliente bom é um processo com 5 etapas: achar quem pode comprar, pesquisar o negócio, conferir o contato, organizar as conversas e falar com a pessoa certa. Os 7 projetos deste guia são gratuitos, de código aberto, e cobrem as 5.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f57 · 7 repos do GitHub pra achar clientes que pagam bem</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>7 repos do GitHub pra achar clientes que pagam bem</h1><p class="meta-line"><span class="id">f57</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/f57/obrigado">ver original</a></p><div class="raw"><p>Achar cliente bom é um processo com 5 etapas: achar quem pode comprar, pesquisar o negócio, conferir o contato, organizar as conversas e falar com a pessoa certa. Os 7 projetos deste guia são gratuitos, de código aberto, e cobrem as 5.</p>
 <p>Vários deles rodam no seu computador pelo Docker, um programa que instala e liga ferramentas prontas com um comando. Se algo der erro, cola a mensagem no Claude e pede pra ele te explicar o próximo passo.</p>
 <p>Antes de começar, lê o passo 8: prospecção não é spam. Dado de empresa pode ser usado com cuidado; lista comprada e disparo em massa, não.</p>
 <p>Passo a passo</p>
@@ -10,44 +8,45 @@
 <p>Os comandos deste guia vão no Terminal (Mac) ou no PowerShell (Windows). Copia, cola e aperta Enter.</p>
 <p>Travou? Usa o prompt abaixo no Claude.</p>
 <div class="lbl2">Prompt pro Claude te ajudar a instalar</div>
-<div class="code">Quero rodar o projeto [nome do projeto] no meu computador. Uso [Mac / Windows] e não sou programador.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero rodar o projeto [nome do projeto] no meu computador. Uso [Mac / Windows] e não sou programador.
 Este é o comando da página oficial: [cole o comando]
 Este é o erro que apareceu: [cole o erro]
-Me explica em palavras simples o que deu errado e o que eu faço agora, um passo de cada vez.
-02
-1. Google Maps Scraper · a lista de empresas</div>
+Me explica em palavras simples o que deu errado e o que eu faço agora, um passo de cada vez.</div></div>
+<h2>02 · 1. Google Maps Scraper · a lista de empresas</h2>
 <p>github.com/gosom/google-maps-scraper · 7 mil estrelas · licença MIT</p>
 <p>Você digita uma busca, tipo &quot;dentistas em Curitiba&quot;, e ele salva numa planilha (CSV) o nome, telefone, site, endereço, nota e avaliações de cada empresa que aparece no Google Maps. Também tem a opção de buscar o e-mail no site de cada empresa.</p>
 <p>Jeito 1, com o Claude Code: o projeto tem uma skill oficial. Instala com o comando abaixo e pede em português: &quot;Acha dentistas em Curitiba, com site e e-mail&quot;. Precisa do Docker e do Node.js.</p>
 <p>Jeito 2, pela tela no navegador: roda o segundo comando e abre http://localhost:8080. O resultado leva pelo menos 3 minutos pra aparecer.</p>
 <p>Use com moderação e pra sua região: coletar o Google Maps em massa pode ir contra os termos de uso do Google. Nunca revenda a lista.</p>
 <div class="lbl2">Comandos (README oficial)</div>
-<div class="code"># Jeito 1: skill pro Claude Code
-npx skills add gosom/google-maps-scraper</div>
-<p># Jeito 2: tela no navegador (abre em http://localhost:8080)
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Jeito 1: skill pro Claude Code
+npx skills add gosom/google-maps-scraper
+
+# Jeito 2: tela no navegador (abre em http://localhost:8080)
 mkdir -p gmapsdata
-docker run -v &quot;$PWD/gmapsdata:/gmapsdata&quot; -p 8080:8080 gosom/google-maps-scraper -data-folder /gmapsdata</p>
+docker run -v &quot;$PWD/gmapsdata:/gmapsdata&quot; -p 8080:8080 gosom/google-maps-scraper -data-folder /gmapsdata</div></div>
 <h2>03 · 2. Huginn · robôs que avisam quando alguém pede ajuda</h2>
 <p>github.com/huginn/huginn · 50 mil estrelas · licença MIT</p>
 <p>Huginn é um &quot;Zapier no seu computador&quot;: você monta robôs (os agentes) que leem sites e feeds RSS, filtram por palavras e te mandam um aviso.</p>
 <p>Pra achar cliente: um robô lê o feed de um fórum ou comunidade, outro filtra por frases como &quot;preciso de um site&quot; ou &quot;indicação de designer&quot;, e um terceiro te manda um e-mail. Muita comunidade tem feed RSS; no Reddit, é só pôr .rss no fim do link da comunidade (ex.: reddit.com/r/freelance/.rss).</p>
 <p>Roda o comando abaixo, abre http://localhost:3000 e entra como admin, com a senha que aparece uma vez no Terminal. Esse jeito rápido é pra testar; pra deixar ligado de vez, a documentação explica como guardar os dados.</p>
 <div class="lbl2">Comando (README oficial)</div>
-<div class="code">docker run -it -p 3000:3000 ghcr.io/huginn/huginn
-04
-3. Firecrawl · pesquisa o cliente antes da conversa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">docker run -it -p 3000:3000 ghcr.io/huginn/huginn</div></div>
+<h2>04 · 3. Firecrawl · pesquisa o cliente antes da conversa</h2>
 <p>github.com/firecrawl/firecrawl · 197 mil estrelas · licença AGPL-3.0</p>
 <p>Transforma o site de uma empresa em texto limpo. Você cola esse texto no Claude e descobre o que ela vende, quanto cobra e quem é o time. Chega na conversa sabendo tudo.</p>
 <p>Jeito 1, no site: cria a conta grátis em firecrawl.dev. O plano grátis dá 1.000 créditos por mês (até 1.000 páginas), sem cartão. Cola o link, copia o texto e leva pro Claude.</p>
 <p>Jeito 2, direto no Claude: em Customize › Connectors, clica em + Add › Add custom connector, dá o nome Firecrawl e cola o link abaixo. Depois é só pedir: &quot;lê o site tal e me diz…&quot;. No plano Free do Claude cabe 1 conector personalizado.</p>
 <div class="lbl2">Link do conector + prompt de pesquisa</div>
-<div class="code">https://mcp.firecrawl.dev/v2/mcp-oauth</div>
-<p>---</p>
-<p>Lê o site [link da empresa] e me entrega:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://mcp.firecrawl.dev/v2/mcp-oauth
+
+---
+
+Lê o site [link da empresa] e me entrega:
 1. O que ela vende e pra quem.
 2. Os preços ou planos que aparecem.
 3. Quem são as pessoas do time que aparecem no site.
-4. 3 problemas que eu, como [seu serviço], posso resolver pra ela, com o trecho do site que mostra cada um.</p>
+4. 3 problemas que eu, como [seu serviço], posso resolver pra ela, com o trecho do site que mostra cada um.</div></div>
 <h2>05 · 4. Check If Email Exists · confere o e-mail antes de enviar</h2>
 <p>github.com/reacherhq/check-if-email-exists · 10 mil estrelas · licença MIT</p>
 <p>Pergunta pro servidor de e-mail se a caixa existe, sem mandar nenhuma mensagem. Menos e-mail voltando e menos risco de o seu domínio cair no spam.</p>
@@ -55,26 +54,23 @@ docker run -v &quot;$PWD/gmapsdata:/gmapsdata&quot; -p 8080:8080 gosom/google-ma
 <p>Jeito 2, no seu computador: roda o comando abaixo. Atenção: ele precisa da porta 25 liberada pra fora, e muitas internets de casa bloqueiam essa porta. Se não funcionar, use o jeito 1.</p>
 <p>Use só pra conferir e-mails de contato que a empresa publicou. Não use pra adivinhar e-mail pessoal de ninguém.</p>
 <div class="lbl2">Comando (README oficial)</div>
-<div class="code">docker run -p 8080:8080 reacherhq/backend:latest
-06
-5. Remote In Tech · empresas que já trabalham remoto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">docker run -p 8080:8080 reacherhq/backend:latest</div></div>
+<h2>06 · 5. Remote In Tech · empresas que já trabalham remoto</h2>
 <p>github.com/remoteintech/remote-jobs · 41 mil estrelas · licença ISC</p>
 <p>Uma lista mantida pela comunidade com mais de 880 empresas de tecnologia que trabalham com times remotos (886 em 31/10/2026). Não precisa instalar nada: é um site, o remoteintech.company.</p>
 <p>Abre Browse, filtra por região (Worldwide, Americas…) ou por tecnologia, escolhe as empresas que combinam com o seu serviço e pesquisa cada uma com o Firecrawl (passo 3). Empresa acostumada a time remoto já contrata gente de fora.</p>
 <div class="lbl2">Prompt pro Claude escolher as empresas</div>
-<div class="code">Eu ofereço [seu serviço] pra empresas de tecnologia. Esta é uma lista de empresas que trabalham remoto: [cole os nomes e links].
-Me diz quais 10 têm mais chance de precisar do meu serviço e por quê, numa tabela com: empresa, motivo, por onde falar com ela (página de carreiras ou de contato).
-07
-6. Listmonk · newsletter sem mensalidade</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Eu ofereço [seu serviço] pra empresas de tecnologia. Esta é uma lista de empresas que trabalham remoto: [cole os nomes e links].
+Me diz quais 10 têm mais chance de precisar do meu serviço e por quê, numa tabela com: empresa, motivo, por onde falar com ela (página de carreiras ou de contato).</div></div>
+<h2>07 · 6. Listmonk · newsletter sem mensalidade</h2>
 <p>github.com/knadh/listmonk · 24 mil estrelas · licença AGPL-3.0</p>
 <p>Gerencia listas, campanhas, modelos de e-mail e mostra aberturas e cliques, num painel só. Você só paga o serviço que faz o envio dos e-mails (configurado no painel).</p>
 <p>É pra falar com quem se inscreveu na sua lista: clientes, leads que baixaram um material, quem pediu pra receber. Não é pra disparar pra lista coletada do Google Maps.</p>
 <p>Roda os comandos abaixo e abre http://localhost:9000.</p>
 <div class="lbl2">Comandos (README oficial)</div>
-<div class="code">curl -LO https://github.com/knadh/listmonk/raw/master/docker-compose.yml
-docker compose up -d
-08
-7. Twenty · o CRM pra não perder nenhum contato</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -LO https://github.com/knadh/listmonk/raw/master/docker-compose.yml
+docker compose up -d</div></div>
+<h2>08 · 7. Twenty · o CRM pra não perder nenhum contato</h2>
 <p>github.com/twentyhq/twenty · 60 mil estrelas · código aberto</p>
 <p>Um CRM de código aberto, alternativa ao Salesforce: empresas, pessoas, quadro de negócios, notas e tarefas. Cada contato fica com o histórico e o próximo passo.</p>
 <p>Dá pra usar pela nuvem deles, em twenty.com (veja os planos no site), ou grátis no seu servidor com Docker Compose, pela documentação oficial (link no fim do guia).</p>
@@ -98,42 +94,5 @@ docker compose up -d
 <p>Uma mensagem curta e personalizada (prompt abaixo). Quem pedir pra receber novidades entra na newsletter do Listmonk.</p>
 <p>Prompt da primeira mensagem</p>
 <p>&quot;Com base nesta pesquisa: [cole o resumo do Claude], escreve uma mensagem de até 80 palavras pra [nome da empresa]. Eu ofereço [seu serviço]. Cita um detalhe real do site deles, propõe uma melhoria concreta e termina com uma pergunta simples. Sem exagero e sem promessa de resultado.&quot;</p>
-<p>Links oficiais
-Google Maps Scraper
-GitHub
-Huginn
-GitHub
-Firecrawl
-GitHub
-Firecrawl: planos (o grátis tem 1.000 créditos/mês)
-firecrawl.dev
-Conector do Firecrawl (MCP)
-GitHub
-Conectores personalizados no Claude
-Central de ajuda do Claude
-Check If Email Exists
-GitHub
-Reacher (demonstração)
-reacher.email
-Remote In Tech (a lista)
-remoteintech.company
-Remote In Tech
-GitHub
-Listmonk
-GitHub
-Listmonk: instalação
-listmonk.app
-Twenty
-GitHub
-Twenty no seu servidor (Docker Compose)
-docs.twenty.com
-Docker Desktop
-docker.com
-LGPD (Lei 13.709/2018)
-planalto.gov.br
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não manda a mesma mensagem pra 500 empresas. Pega 20 da lista, pesquisa cada uma com o Firecrawl e o Claude e manda uma mensagem que mostra que você olhou o negócio dela. Cliente que paga bem quer sentir que você entendeu o problema dele.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/f57/guia.pdf">https://guias.avoraai.io/f57/guia.pdf</a></td><td>Caminho padrão /f57/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia f57</td><td><a href="https://guias.avoraai.io/f57/obrigado">https://guias.avoraai.io/f57/obrigado</a></td></tr><tr><td>Google Maps Scraper GitHub</td><td><a href="https://github.com/gosom/google-maps-scraper">https://github.com/gosom/google-maps-scraper</a></td></tr><tr><td>Huginn GitHub</td><td><a href="https://github.com/huginn/huginn">https://github.com/huginn/huginn</a></td></tr><tr><td>Firecrawl GitHub</td><td><a href="https://github.com/firecrawl/firecrawl">https://github.com/firecrawl/firecrawl</a></td></tr><tr><td>Firecrawl: planos (o grátis tem 1.000 créditos/mês) firecrawl.dev</td><td><a href="https://www.firecrawl.dev/pricing">https://www.firecrawl.dev/pricing</a></td></tr><tr><td>Conector do Firecrawl (MCP) GitHub</td><td><a href="https://github.com/firecrawl/firecrawl-mcp-server">https://github.com/firecrawl/firecrawl-mcp-server</a></td></tr><tr><td>Conectores personalizados no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp</a></td></tr><tr><td>Check If Email Exists GitHub</td><td><a href="https://github.com/reacherhq/check-if-email-exists">https://github.com/reacherhq/check-if-email-exists</a></td></tr><tr><td>Reacher (demonstração) reacher.email</td><td><a href="https://reacher.email">https://reacher.email</a></td></tr><tr><td>Remote In Tech (a lista) remoteintech.company</td><td><a href="https://remoteintech.company">https://remoteintech.company</a></td></tr><tr><td>Remote In Tech GitHub</td><td><a href="https://github.com/remoteintech/remote-jobs">https://github.com/remoteintech/remote-jobs</a></td></tr><tr><td>Listmonk GitHub</td><td><a href="https://github.com/knadh/listmonk">https://github.com/knadh/listmonk</a></td></tr><tr><td>Listmonk: instalação listmonk.app</td><td><a href="https://listmonk.app/docs/installation">https://listmonk.app/docs/installation</a></td></tr><tr><td>Twenty GitHub</td><td><a href="https://github.com/twentyhq/twenty">https://github.com/twentyhq/twenty</a></td></tr><tr><td>Twenty no seu servidor (Docker Compose) docs.twenty.com</td><td><a href="https://do[TRUNCATED]">https://do[TRUNCATED]</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfKQqqMm_66/">instagram.com/p/DfKQqqMm_66</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: repos-achar-clientes.</footer></div></body></html>
+<p>Não manda a mesma mensagem pra 500 empresas. Pega 20 da lista, pesquisa cada uma com o Firecrawl e o Claude e manda uma mensagem que mostra que você olhou o negócio dela. Cliente que paga bem quer sentir que você entendeu o problema dele.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/gosom/google-maps-scraper">Google Maps Scraper GitHub</a><span>github.com</span></li><li><a href="https://github.com/huginn/huginn">Huginn GitHub</a><span>github.com</span></li><li><a href="https://github.com/firecrawl/firecrawl">Firecrawl GitHub</a><span>github.com</span></li><li><a href="https://www.firecrawl.dev/pricing">Firecrawl: planos (o grátis tem 1.000 créditos/mês) firecrawl.dev</a><span>firecrawl.dev</span></li><li><a href="https://github.com/firecrawl/firecrawl-mcp-server">Conector do Firecrawl (MCP) GitHub</a><span>github.com</span></li><li><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Conectores personalizados no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://github.com/reacherhq/check-if-email-exists">Check If Email Exists GitHub</a><span>github.com</span></li><li><a href="https://reacher.email">Reacher (demonstração) reacher.email</a><span>reacher.email</span></li><li><a href="https://remoteintech.company">Remote In Tech (a lista) remoteintech.company</a><span>remoteintech.company</span></li><li><a href="https://github.com/remoteintech/remote-jobs">Remote In Tech GitHub</a><span>github.com</span></li><li><a href="https://github.com/knadh/listmonk">Listmonk GitHub</a><span>github.com</span></li><li><a href="https://listmonk.app/docs/installation">Listmonk: instalação listmonk.app</a><span>listmonk.app</span></li><li><a href="https://github.com/twentyhq/twenty">Twenty GitHub</a><span>github.com</span></li><li><a href="https://do[TRUNCATED]">Twenty no seu servidor (Docker Compose) docs.twenty.com</a><span>do[TRUNCATED]</span></li><li><a href="https://www.instagram.com/p/DfKQqqMm_66">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

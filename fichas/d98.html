@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d98 · ARTEMIS no Claude Code: a IA que mexe no seu Android — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>ARTEMIS no Claude Code: a IA que mexe no seu Android</h1><p class="lead">Guia d98 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>ARTEMIS no Claude Code: a IA que mexe no seu Android</p>
-<p>O ARTEMIS é um projeto de código aberto do Google (google/artemis, no GitHub) que transforma uma frase em ações no celular Android. Você escreve abre as Configurações, entra em Bateria e me diz a carga, e ele abre o app, acha o botão, toca e lê a tela, passo a passo, como uma pessoa faria. Hoje ele tem 15 mil estrelas no GitHub.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d98 · ARTEMIS no Claude Code: a IA que mexe no seu Android</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>ARTEMIS no Claude Code: a IA que mexe no seu Android</h1><p class="meta-line"><span class="id">d98</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/d98/obrigado">ver original</a></p><div class="raw"><p>O ARTEMIS é um projeto de código aberto do Google (google/artemis, no GitHub) que transforma uma frase em ações no celular Android. Você escreve abre as Configurações, entra em Bateria e me diz a carga, e ele abre o app, acha o botão, toca e lê a tela, passo a passo, como uma pessoa faria. Hoje ele tem 15 mil estrelas no GitHub.</p>
 <p>Ele nasceu pra testar apps (é usado pra repetir um bug, conferir uma tela, rodar testes longos), mas serve pra qualquer tarefa que você faria tocando no celular. No AndroidWorld, um teste do Google Research com mais de 100 tarefas em mais de 20 apps, ele completou mais de 99% delas.</p>
 <p>O que você precisa: um celular Android (ou um emulador) ligado por cabo num computador Mac, Linux ou Windows. O programa é grátis (licença Apache 2.0), mas a IA que olha a tela usa uma chave de API, e o padrão do projeto é o Gemini, do Google. E pra comandar tudo pelo Claude Code, você precisa de um plano pago do Claude (Pro, Max, Team ou Enterprise).</p>
 <p>O passo a passo</p>
@@ -13,37 +11,37 @@
 <p>Se você já usa, pule pro passo 3</p>
 <p>Abra o Terminal (no Mac) ou o PowerShell (no Windows), cole o comando do seu sistema e aperte Enter. Depois digite claude e entre com a sua conta do Claude.</p>
 <div class="lbl2">Mac e Linux</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
 <p>No Windows, use este no PowerShell: irm https://claude.ai/install.ps1 | iex.</p>
 <h2>03 · Baixe e ligue o ARTEMIS</h2>
 <p>Um comando faz quase tudo</p>
 <p>No Terminal, cole os comandos abaixo. O start.sh instala sozinho o que falta (as ferramentas que falam com o celular, o Python e o resto), pergunta se você quer ligar o ARTEMIS nos seus assistentes de IA (diga sim pro Claude Code) e abre o painel no navegador, em http://localhost:8000.</p>
 <div class="lbl2">Mac e Linux</div>
-<div class="code">git clone https://github.com/google/artemis.git
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/google/artemis.git
 cd artemis
-./start.sh</div>
+./start.sh</div></div>
 <p>No Windows, use o PowerShell: as duas primeiras linhas são iguais, e a última vira .\start.bat.</p>
 <p>No painel você vê a tela do celular ao vivo, escreve tarefas e assiste à gravação de cada uma.</p>
 <h2>04 · Coloque a chave da IA</h2>
 <p>O ARTEMIS precisa de uma IA que enxerga a tela</p>
 <p>Dentro da pasta artemis, copie o arquivo de exemplo e abra o .env num editor de texto. O padrão do projeto usa o Gemini, então a chave mais simples é a do Google AI Studio (link no fim do guia). Cole ela em GEMINI_API_KEY= e salve.</p>
 <div class="lbl2">Criar o arquivo de configuração</div>
-<div class="code">cp .env.example .env</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cp .env.example .env</div></div>
 <p>O arquivo também tem lugar pra chaves da Anthropic, da OpenAI e de outras. Uma parte do ARTEMIS (a que acha o ponto exato pra tocar) foi feita pra um modelo do Gemini, por isso a chave dele é a recomendada.</p>
 <p>A chave é como uma senha: não mande pra ninguém e não poste print dela.</p>
 <h2>05 · Ligue no Claude Code</h2>
 <p>Se o start.sh já fez, é só conferir</p>
 <p>Se você não disse sim no passo 3, rode o comando abaixo dentro da pasta artemis. Ele cadastra o ARTEMIS no Claude Code (pelo MCP, o jeito oficial de plugar ferramentas no Claude) e instala as regras de uso em ~/.claude/rules/artemis.md.</p>
 <div class="lbl2">Conectar no Claude Code</div>
-<div class="code">uv run artemis mcp --install claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uv run artemis mcp --install claude</div></div>
 <p>Pra conferir, rode claude mcp list: o artemis tem que aparecer como conectado. Dentro do Claude Code, o comando /mcp mostra a mesma coisa.</p>
 <h2>06 · Mande a primeira tarefa</h2>
 <p>Pelo Claude Code, em português</p>
 <p>Abra o Claude Code (claude) e cole o prompt abaixo. Ele chama o ARTEMIS, que mexe no celular e devolve o resultado.</p>
 <div class="lbl2">Prompt pra colar no Claude Code</div>
-<div class="code">Use o ARTEMIS pra mexer no meu celular Android conectado.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o ARTEMIS pra mexer no meu celular Android conectado.
 Tarefa: abra as Configurações, entre em Bateria e me diga quanto de carga tem.
-Me conte, passo a passo, o que você tocou na tela e mande um print da tela final.</div>
+Me conte, passo a passo, o que você tocou na tela e mande um print da tela final.</div></div>
 <p>A primeira tarefa demora uns segundos a mais: o ARTEMIS instala no celular um app auxiliar de acessibilidade (aparece a notificação Artemis test helper is running). Ele só lê a tela e não manda nada pra fora do aparelho. Pra tirar depois: uv run artemis helper uninstall.</p>
 <p>Bônus: prompts pra testar
 Conferir o aparelho</p>
@@ -56,20 +54,5 @@ Conferir o aparelho</p>
 <p>O modo Flash é o rápido (uns 3 a 5 segundos por passo), bom pra tarefa simples. O modo Pro monta um plano, confere cada passo antes de tocar e faz um relatório no fim (15 a 40 segundos por passo). Peça no prompt qual quer usar.</p>
 <p>Sem o Claude Code</p>
 <p>Dá pra mandar a tarefa direto pelo Terminal, dentro da pasta artemis: escreva uv run artemis run, a tarefa entre aspas e, no fim, --profile flash ou --profile pro.</p>
-<p>Links
-ARTEMIS
-Repositório oficial no GitHub
-Chave do Gemini
-Google AI Studio
-Opções do desenvolvedor no Android
-Documentação oficial
-Instalar o Claude Code
-Documentação oficial
-MCP no Claude Code
-Documentação oficial
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece com tarefas curtas e de leitura (ver a bateria, a versão, o espaço livre) antes de pedir pra ele mudar alguma coisa. E deixe a IA num celular de testes ou num emulador: ela toca de verdade, e ainda pode errar. O AndroidWorld mede tarefas de teste, não o seu app do dia a dia.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d98/guia.pdf">https://guias.avoraai.io/d98/guia.pdf</a></td><td>Caminho padrão /d98/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d98</td><td><a href="https://guias.avoraai.io/d98/obrigado">https://guias.avoraai.io/d98/obrigado</a></td></tr><tr><td>ARTEMIS Repositório oficial no GitHub</td><td><a href="https://github.com/google/artemis">https://github.com/google/artemis</a></td></tr><tr><td>Chave do Gemini Google AI Studio</td><td><a href="https://aistudio.google.com/apikey">https://aistudio.google.com/apikey</a></td></tr><tr><td>Opções do desenvolvedor no Android Documentação oficial</td><td><a href="https://developer.android.com/studio/debug/dev-options">https://developer.android.com/studio/debug/dev-options</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>MCP no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De_vOdOnLrF/">instagram.com/p/De_vOdOnLrF</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: artemis-ia-controla-android.</footer></div></body></html>
+<p>Comece com tarefas curtas e de leitura (ver a bateria, a versão, o espaço livre) antes de pedir pra ele mudar alguma coisa. E deixe a IA num celular de testes ou num emulador: ela toca de verdade, e ainda pode errar. O AndroidWorld mede tarefas de teste, não o seu app do dia a dia.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/google/artemis">ARTEMIS Repositório oficial no GitHub</a><span>github.com</span></li><li><a href="https://aistudio.google.com/apikey">Chave do Gemini Google AI Studio</a><span>aistudio.google.com</span></li><li><a href="https://developer.android.com/studio/debug/dev-options">Opções do desenvolvedor no Android Documentação oficial</a><span>developer.android.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">MCP no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/De_vOdOnLrF">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

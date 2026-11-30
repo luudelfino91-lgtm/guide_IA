@@ -42,10 +42,12 @@
     const r = comLayout(art, (n) => ({
       titulo: (n.querySelector('.guide__title') || {}).textContent?.replace(/\s+/g, ' ').trim() || '',
       texto: n.innerText.trim(),
+      codigos: [...n.querySelectorAll('.code pre')].map((p) => p.textContent.replace(/\s+$/, '')),   // texto exato de cada prompt (botão Copiar)
       todos: [...n.querySelectorAll('.tools a.tool')].map((a) => [
         ((a.querySelector('.tool__name') || {}).innerText || '').trim() + ' ' + ((a.querySelector('.tool__type') || {}).innerText || '').trim(),
         a.getAttribute('href')]),
     }));
+    if (window.__SO_CODIGOS) return { id, titulo: r.titulo, texto: r.texto, codigos: r.codigos };   // reenriquecer guias já arquivados
     let ig = '', utm = '';
     const links = [];
     for (const [rot, href] of r.todos) {
@@ -64,7 +66,7 @@
         texto: (main.querySelectorAll('script,style,noscript').forEach((x) => x.remove()), main.textContent.replace(/\s+/g, ' ').trim()),
       };
     }
-    return { id, titulo: r.titulo, texto: r.texto, ig, utm, links, landing };
+    return { id, titulo: r.titulo, texto: r.texto, codigos: r.codigos, ig, utm, links, landing };
   }
 
   const proximo = (id) => { const l = id[0], n = +id.slice(1); return n >= 99 ? String.fromCharCode(l.charCodeAt(0) + 1) + '10' : l + (n + 1); };

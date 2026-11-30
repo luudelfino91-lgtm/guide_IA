@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i23 · Monte seu assistente tipo Jarvis — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Monte seu assistente tipo Jarvis</h1><p class="lead">Guia i23 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Monte seu assistente tipo Jarvis</p>
-<p>O OpenJarvis é um assistente de IA pessoal de código aberto (licença Apache 2.0), feito por laboratórios de pesquisa da Universidade de Stanford. A ideia dele é rodar no seu computador: o modelo de IA pode ficar na sua máquina, e a nuvem só entra se você quiser.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i23 · Monte seu assistente tipo Jarvis</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Monte seu assistente tipo Jarvis</h1><p class="meta-line"><span class="id">i23</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/i23/obrigado">ver original</a></p><div class="raw"><p>O OpenJarvis é um assistente de IA pessoal de código aberto (licença Apache 2.0), feito por laboratórios de pesquisa da Universidade de Stanford. A ideia dele é rodar no seu computador: o modelo de IA pode ficar na sua máquina, e a nuvem só entra se você quiser.</p>
 <p>Ele lê os seus e-mails, a agenda, as notas e os arquivos, pesquisa neles, monta um resumo do dia e pode responder em voz alta. Os conectores só leem os seus dados: ele resume e pesquisa, mas não manda e-mail nem marca reunião sozinho.</p>
 <p>O que você precisa: um computador com Mac, Windows ou Linux e uns minutos de internet boa. O OpenJarvis é grátis. Pagos à parte, só se você quiser: a voz do ElevenLabs e um modelo na nuvem, como o Claude.</p>
 <p>Siga na ordem: primeiro faça uma conversa funcionar, depois ligue voz, ferramentas e o resto. Ou pule pro passo 5 e deixe o Claude Code fazer com você.</p>
@@ -12,13 +10,15 @@
 <p>Quando terminar, digite jarvis pra começar a conversar. Se algo parecer estranho, jarvis doctor mostra o que está faltando. Os modelos maiores continuam baixando em segundo plano.</p>
 <p>Prefere um app? Na página de versões (releases) do GitHub tem o app de computador pra Mac (.dmg), Windows (.exe) e Linux.</p>
 <div class="lbl2">Comandos de instalação</div>
-<div class="code"># Mac, Linux e WSL2 (Terminal)
-curl -fsSL https://open-jarvis.github.io/OpenJarvis/install.sh | bash</div>
-<p># Windows (PowerShell)
-irm https://open-jarvis.github.io/OpenJarvis/install.ps1 | iex</p>
-<p># depois
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Mac, Linux e WSL2 (Terminal)
+curl -fsSL https://open-jarvis.github.io/OpenJarvis/install.sh | bash
+
+# Windows (PowerShell)
+irm https://open-jarvis.github.io/OpenJarvis/install.ps1 | iex
+
+# depois
 jarvis
-jarvis doctor</p>
+jarvis doctor</div></div>
 <h2>02 · 2. Escolha a voz</h2>
 <p>ElevenLabs ou a voz grátis do seu PC</p>
 <p>Com o ElevenLabs: crie uma conta em elevenlabs.io, vá em Voices, escolha a voz e copie o voice ID dela, que aparece nas opções da voz. Pra ele falar em português, escolha na Voice Library uma voz com o idioma Português. Depois, crie uma chave de API na sua conta do ElevenLabs. Confira os limites do seu plano por lá.</p>
@@ -26,13 +26,14 @@ jarvis doctor</p>
 <p>Antes de abrir o Jarvis, deixe a chave do ElevenLabs no Terminal (export, como no bloco). Aí rode jarvis chat --voice: você aperta Enter, fala, e ele responde em voz alta.</p>
 <p>Sem ElevenLabs: o OpenJarvis também tem a voz Kokoro, que roda no seu computador, de graça. É a opção padrão dele.</p>
 <div class="lbl2">Voz do ElevenLabs</div>
-<div class="code"># no arquivo ~/.openjarvis/config.toml
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># no arquivo ~/.openjarvis/config.toml
 [speech]
 tts_backend = &quot;elevenlabs&quot;
-voice_id = &quot;JBFqnCBsd6RMkjVDRZzb&quot;</div>
-<p># no Terminal, antes de abrir
+voice_id = &quot;JBFqnCBsd6RMkjVDRZzb&quot;
+
+# no Terminal, antes de abrir
 export ELEVENLABS_API_KEY=&quot;sua-chave-aqui&quot;
-jarvis chat --voice</p>
+jarvis chat --voice</div></div>
 <h2>03 · 3. Conecte suas ferramentas</h2>
 <p>E-mail, agenda, reuniões, notas, arquivos e chat</p>
 <p>Cada ferramenta tem o seu comando jarvis connect. Ele pede a chave ou abre o navegador pra você autorizar. Também dá pra fazer pelo app, em Agents &gt; Channels.</p>
@@ -41,14 +42,16 @@ jarvis chat --voice</p>
 <p>Notion: crie uma integração interna em notion.so/profile/integrations, copie o token e compartilhe com ela as páginas que o Jarvis pode ler. Depois, jarvis connect notion.</p>
 <p>Slack: jarvis connect slack (o guia oficial tem o modelo de app pronto pra colar). Reuniões (Granola): jarvis connect granola, com a chave de API do Granola, que só existe nos planos Business e Enterprise.</p>
 <div class="lbl2">Conectar</div>
-<div class="code"># Gmail, Agenda e Drive
-jarvis connect gdrive</div>
-<p># só o Gmail, com senha de app
-jarvis connect gmail_imap</p>
-<p># Notion, Slack e Granola
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Gmail, Agenda e Drive
+jarvis connect gdrive
+
+# só o Gmail, com senha de app
+jarvis connect gmail_imap
+
+# Notion, Slack e Granola
 jarvis connect notion
 jarvis connect slack
-jarvis connect granola</p>
+jarvis connect granola</div></div>
 <h2>04 · 4. Ligue o cérebro</h2>
 <p>Grátis no seu PC ou com o Claude</p>
 <p>Jeito grátis: o instalador já deixou o Ollama e um modelo pequeno prontos. Pra baixar outro (Qwen, Llama, Gemma, Mistral, DeepSeek…), use jarvis model pull com o nome do modelo, e jarvis model list mostra o que você tem. Modelo maior pensa melhor, mas pede um computador mais forte.</p>
@@ -56,27 +59,31 @@ jarvis connect granola</p>
 <p>Com a OpenRouter: uma chave só dá acesso a vários modelos. Use OPENROUTER_API_KEY e o nome do modelo começando com openrouter/.</p>
 <p>Dica: ponha um limite de gasto no console da Anthropic antes de deixar o Jarvis rodando sozinho.</p>
 <div class="lbl2">Claude como cérebro</div>
-<div class="code"># no Terminal
-export ANTHROPIC_API_KEY=&quot;sua-chave-aqui&quot;</div>
-<p># no arquivo ~/.openjarvis/config.toml
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># no Terminal
+export ANTHROPIC_API_KEY=&quot;sua-chave-aqui&quot;
+
+# no arquivo ~/.openjarvis/config.toml
 [engine]
-default = &quot;cloud&quot;</p>
-<p>[intelligence]
-default_model = &quot;claude-sonnet-5-5&quot;</p>
+default = &quot;cloud&quot;
+
+[intelligence]
+default_model = &quot;claude-sonnet-5-5&quot;</div></div>
 <h2>05 · 5. Peça pro Claude Code fazer com você</h2>
 <p>Você só aprova os comandos e faz os logins</p>
 <p>O Claude Code é o Claude trabalhando direto no seu computador: ele lê arquivos, roda comandos e edita a configuração. Precisa de uma assinatura do Claude (Pro ou Max) ou de uma conta no console da Anthropic.</p>
 <p>Abra o Claude Code numa pasta vazia e cole o prompt abaixo. Ele vai pedir permissão antes de cada comando: leia e aprove. As partes de login (Google, Notion, ElevenLabs) são com você, no navegador. Ele te diz onde clicar.</p>
 <p>Nunca cole as suas chaves de API no chat: deixe o Claude Code pôr no arquivo certo ou rode o export você mesmo.</p>
 <div class="lbl2">Prompt pro Claude Code</div>
-<div class="code">Quero instalar e configurar o OpenJarvis (github.com/open-jarvis/OpenJarvis) neste computador. Leia o README e a documentação oficial antes de cada passo e siga só o que estiver lá.</div>
-<p>1. Descubra meu sistema e rode o instalador oficial. Depois rode `jarvis doctor` e me diga se está tudo certo.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero instalar e configurar o OpenJarvis (github.com/open-jarvis/OpenJarvis) neste computador. Leia o README e a documentação oficial antes de cada passo e siga só o que estiver lá.
+
+1. Descubra meu sistema e rode o instalador oficial. Depois rode `jarvis doctor` e me diga se está tudo certo.
 2. Configure a voz: [ElevenLabs, com o voice ID que eu vou te passar / a voz grátis Kokoro].
 3. Conecte: [Gmail, Google Agenda, Google Drive, Notion]. Quando precisar de login ou de criar credencial, me explique em passos curtos onde clicar e espere eu terminar.
 4. Ligue o modelo: [o modelo grátis no Ollama / o Claude, com a minha chave de API].
-5. No fim, faça um teste: peça um resumo do meu dia e me mostre o resultado.</p>
-<p>Antes de rodar cada comando, explique em uma frase o que ele faz. Não mostre as minhas chaves na tela.
-Bônus: o resumo do dia em voz alta
+5. No fim, faça um teste: peça um resumo do meu dia e me mostre o resultado.
+
+Antes de rodar cada comando, explique em uma frase o que ele faz. Não mostre as minhas chaves na tela.</div></div>
+<p>Bônus: o resumo do dia em voz alta
 Bom dia, Jarvis</p>
 <p>O OpenJarvis tem um modo pronto de resumo matinal: junta e-mails, agenda, tarefas e notícias e lê em voz alta, com a personalidade &quot;jarvis&quot;. Pra ativar, rode jarvis init com --preset morning-digest-mac e --force (no Linux, o preset é morning-digest-linux). Depois gere o primeiro com jarvis digest --fresh.</p>
 <p>Todo dia no mesmo horário</p>
@@ -85,26 +92,5 @@ Bom dia, Jarvis</p>
 <p>O agente deep_research pesquisa nos documentos conectados e na internet e responde com as fontes. Pra ativar, rode jarvis init com --preset deep-research e --force.</p>
 <p>Seus dados</p>
 <p>Os conectores só leem. Com um modelo local, a conversa fica no seu computador; com o Claude ou a OpenRouter, o que você pergunta vai pro modelo na nuvem.</p>
-<p>Links
-OpenJarvis no GitHub
-Código aberto (Apache 2.0)
-Apps pra baixar (releases)
-GitHub
-Documentação do OpenJarvis
-Documentação oficial
-Conectores (Gmail, Google, Notion, Slack, Granola)
-Documentação oficial
-Resumo do dia (morning digest)
-Documentação oficial
-ElevenLabs
-Vozes
-Chave de API do Claude
-Console da Anthropic
-Claude Code
-Documentação oficial
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pelo simples: instala, conversa com o modelo grátis e só depois liga voz e ferramentas. Se travar em algum login, cola o erro no Claude Code e pede pra ele te explicar o que fazer. É assim que um assistente tipo Jarvis sai do filme e vira rotina.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/i23/guia.pdf">https://guias.avoraai.io/i23/guia.pdf</a></td><td>Caminho padrão /i23/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia i23</td><td><a href="https://guias.avoraai.io/i23/obrigado">https://guias.avoraai.io/i23/obrigado</a></td></tr><tr><td>OpenJarvis no GitHub Código aberto (Apache 2.0)</td><td><a href="https://github.com/open-jarvis/OpenJarvis">https://github.com/open-jarvis/OpenJarvis</a></td></tr><tr><td>Apps pra baixar (releases) GitHub</td><td><a href="https://github.com/open-jarvis/OpenJarvis/releases">https://github.com/open-jarvis/OpenJarvis/releases</a></td></tr><tr><td>Documentação do OpenJarvis Documentação oficial</td><td><a href="https://open-jarvis.github.io/OpenJarvis/">https://open-jarvis.github.io/OpenJarvis/</a></td></tr><tr><td>Conectores (Gmail, Google, Notion, Slack, Granola) Documentação oficia</td><td><a href="https://open-jarvis.github.io/OpenJarvis/user-guide/channels-and-connectors/">https://open-jarvis.github.io/OpenJarvis/user-guide/channels-and-connectors/</a></td></tr><tr><td>Resumo do dia (morning digest) Documentação oficial</td><td><a href="https://open-jarvis.github.io/OpenJarvis/user-guide/morning-digest/">https://open-jarvis.github.io/OpenJarvis/user-guide/morning-digest/</a></td></tr><tr><td>ElevenLabs Vozes</td><td><a href="https://elevenlabs.io">https://elevenlabs.io</a></td></tr><tr><td>Chave de API do Claude Console da Anthropic</td><td><a href="https://platform.claude.com">https://platform.claude.com</a></td></tr><tr><td>Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs">https://code.claude.com/docs</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfcTSr5IAjB/">instagram.com/p/DfcTSr5IAjB</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: assistente-jarvis-ia.</footer></div></body></html>
+<p>Comece pelo simples: instala, conversa com o modelo grátis e só depois liga voz e ferramentas. Se travar em algum login, cola o erro no Claude Code e pede pra ele te explicar o que fazer. É assim que um assistente tipo Jarvis sai do filme e vira rotina.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/open-jarvis/OpenJarvis">OpenJarvis no GitHub Código aberto (Apache 2.0)</a><span>github.com</span></li><li><a href="https://github.com/open-jarvis/OpenJarvis/releases">Apps pra baixar (releases) GitHub</a><span>github.com</span></li><li><a href="https://open-jarvis.github.io/OpenJarvis/">Documentação do OpenJarvis Documentação oficial</a><span>open-jarvis.github.io</span></li><li><a href="https://open-jarvis.github.io/OpenJarvis/user-guide/channels-and-connectors/">Conectores (Gmail, Google, Notion, Slack, Granola) Documentação oficia</a><span>open-jarvis.github.io</span></li><li><a href="https://open-jarvis.github.io/OpenJarvis/user-guide/morning-digest/">Resumo do dia (morning digest) Documentação oficial</a><span>open-jarvis.github.io</span></li><li><a href="https://elevenlabs.io">ElevenLabs Vozes</a><span>elevenlabs.io</span></li><li><a href="https://platform.claude.com">Chave de API do Claude Console da Anthropic</a><span>platform.claude.com</span></li><li><a href="https://code.claude.com/docs">Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DfcTSr5IAjB">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

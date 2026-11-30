@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m32 · Um sistema de crescimento com 5 repositórios e o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Um sistema de crescimento com 5 repositórios e o Claude</h1><p class="lead">Guia m32 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Um sistema de crescimento com 5 repositórios e o Claude</p>
-<p>A ideia: em vez de usar o Claude só pra escrever e-mail e legenda, você junta 5 programas abertos do GitHub e pede pro Claude Code montar com eles um sistema que cobre o caminho do cliente: encontrar → atender → organizar → agendar → acompanhar.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m32 · Um sistema de crescimento com 5 repositórios e o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Um sistema de crescimento com 5 repositórios e o Claude</h1><p class="meta-line"><span class="id">m32</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/m32/obrigado">ver original</a></p><div class="raw"><p>A ideia: em vez de usar o Claude só pra escrever e-mail e legenda, você junta 5 programas abertos do GitHub e pede pro Claude Code montar com eles um sistema que cobre o caminho do cliente: encontrar → atender → organizar → agendar → acompanhar.</p>
 <p>Os 5 são gratuitos e de código aberto, e você pode instalar no seu próprio servidor. Quase todos também têm uma versão pronta na nuvem, paga ou com plano grátis, que poupa a parte técnica. O Claude Code é quem lê a documentação de cada um, instala, configura e escreve as ligações entre eles.</p>
 <p>Precisa de: o Claude Code instalado (ele funciona com os planos pagos do Claude), um computador ou servidor com Docker pra rodar as versões abertas, e paciência pra ir uma etapa de cada vez. Comece pelo funil principal (passos 2 a 5) e só depois some a agenda e o painel.</p>
 <p>Passo a passo</p>
@@ -9,95 +7,106 @@
 <p>Abra o terminal e rode o comando de instalação (é o da documentação oficial, pra Mac e Linux; no Windows, veja o link no fim do guia). Depois crie uma pasta nova, entre nela e abra o Claude Code com claude.</p>
 <p>Na primeira mensagem, conte o que a sua empresa faz, quem é o seu cliente ideal e por onde os clientes falam com você hoje. É com isso que o Claude decide o que montar primeiro.</p>
 <div class="lbl2">No terminal</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
-<p>mkdir sistema-crescimento
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash
+
+mkdir sistema-crescimento
 cd sistema-crescimento
-claude</p>
+claude</div></div>
 <h2>02 · 2. Encontrar: Crawl4AI, o pesquisador de clientes</h2>
 <p>github.com/unclecode/crawl4ai · 87,7 mil estrelas · Apache-2.0</p>
 <p>Lê páginas de sites e devolve texto limpo e dados organizados, que o Claude analisa. Serve pra pesquisar empresas no perfil do seu cliente ideal, entender o que elas oferecem e preparar uma abordagem personalizada.</p>
 <p>Dá pra rodar no seu computador (Python) ou usar a versão na nuvem, que tem 1.000 créditos grátis por mês e se liga direto no Claude Code. Use só em páginas públicas que você tem permissão de ler, respeite os termos de cada site e a LGPD quando houver dado de pessoa.</p>
 <div class="lbl2">Pedido pronto pro Claude Code</div>
-<div class="code">Instale o Crawl4AI (github.com/unclecode/crawl4ai) seguindo o README.</div>
-<p>Meu cliente ideal: [tipo de empresa, cidade, tamanho].
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instale o Crawl4AI (github.com/unclecode/crawl4ai) seguindo o README.
+
+Meu cliente ideal: [tipo de empresa, cidade, tamanho].
 Vou te passar uma lista de sites públicos dessas empresas. Pra cada um:
 1. Leia só as páginas públicas (respeite o robots.txt).
 2. Anote o nome, o que a empresa oferece e pra quem.
 3. Dê uma nota de encaixe (alto, médio, baixo) com o motivo.
-4. Escreva uma ideia de abordagem personalizada em 2 frases.</p>
-<p>Salve tudo numa planilha chamada clientes.csv e me mostre os 5 melhores.</p>
+4. Escreva uma ideia de abordagem personalizada em 2 frases.
+
+Salve tudo numa planilha chamada clientes.csv e me mostre os 5 melhores.</div></div>
 <h2>03 · 3. Atender: Chatwoot, a caixa de entrada única</h2>
 <p>github.com/chatwoot/chatwoot · 40,4 mil estrelas · MIT</p>
 <p>Junta numa caixa só as conversas do chat do site, e-mail, WhatsApp, Instagram, Telegram e SMS, pra toda a equipe responder do mesmo lugar, com etiquetas, respostas prontas e distribuição automática.</p>
 <p>O Chatwoot tem um agente de IA próprio (o Captain). Pra usar o Claude, o caminho é um Agent Bot: o Chatwoot avisa um programa seu a cada mensagem nova, e esse programa (que o Claude Code escreve) sugere a resposta ou passa a conversa pra uma pessoa. Pode instalar no seu servidor ou usar o Chatwoot na nuvem.</p>
 <div class="lbl2">Pedido pronto pro Claude Code</div>
-<div class="code">Quero usar o Chatwoot (github.com/chatwoot/chatwoot) como caixa de entrada do meu atendimento.
-[Vou usar a versão na nuvem / Instale no meu servidor com Docker seguindo a documentação oficial.]</div>
-<p>Depois, monte um Agent Bot ligado ao Claude que:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero usar o Chatwoot (github.com/chatwoot/chatwoot) como caixa de entrada do meu atendimento.
+[Vou usar a versão na nuvem / Instale no meu servidor com Docker seguindo a documentação oficial.]
+
+Depois, monte um Agent Bot ligado ao Claude que:
 1. Responde dúvidas comuns usando só estas informações: [preços, horários, endereço, regras].
 2. Registra cada contato novo com nome, o que precisa e de onde veio.
 3. Coloca uma etiqueta (dúvida, orçamento, reclamação).
-4. Passa pra uma pessoa da equipe quando não souber ou quando o cliente pedir.</p>
-<p>Me explique cada passo antes de fazer e teste com uma conversa de mentira.</p>
+4. Passa pra uma pessoa da equipe quando não souber ou quando o cliente pedir.
+
+Me explique cada passo antes de fazer e teste com uma conversa de mentira.</div></div>
 <h2>04 · 4. Organizar: Twenty, o CRM</h2>
 <p>github.com/twentyhq/twenty · 61,4 mil estrelas · AGPL-3.0</p>
 <p>Um CRM aberto (o lugar onde ficam os contatos, as empresas e os negócios em andamento) que você monta do seu jeito: campos, telas, etapas do funil e automações. Tem versão na nuvem (twenty.com) e pode rodar no seu servidor com Docker.</p>
 <p>O próprio Twenty publica skills oficiais que funcionam no Claude Code. Com elas, o Claude entende como criar campos, telas e automações dentro do Twenty.</p>
 <div class="lbl2">No terminal: ver as skills oficiais do Twenty (comando do README)</div>
-<div class="code">npx skills add https://github.com/twentyhq/twenty/tree/agent-skills --list
-05
-5. O pedido pro funil no Twenty</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add https://github.com/twentyhq/twenty/tree/agent-skills --list</div></div>
+<h2>05 · 5. O pedido pro funil no Twenty</h2>
 <p>Cada oportunidade com dono, etapa e próximo passo</p>
 <p>Com o Twenty no ar e as skills instaladas, mande o pedido abaixo. O ponto principal é a ligação: todo contato novo do Chatwoot vira um registro no Twenty, sem ninguém digitar de novo.</p>
 <div class="lbl2">Pedido pronto pro Claude Code</div>
-<div class="code">Use as skills do Twenty pra montar o meu funil de vendas.</div>
-<p>Etapas: Novo, Conversando, Proposta, Fechado, Perdido.
-Em cada negócio quero: valor, origem do contato, responsável e próximo passo com data.</p>
-<p>Depois:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use as skills do Twenty pra montar o meu funil de vendas.
+
+Etapas: Novo, Conversando, Proposta, Fechado, Perdido.
+Em cada negócio quero: valor, origem do contato, responsável e próximo passo com data.
+
+Depois:
 1. Importe o arquivo clientes.csv (do Crawl4AI) como empresas na etapa Novo.
 2. Ligue o Chatwoot ao Twenty: todo contato novo vira um registro, sem duplicar quem já existe.
-3. Crie um aviso quando um negócio ficar 3 dias sem próximo passo.</p>
-<p>Me mostre como testar cada parte.</p>
+3. Crie um aviso quando um negócio ficar 3 dias sem próximo passo.
+
+Me mostre como testar cada parte.</div></div>
 <h2>06 · 6. Agendar: Cal.diy, a agenda</h2>
 <p>github.com/calcom/cal.diy · 50,3 mil estrelas · MIT</p>
 <p>É a versão aberta e mantida pela comunidade do Cal.com: o cliente vê os seus horários livres e marca sozinho. Ela roda no seu servidor e vem sem os recursos pagos do Cal.com (equipes, organizações, fluxos automáticos e outros).</p>
 <p>Atenção: o próprio README avisa que o Cal.diy é pra uso pessoal e quem sabe cuidar de servidor, e indica o Cal.com (cal.com, com plano grátis) pra uso comercial. Pra empresa, comece pelo Cal.com; a ligação com o CRM é a mesma ideia.</p>
 <div class="lbl2">Pedido pronto pro Claude Code</div>
-<div class="code">Quero que os clientes marquem reunião comigo sozinhos.
-[Vou usar o Cal.com na nuvem / Instale o Cal.diy (github.com/calcom/cal.diy) no meu servidor com Docker, seguindo o README.]</div>
-<p>1. Crie um tipo de evento &quot;Conversa inicial&quot; de 30 minutos, de segunda a sexta, das 9h às 18h.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero que os clientes marquem reunião comigo sozinhos.
+[Vou usar o Cal.com na nuvem / Instale o Cal.diy (github.com/calcom/cal.diy) no meu servidor com Docker, seguindo o README.]
+
+1. Crie um tipo de evento &quot;Conversa inicial&quot; de 30 minutos, de segunda a sexta, das 9h às 18h.
 2. Quando alguém marcar, crie ou atualize o contato no Twenty e mova o negócio pra etapa Conversando.
-3. Me mostre o link de agendamento pra eu colocar nas respostas do Chatwoot.</p>
+3. Me mostre o link de agendamento pra eu colocar nas respostas do Chatwoot.</div></div>
 <h2>07 · 7. Acompanhar: Metabase, o painel</h2>
 <p>github.com/metabase/metabase · 50,5 mil estrelas · AGPL-3.0</p>
 <p>Transforma os dados da empresa em painéis e relatórios, e deixa qualquer pessoa fazer perguntas aos dados sem saber SQL. Tem versão na nuvem (com teste grátis) e roda no seu computador com um comando do Docker.</p>
 <p>Ligado ao banco de dados do Twenty, ele mostra o funil inteiro: de onde vêm os contatos, quantos viram reunião, quantos viram cliente e quais serviços dão mais lucro.</p>
 <p>No terminal: rodar o Metabase (comando da documentação oficial; depois abra localhost:3000)</p>
-<div class="code">docker run -d -p 3000:3000 --name metabase metabase/metabase:v0.65.6
-08
-8. O pedido pro painel do dono</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">docker run -d -p 3000:3000 --name metabase metabase/metabase:v0.65.6</div></div>
+<h2>08 · 8. O pedido pro painel do dono</h2>
 <p>Decidir com número de verdade</p>
 <p>O Claude monta as perguntas e os gráficos; os números vêm dos seus dados. Se os dados estiverem bagunçados, o painel também vai estar: por isso o funil do passo 5 vem antes.</p>
 <div class="lbl2">Pedido pronto pro Claude Code</div>
-<div class="code">Ligue o Metabase ao banco de dados do Twenty, só com permissão de leitura.</div>
-<p>Monte um painel &quot;Crescimento&quot; com:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Ligue o Metabase ao banco de dados do Twenty, só com permissão de leitura.
+
+Monte um painel &quot;Crescimento&quot; com:
 1. Funil: contatos, qualificados, reuniões marcadas e clientes, por mês.
 2. Contatos por origem (Instagram, indicação, site, pesquisa).
 3. Quanto tempo um negócio leva de Novo até Fechado.
-4. Faturamento por serviço.</p>
-<p>Toda segunda às 8h, mande o painel pro meu e-mail. Me explique como ler cada gráfico.</p>
+4. Faturamento por serviço.
+
+Toda segunda às 8h, mande o painel pro meu e-mail. Me explique como ler cada gráfico.</div></div>
 <h2>09 · 9. Ligue tudo num fluxo só</h2>
 <p>O pedido do slide 9</p>
 <p>Se preferir que o Claude conduza do começo, mande este pedido logo no início e vá aprovando etapa por etapa. Ele monta primeiro o funil principal e só depois a agenda e o painel.</p>
 <div class="lbl2">Pedido pronto pro Claude Code</div>
-<div class="code">Quero montar um sistema de crescimento pra minha empresa com estes 5 repositórios do GitHub:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero montar um sistema de crescimento pra minha empresa com estes 5 repositórios do GitHub:
 - github.com/unclecode/crawl4ai (encontrar clientes)
 - github.com/chatwoot/chatwoot (atender)
 - github.com/twentyhq/twenty (organizar as vendas)
 - github.com/calcom/cal.diy (agendar; pra uso comercial, use o Cal.com)
-- github.com/metabase/metabase (acompanhar os números)</div>
-<p>Minha empresa: [o que vende, pra quem, por onde os clientes chegam hoje].</p>
-<p>Comece pelo funil: encontrar, atender, organizar. Leia o README de cada um, me explique cada passo antes de instalar, prefira a versão na nuvem quando for mais simples pra mim e me diga o que é pago. Teste cada etapa antes de seguir pra próxima.</p>
+- github.com/metabase/metabase (acompanhar os números)
+
+Minha empresa: [o que vende, pra quem, por onde os clientes chegam hoje].
+
+Comece pelo funil: encontrar, atender, organizar. Leia o README de cada um, me explique cada passo antes de instalar, prefira a versão na nuvem quando for mais simples pra mim e me diga o que é pago. Teste cada etapa antes de seguir pra próxima.</div></div>
 <h2>10 · 10. Checklist antes de usar com cliente de verdade</h2>
 <p>Confira item por item</p>
 <p>1. A pesquisa do Crawl4AI só lê páginas públicas e respeita os termos de cada site.</p>
@@ -117,30 +126,5 @@ Sem servidor? Use as versões na nuvem</p>
 <p>Crawl4AI (Apache-2.0), Chatwoot (MIT, com uma pasta enterprise à parte) e Cal.diy (MIT) são bem livres. Twenty e Metabase usam AGPL-3.0, com partes comerciais à parte: pra uso interno na empresa tudo bem; se for modificar e oferecer como serviço pra outros, leia a licença.</p>
 <p>Uma etapa de cada vez</p>
 <p>Monte o funil principal (encontrar, atender, organizar) e use por uma semana. Só depois some a agenda e o painel.</p>
-<p>Links
-Crawl4AI
-Repositório no GitHub
-Chatwoot
-Repositório no GitHub
-Agent Bots do Chatwoot
-Documentação do Chatwoot
-Twenty
-Repositório no GitHub
-Twenty com Docker
-Documentação do Twenty
-Cal.diy
-Repositório no GitHub
-Cal.com
-Versão comercial e planos
-Metabase
-Repositório no GitHub
-Metabase com Docker
-Documentação do Metabase
-Instalar o Claude Code
-Documentação oficial
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não tente ligar os 5 no primeiro dia. Comece pelo Chatwoot + Twenty: só de nenhum cliente se perder entre a conversa e o CRM, a empresa já ganha em organização.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m32/guia.pdf">https://guias.avoraai.io/m32/guia.pdf</a></td><td>Caminho padrão /m32/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m32</td><td><a href="https://guias.avoraai.io/m32/obrigado">https://guias.avoraai.io/m32/obrigado</a></td></tr><tr><td>Crawl4AI Repositório no GitHub</td><td><a href="https://github.com/unclecode/crawl4ai">https://github.com/unclecode/crawl4ai</a></td></tr><tr><td>Chatwoot Repositório no GitHub</td><td><a href="https://github.com/chatwoot/chatwoot">https://github.com/chatwoot/chatwoot</a></td></tr><tr><td>Agent Bots do Chatwoot Documentação do Chatwoot</td><td><a href="https://www.chatwoot.com/hc/user-guide/articles/1677497472-how-to-use-agent-bots">https://www.chatwoot.com/hc/user-guide/articles/1677497472-how-to-use-agent-bots</a></td></tr><tr><td>Twenty Repositório no GitHub</td><td><a href="https://github.com/twentyhq/twenty">https://github.com/twentyhq/twenty</a></td></tr><tr><td>Twenty com Docker Documentação do Twenty</td><td><a href="https://docs.twenty.com/developers/self-host/capabilities/docker-compose">https://docs.twenty.com/developers/self-host/capabilities/docker-compose</a></td></tr><tr><td>Cal.diy Repositório no GitHub</td><td><a href="https://github.com/calcom/cal.diy">https://github.com/calcom/cal.diy</a></td></tr><tr><td>Cal.com Versão comercial e planos</td><td><a href="https://cal.com/pricing">https://cal.com/pricing</a></td></tr><tr><td>Metabase Repositório no GitHub</td><td><a href="https://github.com/metabase/metabase">https://github.com/metabase/metabase</a></td></tr><tr><td>Metabase com Docker Documentação do Metabase</td><td><a href="https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker">https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgIrE85laKa/">https://www.instagram.com/p/DgIrE85laKa/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgIrE85laKa//">instagram.com/p/DgIrE85laKa/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: 5-repos-github-empresas.</footer></div></body></html>
+<p>Não tente ligar os 5 no primeiro dia. Comece pelo Chatwoot + Twenty: só de nenhum cliente se perder entre a conversa e o CRM, a empresa já ganha em organização.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/unclecode/crawl4ai">Crawl4AI Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/chatwoot/chatwoot">Chatwoot Repositório no GitHub</a><span>github.com</span></li><li><a href="https://www.chatwoot.com/hc/user-guide/articles/1677497472-how-to-use-agent-bots">Agent Bots do Chatwoot Documentação do Chatwoot</a><span>chatwoot.com</span></li><li><a href="https://github.com/twentyhq/twenty">Twenty Repositório no GitHub</a><span>github.com</span></li><li><a href="https://docs.twenty.com/developers/self-host/capabilities/docker-compose">Twenty com Docker Documentação do Twenty</a><span>docs.twenty.com</span></li><li><a href="https://github.com/calcom/cal.diy">Cal.diy Repositório no GitHub</a><span>github.com</span></li><li><a href="https://cal.com/pricing">Cal.com Versão comercial e planos</a><span>cal.com</span></li><li><a href="https://github.com/metabase/metabase">Metabase Repositório no GitHub</a><span>github.com</span></li><li><a href="https://www.metabase.com/docs/latest/installation-and-operation/running-metabase-on-docker">Metabase com Docker Documentação do Metabase</a><span>metabase.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DgIrE85laKa/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

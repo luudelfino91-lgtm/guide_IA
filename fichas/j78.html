@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j78 · Faça o Claude usar o navegador sozinho — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Faça o Claude usar o navegador sozinho</h1><p class="lead">Guia j78 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Faça o Claude usar o navegador sozinho</p>
-<p>O Agent Browser é uma ferramenta grátis e de código aberto da Vercel (a Vercel Labs) que dá um navegador pra IA. Com ele, o Claude abre um site, clica, preenche campos e confere o resultado, sem você encostar no mouse.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j78 · Faça o Claude usar o navegador sozinho</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Faça o Claude usar o navegador sozinho</h1><p class="meta-line"><span class="id">j78</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/j78/obrigado">ver original</a></p><div class="raw"><p>O Agent Browser é uma ferramenta grátis e de código aberto da Vercel (a Vercel Labs) que dá um navegador pra IA. Com ele, o Claude abre um site, clica, preenche campos e confere o resultado, sem você encostar no mouse.</p>
 <p>O pulo do gato: em vez de tirar foto da tela e adivinhar onde clicar, ele transforma a página numa lista curta de texto, com uma etiqueta em cada botão e em cada campo (@e1, @e2…). O Claude clica pela etiqueta, sem chutar.</p>
 <p>Ele funciona com o agente que você já usa no computador: Claude Code, Codex e outros. Tudo foi conferido no GitHub e no site oficial em 17 de novembro de 2026. Projeto assim muda rápido: se algum passo não bater, vale o que está nos links do fim.</p>
 <p>Passo a passo</p>
@@ -12,30 +10,30 @@
 <p>Dois comandos no terminal</p>
 <p>O primeiro instala a ferramenta. O segundo baixa o navegador que ela usa (um Chrome próprio pra testes, separado do seu). Isso só precisa ser feito uma vez.</p>
 <div class="lbl2">No terminal (Mac, Windows e Linux)</div>
-<div class="code">npm install -g agent-browser
-agent-browser install</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npm install -g agent-browser
+agent-browser install</div></div>
 <p>No Mac, dá pra trocar o primeiro comando por brew install agent-browser (Homebrew). No Linux, use agent-browser install --with-deps no segundo, que instala também o que o sistema precisa.</p>
 <p>Pra ver se deu certo: agent-browser open example.com e depois agent-browser snapshot -i. Aparece a lista da página com as etiquetas. Feche com agent-browser close.</p>
 <h2>03 · 3 · Ensinar o Claude a usar</h2>
 <p>Uma habilidade (skill) oficial do projeto</p>
 <p>O projeto tem uma habilidade pronta que explica pro Claude como usar a ferramenta. Instale com o comando abaixo, no terminal, dentro da pasta do seu projeto.</p>
 <div class="lbl2">No terminal</div>
-<div class="code">npx skills add vercel-labs/agent-browser</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add vercel-labs/agent-browser</div></div>
 <p>Prefere não instalar a habilidade? Cole estas duas linhas no arquivo CLAUDE.md do seu projeto (o README do projeto sugere o mesmo): “Use o agent-browser para automação de navegador. Antes do primeiro uso, rode agent-browser skills get core e siga.”</p>
 <h2>04 · 4 · O pedido pronto pro Claude</h2>
 <p>Copie, cole no Claude Code e troque o que está entre colchetes</p>
 <p>Abra o Claude Code na pasta do seu projeto e mande o pedido. Comece sempre com &quot;usa o agent-browser&quot;, pra ele usar o navegador em vez de tentar adivinhar.</p>
 <div class="lbl2">Pedido pronto (cole no Claude Code)</div>
-<div class="code">Usa o agent-browser pra fazer isso no navegador: [abre o site X, procura Y e me traz Z].
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o agent-browser pra fazer isso no navegador: [abre o site X, procura Y e me traz Z].
 Antes de cada clique, tira um snapshot e usa as etiquetas (@e1, @e2...). Depois de cada passo, confere se deu certo.
 Não compra nada, não envia formulário e não apaga nada sem me perguntar antes.
-No fim, me mostra o que você fez, passo a passo.</div>
+No fim, me mostra o que você fez, passo a passo.</div></div>
 <p>Exemplos pra colocar no lugar dos colchetes: abre o meu site em localhost:3000, preenche o formulário de contato com dados de teste e me diz se aparece a mensagem de enviado; pesquisa na Wikipédia o que é Agent Browser e me resume em 3 linhas; abre a página de preços do site X e me lista os planos.</p>
 <h2>05 · 5 · Assistir ao vivo</h2>
 <p>O painel que mostra a tela e cada ação</p>
 <p>O Agent Browser roda em segundo plano, sem janela, então não atrapalha o que você está fazendo. Pra ver o que ele está fazendo, ligue o painel ao vivo: ele mostra a tela do navegador e a lista de ações (abrir, clicar, digitar).</p>
 <div class="lbl2">No terminal</div>
-<div class="code">agent-browser dashboard start</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">agent-browser dashboard start</div></div>
 <p>Depois abra http://localhost:4848 no seu navegador. Toda sessão aparece lá sozinha. Pra desligar: agent-browser dashboard stop.</p>
 <p>Quer ver a janela do navegador de verdade, em vez do painel? Peça pro Claude usar a opção --headed.</p>
 <h2>06 · 6 · Os seus logins, com segurança</h2>
@@ -43,7 +41,7 @@ No fim, me mostra o que você fez, passo a passo.</div>
 <p>Dá pra deixar a IA entrar nos sites com login, só se você quiser. A opção --profile aceita o nome de um perfil do Chrome (aí ela entra com os logins dele) ou uma pasta, que vira um perfil próprio e fica salvo.</p>
 <p>Recomendação: não passe o seu perfil pessoal do Chrome, onde estão banco, e-mail e redes sociais. Por padrão a ferramenta não bloqueia nada: com o seu perfil, a IA teria acesso a tudo que está logado nele. Crie um perfil só pra IA e entre nele só nos sites que ela precisa.</p>
 <div class="lbl2">No terminal: abrir um perfil só pra IA e fazer o login à mão uma vez</div>
-<div class="code">agent-browser --profile ~/perfil-ia --headed open https://site-que-voce-quer.com</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">agent-browser --profile ~/perfil-ia --headed open https://site-que-voce-quer.com</div></div>
 <p>A janela abre, você faz o login nesse site e fecha com agent-browser close. Depois, peça pro Claude: “usa o agent-browser com --profile ~/perfil-ia”.</p>
 <p>Travas opcionais, pra quem quer ir além: --allowed-domains limita os sites que ele pode abrir e --confirm-actions pede a sua confirmação antes de ações como baixar ou enviar arquivos. Detalhes na página de segurança (links no fim).</p>
 <p>Bônus: antes de usar
@@ -71,4 +69,4 @@ Reel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Peça pro Claude testar o seu próprio site depois de cada mudança: abrir a página, clicar nos botões principais e preencher o formulário. Ele acha o erro antes do seu cliente.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j78/guia.pdf">https://guias.avoraai.io/j78/guia.pdf</a></td><td>Caminho padrão /j78/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j78</td><td><a href="https://guias.avoraai.io/j78/obrigado">https://guias.avoraai.io/j78/obrigado</a></td></tr><tr><td>Agent Browser no GitHub vercel-labs/agent-browser</td><td><a href="https://github.com/vercel-labs/agent-browser">https://github.com/vercel-labs/agent-browser</a></td></tr><tr><td>Site oficial agent-browser.dev</td><td><a href="https://agent-browser.dev">https://agent-browser.dev</a></td></tr><tr><td>Instalação Documentação oficial</td><td><a href="https://agent-browser.dev/installation">https://agent-browser.dev/installation</a></td></tr><tr><td>Painel ao vivo Documentação oficial</td><td><a href="https://agent-browser.dev/dashboard">https://agent-browser.dev/dashboard</a></td></tr><tr><td>Segurança Documentação oficial</td><td><a href="https://agent-browser.dev/security">https://agent-browser.dev/security</a></td></tr><tr><td>Instalar o Node.js Página oficial</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Reel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/reel/Df2UB10AAuA/">https://www.instagram.com/reel/Df2UB10AAuA/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/Df2UB10AAuA//">instagram.com/reel/Df2UB10AAuA/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: agent-browser-vercel.</footer></div></body></html>
+<p>Peça pro Claude testar o seu próprio site depois de cada mudança: abrir a página, clicar nos botões principais e preencher o formulário. Ele acha o erro antes do seu cliente.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/vercel-labs/agent-browser">Agent Browser no GitHub vercel-labs/agent-browser</a><span>github.com</span></li><li><a href="https://agent-browser.dev">Site oficial agent-browser.dev</a><span>agent-browser.dev</span></li><li><a href="https://agent-browser.dev/installation">Instalação Documentação oficial</a><span>agent-browser.dev</span></li><li><a href="https://agent-browser.dev/dashboard">Painel ao vivo Documentação oficial</a><span>agent-browser.dev</span></li><li><a href="https://agent-browser.dev/security">Segurança Documentação oficial</a><span>agent-browser.dev</span></li><li><a href="https://nodejs.org">Instalar o Node.js Página oficial</a><span>nodejs.org</span></li><li><a href="https://www.instagram.com/reel/Df2UB10AAuA/">Reel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

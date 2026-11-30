@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c54 · Claude + Codex no mesmo projeto com o Claudex Loop — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Claude + Codex no mesmo projeto com o Claudex Loop</h1><p class="lead">Guia c54 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Claude + Codex no mesmo projeto com o Claudex Loop</p>
-<p>Quando a mesma IA escreve o plano e depois revisa, ela tende a achar que está tudo certo: são os mesmos pontos cegos. O Claudex Loop é um plugin grátis (licença MIT) que põe duas IAs de empresas diferentes pra trabalhar juntas: o Claude planeja com você, o Codex (o agente de código da OpenAI) ataca o plano, e na hora de construir, quem não escreveu o código é quem confere.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c54 · Claude + Codex no mesmo projeto com o Claudex Loop</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Claude + Codex no mesmo projeto com o Claudex Loop</h1><p class="meta-line"><span class="id">c54</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/c54/obrigado">ver original</a></p><div class="raw"><p>Quando a mesma IA escreve o plano e depois revisa, ela tende a achar que está tudo certo: são os mesmos pontos cegos. O Claudex Loop é um plugin grátis (licença MIT) que põe duas IAs de empresas diferentes pra trabalhar juntas: o Claude planeja com você, o Codex (o agente de código da OpenAI) ataca o plano, e na hora de construir, quem não escreveu o código é quem confere.</p>
 <p>Onde colar cada comando: os que começam com / você cola dentro do Claude Code, na caixa de mensagem. Os outros você cola no terminal. Os pedidos ao Claudex Loop são escritos em inglês, do jeito que o projeto ensina, mas o resto da conversa pode ser em português.</p>
 <p>Tudo foi conferido no repositório chaseai-yt/claudex-loop e na documentação oficial em 23 de outubro de 2026 (o projeto tinha 3,2 mil estrelas no GitHub). Comandos mudam, então confira no link do projeto.</p>
 <p>Passo a passo</p>
@@ -8,23 +6,23 @@
 <p>Claude Code, Codex e Python</p>
 <p>O ciclo completo precisa de dois programas instalados e com login: o Claude Code (que vem nos planos pagos do Claude) e o Codex, da OpenAI, que entra pelos planos Plus, Pro, Business, Edu ou Enterprise do ChatGPT. Também precisa do Python 3.10 ou mais novo, que roda a parte que liga os dois. Não precisa de chave de API.</p>
 <div class="lbl2">No terminal, um por vez, pra conferir</div>
-<div class="code">claude --version
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --version
 claude auth status
-python3 --version</div>
+python3 --version</div></div>
 <p>Se o python3 --version mostrar algo abaixo de 3.10, atualize o Python antes de seguir.</p>
 <h2>02 · Instale o Codex e entre na conta</h2>
 <p>O agente de código da OpenAI</p>
 <p>O Codex roda no terminal, igual ao Claude Code. Instale pelo npm (precisa do Node.js) e abra ele uma vez: na primeira tela, escolha Sign in with ChatGPT e entre com a sua conta.</p>
 <div class="lbl2">No terminal</div>
-<div class="code">npm install -g @openai/codex
-codex</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npm install -g @openai/codex
+codex</div></div>
 <p>Pra conferir se deu certo, rode codex --version e codex login status no terminal.</p>
 <h2>03 · Instale o plugin no Claude Code</h2>
 <p>Os dois comandos do carrossel</p>
 <p>O primeiro comando adiciona a loja de plugins do projeto. O segundo instala o Claudex Loop. Se o Claude Code abrir o painel do plugin, escolha onde instalar e confirme.</p>
 <div class="lbl2">Cole no Claude Code, um comando por vez</div>
-<div class="code">/plugin marketplace add chaseai-yt/claudex-loop
-/plugin install claudex-loop@claudex-loop</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add chaseai-yt/claudex-loop
+/plugin install claudex-loop@claudex-loop</div></div>
 <p>Quer receber as atualizações sozinho? Ligue a atualização automática do marketplace no menu do /plugin.</p>
 <p>Se o plugin não aparecer, abra uma conversa nova no Claude Code.</p>
 <h2>04 · Peça o plano e deixe o Codex atacar</h2>
@@ -34,13 +32,13 @@ codex</div>
 <p>Fase 1, Perguntas: ele só pergunta o que muda o resultado. Cada pergunta vem com a recomendação, o porquê e o custo de errar. Perguntas independentes vêm juntas, e dá pra responder accept all remaining recommendations pra aceitar todas as recomendações que faltam. No fim, ele escreve o PLAN.md com o que fazer e como provar que funcionou.</p>
 <p>Fase 2, Revisão: o Codex lê o plano sem poder mexer em nenhum arquivo e devolve achados com prova. O Claude aceita ou recusa cada um, com o motivo, e manda o plano revisado de volta pra mesma conversa do Codex. Isso se repete até o veredito APPROVED ou até o teto de rodadas (5, por padrão). Impasse aparece como impasse, nunca vira aprovação, e se o plano mudar, a aprovação perde a validade.</p>
 <div class="lbl2">Escreva no Claude Code (só o plano, sem construir)</div>
-<div class="code">claudex this plan</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claudex this plan</div></div>
 <p>Já tem um plano escrito? Acrescente mode=review e o caminho dele, como plan=docs/plano.md, e ele pula direto pra revisão. Com rounds=3, o teto vira 3 rodadas.</p>
 <h2>05 · Construa e deixe o rival conferir</h2>
 <p>A fase 3</p>
 <p>Pedir só o plano não libera a construção. Pra planejar e já construir, peça a tarefa inteira. Por padrão, quem constrói é o Claude, e depois uma sessão nova do Codex inspeciona o código. Com builder=codex, o Codex constrói e uma sessão nova do Claude inspeciona. Os testes do plano rodam à parte, e no fim você recebe as mudanças e o que ficou pendente.</p>
 <div class="lbl2">Escreva no Claude Code (planeja e constrói)</div>
-<div class="code">claudex this feature — plan and implement it</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claudex this feature — plan and implement it</div></div>
 <p>Pra o Codex construir: claudex this feature, builder=codex.</p>
 <p>Commit, push e publicação seguem as instruções que você já usa no projeto.</p>
 <h2>06 · Leia o registro no fim</h2>
@@ -68,4 +66,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece só com o plano: peça claudex this plan numa funcionalidade de verdade e leia o PLAN-REVIEW-LOG.md com calma. Você vai ver o que o Codex achou que o Claude deixou passar, e aí decide se vale liberar a construção. Lembra que as duas IAs gastam o limite dos seus planos, então guarde o ciclo completo pras tarefas que valem o esforço.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c54/guia.pdf">https://guias.avoraai.io/c54/guia.pdf</a></td><td>Caminho padrão /c54/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c54</td><td><a href="https://guias.avoraai.io/c54/obrigado">https://guias.avoraai.io/c54/obrigado</a></td></tr><tr><td>Claudex Loop chaseai-yt/claudex-loop</td><td><a href="https://github.com/chaseai-yt/claudex-loop">https://github.com/chaseai-yt/claudex-loop</a></td></tr><tr><td>Codex CLI openai/codex</td><td><a href="https://github.com/openai/codex">https://github.com/openai/codex</a></td></tr><tr><td>Instalar plugins no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/discover-plugins">https://code.claude.com/docs/en/discover-plugins</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De2QcqJANY8/">instagram.com/p/De2QcqJANY8</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-codex-loop.</footer></div></body></html>
+<p>Comece só com o plano: peça claudex this plan numa funcionalidade de verdade e leia o PLAN-REVIEW-LOG.md com calma. Você vai ver o que o Codex achou que o Claude deixou passar, e aí decide se vale liberar a construção. Lembra que as duas IAs gastam o limite dos seus planos, então guarde o ciclo completo pras tarefas que valem o esforço.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/chaseai-yt/claudex-loop">Claudex Loop chaseai-yt/claudex-loop</a><span>github.com</span></li><li><a href="https://github.com/openai/codex">Codex CLI openai/codex</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Instalar plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/De2QcqJANY8">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

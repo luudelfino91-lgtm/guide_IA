@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n63 · Faça o Claude Code assistir qualquer vídeo — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Faça o Claude Code assistir qualquer vídeo</h1><p class="lead">Guia n63 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Faça o Claude Code assistir qualquer vídeo</p>
-<p>Se você cola um link do YouTube no chat do Claude, ele não assiste o vídeo. A skill grátis /watch (projeto aberto bradautomates/claude-video, licença MIT, mais de 22 mil estrelas no GitHub) resolve isso no Claude Code: ela baixa o vídeo, tira imagens das cenas, pega cada palavra com o minuto em que foi dita e entrega tudo pro Claude.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n63 · Faça o Claude Code assistir qualquer vídeo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Faça o Claude Code assistir qualquer vídeo</h1><p class="meta-line"><span class="id">n63</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/n63/obrigado">ver original</a></p><div class="raw"><p>Se você cola um link do YouTube no chat do Claude, ele não assiste o vídeo. A skill grátis /watch (projeto aberto bradautomates/claude-video, licença MIT, mais de 22 mil estrelas no GitHub) resolve isso no Claude Code: ela baixa o vídeo, tira imagens das cenas, pega cada palavra com o minuto em que foi dita e entrega tudo pro Claude.</p>
 <p>Onde funciona: no Claude Code, seja numa sessão Code do app do Claude no computador, no VS Code ou no terminal. Onde não funciona: no chat normal do Claude e no Cowork. Pra usar o Claude Code você precisa de um plano pago do Claude (Pro, Max, Ultra, Team ou Enterprise) ou de uma conta no Console.</p>
 <p>Escolha um jeito de instalar (passo 1 ou passo 2), faça o passo 3 na primeira vez e depois é só usar os prompts.</p>
 <p>A instalação e os 5 prompts</p>
@@ -10,55 +8,51 @@
 <p>2. Entre em Plugins, clique em Add e escolha Add marketplace, depois Add from a repository.</p>
 <p>3. No campo URL, cole o endereço abaixo e clique em Sync.</p>
 <div class="lbl2">Endereço pra colar</div>
-<div class="code">https://github.com/bradautomates/claude-video</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://github.com/bradautomates/claude-video</div></div>
 <p>4. Procure Watch na lista que apareceu e instale. Só adicionar a lista não instala a skill.</p>
 <p>5. Abra uma sessão Code (não o chat) e peça pra usar a skill watch. Se você não encontrar esses botões, atualize o app do Claude.</p>
 <h2>02 · Ou: instalar no Claude Code (terminal ou VS Code)</h2>
 <p>Dois comandos, um de cada vez</p>
 <p>Abra o Claude Code (no terminal, digite claude) e mande estes dois comandos dentro dele, um por vez. O primeiro adiciona a lista de plugins do projeto; o segundo abre a tela do plugin pra você escolher onde instalar e confirmar.</p>
 <div class="lbl2">Comandos pra colar no Claude Code</div>
-<div class="code">/plugin marketplace add bradautomates/claude-video
-/plugin install watch@claude-video</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add bradautomates/claude-video
+/plugin install watch@claude-video</div></div>
 <p>Se ele pedir, rode /reload-plugins ou abra uma sessão nova. Depois, digite /watch e escolha /watch:watch na lista que aparece. No VS Code, o caminho é o mesmo pela tela de plugins: digite /plugins, adicione bradautomates/claude-video em Marketplaces e instale o watch.</p>
 <h2>03 · Na primeira vez: deixe o Claude preparar tudo</h2>
 <p>Ele confere os programas que faltam</p>
 <p>A skill usa três programas gratuitos: Python 3.10 ou mais novo, FFmpeg (mexe em vídeo) e yt-dlp (baixa vídeo). No Mac, ela instala o que faltar pelo Homebrew. Pra conferir, mande isto no Claude Code:</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Use the watch skill&#x27;s bundled setup.py to check dependencies in this session.
-Tell me which tools are missing and help me install them here.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use the watch skill&#x27;s bundled setup.py to check dependencies in this session.
+Tell me which tools are missing and help me install them here.</div></div>
 <p>Na primeira vez, a skill pergunta como ver os vídeos. Escolha local pra funcionar do jeito do carrossel: ela tira as imagens das cenas e pega a transcrição no seu computador, sem chave e sem mandar o vídeo pra ninguém. A outra opção, gemini, usa uma chave grátis do Google AI Studio e manda o vídeo pro Google, que assiste e responde.</p>
 <p>Vídeos de até uns 10 minutos dão a resposta mais precisa. Em vídeo longo, peça um trecho de cada vez (prompt 4).</p>
 <h2>04 · Prompt 1: as 5 coisas que importam</h2>
 <p>Pula o vídeo longo e assiste só o que interessa</p>
 <p>Troque [link] pelo endereço do vídeo (YouTube ou outro site público) ou pelo nome de um arquivo de vídeo da pasta aberta.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">/watch [link] me dá as 5 coisas que mais importam nesse vídeo, com o minuto exato de cada uma e uma frase explicando por que ela importa.
-05
-Prompt 2: tutorial vira passo a passo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/watch [link] me dá as 5 coisas que mais importam nesse vídeo, com o minuto exato de cada uma e uma frase explicando por que ela importa.</div></div>
+<h2>05 · Prompt 2: tutorial vira passo a passo</h2>
 <p>Com os cliques que ninguém fala em voz alta</p>
 <p>Como o Claude também vê a tela, o passo a passo inclui onde a pessoa clicou, mesmo quando ela não fala.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">/watch [link] transforma esse tutorial num passo a passo numerado em português. Em cada passo, diz o que fazer, onde clicar (o nome do botão ou menu que aparece na tela) e o minuto do vídeo.
-06
-Prompt 3: como esse vídeo abre?</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/watch [link] transforma esse tutorial num passo a passo numerado em português. Em cada passo, diz o que fazer, onde clicar (o nome do botão ou menu que aparece na tela) e o minuto do vídeo.</div></div>
+<h2>06 · Prompt 3: como esse vídeo abre?</h2>
 <p>Copia o que funciona num vídeo que bombou</p>
 <p>Use num vídeo que deu muito certo, seu ou de outra pessoa, pra entender a estrutura e fazer o seu melhor. Inspire-se na estrutura, não copie o conteúdo.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">/watch [link] como esse vídeo abre? Me mostra o que aparece na tela e o que é dito nos 3 primeiros segundos, quantos cortes ele tem, todo texto que aparece na tela com o minuto, e como ele é montado do começo ao fim. No final, me dá 3 ideias pra eu usar essa estrutura no meu vídeo sobre [seu tema].
-07
-Prompt 4: só um trecho</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/watch [link] como esse vídeo abre? Me mostra o que aparece na tela e o que é dito nos 3 primeiros segundos, quantos cortes ele tem, todo texto que aparece na tela com o minuto, e como ele é montado do começo ao fim. No final, me dá 3 ideias pra eu usar essa estrutura no meu vídeo sobre [seu tema].</div></div>
+<h2>07 · Prompt 4: só um trecho</h2>
 <p>Pra vídeo longo ou um momento específico</p>
 <p>--start e --end fazem ele olhar só o pedaço que você escolher, com mais detalhe.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">/watch [link] --start 12:00 --end 14:00 explica em detalhe o que acontece nesse trecho, o que é dito e o que aparece na tela.
-08
-Prompt 5: tudo o que aparece na tela</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/watch [link] --start 12:00 --end 14:00 explica em detalhe o que acontece nesse trecho, o que é dito e o que aparece na tela.</div></div>
+<h2>08 · Prompt 5: tudo o que aparece na tela</h2>
 <p>Sites, ferramentas e textos citados no vídeo</p>
 <p>Bom pra não ficar pausando o vídeo pra anotar link, nome de ferramenta ou o texto de um slide.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">/watch [link] lista tudo o que aparece escrito na tela: sites, ferramentas, comandos e textos de slide, com o minuto em que aparece cada um.
-Bônus: pra dar certo de primeira
-Comece com um vídeo curto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/watch [link] lista tudo o que aparece escrito na tela: sites, ferramentas, comandos e textos de slide, com o minuto em que aparece cada um.</div></div>
+<p>Bônus: pra dar certo de primeira
+Comece com um vídeo curto</p>
 <p>No primeiro teste, use um vídeo de 1 a 3 minutos. A resposta vem mais rápida e você vê como a skill trabalha.</p>
 <p>Texto pequeno na tela?</p>
 <p>Acrescente --resolution 1024 no pedido. As imagens saem maiores e o Claude lê melhor o que está escrito.</p>
@@ -66,18 +60,5 @@ Comece com um vídeo curto</div>
 <p>A skill usa primeiro a legenda do próprio vídeo. Se o vídeo não tem legenda, ela ainda vê as imagens; pra ter a fala também, peça pro Claude configurar a transcrição local (WhisperX) na skill.</p>
 <p>Vídeo privado não abre</p>
 <p>A skill funciona com vídeo público ou com arquivo que está no seu computador. Pra vídeo seu que não está publicado, coloque o arquivo na pasta do projeto e use o nome dele no lugar do link.</p>
-<p>Links
-claude-video (skill /watch)
-Repositório no GitHub
-Instalar e usar plugins no Claude Code
-Documentação oficial
-Instalar o Claude Code
-Documentação oficial
-Planos do Claude
-Página oficial
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>O prompt que mais economiza tempo é o 3: pega o vídeo que mais bombou no seu nicho e pede pro Claude desmontar a abertura. Em 2 minutos você entende o que levaria uma tarde assistindo. Só não esquece: a estrutura você pode usar, o conteúdo de outra pessoa não.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n63/guia.pdf">https://guias.avoraai.io/n63/guia.pdf</a></td><td>Caminho padrão /n63/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n63</td><td><a href="https://guias.avoraai.io/n63/obrigado">https://guias.avoraai.io/n63/obrigado</a></td></tr><tr><td>claude-video (skill /watch) Repositório no GitHub</td><td><a href="https://github.com/bradautomates/claude-video">https://github.com/bradautomates/claude-video</a></td></tr><tr><td>Instalar e usar plugins no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/discover-plugins">https://code.claude.com/docs/en/discover-plugins</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Planos do Claude Página oficial</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgTENG7oU46/">https://www.instagram.com/p/DgTENG7oU46/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgTENG7oU46//">instagram.com/p/DgTENG7oU46/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: claude-code-assiste-videos.</footer></div></body></html>
+<p>O prompt que mais economiza tempo é o 3: pega o vídeo que mais bombou no seu nicho e pede pro Claude desmontar a abertura. Em 2 minutos você entende o que levaria uma tarde assistindo. Só não esquece: a estrutura você pode usar, o conteúdo de outra pessoa não.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/bradautomates/claude-video">claude-video (skill /watch) Repositório no GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Instalar e usar plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Página oficial</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DgTENG7oU46/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -64,3 +64,7 @@ Comandos úteis em `fonte/`:
 - Os scripts `build.py`, `make_pkg.py`, `portfolio.py` e `rebrand.py` são do fluxo antigo e ficam só por histórico.
 
 Requisitos: Python 3 (somente biblioteca padrão) para importar e gerar; Chrome para a coleta manual.
+
+## Uso
+
+Índice com busca, filtro por tema, ordenação e paginação (50 por vez). Nas fichas, cada prompt tem botão **Copiar** com o texto completo.

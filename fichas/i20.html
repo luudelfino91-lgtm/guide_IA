@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i20 · Faça o seu jogo 3D com o Claude, no passo a passo do Sumiro — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Faça o seu jogo 3D com o Claude, no passo a passo do Sumiro</h1><p class="lead">Guia i20 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Faça o seu jogo 3D com o Claude, no passo a passo do Sumiro</p>
-<p>Em 3 de novembro de 2026, o desenvolvedor Shikhar (@xikhar no X) mostrou o Sumiro, um jogo 3D com cara de pintura a nanquim que ele fez em 24 horas. O jogo está no ar e roda no navegador: xikhar.github.io/sumiro.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i20 · Faça o seu jogo 3D com o Claude, no passo a passo do Sumiro</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Faça o seu jogo 3D com o Claude, no passo a passo do Sumiro</h1><p class="meta-line"><span class="id">i20</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/i20/obrigado">ver original</a></p><div class="raw"><p>Em 3 de novembro de 2026, o desenvolvedor Shikhar (@xikhar no X) mostrou o Sumiro, um jogo 3D com cara de pintura a nanquim que ele fez em 24 horas. O jogo está no ar e roda no navegador: xikhar.github.io/sumiro.</p>
 <p>Ele juntou várias IAs. As imagens e o vídeo saíram de geradores de imagem e de vídeo, porque o Claude não cria imagem. Já o código, as fases, a física e as correções ficaram com o Claude Opus 5.5, dentro do Claude Code. Ele mesmo avisou dois limites: a música ficou fraca, porque o Claude não ouve áudio, e o vídeo de demonstração parece travado porque quem joga nele é um robô controlado pelo Claude.</p>
 <p>Aqui estão os 6 passos dele explicados, as ferramentas e um prompt pronto pra cada etapa. Comece pequeno: uma fase só, um personagem só. Dá pra crescer depois.</p>
 <p>Antes de tudo: as ferramentas</p>
@@ -17,46 +15,42 @@
 <p>Ele gerou um vídeo curto com o Flux 3 Max mostrando o mundo e o herói. Esse vídeo virou o guia de tudo: cores, cenário, roupa do personagem. A ideia veio do projeto Video2Game, do @OdinLovis.</p>
 <p>Use o Claude pra escrever o pedido do vídeo e cole no gerador de vídeo que você preferir:</p>
 <div class="lbl2">Prompt 1 (mande pro Claude)</div>
-<div class="code">Quero criar um jogo 3D de aventura que roda no navegador. A ideia: [DESCREVA O JOGO EM 2 FRASES, EX.: um viajante sobe uma montanha cheia de névoa até um templo]. O estilo visual: [EX.: pintura a nanquim, tons de papel antigo e céu vermelho]. Escreva em inglês um prompt de vídeo de 8 segundos pra um gerador de vídeo por IA, em terceira pessoa, mostrando o personagem andando pelo cenário, câmera atrás dele, como num jogo. Descreva o personagem, a roupa, o cenário, a luz e o movimento da câmera.
-03
-Passo 2: construir o mundo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero criar um jogo 3D de aventura que roda no navegador. A ideia: [DESCREVA O JOGO EM 2 FRASES, EX.: um viajante sobe uma montanha cheia de névoa até um templo]. O estilo visual: [EX.: pintura a nanquim, tons de papel antigo e céu vermelho]. Escreva em inglês um prompt de vídeo de 8 segundos pra um gerador de vídeo por IA, em terceira pessoa, mostrando o personagem andando pelo cenário, câmera atrás dele, como num jogo. Descreva o personagem, a roupa, o cenário, a luz e o movimento da câmera.</div></div>
+<h2>03 · Passo 2: construir o mundo</h2>
 <p>Do vídeo pro 3D</p>
 <p>Ele tirou prints do vídeo, refez os objetos no Blender e colocou tudo numa cena em Three.js. No Claude Code, usou os fluxos dinâmicos: vários agentes do Claude trabalhando ao mesmo tempo, uns construindo e outros conferindo.</p>
 <p>Crie uma pasta vazia pro jogo, abra no Claude Code, coloque os prints dentro dela e mande:</p>
 <div class="lbl2">Prompt 2 (no Claude Code)</div>
-<div class="code">Nesta pasta tem prints do visual que eu quero no meu jogo. Crie um jogo 3D em Three.js que roda no navegador, com uma primeira fase inspirada nesses prints: [DESCREVA A FASE, EX.: uma trilha estreita na encosta de uma montanha, com pinheiros e névoa]. Use formas simples no lugar dos objetos por enquanto, câmera em terceira pessoa atrás do personagem e controles com as teclas W, A, S, D e espaço pra pular. Explique como eu abro o jogo no navegador. Depois de construir, confira se roda sem erro.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Nesta pasta tem prints do visual que eu quero no meu jogo. Crie um jogo 3D em Three.js que roda no navegador, com uma primeira fase inspirada nesses prints: [DESCREVA A FASE, EX.: uma trilha estreita na encosta de uma montanha, com pinheiros e névoa]. Use formas simples no lugar dos objetos por enquanto, câmera em terceira pessoa atrás do personagem e controles com as teclas W, A, S, D e espaço pra pular. Explique como eu abro o jogo no navegador. Depois de construir, confira se roda sem erro.</div></div>
 <p>Os fluxos dinâmicos estão em todos os planos pagos (no Pro, ligue em /config). Pra pedir um fluxo numa tarefa, escreva a palavra ultracode no começo do pedido. Pra deixar ligado na sessão inteira, digite /effort ultracode.</p>
 <h2>04 · Passo 3: criar o personagem</h2>
 <p>4 vistas, modelo 3D e animação</p>
 <p>Ele tirou print do herói no vídeo, gerou 4 vistas (frente, lado, costas e o outro lado) com o GPT Image, transformou em modelo 3D no Tripo e pediu pro Opus pôr física de tecido e animações.</p>
 <p>Baixe o modelo do Tripo no formato GLB, coloque na pasta do jogo e mande:</p>
 <div class="lbl2">Prompt 3 (no Claude Code)</div>
-<div class="code">Coloquei o arquivo [NOME DO ARQUIVO].glb na pasta. Ele é o personagem principal. Troque o personagem provisório por esse modelo, com o tamanho certo pro cenário. Faça ele andar, correr e pular com animação, e deixe a roupa e o lenço balançando com o movimento, como tecido. Se o modelo não tiver esqueleto pra animação, me diga o que fazer e use uma animação simples enquanto isso.
-05
-Passo 4: testar a jogabilidade</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Coloquei o arquivo [NOME DO ARQUIVO].glb na pasta. Ele é o personagem principal. Troque o personagem provisório por esse modelo, com o tamanho certo pro cenário. Faça ele andar, correr e pular com animação, e deixe a roupa e o lenço balançando com o movimento, como tecido. Se o modelo não tiver esqueleto pra animação, me diga o que fazer e use uma animação simples enquanto isso.</div></div>
+<h2>05 · Passo 4: testar a jogabilidade</h2>
 <p>Antes de construir mais</p>
 <p>Antes de criar mais fases, ele jogou o protótipo pra ver se era divertido e se funcionava. É o passo que mais economiza tempo: consertar a base agora sai muito mais barato do que depois.</p>
 <div class="lbl2">Prompt 4 (no Claude Code)</div>
-<div class="code">Joguei a primeira fase. O que eu senti: [EX.: o pulo está curto, a câmera entra na parede, o personagem escorrega nas pedras]. Corrija esses pontos e faça uma lista do que mais pode estar estranho no controle, na câmera e nas colisões. Depois me diga o que eu devo testar de novo.
-06
-Passo 5: o agente constrói o mundo inteiro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Joguei a primeira fase. O que eu senti: [EX.: o pulo está curto, a câmera entra na parede, o personagem escorrega nas pedras]. Corrija esses pontos e faça uma lista do que mais pode estar estranho no controle, na câmera e nas colisões. Depois me diga o que eu devo testar de novo.</div></div>
+<h2>06 · Passo 5: o agente constrói o mundo inteiro</h2>
 <p>Uma arte conceitual pra cada fase</p>
 <p>Com a base pronta, ele usou o GPT Image pra criar a arte conceitual de cada fase no mesmo estilo, até 8 imagens por fase. Essas imagens viram o pedido pro Claude montar as fases.</p>
 <p>Peça ao Claude os pedidos de imagem, gere no seu gerador de imagem e salve as artes na pasta do jogo:</p>
 <div class="lbl2">Prompt 5 (mande pro Claude)</div>
-<div class="code">Meu jogo tem este estilo: [DESCREVA O ESTILO]. Quero [NÚMERO] fases, nesta ordem: [EX.: a trilha, a ponte de corda, o pátio do templo, o lago com névoa, o desfiladeiro com neve]. Pra cada fase, escreva em inglês 4 prompts de arte conceitual pra um gerador de imagem, sempre no mesmo estilo, mostrando o cenário de ângulos diferentes, com o personagem pequeno, de costas, e sem nenhum texto na imagem.
-07
-Passo 6: construir as fases e repetir</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Meu jogo tem este estilo: [DESCREVA O ESTILO]. Quero [NÚMERO] fases, nesta ordem: [EX.: a trilha, a ponte de corda, o pátio do templo, o lago com névoa, o desfiladeiro com neve]. Pra cada fase, escreva em inglês 4 prompts de arte conceitual pra um gerador de imagem, sempre no mesmo estilo, mostrando o cenário de ângulos diferentes, com o personagem pequeno, de costas, e sem nenhum texto na imagem.</div></div>
+<h2>07 · Passo 6: construir as fases e repetir</h2>
 <p>Jogar, contar os bugs, corrigir</p>
 <p>Cada arte conceitual virou uma fase 3D jogável. Depois foi o ciclo: jogar, contar os bugs, deixar os agentes corrigirem e melhorarem os objetos, e repetir.</p>
 <div class="lbl2">Prompt 6 (no Claude Code)</div>
-<div class="code">ultracode: na pasta arte/fase-[NÚMERO] tem as artes conceituais da próxima fase. Construa essa fase em 3D seguindo as artes, ligada ao fim da fase anterior. Use agentes em paralelo: um constrói o cenário, outro cuida dos desafios (saltos, quebra-cabeça ou inimigos), e outro joga e confere se dá pra chegar do começo ao fim. No fim, me mande a lista do que mudou e do que ainda está com problema.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">ultracode: na pasta arte/fase-[NÚMERO] tem as artes conceituais da próxima fase. Construa essa fase em 3D seguindo as artes, ligada ao fim da fase anterior. Use agentes em paralelo: um constrói o cenário, outro cuida dos desafios (saltos, quebra-cabeça ou inimigos), e outro joga e confere se dá pra chegar do começo ao fim. No fim, me mande a lista do que mudou e do que ainda está com problema.</div></div>
 <p>Achou um bug? Descreva o que aconteceu, onde e o que você esperava. Quanto mais exato, mais rápido o Claude acerta.</p>
 <h2>08 · Quer testar a ideia antes?</h2>
 <p>Direto no chat do Claude, sem instalar nada</p>
 <p>Antes de abrir o Claude Code, dá pra ver se a ideia funciona numa conversa normal em claude.ai. O Claude monta um jogo simples que roda ali mesmo, ao lado do chat (é o que ele chama de artifact), e você pede mudanças como numa conversa.</p>
 <div class="lbl2">Prompt pra testar no chat</div>
-<div class="code">Crie um jogo pequeno que roda aqui mesmo na conversa: [DESCREVA, EX.: um viajante que pula de pedra em pedra numa montanha com névoa, visto de trás, em 3D simples]. Controles com as setas e espaço. Use formas simples e cores no estilo [EX.: nanquim, papel antigo e céu vermelho]. Deixe o jogo funcionando primeiro; depois eu peço os detalhes.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um jogo pequeno que roda aqui mesmo na conversa: [DESCREVA, EX.: um viajante que pula de pedra em pedra numa montanha com névoa, visto de trás, em 3D simples]. Controles com as setas e espaço. Use formas simples e cores no estilo [EX.: nanquim, papel antigo e céu vermelho]. Deixe o jogo funcionando primeiro; depois eu peço os detalhes.</div></div>
 <p>Gostou? Leve a ideia pro Claude Code e siga os 6 passos. No chat, o jogo fica pequeno; no Claude Code, ele vira um projeto de verdade, com arquivos, modelos 3D e várias fases.</p>
 <p>Bônus: pra não travar no meio
 Uma fase antes de dez</p>
@@ -67,26 +61,5 @@ Uma fase antes de dez</p>
 <p>O Claude não ouve áudio, foi o próprio Shikhar que avisou. Escolha a trilha com um gerador de música e só peça ao Claude pra tocar o arquivo no jogo.</p>
 <p>Imagens com direito de uso</p>
 <p>Use imagens que você gerou ou que pode usar. Personagem, logo e música de outras marcas não entram no seu jogo.</p>
-<p>Links
-Sumiro, o jogo no ar
-Jogue no navegador
-Thread do Shikhar com os 6 passos
-@xikhar no X
-Claude Code no app do Claude
-Documentação oficial
-Fluxos dinâmicos (ultracode)
-Documentação oficial
-Three.js
-Biblioteca 3D gratuita
-Blender
-Programa de 3D gratuito
-Tripo
-Imagem para modelo 3D
-fal.ai
-Onde ele usou o Flux 3 Max
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>O segredo do Sumiro não é uma ferramenta mágica: é o ciclo jogar, contar o bug, corrigir, repetido muitas vezes. O Claude escreve o código, mas quem decide se o jogo está bom é você. Jogue cada versão e seja específico no que pede.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/i20/guia.pdf">https://guias.avoraai.io/i20/guia.pdf</a></td><td>Caminho padrão /i20/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia i20</td><td><a href="https://guias.avoraai.io/i20/obrigado">https://guias.avoraai.io/i20/obrigado</a></td></tr><tr><td>Sumiro, o jogo no ar Jogue no navegador</td><td><a href="https://xikhar.github.io/sumiro">https://xikhar.github.io/sumiro</a></td></tr><tr><td>Thread do Shikhar com os 6 passos @xikhar no X</td><td><a href="https://x.com/xikhar/status/2117776295534997818">https://x.com/xikhar/status/2117776295534997818</a></td></tr><tr><td>Claude Code no app do Claude Documentação oficial</td><td><a href="https://code.claude.com/docs/en/desktop-quickstart">https://code.claude.com/docs/en/desktop-quickstart</a></td></tr><tr><td>Fluxos dinâmicos (ultracode) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/workflows">https://code.claude.com/docs/en/workflows</a></td></tr><tr><td>Three.js Biblioteca 3D gratuita</td><td><a href="https://threejs.org">https://threejs.org</a></td></tr><tr><td>Blender Programa de 3D gratuito</td><td><a href="https://www.blender.org">https://www.blender.org</a></td></tr><tr><td>Tripo Imagem para modelo 3D</td><td><a href="https://www.tripo3d.ai">https://www.tripo3d.ai</a></td></tr><tr><td>fal.ai Onde ele usou o Flux 3 Max</td><td><a href="https://fal.ai">https://fal.ai</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfcGmi7Dv8R/">instagram.com/p/DfcGmi7Dv8R</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: jogo-3d-24h-claude.</footer></div></body></html>
+<p>O segredo do Sumiro não é uma ferramenta mágica: é o ciclo jogar, contar o bug, corrigir, repetido muitas vezes. O Claude escreve o código, mas quem decide se o jogo está bom é você. Jogue cada versão e seja específico no que pede.</p></div><h2>Links</h2><ul class="links"><li><a href="https://xikhar.github.io/sumiro">Sumiro, o jogo no ar Jogue no navegador</a><span>xikhar.github.io</span></li><li><a href="https://x.com/xikhar/status/2117776295534997818">Thread do Shikhar com os 6 passos @xikhar no X</a><span>x.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Claude Code no app do Claude Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/workflows">Fluxos dinâmicos (ultracode) Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://threejs.org">Three.js Biblioteca 3D gratuita</a><span>threejs.org</span></li><li><a href="https://www.blender.org">Blender Programa de 3D gratuito</a><span>blender.org</span></li><li><a href="https://www.tripo3d.ai">Tripo Imagem para modelo 3D</a><span>tripo3d.ai</span></li><li><a href="https://fal.ai">fal.ai Onde ele usou o Flux 3 Max</a><span>fal.ai</span></li><li><a href="https://www.instagram.com/p/DfcGmi7Dv8R">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

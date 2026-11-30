@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m19 · O prompt completo pro Claude editar seus vídeos no seu estilo — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O prompt completo pro Claude editar seus vídeos no seu estilo</h1><p class="lead">Guia m19 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O prompt completo pro Claude editar seus vídeos no seu estilo</p>
-<p>A ideia é simples: em vez de pedir &quot;edita meu vídeo&quot; e receber algo com cara de IA, você ensina o seu estilo pro Claude uma vez, entrega as suas fontes, gráficos e sons, e ele edita cada vídeo novo seguindo essas regras. Você aprova um storyboard antes de ele gerar o vídeo.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m19 · O prompt completo pro Claude editar seus vídeos no seu estilo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O prompt completo pro Claude editar seus vídeos no seu estilo</h1><p class="meta-line"><span class="id">m19</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/m19/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: em vez de pedir &quot;edita meu vídeo&quot; e receber algo com cara de IA, você ensina o seu estilo pro Claude uma vez, entrega as suas fontes, gráficos e sons, e ele edita cada vídeo novo seguindo essas regras. Você aprova um storyboard antes de ele gerar o vídeo.</p>
 <p>Quem edita é o Claude Code, a versão do Claude que mexe nos arquivos do seu computador. Ele fica na aba Code do app do Claude (Mac ou Windows) e vem nos planos pagos, a partir do Pro. No plano grátis ele não aparece.</p>
 <p>Quem transforma a edição num arquivo de vídeo é o Remotion, uma ferramenta que monta vídeos com código. Você não precisa saber programar: o plugin oficial do Remotion ensina o Claude a usar a ferramenta, e o Claude escreve e roda tudo sozinho. O Remotion é grátis pra pessoas e empresas de até 3 pessoas; acima disso, tem licença paga.</p>
 <p>Uma verdade antes de começar: o Claude não assiste vídeo como a gente. Ele tira imagens do vídeo, mede as pausas do áudio e transcreve a fala com o Whisper, que roda no seu computador. É assim que ele entende os Reels de referência e o seu vídeo bruto. Na primeira vez, ele pode pedir licença pra instalar o que falta (Node.js e FFmpeg): é só aprovar.</p>
@@ -10,36 +8,38 @@
 <p>Crie uma pasta chamada Editor de Vídeo IA e, dentro dela, três pastas: brutos (os vídeos do jeito que saíram do celular), referencias (os Reels que você quer imitar no estilo) e prontos (onde o Claude salva os vídeos editados).</p>
 <p>Abra o app do Claude, clique na aba Code, escolha essa pasta no seletor de pasta embaixo da caixa de mensagem e comece uma sessão. A partir daí, o Claude enxerga e mexe nos arquivos dessa pasta.</p>
 <div class="lbl2">Estrutura da pasta</div>
-<div class="code">Editor de Vídeo IA/
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Editor de Vídeo IA/
 ├── brutos/
 ├── referencias/
 ├── biblioteca/
 │   ├── fontes/
 │   ├── graficos/
 │   └── sons/
-└── prontos/</div>
+└── prontos/</div></div>
 <p>A pasta biblioteca é do passo 4. Já pode criar agora.</p>
 <h2>02 · 2. Instale o plugin do Remotion</h2>
 <p>É ele que gera o arquivo de vídeo</p>
 <p>No app: na aba Code, abra Customize na barra do lado, vá em Plugins → Discover, busque remotion e clique em Add no plugin que vem de remotion-dev/claude-code-plugin. O Claude confirma que o Remotion está instalado.</p>
 <p>Se preferir o terminal, são dois comandos. Depois, feche e abra o Claude Code de novo.</p>
 <div class="lbl2">Pelo terminal</div>
-<div class="code">claude plugin marketplace add remotion-dev/claude-code-plugin
-claude plugin install remotion@remotion</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add remotion-dev/claude-code-plugin
+claude plugin install remotion@remotion</div></div>
 <p>Pra conferir, mande na sessão: /remotion:remotion-create Crie um vídeo de teste de 5 segundos com o texto Olá. Se ele montar o projeto e abrir a prévia, está tudo certo.</p>
 <h2>03 · 3. Escreva o seu guia de estilo</h2>
 <p>De 3 a 5 Reels que você ama viram uma página de regras</p>
 <p>Baixe de 3 a 5 Reels com o estilo que você quer (os seus melhores ou de criadores que você admira) e coloque na pasta referencias. Use só pra estudar o estilo: nada desses vídeos entra no seu.</p>
 <p>Depois mande o prompt abaixo. O resultado é o arquivo guia-de-estilo.md, uma página que o Claude vai ler toda vez que editar.</p>
 <div class="lbl2">Prompt do guia de estilo</div>
-<div class="code">Na pasta referencias estão de 3 a 5 Reels com o estilo de edição que eu quero copiar. Estude cada um assim: tire uma imagem a cada meio segundo, meça as pausas e os cortes, e transcreva a fala com tempo de cada palavra. Depois escreva um guia de estilo de UMA página no arquivo guia-de-estilo.md, com regras que dá pra medir, não adjetivos. Divida em:</div>
-<p>RITMO: tamanho máximo das pausas, de quanto em quanto tempo algo novo aparece na tela, se tem zoom ou troca de enquadramento e quando.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Na pasta referencias estão de 3 a 5 Reels com o estilo de edição que eu quero copiar. Estude cada um assim: tire uma imagem a cada meio segundo, meça as pausas e os cortes, e transcreva a fala com tempo de cada palavra. Depois escreva um guia de estilo de UMA página no arquivo guia-de-estilo.md, com regras que dá pra medir, não adjetivos. Divida em:
+
+RITMO: tamanho máximo das pausas, de quanto em quanto tempo algo novo aparece na tela, se tem zoom ou troca de enquadramento e quando.
 LEGENDAS: quantas palavras por vez, fonte, peso, cor, contorno, caixa alta ou não, posição na tela.
 TÍTULOS E TEXTOS GRANDES: onde ficam (abaixo dos ícones do topo do Instagram), tamanho, se ficam atrás da cabeça.
 CARDS E PRINTS: como entram (na hora da palavra falada), quanto tempo ficam, animação de entrada.
 SONS: em que momentos entra efeito sonoro e de que tipo; se tem música e em que volume.
-CAPA: como é o primeiro quadro.</p>
-<p>No fim, liste o que os vídeos têm em comum e o que muda entre eles. Não invente nada que você não mediu: se não deu pra saber, escreva &quot;não deu pra medir&quot;. Me mostre o guia antes de salvar.</p>
+CAPA: como é o primeiro quadro.
+
+No fim, liste o que os vídeos têm em comum e o que muda entre eles. Não invente nada que você não mediu: se não deu pra saber, escreva &quot;não deu pra medir&quot;. Me mostre o guia antes de salvar.</div></div>
 <p>Leia o guia e corrija o que não for a sua cara: é a sua regra, e o Claude segue o que estiver escrito ali.</p>
 <h2>04 · 4. Monte a sua biblioteca</h2>
 <p>A etapa que quase todos pulam</p>
@@ -47,35 +47,40 @@ CAPA: como é o primeiro quadro.</p>
 <p>fontes/: os arquivos das fontes que você usa (o Google Fonts tem muitas grátis pra uso comercial). graficos/: logos, ícones, molduras, setas, em PNG com fundo transparente ou SVG. sons/: efeitos curtos (revelação, clique, digitação, swoosh), de bancos com licença pra uso comercial ou gravados por você.</p>
 <p>Depois mande o prompt abaixo pra ele catalogar tudo. Ele cria o arquivo biblioteca.md, com o nome, a duração e o uso de cada item.</p>
 <div class="lbl2">Prompt da biblioteca</div>
-<div class="code">Na pasta biblioteca estão as minhas fontes (fontes/), gráficos (graficos/) e efeitos sonoros (sons/). Monte o arquivo biblioteca.md com um catálogo:</div>
-<p>FONTES: nome de cada fonte, pesos disponíveis e pra que usar (legenda, título, texto pequeno), seguindo o guia-de-estilo.md.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Na pasta biblioteca estão as minhas fontes (fontes/), gráficos (graficos/) e efeitos sonoros (sons/). Monte o arquivo biblioteca.md com um catálogo:
+
+FONTES: nome de cada fonte, pesos disponíveis e pra que usar (legenda, título, texto pequeno), seguindo o guia-de-estilo.md.
 GRÁFICOS: nome do arquivo, o que é e em que momento faz sentido usar.
-SONS: renomeie cada som num padrão curto (ex.: meu_reveal_1, meu_digitando_1), meça a duração de cada um e escreva pra que serve (revelar o gancho, título, prompt digitado curto/médio/longo, troca de cena).</p>
-<p>Regra a partir de agora: nos meus vídeos você só usa fontes, gráficos e sons desta biblioteca. Se faltar algo, me avise e sugira o que adicionar, em vez de inventar.</p>
+SONS: renomeie cada som num padrão curto (ex.: meu_reveal_1, meu_digitando_1), meça a duração de cada um e escreva pra que serve (revelar o gancho, título, prompt digitado curto/médio/longo, troca de cena).
+
+Regra a partir de agora: nos meus vídeos você só usa fontes, gráficos e sons desta biblioteca. Se faltar algo, me avise e sugira o que adicionar, em vez de inventar.</div></div>
 <h2>05 · 5. Mande o vídeo bruto (o prompt completo)</h2>
 <p>Um prompt: ele corta, legenda e coloca os sons</p>
 <p>Coloque o vídeo na pasta brutos (por exemplo, brutos/take1.mp4) e mande o prompt completo abaixo. Ele faz o Claude seguir o seu guia, usar a sua biblioteca e te mostrar um storyboard antes de gerar qualquer coisa.</p>
 <div class="lbl2">O prompt completo de edição</div>
-<div class="code">Edite o vídeo brutos/take1.mp4 no meu estilo, usando o plugin do Remotion.</div>
-<p>ANTES DE TUDO, leia o guia-de-estilo.md e o biblioteca.md. Siga as regras deles à risca. Fontes, gráficos e sons: só os da biblioteca.</p>
-<p>1. ENTENDA O BRUTO: transcreva a fala com o tempo de cada palavra e meça as pausas. Me mostre a transcrição e aponte frases repetidas, falsos começos e erros.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Edite o vídeo brutos/take1.mp4 no meu estilo, usando o plugin do Remotion.
+
+ANTES DE TUDO, leia o guia-de-estilo.md e o biblioteca.md. Siga as regras deles à risca. Fontes, gráficos e sons: só os da biblioteca.
+
+1. ENTENDA O BRUTO: transcreva a fala com o tempo de cada palavra e meça as pausas. Me mostre a transcrição e aponte frases repetidas, falsos começos e erros.
 2. CORTES: tire as pausas maiores que o limite do guia, as frases repetidas (fique com a melhor versão) e os falsos começos. Nunca corte no meio de uma palavra: deixe uma pequena folga antes e depois de cada corte e suavize o áudio na emenda pra não estalar.
 3. LEGENDAS: no padrão do guia (quantidade de palavras, fonte, cor, posição), com o texto exatamente como eu falei. As legendas ficam por cima de tudo, nunca escondidas atrás de um gráfico.
 4. TÍTULOS E CARDS: o título do gancho no primeiro quadro, na posição do guia. Cards e prints entram na hora da palavra falada.
 5. SONS: efeitos da biblioteca só nos momentos que o guia indica. Nada de som em todo corte.
 6. STORYBOARD PRIMEIRO: antes de gerar o vídeo, me mostre um storyboard cena por cena, com: o tempo de início, uma imagem do quadro, o que eu falo naquele trecho, a base (que parte do bruto, quadro cheio ou zoom), a legenda, os textos grandes, os cards e os sons. Espere a minha aprovação.
-7. SÓ DEPOIS DE EU APROVAR: gere o vídeo em 1080x1920, 30 quadros por segundo, e salve em prontos/ com o mesmo nome do bruto. Depois, confira você mesmo: olhe os quadros de cada corte, procure tela preta, legenda cortada e estalo no áudio, e me diga o que encontrou.</p>
-<p>Se algo do guia não der pra fazer, me avise em vez de improvisar.</p>
+7. SÓ DEPOIS DE EU APROVAR: gere o vídeo em 1080x1920, 30 quadros por segundo, e salve em prontos/ com o mesmo nome do bruto. Depois, confira você mesmo: olhe os quadros de cada corte, procure tela preta, legenda cortada e estalo no áudio, e me diga o que encontrou.
+
+Se algo do guia não der pra fazer, me avise em vez de improvisar.</div></div>
 <p>Na próxima vez, é só trocar o nome do arquivo. O guia e a biblioteca continuam valendo pra todos os vídeos.</p>
 <h2>06 · Você aprova cada edição</h2>
 <p>Fale com ele como falaria com um editor</p>
 <p>O storyboard é a hora de mudar o que quiser, antes de gastar tempo gerando o vídeo. Não gostou de algo? Diga o que mudar, com o tempo da cena: ele refaz só aquele trecho.</p>
 <div class="lbl2">Exemplos de ajuste</div>
-<div class="code">Na cena 1, em 0:02,5, troque o texto grande por &quot;ERRADO&quot; em caixa alta e use o som meu_reveal_1.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Na cena 1, em 0:02,5, troque o texto grande por &quot;ERRADO&quot; em caixa alta e use o som meu_reveal_1.
 O corte em 0:14 ficou seco: deixe meio segundo a mais de respiro.
 As legendas estão grandes demais: diminua 15% e suba um pouco.
 Tire o zoom da cena 3 e mantenha o quadro cheio.
-Isso eu gostei: anote no guia-de-estilo.md como regra pros próximos vídeos.</div>
+Isso eu gostei: anote no guia-de-estilo.md como regra pros próximos vídeos.</div></div>
 <p>A última linha é o segredo: toda vez que você gostar de um ajuste, peça pra ele virar regra no guia. A cada vídeo, o Claude erra menos e fica mais com a sua cara.</p>
 <p>Bônus: pra sair com a sua cara
 Referência boa, guia bom</p>
@@ -88,22 +93,5 @@ Referência boa, guia bom</p>
 <p>Teste com um vídeo de 30 segundos. Gera mais rápido, e você acerta o guia antes de editar os longos.</p>
 <p>Confira antes de postar</p>
 <p>Assista ao vídeo inteiro. Olhe principalmente os cortes (palavra picotada) e as legendas (nome e termo técnico escritos certo).</p>
-<p>Links oficiais
-Plugin do Remotion pro Claude Code
-Documentação do Remotion
-Código do plugin
-GitHub · remotion-dev
-Licença e preços do Remotion
-remotion.dev
-Claude Code no app do Claude
-Documentação do Claude Code
-Planos e preços do Claude
-claude.com
-Google Fonts
-Fontes grátis
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não pule o passo 4. O guia de estilo diz como editar, mas é a biblioteca que faz o vídeo parecer seu: as mesmas fontes, os mesmos sons e os mesmos gráficos em todo post viram identidade. E use o storyboard: ajustar ali leva segundos, refazer o vídeo pronto leva muito mais.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m19/guia.pdf">https://guias.avoraai.io/m19/guia.pdf</a></td><td>Caminho padrão /m19/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m19</td><td><a href="https://guias.avoraai.io/m19/obrigado">https://guias.avoraai.io/m19/obrigado</a></td></tr><tr><td>Plugin do Remotion pro Claude Code Documentação do Remotion</td><td><a href="https://www.remotion.dev/docs/ai/claude-code-plugin">https://www.remotion.dev/docs/ai/claude-code-plugin</a></td></tr><tr><td>Código do plugin GitHub · remotion-dev</td><td><a href="https://github.com/remotion-dev/claude-code-plugin">https://github.com/remotion-dev/claude-code-plugin</a></td></tr><tr><td>Licença e preços do Remotion remotion.dev</td><td><a href="https://www.remotion.dev/docs/license/pricing">https://www.remotion.dev/docs/license/pricing</a></td></tr><tr><td>Claude Code no app do Claude Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/desktop">https://code.claude.com/docs/en/desktop</a></td></tr><tr><td>Planos e preços do Claude claude.com</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Google Fonts Fontes grátis</td><td><a href="https://fonts.google.com">https://fonts.google.com</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgHz0BugBPU/">https://www.instagram.com/p/DgHz0BugBPU/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgHz0BugBPU//">instagram.com/p/DgHz0BugBPU/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: claude-edita-video-seu-estilo.</footer></div></body></html>
+<p>Não pule o passo 4. O guia de estilo diz como editar, mas é a biblioteca que faz o vídeo parecer seu: as mesmas fontes, os mesmos sons e os mesmos gráficos em todo post viram identidade. E use o storyboard: ajustar ali leva segundos, refazer o vídeo pronto leva muito mais.</p></div><h2>Links</h2><ul class="links"><li><a href="https://www.remotion.dev/docs/ai/claude-code-plugin">Plugin do Remotion pro Claude Code Documentação do Remotion</a><span>remotion.dev</span></li><li><a href="https://github.com/remotion-dev/claude-code-plugin">Código do plugin GitHub · remotion-dev</a><span>github.com</span></li><li><a href="https://www.remotion.dev/docs/license/pricing">Licença e preços do Remotion remotion.dev</a><span>remotion.dev</span></li><li><a href="https://code.claude.com/docs/en/desktop">Claude Code no app do Claude Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos e preços do Claude claude.com</a><span>claude.com</span></li><li><a href="https://fonts.google.com">Google Fonts Fontes grátis</a><span>fonts.google.com</span></li><li><a href="https://www.instagram.com/p/DgHz0BugBPU/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

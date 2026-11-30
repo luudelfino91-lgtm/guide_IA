@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>a87 · Claude e GPT na mesma sessão do Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Claude e GPT na mesma sessão do Claude Code</h1><p class="lead">Guia a87 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Claude e GPT na mesma sessão do Claude Code</p>
-<p>A OpenAI tem um plugin oficial pro Claude Code, o codex-plugin-cc. Com ele, o Claude chama o Codex, o agente de programação da OpenAI, sem você sair da conversa. A ideia do guia: o Claude Fable 5.1 planeja e revisa, e o GPT-6 Astra escreve o código e roda os testes. Tudo na mesma sessão.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>a87 · Claude e GPT na mesma sessão do Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Claude e GPT na mesma sessão do Claude Code</h1><p class="meta-line"><span class="id">a87</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/a87/obrigado">ver original</a></p><div class="raw"><p>A OpenAI tem um plugin oficial pro Claude Code, o codex-plugin-cc. Com ele, o Claude chama o Codex, o agente de programação da OpenAI, sem você sair da conversa. A ideia do guia: o Claude Fable 5.1 planeja e revisa, e o GPT-6 Astra escreve o código e roda os testes. Tudo na mesma sessão.</p>
 <p>Por que dividir assim: a Anthropic indica o Fable 5.1 pra raciocínio pesado e trabalho longo, e a OpenAI indica o Astra pra raciocínio e programação. No Terminal-Bench 4.0, um teste com tarefas reais no terminal, os dois estão praticamente empatados no esforço máximo: 57,9% e 58,2% das tarefas resolvidas (tbench.ai, em 19/10/2026). Então a escolha é de papel, não de vencedor.</p>
 <p>Três palavras que aparecem aqui: token é o pedacinho de texto que a IA lê e escreve, e é por ele que se paga na API; API é o uso pago por consumo, sem assinatura; terminal é a janela de comandos do computador, onde o Claude Code roda.</p>
 <p>Passo a passo</p>
@@ -11,17 +9,16 @@
 <p>Node.js 18.18 ou mais novo. É o programa que roda o plugin no seu computador.</p>
 <p>Conta do ChatGPT ou chave da API da OpenAI. O plugin usa o seu login do Codex. Pelo ChatGPT Plus, o Astra tem limite curto; pelo Pro, o limite é bem maior (detalhes na tabela de custos, no passo 6).</p>
 <div class="lbl2">No terminal: atualiza o Claude Code e confere o Node</div>
-<div class="code">claude update
-node -v
-02
-Instale o plugin</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude update
+node -v</div></div>
+<h2>02 · Instale o plugin</h2>
 <p>4 comandos, dentro do Claude Code</p>
 <p>Abra o Claude Code na pasta do seu projeto e mande um comando de cada vez:</p>
 <div class="lbl2">Dentro do Claude Code</div>
-<div class="code">/plugin marketplace add openai/codex-plugin-cc
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add openai/codex-plugin-cc
 /plugin install codex@openai-codex
 /reload-plugins
-/codex:setup</div>
+/codex:setup</div></div>
 <p>O primeiro adiciona a loja de plugins da OpenAI. O segundo abre a tela do plugin: escolha onde instalar (pra você, em todos os projetos, é o mais simples). O terceiro recarrega os plugins, se o Claude Code não fizer isso sozinho. O último confere se o Codex está instalado e logado e, se faltar o Codex, oferece instalar pra você.</p>
 <p>Não tá logado? Mande !codex login ali mesmo. O ! roda o comando no terminal sem sair do Claude Code. Dá pra entrar com a conta do ChatGPT ou com uma chave da API.</p>
 <p>Deu certo quando os comandos /codex: aparecem ao digitar / e o agente codex:codex-rescue aparece em /agents.</p>
@@ -29,8 +26,8 @@ Instale o plugin</div>
 <p>A configuração</p>
 <p>O plugin usa a mesma configuração do Codex. Pra ele chamar sempre o Astra, abra (ou crie) o arquivo config.toml dentro da pasta .codex, na sua pasta de usuário, e cole:</p>
 <div class="lbl2">~/.codex/config.toml</div>
-<div class="code">model = &quot;gpt-6-astra&quot;
-model_reasoning_effort = &quot;low&quot;</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">model = &quot;gpt-6-astra&quot;
+model_reasoning_effort = &quot;low&quot;</div></div>
 <p>model_reasoning_effort é o quanto o modelo pensa antes de agir. O low é o nível Light, o que a OpenAI indica pra começar no Astra: mais rápido e gasta menos. Suba pra medium ou high quando a tarefa pedir mais planejamento.</p>
 <p>Quer a regra só num projeto? Coloque o arquivo em .codex/config.toml, dentro da pasta do projeto. Ele só vale se o projeto estiver marcado como confiável no Codex.</p>
 <p>Pra trocar o modelo numa tarefa só, nem precisa mexer no arquivo: é só falar, tipo pede pro Codex fazer os testes com o gpt-6.1-sol. O Claude repassa o modelo pro Codex. Segundo a OpenAI, o GPT-6.1 Sol chega perto do Astra e custa menos.</p>
@@ -43,26 +40,25 @@ model_reasoning_effort = &quot;low&quot;</div>
 <p>5. O Astra corrige o que o Fable apontou. O --resume continua a mesma tarefa no Codex, sem começar do zero.</p>
 <p>6. Antes de publicar, uma revisão que questiona as decisões. O /codex:adversarial-review procura o que pode dar errado no caminho escolhido, não só erro de digitação no código.</p>
 <div class="lbl2">Os comandos do ciclo, na ordem (o texto depois do comando é o seu pedido)</div>
-<div class="code">/codex:rescue --background implementa o PLANO.md e escreve os testes
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/codex:rescue --background implementa o PLANO.md e escreve os testes
 /codex:status
 /codex:result
 /codex:rescue --resume corrige o que o Claude apontou na revisão
-/codex:adversarial-review --background
-05
-Como pedir pro Astra</div>
+/codex:adversarial-review --background</div></div>
+<h2>05 · Como pedir pro Astra</h2>
 <p>Fala com ele como operador</p>
 <p>O próprio plugin traz as regras de como escrever pro Codex: fale como operador, não como colega. Pedido curto, em blocos, com a tarefa e o que conta como pronto.</p>
 <p>Uma tarefa por vez. Pedidos sem relação entre si vão em execuções separadas.</p>
 <p>Diz como é o pronto. O Codex não adivinha o resultado que você quer.</p>
 <p>Pra continuar, mande só o que mudou. Use o --resume e não repita o pedido inteiro.</p>
 <div class="lbl2">Modelo de pedido (troque o que está entre colchetes)</div>
-<div class="code">/codex:rescue --background
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/codex:rescue --background
 &lt;task&gt;
 Escreve os testes do arquivo [login.ts]. Pronto é: [os casos de login certo e errado testados e passando].
 &lt;/task&gt;
 &lt;verification_loop&gt;
 Antes de terminar, roda os testes e confere o resultado com o pedido. Se algo falhar, corrige e roda de novo.
-&lt;/verification_loop&gt;</div>
+&lt;/verification_loop&gt;</div></div>
 <p>Pra continuar a mesma tarefa depois, mande só a diferença, por exemplo: /codex:rescue --resume e, na frente, agora cobre também a senha expirada.</p>
 <h2>06 · A tabela de custos</h2>
 <p>Preços oficiais em 19/10/2026, em dólar e sem imposto</p>
@@ -80,9 +76,9 @@ Antes de terminar, roda os testes e confere o resultado com o pedido. Se algo fa
 <p>3. O review gate pode virar um vai e volta. Ligado, ele faz o Codex revisar cada resposta do Claude e segura o Claude até ele corrigir. A própria OpenAI avisa que isso pode gastar seus limites rápido. Ele já vem desligado; se você ligou, desligue com o comando abaixo.</p>
 <p>A versão do plugin: a atual é a 1.0.6, de 08/07/2026. Plugin de loja de terceiros não se atualiza sozinho: abra /plugin, vá em Installed e escolha Update now, ou rode no terminal claude plugin update codex@openai-codex.</p>
 <div class="lbl2">Dentro do Claude Code: desliga o review gate</div>
-<div class="code">/codex:setup --disable-review-gate
-Bônus: pra tirar mais do plugin
-Revisão com foco</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/codex:setup --disable-review-gate</div></div>
+<p>Bônus: pra tirar mais do plugin
+Revisão com foco</p>
 <p>O /codex:adversarial-review aceita um foco depois do comando, tipo procura falhas no login e no pagamento. Assim a revisão vai direto no que mais preocupa.</p>
 <p>Leve a conversa pro Codex</p>
 <p>O /codex:transfer cria uma sessão no Codex com o contexto da conversa do Claude Code, pra você continuar direto por lá.</p>
@@ -90,30 +86,5 @@ Revisão com foco</div>
 <p>Mudou de ideia? O /codex:cancel para a tarefa que está rodando em segundo plano.</p>
 <p>Quer gastar menos?</p>
 <p>Pra tarefa simples, peça o GPT-6.1 Sol ou o GPT-6 Luna no lugar do Astra. Do lado do Claude, a própria Anthropic indica começar pelo Opus 5.5 na maioria dos trabalhos: ele custa US$ 4 e US$ 20 na API, e o Fable fica pras tarefas mais pesadas.</p>
-<p>Links
-Plugin do Codex pro Claude Code
-openai/codex-plugin-cc no GitHub
-Instalar e atualizar plugins
-Documentação do Claude Code
-Escolher o modelo (Fable)
-Documentação do Claude Code
-Configuração do Codex
-Documentação da OpenAI
-Modelos do Codex
-Documentação da OpenAI
-Preços da API do Claude
-Documentação da Anthropic
-Preços da API da OpenAI
-Documentação da OpenAI
-Planos do Claude
-claude.com/pricing
-Planos e limites do Codex
-Documentação da OpenAI
-Ranking do Terminal-Bench 4.0
-tbench.ai
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pequeno: instale o plugin e rode só o /codex:review numa mudança que o Claude já fez. Ele só lê, então não tem risco, e você vê na hora como o GPT revisa o trabalho do Claude. Gostou? Aí passa pro ciclo completo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/a87/guia.pdf">https://guias.avoraai.io/a87/guia.pdf</a></td><td>Caminho padrão /a87/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia a87</td><td><a href="https://guias.avoraai.io/a87/obrigado">https://guias.avoraai.io/a87/obrigado</a></td></tr><tr><td>Plugin do Codex pro Claude Code openai/codex-plugin-cc no GitHub</td><td><a href="https://github.com/openai/codex-plugin-cc">https://github.com/openai/codex-plugin-cc</a></td></tr><tr><td>Instalar e atualizar plugins Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/plugins/install">https://code.claude.com/docs/en/plugins/install</a></td></tr><tr><td>Escolher o modelo (Fable) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/model-config">https://code.claude.com/docs/en/model-config</a></td></tr><tr><td>Configuração do Codex Documentação da OpenAI</td><td><a href="https://developers.openai.com/codex/config-basic">https://developers.openai.com/codex/config-basic</a></td></tr><tr><td>Modelos do Codex Documentação da OpenAI</td><td><a href="https://developers.openai.com/codex/models">https://developers.openai.com/codex/models</a></td></tr><tr><td>Preços da API do Claude Documentação da Anthropic</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Preços da API da OpenAI Documentação da OpenAI</td><td><a href="https://developers.openai.com/api/docs/pricing">https://developers.openai.com/api/docs/pricing</a></td></tr><tr><td>Planos do Claude claude.com/pricing</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Planos e limites do Codex Documentação da OpenAI</td><td><a href="https://developers.openai.com/codex/pricing">https://developers.openai.com/codex/pricing</a></td></tr><tr><td>Ranking do Terminal-Bench 4.0 tbench.ai</td><td><a href="https://www.tbench.ai/leaderboard">https://www.tbench.ai/leaderboard</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Der7U-AlyKR/">instagram.com/p/Der7U-AlyKR</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-e-gpt-na-mesma-sessao.</footer></div></body></html>
+<p>Comece pequeno: instale o plugin e rode só o /codex:review numa mudança que o Claude já fez. Ele só lê, então não tem risco, e você vê na hora como o GPT revisa o trabalho do Claude. Gostou? Aí passa pro ciclo completo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/openai/codex-plugin-cc">Plugin do Codex pro Claude Code openai/codex-plugin-cc no GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/plugins/install">Instalar e atualizar plugins Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/model-config">Escolher o modelo (Fable) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://developers.openai.com/codex/config-basic">Configuração do Codex Documentação da OpenAI</a><span>developers.openai.com</span></li><li><a href="https://developers.openai.com/codex/models">Modelos do Codex Documentação da OpenAI</a><span>developers.openai.com</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Preços da API do Claude Documentação da Anthropic</a><span>platform.claude.com</span></li><li><a href="https://developers.openai.com/api/docs/pricing">Preços da API da OpenAI Documentação da OpenAI</a><span>developers.openai.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude claude.com/pricing</a><span>claude.com</span></li><li><a href="https://developers.openai.com/codex/pricing">Planos e limites do Codex Documentação da OpenAI</a><span>developers.openai.com</span></li><li><a href="https://www.tbench.ai/leaderboard">Ranking do Terminal-Bench 4.0 tbench.ai</a><span>tbench.ai</span></li><li><a href="https://www.instagram.com/p/Der7U-AlyKR">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

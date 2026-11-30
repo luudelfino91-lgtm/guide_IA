@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l39 · O passo a passo completo do cass — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O passo a passo completo do cass</h1><p class="lead">Guia l39 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O passo a passo completo do cass</p>
-<p>Toda conversa que você tem com um agente de código fica salva no seu computador, mas cada ferramenta guarda numa pasta diferente: o Claude Code em ~/.claude/projects, o Codex em ~/.codex/sessions, o Cursor num banco próprio. Quando a sessão acaba, o agente esquece. O arquivo, não.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l39 · O passo a passo completo do cass</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O passo a passo completo do cass</h1><p class="meta-line"><span class="id">l39</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/l39/obrigado">ver original</a></p><div class="raw"><p>Toda conversa que você tem com um agente de código fica salva no seu computador, mas cada ferramenta guarda numa pasta diferente: o Claude Code em ~/.claude/projects, o Codex em ~/.codex/sessions, o Cursor num banco próprio. Quando a sessão acaba, o agente esquece. O arquivo, não.</p>
 <p>O cass (coding agent session search) é um programa de código aberto, feito por Jeffrey Emanuel, que lê essas pastas de mais de 30 agentes e junta tudo numa busca só, no seu próprio computador. Você procura pelo que lembra (um erro, um comando, um nome de arquivo) e ele mostra em qual agente, em qual projeto e em que dia aquilo apareceu. E ele responde em JSON, um formato que os próprios agentes leem, então o Claude também consegue procurar ali.</p>
 <p>Ele roda no terminal, a tela de comandos do computador. Em 20/11/2026 o projeto tinha 1,2 mil estrelas no GitHub, versão 0.11.0, e ainda se declara em fase alfa: funciona, mas pode mudar de uma versão pra outra.</p>
 <p>Do zero à primeira busca</p>
@@ -8,49 +6,54 @@
 <p>Um comando, conforme o seu computador</p>
 <p>Escolha a linha do seu computador e rode no terminal. No Mac com chip Apple (M1 em diante) ou no Linux com o Homebrew instalado, é só a primeira. Sem Homebrew, ou no Mac com processador Intel, use o instalador oficial do projeto (no Mac Intel, acrescente --from-source no fim, que monta o programa a partir do código). No Windows, use o Scoop.</p>
 <div class="lbl2">Comandos de instalação</div>
-<div class="code"># Mac com chip Apple ou Linux (Homebrew)
-brew install dicklesworthstone/tap/cass</div>
-<p># Sem Homebrew (instalador oficial)
-curl -fsSL &quot;https://raw.githubusercontent.com/Dicklesworthstone/coding_agent_session_search/main/install.sh?$(date +%s)&quot; | bash -s -- --easy-mode --verify</p>
-<p># Windows (Scoop)
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Mac com chip Apple ou Linux (Homebrew)
+brew install dicklesworthstone/tap/cass
+
+# Sem Homebrew (instalador oficial)
+curl -fsSL &quot;https://raw.githubusercontent.com/Dicklesworthstone/coding_agent_session_search/main/install.sh?$(date +%s)&quot; | bash -s -- --easy-mode --verify
+
+# Windows (Scoop)
 scoop bucket add dicklesworthstone https://github.com/Dicklesworthstone/scoop-bucket
-scoop install dicklesworthstone/cass</p>
+scoop install dicklesworthstone/cass</div></div>
 <p>Pra conferir se deu certo: cass --version.</p>
 <h2>02 · 2. Abra e deixe ele montar o índice</h2>
 <p>Na primeira vez, ele lê todo o seu histórico</p>
 <p>Digite só cass e aperte Enter. Abre uma tela de busca dentro do terminal e, na primeira vez, ele começa a ler as pastas de todos os agentes que encontrar, em segundo plano. Com muito histórico, isso pode demorar: a barra de baixo mostra o andamento, e a busca começa a funcionar assim que o primeiro índice fica pronto.</p>
 <p>Na tela: digite o que procura, use as setas pra escolher um resultado e o Tab pra ver a conversa ao lado. F3 filtra por agente (por exemplo, só o Claude Code).</p>
 <div class="lbl2">Abrir a busca</div>
-<div class="code">cass
-03
-3. Busque direto pelo comando</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cass</div></div>
+<h2>03 · 3. Busque direto pelo comando</h2>
 <p>Sem abrir a tela</p>
 <p>Também dá pra buscar com uma linha só. Troque o texto entre aspas pelo que você lembra da conversa. O --robot devolve o resultado em JSON e o --limit 3 traz só os 3 primeiros.</p>
 <div class="lbl2">Busca simples</div>
-<div class="code">cass search &quot;erro do login&quot; --robot --limit 3</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cass search &quot;erro do login&quot; --robot --limit 3</div></div>
 <p>Cada resultado traz, entre outras coisas: agent (qual agente), workspace (qual projeto), created_at (quando) e snippet (o trecho que bateu com a busca).</p>
 <p>Pra procurar só num projeto e só nos últimos dias, acrescente --workspace com a pasta do projeto e --days 7.</p>
 <h2>04 · 4. (Opcional) Ligue a busca por sentido</h2>
 <p>Acha a conversa mesmo sem a palavra exata</p>
 <p>Por padrão, o cass busca por palavra. Se você quiser que ele ache também pelo sentido (procurar problema de acesso e achar uma conversa sobre senha expirada), baixe o modelo pequeno que roda no seu computador, de uns 90 MB. Ele só baixa quando você pede.</p>
 <div class="lbl2">Baixar o modelo da busca por sentido</div>
-<div class="code">cass models install</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cass models install</div></div>
 <p>O modelo padrão funciona melhor com textos em inglês. Pra histórico misturado em vários idiomas, existe um modelo maior, de uns 480 MB: é o mesmo comando com --model multilingual-minilm no fim.</p>
 <h2>05 · 5. Deixe o Claude buscar sozinho</h2>
 <p>Um bloco pro CLAUDE.md</p>
 <p>Aqui está a parte que muda o jogo: ensinar o Claude Code a consultar o histórico antes de resolver de novo um problema que você já resolveu (nele ou em outro agente).</p>
 <p>Abra o arquivo CLAUDE.md do seu projeto (ou crie um na pasta do projeto) e cole o bloco abaixo. O Claude Code lê esse arquivo no começo de cada conversa.</p>
 <div class="lbl2">Bloco pra colar no CLAUDE.md</div>
-<div class="code">## Histórico de sessões (cass)
-Antes de investigar um erro ou problema que pode já ter aparecido antes, procure no histórico de sessões dos agentes com o cass:</div>
-<p>cass search &quot;&lt;palavras do problema&gt;&quot; --workspace &quot;$(pwd)&quot; --mode lexical --no-maintenance --robot --fields minimal --limit 5</p>
-<p>Para ler um resultado, use o source_path e o line_number que vierem na busca:</p>
-<p>cass view &lt;source_path&gt; -n &lt;line_number&gt; -C 3 --json</p>
-<p>Regras:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">## Histórico de sessões (cass)
+Antes de investigar um erro ou problema que pode já ter aparecido antes, procure no histórico de sessões dos agentes com o cass:
+
+cass search &quot;&lt;palavras do problema&gt;&quot; --workspace &quot;$(pwd)&quot; --mode lexical --no-maintenance --robot --fields minimal --limit 5
+
+Para ler um resultado, use o source_path e o line_number que vierem na busca:
+
+cass view &lt;source_path&gt; -n &lt;line_number&gt; -C 3 --json
+
+Regras:
 - Nunca rode só `cass`, sem argumentos: isso abre a tela interativa e trava a conversa.
 - Use sempre --robot ou --json.
 - Se nada aparecer, siga normalmente e não fique repetindo a busca.
-- Quando usar algo do histórico, diga de qual sessão veio.</p>
+- Quando usar algo do histórico, diga de qual sessão veio.</div></div>
 <p>O que cada parte faz: --robot responde em JSON em vez de abrir a tela; --no-maintenance só lê o índice e nunca liga o indexador no meio da conversa; --mode lexical busca só por palavra-chave, que é o mais rápido; --fields minimal traz só o essencial pra não encher a conversa.</p>
 <p>Pra valer em todos os projetos, cole o mesmo bloco no ~/.claude/CLAUDE.md, o arquivo de instruções pessoais do Claude Code.</p>
 <p>Se o Claude Code pedir permissão pra rodar o cass, você aprova uma vez e pode liberar o comando nas permissões.</p>
@@ -67,18 +70,5 @@ Tudo fica no seu computador</p>
 <p>É a licença MIT com uma restrição: ela não vale para a OpenAI, a Anthropic nem quem trabalha pra elas. Pra quem usa no dia a dia, funciona como a MIT comum.</p>
 <p>Ainda é alfa</p>
 <p>O próprio projeto se declara em fase alfa. Depois de atualizar, rode cass --version e cass search --help pra conferir se os comandos continuam iguais.</p>
-<p>Links
-Repositório do cass
-GitHub
-Licença do cass
-GitHub
-Quanto tempo o Claude Code guarda as conversas
-Documentação do Claude Code
-O arquivo CLAUDE.md
-Documentação do Claude Code
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Antes de instalar, aumente o cleanupPeriodDays no Claude Code: de nada adianta buscar no histórico se ele some depois de 30 dias. Depois, cole o bloco no CLAUDE.md do projeto em que você mais trabalha e, da próxima vez que um erro parecer familiar, peça: procura no histórico se a gente já resolveu isso.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l39/guia.pdf">https://guias.avoraai.io/l39/guia.pdf</a></td><td>Caminho padrão /l39/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l39</td><td><a href="https://guias.avoraai.io/l39/obrigado">https://guias.avoraai.io/l39/obrigado</a></td></tr><tr><td>Repositório do cass GitHub</td><td><a href="https://github.com/Dicklesworthstone/coding_agent_session_search">https://github.com/Dicklesworthstone/coding_agent_session_search</a></td></tr><tr><td>Licença do cass GitHub</td><td><a href="https://github.com/Dicklesworthstone/coding_agent_session_search/blob/main/LICENSE">https://github.com/Dicklesworthstone/coding_agent_session_search/blob/main/LICENSE</a></td></tr><tr><td>Quanto tempo o Claude Code guarda as conversas Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/settings-reference#cleanupperioddays">https://code.claude.com/docs/en/settings-reference#cleanupperioddays</a></td></tr><tr><td>O arquivo CLAUDE.md Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgBXgrQIGBf/">https://www.instagram.com/p/DgBXgrQIGBf/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgBXgrQIGBf//">instagram.com/p/DgBXgrQIGBf/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: memoria-agentes-cass.</footer></div></body></html>
+<p>Antes de instalar, aumente o cleanupPeriodDays no Claude Code: de nada adianta buscar no histórico se ele some depois de 30 dias. Depois, cole o bloco no CLAUDE.md do projeto em que você mais trabalha e, da próxima vez que um erro parecer familiar, peça: procura no histórico se a gente já resolveu isso.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Dicklesworthstone/coding_agent_session_search">Repositório do cass GitHub</a><span>github.com</span></li><li><a href="https://github.com/Dicklesworthstone/coding_agent_session_search/blob/main/LICENSE">Licença do cass GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/settings-reference#cleanupperioddays">Quanto tempo o Claude Code guarda as conversas Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">O arquivo CLAUDE.md Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DgBXgrQIGBf/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

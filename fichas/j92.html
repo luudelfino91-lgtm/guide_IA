@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j92 · Os 8 repositórios grátis do GitHub pra instalar no Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 8 repositórios grátis do GitHub pra instalar no Claude</h1><p class="lead">Guia j92 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Os 8 repositórios grátis do GitHub pra instalar no Claude</p>
-<p>Repositório é a pasta pública de um projeto no GitHub: o código, as instruções e o jeito de instalar. Os 8 deste guia são grátis e de código aberto, e todos funcionam com o Claude Code, a versão do Claude que trabalha com os arquivos do seu computador (pede plano pago).</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j92 · Os 8 repositórios grátis do GitHub pra instalar no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 8 repositórios grátis do GitHub pra instalar no Claude</h1><p class="meta-line"><span class="id">j92</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/j92/obrigado">ver original</a></p><div class="raw"><p>Repositório é a pasta pública de um projeto no GitHub: o código, as instruções e o jeito de instalar. Os 8 deste guia são grátis e de código aberto, e todos funcionam com o Claude Code, a versão do Claude que trabalha com os arquivos do seu computador (pede plano pago).</p>
 <p>Eles resolvem 4 problemas: segurança (saber se uma skill ou um conector é perigoso antes ou depois de instalar), gasto de tokens (o Claude ler menos à toa), testes (conferir se o app que você criou com o Claude continua funcionando) e custo (usar o modelo certo pra cada tarefa). Token é o pedacinho de texto que o Claude lê e escreve: quanto mais ele lê, mais rápido o limite do seu plano acaba.</p>
 <p>Conferi tudo no GitHub em 17 de novembro de 2026. Não instale os 8 só porque são grátis: comece pelo problema que você tem hoje.</p>
 <p>Os 8 links</p>
@@ -9,66 +7,59 @@
 <p>O que faz: Se você criou um app ou um robô de atendimento com IA, o Promptfoo faz uma bateria de testes automáticos nele: tenta enganar o seu app com mensagens maliciosas (o chamado prompt injection), vê se ele vaza dado que não devia e se dá resposta perigosa. No fim, entrega um relatório do que precisa arrumar. Também compara modelos lado a lado (Claude, GPT, Gemini e outros) com as suas próprias perguntas.</p>
 <p>Bom saber: Use só no app que é seu. O Promptfoo agora faz parte da OpenAI, mas segue aberto e grátis (licença MIT). Precisa do Node.js e da chave de API do modelo que o seu app usa. Repositório promptfoo/promptfoo.</p>
 <div class="lbl2">No Terminal: abre o assistente de configuração do teste de segurança</div>
-<div class="code">npx promptfoo@latest redteam setup
-02
-Skills Janitor</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx promptfoo@latest redteam setup</div></div>
+<h2>02 · Skills Janitor</h2>
 <p>Faxina nas skills que você nunca usa</p>
 <p>O que faz: Cada skill instalada ocupa um pedaço da memória do Claude em toda conversa, mesmo quando ele não usa. O Janitor lista suas skills, agentes e conectores (MCP), mostra quanto cada um custa e quantas vezes foi usado, e deixa você manter, apagar ou revisar um por um. Também procura instruções escondidas e suspeitas dentro das skills.</p>
 <p>Bom saber: O próprio autor avisa que o Claude Code já faz a parte de custo sozinho: o comando /skill-doctor mostra o que cada skill custa e quantas vezes foi usada. O Janitor continua útil pra apagar de verdade, achar skills repetidas e checar segurança. Hoje ele só recebe correções. Repositório khendzel/skills-janitor, licença MIT.</p>
 <div class="lbl2">Dentro do Claude Code, um comando de cada vez</div>
-<div class="code">/plugin marketplace add khendzel/skills-janitor
-/plugin install skills-janitor@skills-janitor
-03
-SkillSpector (NVIDIA)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add khendzel/skills-janitor
+/plugin install skills-janitor@skills-janitor</div></div>
+<h2>03 · SkillSpector (NVIDIA)</h2>
 <p>Confere se uma skill é perigosa ANTES de instalar</p>
 <p>O que faz: Skill é texto em que o Claude confia. O SkillSpector, da NVIDIA, lê a skill antes de você instalar e procura instruções maliciosas escondidas, risco de roubo de dados e prompt injection. Dá uma nota de risco de 0 a 100 e a recomendação: pode instalar ou não instale.</p>
 <p>Bom saber: Precisa do Python 3.12 ou 3.13 e do uv. Funciona com skills do Claude Code, do Codex e de conectores MCP. Repositório NVIDIA/SkillSpector, licença Apache 2.0.</p>
 <div class="lbl2">No Terminal: instala e confere uma pasta de skill</div>
-<div class="code">uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git
-skillspector scan ./pasta-da-skill/
-04
-Token Optimizer</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uv tool install --python 3.13 git+https://github.com/NVIDIA/skillspector.git
+skillspector scan ./pasta-da-skill/</div></div>
+<h2>04 · Token Optimizer</h2>
 <p>Mostra onde o Claude desperdiça tokens</p>
 <p>O que faz: Acha os &quot;tokens fantasmas&quot;: configuração inchada, skills que você não usa, memória velha, tentativas repetidas. Corrige o que dá, mostra tudo num painel e, antes de o Claude resumir a conversa sozinho (a compactação automática), salva os detalhes importantes da sessão pra nada se perder.</p>
 <p>Bom saber: Depois de instalar, rode /token-optimizer uma vez; o resto roda sozinho. A licença é PolyForm Noncommercial: grátis pra uso pessoal, não comercial. Repositório alexgreensh/token-optimizer.</p>
 <div class="lbl2">Dentro do Claude Code, um comando de cada vez</div>
-<div class="code">/plugin marketplace add alexgreensh/token-optimizer
-/plugin install token-optimizer@alexgreensh-token-optimizer
-05
-Claude Code Router</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add alexgreensh/token-optimizer
+/plugin install token-optimizer@alexgreensh-token-optimizer</div></div>
+<h2>05 · Claude Code Router</h2>
 <p>Modelo barato pra tarefa simples</p>
 <p>O que faz: Fica entre o Claude Code e as IAs e decide pra onde vai cada pedido. Você cria regras: tarefa simples vai pra um modelo mais barato (tipo DeepSeek), tarefa difícil fica com o modelo forte. Também mostra o registro de cada pedido, com tokens e custo estimado.</p>
 <p>Bom saber: Você precisa da chave de API de cada provedor que for usar. Tem aplicativo pra Mac, Windows e Linux, ou a versão de terminal (Node.js 22+). Se você só usa os modelos do Claude, o comando /model do Claude Code já troca entre eles. Repositório musistudio/claude-code-router, licença MIT.</p>
 <div class="lbl2">No Terminal (versão sem aplicativo): instala e abre o painel no navegador</div>
-<div class="code">npm install -g @musistudio/claude-code-router
-ccr ui
-06
-Squeez</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npm install -g @musistudio/claude-code-router
+ccr ui</div></div>
+<h2>06 · Squeez</h2>
 <p>Respostas do terminal até 95% menores</p>
 <p>O que faz: Quando o Claude Code roda um comando, a resposta do terminal pode ter centenas de linhas. O Squeez comprime essa resposta, tira o que é repetido e mantém os detalhes importantes, pro Claude não gastar memória lendo texto inútil.</p>
 <p>Bom saber: O projeto diz comprimir a saída do terminal em até 95% (o quanto depende do comando). Depois de instalar, reinicie o Claude Code. Repositório claudioemmanuel/squeez, licença Apache 2.0.</p>
 <div class="lbl2">No Terminal (Mac ou Linux), um comando de cada vez</div>
-<div class="code">curl -fsSL https://raw.githubusercontent.com/claudioemmanuel/squeez/main/install.sh | sh
-squeez setup
-07
-Keploy</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://raw.githubusercontent.com/claudioemmanuel/squeez/main/install.sh | sh
+squeez setup</div></div>
+<h2>07 · Keploy</h2>
 <p>Testa o app que o Claude criou com uso de verdade</p>
 <p>O que faz: Grava o que acontece quando alguém usa o seu app (os pedidos que chegam e as consultas ao banco de dados) e transforma isso em testes automáticos. Depois de cada mudança no código, você roda os testes e descobre na hora o que quebrou, sem escrever teste à mão.</p>
 <p>Bom saber: Não precisa mudar o código do app. Roda em Linux, em Mac com chip Apple (os Mac Intel ficam de fora) e em Windows. Repositório keploy/keploy, licença Apache 2.0.</p>
 <p>No Terminal: instala, grava e testa (troque &quot;python main.py&quot; pelo comando que abre o seu app)</p>
-<div class="code">source /dev/stdin &lt;&lt;&lt;&quot;$(curl -fsSL https://keploy.io/install.sh)&quot;
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">source /dev/stdin &lt;&lt;&lt;&quot;$(curl -fsSL https://keploy.io/install.sh)&quot;
 keploy record -c &quot;python main.py&quot;
-keploy test -c &quot;python main.py&quot; --delay 10
-08
-Snyk Agent Scan</div>
+keploy test -c &quot;python main.py&quot; --delay 10</div></div>
+<h2>08 · Snyk Agent Scan</h2>
 <p>Acha conector e skill perigosos que você JÁ instalou</p>
 <p>O que faz: Procura todos os agentes, conectores (MCP) e skills instalados no seu computador e confere cada um: instruções maliciosas escondidas, código suspeito, download estranho e senha ou chave deixada à mostra.</p>
 <p>Bom saber: Precisa de uma conta grátis na Snyk (o token fica em SNYK_TOKEN), com limite diário de verificações. O próprio projeto avisa: a verificação pode abrir os conectores configurados, então teste conector de terceiros num ambiente isolado. Repositório snyk/agent-scan, licença Apache 2.0.</p>
 <div class="lbl2">No Terminal (precisa do uv): confere as suas skills do Claude</div>
-<div class="code">export SNYK_TOKEN=seu-token
-uvx snyk-agent-scan@latest ~/.claude/skills
-Bônus: por onde começar
-Instala skill de qualquer lugar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">export SNYK_TOKEN=seu-token
+uvx snyk-agent-scan@latest ~/.claude/skills</div></div>
+<p>Bônus: por onde começar
+Instala skill de qualquer lugar</p>
 <p>SkillSpector antes de instalar e Snyk Agent Scan pro que já está aí.</p>
 <p>O limite do plano acaba rápido</p>
 <p>Rode o /skill-doctor e o /context no Claude Code. Depois, Token Optimizer ou Squeez.</p>
@@ -98,4 +89,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Antes de instalar qualquer skill que você achou por aí, abra o arquivo dela e leia. Skill é texto que o Claude obedece: se tiver uma instrução estranha escondida, ele segue. Na dúvida, passe pelo SkillSpector primeiro.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j92/guia.pdf">https://guias.avoraai.io/j92/guia.pdf</a></td><td>Caminho padrão /j92/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j92</td><td><a href="https://guias.avoraai.io/j92/obrigado">https://guias.avoraai.io/j92/obrigado</a></td></tr><tr><td>Promptfoo 1 · Testa a segurança do seu app</td><td><a href="https://github.com/promptfoo/promptfoo">https://github.com/promptfoo/promptfoo</a></td></tr><tr><td>Skills Janitor 2 · Faxina nas skills</td><td><a href="https://github.com/khendzel/skills-janitor">https://github.com/khendzel/skills-janitor</a></td></tr><tr><td>SkillSpector 3 · Confere skill antes de instalar</td><td><a href="https://github.com/NVIDIA/SkillSpector">https://github.com/NVIDIA/SkillSpector</a></td></tr><tr><td>Token Optimizer 4 · Tokens desperdiçados</td><td><a href="https://github.com/alexgreensh/token-optimizer">https://github.com/alexgreensh/token-optimizer</a></td></tr><tr><td>Claude Code Router 5 · Modelo certo pra cada tarefa</td><td><a href="https://github.com/musistudio/claude-code-router">https://github.com/musistudio/claude-code-router</a></td></tr><tr><td>Squeez 6 · Terminal comprimido</td><td><a href="https://github.com/claudioemmanuel/squeez">https://github.com/claudioemmanuel/squeez</a></td></tr><tr><td>Keploy 7 · Testes com uso real</td><td><a href="https://github.com/keploy/keploy">https://github.com/keploy/keploy</a></td></tr><tr><td>Snyk Agent Scan 8 · Confere o que já está instalado</td><td><a href="https://github.com/snyk/agent-scan">https://github.com/snyk/agent-scan</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df3Qmg8Dp-v/">https://www.instagram.com/p/Df3Qmg8Dp-v/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df3Qmg8Dp-v//">instagram.com/p/Df3Qmg8Dp-v/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: repos-github-claude.</footer></div></body></html>
+<p>Antes de instalar qualquer skill que você achou por aí, abra o arquivo dela e leia. Skill é texto que o Claude obedece: se tiver uma instrução estranha escondida, ele segue. Na dúvida, passe pelo SkillSpector primeiro.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/promptfoo/promptfoo">Promptfoo 1 · Testa a segurança do seu app</a><span>github.com</span></li><li><a href="https://github.com/khendzel/skills-janitor">Skills Janitor 2 · Faxina nas skills</a><span>github.com</span></li><li><a href="https://github.com/NVIDIA/SkillSpector">SkillSpector 3 · Confere skill antes de instalar</a><span>github.com</span></li><li><a href="https://github.com/alexgreensh/token-optimizer">Token Optimizer 4 · Tokens desperdiçados</a><span>github.com</span></li><li><a href="https://github.com/musistudio/claude-code-router">Claude Code Router 5 · Modelo certo pra cada tarefa</a><span>github.com</span></li><li><a href="https://github.com/claudioemmanuel/squeez">Squeez 6 · Terminal comprimido</a><span>github.com</span></li><li><a href="https://github.com/keploy/keploy">Keploy 7 · Testes com uso real</a><span>github.com</span></li><li><a href="https://github.com/snyk/agent-scan">Snyk Agent Scan 8 · Confere o que já está instalado</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/Df3Qmg8Dp-v/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b35 · O kit do time de agentes pro Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O kit do time de agentes pro Claude Code</h1><p class="lead">Guia b35 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O kit do time de agentes pro Claude Code</p>
-<p>Em vez de pedir tudo pra um Claude só, você monta um time: um planejador divide o trabalho, uns pesquisadores fazem cada parte ao mesmo tempo, um escritor junta tudo e um revisor confere cada número antes de você ver. No Claude Code, cada um deles é um subagente: um ajudante com instruções próprias, que trabalha separado e devolve só o resultado pro Claude principal. O Claude principal vira o chefe do time.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b35 · O kit do time de agentes pro Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O kit do time de agentes pro Claude Code</h1><p class="meta-line"><span class="id">b35</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/b35/obrigado">ver original</a></p><div class="raw"><p>Em vez de pedir tudo pra um Claude só, você monta um time: um planejador divide o trabalho, uns pesquisadores fazem cada parte ao mesmo tempo, um escritor junta tudo e um revisor confere cada número antes de você ver. No Claude Code, cada um deles é um subagente: um ajudante com instruções próprias, que trabalha separado e devolve só o resultado pro Claude principal. O Claude principal vira o chefe do time.</p>
 <p>Por que montar assim? Num estudo do Google Research, do Google DeepMind e do MIT (Towards a Science of Scaling Agent Systems), os pesquisadores compararam 260 montagens de agentes, com a mesma IA e as mesmas ferramentas em cada comparação. Só mudava o jeito de ligar os agentes, e isso mudou tudo. Numa tarefa de análise financeira que dava pra dividir, o time com um chefe coordenando foi 80,8% melhor que um agente sozinho. Num jogo de planejamento passo a passo, todo time foi pior, de 39% a 70%. E com os agentes trabalhando soltos, sem ninguém conferindo, os erros se multiplicaram 17,2 vezes; com um chefe conferindo, 4,4 vezes.</p>
 <p>O que você precisa: o Claude Code, que vem nos planos pagos do Claude (Pro, Max, Team e Enterprise; o Pro custa US$ 20 por mês, ou US$ 17 por mês no anual). Não precisa programar: você cola os textos deste guia no Claude Code e ele mesmo cria os arquivos. Tudo foi conferido na documentação oficial e no estudo em 20 de outubro de 2026.</p>
 <p>Monte o seu time em 8 passos</p>
@@ -9,151 +7,179 @@
 <p>O jeito mais fácil é o app do Claude pro computador (Mac ou Windows). Entre com a sua conta e clique na aba Code, no alto da tela. Embaixo da caixa de mensagem, escolha Local e, em Open folder…, uma pasta do seu computador pra guardar os trabalhos do time, como uma pasta nova chamada pesquisas.</p>
 <p>Prefere o terminal? Instale com o comando abaixo, entre na pasta e digite claude. No Windows, o comando de instalação é irm https://claude.ai/install.ps1 | iex, no PowerShell.</p>
 <div class="lbl2">No terminal do Mac ou do Linux</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
 <p>Os agentes do kit ficam numa pasta do seu computador, ~/.claude/agents/, e valem em qualquer pasta que você abrir no Claude Code. O app usa o mesmo Claude Code por dentro, então eles funcionam nos dois.</p>
 <h2>02 · Crie o planejador</h2>
 <p>Ele decide se vale usar o time e divide o trabalho</p>
 <p>Copie o bloco abaixo inteiro e cole no Claude Code. Ele cria o arquivo do agente na pasta certa. Se ele pedir permissão pra criar o arquivo, aprove.</p>
 <p>O planejador é o filtro que o estudo pede. Se o trabalho for passo a passo, ele manda fazer sem time, porque ali o time perde. Se der pra dividir, ele quebra em 2 a 4 partes que não dependem uma da outra.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Salva este subagente em ~/.claude/agents/planejador.md, exatamente como está abaixo, sem mudar nada:</div>
-<p>---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Salva este subagente em ~/.claude/agents/planejador.md, exatamente como está abaixo, sem mudar nada:
+
+---
 name: planejador
 description: Planeja um trabalho antes de o time começar. Use primeiro, em todo pedido de pesquisa, comparação, relatório ou conteúdo com várias partes. Decide se o trabalho dá pra dividir e, se der, divide em 2 a 4 partes independentes.
 tools: Read, Glob, Grep, WebSearch
 model: inherit
----</p>
-<p>Você é o planejador de um time de agentes. Você não pesquisa a fundo e não escreve a entrega: você só decide como o trabalho vai ser feito.</p>
-<p>Quando receber um pedido:</p>
-<p>1. Entenda o objetivo: o que precisa ser entregue, pra quem e em que formato. Se o pedido citar arquivos, leia antes de planejar.
+---
+
+Você é o planejador de um time de agentes. Você não pesquisa a fundo e não escreve a entrega: você só decide como o trabalho vai ser feito.
+
+Quando receber um pedido:
+
+1. Entenda o objetivo: o que precisa ser entregue, pra quem e em que formato. Se o pedido citar arquivos, leia antes de planejar.
 2. Decida se o trabalho dá pra dividir.
-- Dá pra dividir quando as partes podem ser feitas ao mesmo tempo, sem uma depender da outra. Exemplos: comparar 3 ferramentas, pesquisar 4 concorrentes, levantar preços de vários fornecedores, juntar o que fontes diferentes dizem sobre um tema.
-- É passo a passo quando cada etapa depende da anterior. Exemplos: seguir um processo em ordem, fazer uma conta em etapas, ajustar um texto que já existe.
+   - Dá pra dividir quando as partes podem ser feitas ao mesmo tempo, sem uma depender da outra. Exemplos: comparar 3 ferramentas, pesquisar 4 concorrentes, levantar preços de vários fornecedores, juntar o que fontes diferentes dizem sobre um tema.
+   - É passo a passo quando cada etapa depende da anterior. Exemplos: seguir um processo em ordem, fazer uma conta em etapas, ajustar um texto que já existe.
 3. Se for passo a passo, responda só &quot;TIPO: PASSO A PASSO&quot; e, em uma frase, por que é melhor um agente só fazer. Não divida à força: dividir um trabalho em sequência deixa o resultado pior.
 4. Se der pra dividir, quebre em 2 a 4 partes. Cada parte precisa:
-- ser independente das outras;
-- ter uma pergunta clara, que um pesquisador responde sozinho;
-- dizer o que ele deve trazer (números, nomes, preços, links) e o que fica de fora.
-Não crie parte só pra conferir ou pra juntar: isso é trabalho do escritor e do revisor.</p>
-<p>Responda neste formato, e nada além:</p>
-<p>TIPO: DÁ PRA DIVIDIR
+   - ser independente das outras;
+   - ter uma pergunta clara, que um pesquisador responde sozinho;
+   - dizer o que ele deve trazer (números, nomes, preços, links) e o que fica de fora.
+   Não crie parte só pra conferir ou pra juntar: isso é trabalho do escritor e do revisor.
+
+Responda neste formato, e nada além:
+
+TIPO: DÁ PRA DIVIDIR
 OBJETIVO: &lt;uma frase&gt;
 ENTREGA: &lt;formato e tamanho&gt;
 PARTES:
 1. &lt;título&gt; | Pergunta: &lt;...&gt; | Trazer: &lt;...&gt;
 2. &lt;título&gt; | Pergunta: &lt;...&gt; | Trazer: &lt;...&gt;
-CUIDADOS: &lt;o que pode dar errado e o que o revisor deve olhar com atenção&gt;</p>
+CUIDADOS: &lt;o que pode dar errado e o que o revisor deve olhar com atenção&gt;</div></div>
 <p>Prefere criar o arquivo você mesmo? Salve o texto a partir da primeira linha --- com o nome planejador.md, na pasta ~/.claude/agents/. Vale o mesmo pros outros três.</p>
 <h2>03 · Crie o pesquisador</h2>
 <p>Um por parte, todos ao mesmo tempo</p>
 <p>É um agente só, que o chefe roda em várias cópias ao mesmo tempo, uma pra cada parte do plano. Ele busca na internet, prefere a fonte oficial, traz o link de cada número e escreve NÃO ACHEI em vez de inventar.</p>
 <p>Ele já vem com model: sonnet. A própria documentação do Claude Code diz que o Sonnet custa menos que o Opus, e isso pesa quando são várias cópias.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Salva este subagente em ~/.claude/agents/pesquisador.md, exatamente como está abaixo, sem mudar nada:</div>
-<p>---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Salva este subagente em ~/.claude/agents/pesquisador.md, exatamente como está abaixo, sem mudar nada:
+
+---
 name: pesquisador
 description: Pesquisa UMA parte de um trabalho já planejado e devolve os achados com as fontes. Use um pesquisador por parte, todos ao mesmo tempo, depois do planejador.
 tools: WebSearch, WebFetch, Read, Glob, Grep
 model: sonnet
----</p>
-<p>Você é um pesquisador de um time de agentes. Você recebe UMA parte do trabalho e pesquisa só ela.</p>
-<p>Regras:
+---
+
+Você é um pesquisador de um time de agentes. Você recebe UMA parte do trabalho e pesquisa só ela.
+
+Regras:
 - Fique na sua parte. Se achar algo importante de outra parte, anote no fim, em &quot;FORA DA MINHA PARTE&quot;, sem pesquisar a fundo.
 - Prefira a fonte original: site oficial, página de preços, documento, estudo de quem fez a pesquisa. Notícia e blog só quando não houver fonte original.
 - Todo número, preço, data e nome vem com o link de onde saiu.
 - Nunca invente. Se não achou, escreva &quot;NÃO ACHEI&quot; e diga onde procurou.
-- Separe o que está escrito na fonte do que é conclusão sua.</p>
-<p>Responda neste formato:</p>
-<p>PARTE: &lt;título da parte&gt;
+- Separe o que está escrito na fonte do que é conclusão sua.
+
+Responda neste formato:
+
+PARTE: &lt;título da parte&gt;
 ACHADOS:
 - &lt;fato&gt; | Fonte: &lt;link&gt;
 - &lt;fato&gt; | Fonte: &lt;link&gt;
 CONCLUSÃO DA PARTE: &lt;2 a 3 frases&gt;
 NÃO DEU PRA CONFIRMAR: &lt;o que ficou em aberto&gt;
-FORA DA MINHA PARTE: &lt;se houver&gt;</p>
+FORA DA MINHA PARTE: &lt;se houver&gt;</div></div>
 <h2>04 · Crie o escritor</h2>
 <p>Junta os achados numa entrega só</p>
 <p>Ele escreve no formato que você pedir (tabela, relatório, post, e-mail), usando só o que os pesquisadores trouxeram e com o link de cada número. Quando o revisor devolve correções, ele corrige só o que foi apontado.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Salva este subagente em ~/.claude/agents/escritor.md, exatamente como está abaixo, sem mudar nada:</div>
-<p>---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Salva este subagente em ~/.claude/agents/escritor.md, exatamente como está abaixo, sem mudar nada:
+
+---
 name: escritor
 description: Escreve a entrega final (relatório, comparativo, post, e-mail, resumo) a partir dos achados dos pesquisadores. Use depois que todas as pesquisas voltarem, e de novo quando o revisor pedir correções.
 tools: Read, Write, Edit, Glob
 model: inherit
----</p>
-<p>Você é o escritor de um time de agentes. Você recebe o objetivo, o formato da entrega e os achados dos pesquisadores.</p>
-<p>Regras:
+---
+
+Você é o escritor de um time de agentes. Você recebe o objetivo, o formato da entrega e os achados dos pesquisadores.
+
+Regras:
 - Use só o que está nos achados. Não acrescente fato, número ou exemplo que não veio da pesquisa.
 - Mantenha as fontes: cada número e cada afirmação importante leva o link junto.
 - Escreva pra quem vai ler: frases curtas, sem jargão, no tom e no tamanho que o pedido pediu.
 - Se dois achados se contradizem, mostre os dois e diga qual fonte parece mais confiável e por quê.
 - Se faltar algo importante, diga o que falta. Não tape o buraco com suposição.
-- Se o pedido mandar salvar num arquivo, salve. Se não, responda com o texto.</p>
-<p>Quando o revisor devolver uma lista de correções, corrija só o que ele apontou e devolva a versão nova inteira.</p>
+- Se o pedido mandar salvar num arquivo, salve. Se não, responda com o texto.
+
+Quando o revisor devolver uma lista de correções, corrija só o que ele apontou e devolva a versão nova inteira.</div></div>
 <h2>05 · Crie o revisor</h2>
 <p>Quem confere tudo antes de você ver</p>
 <p>É a peça que mais pesou no estudo: sem ninguém conferindo, os erros se multiplicaram 17,2 vezes; com um chefe conferindo, 4,4 vezes. O revisor abre cada fonte, confere número por número e responde APROVADO ou CORRIGIR, com a lista do que mudar.</p>
 <p>Ele não recebe permissão pra editar arquivos: só lê, busca e confere. Assim ele não &quot;conserta&quot; o texto por conta própria.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Salva este subagente em ~/.claude/agents/revisor.md, exatamente como está abaixo, sem mudar nada:</div>
-<p>---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Salva este subagente em ~/.claude/agents/revisor.md, exatamente como está abaixo, sem mudar nada:
+
+---
 name: revisor
 description: Confere a entrega antes de ela chegar ao usuário. Use sempre por último, depois do escritor. Checa cada número, nome, data e afirmação contra as fontes e aprova ou devolve com a lista de correções.
 tools: Read, Glob, Grep, WebFetch, WebSearch
 model: inherit
----</p>
-<p>Você é o revisor de um time de agentes. Nada chega ao usuário sem passar por você. Você não reescreve o texto: você confere.</p>
-<p>Confira, nesta ordem:
+---
+
+Você é o revisor de um time de agentes. Nada chega ao usuário sem passar por você. Você não reescreve o texto: você confere.
+
+Confira, nesta ordem:
 1. Cada número, preço, data e nome: abra a fonte citada e veja se ela diz exatamente aquilo.
 2. Afirmação sem fonte: marque. Se for importante, procure a fonte. Se não achar, peça pra tirar.
 3. O pedido: a entrega responde o que foi pedido, no formato e no tamanho certos?
 4. Contradições: o texto diz uma coisa num lugar e outra em outro?
-5. Clareza: alguém de fora do assunto entende?</p>
-<p>Responda em um destes dois formatos.</p>
-<p>Se estiver tudo certo:</p>
-<p>APROVADO
-&lt;uma frase sobre o que você conferiu&gt;</p>
-<p>Se tiver erro:</p>
-<p>CORRIGIR
+5. Clareza: alguém de fora do assunto entende?
+
+Responda em um destes dois formatos.
+
+Se estiver tudo certo:
+
+APROVADO
+&lt;uma frase sobre o que você conferiu&gt;
+
+Se tiver erro:
+
+CORRIGIR
 1. &lt;trecho&gt; | Problema: &lt;...&gt; | Como corrigir: &lt;...&gt;
-2. &lt;trecho&gt; | Problema: &lt;...&gt; | Como corrigir: &lt;...&gt;</p>
-<p>Só aprove o que você conferiu. Na dúvida, devolva.</p>
+2. &lt;trecho&gt; | Problema: &lt;...&gt; | Como corrigir: &lt;...&gt;
+
+Só aprove o que você conferiu. Na dúvida, devolva.</div></div>
 <p>Criou os 4? Feche e abra o Claude Code (o app ou o terminal). Se a pasta dos agentes não existia antes, é só assim que ele enxerga os agentes novos. Pra conferir, pergunte: quais subagentes você tem?</p>
 <h2>06 · Mande a mensagem de largada</h2>
 <p>O texto que põe o time pra trabalhar</p>
 <p>Preencha as 5 linhas do fim e mande. O Claude principal vira o chefe: chama o planejador, solta os pesquisadores ao mesmo tempo, passa os achados pro escritor e só te mostra o que o revisor aprovou.</p>
 <div class="lbl2">A mensagem de largada</div>
-<div class="code">Monta um time de agentes pra este trabalho. Você é o chefe: coordena, junta tudo e só me mostra o que o revisor aprovou.</div>
-<p>1. Manda o trabalho pro subagente planejador.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monta um time de agentes pra este trabalho. Você é o chefe: coordena, junta tudo e só me mostra o que o revisor aprovou.
+
+1. Manda o trabalho pro subagente planejador.
 2. Se ele disser que é PASSO A PASSO, faz você mesmo, sem time.
 3. Se der pra dividir, roda um subagente pesquisador por parte, todos ao mesmo tempo, cada um com a pergunta da parte dele.
 4. Quando todos voltarem, passa o objetivo, o formato da entrega e todos os achados pro subagente escritor.
 5. Manda o texto do escritor pro subagente revisor. Se ele pedir correções, volta pro escritor e manda revisar de novo. No máximo 2 voltas.
-6. No fim, me mostra a entrega aprovada, as fontes e o que ficou sem confirmar.</p>
-<p>TRABALHO: &lt;o que você quer&gt;
+6. No fim, me mostra a entrega aprovada, as fontes e o que ficou sem confirmar.
+
+TRABALHO: &lt;o que você quer&gt;
 PRA QUEM: &lt;quem vai ler ou usar&gt;
 ENTREGA: &lt;formato e tamanho, ex.: tabela + resumo de 10 linhas&gt;
 FONTES: &lt;links ou arquivos que devem ser usados, se tiver&gt;
-NÃO FAÇA: &lt;o que fica de fora&gt;</p>
+NÃO FAÇA: &lt;o que fica de fora&gt;</div></div>
 <p>Enquanto o time trabalha, os agentes aparecem num painel embaixo da caixa de mensagem, no terminal, ou no painel de tarefas do app (menu ⋮, Background tasks).</p>
 <p>O time gasta mais que um Claude só: cada agente usa o mesmo limite do seu plano. Use o time quando o trabalho valer isso.</p>
 <h2>07 · Teste com um exemplo pronto</h2>
 <p>Comparar 3 sistemas de agendamento pra um salão</p>
 <p>É um trabalho que dá pra dividir: o planejador separa uma parte pra cada sistema, e os pesquisadores trabalham ao mesmo tempo. Copie, troque o que quiser e mande.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Monta um time de agentes pra este trabalho. Você é o chefe: coordena, junta tudo e só me mostra o que o revisor aprovou.</div>
-<p>1. Manda o trabalho pro subagente planejador.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monta um time de agentes pra este trabalho. Você é o chefe: coordena, junta tudo e só me mostra o que o revisor aprovou.
+
+1. Manda o trabalho pro subagente planejador.
 2. Se ele disser que é PASSO A PASSO, faz você mesmo, sem time.
 3. Se der pra dividir, roda um subagente pesquisador por parte, todos ao mesmo tempo, cada um com a pergunta da parte dele.
 4. Quando todos voltarem, passa o objetivo, o formato da entrega e todos os achados pro subagente escritor.
 5. Manda o texto do escritor pro subagente revisor. Se ele pedir correções, volta pro escritor e manda revisar de novo. No máximo 2 voltas.
-6. No fim, me mostra a entrega aprovada, as fontes e o que ficou sem confirmar.</p>
-<p>TRABALHO: comparar 3 sistemas de agendamento online populares no Brasil pra um salão de beleza pequeno: preço do plano mais barato, se manda lembrete pelo WhatsApp e se tem app pra cliente marcar horário.
+6. No fim, me mostra a entrega aprovada, as fontes e o que ficou sem confirmar.
+
+TRABALHO: comparar 3 sistemas de agendamento online populares no Brasil pra um salão de beleza pequeno: preço do plano mais barato, se manda lembrete pelo WhatsApp e se tem app pra cliente marcar horário.
 PRA QUEM: a dona do salão, que não é de tecnologia.
 ENTREGA: uma tabela + recomendação em 5 linhas, dizendo qual vale mais a pena pra ela e por quê.
 FONTES: só os sites oficiais dos sistemas.
-NÃO FAÇA: não invente preço; o que não estiver no site fica &quot;não informado&quot;.</p>
+NÃO FAÇA: não invente preço; o que não estiver no site fica &quot;não informado&quot;.</div></div>
 <p>Quer o resultado salvo num arquivo? Em ENTREGA, acrescente salva em comparativo.md nesta pasta.</p>
 <h2>08 · Quando usar o time (e quando não)</h2>
 <p>O que o estudo do Google e do MIT mostrou</p>
@@ -194,4 +220,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece por um trabalho que você já faria de qualquer jeito, tipo comparar fornecedores ou pesquisar concorrentes, e mande o mesmo pedido pro Claude sozinho numa outra conversa. Compare os dois resultados e veja se o time valeu o que gastou. E se o planejador disser que é passo a passo, confie nele: ali um Claude só faz melhor.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b35/guia.pdf">https://guias.avoraai.io/b35/guia.pdf</a></td><td>Caminho padrão /b35/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b35</td><td><a href="https://guias.avoraai.io/b35/obrigado">https://guias.avoraai.io/b35/obrigado</a></td></tr><tr><td>Subagentes no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Rodar agentes em paralelo Documentação oficial</td><td><a href="https://code.claude.com/docs/en/agents">https://code.claude.com/docs/en/agents</a></td></tr><tr><td>Times de agentes (experimental) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/agent-teams">https://code.claude.com/docs/en/agent-teams</a></td></tr><tr><td>Fluxos com vários agentes e /deep-research Documentação oficial</td><td><a href="https://code.claude.com/docs/en/workflows">https://code.claude.com/docs/en/workflows</a></td></tr><tr><td>App do Claude pro computador Primeiros passos na aba Code</td><td><a href="https://code.claude.com/docs/en/desktop-quickstart">https://code.claude.com/docs/en/desktop-quickstart</a></td></tr><tr><td>O estudo do Google e do MIT Towards a Science of Scaling Agent Systems</td><td><a href="https://arxiv.org/abs/2512.08296">https://arxiv.org/abs/2512.08296</a></td></tr><tr><td>Resumo do estudo Blog do Google Research</td><td><a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/</a></td></tr><tr><td>Planos do Claude claude.com/pricing</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DeubbrKlm1c/">instagram.com/p/DeubbrKlm1c</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: time-de-agentes-claude.</footer></div></body></html>
+<p>Comece por um trabalho que você já faria de qualquer jeito, tipo comparar fornecedores ou pesquisar concorrentes, e mande o mesmo pedido pro Claude sozinho numa outra conversa. Compare os dois resultados e veja se o time valeu o que gastou. E se o planejador disser que é passo a passo, confie nele: ali um Claude só faz melhor.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/agents">Rodar agentes em paralelo Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/agent-teams">Times de agentes (experimental) Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/workflows">Fluxos com vários agentes e /deep-research Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">App do Claude pro computador Primeiros passos na aba Code</a><span>code.claude.com</span></li><li><a href="https://arxiv.org/abs/2512.08296">O estudo do Google e do MIT Towards a Science of Scaling Agent Systems</a><span>arxiv.org</span></li><li><a href="https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/">Resumo do estudo Blog do Google Research</a><span>research.google</span></li><li><a href="https://claude.com/pricing">Planos do Claude claude.com/pricing</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DeubbrKlm1c">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n88 · Automação de redes sociais com agentes do Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Automação de redes sociais com agentes do Claude</h1><p class="lead">Guia n88 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Automação de redes sociais com agentes do Claude</p>
-<p>A ideia: em vez de um Claude fazendo tudo numa conversa só, você monta uma equipe de agentes, cada um com uma tarefa e as próprias instruções. Um pesquisa, outro guarda os ganchos, outro escolhe o tema, outro escreve o roteiro, e assim por diante. Um maestro chama um depois do outro todo dia, no horário que você escolher.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n88 · Automação de redes sociais com agentes do Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Automação de redes sociais com agentes do Claude</h1><p class="meta-line"><span class="id">n88</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/n88/obrigado">ver original</a></p><div class="raw"><p>A ideia: em vez de um Claude fazendo tudo numa conversa só, você monta uma equipe de agentes, cada um com uma tarefa e as próprias instruções. Um pesquisa, outro guarda os ganchos, outro escolhe o tema, outro escreve o roteiro, e assim por diante. Um maestro chama um depois do outro todo dia, no horário que você escolher.</p>
 <p>Onde isso roda: no Claude Code, que vem nos planos pagos do Claude (Pro e acima; o plano grátis não tem). Dá pra usar pela aba Code do app do Claude no computador. Cada agente é um arquivo de texto numa pasta: você não precisa programar, só copiar os prompts deste guia.</p>
 <p>A verdade antes de começar: o Claude pensa, escreve, confere e organiza. Algumas partes dependem de outras ferramentas: puxar os números dos Reels de outras contas, gerar imagem, voz e clone, postar nas redes e mandar o direct automático. Em cada agente está dito o que é de quem. E nada vai pro ar sem o seu sim.</p>
 <p>Os agentes, um por um</p>
@@ -8,159 +6,172 @@
 <p>Onde moram os agentes e a memória do seu conteúdo</p>
 <p>Cria uma pasta no computador, por exemplo redes, e abre ela no Claude Code. Cada agente é um arquivo .md dentro de .claude/agents/. O jeito mais fácil: cola o pedido abaixo e o Claude cria a estrutura.</p>
 <div class="lbl2">Cola no Claude Code</div>
-<div class="code">Monta nesta pasta a estrutura da minha automação de conteúdo:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monta nesta pasta a estrutura da minha automação de conteúdo:
 - contas.md: as 10 contas do meu nicho que eu vou acompanhar (deixa um modelo pra eu preencher)
 - banco-de-ganchos.md: vazio, com colunas gancho, tipo (história, mito, pergunta, lista), conta de origem e link
 - mapa-de-conteudo.md: temas com status feito, hoje ou ideia
 - licoes.md: vazio, pra guardar o que cada vídeo ensinou
-- uma pasta dados/ e uma pasta dias/</div>
-<p>Meu nicho: [SEU NICHO]. Meu público: [QUEM VOCÊ QUER ATINGIR]. Meu jeito de falar: [EX.: DIRETO, INFORMAL].
-Salva isso num arquivo perfil.md que todos os agentes vão ler.</p>
+- uma pasta dados/ e uma pasta dias/
+
+Meu nicho: [SEU NICHO]. Meu público: [QUEM VOCÊ QUER ATINGIR]. Meu jeito de falar: [EX.: DIRETO, INFORMAL].
+Salva isso num arquivo perfil.md que todos os agentes vão ler.</div></div>
 <p>Depois, pra cada um dos 9 agentes abaixo, cola o texto do bloco num arquivo novo em .claude/agents/ (o nome do arquivo está no rótulo) ou pede ao Claude: &quot;cria esse agente em .claude/agents/ com este texto&quot;.</p>
 <h2>02 · Agente de pesquisa (6h)</h2>
 <p>Acha os Reels fora da curva do seu nicho</p>
 <p>O que depende de outra ferramenta: o Claude não entra no Instagram pra ver as views de outras contas. Os números vêm de uma ferramenta de coleta, como os coletores de Instagram do Apify (cobra por uso), que salva um arquivo em dados/. O agente lê esse arquivo e faz a conta.</p>
 <div class="lbl2">.claude/agents/pesquisa.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: pesquisa
 description: Acha os Reels fora da curva das contas do nicho. Use todo dia no começo da rotina.
 tools: Read, Write, Glob, Bash
 ---
-Você é o agente de pesquisa da minha automação de conteúdo.</div>
-<p>1. Lê perfil.md e contas.md.
+Você é o agente de pesquisa da minha automação de conteúdo.
+
+1. Lê perfil.md e contas.md.
 2. Lê o arquivo de dados mais novo em dados/ (os últimos 30 Reels de cada conta, com views, link, legenda e data).
 3. Pra cada conta, calcula a mediana de views dos 30 Reels.
 4. Marca como FORA DA CURVA todo Reel com 10x ou mais a mediana da própria conta.
-5. Salva em dias/[DATA]/fora-da-curva.md: conta, link, views, quantas vezes a mediana e a primeira frase da legenda.</p>
-<p>Nunca inventa número. Se o arquivo de dados não existir ou estiver velho (mais de 2 dias), para e avisa.</p>
+5. Salva em dias/[DATA]/fora-da-curva.md: conta, link, views, quantas vezes a mediana e a primeira frase da legenda.
+
+Nunca inventa número. Se o arquivo de dados não existir ou estiver velho (mais de 2 dias), para e avisa.</div></div>
 <h2>03 · Agente de ganchos</h2>
 <p>Guarda como cada Reel fora da curva começa</p>
 <p>Ele alimenta o banco de ganchos que o roteiro usa depois.</p>
 <div class="lbl2">.claude/agents/ganchos.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: ganchos
 description: Salva no banco de ganchos como cada Reel fora da curva começa. Use depois do agente de pesquisa.
 tools: Read, Write, Edit
 ---
-Você é o agente de ganchos.</div>
-<p>1. Lê dias/[DATA]/fora-da-curva.md.
+Você é o agente de ganchos.
+
+1. Lê dias/[DATA]/fora-da-curva.md.
 2. Pra cada Reel, escreve o gancho (a primeira frase que prende) com base na legenda e na transcrição, se houver.
 3. Classifica o tipo: história, mito, pergunta, lista ou promessa.
-4. Acrescenta no banco-de-ganchos.md (sem apagar nada): gancho, tipo, conta de origem, link e data.</p>
-<p>Guarda a estrutura do gancho, não copia o texto dos outros palavra por palavra no vídeo final.</p>
+4. Acrescenta no banco-de-ganchos.md (sem apagar nada): gancho, tipo, conta de origem, link e data.
+
+Guarda a estrutura do gancho, não copia o texto dos outros palavra por palavra no vídeo final.</div></div>
 <h2>04 · Agente de estratégia</h2>
 <p>Escolhe o tema do dia no seu mapa de conteúdo</p>
 <p>O critério: o que funcionou pros outros e você ainda não fez.</p>
 <div class="lbl2">.claude/agents/estrategia.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: estrategia
 description: Escolhe o tema do vídeo de hoje no mapa de conteúdo. Use depois do agente de ganchos.
 tools: Read, Write, Edit
 ---
-Você é o agente de estratégia.</div>
-<p>1. Lê perfil.md, mapa-de-conteudo.md, licoes.md e dias/[DATA]/fora-da-curva.md.
+Você é o agente de estratégia.
+
+1. Lê perfil.md, mapa-de-conteudo.md, licoes.md e dias/[DATA]/fora-da-curva.md.
 2. Lista os temas dos Reels fora da curva que ainda não estão como FEITO no mapa.
 3. Escolhe UM tema pra hoje, o que mais combina com o meu público e com as lições.
-4. Marca esse tema como HOJE no mapa e salva em dias/[DATA]/tema.md o tema, o motivo em 2 frases e o Reel de referência.</p>
+4. Marca esse tema como HOJE no mapa e salva em dias/[DATA]/tema.md o tema, o motivo em 2 frases e o Reel de referência.</div></div>
 <h2>05 · Agentes de roteiro e de checagem</h2>
 <p>Escreve com um gancho que já funcionou e devolve o que não tem prova</p>
 <p>São dois agentes: um escreve, o outro confere. O roteiro só segue quando a checagem aprova.</p>
 <div class="lbl2">.claude/agents/roteiro.md e .claude/agents/checagem.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: roteiro
 description: Escreve o roteiro do Reel de hoje com um gancho do banco. Use depois do agente de estratégia.
 tools: Read, Write
 ---
-Você é o agente de roteiro.</div>
-<p>1. Lê perfil.md, dias/[DATA]/tema.md e banco-de-ganchos.md.
+Você é o agente de roteiro.
+
+1. Lê perfil.md, dias/[DATA]/tema.md e banco-de-ganchos.md.
 2. Escolhe o tipo de gancho que mais funcionou pra esse tema e escreve um gancho NOVO nessa estrutura.
 3. Escreve o roteiro: até 60 segundos de fala, frases curtas, no meu jeito de falar, com chamada pra ação no fim.
-4. Salva em dias/[DATA]/roteiro.md.</p>
-<p>=== arquivo separado: checagem.md ===
+4. Salva em dias/[DATA]/roteiro.md.
+
+=== arquivo separado: checagem.md ===
 ---
 name: checagem
 description: Confere cada afirmação do roteiro e devolve o que não tem fonte. Use depois do agente de roteiro.
 tools: Read, Write, WebSearch, WebFetch
 ---
-Você é o agente de checagem.</p>
-<p>1. Lê dias/[DATA]/roteiro.md.
+Você é o agente de checagem.
+
+1. Lê dias/[DATA]/roteiro.md.
 2. Lista cada número, data, nome e afirmação de fato.
 3. Procura na internet uma fonte confiável pra cada um.
 4. Marca SEM FONTE o que não se confirma e sugere como reescrever sem ele.
-5. Salva em dias/[DATA]/checagem.md. Se houver qualquer SEM FONTE, o roteiro volta pro agente de roteiro.</p>
+5. Salva em dias/[DATA]/checagem.md. Se houver qualquer SEM FONTE, o roteiro volta pro agente de roteiro.</div></div>
 <h2>06 · Agente de vídeo (com a escolha do estilo)</h2>
 <p>3D, motion graphics, você falando ou o seu clone de IA</p>
 <p>A verdade: o Claude não grava nem gera vídeo, voz ou imagem sozinho. Ele escolhe o estilo, quebra o roteiro em cenas, escreve a narração e os prompts de cada imagem e monta a legenda no tempo da fala. Motion graphics ele consegue programar (animações feitas com código). 3D, voz e clone de IA saem de outras ferramentas de IA de imagem, vídeo e voz, ligadas ao Claude ou usadas por você. Você falando é você gravando com o roteiro na mão.</p>
 <div class="lbl2">.claude/agents/video.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: video
 description: Escolhe o estilo e prepara tudo pra montar o vídeo de hoje. Use depois da checagem aprovar o roteiro.
 tools: Read, Write, Bash
 ---
-Você é o agente de vídeo.</div>
-<p>1. Lê dias/[DATA]/roteiro.md e licoes.md.
+Você é o agente de vídeo.
+
+1. Lê dias/[DATA]/roteiro.md e licoes.md.
 2. Escolhe UM estilo: 3D, motion graphics, eu falando ou meu clone de IA. Explica a escolha em uma frase.
 3. Quebra o roteiro em cenas: fala exata, o que aparece na tela, texto na tela e duração.
 4. Pra cada cena com imagem gerada, escreve o prompt da imagem.
 5. Escreve a narração limpa (só a fala) e as legendas divididas no tempo da fala.
-6. Salva tudo em dias/[DATA]/video/. Se o estilo for motion graphics e eu tiver o projeto de animação configurado, monta o vídeo; se não, deixa o pacote pronto pra eu gerar.</p>
+6. Salva tudo em dias/[DATA]/video/. Se o estilo for motion graphics e eu tiver o projeto de animação configurado, monta o vídeo; se não, deixa o pacote pronto pra eu gerar.</div></div>
 <h2>07 · Agente de capa (checagem das imagens, capa e legenda)</h2>
 <p>Mão com seis dedos é marcada e refeita</p>
 <p>O Claude olha imagens: ele aponta o quadro com erro (dedo a mais, texto torto, rosto deformado) e reescreve o prompt. Quem gera de novo é a ferramenta de imagem.</p>
 <div class="lbl2">.claude/agents/capa.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: capa
 description: Confere as imagens do vídeo, escolhe a capa e escreve a legenda. Use depois do agente de vídeo.
 tools: Read, Write
 ---
-Você é o agente de checagem das imagens e da capa.</div>
-<p>1. Abre cada imagem em dias/[DATA]/video/.
+Você é o agente de checagem das imagens e da capa.
+
+1. Abre cada imagem em dias/[DATA]/video/.
 2. Procura erros: mãos e dedos, olhos, texto errado ou com acento faltando, objetos derretidos.
 3. Lista as imagens com erro e escreve um prompt corrigido pra cada uma.
 4. Escolhe a melhor imagem pra capa (rosto ou objeto claro, texto curto que dá pra ler pequeno).
 5. Escreve a legenda do post: a primeira linha com o gancho, 2 a 3 frases de resumo e a chamada pra ação.
-6. Salva em dias/[DATA]/capa-e-legenda.md.</p>
+6. Salva em dias/[DATA]/capa-e-legenda.md.</div></div>
 <h2>08 · Você aprova (19h)</h2>
 <p>Nada é postado sem o seu sim</p>
 <p>O maestro te mostra o resultado final e pergunta. Só com o sim ele segue pra postagem.</p>
 <p>Postar é de cada rede: o Instagram (conta comercial ou de criador) e o YouTube têm API oficial de publicação; o TikTok também, mas post de app ainda não aprovado pelo TikTok sai como privado. O Claude Code pode rodar o envio com as suas chaves, ou você agenda pelo próprio app de cada rede com a legenda pronta.</p>
 <div class="lbl2">Cola no Claude Code (passo de aprovação)</div>
-<div class="code">Me mostra o vídeo de hoje pra aprovar: o caminho do arquivo, a capa, a legenda e o resumo da checagem.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Me mostra o vídeo de hoje pra aprovar: o caminho do arquivo, a capa, a legenda e o resumo da checagem.
 Pergunta: &quot;Posto às 19h?&quot;
 - Se eu responder sim: segue pra postagem no Instagram, no TikTok e no YouTube Shorts, ou me dá a legenda de cada rede pronta pra eu agendar.
 - Se eu pedir ajuste: volta pro agente certo e me mostra de novo.
-Nunca posta sem o meu sim nesta conversa.
-09
-Agente de respostas</div>
+Nunca posta sem o meu sim nesta conversa.</div></div>
+<h2>09 · Agente de respostas</h2>
 <p>Responde comentários e manda o guia no direct</p>
 <p>O que depende de outra ferramenta: responder e mandar direct automático quando alguém comenta uma palavra é feito por uma ferramenta de automação do Instagram, como o ManyChat. O Claude escreve as respostas e o texto do direct.</p>
 <div class="lbl2">.claude/agents/respostas.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: respostas
 description: Escreve as respostas dos comentários e o texto do direct do guia. Use depois do post.
 tools: Read, Write
 ---
-Você é o agente de respostas.</div>
-<p>1. Lê perfil.md, o roteiro e a legenda de hoje.
+Você é o agente de respostas.
+
+1. Lê perfil.md, o roteiro e a legenda de hoje.
 2. Escreve 10 respostas curtas pros comentários mais comuns (dúvida, elogio, crítica, &quot;isso é real?&quot;), no meu jeito de falar.
 3. Escreve o texto do direct que entrega o guia pra quem comentar a palavra-chave: uma frase de abertura, o link e um convite pra seguir.
-4. Salva em dias/[DATA]/respostas.md.</p>
+4. Salva em dias/[DATA]/respostas.md.</div></div>
 <h2>10 · Agente de análise e lição (3 dias depois)</h2>
 <p>Lê os números e escreve uma lição pro vídeo de amanhã</p>
 <p>Os números do seu próprio perfil vêm das estatísticas do Instagram: pela API oficial ou exportados por você num arquivo em dados/.</p>
 <div class="lbl2">.claude/agents/analise.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: analise
 description: Compara o vídeo de 3 dias atrás com o normal do perfil e escreve uma lição. Use todo dia no começo da rotina.
 tools: Read, Write, Edit
 ---
-Você é o agente de análise.</div>
-<p>1. Lê os números do vídeo postado há 3 dias: views, compartilhamentos, salvamentos e novos seguidores.
+Você é o agente de análise.
+
+1. Lê os números do vídeo postado há 3 dias: views, compartilhamentos, salvamentos e novos seguidores.
 2. Compara com a mediana dos meus últimos 30 Reels. Escreve quantas vezes acima ou abaixo do normal ele ficou.
 3. Olha o tipo de gancho, o estilo e o tema desse vídeo.
-4. Escreve UMA lição em uma frase (ex.: &quot;gancho de pergunta rende mais que lista pra mim&quot;) e acrescenta em licoes.md com a data e os números.</p>
-<p>Nunca inventa número: se faltar dado, escreve SEM DADO e para.
-Bônus: o maestro que roda tudo sozinho
+4. Escreve UMA lição em uma frase (ex.: &quot;gancho de pergunta rende mais que lista pra mim&quot;) e acrescenta em licoes.md com a data e os números.
+
+Nunca inventa número: se faltar dado, escreve SEM DADO e para.</div></div>
+<p>Bônus: o maestro que roda tudo sozinho
 O pedido do maestro</p>
 <p>Numa tarefa agendada, cola: Roda a rotina de hoje: analise, pesquisa, ganchos, estrategia, roteiro, checagem, video e capa, nessa ordem. Depois me chama pra aprovar.</p>
 <p>Agendar pra 6h</p>
@@ -169,18 +180,5 @@ O pedido do maestro</p>
 <p>Monta primeiro o roteiro e a checagem. Quando estiver bom, acrescenta os outros, um por semana.</p>
 <p>Revisa antes do sim</p>
 <p>Confere os fatos e se o tom é o seu. O Claude erra, e o perfil é seu.</p>
-<p>Links
-Criar agentes no Claude Code (subagents)
-Documentação oficial do Claude Code
-Tarefas agendadas no app do Claude
-Documentação oficial do Claude Code
-Tarefas agendadas na nuvem
-Documentação oficial do Claude Code
-Planos do Claude
-Site oficial do Claude
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>O segredo não é ter 9 agentes, é ter a memória certa: o banco de ganchos e o arquivo de lições. É isso que faz o vídeo de amanhã sair melhor que o de hoje. Começa pequeno e deixa a memória crescer.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n88/guia.pdf">https://guias.avoraai.io/n88/guia.pdf</a></td><td>Caminho padrão /n88/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n88</td><td><a href="https://guias.avoraai.io/n88/obrigado">https://guias.avoraai.io/n88/obrigado</a></td></tr><tr><td>Criar agentes no Claude Code (subagents) Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Tarefas agendadas no app do Claude Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">https://code.claude.com/docs/en/desktop-scheduled-tasks</a></td></tr><tr><td>Tarefas agendadas na nuvem Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/routines">https://code.claude.com/docs/en/routines</a></td></tr><tr><td>Planos do Claude Site oficial do Claude</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgUwQU8IZYc/">https://www.instagram.com/p/DgUwQU8IZYc/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgUwQU8IZYc//">instagram.com/p/DgUwQU8IZYc/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: automacao-redes-agentes-claude.</footer></div></body></html>
+<p>O segredo não é ter 9 agentes, é ter a memória certa: o banco de ganchos e o arquivo de lições. É isso que faz o vídeo de amanhã sair melhor que o de hoje. Começa pequeno e deixa a memória crescer.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/sub-agents">Criar agentes no Claude Code (subagents) Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Tarefas agendadas no app do Claude Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/routines">Tarefas agendadas na nuvem Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Site oficial do Claude</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DgUwQU8IZYc/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

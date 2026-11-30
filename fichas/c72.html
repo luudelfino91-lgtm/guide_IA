@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c72 · As 8 skills de automação do Claude, prontas para copiar — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>As 8 skills de automação do Claude, prontas para copiar</h1><p class="lead">Guia c72 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>As 8 skills de automação do Claude, prontas para copiar</p>
-<p>Skill é um arquivo de instruções que ensina o Claude a fazer uma tarefa sempre do mesmo jeito. Você instala uma vez e, quando o seu pedido combina com a descrição da skill, o Claude usa ela sozinho, sem você digitar comando nenhum.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c72 · As 8 skills de automação do Claude, prontas para copiar</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 8 skills de automação do Claude, prontas para copiar</h1><p class="meta-line"><span class="id">c72</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/c72/obrigado">ver original</a></p><div class="raw"><p>Skill é um arquivo de instruções que ensina o Claude a fazer uma tarefa sempre do mesmo jeito. Você instala uma vez e, quando o seu pedido combina com a descrição da skill, o Claude usa ela sozinho, sem você digitar comando nenhum.</p>
 <p>As 8 skills deste guia foram escritas em português a partir do carrossel. Cada uma vem com o texto completo do arquivo SKILL.md, pronto para copiar, com o que ela precisa ligado para funcionar e com um pedido para testar.</p>
 <p>Os caminhos de instalação foram conferidos na central de ajuda do Claude e na documentação do Claude Code em 24 de outubro de 2026.</p>
 <p>Como instalar, e as 8 skills</p>
@@ -12,8 +10,9 @@
 <p>O jeito mais fácil, sem mexer em pasta</p>
 <p>Abra uma conversa nova no Claude e cole o pedido abaixo. No lugar indicado, cole o texto da skill que você quer, que está nos passos seguintes. O Claude monta a pasta, compacta e te entrega o arquivo .zip para baixar.</p>
 <div class="lbl2">Pedido para o Claude montar a skill</div>
-<div class="code">Quero instalar uma skill. Use o texto abaixo, sem mudar nada, como o arquivo SKILL.md. Crie uma pasta com o mesmo nome que está no campo name, coloque o SKILL.md dentro dela, compacte a pasta em .zip e me entregue o arquivo para eu baixar.</div>
-<p>[cole aqui o texto da skill]</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero instalar uma skill. Use o texto abaixo, sem mudar nada, como o arquivo SKILL.md. Crie uma pasta com o mesmo nome que está no campo name, coloque o SKILL.md dentro dela, compacte a pasta em .zip e me entregue o arquivo para eu baixar.
+
+[cole aqui o texto da skill]</div></div>
 <p>Baixe o .zip. Depois, vá em Customize › Skills, clique no +, em Create skill e em Upload a skill, e envie o arquivo. Confira se a skill ficou ligada na lista.</p>
 <p>Repita para cada skill que quiser. Para testar, abra uma conversa nova e use o pedido de teste que vem com cada uma.</p>
 <h2>03 · Ou instale no Claude Code</h2>
@@ -21,174 +20,199 @@
 <p>No Claude Code não precisa compactar. Crie uma pasta com o nome exato do campo name e salve dentro dela um arquivo de texto chamado SKILL.md com o texto da skill.</p>
 <p>Dentro de um projeto, a pasta vai em .claude/skills/ (vale só para aquele projeto). Para valer em todos os projetos do seu computador, use ~/.claude/skills/. O Claude Code enxerga a skill nova sem reiniciar, e você também pode chamar pelo nome, como em /pesquisa.</p>
 <div class="lbl2">Onde fica cada skill no Claude Code</div>
-<div class="code">.claude/skills/
-piloto-automatico/
-SKILL.md
-pesquisa/
-SKILL.md
-redator/
-SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">.claude/skills/
+  piloto-automatico/
+    SKILL.md
+  pesquisa/
+    SKILL.md
+  redator/
+    SKILL.md</div></div>
 <p>As skills que você liga no app do Claude também chegam ao Claude Code quando você entra com a mesma conta (versão 2.1.273 ou mais nova).</p>
 <h2>04 · Skill 01 · Piloto Automático</h2>
 <p>Transforma uma tarefa longa que você repete num roteiro de passos que o Claude segue sempre igual.</p>
 <p>Entra sozinha quando você pedir para automatizar uma rotina ou montar o passo a passo de uma tarefa repetida. A pasta se chama piloto-automatico. Funciona em qualquer plano.</p>
 <div class="lbl2">SKILL.md · piloto-automatico</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: piloto-automatico
 description: Quebra uma tarefa longa e repetida em passos e segue todos na ordem, sempre igual. Use quando a pessoa pedir para automatizar uma rotina ou montar um passo a passo.
----</div>
-<p># Piloto Automático</p>
-<p>Quando a pessoa descrever uma tarefa que repete:</p>
-<p>1. Pergunte o resultado final esperado, com que frequência a tarefa acontece e o que entra no começo (arquivos, links, dados).
+---
+
+# Piloto Automático
+
+Quando a pessoa descrever uma tarefa que repete:
+
+1. Pergunte o resultado final esperado, com que frequência a tarefa acontece e o que entra no começo (arquivos, links, dados).
 2. Quebre a tarefa em passos curtos e numerados. Cada passo tem uma ação só e diz o que entra e o que sai.
 3. Marque os passos que precisam de decisão da pessoa e pergunte antes de seguir neles.
 4. Faça os passos que dá para fazer agora, um por vez, e mostre o resultado de cada um.
-5. No fim, entregue o roteiro pronto para reaproveitar, com uma lista de conferência.</p>
-<p>Regras:
+5. No fim, entregue o roteiro pronto para reaproveitar, com uma lista de conferência.
+
+Regras:
 - Nunca pule um passo nem invente um dado que falta. Se faltar, pergunte.
-- Nada é enviado, apagado ou publicado sem a pessoa confirmar.</p>
+- Nada é enviado, apagado ou publicado sem a pessoa confirmar.</div></div>
 <p>Para testar: “Toda segunda eu junto as vendas da semana, comparo com a semana anterior e mando um resumo pro time. Monte o meu piloto automático.”</p>
 <h2>05 · Skill 02 · Robô do Navegador</h2>
 <p>Abre sites, clica, preenche formulário e copia dados por você.</p>
 <p>Precisa de: o Claude no Chrome, a extensão do Claude para o navegador, que está nos planos pagos (Pro, Max, Team e Enterprise). A skill funciona no painel lateral do Chrome, no Cowork e no Claude Code. Sem a extensão, o Claude não controla o navegador.</p>
 <p>Entra sozinha quando você pedir uma tarefa repetida em sites. A pasta se chama navegador.</p>
 <div class="lbl2">SKILL.md · navegador</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: navegador
 description: Faz tarefas repetidas no navegador com o Claude no Chrome: abre sites, clica, preenche formulários e copia dados. Use quando a pessoa pedir uma tarefa em sites.
----</div>
-<p># Robô do Navegador</p>
-<p>1. Confirme o site, o que fazer em cada página e o formato em que os dados devem sair (tabela, lista, planilha).
+---
+
+# Robô do Navegador
+
+1. Confirme o site, o que fazer em cada página e o formato em que os dados devem sair (tabela, lista, planilha).
 2. Antes de começar, mostre o plano em passos: abrir, onde clicar, o que preencher e o que copiar.
 3. Faça uma página por vez e anote o que encontrou em cada uma.
-4. Entregue os dados organizados numa tabela, com o link de onde saiu cada linha.</p>
-<p>Regras:
+4. Entregue os dados organizados numa tabela, com o link de onde saiu cada linha.
+
+Regras:
 - Nunca digite senha, número de cartão ou documento. Se o site pedir login, pare e peça para a pessoa entrar.
 - Pare e pergunte antes de enviar formulário, comprar, publicar ou apagar qualquer coisa.
-- Respeite as regras do site. Se aparecer captcha ou bloqueio, pare e avise.</p>
+- Respeite as regras do site. Se aparecer captcha ou bloqueio, pare e avise.</div></div>
 <p>Para testar: “Abra o site [link], entre em cada um dos 10 primeiros produtos e monte uma tabela com nome, preço e link.”</p>
 <h2>06 · Skill 03 · Organizador de Arquivos</h2>
 <p>Renomeia em lote, separa por tipo e data e converte formatos.</p>
 <p>Onde funciona: no Claude Code e no Cowork, ele mexe direto na pasta do seu computador que você liberar. No chat do app, envie os arquivos na conversa e ele devolve tudo organizado num .zip.</p>
 <p>Entra sozinha quando você pedir para organizar, renomear ou converter arquivos. A pasta se chama arquivos.</p>
 <div class="lbl2">SKILL.md · arquivos</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: arquivos
 description: Organiza pastas: renomeia arquivos em lote, separa por tipo e data, converte formatos e acha duplicados. Use quando a pessoa pedir para organizar, renomear ou converter arquivos.
----</div>
-<p># Organizador de Arquivos</p>
-<p>1. Liste o que tem na pasta: quantos arquivos, de que tipos e de que datas.
+---
+
+# Organizador de Arquivos
+
+1. Liste o que tem na pasta: quantos arquivos, de que tipos e de que datas.
 2. Proponha a organização antes de mexer: as pastas novas, o padrão de nome (por exemplo, AAAA-MM-DD_assunto) e o que vai ser convertido.
 3. Mostre uma prévia com 5 exemplos de antes e depois e espere a pessoa aprovar.
-4. Aplique em tudo e entregue um relatório: o que mudou de nome, o que mudou de lugar e o que foi convertido.</p>
-<p>Regras:
+4. Aplique em tudo e entregue um relatório: o que mudou de nome, o que mudou de lugar e o que foi convertido.
+
+Regras:
 - Nunca apague nada. Duplicados vão para uma pasta &quot;revisar&quot;.
 - Não sobrescreva arquivo: se o nome já existir, acrescente um número.
-- Converter cria uma cópia nova e mantém o original.</p>
+- Converter cria uma cópia nova e mantém o original.</div></div>
 <p>Para testar: “Organize a minha pasta de Downloads: separe por tipo, renomeie com a data na frente e me mostre a prévia antes.”</p>
 <h2>07 · Skill 04 · Análise de Dados</h2>
 <p>Limpa a planilha, faz as contas e entrega um relatório fácil de ler.</p>
 <p>Entra sozinha quando você mandar uma planilha (Excel ou CSV) e pedir análise ou relatório. A pasta se chama analise-de-dados. Funciona em qualquer plano, com a execução de código ligada.</p>
 <div class="lbl2">SKILL.md · analise-de-dados</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: analise-de-dados
 description: Limpa planilhas bagunçadas, faz as contas e entrega um relatório claro com gráficos. Use quando a pessoa mandar uma planilha ou CSV e pedir análise ou relatório.
----</div>
-<p># Análise de Dados</p>
-<p>1. Leia a planilha e descreva em 3 linhas o que tem nela: colunas, período e quantidade de linhas.
+---
+
+# Análise de Dados
+
+1. Leia a planilha e descreva em 3 linhas o que tem nela: colunas, período e quantidade de linhas.
 2. Limpe os dados: linhas repetidas, células vazias, datas e números em formatos diferentes, nomes escritos de jeitos diferentes. Liste tudo o que mudou.
 3. Pergunte qual pergunta a pessoa quer responder, se ela ainda não disse.
 4. Faça as contas: totais, médias, comparação entre períodos e os maiores e menores.
-5. Entregue um relatório com as 3 conclusões principais primeiro, depois as tabelas e um gráfico simples, e a planilha limpa para baixar.</p>
-<p>Regras:
+5. Entregue um relatório com as 3 conclusões principais primeiro, depois as tabelas e um gráfico simples, e a planilha limpa para baixar.
+
+Regras:
 - Nunca invente número. Toda conclusão mostra de onde saiu.
-- Avise quando os dados forem poucos para concluir alguma coisa.</p>
+- Avise quando os dados forem poucos para concluir alguma coisa.</div></div>
 <p>Para testar: envie a planilha e peça: “Limpe esta planilha e me diga quais produtos mais venderam e como foi este mês comparado ao anterior.”</p>
 <h2>08 · Skill 05 · Agente de Pesquisa</h2>
 <p>Busca na web, compara as fontes e entrega um resumo com os links.</p>
 <p>Precisa de: a busca na web. No app, ela fica no botão + da conversa (em algumas contas o Claude já busca sozinho, sem botão). Em conta de empresa, o administrador precisa liberar.</p>
 <p>Entra sozinha quando você pedir uma pesquisa sobre um tema. A pasta se chama pesquisa.</p>
 <div class="lbl2">SKILL.md · pesquisa</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: pesquisa
 description: Faz a primeira rodada de pesquisa: busca na web, compara as fontes e entrega um resumo com os links. Use quando a pessoa pedir uma pesquisa ou um levantamento sobre um tema.
----</div>
-<p># Agente de Pesquisa</p>
-<p>1. Confirme o tema, para que a pesquisa vai servir e até que data a informação precisa ser atual.
+---
+
+# Agente de Pesquisa
+
+1. Confirme o tema, para que a pesquisa vai servir e até que data a informação precisa ser atual.
 2. Busque em pelo menos 5 fontes diferentes, dando preferência a sites oficiais, estudos e veículos conhecidos.
 3. Compare o que as fontes dizem: onde concordam, onde discordam e o que só uma fonte afirma.
-4. Entregue: resumo de 5 linhas, os pontos principais em tópicos, as divergências e a lista de fontes com link e data.</p>
-<p>Regras:
+4. Entregue: resumo de 5 linhas, os pontos principais em tópicos, as divergências e a lista de fontes com link e data.
+
+Regras:
 - Toda afirmação tem a fonte do lado.
 - Diga com clareza o que não encontrou ou não conseguiu confirmar.
-- Feche lembrando que é um ponto de partida: as informações importantes devem ser conferidas na fonte.</p>
+- Feche lembrando que é um ponto de partida: as informações importantes devem ser conferidas na fonte.</div></div>
 <p>Para testar: “Pesquise como as pequenas empresas brasileiras estão usando IA no atendimento em 2026 e me traga o resumo com as fontes.”</p>
 <h2>09 · Skill 06 · Redator de Conteúdo</h2>
 <p>Transforma pesquisa ou anotação solta em texto pronto para publicar.</p>
 <p>Entra sozinha quando você pedir post de blog, roteiro, legenda ou newsletter a partir de anotações. A pasta se chama redator. Funciona em qualquer plano.</p>
 <div class="lbl2">SKILL.md · redator</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: redator
 description: Transforma pesquisa ou anotações soltas em texto pronto: post de blog, roteiro, legenda ou newsletter. Use quando a pessoa pedir um texto a partir de notas ou de uma pesquisa.
----</div>
-<p># Redator de Conteúdo</p>
-<p>1. Pergunte o formato (blog, roteiro de vídeo, legenda, newsletter), o público e o tom, se a pessoa ainda não disse.
+---
+
+# Redator de Conteúdo
+
+1. Pergunte o formato (blog, roteiro de vídeo, legenda, newsletter), o público e o tom, se a pessoa ainda não disse.
 2. Organize as anotações numa estrutura: gancho, desenvolvimento em 3 a 5 partes e fechamento com uma chamada para ação.
 3. Escreva no formato pedido:
-- blog: título, intertítulos e parágrafos curtos;
-- roteiro: falas curtas, com as indicações de tela entre colchetes;
-- legenda: primeira linha que prende, texto curto e a chamada no fim.
-4. Entregue 3 opções de título ou de gancho.</p>
-<p>Regras:
+   - blog: título, intertítulos e parágrafos curtos;
+   - roteiro: falas curtas, com as indicações de tela entre colchetes;
+   - legenda: primeira linha que prende, texto curto e a chamada no fim.
+4. Entregue 3 opções de título ou de gancho.
+
+Regras:
 - Use só os fatos das anotações. Se faltar dado, deixe [CONFERIR] no lugar.
-- Frases curtas e linguagem do dia a dia, sem jargão.</p>
+- Frases curtas e linguagem do dia a dia, sem jargão.</div></div>
 <p>Para testar: “Transforme estas anotações num roteiro de Reels de 40 segundos: [cole as suas anotações].”</p>
 <h2>10 · Skill 07 · Redes Sociais</h2>
 <p>Uma ideia vira conteúdo adaptado para cada rede, com o calendário da semana.</p>
 <p>Entra sozinha quando você pedir para adaptar uma ideia para várias redes ou montar um calendário de posts. A pasta se chama redes-sociais. O Claude escreve e organiza; quem revisa e posta é você.</p>
 <div class="lbl2">SKILL.md · redes-sociais</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: redes-sociais
 description: Transforma uma ideia em posts adaptados para cada rede e monta o calendário da semana. Use quando a pessoa pedir conteúdo para várias redes ou um calendário de posts.
----</div>
-<p># Redes Sociais</p>
-<p>1. Pergunte a ideia, o público, as redes que a pessoa usa e quantos posts por semana ela consegue fazer.
+---
+
+# Redes Sociais
+
+1. Pergunte a ideia, o público, as redes que a pessoa usa e quantos posts por semana ela consegue fazer.
 2. Adapte a ideia para cada rede:
-- Instagram: roteiro de Reels ou texto de carrossel (slide a slide) e legenda;
-- LinkedIn: texto de até 1.300 caracteres, com a primeira linha forte;
-- TikTok ou Shorts: roteiro de até 45 segundos;
-- X ou Threads: uma sequência de 3 a 5 posts curtos.
+   - Instagram: roteiro de Reels ou texto de carrossel (slide a slide) e legenda;
+   - LinkedIn: texto de até 1.300 caracteres, com a primeira linha forte;
+   - TikTok ou Shorts: roteiro de até 45 segundos;
+   - X ou Threads: uma sequência de 3 a 5 posts curtos.
 3. Monte uma tabela com o calendário da semana: dia, rede, formato e o texto pronto.
-4. Sugira uma ideia de imagem ou de cena para cada post, em uma linha.</p>
-<p>Regras:
+4. Sugira uma ideia de imagem ou de cena para cada post, em uma linha.
+
+Regras:
 - A mesma ideia, mas o texto muda de verdade de uma rede para outra.
 - Não prometa resultado, seguidores ou ganho.
-- Nada é publicado: a pessoa revisa e posta.</p>
+- Nada é publicado: a pessoa revisa e posta.</div></div>
 <p>Para testar: “Minha ideia é ‘3 erros de quem começa a usar IA no trabalho’. Adapte para Instagram, LinkedIn e TikTok e monte o calendário da semana.”</p>
 <h2>11 · Skill 08 · Brief de Design</h2>
 <p>Transforma uma ideia solta num briefing completo antes de abrir qualquer programa.</p>
 <p>Entra sozinha quando você pedir um briefing para um designer ou o planejamento de uma peça (post, capa, banner, logo). A pasta se chama brief-de-design.</p>
 <p>O Claude não gera imagem: ele planeja. Leve o brief para o designer ou para a ferramenta de imagem que você usa.</p>
 <div class="lbl2">SKILL.md · brief-de-design</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: brief-de-design
 description: Transforma uma ideia solta num briefing de design completo: medidas, cores, fontes, texto e lista de materiais. Use quando a pessoa pedir um briefing ou o planejamento de uma peça.
----</div>
-<p># Brief de Design</p>
-<p>1. Pergunte o que é a peça, onde vai ser usada, o público e o prazo, se a pessoa ainda não disse.
+---
+
+# Brief de Design
+
+1. Pergunte o que é a peça, onde vai ser usada, o público e o prazo, se a pessoa ainda não disse.
 2. Monte o briefing com:
-- objetivo da peça em uma frase;
-- medidas e formatos de cada versão (por exemplo, post 1080x1350, story 1080x1920);
-- direção de cores, com os códigos hexadecimais;
-- sugestão de fontes (título e texto);
-- o texto exato que entra na peça;
-- referências de estilo descritas em palavras;
-- lista de materiais necessários (logo, fotos, ícones);
-- o que evitar.
-3. Feche com a lista de conferência para aprovar a peça pronta.</p>
-<p>Regras:
+   - objetivo da peça em uma frase;
+   - medidas e formatos de cada versão (por exemplo, post 1080x1350, story 1080x1920);
+   - direção de cores, com os códigos hexadecimais;
+   - sugestão de fontes (título e texto);
+   - o texto exato que entra na peça;
+   - referências de estilo descritas em palavras;
+   - lista de materiais necessários (logo, fotos, ícones);
+   - o que evitar.
+3. Feche com a lista de conferência para aprovar a peça pronta.
+
+Regras:
 - Não use logo, foto ou personagem de outra marca nas referências.
-- Se a marca já tiver cores e fontes, use as dela.</p>
+- Se a marca já tiver cores e fontes, use as dela.</div></div>
 <p>Para testar: “Preciso de um banner para a promoção de aniversário da minha loja de roupas. Monte o brief de design.”</p>
 <p>Bônus: para as skills funcionarem bem
 A descrição decide quando a skill entra</p>
@@ -201,20 +225,5 @@ A descrição decide quando a skill entra</p>
 <p>Instale as 3 que você usaria hoje, use por uma semana e só depois instale mais.</p>
 <p>Skills prontas da Anthropic</p>
 <p>Com a execução de código ligada, o Claude já usa sozinho as skills prontas da Anthropic para Excel, Word, PowerPoint e PDF, sem instalar nada. As skills de exemplo ficam em Customize › Skills: ligue as que fizerem sentido para você.</p>
-<p>Links oficiais
-Usar skills no Claude
-Central de ajuda do Claude
-Criar skills personalizadas
-Central de ajuda do Claude
-Skills no Claude Code
-Documentação oficial
-Claude no Chrome
-Central de ajuda do Claude
-Skills oficiais da Anthropic
-GitHub · anthropics/skills
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pelo Piloto Automático com a tarefa que mais te toma tempo na semana. Depois de rodar duas ou três vezes, peça ao Claude: “transforme esse roteiro numa skill só minha”. É assim que você monta, aos poucos, um time de skills com a sua cara.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c72/guia.pdf">https://guias.avoraai.io/c72/guia.pdf</a></td><td>Caminho padrão /c72/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c72</td><td><a href="https://guias.avoraai.io/c72/obrigado">https://guias.avoraai.io/c72/obrigado</a></td></tr><tr><td>Usar skills no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">https://support.claude.com/en/articles/12512180-using-skills-in-claude</a></td></tr><tr><td>Criar skills personalizadas Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">https://support.claude.com/en/articles/12512198-how-to-create-custom-skills</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Claude no Chrome Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome">https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome</a></td></tr><tr><td>Skills oficiais da Anthropic GitHub · anthropics/skills</td><td><a href="https://github.com/anthropics/skills">https://github.com/anthropics/skills</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De3_e8EnKoF/">instagram.com/p/De3_e8EnKoF</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 8-skills-automacao-claude.</footer></div></body></html>
+<p>Comece pelo Piloto Automático com a tarefa que mais te toma tempo na semana. Depois de rodar duas ou três vezes, peça ao Claude: “transforme esse roteiro numa skill só minha”. É assim que você monta, aos poucos, um time de skills com a sua cara.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">Criar skills personalizadas Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12012173-getting-started-with-claude-in-chrome">Claude no Chrome Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://github.com/anthropics/skills">Skills oficiais da Anthropic GitHub · anthropics/skills</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/De3_e8EnKoF">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

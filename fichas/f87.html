@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f87 · 300+ APIs de IA grátis pra usar nos seus projetos — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>300+ APIs de IA grátis pra usar nos seus projetos</h1><p class="lead">Guia f87 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>300+ APIs de IA grátis pra usar nos seus projetos</p>
-<p>Uma API é a porta que deixa o seu app, a sua planilha ou a sua automação conversar com uma IA sem você abrir o chat. Pra passar por essa porta, você precisa de uma chave de API: uma senha comprida que a empresa te dá e que diz quem está usando.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f87 · 300+ APIs de IA grátis pra usar nos seus projetos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>300+ APIs de IA grátis pra usar nos seus projetos</h1><p class="meta-line"><span class="id">f87</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/f87/obrigado">ver original</a></p><div class="raw"><p>Uma API é a porta que deixa o seu app, a sua planilha ou a sua automação conversar com uma IA sem você abrir o chat. Pra passar por essa porta, você precisa de uma chave de API: uma senha comprida que a empresa te dá e que diz quem está usando.</p>
 <p>Muitas empresas de IA (Google, Groq, Mistral, NVIDIA e outras) dão essa chave de graça, com um limite de uso por minuto e por dia. O repositório awesome-free-llm-apis e o site freellm.net juntam esses planos grátis num lugar só. Em 31/10/2026 o site mostrava 541 modelos monitorados, 306 grátis e no ar e 31 provedores, com os dados conferidos todo dia.</p>
 <p>E o Claude? A API do Claude não é grátis: ela é paga pelo uso, separada da assinatura do app. Mas o Claude entra como o seu ajudante: no passo 5 tem um prompt pra ele montar o projeto com você, mesmo que você nunca tenha programado.</p>
 <p>Passo a passo</p>
@@ -20,16 +18,15 @@
 <p>Cloudflare Workers AI: sem cartão, mas o endereço leva o número da sua conta. Chave em dash.cloudflare.com/profile/api-tokens.</p>
 <p>NVIDIA NIM: a maior lista de modelos grátis, mas pede verificação por telefone. Chave em build.nvidia.com/settings/api-keys.</p>
 <div class="lbl2">Endereço da API (base URL) de cada um</div>
-<div class="code">Groq: https://api.groq.com/openai/v1
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Groq:          https://api.groq.com/openai/v1
 Google Gemini: https://generativelanguage.googleapis.com/v1beta
-Mistral AI: https://api.mistral.ai/v1
-Hugging Face: https://router.huggingface.co/v1
-Cohere: https://api.cohere.com/v2
-Cerebras: https://api.cerebras.ai/v1
-NVIDIA NIM: https://integrate.api.nvidia.com/v1
-Cloudflare: https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run
-03
-3. Crie a sua chave</div>
+Mistral AI:    https://api.mistral.ai/v1
+Hugging Face:  https://router.huggingface.co/v1
+Cohere:        https://api.cohere.com/v2
+Cerebras:      https://api.cerebras.ai/v1
+NVIDIA NIM:    https://integrate.api.nvidia.com/v1
+Cloudflare:    https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run</div></div>
+<h2>03 · 3. Crie a sua chave</h2>
 <p>Leva menos de um minuto na maioria</p>
 <p>Entre no link da chave do provedor que você escolheu, faça o cadastro (quase sempre só com e-mail) e clique em criar chave (Create API Key). No Groq, ela começa com gsk_.</p>
 <p>Copie e guarde na hora: em vários provedores a chave aparece uma vez só. Se perder, é só apagar e criar outra.</p>
@@ -40,35 +37,40 @@ Cloudflare: https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/run
 <p>No terminal, instale a biblioteca e guarde a chave numa variável de ambiente (um lugar do computador fora do código, pra ela não vazar junto com o arquivo). Depois salve o código abaixo como teste.py e rode python teste.py.</p>
 <p>No Windows, troque a linha do export por setx GROQ_API_KEY &quot;cole-sua-chave-aqui&quot; e abra um terminal novo.</p>
 <div class="lbl2">Instalar e rodar (Mac e Linux)</div>
-<div class="code">pip install openai
-export GROQ_API_KEY=&quot;cole-sua-chave-aqui&quot;</div>
-<p># teste.py
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pip install openai
+export GROQ_API_KEY=&quot;cole-sua-chave-aqui&quot;
+
+# teste.py
 import os
-from openai import OpenAI</p>
-<p>client = OpenAI(
-base_url=&quot;https://api.groq.com/openai/v1&quot;,
-api_key=os.environ[&quot;GROQ_API_KEY&quot;],
-)</p>
-<p>resposta = client.chat.completions.create(
-model=&quot;openai/gpt-oss-20b&quot;,
-messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Me dá 3 ideias de post sobre café&quot;}],
+from openai import OpenAI
+
+client = OpenAI(
+    base_url=&quot;https://api.groq.com/openai/v1&quot;,
+    api_key=os.environ[&quot;GROQ_API_KEY&quot;],
 )
-print(resposta.choices[0].message.content)</p>
+
+resposta = client.chat.completions.create(
+    model=&quot;openai/gpt-oss-20b&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Me dá 3 ideias de post sobre café&quot;}],
+)
+print(resposta.choices[0].message.content)</div></div>
 <h2>05 · 5. Peça pro Claude montar com você</h2>
 <p>Pra quem não programa</p>
 <p>Abra o Claude (no app ou no claude.ai), cole o prompt abaixo e troque o que está entre [colchetes]. Ele explica o que instalar, escreve o código comentado em português e te ajuda quando aparecer um erro: é só colar a mensagem de erro na conversa.</p>
 <p>Se você usa o Claude Code, dá pra pedir a mesma coisa lá: ele cria os arquivos e roda o teste no seu computador.</p>
 <div class="lbl2">Prompt pro Claude</div>
-<div class="code">Quero usar uma API de IA grátis num projeto meu e nunca programei.</div>
-<p>O projeto: [O QUE VOCÊ QUER FAZER, ex.: um script que lê uma planilha de comentários e resume o que os clientes estão pedindo].
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero usar uma API de IA grátis num projeto meu e nunca programei.
+
+O projeto: [O QUE VOCÊ QUER FAZER, ex.: um script que lê uma planilha de comentários e resume o que os clientes estão pedindo].
 Provedor: [EX.: Groq], endereço da API [EX.: https://api.groq.com/openai/v1], modelo [EX.: openai/gpt-oss-20b].
-Meu computador: [Windows ou Mac].</p>
-<p>Me guie passo a passo, um passo por vez, esperando eu confirmar antes do próximo:
+Meu computador: [Windows ou Mac].
+
+Me guie passo a passo, um passo por vez, esperando eu confirmar antes do próximo:
 1. O que instalar e como conferir se instalou.
 2. Como guardar a minha chave numa variável de ambiente, sem colocar a chave no código.
 3. O código completo, comentado em português, linha por linha.
 4. Como rodar e o que eu devo ver se deu certo.
-5. O que fazer se aparecer o erro 429 (limite de uso do plano grátis), sem gastar nada.</p>
+5. O que fazer se aparecer o erro 429 (limite de uso do plano grátis), sem gastar nada.</div></div>
 <h2>06 · Extra · Por que são grátis (e o limite)</h2>
 <p>O que esperar do plano gratuito</p>
 <p>São planos grátis de verdade, oferecidos por cada empresa. Por isso têm limite de pedidos por minuto e por dia e podem mudar ou acabar a qualquer momento.</p>
@@ -84,30 +86,5 @@ Leia os termos de cada um</p>
 <p>Como o formato é o mesmo, deixe anotado um segundo provedor. Se um sair do ar ou mudar o plano, você troca só o endereço, a chave e o modelo.</p>
 <p>Confira antes de confiar</p>
 <p>Modelos grátis também erram. Em resposta com número, nome ou fato, confira antes de usar.</p>
-<p>Links
-freellm.net (a lista no site)
-Site
-Modelos grátis, com filtros
-freellm.net
-Onde criar cada chave
-freellm.net
-awesome-free-llm-apis
-GitHub
-Chave do Groq
-Groq
-Limites do plano grátis do Groq
-Documentação do Groq
-Chave do Gemini
-Google AI Studio
-Termos da API do Gemini
-Google
-Chave da NVIDIA
-NVIDIA
-Preços da API do Claude
-Documentação do Claude
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não tente testar 30 provedores. Pegue um (o Groq é o mais fácil pra começar), faça o exemplo do passo 4 funcionar e só depois pense no projeto. Quando o primeiro pedido voltar com resposta, o resto é trocar a pergunta. E se travar em qualquer passo, cola o erro no Claude: ele resolve com você.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/f87/guia.pdf">https://guias.avoraai.io/f87/guia.pdf</a></td><td>Caminho padrão /f87/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia f87</td><td><a href="https://guias.avoraai.io/f87/obrigado">https://guias.avoraai.io/f87/obrigado</a></td></tr><tr><td>freellm.net (a lista no site) Site</td><td><a href="https://freellm.net/">https://freellm.net/</a></td></tr><tr><td>Modelos grátis, com filtros freellm.net</td><td><a href="https://freellm.net/models/">https://freellm.net/models/</a></td></tr><tr><td>Onde criar cada chave freellm.net</td><td><a href="https://freellm.net/free-llm-api-keys/">https://freellm.net/free-llm-api-keys/</a></td></tr><tr><td>awesome-free-llm-apis GitHub</td><td><a href="https://github.com/open-free-llm-api/awesome-freellm-apis">https://github.com/open-free-llm-api/awesome-freellm-apis</a></td></tr><tr><td>Chave do Groq Groq</td><td><a href="https://console.groq.com/keys">https://console.groq.com/keys</a></td></tr><tr><td>Limites do plano grátis do Groq Documentação do Groq</td><td><a href="https://console.groq.com/docs/rate-limits">https://console.groq.com/docs/rate-limits</a></td></tr><tr><td>Chave do Gemini Google AI Studio</td><td><a href="https://aistudio.google.com/app/apikey">https://aistudio.google.com/app/apikey</a></td></tr><tr><td>Termos da API do Gemini Google</td><td><a href="https://ai.google.dev/gemini-api/terms">https://ai.google.dev/gemini-api/terms</a></td></tr><tr><td>Chave da NVIDIA NVIDIA</td><td><a href="https://build.nvidia.com/settings/api-keys">https://build.nvidia.com/settings/api-keys</a></td></tr><tr><td>Preços da API do Claude Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfMmr6BnGTa/">instagram.com/p/DfMmr6BnGTa</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 500-apis-gratis.</footer></div></body></html>
+<p>Não tente testar 30 provedores. Pegue um (o Groq é o mais fácil pra começar), faça o exemplo do passo 4 funcionar e só depois pense no projeto. Quando o primeiro pedido voltar com resposta, o resto é trocar a pergunta. E se travar em qualquer passo, cola o erro no Claude: ele resolve com você.</p></div><h2>Links</h2><ul class="links"><li><a href="https://freellm.net/">freellm.net (a lista no site) Site</a><span>freellm.net</span></li><li><a href="https://freellm.net/models/">Modelos grátis, com filtros freellm.net</a><span>freellm.net</span></li><li><a href="https://freellm.net/free-llm-api-keys/">Onde criar cada chave freellm.net</a><span>freellm.net</span></li><li><a href="https://github.com/open-free-llm-api/awesome-freellm-apis">awesome-free-llm-apis GitHub</a><span>github.com</span></li><li><a href="https://console.groq.com/keys">Chave do Groq Groq</a><span>console.groq.com</span></li><li><a href="https://console.groq.com/docs/rate-limits">Limites do plano grátis do Groq Documentação do Groq</a><span>console.groq.com</span></li><li><a href="https://aistudio.google.com/app/apikey">Chave do Gemini Google AI Studio</a><span>aistudio.google.com</span></li><li><a href="https://ai.google.dev/gemini-api/terms">Termos da API do Gemini Google</a><span>ai.google.dev</span></li><li><a href="https://build.nvidia.com/settings/api-keys">Chave da NVIDIA NVIDIA</a><span>build.nvidia.com</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Preços da API do Claude Documentação do Claude</a><span>platform.claude.com</span></li><li><a href="https://www.instagram.com/p/DfMmr6BnGTa">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

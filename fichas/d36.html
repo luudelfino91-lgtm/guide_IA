@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d36 · Pesquise, escolha e crie o seu app com IA — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Pesquise, escolha e crie o seu app com IA</h1><p class="lead">Guia d36 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Pesquise, escolha e crie o seu app com IA</p>
-<p>Criar um app ficou fácil. O difícil é criar um que as pessoas usam sempre. O caminho do carrossel tem três partes: pesquisar com dado de mercado, criar no Claude Code e, se o app precisar, gerar imagem e vídeo pela API do Higgsfield.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d36 · Pesquise, escolha e crie o seu app com IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Pesquise, escolha e crie o seu app com IA</h1><p class="meta-line"><span class="id">d36</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/d36/obrigado">ver original</a></p><div class="raw"><p>Criar um app ficou fácil. O difícil é criar um que as pessoas usam sempre. O caminho do carrossel tem três partes: pesquisar com dado de mercado, criar no Claude Code e, se o app precisar, gerar imagem e vídeo pela API do Higgsfield.</p>
 <p>Antes de tudo, as 3 regras. Um bom app resolve um problema chato que se repete, dá um motivo pra pessoa voltar (sequência de dias, progresso, algo novo toda semana) e gera algo que dá vontade de mostrar (um resumo, um antes e depois, uma nota). Se a sua ideia não passa nas três, ajuste antes de criar.</p>
 <p>Nada aqui é promessa de resultado: as 5 ideias são pontos de partida. Pesquise cada uma antes de gastar tempo nela.</p>
 <p>O passo a passo</p>
@@ -9,25 +7,25 @@
 <p>O AppMonkey é um site com dados de apps de iPhone e Android: receita e downloads estimados, concorrentes, os anúncios que cada app roda no Meta e a página da loja. Ligado ao Claude, você pergunta em português e o Claude busca os dados.</p>
 <p>Você precisa de uma conta no AppMonkey (cada conta tem uma cota mensal de consultas). No Claude, no site ou no app de computador: abra Configurações, depois Conectores, escolha Adicionar conector personalizado e cole o endereço abaixo. Depois entre na sua conta do AppMonkey e clique em Allow (permitir).</p>
 <div class="lbl2">Endereço do conector</div>
-<div class="code">https://appmonkey.io/api/mcp</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://appmonkey.io/api/mcp</div></div>
 <p>O conector personalizado funciona em todos os planos do Claude. No plano grátis, dá pra ter um só.</p>
 <p>Usa o Claude Code? Rode este comando uma vez no terminal e faça as mesmas perguntas de dentro do seu projeto:</p>
 <h2>02 · O comando pro Claude Code</h2>
 <p>Liga o AppMonkey no Claude Code</p>
 <p>Cole no terminal. Depois abra o Claude Code, digite /mcp, escolha o appmonkey e entre na sua conta do AppMonkey.</p>
 <div class="lbl2">Comando</div>
-<div class="code">claude mcp add --transport http appmonkey https://appmonkey.io/api/mcp</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http appmonkey https://appmonkey.io/api/mcp</div></div>
 <p>Importante: a receita e os downloads são estimativas com margem, não números oficiais das lojas. Quando o Claude der um número, peça a faixa e o grau de confiança por trás dele.</p>
 <h2>03 · 2. Pesquise antes de criar</h2>
 <p>6 perguntas pra achar um nicho</p>
 <p>Mande uma de cada vez, trocando o que está entre [colchetes]. As respostas viram a base da sua decisão.</p>
 <div class="lbl2">Perguntas pra copiar</div>
-<div class="code">1. Quais categorias da App Store estão crescendo mais rápido este mês?
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1. Quais categorias da App Store estão crescendo mais rápido este mês?
 2. Quem são os maiores apps de [NICHO], há quanto tempo existem e qual a faixa de receita estimada de cada um?
 3. Que anúncios os concorrentes de [APP] estão rodando no Meta, e há quanto tempo?
 4. O que as 3 primeiras imagens da loja de [APP] contam sobre a proposta dele?
 5. Me ache um nicho em que todo app é pequeno e ninguém lança nada há um ano.
-6. Com base nisso, qual é a função que eu preciso ter pra competir com [APP]?</div>
+6. Com base nisso, qual é a função que eu preciso ter pra competir com [APP]?</div></div>
 <p>Use as respostas pra testar a ideia nas 3 regras: o problema se repete? Tem motivo pra voltar? Gera algo que a pessoa quer mostrar?</p>
 <h2>04 · 3. Crie no Claude Code</h2>
 <p>Do pedido ao app funcionando</p>
@@ -39,39 +37,35 @@
 <p>Pra pegar a chave: entre em console.higgsfield.ai, crie a conta, vá em API keys e crie uma chave. Ela tem duas partes, o ID e o segredo. Guarde as duas num lugar seguro.</p>
 <p>Regra de ouro da própria documentação: a chave fica no servidor, nunca dentro do app. Quem abre o app consegue tirar a chave dali e gastar o seu saldo. Por isso, diga isso ao Claude Code com todas as letras:</p>
 <div class="lbl2">Pedido pro Claude Code</div>
-<div class="code">Quero usar a API do Higgsfield na função [QUAL FUNÇÃO, ex.: gerar a prévia do dia 60 a partir da selfie]. A chave tem ID e segredo e vai ficar em variáveis de ambiente do servidor: HF_API_KEY_ID e HF_API_KEY_SECRET. Nunca coloque a chave no código do app nem no repositório. O app manda a foto pro nosso servidor, o servidor chama a API do Higgsfield com o cabeçalho Authorization: Key ID:SEGREDO, acompanha o pedido até ficar pronto e devolve a imagem ou o vídeo pro app. Siga a documentação em docs.higgsfield.ai.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero usar a API do Higgsfield na função [QUAL FUNÇÃO, ex.: gerar a prévia do dia 60 a partir da selfie]. A chave tem ID e segredo e vai ficar em variáveis de ambiente do servidor: HF_API_KEY_ID e HF_API_KEY_SECRET. Nunca coloque a chave no código do app nem no repositório. O app manda a foto pro nosso servidor, o servidor chama a API do Higgsfield com o cabeçalho Authorization: Key ID:SEGREDO, acompanha o pedido até ficar pronto e devolve a imagem ou o vídeo pro app. Siga a documentação em docs.higgsfield.ai.</div></div>
 <p>Nunca cole a chave na conversa, em print ou em mensagem de suporte. Se ela vazar, apague no console e crie outra.</p>
 <h2>06 · Ideia 1. Estuda Junto</h2>
 <p>Sala de estudo ao vivo com os amigos</p>
 <p>Antes de colar, pesquise o nicho com o AppMonkey ligado: quem já faz isso, a faixa de receita estimada e os anúncios que rodam.</p>
 <div class="lbl2">Pedido pro Claude Code</div>
-<div class="code">Crie um app de sala de estudo ao vivo com amigos. Cada pessoa entra numa sala, todos começam um timer compartilhado ao mesmo tempo, e o app avisa a sala quando alguém sai antes do fim. No fim da semana, gera um card com as horas de cada um, pronto pra mandar no grupo. Plano grátis com 1 sala e assinatura mensal com salas ilimitadas. Comece pela versão mais simples que funcione.
-07
-Ideia 2. Pele em Dia</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um app de sala de estudo ao vivo com amigos. Cada pessoa entra numa sala, todos começam um timer compartilhado ao mesmo tempo, e o app avisa a sala quando alguém sai antes do fim. No fim da semana, gera um card com as horas de cada um, pronto pra mandar no grupo. Plano grátis com 1 sala e assinatura mensal com salas ilimitadas. Comece pela versão mais simples que funcione.</div></div>
+<h2>07 · Ideia 2. Pele em Dia</h2>
 <p>Coach de pele com prévia do dia 60</p>
 <p>Antes de colar, pesquise o nicho com o AppMonkey ligado: quem já faz isso, a faixa de receita estimada e os anúncios que rodam.</p>
 <div class="lbl2">Pedido pro Claude Code</div>
-<div class="code">Crie um app de cuidado com a pele. A pessoa tira uma foto rápida de manhã, o app registra a evolução e monta uma rotina só com os produtos que ela já tem (ela fotografa a prateleira). Antes da assinatura, mostra uma prévia de como a pele pode estar no dia 60, gerada pela API do Higgsfield no nosso servidor. Deixe claro no app que não é diagnóstico médico.
-08
-Ideia 3. Não Manda</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um app de cuidado com a pele. A pessoa tira uma foto rápida de manhã, o app registra a evolução e monta uma rotina só com os produtos que ela já tem (ela fotografa a prateleira). Antes da assinatura, mostra uma prévia de como a pele pode estar no dia 60, gerada pela API do Higgsfield no nosso servidor. Deixe claro no app que não é diagnóstico médico.</div></div>
+<h2>08 · Ideia 3. Não Manda</h2>
 <p>Pra não mandar mensagem pro ex</p>
 <p>Antes de colar, pesquise o nicho com o AppMonkey ligado: quem já faz isso, a faixa de receita estimada e os anúncios que rodam.</p>
 <div class="lbl2">Pedido pro Claude Code</div>
-<div class="code">Crie um app pra quem quer parar de mandar mensagem pro ex. Tem um botão de pânico: a pessoa escreve a mensagem no app em vez de mandar, e a IA conversa com ela até a vontade passar. Mostra um contador de dias sem contato num widget da tela de bloqueio e libera cards de marco (7, 30, 60 dias) pra postar. Assinatura mensal.
-09
-Ideia 4. Glow 90</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um app pra quem quer parar de mandar mensagem pro ex. Tem um botão de pânico: a pessoa escreve a mensagem no app em vez de mandar, e a IA conversa com ela até a vontade passar. Mostra um contador de dias sem contato num widget da tela de bloqueio e libera cards de marco (7, 30, 60 dias) pra postar. Assinatura mensal.</div></div>
+<h2>09 · Ideia 4. Glow 90</h2>
 <p>Plano de 90 dias pra aparência</p>
 <p>Antes de colar, pesquise o nicho com o AppMonkey ligado: quem já faz isso, a faixa de receita estimada e os anúncios que rodam.</p>
 <div class="lbl2">Pedido pro Claude Code</div>
-<div class="code">Crie um app de plano de 90 dias pra cuidar da aparência. A pessoa manda fotos e recebe uma avaliação sincera e respeitosa e um plano de cabelo, pele, postura e estilo. Ela tira uma foto nova a cada semana e acompanha a evolução. No dia 90, o app junta a foto do dia 1 e a do dia 90 num vídeo de transformação, gerado pela API do Higgsfield no nosso servidor.
-10
-Ideia 5. Primeiro 5K</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um app de plano de 90 dias pra cuidar da aparência. A pessoa manda fotos e recebe uma avaliação sincera e respeitosa e um plano de cabelo, pele, postura e estilo. Ela tira uma foto nova a cada semana e acompanha a evolução. No dia 90, o app junta a foto do dia 1 e a do dia 90 num vídeo de transformação, gerado pela API do Higgsfield no nosso servidor.</div></div>
+<h2>10 · Ideia 5. Primeiro 5K</h2>
 <p>Corrida pra iniciante, sem culpa</p>
 <p>Antes de colar, pesquise o nicho com o AppMonkey ligado: quem já faz isso, a faixa de receita estimada e os anúncios que rodam.</p>
 <div class="lbl2">Pedido pro Claude Code</div>
-<div class="code">Crie um app de corrida pra iniciante que quer correr 5 km. O plano já conta com dias ruins: se a pessoa falta, o app refaz a semana sem culpa. Lê as corridas do Apple Health (no Android, do Health Connect), e todo domingo a IA ajusta o plano da semana seguinte e gera um card de resumo pros stories. Assinatura mensal.
-Bônus: teste a ideia nas 3 regras
-1. O problema dói e se repete?</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um app de corrida pra iniciante que quer correr 5 km. O plano já conta com dias ruins: se a pessoa falta, o app refaz a semana sem culpa. Lê as corridas do Apple Health (no Android, do Health Connect), e todo domingo a IA ajusta o plano da semana seguinte e gera um card de resumo pros stories. Assinatura mensal.</div></div>
+<p>Bônus: teste a ideia nas 3 regras
+1. O problema dói e se repete?</p>
 <p>Não um problema interessante: um que volta toda semana na vida de alguém. Quanto mais específico (&quot;iniciante que desiste na segunda semana&quot;), melhor.</p>
 <p>2. Tem motivo pra voltar?</p>
 <p>Sequência de dias, progresso que dá pra ver, algo novo toda semana, uma decisão que se repete, amigos cobrando ou algo que a pessoa não quer perder.</p>
@@ -79,22 +73,5 @@ Bônus: teste a ideia nas 3 regras
 <p>Resumo da semana, nota, antes e depois, vídeo de transformação, desafio entre amigos. Se o app gera conteúdo, ele gera divulgação.</p>
 <p>Depois: 3 jeitos de buscar usuário</p>
 <p>Conteúdo orgânico no TikTok e no Instagram, criadores de conteúdo gravando vídeos com o app (precisa de um pouco de dinheiro antes) e anúncios no Meta e no TikTok com o que já funcionou no orgânico.</p>
-<p>Links
-AppMonkey
-Site oficial
-Como ligar o AppMonkey no Claude
-Guia oficial do AppMonkey
-Conectores personalizados no Claude
-Central de ajuda do Claude
-Conectar ferramentas no Claude Code
-Documentação do Claude Code
-Console do Higgsfield (chaves da API)
-Site oficial
-Documentação da API do Higgsfield
-Documentação oficial
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não comece pelo app, comece pela pergunta. Gaste uma tarde só pesquisando com o AppMonkey ligado no Claude, escolha uma ideia que passa nas 3 regras e peça ao Claude Code a versão mais simples que funcione. Ponha na mão de 5 pessoas antes de acrescentar qualquer coisa.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d36/guia.pdf">https://guias.avoraai.io/d36/guia.pdf</a></td><td>Caminho padrão /d36/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d36</td><td><a href="https://guias.avoraai.io/d36/obrigado">https://guias.avoraai.io/d36/obrigado</a></td></tr><tr><td>AppMonkey Site oficial</td><td><a href="https://appmonkey.io/">https://appmonkey.io/</a></td></tr><tr><td>Como ligar o AppMonkey no Claude Guia oficial do AppMonkey</td><td><a href="https://appmonkey.io/guides/connect-claude">https://appmonkey.io/guides/connect-claude</a></td></tr><tr><td>Conectores personalizados no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp</a></td></tr><tr><td>Conectar ferramentas no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr><tr><td>Console do Higgsfield (chaves da API) Site oficial</td><td><a href="https://console.higgsfield.ai">https://console.higgsfield.ai</a></td></tr><tr><td>Documentação da API do Higgsfield Documentação oficial</td><td><a href="https://docs.higgsfield.ai/docs">https://docs.higgsfield.ai/docs</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De7F2T-AMoy/">instagram.com/p/De7F2T-AMoy</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: app-ia-dados-reais.</footer></div></body></html>
+<p>Não comece pelo app, comece pela pergunta. Gaste uma tarde só pesquisando com o AppMonkey ligado no Claude, escolha uma ideia que passa nas 3 regras e peça ao Claude Code a versão mais simples que funcione. Ponha na mão de 5 pessoas antes de acrescentar qualquer coisa.</p></div><h2>Links</h2><ul class="links"><li><a href="https://appmonkey.io/">AppMonkey Site oficial</a><span>appmonkey.io</span></li><li><a href="https://appmonkey.io/guides/connect-claude">Como ligar o AppMonkey no Claude Guia oficial do AppMonkey</a><span>appmonkey.io</span></li><li><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Conectores personalizados no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar ferramentas no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://console.higgsfield.ai">Console do Higgsfield (chaves da API) Site oficial</a><span>console.higgsfield.ai</span></li><li><a href="https://docs.higgsfield.ai/docs">Documentação da API do Higgsfield Documentação oficial</a><span>docs.higgsfield.ai</span></li><li><a href="https://www.instagram.com/p/De7F2T-AMoy">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

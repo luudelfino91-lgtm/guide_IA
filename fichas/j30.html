@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j30 · O Hermes Agent com o Claude, nos 3 níveis — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O Hermes Agent com o Claude, nos 3 níveis</h1><p class="lead">Guia j30 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O Hermes Agent com o Claude, nos 3 níveis</p>
-<p>O Hermes Agent é um agente de IA de código aberto (licença MIT) da Nous Research. Ele não só conversa: faz as coisas, como ler arquivos, pesquisar na internet, mexer na sua agenda e responder no WhatsApp ou no Telegram. O Hermes é grátis; o modelo de IA que pensa por ele (o &quot;cérebro&quot;) é pago à parte. Neste guia, o cérebro é o Claude.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j30 · O Hermes Agent com o Claude, nos 3 níveis</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Hermes Agent com o Claude, nos 3 níveis</h1><p class="meta-line"><span class="id">j30</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/j30/obrigado">ver original</a></p><div class="raw"><p>O Hermes Agent é um agente de IA de código aberto (licença MIT) da Nous Research. Ele não só conversa: faz as coisas, como ler arquivos, pesquisar na internet, mexer na sua agenda e responder no WhatsApp ou no Telegram. O Hermes é grátis; o modelo de IA que pensa por ele (o &quot;cérebro&quot;) é pago à parte. Neste guia, o cérebro é o Claude.</p>
 <p>A Quicksilver é a versão 0.19, de 20 de julho de 2026. Ela trouxe a aprovação inteligente, as tarefas em segundo plano que sobrevivem a um reinício, o registro de entrega das respostas, os perfis por conversa, os níveis de esforço max e ultra e o /model --once. Tudo isso continua nas versões novas (a atual é a 0.23), então é só instalar a mais recente.</p>
 <p>Siga na ordem: primeiro uma conversa funcionando, depois um nível de cada vez.</p>
 <p>O passo a passo</p>
@@ -11,63 +9,63 @@
 <p>Depois rode hermes model e escolha Anthropic. Dá pra entrar com uma chave de API da Anthropic (você paga pelo uso, em platform.claude.com) ou com a conta do plano Max, mas aí o Hermes gasta os créditos extras comprados por fora, não o uso incluído no plano.</p>
 <p>Se algo der errado, rode hermes doctor: ele procura o problema e diz o que fazer.</p>
 <div class="lbl2">Instalar e escolher o modelo</div>
-<div class="code">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
-hermes model
-02
-2. Nível 1: dá o seu conhecimento pra ele</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+hermes model</div></div>
+<h2>02 · 2. Nível 1: dá o seu conhecimento pra ele</h2>
 <p>Vídeo do YouTube resumido e salvo no Obsidian</p>
 <p>O Hermes já vem com duas habilidades pra isso: a youtube-content, que pega a transcrição de um vídeo e transforma em resumo, e a obsidian, que lê, cria e edita notas no seu cofre do Obsidian.</p>
 <p>Diga onde fica o seu cofre: a habilidade usa a variável OBSIDIAN_VAULT_PATH (no arquivo ~/.hermes/.env). Sem ela, ele procura em ~/Documents/Obsidian Vault.</p>
 <p>Depois é só mandar o link com o pedido abaixo. Dias depois, pergunte sobre o vídeo e ele busca a resposta na nota.</p>
 <div class="lbl2">Pedido pra copiar</div>
-<div class="code">Assiste esse vídeo, me resume em 5 tópicos curtos e salva a transcrição completa no meu Obsidian, numa pasta chamada Transcrições, pra eu te perguntar sobre ele quando quiser.</div>
-<p>&lt;cole aqui o link do YouTube&gt;</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Assiste esse vídeo, me resume em 5 tópicos curtos e salva a transcrição completa no meu Obsidian, numa pasta chamada Transcrições, pra eu te perguntar sobre ele quando quiser.
+
+&lt;cole aqui o link do YouTube&gt;</div></div>
 <h2>03 · 3. Seu time inteiro também ensina ele</h2>
 <p>Um perfil pra cada pessoa, no mesmo número</p>
 <p>Cada perfil do Hermes tem a própria configuração, memória, habilidades e senhas. Crie um perfil pra pessoa e escolha o modelo dele com hermes -p irmao setup.</p>
 <p>Pra que a conversa da pessoa caia no perfil dela usando o mesmo bot, ponha uma regra profile_routes no ~/.hermes/config.yaml do perfil principal. No WhatsApp, o chat_id é o número com DDI e DDD. O resto continua no seu perfil.</p>
 <p>A regra junta o perfil a um bot só (o &quot;multiplex&quot;, que já vem ligado quando há dois perfis ou mais). Ela escolhe o perfil, mas não bloqueia ninguém: quem pode falar com o bot continua sendo definido na configuração do próprio WhatsApp ou Telegram.</p>
 <div class="lbl2">Criar o perfil e a regra (~/.hermes/config.yaml)</div>
-<div class="code">hermes profile create irmao</div>
-<p>gateway:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">hermes profile create irmao
+
+gateway:
   profile_routes:
     - name: irmao-whatsapp
       platform: whatsapp
       chat_id: &quot;55119XXXXXXXX&quot;
-      profile: irmao</p>
+      profile: irmao</div></div>
 <h2>04 · 4. Nível 2: acaba com a burocracia</h2>
 <p>Agenda, Gmail, ligações e o resumo da manhã</p>
 <p>Agenda e Gmail: a habilidade google-workspace vem junto. Peça &quot;configura o Google Workspace&quot; e ele te guia: você cria um acesso no Google Cloud (uma vez só) e autoriza pelo navegador. Depois ele consulta, marca e desmarca compromissos, e busca, lê, etiqueta e responde e-mails.</p>
 <p>Resumo toda manhã: peça em português, como no pedido abaixo. Ele agenda sozinho. Também dá pelo comando /cron add. O Hermes precisa estar ligado na hora marcada: num computador que fica ligado ou num servidor.</p>
 <p>Ligações e SMS (opcional): instale a habilidade opcional pelo comando hermes skills install, com o nome official/productivity/telephony. Ela usa uma conta da Twilio (paga à parte) pra ter um número, mandar SMS e fazer ligações com IA. Ela não atende ligações que chegam.</p>
 <div class="lbl2">Pedido pra copiar</div>
-<div class="code">Todo dia às 7h, lê minha agenda de hoje e os e-mails não lidos das últimas 24 horas e me manda aqui um resumo: compromissos com horário, e-mails que pedem resposta e o que pode esperar. Não responde nem apaga nada sem me perguntar.
-05
-5. Ele para de pedir licença pra tudo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Todo dia às 7h, lê minha agenda de hoje e os e-mails não lidos das últimas 24 horas e me manda aqui um resumo: compromissos com horário, e-mails que pedem resposta e o que pode esperar. Não responde nem apaga nada sem me perguntar.</div></div>
+<h2>05 · 5. Ele para de pedir licença pra tudo</h2>
 <p>A aprovação inteligente, ligada por padrão</p>
 <p>Quando o Hermes vai rodar um comando arriscado, um segundo modelo avalia o risco: o que é seguro passa sozinho (só aquele comando), o que é perigoso é negado, e na dúvida ele te pergunta.</p>
 <p>Ela já vem ligada (mode: smart). Se preferir aprovar tudo na mão, troque pra manual. Recusou alguma coisa? Use /deny com o motivo, que ele entende e muda o rumo.</p>
 <div class="lbl2">Onde fica (~/.hermes/config.yaml)</div>
-<div class="code">approvals:
-  mode: smart   # ou manual
-06
-6. Nível 3: dá bom gosto pra ele</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">approvals:
+  mode: smart   # ou manual</div></div>
+<h2>06 · 6. Nível 3: dá bom gosto pra ele</h2>
 <p>O modelo certo pra criar coisa bonita</p>
 <p>No ranking de criação de sites da Arena (arena.ai, atualizado em 11/11/2026), os 3 primeiros são do Claude: Fable 5.2 em 1º, Opus 5.5 em 2º e Sonnet 5.5 em 3º.</p>
 <p>Pra criar uma apresentação no estilo de uma marca, mande o link do site com o pedido abaixo. Ele abre o site, anota fontes, cores e estilo e monta as páginas.</p>
 <div class="lbl2">Pedido pra copiar</div>
-<div class="code">Abre esse site, anota as fontes, as cores e o estilo visual da marca e monta uma apresentação de 2 páginas no mesmo estilo, apresentando os produtos dela. Me entrega em PDF.</div>
-<p>&lt;cole aqui o link do site&gt;</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Abre esse site, anota as fontes, as cores e o estilo visual da marca e monta uma apresentação de 2 páginas no mesmo estilo, apresentando os produtos dela. Me entrega em PDF.
+
+&lt;cole aqui o link do site&gt;</div></div>
 <h2>07 · 7. A jogada esperta: o modelo caro só quando precisa</h2>
 <p>/model --once</p>
 <p>Deixe um modelo mais barato, como o Claude Sonnet 5.5, fazendo o dia a dia. Quando uma resposta pedir capricho, use o /model com --once: ele usa o modelo escolhido só na próxima resposta e volta sozinho.</p>
 <p>No mesmo comando dá pra subir o esforço do raciocínio com --reasoning (de none até ultra; cada modelo usa os níveis que tem).</p>
 <p>Bom saber: trocar de modelo no meio da conversa zera o cache, então a resposta seguinte relê a conversa inteira a preço cheio. Vale pra tarefa que pede o modelo forte, não pra toda hora.</p>
 <div class="lbl2">Usar o Claude Fable 5.2 uma vez</div>
-<div class="code">/model claude-fable-5-2 --once
-/model claude-fable-5-2 --once --reasoning high
-Bônus: o resto da Quicksilver
-Tarefas em segundo plano</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/model claude-fable-5-2 --once
+/model claude-fable-5-2 --once --reasoning high</div></div>
+<p>Bônus: o resto da Quicksilver
+Tarefas em segundo plano</p>
 <p>Quando ele divide um trabalho entre ajudantes, você acompanha cada um ao vivo, e se o programa reiniciar no meio, o resultado volta em vez de sumir.</p>
 <p>Nenhuma resposta some</p>
 <p>Se o Hermes cair entre gerar a resposta e entregar no Telegram ou no WhatsApp, ele reenvia quando liga de novo.</p>
@@ -75,28 +73,5 @@ Tarefas em segundo plano</div>
 <p>Cada tarefa no horário marcado pode ter o próprio nível de esforço, com hermes cron create … --reasoning-effort high.</p>
 <p>Mantenha atualizado</p>
 <p>Rode hermes update de vez em quando: o projeto recebe novidades quase todo dia.</p>
-<p>Links
-Hermes Agent no GitHub
-Código aberto (MIT)
-Notas da versão Quicksilver (0.19)
-GitHub
-Provedores de modelo (inclui Claude)
-Documentação oficial
-Aprovações e segurança
-Documentação oficial
-Perfis e regras por conversa
-Documentação oficial
-Tarefas agendadas
-Documentação oficial
-Comandos com barra (/model)
-Documentação oficial
-Ranking de criação de sites
-Arena
-Chave de API do Claude
-Console da Anthropic
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Ponha um limite de gasto no console da Anthropic antes de ligar o resumo da manhã: tarefa agendada roda sozinha, todo dia. E suba um nível de cada vez: só ligue o Gmail depois que o nível 1 estiver funcionando.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j30/guia.pdf">https://guias.avoraai.io/j30/guia.pdf</a></td><td>Caminho padrão /j30/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j30</td><td><a href="https://guias.avoraai.io/j30/obrigado">https://guias.avoraai.io/j30/obrigado</a></td></tr><tr><td>Hermes Agent no GitHub Código aberto (MIT)</td><td><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></td></tr><tr><td>Notas da versão Quicksilver (0.19) GitHub</td><td><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v2026.7.20">https://github.com/NousResearch/hermes-agent/releases/tag/v2026.7.20</a></td></tr><tr><td>Provedores de modelo (inclui Claude) Documentação oficial</td><td><a href="https://hermes-agent.nousresearch.com/docs/integrations/providers">https://hermes-agent.nousresearch.com/docs/integrations/providers</a></td></tr><tr><td>Aprovações e segurança Documentação oficial</td><td><a href="https://hermes-agent.nousresearch.com/docs/user-guide/security">https://hermes-agent.nousresearch.com/docs/user-guide/security</a></td></tr><tr><td>Perfis e regras por conversa Documentação oficial</td><td><a href="https://hermes-agent.nousresearch.com/docs/user-guide/multi-profile-gateways">https://hermes-agent.nousresearch.com/docs/user-guide/multi-profile-gateways</a></td></tr><tr><td>Tarefas agendadas Documentação oficial</td><td><a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/cron">https://hermes-agent.nousresearch.com/docs/user-guide/features/cron</a></td></tr><tr><td>Comandos com barra (/model) Documentação oficial</td><td><a href="https://hermes-agent.nousresearch.com/docs/reference/slash-commands">https://hermes-agent.nousresearch.com/docs/reference/slash-commands</a></td></tr><tr><td>Ranking de criação de sites Arena</td><td><a href="https://arena.ai/leaderboard/code/webdev">https://arena.ai/leaderboard/code/webdev</a></td></tr><tr><td>Chave de API do Claude Console da Anthropic</td><td><a href="https://platform.claude.com">https://platform.claude.com</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfxVlxrDJXm/">https://www.instagram.com/p/DfxVlxrDJXm/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfxVlxrDJXm//">instagram.com/p/DfxVlxrDJXm/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: agentes-openclaw.</footer></div></body></html>
+<p>Ponha um limite de gasto no console da Anthropic antes de ligar o resumo da manhã: tarefa agendada roda sozinha, todo dia. E suba um nível de cada vez: só ligue o Gmail depois que o nível 1 estiver funcionando.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent no GitHub Código aberto (MIT)</a><span>github.com</span></li><li><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v2026.7.20">Notas da versão Quicksilver (0.19) GitHub</a><span>github.com</span></li><li><a href="https://hermes-agent.nousresearch.com/docs/integrations/providers">Provedores de modelo (inclui Claude) Documentação oficial</a><span>hermes-agent.nousresearch.com</span></li><li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/security">Aprovações e segurança Documentação oficial</a><span>hermes-agent.nousresearch.com</span></li><li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/multi-profile-gateways">Perfis e regras por conversa Documentação oficial</a><span>hermes-agent.nousresearch.com</span></li><li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/cron">Tarefas agendadas Documentação oficial</a><span>hermes-agent.nousresearch.com</span></li><li><a href="https://hermes-agent.nousresearch.com/docs/reference/slash-commands">Comandos com barra (/model) Documentação oficial</a><span>hermes-agent.nousresearch.com</span></li><li><a href="https://arena.ai/leaderboard/code/webdev">Ranking de criação de sites Arena</a><span>arena.ai</span></li><li><a href="https://platform.claude.com">Chave de API do Claude Console da Anthropic</a><span>platform.claude.com</span></li><li><a href="https://www.instagram.com/p/DfxVlxrDJXm/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l47 · Motion design com o Claude Fable 5.2 — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Motion design com o Claude Fable 5.2</h1><p class="lead">Guia l47 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Motion design com o Claude Fable 5.2</p>
-<p>Motion design é aquela animação de vinheta, abertura de vídeo, logo que entra girando, texto que pula na tela. Normalmente isso se faz em programas como o After Effects, arrastando quadro-chave por quadro-chave numa linha do tempo.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l47 · Motion design com o Claude Fable 5.2</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Motion design com o Claude Fable 5.2</h1><p class="meta-line"><span class="id">l47</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/l47/obrigado">ver original</a></p><div class="raw"><p>Motion design é aquela animação de vinheta, abertura de vídeo, logo que entra girando, texto que pula na tela. Normalmente isso se faz em programas como o After Effects, arrastando quadro-chave por quadro-chave numa linha do tempo.</p>
 <p>O Claude não gera vídeo: todos os modelos dele recebem texto e imagem e respondem em texto. O truque é outro: você pede pro Claude escrever o código que desenha cada quadro da animação. Depois, o próprio computador fotografa os quadros um por um e junta tudo num vídeo MP4. Você descreve, ele monta.</p>
 <p>O Fable 5.2 é o modelo mais capaz do Claude hoje, feito pra tarefas longas: ele planeja, testa e confere o próprio trabalho. É isso que faz diferença numa animação, que tem muitas partes. Tudo aqui foi conferido na documentação oficial em 22 de novembro de 2026.</p>
 <p>O passo a passo</p>
@@ -9,74 +7,82 @@
 <p>O caminho é o Claude Code, a versão do Claude que trabalha numa pasta do seu computador: cria arquivos, instala o que precisa e roda os programas. Ele pede um plano pago (Pro, Max, Ultra, Team ou Enterprise) ou uma conta do Console.</p>
 <p>Instale abrindo o Terminal (no Mac) e colando o comando abaixo. No Windows, abra o PowerShell e use irm https://claude.ai/install.ps1 | iex.</p>
 <div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
 <p>Crie uma pasta vazia pra animação (por exemplo, minha-animacao), abra o Terminal nela e digite claude. Na primeira vez ele pede pra você entrar na sua conta.</p>
 <p>Dentro do Claude Code, digite /model fable pra trocar pro Fable 5.2. Nenhum plano usa o Fable por padrão. Atenção ao custo: dependendo do plano, o Fable é cobrado em créditos de uso, e o /model mostra &quot;Requires usage credits&quot; do lado dele. Se não quiser gastar créditos, o mesmo passo a passo funciona com o Opus 5.5.</p>
 <h2>02 · Passo 1: o motor de quadros</h2>
 <p>O Claude escreve o código que desenha cada quadro</p>
 <p>A ideia é simples: uma página que sabe desenhar a animação em qualquer instante (&quot;me mostra como está no segundo 2,4&quot;). Um robô abre essa página no Chrome, tira uma foto de cada quadro e o ffmpeg (um programa gratuito de vídeo) junta as fotos num MP4. Cole este pedido:</p>
 <div class="lbl2">Pedido 1: o motor de quadros</div>
-<div class="code">Quero criar animações em vídeo só com código, nesta pasta. Monte um motor de quadros em três partes:</div>
-<p>1. Uma página HTML que desenha a animação a partir do tempo. Ela precisa ter uma função renderFrame(t) que deixa a tela exatamente como ela está no instante t (em segundos). Nada de animação que depende do relógio do navegador: o mesmo t sempre gera a mesma imagem.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero criar animações em vídeo só com código, nesta pasta. Monte um motor de quadros em três partes:
+
+1. Uma página HTML que desenha a animação a partir do tempo. Ela precisa ter uma função renderFrame(t) que deixa a tela exatamente como ela está no instante t (em segundos). Nada de animação que depende do relógio do navegador: o mesmo t sempre gera a mesma imagem.
 2. Um script que abre essa página no Chrome sem janela (Playwright), chama renderFrame para cada quadro, a 30 quadros por segundo, e salva uma imagem PNG de cada um.
-3. Um comando do ffmpeg que junta as imagens num vídeo MP4 1080x1920 (vertical, para Reels).</p>
-<p>Instale o que faltar (Node, Playwright, ffmpeg) e me explique em português simples o que você instalou.
+3. Um comando do ffmpeg que junta as imagens num vídeo MP4 1080x1920 (vertical, para Reels).
+
+Instale o que faltar (Node, Playwright, ffmpeg) e me explique em português simples o que você instalou.
 Para testar, faça uma animação de 8 segundos: [descreva a sua cena, ex.: uma joaninha atravessa a tela carregando uma fatia de limão].
-No fim, me mostre 3 quadros (início, meio e fim) e o caminho do MP4.</p>
+No fim, me mostre 3 quadros (início, meio e fim) e o caminho do MP4.</div></div>
 <p>Troque o trecho entre colchetes pela sua ideia. Pode ser a vinheta da sua marca, um título que entra na tela, um gráfico que cresce.</p>
 <h2>03 · Passo 2: chega de cara de IA</h2>
 <p>Regras de estilo antes de animar</p>
 <p>Sem regras, a IA cai sempre no mesmo visual: texto centralizado em cima de degradê, brilho, neon. Dê as regras logo no começo e peça pra ele guardar num arquivo, pra valer em todas as cenas:</p>
 <div class="lbl2">Pedido 2: as regras de estilo</div>
-<div class="code">Antes de animar mais nada, crie um arquivo ESTILO.md com estas regras e siga em todas as cenas:</div>
-<p>PROIBIDO
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Antes de animar mais nada, crie um arquivo ESTILO.md com estas regras e siga em todas as cenas:
+
+PROIBIDO
 - texto centralizado em cima de degradê
 - brilho, neon, reflexo e sombra exagerada
 - mais de 3 cores
-- tudo entrando ao mesmo tempo</p>
-<p>OBRIGATÓRIO
+- tudo entrando ao mesmo tempo
+
+OBRIGATÓRIO
 - paleta: [ex.: creme #F3EEE6, quase preto #1B1714, coral #E2704E]
 - fonte: [ex.: uma serifada forte para títulos e uma mono para detalhes]
 - fundo liso ou com textura discreta
 - pelo menos 40% da tela vazia
 - um elemento novo por vez: entra um, pausa, entra o próximo
-- o último quadro fica parado pelo menos 1 segundo</p>
-<p>Depois refaça a animação de teste seguindo o ESTILO.md e me mostre 3 quadros.</p>
+- o último quadro fica parado pelo menos 1 segundo
+
+Depois refaça a animação de teste seguindo o ESTILO.md e me mostre 3 quadros.</div></div>
 <p>Se você tem uma marca, troque a paleta e a fonte pelas suas. Quanto mais concreta a regra, menos cara de IA.</p>
 <h2>04 · Passo 3: molas e som no ritmo</h2>
 <p>Movimento natural e batida no lugar certo</p>
 <p>Animação com movimento &quot;em linha reta&quot; parece robótica: o elemento chega duro e para seco. O que deixa natural é a física de mola: ele passa um pouquinho do ponto e assenta, como um objeto de verdade.</p>
 <p>O som também pode nascer do código: um bumbo, um chimbal e uma nota, gerados na hora, sem arquivo de áudio nenhum. E cada corte cai na batida.</p>
 <div class="lbl2">Pedido 3: molas e som</div>
-<div class="code">Agora deixe o movimento natural e coloque som:</div>
-<p>MOVIMENTO
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora deixe o movimento natural e coloque som:
+
+MOVIMENTO
 - Troque toda transição linear ou &quot;ease&quot; por física de mola calculada pela fórmula (mola amortecida), em função do tempo t. Nada de transição de CSS.
-- Cada elemento passa um pouco do ponto e assenta. Me deixe ajustar a rigidez e o amortecimento em um lugar só.</p>
-<p>SOM
+- Cada elemento passa um pouco do ponto e assenta. Me deixe ajustar a rigidez e o amortecimento em um lugar só.
+
+SOM
 - Gere a trilha no próprio código (osciladores e ruído), sem arquivo de áudio: bumbo, chimbal e uma nota curta.
 - Andamento de [ex.: 110] batidas por minuto.
 - Toda entrada de elemento e todo corte de cena cai exatamente numa batida.
-- Exporte o áudio em WAV e junte com o vídeo no MP4 final.</p>
-<p>Me mostre a lista de em qual segundo cai cada batida e cada entrada.</p>
+- Exporte o áudio em WAV e junte com o vídeo no MP4 final.
+
+Me mostre a lista de em qual segundo cai cada batida e cada entrada.</div></div>
 <h2>05 · Passo 4: o ciclo de crítica visual</h2>
 <p>O segredo de verdade</p>
 <p>O Claude enxerga imagens. Então, em vez de você conferir quadro por quadro, peça pra ele fotografar os quadros, olhar cada um e corrigir o que estiver feio. Esse vai e volta é o que separa uma animação &quot;ok&quot; de uma bonita.</p>
 <div class="lbl2">Pedido 4: a crítica visual</div>
-<div class="code">Entre num ciclo de crítica visual:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Entre num ciclo de crítica visual:
 1. Gere o vídeo e salve 1 quadro a cada meio segundo como imagem.
 2. Abra e olhe cada uma dessas imagens. Para cada uma, aponte o que está feio ou fora do ESTILO.md: texto cortado ou encostando na borda, elemento parado de forma dura, cores fora da paleta, duas coisas entrando ao mesmo tempo, tela poluída.
 3. Corrija, gere de novo e repita.
-Pare quando nenhum quadro tiver problema, ou depois de 4 voltas. No fim, me diga o que mudou em cada volta.</div>
+Pare quando nenhum quadro tiver problema, ou depois de 4 voltas. No fim, me diga o que mudou em cada volta.</div></div>
 <p>Quer que ele siga sozinho até ficar bom? Use o comando /goal do Claude Code seguido de uma condição clara, por exemplo: &quot;todos os quadros conferidos, sem nenhum problema do ESTILO.md&quot;. Ele continua trabalhando até a condição valer.</p>
 <h2>06 · Gere o vídeo final</h2>
 <p>Pronto pra postar</p>
 <p>Com a animação aprovada, peça o arquivo final no formato certo. Ele já sai do jeito que o Instagram aceita:</p>
 <div class="lbl2">Pedido 5: o MP4 final</div>
-<div class="code">Gere a versão final:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Gere a versão final:
 - MP4 1080x1920, 30 quadros por segundo, vídeo H.264 e áudio AAC
 - volume normalizado para redes sociais
 - salve como final.mp4 nesta pasta
-Depois me mostre o primeiro quadro, porque ele vira a capa do post.</div>
+Depois me mostre o primeiro quadro, porque ele vira a capa do post.</div></div>
 <p>Pra fazer outra animação, é só descrever a cena nova: o motor, o ESTILO.md, as molas e o som já estão prontos na pasta.</p>
 <p>Bônus: o caminho com o Remotion
 O que é</p>
@@ -85,20 +91,5 @@ O que é</p>
 <p>&quot;Crie um projeto novo do Remotion nesta pasta, com as skills oficiais do Remotion, e monte uma animação vertical de 8 segundos seguindo o ESTILO.md. Use molas para todo movimento e me mostre 3 quadros.&quot;</p>
 <p>Atenção à licença</p>
 <p>O Remotion tem regras de licença diferentes para pessoas e para empresas. Leia a página de licença no site oficial antes de usar em trabalho de cliente.</p>
-<p>Links oficiais
-Instalar o Claude Code
-Documentação do Claude Code
-Escolher o modelo (Fable)
-Documentação do Claude Code
-O comando /goal
-Documentação do Claude Code
-Modelos do Claude
-Documentação da Anthropic
-Skills do Remotion
-Documentação do Remotion
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece com uma cena de 5 a 8 segundos, não com o vídeo inteiro. Quando ela ficar bonita, o ESTILO.md e o motor já estão prontos, e cada cena nova sai muito mais rápido. E sempre peça pra ver os quadros: é olhando que você e o Claude acertam.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l47/guia.pdf">https://guias.avoraai.io/l47/guia.pdf</a></td><td>Caminho padrão /l47/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l47</td><td><a href="https://guias.avoraai.io/l47/obrigado">https://guias.avoraai.io/l47/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Escolher o modelo (Fable) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/model-config">https://code.claude.com/docs/en/model-config</a></td></tr><tr><td>O comando /goal Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/goal">https://code.claude.com/docs/en/goal</a></td></tr><tr><td>Modelos do Claude Documentação da Anthropic</td><td><a href="https://platform.claude.com/docs/en/about-claude/models/overview">https://platform.claude.com/docs/en/about-claude/models/overview</a></td></tr><tr><td>Skills do Remotion Documentação do Remotion</td><td><a href="https://www.remotion.dev/docs/ai/skills">https://www.remotion.dev/docs/ai/skills</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgChtCkoJO6/">https://www.instagram.com/p/DgChtCkoJO6/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgChtCkoJO6//">instagram.com/p/DgChtCkoJO6/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: motion-design-fable.</footer></div></body></html>
+<p>Comece com uma cena de 5 a 8 segundos, não com o vídeo inteiro. Quando ela ficar bonita, o ESTILO.md e o motor já estão prontos, e cada cena nova sai muito mais rápido. E sempre peça pra ver os quadros: é olhando que você e o Claude acertam.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/model-config">Escolher o modelo (Fable) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/goal">O comando /goal Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Modelos do Claude Documentação da Anthropic</a><span>platform.claude.com</span></li><li><a href="https://www.remotion.dev/docs/ai/skills">Skills do Remotion Documentação do Remotion</a><span>remotion.dev</span></li><li><a href="https://www.instagram.com/p/DgChtCkoJO6/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

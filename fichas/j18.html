@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j18 · Um Mac Mini, 6 programas grátis e uma IA privada pro escritório — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Um Mac Mini, 6 programas grátis e uma IA privada pro escritório</h1><p class="lead">Guia j18 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Um Mac Mini, 6 programas grátis e uma IA privada pro escritório</p>
-<p>Escritório de advocacia e clínica lidam com documento sigiloso o dia inteiro, e muita gente lá dentro tem receio de colar contrato ou prontuário numa IA na nuvem. A ideia deste guia é montar um computador só pra IA, que fica no próprio escritório: um Mac Mini com 6 programas abertos e grátis, cada um no lugar de uma ferramenta paga.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j18 · Um Mac Mini, 6 programas grátis e uma IA privada pro escritório</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Um Mac Mini, 6 programas grátis e uma IA privada pro escritório</h1><p class="meta-line"><span class="id">j18</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/j18/obrigado">ver original</a></p><div class="raw"><p>Escritório de advocacia e clínica lidam com documento sigiloso o dia inteiro, e muita gente lá dentro tem receio de colar contrato ou prontuário numa IA na nuvem. A ideia deste guia é montar um computador só pra IA, que fica no próprio escritório: um Mac Mini com 6 programas abertos e grátis, cada um no lugar de uma ferramenta paga.</p>
 <p>Você vai ver o que cada programa faz, a ordem pra instalar, do mais fácil ao mais técnico, e um roteiro pra oferecer a montagem pra um escritório ou uma clínica. As estrelas e os comandos foram conferidos nos repositórios oficiais em 15 de novembro de 2026. Os textos nos blocos são pra copiar e colar.</p>
 <p>Uma regra antes de tudo: os programas rodam no Mac, mas cada um deixa você escolher o cérebro. Com um modelo local (que roda no próprio Mac), nada sai do escritório. Com o Claude ou outra IA na nuvem, o texto da conversa vai pro provedor. Decida isso com o cliente.</p>
 <p>A ordem pra instalar</p>
@@ -22,38 +20,40 @@
 <p>Baixe em handy.computer (ou pelo Homebrew, com o comando abaixo; esse pacote não é mantido pelos criadores do Handy). Abra, dê permissão de microfone e de acessibilidade, escolha o modelo de voz e configure o atalho nas Configurações.</p>
 <p>Depois é só segurar o atalho, falar e soltar: o texto aparece em qualquer campo, no Word, no e-mail ou no sistema da clínica. Tudo roda no Mac, sem mandar nada pra nuvem.</p>
 <div class="lbl2">No Terminal (opcional, pelo Homebrew)</div>
-<div class="code">brew install --cask handy
-05
-5. OpenClaw: o assistente que você chama pelo Telegram</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">brew install --cask handy</div></div>
+<h2>05 · 5. OpenClaw: o assistente que você chama pelo Telegram</h2>
 <p>openclaw/openclaw · 394 mil estrelas · MIT · no lugar da Siri</p>
 <p>Aqui entra o Terminal. O comando abaixo instala o OpenClaw e já abre o assistente de configuração, que confere o acesso ao modelo (dá pra usar o Claude como cérebro ou um modelo local) e liga o serviço. No fim, openclaw dashboard abre o painel pra você mandar a primeira mensagem.</p>
 <p>Pra falar com ele pelo Telegram: crie um bot no @BotFather do Telegram, copie o token, cole na configuração do canal do OpenClaw, reinicie e aprove a sua primeira conversa. O passo a passo oficial está nos links do fim.</p>
 <p>Cuidado: ele executa tarefas de verdade no Mac. Libere só quem pode mandar mensagem pra ele e use um Mac dedicado, sem os seus arquivos pessoais.</p>
 <div class="lbl2">No Terminal</div>
-<div class="code">curl -fsSL https://openclaw.ai/install.sh | bash</div>
-<p># depois da configuração
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://openclaw.ai/install.sh | bash
+
+# depois da configuração
 openclaw gateway status
-openclaw dashboard</p>
+openclaw dashboard</div></div>
 <h2>06 · 6. Mike: a IA jurídica de código aberto</h2>
 <p>open-legal-products/mike · 4,5 mil estrelas · AGPL-3.0 · no lugar do Harvey</p>
 <p>O mais técnico, por isso por último. O Mike conversa com os documentos do caso, revisa contratos e sugere alterações pra você aprovar, roda revisões em tabela (vários documentos, as mesmas perguntas) e tem um complemento pro Word.</p>
 <p>Ele roda com o Docker Desktop (instale antes, em docker.com). Depois, os comandos abaixo baixam o Mike e sobem tudo. No arquivo backend/.env, coloque a chave da API da Anthropic (pra usar o Claude) ou deixe só o Ollama pra rodar local. Abra http://localhost:3000 e crie a conta.</p>
 <p>Atenção: a pesquisa de jurisprudência que vem pronta é dos Estados Unidos (CourtListener). Pra um escritório brasileiro, o forte do Mike é revisar e redigir em cima dos documentos do próprio escritório.</p>
 <div class="lbl2">No Terminal</div>
-<div class="code">git clone https://github.com/open-legal-products/mike.git
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/open-legal-products/mike.git
 cd mike
 cp .env.example .env
-cp backend/.env.example backend/.env</div>
-<p># gere dois segredos e cole em backend/.env
+cp backend/.env.example backend/.env
+
+# gere dois segredos e cole em backend/.env
 # (DOWNLOAD_SIGNING_SECRET e USER_API_KEYS_ENCRYPTION_SECRET)
 openssl rand -hex 32
-openssl rand -hex 32</p>
-<p>docker compose up --build</p>
+openssl rand -hex 32
+
+docker compose up --build</div></div>
 <h2>07 · Deixe o Claude Code te guiar no que for técnico</h2>
 <p>Um pedido só, com você aprovando cada passo</p>
 <p>Não se sente à vontade no Terminal? Instale o Claude Code no Mac Mini e cole o pedido abaixo. Ele lê o README oficial de cada programa, mostra cada comando antes de rodar e espera a sua aprovação.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Quero transformar este Mac Mini na IA privada de um escritório, com estes programas do GitHub, nesta ordem:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero transformar este Mac Mini na IA privada de um escritório, com estes programas do GitHub, nesta ordem:
 1. janhq/jan (chat local)
 2. Mintplex-Labs/anything-llm (perguntas nos documentos)
 3. Zackriya-Solutions/meetily (transcrição e ata de reunião)
@@ -65,21 +65,20 @@ Pra cada um:
 - Me mostre cada comando antes de rodar e espere eu aprovar.
 - Se for app com instalador, me diga onde baixar e o que clicar.
 - No fim, faça um teste simples e me mostre que funcionou.
-Prefira modelos locais sempre que der e me avise quando algo mandar dados pra internet.
-08
-O roteiro pra oferecer pra um escritório ou uma clínica</div>
+Prefira modelos locais sempre que der e me avise quando algo mandar dados pra internet.</div></div>
+<h2>08 · O roteiro pra oferecer pra um escritório ou uma clínica</h2>
 <p>Adapte com as suas palavras</p>
 <p>Leve a demonstração pronta no Mac Mini: um contrato de exemplo no AnythingLLM, uma reunião curta gravada no Meetily e o ditado do Handy. Mostrar funciona melhor do que explicar.</p>
 <p>Seja honesto sobre os limites: a IA erra, então todo texto jurídico ou clínico passa pela revisão de um profissional. Dado de saúde é dado sensível na LGPD: numa clínica, use modelo local e combine por escrito o que pode entrar no sistema. E você continua responsável pela manutenção e pelas atualizações.</p>
 <div class="lbl2">Roteiro da conversa</div>
-<div class="code">1. A dor: &quot;Hoje vocês colam contrato (ou prontuário) no ChatGPT? Ou evitam a IA por medo de vazar?&quot;
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1. A dor: &quot;Hoje vocês colam contrato (ou prontuário) no ChatGPT? Ou evitam a IA por medo de vazar?&quot;
 2. A proposta: &quot;Eu monto um computador só pra IA, que fica aqui no escritório. Ele faz a ata das reuniões, responde perguntas sobre os documentos de vocês mostrando a fonte, transforma fala em texto e revisa contratos.&quot;
 3. A privacidade: &quot;Com os modelos locais, os documentos não saem daqui. Se em algum momento usarmos uma IA na nuvem, eu aviso antes e vocês decidem.&quot;
 4. A demonstração: mostre o AnythingLLM respondendo sobre um contrato de exemplo, com a fonte, e uma ata gerada pelo Meetily.
 5. O que está incluído: instalação, configuração, treinamento da equipe e manutenção (defina prazo e valor antes).
-6. O próximo passo: &quot;Que tal um teste de duas semanas com documentos que não sejam sigilosos?&quot;
-Bônus: o que mais você precisa saber
-As 6 estrelas, conferidas</div>
+6. O próximo passo: &quot;Que tal um teste de duas semanas com documentos que não sejam sigilosos?&quot;</div></div>
+<p>Bônus: o que mais você precisa saber
+As 6 estrelas, conferidas</p>
 <p>OpenClaw 394 mil, AnythingLLM 68,3 mil, Jan 45,7 mil, Handy 38,8 mil, Meetily 32,7 mil e Mike 4,5 mil, na API do GitHub em 15/11/2026. Todos são abertos e grátis.</p>
 <p>O que mudou em relação ao carrossel gringo</p>
 <p>O original prometia vender o Mac Mini montado por US$ 7.500; esse número saiu, porque preço de serviço depende de você e do cliente. O 4º programa dele era o RAGFlow, mas o README oficial diz que o macOS não é suportado, então entrou o AnythingLLM, que tem versão pra Mac.</p>
@@ -117,4 +116,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Monte primeiro pra você. Use o Mac Mini uma semana no seu próprio trabalho, com o Jan, o AnythingLLM e o Meetily, e só depois ofereça pra alguém. Você vende muito melhor o que já usa todo dia, e descobre os problemas antes do cliente.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j18/guia.pdf">https://guias.avoraai.io/j18/guia.pdf</a></td><td>Caminho padrão /j18/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j18</td><td><a href="https://guias.avoraai.io/j18/obrigado">https://guias.avoraai.io/j18/obrigado</a></td></tr><tr><td>Jan GitHub</td><td><a href="https://github.com/janhq/jan">https://github.com/janhq/jan</a></td></tr><tr><td>Jan: download Site oficial</td><td><a href="https://jan.ai">https://jan.ai</a></td></tr><tr><td>AnythingLLM GitHub</td><td><a href="https://github.com/Mintplex-Labs/anything-llm">https://github.com/Mintplex-Labs/anything-llm</a></td></tr><tr><td>AnythingLLM: download Site oficial</td><td><a href="https://anythingllm.com/download">https://anythingllm.com/download</a></td></tr><tr><td>Meetily GitHub</td><td><a href="https://github.com/Zackriya-Solutions/meetily">https://github.com/Zackriya-Solutions/meetily</a></td></tr><tr><td>Meetily: instaladores GitHub</td><td><a href="https://github.com/Zackriya-Solutions/meetily/releases">https://github.com/Zackriya-Solutions/meetily/releases</a></td></tr><tr><td>Handy GitHub</td><td><a href="https://github.com/cjpais/Handy">https://github.com/cjpais/Handy</a></td></tr><tr><td>Handy: download Site oficial</td><td><a href="https://handy.computer">https://handy.computer</a></td></tr><tr><td>OpenClaw GitHub</td><td><a href="https://github.com/openclaw/openclaw">https://github.com/openclaw/openclaw</a></td></tr><tr><td>OpenClaw: ligar ao Telegram Documentação</td><td><a href="https://docs.openclaw.ai/channels/telegram/setup">https://docs.openclaw.ai/channels/telegram/setup</a></td></tr><tr><td>Mike GitHub</td><td><a href="https://github.com/open-legal-products/mike">https://github.com/open-legal-products/mike</a></td></tr><tr><td>Docker Desktop Site oficial</td><td><a href="https://www.docker.com/products/docker-desktop/">https://www.docker.com/products/docker-desktop/</a></td></tr><tr><td>Claude Code Documentação</td><td><a href="https://code.claude.com/docs">https://code.claude.com/docs</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Dfwj7pVj2nd/">https://www.instagram.com/p/Dfwj7pVj2nd/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Dfwj7pVj2nd//">instagram.com/p/Dfwj7pVj2nd/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: mac-mini-repos-gratis.</footer></div></body></html>
+<p>Monte primeiro pra você. Use o Mac Mini uma semana no seu próprio trabalho, com o Jan, o AnythingLLM e o Meetily, e só depois ofereça pra alguém. Você vende muito melhor o que já usa todo dia, e descobre os problemas antes do cliente.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/janhq/jan">Jan GitHub</a><span>github.com</span></li><li><a href="https://jan.ai">Jan: download Site oficial</a><span>jan.ai</span></li><li><a href="https://github.com/Mintplex-Labs/anything-llm">AnythingLLM GitHub</a><span>github.com</span></li><li><a href="https://anythingllm.com/download">AnythingLLM: download Site oficial</a><span>anythingllm.com</span></li><li><a href="https://github.com/Zackriya-Solutions/meetily">Meetily GitHub</a><span>github.com</span></li><li><a href="https://github.com/Zackriya-Solutions/meetily/releases">Meetily: instaladores GitHub</a><span>github.com</span></li><li><a href="https://github.com/cjpais/Handy">Handy GitHub</a><span>github.com</span></li><li><a href="https://handy.computer">Handy: download Site oficial</a><span>handy.computer</span></li><li><a href="https://github.com/openclaw/openclaw">OpenClaw GitHub</a><span>github.com</span></li><li><a href="https://docs.openclaw.ai/channels/telegram/setup">OpenClaw: ligar ao Telegram Documentação</a><span>docs.openclaw.ai</span></li><li><a href="https://github.com/open-legal-products/mike">Mike GitHub</a><span>github.com</span></li><li><a href="https://www.docker.com/products/docker-desktop/">Docker Desktop Site oficial</a><span>docker.com</span></li><li><a href="https://code.claude.com/docs">Claude Code Documentação</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dfwj7pVj2nd/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

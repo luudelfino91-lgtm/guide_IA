@@ -1,13 +1,11 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g78 · O OpenClaw no seu WhatsApp, com segurança — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O OpenClaw no seu WhatsApp, com segurança</h1><p class="lead">Guia g78 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O OpenClaw no seu WhatsApp, com segurança</p>
-<p>O OpenClaw é um assistente de IA de código aberto que roda no seu computador e fala com você pelos apps que você já usa: WhatsApp, Telegram, Discord, Slack, iMessage, Teams e mais de 20. Ele foi criado em novembro de 2025 e já passou de 393 mil estrelas no GitHub, entre os 10 projetos mais salvos do site. É mantido pela OpenClaw Foundation, uma organização sem fins lucrativos, e não tem plano pago.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g78 · O OpenClaw no seu WhatsApp, com segurança</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O OpenClaw no seu WhatsApp, com segurança</h1><p class="meta-line"><span class="id">g78</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/g78/obrigado">ver original</a></p><div class="raw"><p>O OpenClaw é um assistente de IA de código aberto que roda no seu computador e fala com você pelos apps que você já usa: WhatsApp, Telegram, Discord, Slack, iMessage, Teams e mais de 20. Ele foi criado em novembro de 2025 e já passou de 393 mil estrelas no GitHub, entre os 10 projetos mais salvos do site. É mantido pela OpenClaw Foundation, uma organização sem fins lucrativos, e não tem plano pago.</p>
 <p>Ele funciona ao contrário do ChatGPT e do Claude: em vez de esperar você abrir o site e perguntar, ele fica ligado no seu computador, faz tarefas no horário marcado e te manda o resultado no WhatsApp. Tudo aqui foi conferido na documentação oficial em 3 de novembro de 2026, e os links estão no fim.</p>
 <p>O passo a passo</p>
 <h2>01 · Instale com uma linha</h2>
 <p>Mac, Linux ou Windows</p>
 <p>Abra o Terminal (no Mac, aperte Cmd + Espaço e digite Terminal) e cole a linha abaixo. O instalador baixa o que falta, inclusive o Node.js, e abre a configuração sozinho no final.</p>
 <div class="lbl2">Mac e Linux (Terminal)</div>
-<div class="code">curl -fsSL https://openclaw.ai/install.sh | bash</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://openclaw.ai/install.sh | bash</div></div>
 <p>No Windows, abra o PowerShell e cole esta linha: iwr -useb https://openclaw.ai/install.ps1 | iex</p>
 <p>Pra conferir se deu certo, rode openclaw doctor (procura problemas na configuração) e openclaw gateway status (mostra se o assistente está ligado).</p>
 <h2>02 · Escolha a IA</h2>
@@ -21,19 +19,19 @@
 <p>O OpenClaw entra no WhatsApp como um aparelho conectado, igual ao WhatsApp Web. A documentação recomenda um número separado só pra ele (um chip extra, por exemplo). Também dá pra usar o seu número, conversando com você mesmo.</p>
 <p>Rode as linhas abaixo, uma de cada vez. A primeira instala o WhatsApp (a configuração pode já ter oferecido isso), a segunda mostra o QR code, que você lê no celular em WhatsApp › Aparelhos conectados › Conectar aparelho, e a terceira liga o assistente.</p>
 <div class="lbl2">Terminal</div>
-<div class="code">openclaw plugins install @openclaw/whatsapp
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">openclaw plugins install @openclaw/whatsapp
 openclaw channels login --channel whatsapp
-openclaw gateway</div>
+openclaw gateway</div></div>
 <p>Quando alguém manda mensagem pela primeira vez, ele não responde: pede aprovação (é o padrão, chamado pairing). Pra ver e aprovar os pedidos, rode openclaw pairing list whatsapp e openclaw pairing approve whatsapp CODIGO, trocando CODIGO pelo código que apareceu. Aprove só o seu número e de quem você conhece.</p>
 <h2>04 · 3 tarefas agendadas prontas</h2>
 <p>Ele faz no horário e te manda no WhatsApp</p>
 <p>A tarefa agendada se cria no terminal com openclaw automations create. Primeiro vem o horário (em formato de agenda: 0 8 * * * quer dizer todo dia às 8h), depois o pedido. Troque o +5511999999999 pelo seu número com DDI e DDD, e o que está entre [colchetes] pelo seu assunto.</p>
 <p>1. O resumo das 8h (o do vídeo):</p>
 <div class="lbl2">Terminal</div>
-<div class="code">openclaw automations create &quot;0 8 * * *&quot; \
-&quot;Pesquisa na internet as notícias mais importantes das últimas 24 horas sobre [o seu nicho] e me manda um resumo com 5 itens curtos, cada um com o link da fonte.&quot; \
---name &quot;Resumo das 8h&quot; --tz &quot;America/Sao_Paulo&quot; --session isolated \
---announce --channel whatsapp --to &quot;+5511999999999&quot;</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">openclaw automations create &quot;0 8 * * *&quot; \
+  &quot;Pesquisa na internet as notícias mais importantes das últimas 24 horas sobre [o seu nicho] e me manda um resumo com 5 itens curtos, cada um com o link da fonte.&quot; \
+  --name &quot;Resumo das 8h&quot; --tz &quot;America/Sao_Paulo&quot; --session isolated \
+  --announce --channel whatsapp --to &quot;+5511999999999&quot;</div></div>
 <p>2. Preço de um produto, toda segunda às 9h: troque o horário por 0 9 * * 1 e o pedido por &quot;Pesquisa o preço de [produto] em [loja 1], [loja 2] e [loja 3] e me manda onde está mais barato, com o link.&quot;</p>
 <p>3. O fim do dia, de segunda a sexta às 18h: horário 0 18 * * 1-5 e o pedido &quot;Me manda 3 ideias de post sobre [o seu assunto] pra amanhã, cada uma com um gancho de uma linha.&quot;</p>
 <p>Pra ver as tarefas criadas, rode openclaw automations list. Se você entrou no painel do OpenClaw como administrador, também pode pedir a tarefa direto no chat do painel.</p>
@@ -48,24 +46,5 @@ openclaw gateway</div>
 <p>Os complementos (skills) da loja ClawHub são feitos por qualquer um, e pesquisadores acharam 341 com vírus. Antes de instalar, veja quem fez, se tem o selo de verificado e leia o que ele pede pra rodar. Pedido de colar comando no Terminal pra &quot;preparar&quot; é golpe.</p>
 <p>5. Comece sem senhas</p>
 <p>Nas primeiras semanas, não dê acesso a e-mail, banco ou senhas. Comece com tarefas de pesquisa e resumo e vá liberando aos poucos.</p>
-<p>Links
-OpenClaw no GitHub
-O projeto oficial
-Site do OpenClaw
-openclaw.ai
-Instalação
-Documentação oficial
-WhatsApp no OpenClaw
-Documentação oficial
-Tarefas agendadas
-Documentação oficial
-Segurança
-Guia oficial
-Ollama
-IA grátis no seu computador
-Reel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pela tarefa do resumo das 8h e deixe rodar uma semana antes de inventar mais coisa. Assistente bom é o que você usa todo dia, e o resumo no WhatsApp é o jeito mais fácil de sentir o valor sem dar acesso a nada importante.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g78/guia.pdf">https://guias.avoraai.io/g78/guia.pdf</a></td><td>Caminho padrão /g78/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g78</td><td><a href="https://guias.avoraai.io/g78/obrigado">https://guias.avoraai.io/g78/obrigado</a></td></tr><tr><td>OpenClaw no GitHub O projeto oficial</td><td><a href="https://github.com/openclaw/openclaw">https://github.com/openclaw/openclaw</a></td></tr><tr><td>Site do OpenClaw openclaw.ai</td><td><a href="https://openclaw.ai">https://openclaw.ai</a></td></tr><tr><td>Instalação Documentação oficial</td><td><a href="https://docs.openclaw.ai/install">https://docs.openclaw.ai/install</a></td></tr><tr><td>WhatsApp no OpenClaw Documentação oficial</td><td><a href="https://docs.openclaw.ai/channels/whatsapp">https://docs.openclaw.ai/channels/whatsapp</a></td></tr><tr><td>Tarefas agendadas Documentação oficial</td><td><a href="https://docs.openclaw.ai/automation/cron-jobs">https://docs.openclaw.ai/automation/cron-jobs</a></td></tr><tr><td>Segurança Guia oficial</td><td><a href="https://docs.openclaw.ai/gateway/security">https://docs.openclaw.ai/gateway/security</a></td></tr><tr><td>Ollama IA grátis no seu computador</td><td><a href="https://ollama.com">https://ollama.com</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/reel/DfSM_MtgNOp/">instagram.com/reel/DfSM_MtgNOp</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: assistente-mais-estrelado-github.</footer></div></body></html>
+<p>Comece pela tarefa do resumo das 8h e deixe rodar uma semana antes de inventar mais coisa. Assistente bom é o que você usa todo dia, e o resumo no WhatsApp é o jeito mais fácil de sentir o valor sem dar acesso a nada importante.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/openclaw/openclaw">OpenClaw no GitHub O projeto oficial</a><span>github.com</span></li><li><a href="https://openclaw.ai">Site do OpenClaw openclaw.ai</a><span>openclaw.ai</span></li><li><a href="https://docs.openclaw.ai/install">Instalação Documentação oficial</a><span>docs.openclaw.ai</span></li><li><a href="https://docs.openclaw.ai/channels/whatsapp">WhatsApp no OpenClaw Documentação oficial</a><span>docs.openclaw.ai</span></li><li><a href="https://docs.openclaw.ai/automation/cron-jobs">Tarefas agendadas Documentação oficial</a><span>docs.openclaw.ai</span></li><li><a href="https://docs.openclaw.ai/gateway/security">Segurança Guia oficial</a><span>docs.openclaw.ai</span></li><li><a href="https://ollama.com">Ollama IA grátis no seu computador</a><span>ollama.com</span></li><li><a href="https://www.instagram.com/reel/DfSM_MtgNOp">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

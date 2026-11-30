@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d33 · Como montar os 5 funcionários de IA com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Como montar os 5 funcionários de IA com o Claude</h1><p class="lead">Guia d33 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Como montar os 5 funcionários de IA com o Claude</p>
-<p>Um funcionário de IA é uma tarefa repetitiva que você ensina uma vez e passa a rodar sozinha ou com um pedido curto. Não é mágica: é um bom prompt, as informações certas do seu negócio e o Claude ligado nas ferramentas que o seu time já usa.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d33 · Como montar os 5 funcionários de IA com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como montar os 5 funcionários de IA com o Claude</h1><p class="meta-line"><span class="id">d33</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/d33/obrigado">ver original</a></p><div class="raw"><p>Um funcionário de IA é uma tarefa repetitiva que você ensina uma vez e passa a rodar sozinha ou com um pedido curto. Não é mágica: é um bom prompt, as informações certas do seu negócio e o Claude ligado nas ferramentas que o seu time já usa.</p>
 <p>Três dos cinco rodam só no Claude: prospecção, follow-up e clone de conteúdo. Os outros dois usam o Claude dentro de outra ferramenta, porque o Claude sozinho não atende telefone nem WhatsApp: a recepcionista de voz roda na ElevenLabs e o atendente de WhatsApp roda no n8n. Essas duas ferramentas cobram à parte.</p>
 <p>Em todos os prompts, troque o que está entre [colchetes] pelas informações do seu negócio. Quanto mais real for o que você passar, melhor o resultado.</p>
 <p>Os 5 funcionários, um por um</p>
@@ -9,18 +7,22 @@
 <p>Onde roda: só no Claude. Abra um chat novo. Se aparecer a opção, ligue a Pesquisa na web no botão +. Na versão nova do Claude, ele pesquisa sozinho quando precisa.</p>
 <p>Pra lista cair direto numa planilha do Google, ligue o conector do Google Sheets em + &gt; Conectores. Os conectores do Google funcionam em todos os planos.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Você é o meu funcionário de prospecção.</div>
-<p>Meu negócio: [O QUE VOCÊ VENDE E PRA QUEM].
-Meu cliente ideal: [TIPO DE EMPRESA, CIDADE OU REGIÃO, TAMANHO].</p>
-<p>Pesquise na web e encontre 20 empresas que combinam com esse perfil. Para cada uma, traga:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é o meu funcionário de prospecção.
+
+Meu negócio: [O QUE VOCÊ VENDE E PRA QUEM].
+Meu cliente ideal: [TIPO DE EMPRESA, CIDADE OU REGIÃO, TAMANHO].
+
+Pesquise na web e encontre 20 empresas que combinam com esse perfil. Para cada uma, traga:
 - nome e site;
 - cidade;
 - o que ela faz, em uma frase;
 - por que ela combina com o meu negócio;
 - o contato comercial público (telefone, e-mail ou formulário do site da empresa);
-- o link da fonte de cada dado.</p>
-<p>Não invente nenhum dado. Se não encontrar, escreva &quot;não encontrado&quot;.</p>
-<p>No fim, crie uma planilha do Google chamada &quot;Prospecção [MÊS]&quot; com uma linha por empresa e uma coluna para cada item acima.</p>
+- o link da fonte de cada dado.
+
+Não invente nenhum dado. Se não encontrar, escreva &quot;não encontrado&quot;.
+
+No fim, crie uma planilha do Google chamada &quot;Prospecção [MÊS]&quot; com uma linha por empresa e uma coluna para cada item acima.</div></div>
 <p>Confira os dados pelos links antes de entrar em contato. Use só contato público e comercial, e nada de mandar mensagem em massa pra quem não pediu.</p>
 <h2>02 · #2. Recepcionista de voz</h2>
 <p>Atende o telefone 24h e anota quem quer ser atendido</p>
@@ -32,13 +34,15 @@ Meu cliente ideal: [TIPO DE EMPRESA, CIDADE OU REGIÃO, TAMANHO].</p>
 <p>5. Conecte um número de telefone comprado na Twilio. Número só verificado na Twilio faz ligação de saída, mas não recebe.</p>
 <p>Cada conversa fica salva no painel, com a transcrição, pro seu time retornar.</p>
 <div class="lbl2">Instruções do agente (cole no prompt dele)</div>
-<div class="code">Você é a recepcionista da [NOME DA EMPRESA], que [O QUE A EMPRESA FAZ].</div>
-<p>Atenda em português, com simpatia e frases curtas, como numa ligação de verdade.</p>
-<p>1. Cumprimente e pergunte como pode ajudar.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é a recepcionista da [NOME DA EMPRESA], que [O QUE A EMPRESA FAZ].
+
+Atenda em português, com simpatia e frases curtas, como numa ligação de verdade.
+
+1. Cumprimente e pergunte como pode ajudar.
 2. Responda as dúvidas usando só a base de conhecimento. Se não souber, diga que vai passar o recado pra equipe. Nunca invente preço, prazo ou disponibilidade.
 3. Se a pessoa tiver interesse, pergunte, uma coisa de cada vez: o nome, o telefone, o que ela precisa e o melhor horário pra equipe retornar.
 4. Confirme os dados lendo de volta pra pessoa.
-5. Encerre dizendo que a equipe vai retornar [PRAZO DE RETORNO] e agradeça a ligação.</p>
+5. Encerre dizendo que a equipe vai retornar [PRAZO DE RETORNO] e agradeça a ligação.</div></div>
 <p>A ElevenLabs e a Twilio cobram pelos minutos de ligação. Veja os preços no site de cada uma antes de ligar o número de verdade, e teste ligando você mesmo várias vezes.</p>
 <h2>03 · #3. Atendente de WhatsApp</h2>
 <p>Responde as perguntas de sempre e chama uma pessoa quando complica</p>
@@ -48,28 +52,33 @@ Meu cliente ideal: [TIPO DE EMPRESA, CIDADE OU REGIÃO, TAMANHO].</p>
 <p>3. Adicione um bloco If: se a resposta começar com [ATENDENTE], mande pro cliente uma mensagem fixa (&quot;Vou te passar pra alguém da equipe, já já te respondem&quot;) e avise o seu time por e-mail ou outro WhatsApp. Se não, siga pro passo 4.</p>
 <p>4. Termine com o bloco WhatsApp Business Cloud, que envia a resposta pro cliente.</p>
 <div class="lbl2">Instruções do agente (cole no AI Agent)</div>
-<div class="code">Você é o atendente de WhatsApp da [NOME DA EMPRESA].</div>
-<p>Responda em português, com mensagens curtas e simpáticas, usando só as informações abaixo. Nunca invente preço, prazo, desconto ou disponibilidade.</p>
-<p>Se a pergunta não estiver nas informações, se o cliente reclamar, pedir um orçamento personalizado ou quiser falar com uma pessoa, responda só: [ATENDENTE] seguido de um resumo de uma linha do que o cliente quer.</p>
-<p>INFORMAÇÕES DO NEGÓCIO
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é o atendente de WhatsApp da [NOME DA EMPRESA].
+
+Responda em português, com mensagens curtas e simpáticas, usando só as informações abaixo. Nunca invente preço, prazo, desconto ou disponibilidade.
+
+Se a pergunta não estiver nas informações, se o cliente reclamar, pedir um orçamento personalizado ou quiser falar com uma pessoa, responda só: [ATENDENTE] seguido de um resumo de uma linha do que o cliente quer.
+
+INFORMAÇÕES DO NEGÓCIO
 Serviços: [LISTE]
 Preços: [LISTE]
 Horário de atendimento: [HORÁRIO]
 Endereço: [ENDEREÇO]
 Formas de pagamento: [LISTE]
-Perguntas frequentes: [PERGUNTA E RESPOSTA, UMA POR LINHA]</p>
+Perguntas frequentes: [PERGUNTA E RESPOSTA, UMA POR LINHA]</div></div>
 <p>Avise logo na primeira mensagem que o cliente está falando com um assistente virtual, e atualize as informações sempre que um preço ou horário mudar.</p>
 <h2>04 · #4. Follow-up e nutrição</h2>
 <p>Acha quem parou de responder e prepara o próximo contato</p>
 <p>Onde roda: só no Claude. Ligue os conectores do Gmail e da Google Agenda em + &gt; Conectores e autorize a sua conta do Google.</p>
 <p>O Claude procura e lê os e-mails, escreve rascunhos e cria eventos na agenda. Por padrão, ele pede a sua aprovação antes de enviar, responder ou encaminhar qualquer e-mail.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Você é o meu assistente de follow-up.</div>
-<p>1. No meu Gmail, procure as conversas dos últimos [30] dias em que eu mandei proposta ou orçamento e a pessoa não respondeu há mais de [5] dias.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é o meu assistente de follow-up.
+
+1. No meu Gmail, procure as conversas dos últimos [30] dias em que eu mandei proposta ou orçamento e a pessoa não respondeu há mais de [5] dias.
 2. Me mostre uma lista com nome, assunto, data da última mensagem e o que ficou combinado.
 3. Para cada um, escreva um follow-up curto, educado e personalizado, que retome o que a pessoa precisava e proponha um próximo passo. Nada de texto genérico.
-4. Veja na minha Google Agenda os horários livres da próxima semana e ofereça 2 opções em cada e-mail.</p>
-<p>Não envie nada: me mostre os e-mails e espere eu aprovar um por um. Quando eu disser que alguém confirmou um horário, crie o evento na minha agenda e convide a pessoa.</p>
+4. Veja na minha Google Agenda os horários livres da próxima semana e ofereça 2 opções em cada e-mail.
+
+Não envie nada: me mostre os e-mails e espere eu aprovar um por um. Quando eu disser que alguém confirmou um horário, crie o evento na minha agenda e convide a pessoa.</div></div>
 <p>Rode toda segunda-feira. Nos planos pagos, dá pra deixar isso automático com as tarefas agendadas do Claude (Cowork ou a versão nova do Claude): você descreve a tarefa uma vez e escolhe o dia e a hora.</p>
 <h2>05 · #5. Clone de conteúdo</h2>
 <p>Prepara roteiro, post e legenda no seu tom</p>
@@ -77,15 +86,19 @@ Perguntas frequentes: [PERGUNTA E RESPOSTA, UMA POR LINHA]</p>
 <p>Nos arquivos do Projeto, suba de 5 a 10 textos seus: posts que foram bem, roteiros, transcrições de vídeos e o material de venda. É daí que o Claude aprende o seu jeito de falar.</p>
 <p>Nas instruções do Projeto, cole o bloco abaixo. Depois é só abrir um chat dentro do Projeto e mandar: tema: [ASSUNTO].</p>
 <div class="lbl2">Instruções do Projeto (cole uma vez)</div>
-<div class="code">Você é o meu clone de conteúdo.</div>
-<p>Escreva sempre no meu tom, usando os textos dos arquivos deste projeto como referência de jeito de falar, vocabulário e tamanho de frase.</p>
-<p>Sobre mim: [O QUE VOCÊ FAZ, PRA QUEM E O QUE VENDE].
-Meu público: [QUEM É E O QUE ELE QUER RESOLVER].</p>
-<p>Quando eu mandar um tema, entregue:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é o meu clone de conteúdo.
+
+Escreva sempre no meu tom, usando os textos dos arquivos deste projeto como referência de jeito de falar, vocabulário e tamanho de frase.
+
+Sobre mim: [O QUE VOCÊ FAZ, PRA QUEM E O QUE VENDE].
+Meu público: [QUEM É E O QUE ELE QUER RESOLVER].
+
+Quando eu mandar um tema, entregue:
 1. um roteiro de vídeo de até 60 segundos, com um gancho forte nos 3 primeiros segundos;
 2. um carrossel de até 8 slides, com uma ideia por slide;
-3. uma legenda com uma chamada pra ação no final.</p>
-<p>Use só fatos que estão nos arquivos ou que eu passar. Se faltar informação, me pergunte antes de escrever.</p>
+3. uma legenda com uma chamada pra ação no final.
+
+Use só fatos que estão nos arquivos ou que eu passar. Se faltar informação, me pergunte antes de escrever.</div></div>
 <p>Revise sempre antes de postar: o Claude acerta o tom, mas o que vai pro ar é responsabilidade sua.</p>
 <p>Bônus: pra funcionar de verdade
 Comece por um só</p>
@@ -98,28 +111,5 @@ Comece por um só</p>
 <p>Deixe a IA no repetitivo e mantenha alguém do time pra aprovar e-mails, revisar posts e assumir as conversas difíceis.</p>
 <p>Teste como cliente</p>
 <p>Antes de ligar pra valer, ligue, mande mensagem e peça coisas estranhas. Ajuste o prompt até ele não inventar nada.</p>
-<p>Links
-Pesquisa na web do Claude
-Central de ajuda do Claude
-Conectores do Gmail, Agenda e Drive
-Central de ajuda do Claude
-Projetos no Claude
-Central de ajuda do Claude
-Tarefas agendadas no Claude
-Central de ajuda do Claude
-Modelos do ElevenAgents (inclui o Claude)
-Documentação da ElevenLabs
-Número da Twilio no ElevenAgents
-Documentação da ElevenLabs
-AI Agent no n8n
-Documentação do n8n
-Anthropic Chat Model no n8n
-Documentação do n8n
-WhatsApp Business Cloud no n8n
-Documentação do n8n
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pelo #4, o follow-up. Ele roda só no Claude, é o mais rápido de montar e traz de volta pra conversa o cliente interessado que ia esfriar. Depois que ele virar rotina toda segunda, monte o próximo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d33/guia.pdf">https://guias.avoraai.io/d33/guia.pdf</a></td><td>Caminho padrão /d33/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d33</td><td><a href="https://guias.avoraai.io/d33/obrigado">https://guias.avoraai.io/d33/obrigado</a></td></tr><tr><td>Pesquisa na web do Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/10684626-enable-and-use-web-search">https://support.claude.com/en/articles/10684626-enable-and-use-web-search</a></td></tr><tr><td>Conectores do Gmail, Agenda e Drive Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">https://support.claude.com/en/articles/10166901-use-google-workspace-connectors</a></td></tr><tr><td>Projetos no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9517075-what-are-projects">https://support.claude.com/en/articles/9517075-what-are-projects</a></td></tr><tr><td>Tarefas agendadas no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork">https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork</a></td></tr><tr><td>Modelos do ElevenAgents (inclui o Claude) Documentação da ElevenLabs</td><td><a href="https://elevenlabs.io/docs/eleven-agents/customization/llm">https://elevenlabs.io/docs/eleven-agents/customization/llm</a></td></tr><tr><td>Número da Twilio no ElevenAgents Documentação da ElevenLabs</td><td><a href="https://elevenlabs.io/docs/eleven-agents/phone-numbers/twilio-integration/native-integration">https://elevenlabs.io/docs/eleven-agents/phone-numbers/twilio-integration/native-integration</a></td></tr><tr><td>AI Agent no n8n Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/</a></td></tr><tr><td>Anthropic Chat Model no n8n Documentação do n8n</td><td><a href="https://docs.n8n.i[TRUNCATED]">https://docs.n8n.i[TRUNCATED]</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De69gSiHHsU/">instagram.com/p/De69gSiHHsU</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: funcionarios-ia.</footer></div></body></html>
+<p>Comece pelo #4, o follow-up. Ele roda só no Claude, é o mais rápido de montar e traz de volta pra conversa o cliente interessado que ia esfriar. Depois que ele virar rotina toda segunda, monte o próximo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/10684626-enable-and-use-web-search">Pesquisa na web do Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">Conectores do Gmail, Agenda e Drive Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9517075-what-are-projects">Projetos no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork">Tarefas agendadas no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://elevenlabs.io/docs/eleven-agents/customization/llm">Modelos do ElevenAgents (inclui o Claude) Documentação da ElevenLabs</a><span>elevenlabs.io</span></li><li><a href="https://elevenlabs.io/docs/eleven-agents/phone-numbers/twilio-integration/native-integration">Número da Twilio no ElevenAgents Documentação da ElevenLabs</a><span>elevenlabs.io</span></li><li><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/">AI Agent no n8n Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://docs.n8n.i[TRUNCATED]">Anthropic Chat Model no n8n Documentação do n8n</a><span>docs.n8n.i[TRUNCATED]</span></li><li><a href="https://www.instagram.com/p/De69gSiHHsU">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

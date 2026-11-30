@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n11 · Monte seu Jarvis de voz com o Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Monte seu Jarvis de voz com o Claude Code</h1><p class="lead">Guia n11 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Monte seu Jarvis de voz com o Claude Code</p>
-<p>O Jarvis deste guia é um projeto aberto no GitHub (ethanplusai/jarvis) que coloca uma voz por cima do Claude Code. Você fala com ele, ele conversa com você sobre o que quer construir, uma pergunta por vez, anota o plano num arquivo e abre uma sessão de verdade do Claude Code pra fazer o trabalho. Quando alguma sessão precisa de você, ele avisa em voz alta.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n11 · Monte seu Jarvis de voz com o Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Monte seu Jarvis de voz com o Claude Code</h1><p class="meta-line"><span class="id">n11</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/n11/obrigado">ver original</a></p><div class="raw"><p>O Jarvis deste guia é um projeto aberto no GitHub (ethanplusai/jarvis) que coloca uma voz por cima do Claude Code. Você fala com ele, ele conversa com você sobre o que quer construir, uma pergunta por vez, anota o plano num arquivo e abre uma sessão de verdade do Claude Code pra fazer o trabalho. Quando alguma sessão precisa de você, ele avisa em voz alta.</p>
 <p>Quanto custa: o cérebro roda na sua assinatura do Claude, com o mesmo login do terminal, sem chave de API. O Claude Code começa no plano Pro (US$ 17 por mês no anual ou US$ 20 no mensal, em claude.com/pricing), e o uso entra no limite do seu plano. A voz vem da Fish Audio: conta nova não tem crédito de API, mas tem um modelo grátis pra testar (s2.1-pro-free, com limite de uso justo).</p>
 <p>O combinado honesto: o projeto só roda no Mac, com o Chrome (é ele que escuta o microfone). A licença libera o uso pessoal e não comercial; pra usar no seu negócio, o autor pede uma licença comercial. E ele vem em inglês, com uma voz que imita o personagem do filme. O prompt inicial abaixo troca tudo pra português e pede uma voz sua.</p>
 <p>Tudo foi conferido em 26/11/2026 no README do projeto e na documentação oficial do Claude Code, da Fish Audio e do servidor do Google.</p>
@@ -9,9 +7,8 @@
 <p>O cérebro do Jarvis</p>
 <p>Abra o Terminal do Mac e rode o instalador oficial. Depois, digite claude e faça login com a sua conta do Claude (Pro ou acima). O Jarvis pede a versão 2.1.224 ou mais nova: claude --version mostra a sua.</p>
 <div class="lbl2">No Terminal</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash
-02
-Pega a chave da Fish Audio</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · Pega a chave da Fish Audio</h2>
 <p>A voz do Jarvis</p>
 <p>Crie a conta grátis em fish.audio e abra a página de desenvolvedor (fish.audio/app/developers/get-started). Clique em Get your API key: a chave aparece uma vez só, então copie e guarde. Ela é como uma senha: não mande pra ninguém.</p>
 <p>Escolha a voz. Na biblioteca de vozes da Fish Audio, filtre por português, abra a voz que gostar e copie o ID dela. Você vai colar esse ID no prompt inicial.</p>
@@ -19,27 +16,29 @@ Pega a chave da Fish Audio</div>
 <p>Um prompt faz o trabalho pesado</p>
 <p>No Terminal, crie uma pasta e abra o Claude Code dentro dela:</p>
 <div class="lbl2">No Terminal</div>
-<div class="code">mkdir ~/jarvis &amp;&amp; cd ~/jarvis &amp;&amp; claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">mkdir ~/jarvis &amp;&amp; cd ~/jarvis &amp;&amp; claude</div></div>
 <p>Agora cole o prompt abaixo. Troque o que está entre colchetes. O Claude Code vai pedir permissão antes de rodar cada comando: leia e aprove.</p>
 <h2>04 · O prompt inicial</h2>
 <p>Copie inteiro e cole no Claude Code</p>
 <p>Ele baixa o projeto, instala tudo, troca pra português, liga a voz grátis da Fish Audio e no fim te diz como ligar.</p>
 <div class="lbl2">Prompt</div>
-<div class="code">Quero montar o JARVIS (github.com/ethanplusai/jarvis) nesta pasta, falando português do Brasil. Faça nesta ordem e me explique cada passo em linguagem simples:</div>
-<p>1. Clone o repositório aqui e leia o README e o skills/jarvis-setup/SKILL.md antes de mexer em qualquer coisa.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero montar o JARVIS (github.com/ethanplusai/jarvis) nesta pasta, falando português do Brasil. Faça nesta ordem e me explique cada passo em linguagem simples:
+
+1. Clone o repositório aqui e leia o README e o skills/jarvis-setup/SKILL.md antes de mexer em qualquer coisa.
 2. Confira se tenho Python 3.11+, Node.js 18+ e o Claude Code 2.1.224+. Se faltar algo, me diga como instalar.
 3. Instale as dependências como o README manda (pip install -r requirements.txt num ambiente virtual, python -m playwright install chromium e npm install dentro de frontend/).
 4. Crie o .env a partir do .env.example. Me peça a minha chave da Fish Audio e o ID da voz e coloque em FISH_API_KEY e FISH_VOICE_ID, sem mostrar a chave na tela. USER_NAME=[seu nome]. Não coloque nenhuma chave da Anthropic.
 5. Gere o cert.pem e o key.pem com o comando openssl do README.
 6. Português: em frontend/src/voice.ts troque sr.lang de &quot;en-US&quot; para &quot;pt-BR&quot;. Em jarvis_home/CLAUDE.md, reescreva a persona para falar sempre em português do Brasil, com frases curtas, me chamando pelo nome, sem perder as regras de segurança que já estão lá.
 7. Voz grátis: em tts.py, adicione o cabeçalho &quot;model: s2.1-pro-free&quot; na chamada da Fish Audio (é o modelo grátis da documentação dela). Confira em docs.fish.audio antes.
-8. No fim, me diga os dois comandos para ligar (servidor e frontend) e o endereço para abrir no Chrome.</p>
+8. No fim, me diga os dois comandos para ligar (servidor e frontend) e o endereço para abrir no Chrome.</div></div>
 <h2>05 · Liga o Jarvis</h2>
 <p>Dois terminais e o Chrome</p>
 <p>O Claude Code te passa os comandos certos pro seu computador. No README, são estes dois, cada um num terminal (se ele criou um ambiente virtual, ative antes do primeiro):</p>
 <div class="lbl2">Terminal 1 e terminal 2</div>
-<div class="code">python server.py --host 127.0.0.1</div>
-<p>cd frontend &amp;&amp; npm run dev</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">python server.py --host 127.0.0.1
+
+cd frontend &amp;&amp; npm run dev</div></div>
 <p>Abra o Chrome em http://localhost:5173, clique uma vez na página pra liberar o som e permita o microfone. Pronto: é só falar. O painel com tudo o que ele está fazendo fica em http://localhost:5173/dashboard.html.</p>
 <p>O microfone parou? A permissão do Chrome vale pra porta. Se o endereço mudar pra 5174, ela não acompanha: volte pra 5173 ou libere de novo.</p>
 <h2>06 · Seu primeiro projeto por voz</h2>
@@ -51,7 +50,7 @@ Pega a chave da Fish Audio</div>
 <p>O Jarvis não vem ligado a nada: você conecta o que usa por servidores MCP, que são conectores entre a IA e os seus apps. Pro Gmail e a Agenda do Google, use o Google Workspace MCP (código aberto, licença MIT). Ele pede um cliente OAuth do Google Cloud, a &quot;chave&quot; que deixa o app entrar na sua conta: o passo a passo com imagens está em workspacemcp.com/quick-start. Também precisa do uv instalado.</p>
 <p>Com o ID e o segredo do cliente em mãos, coloque este bloco no arquivo data/jarvis/connections.json do Jarvis. O --read-only deixa ele só ler, sem apagar nem enviar nada:</p>
 <div class="lbl2">data/jarvis/connections.json</div>
-<div class="code">{
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
   &quot;mcpServers&quot;: {
     &quot;google&quot;: {
       &quot;command&quot;: &quot;uvx&quot;,
@@ -62,7 +61,7 @@ Pega a chave da Fish Audio</div>
       }
     }
   }
-}</div>
+}</div></div>
 <p>Reinicie o Jarvis e pergunte &quot;com o que você está conectado?&quot;. Depois é só falar: &quot;quais e-mails novos eu tenho?&quot; ou &quot;o que tenho na agenda amanhã?&quot;. Na primeira vez, o Google pede pra você autorizar o acesso.</p>
 <p>Bônus: o que vale saber
 Quanto do seu plano ele gasta</p>
@@ -73,24 +72,5 @@ Quanto do seu plano ele gasta</p>
 <p>Cada construção roda com permissão total no seu Mac, sem pedir confirmação. Aponte pra uma pasta de projeto separada e deixe o servidor só no seu computador (--host 127.0.0.1).</p>
 <p>Não tem Mac?</p>
 <p>O Claude Code tem ditado por voz no Windows e no Linux também: digite /voice e segure a barra de espaço pra falar. A transcrição não gasta o limite do plano. Ele não responde em voz alta, mas você comanda tudo falando.</p>
-<p>Links
-JARVIS (ethanplusai/jarvis)
-GitHub · uso pessoal
-Instalar o Claude Code
-Documentação do Claude Code
-Ditado por voz (/voice)
-Documentação do Claude Code
-Planos do Claude
-Site oficial
-Fish Audio: primeiros passos
-Documentação da Fish Audio
-Fish Audio: modelos
-Documentação da Fish Audio
-Google Workspace MCP
-GitHub (MIT)
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Monte por partes: primeiro ligue o Jarvis só com a voz e peça um projeto pequeno, tipo uma página de teste. Quando estiver tudo redondo, aí sim conecte o Gmail e a Agenda. E escreva no CLAUDE.md da persona como você gosta de trabalhar: é esse arquivo que deixa ele com a sua cara.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n11/guia.pdf">https://guias.avoraai.io/n11/guia.pdf</a></td><td>Caminho padrão /n11/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n11</td><td><a href="https://guias.avoraai.io/n11/obrigado">https://guias.avoraai.io/n11/obrigado</a></td></tr><tr><td>JARVIS (ethanplusai/jarvis) GitHub · uso pessoal</td><td><a href="https://github.com/ethanplusai/jarvis">https://github.com/ethanplusai/jarvis</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Ditado por voz (/voice) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/voice-dictation">https://code.claude.com/docs/en/voice-dictation</a></td></tr><tr><td>Planos do Claude Site oficial</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Fish Audio: primeiros passos Documentação da Fish Audio</td><td><a href="https://docs.fish.audio/developer-guide/getting-started/quickstart">https://docs.fish.audio/developer-guide/getting-started/quickstart</a></td></tr><tr><td>Fish Audio: modelos Documentação da Fish Audio</td><td><a href="https://docs.fish.audio/developer-guide/models-pricing/models-overview">https://docs.fish.audio/developer-guide/models-pricing/models-overview</a></td></tr><tr><td>Google Workspace MCP GitHub (MIT)</td><td><a href="https://github.com/taylorwilsdon/google_workspace_mcp">https://github.com/taylorwilsdon/google_workspace_mcp</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgOa88joRb9/">https://www.instagram.com/p/DgOa88joRb9/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgOa88joRb9//">instagram.com/p/DgOa88joRb9/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: jarvis-com-claude.</footer></div></body></html>
+<p>Monte por partes: primeiro ligue o Jarvis só com a voz e peça um projeto pequeno, tipo uma página de teste. Quando estiver tudo redondo, aí sim conecte o Gmail e a Agenda. E escreva no CLAUDE.md da persona como você gosta de trabalhar: é esse arquivo que deixa ele com a sua cara.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/ethanplusai/jarvis">JARVIS (ethanplusai/jarvis) GitHub · uso pessoal</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/voice-dictation">Ditado por voz (/voice) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Site oficial</a><span>claude.com</span></li><li><a href="https://docs.fish.audio/developer-guide/getting-started/quickstart">Fish Audio: primeiros passos Documentação da Fish Audio</a><span>docs.fish.audio</span></li><li><a href="https://docs.fish.audio/developer-guide/models-pricing/models-overview">Fish Audio: modelos Documentação da Fish Audio</a><span>docs.fish.audio</span></li><li><a href="https://github.com/taylorwilsdon/google_workspace_mcp">Google Workspace MCP GitHub (MIT)</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DgOa88joRb9/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

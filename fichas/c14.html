@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c14 · Claude + Remotion: vídeo sem cara de IA — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Claude + Remotion: vídeo sem cara de IA</h1><p class="lead">Guia c14 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Claude + Remotion: vídeo sem cara de IA</p>
-<p>O Remotion é uma ferramenta que faz vídeo a partir de código. Em vez de arrastar coisas numa linha do tempo, o vídeo é escrito como uma página de site, e o Remotion transforma isso num arquivo MP4. Quem escreve esse código é o Claude: você descreve o vídeo em português e ele monta.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c14 · Claude + Remotion: vídeo sem cara de IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Claude + Remotion: vídeo sem cara de IA</h1><p class="meta-line"><span class="id">c14</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/c14/obrigado">ver original</a></p><div class="raw"><p>O Remotion é uma ferramenta que faz vídeo a partir de código. Em vez de arrastar coisas numa linha do tempo, o vídeo é escrito como uma página de site, e o Remotion transforma isso num arquivo MP4. Quem escreve esse código é o Claude: você descreve o vídeo em português e ele monta.</p>
 <p>O que deixa o resultado bom são as skills: pacotes de instruções que ensinam o Claude a fazer uma tarefa do jeito certo. A própria equipe do Remotion mantém um kit com 12 skills pro Claude, com as regras de animação, texto, legenda, mapa e exportação. Sem elas, o Claude até faz o vídeo, mas erra mais.</p>
 <p>Do que você precisa: um computador (Mac, Windows ou Linux), o Node.js (programa grátis que roda as ferramentas do Remotion) e o Claude Code, a versão do Claude que trabalha no seu computador. O Claude Code vem nos planos pagos do Claude (Pro, Max, Team ou Enterprise).</p>
 <p>É grátis? As skills são grátis no GitHub. O Remotion é grátis pra pessoa física e pra empresa de até 3 pessoas, mesmo pra uso comercial. Empresa maior precisa da licença paga do Remotion (veja o link no fim do guia).</p>
@@ -13,77 +11,68 @@
 <p>Uma vez só</p>
 <p>Abra o Terminal (no Mac, aperte Cmd + Espaço e digite Terminal; no Windows, abra o PowerShell) e cole o comando do seu sistema. Ele não mostra progresso enquanto baixa: espere terminar e abra uma janela nova do terminal.</p>
 <div class="lbl2">Mac e Linux</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
 <p>No Windows (PowerShell), o comando é irm https://claude.ai/install.ps1 | iex. Na primeira vez que você rodar claude, ele pede pra entrar na sua conta do Claude.</p>
 <h2>03 · Crie o projeto de vídeo</h2>
 <p>Uma pasta pra cada projeto</p>
 <p>Este comando cria uma pasta chamada meu-video com um projeto do Remotion em branco, pronto pra receber o vídeo. Depois, o segundo comando entra na pasta.</p>
 <div class="lbl2">No terminal, um comando por vez</div>
-<div class="code">npx create-video --yes --blank meu-video
-cd meu-video
-04
-Instale as skills oficiais</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx create-video --yes --blank meu-video
+cd meu-video</div></div>
+<h2>04 · Instale as skills oficiais</h2>
 <p>remotion-dev/skills</p>
 <p>Ainda dentro da pasta do projeto, rode o comando abaixo. Ele baixa as 12 skills e coloca no lugar certo. Se ele perguntar pra qual programa instalar, escolha o Claude Code.</p>
 <div class="lbl2">No terminal, dentro da pasta meu-video</div>
-<div class="code">npx skills add remotion-dev/skills</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add remotion-dev/skills</div></div>
 <p>A documentação do Remotion também mostra um atalho que faz o mesmo: npx remotion skills add.</p>
 <h2>05 · Abra a prévia</h2>
 <p>O Remotion Studio</p>
 <p>Este comando abre o Remotion Studio no navegador: é a tela onde você assiste ao vídeo enquanto ele é feito. Deixe essa janela do terminal aberta.</p>
 <div class="lbl2">No terminal, dentro da pasta meu-video</div>
-<div class="code">npm run dev
-06
-Chame o Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npm run dev</div></div>
+<h2>06 · Chame o Claude</h2>
 <p>Numa segunda janela do terminal</p>
 <p>Abra outra janela do terminal, entre na mesma pasta e inicie o Claude Code. Agora é só pedir o vídeo em português: os 6 prompts prontos estão logo depois do passo 7. Começar o pedido com o nome da skill (como /remotion-create) garante que o Claude use ela. Cada vez que o Claude mudar alguma coisa, a prévia no navegador atualiza.</p>
 <div class="lbl2">Na segunda janela do terminal</div>
-<div class="code">cd meu-video
-claude
-07
-Exporte o MP4</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cd meu-video
+claude</div></div>
+<h2>07 · Exporte o MP4</h2>
 <p>Quando gostar do resultado</p>
 <p>Peça pro Claude exportar. A skill de exportação gera o vídeo (ou uma imagem parada, se você pedir).</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">/remotion-render Exporta o vídeo em MP4, na vertical 1080x1920, pra eu postar no Reels.
-08
-Prompt 1: Abertura</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/remotion-render Exporta o vídeo em MP4, na vertical 1080x1920, pra eu postar no Reels.</div></div>
+<h2>08 · Prompt 1: Abertura</h2>
 <p>Pra começar o vídeo</p>
 <p>Um título de abertura pros seus Reels. Troque o nome e as cores pelos da sua marca.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">/remotion-create Faz uma abertura de 5 segundos, na vertical 1080x1920, com o nome [NOME DA SUA MARCA] entrando letra por letra, fundo azul-escuro e uma linha laranja que cresce embaixo do nome. Movimento suave, nada exagerado.
-09
-Prompt 2: Gráfico animado</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/remotion-create Faz uma abertura de 5 segundos, na vertical 1080x1920, com o nome [NOME DA SUA MARCA] entrando letra por letra, fundo azul-escuro e uma linha laranja que cresce embaixo do nome. Movimento suave, nada exagerado.</div></div>
+<h2>09 · Prompt 2: Gráfico animado</h2>
 <p>Números que sobem na tela</p>
 <p>Bom pra mostrar resultado, pesquisa ou comparação. Troque os números e o título pelos seus, sem inventar dado.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">/remotion-markup Cria um vídeo de 8 segundos com um gráfico de barras que sobe uma barra por vez, com estes números: [JAN 120, FEV 150, MAR 140, ABR 210]. A última barra fica em destaque laranja e o título é [VENDAS DO TRIMESTRE].
-10
-Prompt 3: Legenda que acompanha a fala</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/remotion-markup Cria um vídeo de 8 segundos com um gráfico de barras que sobe uma barra por vez, com estes números: [JAN 120, FEV 150, MAR 140, ABR 210]. A última barra fica em destaque laranja e o título é [VENDAS DO TRIMESTRE].</div></div>
+<h2>10 · Prompt 3: Legenda que acompanha a fala</h2>
 <p>Vídeo com fala</p>
 <p>Antes, coloque o seu vídeo na pasta public do projeto. Se o Claude precisar instalar uma ferramenta pra ouvir o áudio e marcar o tempo de cada palavra, ele avisa e pede pra continuar.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">/remotion-captions Coloca legenda no meu vídeo [video.mp4], que está na pasta public. Duas ou três palavras por vez, letra grande e branca, com a palavra que está sendo falada destacada em laranja.
-11
-Prompt 4: Mapa com rota</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/remotion-captions Coloca legenda no meu vídeo [video.mp4], que está na pasta public. Duas ou três palavras por vez, letra grande e branca, com a palavra que está sendo falada destacada em laranja.</div></div>
+<h2>11 · Prompt 4: Mapa com rota</h2>
 <p>De um ponto a outro</p>
 <p>Pra mostrar uma viagem, uma entrega ou onde fica o seu negócio. Alguns estilos de mapa pedem uma chave grátis do serviço de mapas: se for o caso, o Claude te diz onde pegar.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">/remotion-maps Anima uma rota de [SÃO PAULO] até [RIO DE JANEIRO], com um marcador na partida e outro na chegada, e a câmera seguindo o caminho. 10 segundos, na horizontal.
-12
-Prompt 5: Logo animado</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/remotion-maps Anima uma rota de [SÃO PAULO] até [RIO DE JANEIRO], com um marcador na partida e outro na chegada, e a câmera seguindo o caminho. 10 segundos, na horizontal.</div></div>
+<h2>12 · Prompt 5: Logo animado</h2>
 <p>Abertura de logo</p>
 <p>Antes, coloque o arquivo do logo na pasta public do projeto. Logo em PNG com fundo transparente fica melhor.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">/remotion-markup Anima o meu logo [logo.png], que está na pasta public: ele aparece crescendo devagar, dá um brilho e fica parado no centro por 1 segundo. Fundo preto, 4 segundos no total.
-13
-Prompt 6: Transição entre cenas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/remotion-markup Anima o meu logo [logo.png], que está na pasta public: ele aparece crescendo devagar, dá um brilho e fica parado no centro por 1 segundo. Fundo preto, 4 segundos no total.</div></div>
+<h2>13 · Prompt 6: Transição entre cenas</h2>
 <p>Várias fotos num vídeo só</p>
 <p>Antes, coloque as fotos na pasta public do projeto. Troque os nomes dos arquivos pelos das suas fotos.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">/remotion-markup Junta estas três imagens da pasta public [foto1.jpg, foto2.jpg, foto3.jpg] num vídeo de 9 segundos, 3 segundos cada, com uma transição de cortina diagonal entre elas.
-Bônus: as 12 skills, uma linha cada
-/remotion-best-practices</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/remotion-markup Junta estas três imagens da pasta public [foto1.jpg, foto2.jpg, foto3.jpg] num vídeo de 9 segundos, 3 segundos cada, com uma transição de cortina diagonal entre elas.</div></div>
+<p>Bônus: as 12 skills, uma linha cada
+/remotion-best-practices</p>
 <p>Junta todas as outras. Use quando não souber qual escolher.</p>
 <p>/remotion-create</p>
 <p>Cria um projeto ou um vídeo novo.</p>
@@ -125,4 +114,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Peça um vídeo curto primeiro, de 5 segundos, e vá ajustando de pouco em pouco: deixa a letra maior, muda o fundo pra preto, faz o nome entrar mais devagar. Quando gostar, salve aquele estilo pedindo pro Claude anotar as cores, a fonte e o ritmo deste vídeo num arquivo de estilo. Nos próximos, é só pedir pra seguir esse arquivo, e todos os seus vídeos ficam com a mesma cara.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c14/guia.pdf">https://guias.avoraai.io/c14/guia.pdf</a></td><td>Caminho padrão /c14/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c14</td><td><a href="https://guias.avoraai.io/c14/obrigado">https://guias.avoraai.io/c14/obrigado</a></td></tr><tr><td>Skills oficiais do Remotion GitHub · remotion-dev/skills</td><td><a href="https://github.com/remotion-dev/skills">https://github.com/remotion-dev/skills</a></td></tr><tr><td>As 12 skills explicadas Documentação do Remotion</td><td><a href="https://www.remotion.dev/docs/ai/skills">https://www.remotion.dev/docs/ai/skills</a></td></tr><tr><td>Fazer vídeo com o Claude Code Documentação do Remotion</td><td><a href="https://www.remotion.dev/docs/ai/coding-agents">https://www.remotion.dev/docs/ai/coding-agents</a></td></tr><tr><td>Licença e preço do Remotion Grátis até 3 pessoas</td><td><a href="https://www.remotion.dev/docs/license/pricing">https://www.remotion.dev/docs/license/pricing</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Node.js Download (versão LTS)</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DezQgSTFYBc/">instagram.com/p/DezQgSTFYBc</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-remotion-videos.</footer></div></body></html>
+<p>Peça um vídeo curto primeiro, de 5 segundos, e vá ajustando de pouco em pouco: deixa a letra maior, muda o fundo pra preto, faz o nome entrar mais devagar. Quando gostar, salve aquele estilo pedindo pro Claude anotar as cores, a fonte e o ritmo deste vídeo num arquivo de estilo. Nos próximos, é só pedir pra seguir esse arquivo, e todos os seus vídeos ficam com a mesma cara.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/remotion-dev/skills">Skills oficiais do Remotion GitHub · remotion-dev/skills</a><span>github.com</span></li><li><a href="https://www.remotion.dev/docs/ai/skills">As 12 skills explicadas Documentação do Remotion</a><span>remotion.dev</span></li><li><a href="https://www.remotion.dev/docs/ai/coding-agents">Fazer vídeo com o Claude Code Documentação do Remotion</a><span>remotion.dev</span></li><li><a href="https://www.remotion.dev/docs/license/pricing">Licença e preço do Remotion Grátis até 3 pessoas</a><span>remotion.dev</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://nodejs.org">Node.js Download (versão LTS)</a><span>nodejs.org</span></li><li><a href="https://www.instagram.com/p/DezQgSTFYBc">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

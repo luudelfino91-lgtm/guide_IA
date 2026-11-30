@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d65 · O MCP da Cloudflare no seu Claude, passo a passo — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O MCP da Cloudflare no seu Claude, passo a passo</h1><p class="lead">Guia d65 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O MCP da Cloudflare no seu Claude, passo a passo</p>
-<p>MCP é o jeito de ligar o Claude a outros serviços: com ele, o Claude consegue ler e mexer na sua conta de um site ou de um app, a partir da conversa. Cada coisa que ele sabe fazer lá dentro é uma ferramenta.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>d65 · O MCP da Cloudflare no seu Claude, passo a passo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O MCP da Cloudflare no seu Claude, passo a passo</h1><p class="meta-line"><span class="id">d65</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/d65/obrigado">ver original</a></p><div class="raw"><p>MCP é o jeito de ligar o Claude a outros serviços: com ele, o Claude consegue ler e mexer na sua conta de um site ou de um app, a partir da conversa. Cada coisa que ele sabe fazer lá dentro é uma ferramenta.</p>
 <p>O problema: cada ferramenta ocupa um pedaço da memória do Claude (os tokens). A API da Cloudflare tem mais de 2.500 funções. Ligadas do jeito comum, elas gastariam 1.170.523 tokens, quase 6 vezes uma memória de 200 mil, antes de você pedir qualquer coisa.</p>
 <p>Com o Code Mode, a Cloudflare resolveu isso no próprio servidor: em vez de 2.500 ferramentas, o Claude recebe poucas. Ele procura a função que precisa, escreve um programinha pra usar ela, o programa roda num ambiente isolado da Cloudflare e só a resposta volta. Tudo isso em cerca de 1.100 tokens. Os números são da própria Cloudflare, no repositório oficial cloudflare/mcp.</p>
 <p>O passo a passo</p>
@@ -12,40 +10,42 @@
 <p>Cole no terminal</p>
 <p>Abra o terminal e cole o comando abaixo. Ele cadastra o servidor da Cloudflare com o nome cloudflare.</p>
 <div class="lbl2">Comando pra copiar</div>
-<div class="code">claude mcp add --transport http cloudflare https://mcp.cloudflare.com/mcp</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http cloudflare https://mcp.cloudflare.com/mcp</div></div>
 <p>Depois, abra o Claude Code, digite /mcp, escolha cloudflare e faça o login. O navegador abre a página da Cloudflare: entre na sua conta, escolha as permissões e confirme. Pronto, o Claude já enxerga a sua conta.</p>
 <h2>03 · No app do Claude: um conector</h2>
 <p>No site, no app de computador e no Cowork</p>
 <p>Vá em Personalizar &gt; Conectores, clique em + Adicionar e depois em Adicionar conector personalizado. Dê o nome Cloudflare, cole o endereço abaixo e clique em Continuar. Na próxima tela, faça o login na Cloudflare e escolha as permissões.</p>
 <p>Pra usar numa conversa, clique no + embaixo, à esquerda, entre em Conectores e ligue o da Cloudflare. No plano grátis do Claude dá pra ter 1 conector personalizado; nos pagos, mais.</p>
 <div class="lbl2">Endereço do conector</div>
-<div class="code">https://mcp.cloudflare.com/mcp
-04
-Peça em português</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://mcp.cloudflare.com/mcp</div></div>
+<h2>04 · Peça em português</h2>
 <p>Os primeiros pedidos pra testar</p>
 <p>Agora é só conversar. O Claude acha a função certa e faz a chamada sozinho. Comece com pedidos que só leem, pra ver como ele trabalha, e depois passe pros que mudam alguma coisa.</p>
 <div class="lbl2">Pedidos pra copiar</div>
-<div class="code">Liste todos os meus domínios na Cloudflare e diga pra onde cada um aponta.</div>
-<p>Liste os meus Workers e diga quando cada um foi atualizado pela última vez.</p>
-<p>Quanto espaço eu estou usando no R2? Separe por pasta (bucket).</p>
-<p>Crie um registro A pra api.meusite.com.br apontando pro IP 192.0.2.1. Antes de criar, me mostre o que vai fazer e espere eu confirmar.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Liste todos os meus domínios na Cloudflare e diga pra onde cada um aponta.
+
+Liste os meus Workers e diga quando cada um foi atualizado pela última vez.
+
+Quanto espaço eu estou usando no R2? Separe por pasta (bucket).
+
+Crie um registro A pra api.meusite.com.br apontando pro IP 192.0.2.1. Antes de criar, me mostre o que vai fazer e espere eu confirmar.</div></div>
 <p>Troque meusite.com.br e o IP pelos seus. Em pedido que muda alguma coisa, mantenha o me mostre antes e espere eu confirmar.</p>
 <h2>05 · Opcional: com um token, pra automação</h2>
 <p>Pra quem não quer o login pelo navegador</p>
 <p>Se for usar em automação, crie um token de API na Cloudflare (em My Profile &gt; API Tokens) só com as permissões necessárias e passe ele no cabeçalho. Token de conta precisa da permissão Account Resources: Read, e token com filtro de IP ainda não funciona.</p>
 <div class="lbl2">Comando com token</div>
-<div class="code">claude mcp add --transport http cloudflare https://mcp.cloudflare.com/mcp --header &quot;Authorization: Bearer SEU_TOKEN&quot;</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http cloudflare https://mcp.cloudflare.com/mcp --header &quot;Authorization: Bearer SEU_TOKEN&quot;</div></div>
 <p>Troque SEU_TOKEN pelo seu token. Ele é uma senha: não mande em conversa, print nem repositório.</p>
 <h2>06 · Mais 5 servidores MCP que valem instalar</h2>
 <p>Notion, Slack, HubSpot, Stripe e Canva</p>
 <p>Notion: lê e escreve nas suas páginas e bases. Slack: busca mensagens, resume canais e manda recados. HubSpot: consulta contatos, empresas e negócios do CRM. Stripe: mostra pagamentos, clientes e assinaturas. Canva: procura e cria designs na sua conta.</p>
 <p>No Claude Code, cole a linha do serviço que você usa. Depois, faça o login dele pelo /mcp, como na Cloudflare.</p>
 <div class="lbl2">Comandos pra copiar (um por linha)</div>
-<div class="code">claude mcp add --transport http notion https://mcp.notion.com/mcp
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http notion https://mcp.notion.com/mcp
 claude mcp add --transport http slack https://mcp.slack.com/mcp
 claude mcp add --transport http hubspot https://mcp.hubspot.com/anthropic
 claude mcp add --transport http stripe https://mcp.stripe.com
-claude mcp add --transport http canva https://mcp.canva.com/mcp</div>
+claude mcp add --transport http canva https://mcp.canva.com/mcp</div></div>
 <p>No app do Claude, os cinco aparecem na lista de Conectores: procure pelo nome antes de adicionar pelo link.</p>
 <p>Bônus: como deixar o seu Claude leve
 Deixe o Code Mode ligado</p>
@@ -58,18 +58,5 @@ Deixe o Code Mode ligado</p>
 <p>No Claude Code, o /context mostra quanto da memória cada parte está usando, inclusive os servidores MCP.</p>
 <p>No app, um conector por vez</p>
 <p>No + da conversa, em Conectores, ligue só os que aquela conversa precisa.</p>
-<p>Links
-Code Mode: a API inteira em 1.000 tokens
-Blog oficial da Cloudflare
-Repositório cloudflare/mcp
-GitHub da Cloudflare
-MCP no Claude Code
-Documentação do Claude Code
-Conectores personalizados
-Central de ajuda do Claude
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece com as permissões de leitura e peça pro Claude me mostrar antes e esperar eu confirmar em tudo que muda alguma coisa. Quando ele acertar o caminho, você libera mais. MCP bom é o que faz o trabalho chato sem você abrir o painel da Cloudflare.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/d65/guia.pdf">https://guias.avoraai.io/d65/guia.pdf</a></td><td>Caminho padrão /d65/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia d65</td><td><a href="https://guias.avoraai.io/d65/obrigado">https://guias.avoraai.io/d65/obrigado</a></td></tr><tr><td>Code Mode: a API inteira em 1.000 tokens Blog oficial da Cloudflare</td><td><a href="https://blog.cloudflare.com/code-mode-mcp/">https://blog.cloudflare.com/code-mode-mcp/</a></td></tr><tr><td>Repositório cloudflare/mcp GitHub da Cloudflare</td><td><a href="https://github.com/cloudflare/mcp">https://github.com/cloudflare/mcp</a></td></tr><tr><td>MCP no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr><tr><td>Conectores personalizados Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De91MgMFdwg/">instagram.com/p/De91MgMFdwg</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: cloudflare-mcp-2500-ferramentas.</footer></div></body></html>
+<p>Comece com as permissões de leitura e peça pro Claude me mostrar antes e esperar eu confirmar em tudo que muda alguma coisa. Quando ele acertar o caminho, você libera mais. MCP bom é o que faz o trabalho chato sem você abrir o painel da Cloudflare.</p></div><h2>Links</h2><ul class="links"><li><a href="https://blog.cloudflare.com/code-mode-mcp/">Code Mode: a API inteira em 1.000 tokens Blog oficial da Cloudflare</a><span>blog.cloudflare.com</span></li><li><a href="https://github.com/cloudflare/mcp">Repositório cloudflare/mcp GitHub da Cloudflare</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">MCP no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Conectores personalizados Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.instagram.com/p/De91MgMFdwg">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i77 · Documentário de 1 hora com o Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Documentário de 1 hora com o Claude Code</h1><p class="lead">Guia i77 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Documentário de 1 hora com o Claude Code</p>
-<p>A ideia do carrossel: você dá um tema (&quot;como o Império Otomano ficou tão grande?&quot;) e o Claude Code faz o trabalho pesado: pesquisa, escreve o roteiro cena por cena e monta cada cena em código, com mapa, fronteiras que crescem, exércitos andando e o ano correndo no canto.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i77 · Documentário de 1 hora com o Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Documentário de 1 hora com o Claude Code</h1><p class="meta-line"><span class="id">i77</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/i77/obrigado">ver original</a></p><div class="raw"><p>A ideia do carrossel: você dá um tema (&quot;como o Império Otomano ficou tão grande?&quot;) e o Claude Code faz o trabalho pesado: pesquisa, escreve o roteiro cena por cena e monta cada cena em código, com mapa, fronteiras que crescem, exércitos andando e o ano correndo no canto.</p>
 <p>Quem transforma esse código em vídeo é o Remotion, uma ferramenta grátis pra criar vídeo programando (ela tem um modo próprio pra trabalhar com o Claude Code). Não tem programa de edição nem marca d&#x27;água: no fim sai um arquivo MP4 que você sobe no YouTube.</p>
 <p>Sendo honesto: não é um botão mágico. Um documentário de 1 hora pede várias sessões com o Claude, a sua revisão dos fatos e um tempo de computador pra gerar o vídeo. O Claude não gera voz nem imagem: a narração é a sua voz ou uma voz de IA de outro serviço. Mas o caminho de tema → vídeo pronto fica todo no seu computador, sem editar nada na mão.</p>
 <p>Do tema ao MP4</p>
@@ -11,89 +9,100 @@
 <p>Criar o projeto do vídeo: os outros comandos do bloco vêm da página oficial do Remotion pra Claude Code. O primeiro cria a pasta do projeto, o segundo instala o &quot;manual&quot; do Remotion pro Claude (as skills), o terceiro abre a prévia do vídeo no navegador.</p>
 <p>Abrir o Claude: num segundo terminal, entre na pasta (cd meu-documentario) e digite claude. Pronto: tudo o que você pedir a partir daqui vira código dentro do projeto, e a prévia no navegador atualiza sozinha.</p>
 <div class="lbl2">Comandos (um por vez, no Terminal)</div>
-<div class="code"># Instalar o Claude Code (Mac e Linux)
-curl -fsSL https://claude.ai/install.sh | bash</div>
-<p># Instalar o Claude Code (Windows, no PowerShell)
-irm https://claude.ai/install.ps1 | iex</p>
-<p># Criar o projeto do vídeo
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Instalar o Claude Code (Mac e Linux)
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Instalar o Claude Code (Windows, no PowerShell)
+irm https://claude.ai/install.ps1 | iex
+
+# Criar o projeto do vídeo
 npx create-video --yes --blank meu-documentario
 cd meu-documentario
 npx remotion skills add
-npm run dev</p>
+npm run dev</div></div>
 <h2>02 · 1. Dê um tema</h2>
 <p>Uma linha. O resto o Claude organiza</p>
 <p>Comece pedindo o plano, não o vídeo. Assim você aprova a estrutura antes do Claude escrever código. Troque o tema e o tamanho pelo que você quiser.</p>
 <p>Dica: temas com começo, meio e fim e muito movimento no mapa rendem mais (impérios, guerras, rotas de comércio, explorações).</p>
 <div class="lbl2">Prompt 1 (o tema e o plano)</div>
-<div class="code">Quero fazer um documentário de história com mapa animado, em código, usando o Remotion deste projeto.</div>
-<p>Tema: [EX.: Como o Império Otomano ficou tão grande?]
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero fazer um documentário de história com mapa animado, em código, usando o Remotion deste projeto.
+
+Tema: [EX.: Como o Império Otomano ficou tão grande?]
 Duração total: [EX.: 60 minutos]
-Idioma da narração: português do Brasil</p>
-<p>Antes de escrever qualquer código, me entregue o PLANO:
+Idioma da narração: português do Brasil
+
+Antes de escrever qualquer código, me entregue o PLANO:
 1. Os capítulos (de 6 a 10), com título e duração de cada um.
 2. Dentro de cada capítulo, as cenas (uma ideia por cena), com o ano e o que o mapa mostra.
-3. O estilo visual: cores do mapa, fonte dos nomes, como aparecem fronteiras, exércitos e batalhas.</p>
-<p>Espere eu aprovar o plano antes de começar.</p>
+3. O estilo visual: cores do mapa, fonte dos nomes, como aparecem fronteiras, exércitos e batalhas.
+
+Espere eu aprovar o plano antes de começar.</div></div>
 <h2>03 · 2. Pesquisa + roteiro</h2>
 <p>Ele pesquisa e escreve cena por cena</p>
 <p>O Claude Code pode pesquisar na internet e escrever o roteiro de cada cena num arquivo do projeto. Revise os fatos: datas, nomes e números de um documentário precisam estar certos, e IA pode errar.</p>
 <p>Peça o roteiro por capítulo, não a hora inteira de uma vez. Fica mais fácil de revisar e de corrigir.</p>
 <div class="lbl2">Prompt 2 (pesquisa e roteiro de um capítulo)</div>
-<div class="code">Agora o capítulo [NÚMERO] do plano.</div>
-<p>1. Pesquise o período e liste as fontes que você usou (com o link).
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora o capítulo [NÚMERO] do plano.
+
+1. Pesquise o período e liste as fontes que você usou (com o link).
 2. Escreva o roteiro da narração, cena por cena, em português falado, frases curtas.
 3. Para cada cena, anote: ano, lugar, o que o mapa mostra (fronteiras, exércitos, batalhas) e quanto tempo dura.
-4. Marque com [CONFERIR] qualquer data ou número que você não tenha certeza.</p>
-<p>Salve em roteiro/capitulo-[NÚMERO].md. Não invente fatos.</p>
+4. Marque com [CONFERIR] qualquer data ou número que você não tenha certeza.
+
+Salve em roteiro/capitulo-[NÚMERO].md. Não invente fatos.</div></div>
 <h2>04 · 3. Cada cena em código</h2>
 <p>Fronteiras crescem, exércitos marcham, os anos passam</p>
 <p>Aqui o Claude transforma o roteiro em cenas do Remotion: o mapa desenhado, as fronteiras mudando de ano em ano, as setas dos exércitos, o contador de ano e a legenda embaixo.</p>
 <p>Fronteiras de verdade: o projeto aberto historical-basemaps (GitHub, licença GPL-3.0) tem as fronteiras do mundo em vários anos, prontas pra usar em mapa. O próprio autor avisa que é um trabalho em andamento: confira as fronteiras com outras fontes.</p>
 <p>Abra a prévia (npm run dev) e veja cada cena antes de seguir.</p>
 <div class="lbl2">Prompt 3 (as cenas do capítulo)</div>
-<div class="code">Monte em código as cenas do roteiro/capitulo-[NÚMERO].md, seguindo o estilo aprovado no plano.</div>
-<p>- Mapa desenhado em código (sem imagem de terceiros). Para as fronteiras, use os dados abertos do repositório aourednik/historical-basemaps, no ano mais próximo de cada cena.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monte em código as cenas do roteiro/capitulo-[NÚMERO].md, seguindo o estilo aprovado no plano.
+
+- Mapa desenhado em código (sem imagem de terceiros). Para as fronteiras, use os dados abertos do repositório aourednik/historical-basemaps, no ano mais próximo de cada cena.
 - Fronteiras crescendo com animação suave entre um ano e outro.
 - Setas para o movimento dos exércitos e um X para as batalhas.
 - Contador de ano no canto e a frase da narração como legenda embaixo.
-- 30 quadros por segundo, 1920x1080.</p>
-<p>Cada capítulo vira uma composição separada, com o nome capitulo-[NÚMERO]. Me avise quando eu puder ver na prévia.</p>
+- 30 quadros por segundo, 1920x1080.
+
+Cada capítulo vira uma composição separada, com o nome capitulo-[NÚMERO]. Me avise quando eu puder ver na prévia.</div></div>
 <h2>05 · 4. Sua voz ou IA</h2>
 <p>Grave você mesmo, ou deixe uma IA ler</p>
 <p>Sua voz: grave a narração de cada capítulo lendo o roteiro (o celular serve, num lugar silencioso) e coloque o arquivo na pasta public/ do projeto.</p>
 <p>Voz de IA: o Claude não fala. Pra isso, use um serviço de voz com IA (o ElevenLabs é o mais usado, com planos pagos). Com a chave do serviço, o Claude Code pode gerar o áudio de cada cena pelo roteiro. Leia os termos do serviço sobre uso comercial e monetização.</p>
 <p>Depois, peça pro Claude ajustar o tempo das cenas ao áudio: cada cena dura o tempo da fala dela.</p>
 <div class="lbl2">Prompt 4 (encaixar a narração)</div>
-<div class="code">Coloquei a narração do capítulo [NÚMERO] em public/narracao-[NÚMERO].mp3.</div>
-<p>1. Ponha o áudio na composição capitulo-[NÚMERO].
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Coloquei a narração do capítulo [NÚMERO] em public/narracao-[NÚMERO].mp3.
+
+1. Ponha o áudio na composição capitulo-[NÚMERO].
 2. Ajuste a duração de cada cena para casar com a fala dela (a cena só muda quando a frase acaba).
 3. Sincronize a legenda com a fala.
-4. Coloque uma música de fundo baixinha, só se eu te passar o arquivo, e abaixe o volume dela quando tiver narração.</p>
+4. Coloque uma música de fundo baixinha, só se eu te passar o arquivo, e abaixe o volume dela quando tiver narração.</div></div>
 <h2>06 · 5. Mude com uma frase</h2>
 <p>Cores, voz, ritmo: é só pedir</p>
 <p>Como o vídeo é código, uma frase muda o vídeo todo: &quot;deixa o mapa noturno&quot;, &quot;aumenta os nomes das cidades&quot;, &quot;deixa as transições mais lentas&quot;. A mudança vale pra todas as cenas de uma vez.</p>
 <p>Peça uma mudança por vez e confira na prévia.</p>
 <div class="lbl2">Prompt 5 (exemplos de ajuste)</div>
-<div class="code">Deixa o mapa noturno em todas as cenas: mar quase preto, terra escura, nomes em bege claro.</div>
-<p>Outros exemplos:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Deixa o mapa noturno em todas as cenas: mar quase preto, terra escura, nomes em bege claro.
+
+Outros exemplos:
 - Aumenta 20% o tamanho dos nomes das cidades.
 - Deixa a animação das fronteiras mais lenta, 2 segundos em vez de 1.
 - Troca o vermelho do império por um laranja queimado.
-- Coloca o título do capítulo na tela nos primeiros 4 segundos de cada capítulo.</p>
+- Coloca o título do capítulo na tela nos primeiros 4 segundos de cada capítulo.</div></div>
 <h2>07 · 6. Gera o vídeo. Sobe.</h2>
 <p>O MP4 sai no seu computador</p>
 <p>Pra transformar o projeto em vídeo, o Remotion gera quadro por quadro: 1 hora a 30 quadros por segundo são 108.000 quadros. Num computador comum isso leva um bom tempo (pode passar de horas). Por isso é melhor gerar capítulo por capítulo e juntar no fim.</p>
 <p>O comando é o npx remotion render, seguido do nome da composição e do arquivo de saída. O Claude Code pode rodar pra você e juntar os capítulos num arquivo só.</p>
 <p>Subir: a parte do YouTube é com você: entre no YouTube Studio, envie o documentario.mp4, escreva título, descrição e capítulos (o Claude pode escrever esses textos).</p>
 <div class="lbl2">Prompt 6 (gerar e juntar)</div>
-<div class="code">Gere o vídeo de cada capítulo com o npx remotion render (um por vez, em out/capitulo-[NÚMERO].mp4).
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Gere o vídeo de cada capítulo com o npx remotion render (um por vez, em out/capitulo-[NÚMERO].mp4).
 Depois junte todos, na ordem, em out/documentario.mp4, sem perder qualidade.
 No fim, me diga a duração total e escreva:
 1. 3 opções de título pro YouTube.
 2. A descrição, com os capítulos e o minuto de cada um.
-3. A lista de fontes usadas no roteiro.
-Bônus: antes de publicar
-Remotion: grátis pra maioria</div>
+3. A lista de fontes usadas no roteiro.</div></div>
+<p>Bônus: antes de publicar
+Remotion: grátis pra maioria</p>
 <p>Pela licença do Remotion, é grátis pra pessoa física e empresa de até 3 funcionários, mesmo em uso comercial. Empresa maior precisa da licença paga.</p>
 <p>Confira os fatos</p>
 <p>Revise cada [CONFERIR] do roteiro e as fronteiras do mapa. Erro de data em documentário de história derruba a confiança do canal.</p>
@@ -101,24 +110,5 @@ Remotion: grátis pra maioria</div>
 <p>Mapa, música e imagem têm que ser seus, livres ou licenciados. Peça pro Claude desenhar tudo em código e use só música que você tem direito de usar.</p>
 <p>Monetização</p>
 <p>O YouTube pede conteúdo original e com valor. Coloque a sua voz, a sua pesquisa e o seu ponto de vista: vídeo genérico e repetitivo pode não ser aprovado pro programa de parcerias.</p>
-<p>Links
-Instalar o Claude Code
-Documentação oficial
-Remotion com o Claude Code
-Documentação do Remotion
-Gerar o vídeo (npx remotion render)
-Documentação do Remotion
-Licença do Remotion
-GitHub
-Skills do Remotion
-GitHub
-historical-basemaps (fronteiras históricas)
-GitHub
-Node.js
-Download oficial
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não comece pela hora inteira. Faça primeiro um capítulo de 5 minutos, do tema ao MP4. Quando o estilo estiver do jeito que você quer, peça pro Claude salvar esse estilo num arquivo do projeto e usar nos próximos capítulos. Assim o documentário inteiro sai com a mesma cara, e cada capítulo novo fica mais rápido que o anterior.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/i77/guia.pdf">https://guias.avoraai.io/i77/guia.pdf</a></td><td>Caminho padrão /i77/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia i77</td><td><a href="https://guias.avoraai.io/i77/obrigado">https://guias.avoraai.io/i77/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Remotion com o Claude Code Documentação do Remotion</td><td><a href="https://www.remotion.dev/docs/ai/claude-code">https://www.remotion.dev/docs/ai/claude-code</a></td></tr><tr><td>Gerar o vídeo (npx remotion render) Documentação do Remotion</td><td><a href="https://www.remotion.dev/docs/cli/render">https://www.remotion.dev/docs/cli/render</a></td></tr><tr><td>Licença do Remotion GitHub</td><td><a href="https://github.com/remotion-dev/remotion/blob/main/LICENSE.md">https://github.com/remotion-dev/remotion/blob/main/LICENSE.md</a></td></tr><tr><td>Skills do Remotion GitHub</td><td><a href="https://github.com/remotion-dev/skills">https://github.com/remotion-dev/skills</a></td></tr><tr><td>historical-basemaps (fronteiras históricas) GitHub</td><td><a href="https://github.com/aourednik/historical-basemaps">https://github.com/aourednik/historical-basemaps</a></td></tr><tr><td>Node.js Download oficial</td><td><a href="https://nodejs.org/">https://nodejs.org/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfhDZt0m0RX/">https://www.instagram.com/p/DfhDZt0m0RX/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfhDZt0m0RX//">instagram.com/p/DfhDZt0m0RX/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: documentarios-claude-code.</footer></div></body></html>
+<p>Não comece pela hora inteira. Faça primeiro um capítulo de 5 minutos, do tema ao MP4. Quando o estilo estiver do jeito que você quer, peça pro Claude salvar esse estilo num arquivo do projeto e usar nos próximos capítulos. Assim o documentário inteiro sai com a mesma cara, e cada capítulo novo fica mais rápido que o anterior.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.remotion.dev/docs/ai/claude-code">Remotion com o Claude Code Documentação do Remotion</a><span>remotion.dev</span></li><li><a href="https://www.remotion.dev/docs/cli/render">Gerar o vídeo (npx remotion render) Documentação do Remotion</a><span>remotion.dev</span></li><li><a href="https://github.com/remotion-dev/remotion/blob/main/LICENSE.md">Licença do Remotion GitHub</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/skills">Skills do Remotion GitHub</a><span>github.com</span></li><li><a href="https://github.com/aourednik/historical-basemaps">historical-basemaps (fronteiras históricas) GitHub</a><span>github.com</span></li><li><a href="https://nodejs.org/">Node.js Download oficial</a><span>nodejs.org</span></li><li><a href="https://www.instagram.com/p/DfhDZt0m0RX/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

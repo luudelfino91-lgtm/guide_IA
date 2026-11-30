@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c60 · Claude Code + Codex: dois modelos, um plano — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Claude Code + Codex: dois modelos, um plano</h1><p class="lead">Guia c60 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Claude Code + Codex: dois modelos, um plano</p>
-<p>O /grill-me-codex é uma skill grátis (licença MIT) do Chase AI que junta duas IAs de empresas diferentes antes de você escrever qualquer código. Ato 1: o Claude te sabatina, uma pergunta por vez, até ficar claro o que você quer, e escreve o plano no PLAN.md. Ato 2: o Codex (o agente de código da OpenAI) lê esse plano sem poder mexer em nenhum arquivo e tenta quebrar. O Claude corrige, manda de novo, e no fim você aprova.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c60 · Claude Code + Codex: dois modelos, um plano</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Claude Code + Codex: dois modelos, um plano</h1><p class="meta-line"><span class="id">c60</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/c60/obrigado">ver original</a></p><div class="raw"><p>O /grill-me-codex é uma skill grátis (licença MIT) do Chase AI que junta duas IAs de empresas diferentes antes de você escrever qualquer código. Ato 1: o Claude te sabatina, uma pergunta por vez, até ficar claro o que você quer, e escreve o plano no PLAN.md. Ato 2: o Codex (o agente de código da OpenAI) lê esse plano sem poder mexer em nenhum arquivo e tenta quebrar. O Claude corrige, manda de novo, e no fim você aprova.</p>
 <p>Onde colar cada coisa: o que começa com / você escreve dentro do Claude Code. Os outros comandos você cola no terminal. Os comandos aqui são de Mac e Linux; no Windows, o README do projeto mostra a versão do PowerShell.</p>
 <p>Um aviso importante: o repositório mudou de nome. Hoje ele se chama chaseai-yt/claudex-loop, e o /grill-me-codex original continua lá, na pasta legacy. O autor recomenda a versão nova (Claudex Loop) pra quem quer o ciclo completo, e este guia mostra as duas. Tudo foi conferido no repositório e no README do Codex em 23 de outubro de 2026 (o projeto tinha 3,2 mil estrelas no GitHub). Comandos mudam, então confira no link do projeto.</p>
 <p>Passo a passo</p>
@@ -8,25 +6,25 @@
 <p>Claude Code e Codex</p>
 <p>Você precisa de dois programas instalados e com login: o Claude Code (que vem nos planos pagos do Claude) e o Codex, da OpenAI, que entra pelos planos Plus, Pro, Business, Edu ou Enterprise do ChatGPT. Não precisa de chave de API.</p>
 <div class="lbl2">No terminal, pra conferir o Claude Code</div>
-<div class="code">claude --version
-02
-Instale o Codex e entre na conta</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --version</div></div>
+<h2>02 · Instale o Codex e entre na conta</h2>
 <p>O agente de código da OpenAI</p>
 <p>O Codex roda no terminal, igual ao Claude Code. Instale pelo npm (precisa do Node.js) e abra ele uma vez: na primeira tela, escolha Sign in with ChatGPT e entre com a sua conta.</p>
 <div class="lbl2">No terminal</div>
-<div class="code">npm install -g @openai/codex
-codex</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npm install -g @openai/codex
+codex</div></div>
 <p>Pra conferir, rode codex --version e codex login status. A skill pede a versão 0.130 ou mais nova.</p>
 <p>Não fixe o modelo do Codex: a skill usa o modelo padrão da sua configuração e te mostra qual é antes da primeira rodada.</p>
 <h2>03 · Instale a skill /grill-me-codex</h2>
 <p>Copiando a pasta pro Claude Code</p>
 <p>A skill é uma pasta com instruções. Você baixa o repositório e copia a pasta dela pra pasta de skills do Claude Code. São três comandos:</p>
 <div class="lbl2">No terminal, um por vez</div>
-<div class="code">git clone https://github.com/chaseai-yt/claudex-loop.git
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/chaseai-yt/claudex-loop.git
 mkdir -p ~/.claude/skills
-cp -R claudex-loop/legacy/grill-me-codex ~/.claude/skills/</div>
-<p># opcional: as outras skills do projeto
-cp -R claudex-loop/skills/. ~/.claude/skills/</p>
+cp -R claudex-loop/legacy/grill-me-codex ~/.claude/skills/
+
+# opcional: as outras skills do projeto
+cp -R claudex-loop/skills/. ~/.claude/skills/</div></div>
 <p>Abra uma conversa nova no Claude Code pra ele achar a skill.</p>
 <p>A última linha (opcional) copia também as skills que o /grill-me-codex chama depois: a codex-build, pro Codex construir, e a versão nova, o Claudex Loop. Elas precisam do Python 3.10 ou mais novo.</p>
 <h2>04 · Chame a skill e responda a sabatina</h2>
@@ -34,18 +32,18 @@ cp -R claudex-loop/skills/. ~/.claude/skills/</p>
 <p>Abra o Claude Code na pasta do projeto, descreva o que você quer construir e chame a skill. O Claude vai te fazer uma pergunta por vez, sempre com uma resposta sugerida. Se der pra descobrir olhando o projeto, ele olha em vez de perguntar.</p>
 <p>Quando todas as decisões estiverem fechadas, ele escreve o plano no PLAN.md (objetivo, como fazer, decisões, riscos e o que fica de fora) e abre o PLAN-REVIEW-LOG.md, o registro da revisão.</p>
 <div class="lbl2">No Claude Code (o teto padrão é 5 rodadas; aqui, 3)</div>
-<div class="code">/grill-me-codex rounds=3
-05
-Deixe o Codex atacar o plano</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/grill-me-codex rounds=3</div></div>
+<h2>05 · Deixe o Codex atacar o plano</h2>
 <p>Ato 2: o Claude e o Codex</p>
 <p>Agora o Claude manda o plano pro Codex, que roda só com leitura: ele lê o plano e os arquivos do projeto, mas não grava nada. Cada rodada termina com uma linha só: VERDICT: APPROVED (aprovado) ou VERDICT: REVISE (refaz).</p>
 <p>A cada REVISE, o Claude decide o que vale a pena: aceita as críticas boas, recusa as ruins e anota o motivo no registro. Depois manda o plano corrigido de volta pra mesma conversa do Codex, que lembra o que já criticou. O ciclo para no APPROVED ou no teto de rodadas. Se bater no teto, o Claude lista o que ficou em aberto e você desempata: impasse nunca vira aprovação.</p>
 <p>Você não precisa digitar nada disso: a skill roda sozinha. Os comandos abaixo são os que ela usa, pra você entender a trava de segurança.</p>
 <div class="lbl2">O que a skill roda por baixo (resumido)</div>
-<div class="code"># rodada 1: conversa nova, só leitura
-codex exec -s read-only --json -o /tmp/codex-verdict.txt &quot;&lt;pedido de revisão&gt;&quot; &lt; /dev/null</div>
-<p># rodadas 2 em diante: mesma conversa, só leitura forçada
-codex exec resume &quot;$THREAD_ID&quot; -c sandbox_mode=&quot;read-only&quot; --json -o /tmp/codex-verdict.txt &quot;&lt;pedido da rodada&gt;&quot; &lt; /dev/null</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># rodada 1: conversa nova, só leitura
+codex exec -s read-only --json -o /tmp/codex-verdict.txt &quot;&lt;pedido de revisão&gt;&quot; &lt; /dev/null
+
+# rodadas 2 em diante: mesma conversa, só leitura forçada
+codex exec resume &quot;$THREAD_ID&quot; -c sandbox_mode=&quot;read-only&quot; --json -o /tmp/codex-verdict.txt &quot;&lt;pedido da rodada&gt;&quot; &lt; /dev/null</div></div>
 <p>Por que forçar o sandbox_mode: o resume não aceita o -s. Sem essa trava, ele seguiria a sua configuração e poderia gravar arquivos.</p>
 <p>Por que o /dev/null no fim: sem ele, o Codex fica esperando uma entrada que nunca chega e trava pra sempre.</p>
 <h2>06 · Aprove e escolha quem constrói</h2>
@@ -56,22 +54,23 @@ codex exec resume &quot;$THREAD_ID&quot; -c sandbox_mode=&quot;read-only&quot; -
 <p>O Ato 1, que funciona até sem a skill</p>
 <p>É o prompt que a skill usa no Ato 1, tirado do grill-me do Matt Pocock (MIT). Dá pra usar sozinho: cole no Claude e, logo depois, explique o seu plano. Ele está em inglês, como no original, e o Claude responde em português se você escrever em português.</p>
 <div class="lbl2">Cole no Claude</div>
-<div class="code">Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.</div>
-<p>Ask the questions one at a time, waiting for my answer before continuing.</p>
-<p>If a question can be answered by exploring the codebase, explore the codebase instead.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Interview me relentlessly about every aspect of this plan until we reach a shared understanding. Walk down each branch of the design tree, resolving dependencies between decisions one-by-one. For each question, provide your recommended answer.
+
+Ask the questions one at a time, waiting for my answer before continuing.
+
+If a question can be answered by exploring the codebase, explore the codebase instead.</div></div>
 <h2>08 · Prompt 2: o pedido de revisão</h2>
 <p>O que vai pro Codex na rodada 1</p>
 <p>É o pedido que a skill manda pro Codex. Ele manda o Codex ser do contra, caçar os furos e terminar com o veredito numa linha só.</p>
 <div class="lbl2">Pedido de revisão (rodada 1)</div>
-<div class="code">You are an adversarial reviewer for an implementation plan. Be skeptical and specific — your job is to find what breaks, not to be agreeable. Read the plan at PLAN.md and any repo files you need (you are read-only). Identify concrete flaws: security holes, race conditions, missing edge cases, schema conflicts, wrong assumptions, observability gaps, simpler alternatives. For each, give a one-line fix. Do NOT modify any files. End your reply with EXACTLY one line: VERDICT: APPROVED if the plan is sound enough to implement, or VERDICT: REVISE if it still has material problems.
-09
-Prompt 3: o pedido de cada rodada nova</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">You are an adversarial reviewer for an implementation plan. Be skeptical and specific — your job is to find what breaks, not to be agreeable. Read the plan at PLAN.md and any repo files you need (you are read-only). Identify concrete flaws: security holes, race conditions, missing edge cases, schema conflicts, wrong assumptions, observability gaps, simpler alternatives. For each, give a one-line fix. Do NOT modify any files. End your reply with EXACTLY one line: VERDICT: APPROVED if the plan is sound enough to implement, or VERDICT: REVISE if it still has material problems.</div></div>
+<h2>09 · Prompt 3: o pedido de cada rodada nova</h2>
 <p>Na mesma conversa do Codex</p>
 <p>Depois que o Claude corrige o plano, este é o pedido que volta pro Codex, na mesma conversa, pra ele conferir se as críticas foram resolvidas.</p>
 <div class="lbl2">Pedido das rodadas 2 em diante</div>
-<div class="code">I revised the plan. Re-review PLAN.md — check whether your prior findings are addressed and flag anything new. End with VERDICT: APPROVED or VERDICT: REVISE.
-Bônus
-Quando usar (e quando não)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">I revised the plan. Re-review PLAN.md — check whether your prior findings are addressed and flag anything new. End with VERDICT: APPROVED or VERDICT: REVISE.</div></div>
+<p>Bônus
+Quando usar (e quando não)</p>
 <p>Vale a pena em coisa que dá trabalho desfazer: login, banco de dados, pagamentos, migração de dados, tarefas que rodam ao mesmo tempo. Pule em mudança pequena. E não serve pra revisar código que já foi escrito: ela revisa o plano.</p>
 <p>A versão nova: Claudex Loop</p>
 <p>O autor hoje recomenda o Claudex Loop, que acrescenta uma pesquisa antes das perguntas e a conferência do código depois de pronto. Ela instala como plugin, pelo /plugin do Claude Code: os dois comandos estão no README do projeto (link abaixo).</p>
@@ -89,4 +88,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pela sabatina, mesmo sem o Codex: só responder as perguntas do Claude, uma por vez, já evita muito retrabalho. Quando a tarefa for das grandes, deixe o Codex atacar o plano e leia o registro com calma antes de aprovar. Lembra que as duas IAs gastam o limite dos seus planos, então guarde o ciclo completo pro que vale o esforço.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c60/guia.pdf">https://guias.avoraai.io/c60/guia.pdf</a></td><td>Caminho padrão /c60/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c60</td><td><a href="https://guias.avoraai.io/c60/obrigado">https://guias.avoraai.io/c60/obrigado</a></td></tr><tr><td>Claudex Loop (antigo grill-me-codex) chaseai-yt/claudex-loop</td><td><a href="https://github.com/chaseai-yt/claudex-loop">https://github.com/chaseai-yt/claudex-loop</a></td></tr><tr><td>A skill /grill-me-codex pasta legacy do repositório</td><td><a href="https://github.com/chaseai-yt/claudex-loop/tree/main/legacy/grill-me-codex">https://github.com/chaseai-yt/claudex-loop/tree/main/legacy/grill-me-codex</a></td></tr><tr><td>Codex CLI openai/codex</td><td><a href="https://github.com/openai/codex">https://github.com/openai/codex</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De2l23IGzrE/">instagram.com/p/De2l23IGzrE</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-code-codex-plano.</footer></div></body></html>
+<p>Comece pela sabatina, mesmo sem o Codex: só responder as perguntas do Claude, uma por vez, já evita muito retrabalho. Quando a tarefa for das grandes, deixe o Codex atacar o plano e leia o registro com calma antes de aprovar. Lembra que as duas IAs gastam o limite dos seus planos, então guarde o ciclo completo pro que vale o esforço.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/chaseai-yt/claudex-loop">Claudex Loop (antigo grill-me-codex) chaseai-yt/claudex-loop</a><span>github.com</span></li><li><a href="https://github.com/chaseai-yt/claudex-loop/tree/main/legacy/grill-me-codex">A skill /grill-me-codex pasta legacy do repositório</a><span>github.com</span></li><li><a href="https://github.com/openai/codex">Codex CLI openai/codex</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/De2l23IGzrE">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

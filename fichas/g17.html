@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g17 · Seu app na App Store sem escrever código — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Seu app na App Store sem escrever código</h1><p class="lead">Guia g17 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Seu app na App Store sem escrever código</p>
-<p>A ideia é simples: você diz o que quer e o Claude Code escreve o app. Ele trabalha no terminal do seu computador, cria os arquivos e roda os comandos. Você faz o papel de dono do produto e de testador: pede, olha no celular e pede de novo até ficar do jeito que você quer.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g17 · Seu app na App Store sem escrever código</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Seu app na App Store sem escrever código</h1><p class="meta-line"><span class="id">g17</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/g17/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: você diz o que quer e o Claude Code escreve o app. Ele trabalha no terminal do seu computador, cria os arquivos e roda os comandos. Você faz o papel de dono do produto e de testador: pede, olha no celular e pede de novo até ficar do jeito que você quer.</p>
 <p>Quem faz a ponte com o iPhone é o Expo, uma ferramenta grátis pra criar apps de celular. Com ele você testa o app no seu telefone enquanto ele é construído e, no fim, o Expo monta o app na nuvem e envia pra Apple. Por isso não precisa de Mac: funciona no Mac, no Windows e no Linux.</p>
 <p>O próprio Expo tem um tutorial oficial pra quem nunca programou, feito pra usar com o Claude Code. Este guia segue ele, em português, e vai até a App Store.</p>
 <p>Antes de começar e os 5 passos</p>
@@ -11,82 +9,79 @@
 <p>Expo Go e conta no Expo: instale o app Expo Go da App Store no iPhone, crie a conta grátis em expo.dev/signup e entre com ela no Expo Go. No terminal, rode npx expo login com a mesma conta: no iPhone, o Expo Go só abre o projeto quando os dois estão na mesma conta.</p>
 <p>Apple Developer Program: só pra publicar. Custa US$ 99 por ano e a inscrição é em developer.apple.com/programs. Pra testar no seu celular pelo Expo Go, não precisa.</p>
 <div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash
-02
-Prompt: instalar o Node.js</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · Prompt: instalar o Node.js</h2>
 <p>Cole dentro do Claude Code</p>
 <p>Esse é o primeiro prompt. Ele explica o que vai fazer, instala a versão estável do Node.js e confere se deu certo. No fim, feche e abra o terminal de novo se ele pedir.</p>
 <div class="lbl2">Prompt do Node.js</div>
-<div class="code">Estou começando do zero e não sei programar. Instale no meu computador a versão LTS mais recente do Node.js.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Estou começando do zero e não sei programar. Instale no meu computador a versão LTS mais recente do Node.js.
 - Antes, me diga em uma ou duas frases simples o que você vai fazer.
 - Descubra qual é o meu sistema e use o jeito mais confiável pra ele.
-- No fim, confirme que deu certo me mostrando o resultado de `node --version` e `npm --version`, e me diga se preciso reabrir alguma coisa.
-03
-Ensine o Expo ao Claude</div>
+- No fim, confirme que deu certo me mostrando o resultado de `node --version` e `npm --version`, e me diga se preciso reabrir alguma coisa.</div></div>
+<h2>03 · Ensine o Expo ao Claude</h2>
 <p>Dois comandos que melhoram muito o resultado</p>
 <p>O plugin do Expo são instruções que ensinam o Claude a fazer apps com o Expo do jeito certo. O primeiro comando abaixo você digita dentro do claude.</p>
 <p>A conexão com o Expo deixa o Claude consultar a documentação mais nova do Expo sozinho. O segundo comando você roda no terminal, fora do Claude. Depois abra o claude, digite /mcp e entre com a sua conta do Expo.</p>
 <div class="lbl2">1º dentro do Claude Code · 2º no terminal</div>
-<div class="code">/plugin install expo@claude-plugins-official</div>
-<p>claude mcp add --transport http expo https://mcp.expo.dev/mcp</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install expo@claude-plugins-official
+
+claude mcp add --transport http expo https://mcp.expo.dev/mcp</div></div>
 <h2>04 · 1. Uma pasta vazia</h2>
 <p>É ali que o projeto inteiro vai morar</p>
 <p>O Claude trabalha numa pasta de cada vez. Crie uma pasta só pro app e abra o Claude Code dentro dela, com os comandos abaixo (troque MeuApp pelo nome que quiser, sem espaço).</p>
 <div class="lbl2">No terminal</div>
-<div class="code">mkdir MeuApp
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">mkdir MeuApp
 cd MeuApp
-claude
-05
-2. Pede o app</div>
+claude</div></div>
+<h2>05 · 2. Pede o app</h2>
 <p>O Claude monta o projeto e escreve as telas</p>
 <p>Cole o prompt abaixo e troque a descrição pelo app que você quer. Ele cria o projeto com o comando oficial do Expo (npx create-expo-app@latest) e já começa as telas. Leva alguns minutos.</p>
 <p>Depois, vá pedindo uma coisa de cada vez: muda a cor do botão, adiciona uma tela de configurações, guarda os hábitos no celular pra não sumirem quando fechar o app. Pedidos pequenos dão menos erro que um pedido gigante.</p>
 <div class="lbl2">Prompt pra criar o app</div>
-<div class="code">Crie um app novo com Expo nesta pasta (a pasta atual), usando npx create-expo-app@latest e a versão do SDK que o Expo Go do meu iPhone usa, porque vou testar no meu celular pelo Expo Go. Depois de criar, deixe o projeto limpo, sem as telas de exemplo.</div>
-<p>O app: um app pra acompanhar hábitos, que funcione no iPhone e no Android.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um app novo com Expo nesta pasta (a pasta atual), usando npx create-expo-app@latest e a versão do SDK que o Expo Go do meu iPhone usa, porque vou testar no meu celular pelo Expo Go. Depois de criar, deixe o projeto limpo, sem as telas de exemplo.
+
+O app: um app pra acompanhar hábitos, que funcione no iPhone e no Android.
 - Tela inicial com a lista dos meus hábitos do dia e um botão pra marcar cada um como feito.
 - Botão pra adicionar e apagar hábitos.
 - Uma tela com a sequência de dias seguidos de cada hábito.
 - Os dados ficam salvos no celular.
-- Visual limpo, fundo claro, cor principal azul, letras grandes.</p>
-<p>Não sei programar: explique em frases simples o que você fez no fim de cada etapa.</p>
+- Visual limpo, fundo claro, cor principal azul, letras grandes.
+
+Não sei programar: explique em frases simples o que você fez no fim de cada etapa.</div></div>
 <h2>06 · 3. Testa no seu celular</h2>
 <p>O único comando que você roda sozinho</p>
 <p>Abra uma segunda janela do terminal (deixe o Claude aberto na primeira), entre na pasta e rode o comando abaixo. Aparece um QR code: aponte a câmera do iPhone pra ele e o app abre no Expo Go. No Android, abra o Expo Go e toque em Scan QR code.</p>
 <p>O celular e o computador precisam estar no mesmo Wi-Fi. Se não conectar, pare com Ctrl + C e rode npx expo start --tunnel.</p>
 <p>Deixe essa janela aberta: cada vez que o Claude muda o app, ele atualiza no celular em segundos.</p>
 <div class="lbl2">Na segunda janela do terminal</div>
-<div class="code">cd MeuApp
-npx expo start
-07
-Prompt: quando algo der errado</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cd MeuApp
+npx expo start</div></div>
+<h2>07 · Prompt: quando algo der errado</h2>
 <p>Descreva o que você vê, não tente adivinhar o motivo</p>
 <p>Se a tela ficar vermelha ou o terminal mostrar um erro, copie a mensagem inteira e cole no Claude com o prompt abaixo. Se o app travar, chacoalhe o celular e toque em Reload.</p>
 <div class="lbl2">Prompt de correção</div>
-<div class="code">Algo deu errado. O que eu vejo no celular: [DESCREVA O QUE APARECE]. O que eu esperava: [O QUE DEVERIA ACONTECER]. A mensagem de erro é esta: [COLE O ERRO INTEIRO]. Revise a última mudança que você fez, encontre o problema e corrija. Depois me diga em uma frase o que era.
-08
-4. Prepara pra App Store</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Algo deu errado. O que eu vejo no celular: [DESCREVA O QUE APARECE]. O que eu esperava: [O QUE DEVERIA ACONTECER]. A mensagem de erro é esta: [COLE O ERRO INTEIRO]. Revise a última mudança que você fez, encontre o problema e corrija. Depois me diga em uma frase o que era.</div></div>
+<h2>08 · 4. Prepara pra App Store</h2>
 <p>Nome, ícone e a configuração de envio</p>
 <p>Quando o app estiver do jeito que você quer, cole o prompt abaixo. O Claude acerta o nome, o ícone, a tela de abertura e o identificador do app (um nome único, tipo com.seunome.habitos), e deixa tudo pronto pro envio.</p>
 <p>Depois, no terminal, rode npx testflight dentro da pasta do app. Ele faz tudo numa tacada: pede o login da sua conta da Apple (com o código de 2 fatores), cria os certificados que a Apple exige, monta o app nas máquinas da Expo na nuvem e envia pro App Store Connect. Esse passo é você que roda, porque o login da Apple é seu.</p>
 <p>No plano grátis do Expo cabem até 15 builds de iPhone (confira em expo.dev/pricing). Depois do envio, a Apple leva uns 10 a 15 minutos pra processar, e o app aparece no TestFlight, onde você instala a versão de verdade no seu iPhone antes de publicar.</p>
 <div class="lbl2">Prompt pra preparar o envio</div>
-<div class="code">Quero publicar este app na App Store. Prepare o projeto pro envio:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero publicar este app na App Store. Prepare o projeto pro envio:
 1. Nome do app: [NOME]. Identificador do iOS (bundleIdentifier): com.[seunome].[nomedoapp].
 2. Crie um ícone simples de 1024x1024 e a tela de abertura, com a cor principal do app.
 3. Confira o app.json e crie o eas.json com o perfil de produção.
 4. Confira se o app não usa nenhum recurso que só funciona no Expo Go.
-5. Me diga, em passos simples, o que falta eu fazer. Eu mesmo vou rodar o npx testflight no terminal, porque ele pede o login da minha conta da Apple.
-09
-5. Manda pra revisão</div>
+5. Me diga, em passos simples, o que falta eu fazer. Eu mesmo vou rodar o npx testflight no terminal, porque ele pede o login da minha conta da Apple.</div></div>
+<h2>09 · 5. Manda pra revisão</h2>
 <p>No App Store Connect, pelo navegador</p>
 <p>Entre em appstoreconnect.apple.com, abra o seu app e preencha a página da loja: prints das telas do iPhone, descrição, palavras-chave, link de suporte e link da política de privacidade. Responda também as perguntas de privacidade do app e de classificação etária, e escolha o preço (pode ser grátis).</p>
 <p>Na versão do app, desça até Build e escolha a que o npx testflight enviou. No alto, clique em Add for Review e depois em Submit for Review. O status muda pra In Review, e a Apple aprova ou pede ajustes.</p>
 <p>Aprovou? Seu app está na App Store, sem você escrever uma linha de código.</p>
 <div class="lbl2">Prompt pros textos da loja</div>
-<div class="code">Escreva os textos da página do meu app na App Store, em português do Brasil: nome (até 30 caracteres), subtítulo (até 30), texto promocional (até 170), descrição (até 4.000) e palavras-chave separadas por vírgula (até 100 caracteres no total). Use só o que o app faz de verdade, olhando o código desta pasta. Depois escreva uma política de privacidade simples dizendo quais dados o app guarda e onde, pra eu publicar num link.
-Bônus: pra Apple aprovar de primeira
-Teste no TestFlight antes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva os textos da página do meu app na App Store, em português do Brasil: nome (até 30 caracteres), subtítulo (até 30), texto promocional (até 170), descrição (até 4.000) e palavras-chave separadas por vírgula (até 100 caracteres no total). Use só o que o app faz de verdade, olhando o código desta pasta. Depois escreva uma política de privacidade simples dizendo quais dados o app guarda e onde, pra eu publicar num link.</div></div>
+<p>Bônus: pra Apple aprovar de primeira
+Teste no TestFlight antes</p>
 <p>O Expo Go é ótimo pra construir, mas a versão do TestFlight é a que a Apple vai ver. Use ela no seu iPhone por uns dias antes de mandar pra revisão.</p>
 <p>Nada de tela vazia</p>
 <p>App que é só um site dentro de uma moldura, ou com botão que não faz nada, costuma voltar. Cada tela tem que funcionar.</p>
@@ -94,26 +89,5 @@ Teste no TestFlight antes</div>
 <p>O que você responde em privacidade do app tem que bater com o que ele faz. Se ele não coleta nada, diga isso, e a política de privacidade também.</p>
 <p>Pedidos pequenos</p>
 <p>Um pedido por vez pro Claude, conferindo no celular. Quando der erro, cole o erro inteiro, sem tentar explicar o motivo.</p>
-<p>Links
-Tutorial: crie um app com um agente de IA
-Documentação do Expo
-Comando npx testflight
-Documentação do Expo
-Enviar pra App Store com o EAS Submit
-Documentação do Expo
-Planos do Expo
-Expo
-Expo Go
-Expo
-Instalar o Claude Code
-Documentação do Claude Code
-Apple Developer Program
-Apple
-Enviar o app pra revisão
-Ajuda do App Store Connect
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece com um app bem pequeno, de uma ou duas telas, e leve ele até a App Store. A primeira publicação é a que mais ensina: conta da Apple, ícone, prints, privacidade. Depois disso, o segundo app é só a parte divertida, que é pedir as telas pro Claude.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g17/guia.pdf">https://guias.avoraai.io/g17/guia.pdf</a></td><td>Caminho padrão /g17/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g17</td><td><a href="https://guias.avoraai.io/g17/obrigado">https://guias.avoraai.io/g17/obrigado</a></td></tr><tr><td>Tutorial: crie um app com um agente de IA Documentação do Expo</td><td><a href="https://docs.expo.dev/tutorial/build-with-ai/introduction/">https://docs.expo.dev/tutorial/build-with-ai/introduction/</a></td></tr><tr><td>Comando npx testflight Documentação do Expo</td><td><a href="https://docs.expo.dev/build-reference/npx-testflight/">https://docs.expo.dev/build-reference/npx-testflight/</a></td></tr><tr><td>Enviar pra App Store com o EAS Submit Documentação do Expo</td><td><a href="https://docs.expo.dev/submit/ios/">https://docs.expo.dev/submit/ios/</a></td></tr><tr><td>Planos do Expo Expo</td><td><a href="https://expo.dev/pricing">https://expo.dev/pricing</a></td></tr><tr><td>Expo Go Expo</td><td><a href="https://expo.dev/go">https://expo.dev/go</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Apple Developer Program Apple</td><td><a href="https://developer.apple.com/programs/">https://developer.apple.com/programs/</a></td></tr><tr><td>Enviar o app pra revisão Ajuda do App Store Connect</td><td><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app">https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfNeDh6Gy8v/">instagram.com/p/DfNeDh6Gy8v</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: app-store-sem-codigo.</footer></div></body></html>
+<p>Comece com um app bem pequeno, de uma ou duas telas, e leve ele até a App Store. A primeira publicação é a que mais ensina: conta da Apple, ícone, prints, privacidade. Depois disso, o segundo app é só a parte divertida, que é pedir as telas pro Claude.</p></div><h2>Links</h2><ul class="links"><li><a href="https://docs.expo.dev/tutorial/build-with-ai/introduction/">Tutorial: crie um app com um agente de IA Documentação do Expo</a><span>docs.expo.dev</span></li><li><a href="https://docs.expo.dev/build-reference/npx-testflight/">Comando npx testflight Documentação do Expo</a><span>docs.expo.dev</span></li><li><a href="https://docs.expo.dev/submit/ios/">Enviar pra App Store com o EAS Submit Documentação do Expo</a><span>docs.expo.dev</span></li><li><a href="https://expo.dev/pricing">Planos do Expo Expo</a><span>expo.dev</span></li><li><a href="https://expo.dev/go">Expo Go Expo</a><span>expo.dev</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://developer.apple.com/programs/">Apple Developer Program Apple</a><span>developer.apple.com</span></li><li><a href="https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app">Enviar o app pra revisão Ajuda do App Store Connect</a><span>developer.apple.com</span></li><li><a href="https://www.instagram.com/p/DfNeDh6Gy8v">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

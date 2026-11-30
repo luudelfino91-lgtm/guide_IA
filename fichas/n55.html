@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n55 · O passo a passo pra reescrever o seu código com agentes do Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O passo a passo pra reescrever o seu código com agentes do Claude</h1><p class="lead">Guia n55 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O passo a passo pra reescrever o seu código com agentes do Claude</p>
-<p>Em 25/11/2026 a Anthropic contou no blog de engenharia como passou a API do Claude de Python pra Rust: cerca de 70% menos CPU por requisição, mais de 80% menos memória e o Claude começando a responder cerca de 20% mais rápido, sem tirar o serviço do ar.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n55 · O passo a passo pra reescrever o seu código com agentes do Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O passo a passo pra reescrever o seu código com agentes do Claude</h1><p class="meta-line"><span class="id">n55</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/n55/obrigado">ver original</a></p><div class="raw"><p>Em 25/11/2026 a Anthropic contou no blog de engenharia como passou a API do Claude de Python pra Rust: cerca de 70% menos CPU por requisição, mais de 80% menos memória e o Claude começando a responder cerca de 20% mais rápido, sem tirar o serviço do ar.</p>
 <p>O ponto principal do texto: escrever o código novo deixou de ser a parte difícil. A parte difícil é provar que o novo faz exatamente o que o antigo fazia. A solução foi usar o próprio sistema antigo como juiz e deixar agentes do Claude caçarem e corrigirem cada diferença, com engenheiros revisando cada correção.</p>
 <p>Este guia adapta esse método pra um projeto seu: um script que ficou lento, um sistema antigo que ninguém quer mexer, uma automação que precisa mudar de linguagem. Você vai usar o Claude Code, o Claude que trabalha direto na pasta do projeto. Não precisa saber programar pra acompanhar, mas precisa revisar o que ele propõe antes de aceitar.</p>
 <p>O método, passo a passo</p>
@@ -9,53 +7,46 @@
 <p>Trabalhe numa cópia do projeto (ou num ramo do git), nunca no que está rodando. Abra o Claude Code na pasta e rode /init: ele lê o projeto e cria o CLAUDE.md, o arquivo de instruções que ele lê no começo de toda conversa.</p>
 <p>Depois peça um mapa do que o sistema faz hoje, em português simples:</p>
 <div class="lbl2">Pedido pra colar no Claude Code</div>
-<div class="code">Quero reescrever este projeto em [LINGUAGEM NOVA] sem mudar o que ele faz. Antes de mexer em qualquer coisa, me explique em português simples: 1) o que o projeto recebe, 2) cada etapa por onde isso passa, 3) o que ele entrega no fim, 4) os casos especiais e as gambiarras que você encontrar no código. Não altere nenhum arquivo.
-02
-Faça o sistema antigo virar o juiz</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero reescrever este projeto em [LINGUAGEM NOVA] sem mudar o que ele faz. Antes de mexer em qualquer coisa, me explique em português simples: 1) o que o projeto recebe, 2) cada etapa por onde isso passa, 3) o que ele entrega no fim, 4) os casos especiais e as gambiarras que você encontrar no código. Não altere nenhum arquivo.</div></div>
+<h2>02 · Faça o sistema antigo virar o juiz</h2>
 <p>Um gabarito de entradas reais com as respostas de hoje</p>
 <p>A Anthropic tinha uns 700 testes e mesmo assim eles não bastaram: em abril, a versão em Rust passava em cerca de 98% dos testes, mas só uns 24% das entradas reais saíam iguais. Por isso, o juiz é o sistema antigo rodando com exemplos de verdade.</p>
 <p>Junte exemplos reais (sem dado pessoal de cliente) e peça pro Claude gravar o que a versão antiga devolve pra cada um:</p>
 <div class="lbl2">Pedido pra colar no Claude Code</div>
-<div class="code">Crie uma pasta gabarito/ com exemplos de entrada que cubram o uso real deste projeto, incluindo os casos especiais que você achou no mapa. Use os exemplos que estão em [PASTA OU ARQUIVO COM EXEMPLOS] e invente variações só onde faltar caso. Rode a versão ATUAL com cada exemplo e salve a saída exata ao lado. Não mude o código atual.
-03
-Planeje antes de escrever</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma pasta gabarito/ com exemplos de entrada que cubram o uso real deste projeto, incluindo os casos especiais que você achou no mapa. Use os exemplos que estão em [PASTA OU ARQUIVO COM EXEMPLOS] e invente variações só onde faltar caso. Rode a versão ATUAL com cada exemplo e salve a saída exata ao lado. Não mude o código atual.</div></div>
+<h2>03 · Planeje antes de escrever</h2>
 <p>No modo de planejamento ele só propõe, não edita</p>
 <p>Aperte Shift+Tab até aparecer plan mode on na barra de baixo. Nesse modo o Claude lê e propõe um plano, mas só mexe nos arquivos depois que você aprovar.</p>
 <div class="lbl2">Pedido pra colar no Claude Code</div>
-<div class="code">Monte um plano pra reescrever o projeto em [LINGUAGEM NOVA] em partes pequenas, na mesma ordem das etapas do mapa. Para cada parte, diga o que ela recebe, o que entrega e como vamos comparar com a versão antiga. A versão antiga continua funcionando até o fim.
-04
-Monte o comparador</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monte um plano pra reescrever o projeto em [LINGUAGEM NOVA] em partes pequenas, na mesma ordem das etapas do mapa. Para cada parte, diga o que ela recebe, o que entrega e como vamos comparar com a versão antiga. A versão antiga continua funcionando até o fim.</div></div>
+<h2>04 · Monte o comparador</h2>
 <p>Mostra onde as duas versões começam a diferir</p>
 <p>Esse é o coração do método. A Anthropic comparava as duas versões em cada etapa e anotava onde a primeira diferença aparecia e de que tamanho ela era. Cada erro deixava a mesma &quot;marca&quot; em todos os pedidos que afetava, e isso separava um problema do outro.</p>
 <div class="lbl2">Pedido pra colar no Claude Code</div>
-<div class="code">Crie um comparador que roda cada exemplo do gabarito/ nas duas versões e compara o resultado de cada etapa, não só o final. Para cada diferença, mostre: a etapa, a posição onde ela começa e o tamanho de cada lado. Agrupe as diferenças parecidas e me mostre um resumo com quantos exemplos batem e os grupos de diferença, do maior pro menor.
-05
-Escreva a versão nova</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um comparador que roda cada exemplo do gabarito/ nas duas versões e compara o resultado de cada etapa, não só o final. Para cada diferença, mostre: a etapa, a posição onde ela começa e o tamanho de cada lado. Agrupe as diferenças parecidas e me mostre um resumo com quantos exemplos batem e os grupos de diferença, do maior pro menor.</div></div>
+<h2>05 · Escreva a versão nova</h2>
 <p>Uma parte de cada vez, sempre rodando o comparador</p>
 <p>Na Anthropic, o Claude escreveu a primeira versão do caminho principal da API em cerca de uma semana. O resto do trabalho foi fazer ela bater com a antiga.</p>
 <div class="lbl2">Pedido pra colar no Claude Code</div>
-<div class="code">Siga o plano aprovado e escreva a parte [NÚMERO] em [LINGUAGEM NOVA]. Copie exatamente o comportamento da versão antiga, inclusive o que parecer estranho, e não adivinhe: se não souber o que a versão antiga faz num caso, leia o código antigo ou me pergunte. No fim, rode o comparador e me mostre o resumo.
-06
-Corrija uma diferença por vez</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Siga o plano aprovado e escreva a parte [NÚMERO] em [LINGUAGEM NOVA]. Copie exatamente o comportamento da versão antiga, inclusive o que parecer estranho, e não adivinhe: se não souber o que a versão antiga faz num caso, leia o código antigo ou me pergunte. No fim, rode o comparador e me mostre o resumo.</div></div>
+<h2>06 · Corrija uma diferença por vez</h2>
 <p>E revise cada correção antes de aceitar</p>
 <p>Pegue o maior grupo de diferença do resumo. O Claude levanta uma hipótese, cria um exemplo que repete o problema, corrige e prova com um teste. Você revisa antes de aceitar.</p>
 <p>Fique de olho em atalho: na Anthropic, um agente fez as duas versões baterem copiando um texto pra arquivos, quando o certo era buscar esse texto no serviço de verdade. O comparador ficou feliz, mas o engenheiro recusou porque era código descartável.</p>
 <div class="lbl2">Pedido pra colar no Claude Code</div>
-<div class="code">Pegue o maior grupo de diferença do último resumo do comparador. 1) Diga qual você acha que é a causa. 2) Crie um exemplo que repete essa diferença. 3) Corrija a versão nova até o exemplo bater. 4) Crie um teste que falha com o código de antes e passa com o novo. 5) Rode o comparador de novo e me mostre se o grupo sumiu. Não mude a versão antiga e não use atalho que só faz o resultado bater: se a correção certa for maior, me explique antes.
-07
-Transforme cada correção em regra</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Pegue o maior grupo de diferença do último resumo do comparador. 1) Diga qual você acha que é a causa. 2) Crie um exemplo que repete essa diferença. 3) Corrija a versão nova até o exemplo bater. 4) Crie um teste que falha com o código de antes e passa com o novo. 5) Rode o comparador de novo e me mostre se o grupo sumiu. Não mude a versão antiga e não use atalho que só faz o resultado bater: se a correção certa for maior, me explique antes.</div></div>
+<h2>07 · Transforme cada correção em regra</h2>
 <p>Pra você não corrigir o mesmo erro duas vezes</p>
 <p>A Anthropic chamou isso de laço de memória: cada correção de um engenheiro virou uma regra que todo agente novo lê, uma busca pelo mesmo erro no resto do código e um teste. Um agente leu uns 60 comentários de revisão e propôs regras que foram pro CLAUDE.md.</p>
 <div class="lbl2">Pedido pra colar no Claude Code</div>
-<div class="code">Acabei de recusar/corrigir [O QUE ACONTECEU]. Escreva uma regra curta sobre isso no CLAUDE.md, procure no resto da versão nova outros lugares com o mesmo problema e me mostre a lista antes de corrigir.
-08
-Troque aos poucos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Acabei de recusar/corrigir [O QUE ACONTECEU]. Escreva uma regra curta sobre isso no CLAUDE.md, procure no resto da versão nova outros lugares com o mesmo problema e me mostre a lista antes de corrigir.</div></div>
+<h2>08 · Troque aos poucos</h2>
 <p>Só quando quase tudo bater</p>
 <p>A Anthropic levou o índice de entradas iguais de 24% a 99,6% antes de passar o tráfego público pro Rust, em setembro de 2026, e mudou os usuários aos poucos. Faça igual: use a versão nova primeiro num uso seu, depois numa parte pequena, e guarde a antiga pronta pra voltar.</p>
 <div class="lbl2">Pedido pra colar no Claude Code</div>
-<div class="code">Rode o comparador com todo o gabarito e me dê o relatório final: quantos exemplos batem, as diferenças que sobraram e, para cada uma, se é erro ou mudança de propósito. Depois me proponha um plano pra trocar a versão antiga pela nova aos poucos, com um jeito simples de voltar atrás.
-Bônus: as lições do texto da Anthropic
-Conferir virou o gargalo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Rode o comparador com todo o gabarito e me dê o relatório final: quantos exemplos batem, as diferenças que sobraram e, para cada uma, se é erro ou mudança de propósito. Depois me proponha um plano pra trocar a versão antiga pela nova aos poucos, com um jeito simples de voltar atrás.</div></div>
+<p>Bônus: as lições do texto da Anthropic
+Conferir virou o gargalo</p>
 <p>Escrever código ficou rápido. O que limita o tamanho do projeto é a velocidade com que você consegue provar que o resultado está certo.</p>
 <p>Teste adaptado pode mentir</p>
 <p>Ao revisar os testes passados pra versão nova, a Anthropic achou mais de 100 verificações enfraquecidas: o teste passava com o código errado. Revise os testes que o Claude muda.</p>
@@ -65,16 +56,5 @@ Conferir virou o gargalo</div>
 <p>Pra atacar mais de uma diferença de uma vez, abra outra sessão isolada com claude --worktree nome-da-tarefa: cada uma trabalha numa cópia separada e uma não atropela a outra.</p>
 <p>Privacidade primeiro</p>
 <p>A Anthropic comparou as versões sem ler os pedidos dos clientes, só a marca de cada diferença. No seu gabarito, use exemplos sem dado pessoal.</p>
-<p>Links
-Migrating our Messages API to Rust
-Blog de engenharia da Anthropic (em inglês)
-CLAUDE.md e memória do projeto
-Documentação do Claude Code
-Modo de planejamento e worktrees
-Documentação do Claude Code
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pequeno: escolha um script que você já usa toda semana e faça o gabarito antes de qualquer outra coisa. Com o gabarito pronto, o Claude pode errar à vontade, porque o comparador avisa. Sem ele, você só descobre o erro quando alguém reclama.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n55/guia.pdf">https://guias.avoraai.io/n55/guia.pdf</a></td><td>Caminho padrão /n55/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n55</td><td><a href="https://guias.avoraai.io/n55/obrigado">https://guias.avoraai.io/n55/obrigado</a></td></tr><tr><td>Migrating our Messages API to Rust Blog de engenharia da Anthropic (em inglês)</td><td><a href="https://www.anthropic.com/research/migrating-api-to-rust">https://www.anthropic.com/research/migrating-api-to-rust</a></td></tr><tr><td>CLAUDE.md e memória do projeto Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Modo de planejamento e worktrees Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/common-workflows">https://code.claude.com/docs/en/common-workflows</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgSk6MeFnv3/">https://www.instagram.com/p/DgSk6MeFnv3/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgSk6MeFnv3//">instagram.com/p/DgSk6MeFnv3/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: anthropic-reescreveu-api-rust.</footer></div></body></html>
+<p>Comece pequeno: escolha um script que você já usa toda semana e faça o gabarito antes de qualquer outra coisa. Com o gabarito pronto, o Claude pode errar à vontade, porque o comparador avisa. Sem ele, você só descobre o erro quando alguém reclama.</p></div><h2>Links</h2><ul class="links"><li><a href="https://www.anthropic.com/research/migrating-api-to-rust">Migrating our Messages API to Rust Blog de engenharia da Anthropic (em inglês)</a><span>anthropic.com</span></li><li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md e memória do projeto Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/common-workflows">Modo de planejamento e worktrees Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DgSk6MeFnv3/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

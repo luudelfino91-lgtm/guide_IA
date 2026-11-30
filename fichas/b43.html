@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b43 · As 7 ferramentas grátis que as gigantes da IA liberaram — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>As 7 ferramentas grátis que as gigantes da IA liberaram</h1><p class="lead">Guia b43 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>As 7 ferramentas grátis que as gigantes da IA liberaram</p>
-<p>Meta, Google, Microsoft, ByteDance (a dona do TikTok) e Cloudflare publicaram no GitHub ferramentas de IA que elas mesmas criaram: recorte de vídeo, música ao vivo, transcrição de reunião, edição de vídeo por texto, separação de som, lip-sync e um criador de apps. O código e os modelos são de graça pra baixar e usar, cada um com a sua licença.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b43 · As 7 ferramentas grátis que as gigantes da IA liberaram</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 7 ferramentas grátis que as gigantes da IA liberaram</h1><p class="meta-line"><span class="id">b43</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/b43/obrigado">ver original</a></p><div class="raw"><p>Meta, Google, Microsoft, ByteDance (a dona do TikTok) e Cloudflare publicaram no GitHub ferramentas de IA que elas mesmas criaram: recorte de vídeo, música ao vivo, transcrição de reunião, edição de vídeo por texto, separação de som, lip-sync e um criador de apps. O código e os modelos são de graça pra baixar e usar, cada um com a sua licença.</p>
 <p>Grátis não quer dizer sem custo nenhum. Cinco delas só rodam no seu computador com uma placa de vídeo NVIDIA (ou num servidor com GPU alugado por hora). O Magenta roda num Mac com chip Apple. O VibeSDK roda na sua conta da Cloudflare, que cobra a hospedagem. Pra testar antes de instalar, cinco têm versão no navegador, e o link está em cada passo.</p>
 <p>Por que salvar agora: projeto aberto também sai do ar. Em setembro de 2025, a Microsoft tirou do repositório o código do VibeVoice-TTS, o gerador de voz da família, depois de ver uso indevido. Tudo aqui foi conferido nos repositórios e sites oficiais em 20 de outubro de 2026. Estrelas, versões e preços mudam, então confira no link de cada um.</p>
 <p>As 7 ferramentas, uma por uma</p>
@@ -11,12 +9,12 @@
 <p>Testar sem instalar: no Segment Anything Playground (link nos recursos), aceite os termos e escolha Create video cutouts. O próprio site avisa que é uma demo de pesquisa, só pra uso pessoal e não comercial. Lá dá pra recortar, desfocar o fundo, contornar e clonar com um clique.</p>
 <p>Pra rodar no seu computador: Python 3.12, PyTorch e placa de vídeo NVIDIA com CUDA 12.6 ou mais novo. Os pesos do modelo pedem aprovação: entre em huggingface.co/facebook/sam3, peça acesso e, depois de aprovado, faça login com hf auth login.</p>
 <div class="lbl2">No terminal, um comando por vez (do README oficial)</div>
-<div class="code">conda create -n sam3 python=3.12
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">conda create -n sam3 python=3.12
 conda activate sam3
 pip install torch==2.10.0 torchvision --index-url https://download.pytorch.org/whl/cu128
 git clone https://github.com/facebookresearch/sam3.git
 cd sam3
-pip install -e &quot;.[notebooks]&quot;</div>
+pip install -e &quot;.[notebooks]&quot;</div></div>
 <p>Depois, rode jupyter notebook dentro da pasta sam3 e abra o exemplo de vídeo (o arquivo sam3_video_predictor_example.ipynb, na pasta examples). Troque o vídeo pelo seu e o texto pelo que você quer recortar.</p>
 <p>Jeito de usar no trabalho (com o modelo rodando no seu computador, não no Playground): recortar o produto ou a pessoa de um vídeo pra trocar o fundo, borrar placas e rostos de quem não autorizou aparecer, ou destacar um objeto numa cena.</p>
 <h2>02 · Magenta RealTime 2</h2>
@@ -26,13 +24,13 @@ pip install -e &quot;.[notebooks]&quot;</div>
 <p>O que precisa: um Mac com chip Apple. O modelo pequeno roda ao vivo em qualquer MacBook com chip Apple, até no Air. O maior pede um M3 Pro, um M2 Max ou mais forte. Na primeira vez, o app baixa o modelo: uns 450 MB o pequeno e 2,5 GB o maior.</p>
 <p>Sem terminal: baixe o pacote de apps no site (link nos recursos), descompacte e dê dois cliques no app. São três: o Jam, pra tocar junto com estilos prontos, o Collider, pra misturar estilos numa tela, e o MRT2, que também vira plugin no seu programa de música. Antes, deixe o áudio do Mac em 48 kHz, no app Configuração de Áudio e MIDI.</p>
 <div class="lbl2">Prefere o terminal? No Mac com chip Apple, um comando por vez</div>
-<div class="code">curl -LsSf https://astral.sh/uv/install.sh | sh
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -LsSf https://astral.sh/uv/install.sh | sh
 uv venv --python 3.12
 source .venv/bin/activate
 uv pip install &quot;magenta-rt[mlx]&quot;
 mrt models init
 mrt models download
-mrt mlx generate --prompt &quot;disco funk&quot; --duration 4.0 --model=mrt2_small</div>
+mrt mlx generate --prompt &quot;disco funk&quot; --duration 4.0 --model=mrt2_small</div></div>
 <p>O último comando gera 4 segundos de disco funk com o modelo pequeno. Troque o texto pelo estilo que quiser.</p>
 <p>Jeito de usar no trabalho: criar trilha original pra Reels, anúncio e podcast, ou um tema próprio pra marca. Toque, grave e edite no seu programa de vídeo.</p>
 <h2>03 · VibeVoice-ASR</h2>
@@ -42,10 +40,10 @@ mrt mlx generate --prompt &quot;disco funk&quot; --duration 4.0 --model=mrt2_sma
 <p>Testar sem instalar: a Microsoft tem uma demo grátis no Hugging Face (link nos recursos) com a versão leve, que roda sem placa de vídeo. Ela corta o áudio em 40 segundos e entende 7 idiomas, português incluído. O playground da versão completa, que aceitava 1 hora, estava fora do ar em 20/10/2026.</p>
 <p>Versão completa no seu computador: precisa de placa de vídeo NVIDIA. A Microsoft recomenda rodar dentro do contêiner de PyTorch da NVIDIA, no Docker: o comando docker run está na documentação do VibeVoice-ASR, no link do repositório.</p>
 <div class="lbl2">Dentro do contêiner, no terminal</div>
-<div class="code">git clone https://github.com/microsoft/VibeVoice.git
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/microsoft/VibeVoice.git
 cd VibeVoice
 pip install -e .
-python demo/vibevoice_asr_gradio_demo.py --model_path microsoft/VibeVoice-ASR --share</div>
+python demo/vibevoice_asr_gradio_demo.py --model_path microsoft/VibeVoice-ASR --share</div></div>
 <p>O último comando abre a tela da demo no seu computador. O --share cria também um link público temporário: tire ele se o áudio for confidencial.</p>
 <p>Jeito de usar no trabalho: transcrever reunião com cliente, aula, entrevista ou podcast, com quem falou o quê. Depois, cole a transcrição no Claude e peça: faz a ata dessa reunião, com as decisões e os próximos passos de cada pessoa.</p>
 <h2>04 · Bernini</h2>
@@ -54,9 +52,9 @@ python demo/vibevoice_asr_gradio_demo.py --model_path microsoft/VibeVoice-ASR --
 <p>Licença: Apache 2.0, no código e nos modelos: pode usar até em trabalho pago. 1,3 mil estrelas.</p>
 <p>O que precisa: é a mais pesada da lista. A ByteDance recomenda placa de vídeo de servidor (NVIDIA H100) e CUDA 12.6. Tem uma versão menor, o Bernini-R 1.3B, que segundo a própria ByteDance fica perto da grande em tarefas simples: trocar o estilo, tirar legenda e editar um pedaço da cena. Não tem demo oficial no ar, então sem GPU em casa o caminho é alugar um servidor com GPU por hora.</p>
 <div class="lbl2">No servidor com GPU (Python 3.11), um comando por vez</div>
-<div class="code">git clone https://github.com/bytedance/Bernini.git bernini &amp;&amp; cd bernini
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/bytedance/Bernini.git bernini &amp;&amp; cd bernini
 pip install -r requirements.txt
-pip install --no-deps git+https://github.com/ByteDance-Seed/VeOmni.git@v0.1.11</div>
+pip install --no-deps git+https://github.com/ByteDance-Seed/VeOmni.git@v0.1.11</div></div>
 <p>Os comandos pra baixar os modelos e abrir a tela de edição estão em docs/bernini.md (o modelo completo) e docs/bernini_r.md (o menor). Os exemplos do projeto escrevem o pedido em inglês, como Remove the white sheep on the left side of the video.</p>
 <p>Jeito de usar no trabalho: limpar um vídeo seu ou de cliente (tirar um objeto, uma placa, a legenda queimada), fazer versões de um anúncio com outro fundo ou outro clima, ou pôr o produto numa cena que já existe. Use só em vídeo seu ou com autorização.</p>
 <h2>05 · SAM Audio</h2>
@@ -66,10 +64,10 @@ pip install --no-deps git+https://github.com/ByteDance-Seed/VeOmni.git@v0.1.11</
 <p>Testar sem instalar: no mesmo Segment Anything Playground, escolha Isolate sounds (uso pessoal e não comercial).</p>
 <p>Pra rodar no seu computador: Python 3.11 ou mais novo e, de preferência, placa de vídeo NVIDIA. Os modelos vêm em três tamanhos e também pedem aprovação no Hugging Face, em huggingface.co/facebook/sam-audio-large.</p>
 <div class="lbl2">No terminal, depois do acesso aprovado</div>
-<div class="code">git clone https://github.com/facebookresearch/sam-audio.git
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/facebookresearch/sam-audio.git
 cd sam-audio
 pip install .
-hf auth login</div>
+hf auth login</div></div>
 <p>Os exemplos de código pra cada jeito de pedir estão na pasta examples do repositório. No texto, o projeto pede frases curtas e em minúsculas: thunder, e não Thunder can be heard in the background.</p>
 <p>Jeito de usar no trabalho: limpar a voz de uma gravação com barulho (peça man speaking ou woman speaking), tirar a música de fundo de um vídeo seu pra trocar por outra, ou separar um instrumento pra estudar.</p>
 <h2>06 · LatentSync</h2>
@@ -79,10 +77,10 @@ hf auth login</div>
 <p>Testar sem instalar: tem uma versão no Hugging Face feita pela comunidade (link nos recursos), que usa a cota grátis de GPU do próprio Hugging Face. Ela não é da ByteDance e pode sair do ar.</p>
 <p>Pra rodar no seu computador: Linux com placa de vídeo NVIDIA de 18 GB de memória pra versão 1.6, ou de 8 GB pra versão 1.5.</p>
 <div class="lbl2">No terminal (Linux com placa NVIDIA e conda)</div>
-<div class="code">git clone https://github.com/bytedance/LatentSync.git
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/bytedance/LatentSync.git
 cd LatentSync
 source setup_env.sh
-python gradio_app.py</div>
+python gradio_app.py</div></div>
 <p>O setup_env.sh instala tudo e baixa os modelos, e o gradio_app.py abre a tela onde você sobe o vídeo e o áudio. Os ajustes que o projeto sugere: inference_steps de 20 a 50 (mais alto, imagem melhor e mais lenta) e guidance_scale de 1 a 3 (mais alto, boca mais certa, mas a imagem pode tremer).</p>
 <p>Jeito de usar no trabalho: fazer a versão em inglês ou espanhol de um vídeo seu ou de um anúncio, com a voz dublada. Só use com o rosto de quem autorizou.</p>
 <h2>07 · VibeSDK</h2>
@@ -92,11 +90,11 @@ python gradio_app.py</div>
 <p>Quanto custa: o código é grátis (licença MIT, 5,4 mil estrelas). Pra subir o seu, a Cloudflare pede o plano Workers Paid (a partir de US$ 5 por mês) e o Workers for Platforms (US$ 25 por mês), que publica as prévias dos apps, além de um domínio e da chave de API do modelo de IA, cobrada por uso.</p>
 <p>Testar sem instalar: a própria Cloudflare deixa a versão dela no ar, em build.cloudflare.dev (pede login).</p>
 <div class="lbl2">Pra montar o seu (precisa de Node.js 18 ou mais novo, Bun e conta na Cloudflare)</div>
-<div class="code">git clone https://github.com/cloudflare/vibesdk.git
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/cloudflare/vibesdk.git
 cd vibesdk
 bun install
 bun run setup
-bun run dev</div>
+bun run dev</div></div>
 <p>O bun run setup pergunta o domínio, cria os recursos na sua conta da Cloudflare e pede as chaves dos modelos: escolha a Anthropic pra usar o Claude. Depois, abra http://localhost:5173. Pra publicar, use o botão Deploy to Cloudflare do repositório ou o bun run deploy.</p>
 <p>Jeito de usar no trabalho: quem cria sites e sistemas pra clientes pode oferecer a plataforma com a própria marca, pra cada cliente montar as ferramentas internas dele.</p>
 <p>Bônus: antes de baixar
@@ -144,4 +142,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Se você grava reunião, comece pelo VibeVoice: a transcrição com quem falou o quê, colada no Claude, vira a ata com os próximos passos de cada um. Se você tem Mac, baixe o Magenta e crie a trilha do seu próximo Reels. O resto, teste primeiro no navegador e só instale o que for usar de verdade.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b43/guia.pdf">https://guias.avoraai.io/b43/guia.pdf</a></td><td>Caminho padrão /b43/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b43</td><td><a href="https://guias.avoraai.io/b43/obrigado">https://guias.avoraai.io/b43/obrigado</a></td></tr><tr><td>SAM 3 1 · facebookresearch/sam3</td><td><a href="https://github.com/facebookresearch/sam3">https://github.com/facebookresearch/sam3</a></td></tr><tr><td>Magenta RealTime 2 2 · magenta/magenta-realtime</td><td><a href="https://github.com/magenta/magenta-realtime">https://github.com/magenta/magenta-realtime</a></td></tr><tr><td>VibeVoice 3 · microsoft/VibeVoice</td><td><a href="https://github.com/microsoft/VibeVoice">https://github.com/microsoft/VibeVoice</a></td></tr><tr><td>Bernini 4 · bytedance/Bernini</td><td><a href="https://github.com/bytedance/Bernini">https://github.com/bytedance/Bernini</a></td></tr><tr><td>SAM Audio 5 · facebookresearch/sam-audio</td><td><a href="https://github.com/facebookresearch/sam-audio">https://github.com/facebookresearch/sam-audio</a></td></tr><tr><td>LatentSync 6 · bytedance/LatentSync</td><td><a href="https://github.com/bytedance/LatentSync">https://github.com/bytedance/LatentSync</a></td></tr><tr><td>VibeSDK 7 · cloudflare/vibesdk</td><td><a href="https://github.com/cloudflare/vibesdk">https://github.com/cloudflare/vibesdk</a></td></tr><tr><td>Segment Anything Playground Testar o SAM 3 e o SAM Audio</td><td><a href="https://aidemos.meta.com/segment-anything">https://aidemos.meta.com/segment-anything</a></td></tr><tr><td>Apps do Magenta RealTime 2 Download pra Mac com chip Apple</td><td><a href="https://magenta.withgoogle.com/mrt2">https://magenta.withgoogle.com/mrt2</a></td></tr><tr><td>Demo do VibeVoice-ASR (versão leve) Hugging Face · Microsoft</td><td><a href="https://huggingface.co/spaces/microsoft/vibevoice-asr-bitnet-demo">https://huggingface.co/spaces/microsoft/vibevoice-asr-bitnet-demo</a></td></tr><tr><td>Documentação do VibeVoice-ASR Instalação com Docker</td><td><a href="https://github.com/microsoft/VibeVoice/blob/main/docs/vibevoice-asr.md">https://github.com/microsoft/VibeVoice/blob/main/docs/vibevoice-asr.md</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DeuwfTDiZf-/">instagram.com/p/DeuwfTDiZf-</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 7-ferramentas-gratis-big-techs.</footer></div></body></html>
+<p>Se você grava reunião, comece pelo VibeVoice: a transcrição com quem falou o quê, colada no Claude, vira a ata com os próximos passos de cada um. Se você tem Mac, baixe o Magenta e crie a trilha do seu próximo Reels. O resto, teste primeiro no navegador e só instale o que for usar de verdade.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/facebookresearch/sam3">SAM 3 1 · facebookresearch/sam3</a><span>github.com</span></li><li><a href="https://github.com/magenta/magenta-realtime">Magenta RealTime 2 2 · magenta/magenta-realtime</a><span>github.com</span></li><li><a href="https://github.com/microsoft/VibeVoice">VibeVoice 3 · microsoft/VibeVoice</a><span>github.com</span></li><li><a href="https://github.com/bytedance/Bernini">Bernini 4 · bytedance/Bernini</a><span>github.com</span></li><li><a href="https://github.com/facebookresearch/sam-audio">SAM Audio 5 · facebookresearch/sam-audio</a><span>github.com</span></li><li><a href="https://github.com/bytedance/LatentSync">LatentSync 6 · bytedance/LatentSync</a><span>github.com</span></li><li><a href="https://github.com/cloudflare/vibesdk">VibeSDK 7 · cloudflare/vibesdk</a><span>github.com</span></li><li><a href="https://aidemos.meta.com/segment-anything">Segment Anything Playground Testar o SAM 3 e o SAM Audio</a><span>aidemos.meta.com</span></li><li><a href="https://magenta.withgoogle.com/mrt2">Apps do Magenta RealTime 2 Download pra Mac com chip Apple</a><span>magenta.withgoogle.com</span></li><li><a href="https://huggingface.co/spaces/microsoft/vibevoice-asr-bitnet-demo">Demo do VibeVoice-ASR (versão leve) Hugging Face · Microsoft</a><span>huggingface.co</span></li><li><a href="https://github.com/microsoft/VibeVoice/blob/main/docs/vibevoice-asr.md">Documentação do VibeVoice-ASR Instalação com Docker</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DeuwfTDiZf-">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n15 · O mapa pra montar o cérebro da sua empresa no Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O mapa pra montar o cérebro da sua empresa no Claude</h1><p class="lead">Guia n15 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O mapa pra montar o cérebro da sua empresa no Claude</p>
-<p>Mais um chatbot não muda a sua empresa. O que muda é um cérebro: um sistema que sabe qual modelo usar em cada pedido, lembra das pessoas, dos projetos e dos documentos, e age nas ferramentas que você já usa.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n15 · O mapa pra montar o cérebro da sua empresa no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O mapa pra montar o cérebro da sua empresa no Claude</h1><p class="meta-line"><span class="id">n15</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/n15/obrigado">ver original</a></p><div class="raw"><p>Mais um chatbot não muda a sua empresa. O que muda é um cérebro: um sistema que sabe qual modelo usar em cada pedido, lembra das pessoas, dos projetos e dos documentos, e age nas ferramentas que você já usa.</p>
 <p>Dá pra montar isso com o que o Claude já tem: modelos de tamanhos diferentes, projetos, memória, conectores e pesquisa. Este guia é o mapa, peça por peça, com os prompts prontos.</p>
 <p>O passo a passo</p>
 <h2>01 · O que você precisa</h2>
@@ -27,23 +25,27 @@
 <p>Pra quem usa pela API, o preço por milhão de tokens de entrada é a partir de US$ 0,10 no Haiku, US$ 2 no Sonnet, US$ 4 no Opus e US$ 8 no Fable (tabela oficial nos links do fim).</p>
 <p>No app, você escolhe o modelo no seletor da conversa. O jeito mais fácil de ter um orquestrador é um triador: uma conversa no Haiku que recebe o pedido e diz pra onde ele vai. Cole o prompt abaixo nas instruções de um projeto chamado &quot;Triagem&quot;.</p>
 <div class="lbl2">Prompt 1: o triador (projeto Triagem, no Haiku)</div>
-<div class="code">Você é o triador da &lt;nome da empresa&gt;. Eu vou colar pedidos do dia a dia. Pra cada pedido, responde só com este formato:</div>
-<p>- Tipo: simples e repetido / dia a dia / difícil e longo
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é o triador da &lt;nome da empresa&gt;. Eu vou colar pedidos do dia a dia. Pra cada pedido, responde só com este formato:
+
+- Tipo: simples e repetido / dia a dia / difícil e longo
 - Modelo: Haiku 5.5 (simples e repetido) / Sonnet 5.5 (dia a dia) / Opus 5.5 (difícil e longo) / Fable 5.2 (só se for raciocínio muito pesado)
 - Projeto: &lt;Vendas, Suporte, Financeiro, Operações ou Pesquisa&gt;
 - Precisa de: conectores (quais) / busca na web / documentos do projeto / nada disso
-- Pedido reescrito: o pedido pronto pra colar no projeto certo, com o objetivo, o contexto que falta e o formato da entrega</p>
-<p>Regras:
+- Pedido reescrito: o pedido pronto pra colar no projeto certo, com o objetivo, o contexto que falta e o formato da entrega
+
+Regras:
 - Na dúvida entre dois modelos, escolhe o mais barato e me avisa o que faria subir de nível.
-- Se faltar informação pra executar, faz no máximo 2 perguntas antes de classificar.</p>
+- Se faltar informação pra executar, faz no máximo 2 perguntas antes de classificar.</div></div>
 <h2>04 · O orquestrador automático no Claude Code</h2>
 <p>Prompt 2 de 5 (opcional)</p>
 <p>No Claude Code, o orquestrador pode trabalhar sozinho: o Claude passa partes do trabalho pra subagentes, e cada subagente roda no modelo que você escolher (haiku, sonnet, opus, fable ou inherit, que usa o mesmo da conversa). A documentação oficial cita isso como forma de controlar custo: mandar tarefas pra modelos mais rápidos e baratos, como o Haiku.</p>
 <p>Você não precisa escrever o arquivo: peça ao Claude Code com o prompt abaixo. Ele cria o arquivo em .claude/agents/ com o nome, a descrição, as ferramentas e o modelo. Depois, abra o arquivo e confira se está model: haiku.</p>
 <div class="lbl2">Prompt 2: criar o subagente triador (Claude Code)</div>
-<div class="code">Cria um subagente de projeto em .claude/agents/ chamado triagem. Ele usa o modelo haiku e só lê arquivos (sem editar nada).</div>
-<p>O trabalho dele: receber um pedido, classificar como simples, dia a dia ou difícil, dizer quais arquivos e pastas do projeto são o contexto certo e devolver um resumo curto pra eu continuar a tarefa.</p>
-<p>Na descrição, deixa claro que ele deve ser usado no começo de toda tarefa nova, antes de qualquer trabalho grande.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um subagente de projeto em .claude/agents/ chamado triagem. Ele usa o modelo haiku e só lê arquivos (sem editar nada).
+
+O trabalho dele: receber um pedido, classificar como simples, dia a dia ou difícil, dizer quais arquivos e pastas do projeto são o contexto certo e devolver um resumo curto pra eu continuar a tarefa.
+
+Na descrição, deixa claro que ele deve ser usado no começo de toda tarefa nova, antes de qualquer trabalho grande.</div></div>
 <h2>05 · A memória em camadas</h2>
 <p>Prompt 3 de 5</p>
 <p>Não é uma memória só. São quatro camadas, e cada uma tem o seu lugar no Claude:</p>
@@ -53,14 +55,16 @@
 <p>4. Origem: o que muda todo dia (e-mails, agenda, planilhas, CRM) fica onde está e entra pelos conectores (passo 6).</p>
 <p>Importante: o que acontece numa conversa não passa pras outras do projeto, a não ser pela memória ou pelo que você pôr no conhecimento do projeto. Use o prompt abaixo pra montar as instruções da empresa.</p>
 <div class="lbl2">Prompt 3: as instruções da empresa</div>
-<div class="code">Me ajuda a escrever as instruções do projeto da &lt;nome da empresa&gt;. Me entrevista com no máximo 8 perguntas, uma por vez, sobre:</div>
-<p>1. O que a empresa vende e pra quem
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Me ajuda a escrever as instruções do projeto da &lt;nome da empresa&gt;. Me entrevista com no máximo 8 perguntas, uma por vez, sobre:
+
+1. O que a empresa vende e pra quem
 2. Como a equipe é organizada (áreas e quem decide o quê)
 3. O tom de voz (como falamos com clientes e entre nós)
 4. O que nunca pode acontecer (prometer prazo, dar desconto sem aprovação, falar de concorrente)
 5. Os documentos mais usados e onde ficam
-6. Os números que importam (metas, indicadores)</p>
-<p>No fim, me entrega um texto de instruções com no máximo 1 página, em tópicos curtos, pronto pra colar em &quot;Set project instructions&quot;.</p>
+6. Os números que importam (metas, indicadores)
+
+No fim, me entrega um texto de instruções com no máximo 1 página, em tópicos curtos, pronto pra colar em &quot;Set project instructions&quot;.</div></div>
 <h2>06 · Os conectores: o Claude nos seus apps</h2>
 <p>As ferramentas</p>
 <p>1. Vá em Customize &gt; Connectors e clique no + ao lado de Connectors. Escolha o app (Gmail, Google Calendar, Google Drive, Slack, Notion, HubSpot e muitos outros no diretório).</p>
@@ -83,27 +87,30 @@
 <p>4. Cada projeto tem a própria memória. Ele usa também a memória das suas conversas fora dos projetos, mas não a dos outros projetos. Pra deixar um projeto totalmente separado, desligue Use account memory na página dele.</p>
 <p>No Team e no Enterprise, dá pra compartilhar o projeto com a equipe (Share project), com permissão de só ver ou de editar.</p>
 <div class="lbl2">Prompt 4: as instruções de uma área</div>
-<div class="code">Escreve as instruções do projeto da área de &lt;Vendas / Suporte / Financeiro / Operações / Pesquisa&gt; da &lt;nome da empresa&gt;.</div>
-<p>Inclui:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreve as instruções do projeto da área de &lt;Vendas / Suporte / Financeiro / Operações / Pesquisa&gt; da &lt;nome da empresa&gt;.
+
+Inclui:
 - O objetivo da área em uma frase
 - As 5 tarefas que mais aparecem e o formato de entrega de cada uma (ex.: e-mail curto, tabela, lista de próximos passos)
 - Quais documentos do projeto usar em cada tarefa
 - Quais conectores podem ser usados e quais ações precisam da minha aprovação
-- O que fazer quando faltar informação (perguntar, nunca inventar número, prazo ou preço)</p>
-<p>Máximo de meia página, em tópicos.</p>
+- O que fazer quando faltar informação (perguntar, nunca inventar número, prazo ou preço)
+
+Máximo de meia página, em tópicos.</div></div>
 <h2>09 · O fluxo padrão: sempre o mesmo formato</h2>
 <p>Prompt 5 de 5</p>
 <p>Pra todo pedido seguir o mesmo ciclo (pedido → entender → buscar → escolher → responder → registrar), cole o bloco abaixo no fim das instruções de cada projeto.</p>
 <p>Exemplo de pedido: &quot;Resume as vendas do 3º trimestre e monta um plano.&quot; Com o fluxo, o Claude primeiro diz o plano, busca os números nos arquivos e nos conectores, entrega o resumo com o plano e fecha listando o que vale guardar.</p>
 <div class="lbl2">Prompt 5: o fluxo padrão (vai nas instruções)</div>
-<div class="code">Em todo pedido, segue este ciclo:</div>
-<p>1. Entender: reescreve o pedido em uma frase e, se faltar algo essencial, pergunta antes (no máximo 2 perguntas).
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Em todo pedido, segue este ciclo:
+
+1. Entender: reescreve o pedido em uma frase e, se faltar algo essencial, pergunta antes (no máximo 2 perguntas).
 2. Planejar: mostra o plano em até 4 passos antes de começar uma tarefa grande.
 3. Buscar: usa primeiro as instruções e os arquivos do projeto; depois os conectores ligados; a web só se precisar de dado de fora. Diz de onde veio cada número.
 4. Escolher: usa só as ferramentas que a tarefa precisa. Antes de enviar, apagar ou alterar algo em outro app, pede a minha aprovação.
 5. Responder: entrega no formato combinado, curto, com os próximos passos.
-6. Registrar: no fim, lista em até 3 tópicos o que vale lembrar (decisões, prazos, pessoas) e guarda na memória o que eu confirmar.
-Bônus: a montagem em uma semana
+6. Registrar: no fim, lista em até 3 tópicos o que vale lembrar (decisões, prazos, pessoas) e guarda na memória o que eu confirmar.</div></div>
+<p>Bônus: a montagem em uma semana
 Dia 1: a base</p>
 <p>Escreva as instruções da empresa (prompt 3) e crie o projeto Triagem no Haiku (prompt 1).</p>
 <p>Dia 2: a primeira área</p>
@@ -114,28 +121,5 @@ Dia 1: a base</p>
 <p>Cole o fluxo padrão (prompt 5) e libere uma ação com aprovação, como o rascunho de um e-mail.</p>
 <p>Dia 5: a segunda área</p>
 <p>Repita com a próxima área e ajuste as instruções com o que deu errado na semana. Depois, uma área nova por vez.</p>
-<p>Links oficiais
-Modelos do Claude (comparação e preços)
-Documentação da Anthropic
-Subagentes no Claude Code
-Documentação do Claude Code
-Como criar e gerenciar projetos
-Central de ajuda do Claude
-Busca nos documentos do projeto (RAG)
-Central de ajuda do Claude
-Memória e busca nas conversas
-Central de ajuda do Claude
-Como usar os conectores
-Central de ajuda do Claude
-Diretório de conectores
-Claude
-Busca na web
-Central de ajuda do Claude
-Research (pesquisa a fundo)
-Central de ajuda do Claude
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não tenta ligar tudo no primeiro dia. Começa com uma área e só com leitura: quando o Claude acertar de onde tira cada número, aí você libera as ações. Um cérebro que você confia vale mais que dez conectores ligados.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n15/guia.pdf">https://guias.avoraai.io/n15/guia.pdf</a></td><td>Caminho padrão /n15/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n15</td><td><a href="https://guias.avoraai.io/n15/obrigado">https://guias.avoraai.io/n15/obrigado</a></td></tr><tr><td>Modelos do Claude (comparação e preços) Documentação da Anthropic</td><td><a href="https://platform.claude.com/docs/en/about-claude/models/overview">https://platform.claude.com/docs/en/about-claude/models/overview</a></td></tr><tr><td>Subagentes no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Como criar e gerenciar projetos Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects</a></td></tr><tr><td>Busca nos documentos do projeto (RAG) Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects">https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects</a></td></tr><tr><td>Memória e busca nas conversas Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11817273">https://support.claude.com/en/articles/11817273</a></td></tr><tr><td>Como usar os conectores Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11176164">https://support.claude.com/en/articles/11176164</a></td></tr><tr><td>Diretório de conectores Claude</td><td><a href="https://claude.com/connectors">https://claude.com/connectors</a></td></tr><tr><td>Busca na web Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/10684626">https://support.claude.com/en/articles/10684626</a></td></tr><tr><td>Research (pesquisa a fundo) Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11088861">https://support.claude.com/en/articles/11088861</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgPQw8iISlh/">https://www.instagram.com/p/DgPQw8iISlh/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgPQw8iISlh//">instagram.com/p/DgPQw8iISlh/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: cerebro-ia-para-empresa.</footer></div></body></html>
+<p>Não tenta ligar tudo no primeiro dia. Começa com uma área e só com leitura: quando o Claude acertar de onde tira cada número, aí você libera as ações. Um cérebro que você confia vale mais que dez conectores ligados.</p></div><h2>Links</h2><ul class="links"><li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Modelos do Claude (comparação e preços) Documentação da Anthropic</a><span>platform.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">Como criar e gerenciar projetos Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/11473015-retrieval-augmented-generation-rag-for-projects">Busca nos documentos do projeto (RAG) Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/11817273">Memória e busca nas conversas Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/11176164">Como usar os conectores Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://claude.com/connectors">Diretório de conectores Claude</a><span>claude.com</span></li><li><a href="https://support.claude.com/en/articles/10684626">Busca na web Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/11088861">Research (pesquisa a fundo) Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.instagram.com/p/DgPQw8iISlh/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

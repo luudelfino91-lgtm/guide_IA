@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b29 · Transforme o seu dashboard num jogo interativo com o Opus 5.5 — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Transforme o seu dashboard num jogo interativo com o Opus 5.5</h1><p class="lead">Guia b29 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Transforme o seu dashboard num jogo interativo com o Opus 5.5</p>
-<p>Dashboard é aquela tela de números e gráficos que ninguém tem vontade de abrir. Aqui você pede pro Claude Opus 5.5 transformar os mesmos dados num mundo em 3D, como um jogo de simulação: os lugares viram cenário, o que se mexe vira caminhão, pessoa ou moto, e um clique em qualquer coisa mostra o que ela está fazendo.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b29 · Transforme o seu dashboard num jogo interativo com o Opus 5.5</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Transforme o seu dashboard num jogo interativo com o Opus 5.5</h1><p class="meta-line"><span class="id">b29</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/b29/obrigado">ver original</a></p><div class="raw"><p>Dashboard é aquela tela de números e gráficos que ninguém tem vontade de abrir. Aqui você pede pro Claude Opus 5.5 transformar os mesmos dados num mundo em 3D, como um jogo de simulação: os lugares viram cenário, o que se mexe vira caminhão, pessoa ou moto, e um clique em qualquer coisa mostra o que ela está fazendo.</p>
 <p>O armazém do carrossel foi montado pelo Claude Opus 5.5 com o prompt 2 deste guia e os dados de exemplo do passo 3, sem nenhuma linha de código escrita à mão. O prompt 1 vem antes, pra planejar o jogo com os seus dados, e os prompts 3, 4 e 5 são os ajustes que você pede depois, um de cada vez.</p>
 <p>O que você precisa: uma conta no claude.ai num plano pago, porque o Opus não aparece no plano grátis (o Pro custa US$ 20 por mês, ou US$ 17 por mês no anual). Os artifacts, que é onde o jogo aparece, vêm em todos os planos. Não precisa saber programar. Tudo foi conferido nas páginas oficiais em 20 de outubro de 2026.</p>
 <p>Da planilha ao jogo, passo a passo</p>
@@ -22,79 +20,86 @@
 <p>Copie a tabela do Excel ou do Google Planilhas e cole no chat, ou anexe o arquivo (CSV ou Excel) no clipe da caixa de mensagem. Funciona melhor quando os dados têm lugares (onde as coisas ficam), coisas que mudam (o que se mexe ou muda de status) e números (os indicadores).</p>
 <p>Pra testar antes com os seus, use os dados de exemplo abaixo. São os mesmos que montaram o armazém do carrossel: um centro de distribuição de mentira, com docas, caminhões, empilhadeiras e corredores de estoque.</p>
 <div class="lbl2">Dados de exemplo (cole junto com o prompt 1)</div>
-<div class="code">Centro de distribuição CD-01 (dados de exemplo)</div>
-<p>INDICADORES
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Centro de distribuição CD-01 (dados de exemplo)
+
+INDICADORES
 Estoque: 1.412 pallets (+15 hoje)
 Caminhões no pátio: 3 (1 chegando)
-Entregas no prazo: 96,6% (últimos 30 dias)</p>
-<p>DOCAS
+Entregas no prazo: 96,6% (últimos 30 dias)
+
+DOCAS
 doca | status | caminhão
 D1 | descarregando | TRK-201
 D2 | livre | -
 D3 | carregando | TRK-207
-D4 | em manutenção | -</p>
-<p>CAMINHÕES
+D4 | em manutenção | -
+
+CAMINHÕES
 caminhão | status | origem ou destino | carga | previsão
 TRK-201 | descarregando na D1 | vem de Campinas | 18 pallets | termina 10:40
 TRK-207 | carregando na D3 | vai pra Curitiba | 12 de 20 pallets | sai 11:15
-TRK-215 | a caminho | vem de Santos | 22 pallets | chega 11:30</p>
-<p>EMPILHADEIRAS
+TRK-215 | a caminho | vem de Santos | 22 pallets | chega 11:30
+
+EMPILHADEIRAS
 empilhadeira | operador | tarefa | bateria
 E-01 | Marcos | levando pallet da D1 pro corredor B | 75%
 E-02 | Ana | carregando o TRK-207 na D3 | 62%
-E-03 | - | parada, carregando a bateria | 18%</p>
-<p>CORREDORES DE ESTOQUE
+E-03 | - | parada, carregando a bateria | 18%
+
+CORREDORES DE ESTOQUE
 corredor | ocupação
 A | 92%
 B | 64%
-C | 38%</p>
+C | 38%</div></div>
 <h2>04 · Prompt 1: planeje o mundo do jogo</h2>
 <p>O Claude mostra o plano numa tabela antes de construir</p>
 <p>Cole o prompt e, no lugar indicado, os seus dados (ou os de exemplo). Pedir o plano antes evita que o Claude invente o que você não queria.</p>
 <div class="lbl2">Prompt 1 · cole no chat com o Opus 5.5</div>
-<div class="code">Quero transformar o meu dashboard num jogo 3D que dá pra clicar e explorar. Os dados estão abaixo.</div>
-<p>Antes de construir, me mostre numa tabela como você traduziria esses dados num mundo de jogo:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero transformar o meu dashboard num jogo 3D que dá pra clicar e explorar. Os dados estão abaixo.
+
+Antes de construir, me mostre numa tabela como você traduziria esses dados num mundo de jogo:
 - o que vira cenário (os lugares fixos);
 - o que vira personagem ou veículo (o que se mexe);
 - que número ou cor aparece em cima de cada coisa;
 - que acontecimento vira animação;
-- o que aparece quando eu clicar em cada coisa.</p>
-<p>Não escreva código ainda. Espere eu aprovar.</p>
-<p>DADOS:
-[cole aqui a sua planilha ou os dados de exemplo]</p>
+- o que aparece quando eu clicar em cada coisa.
+
+Não escreva código ainda. Espere eu aprovar.
+
+DADOS:
+[cole aqui a sua planilha ou os dados de exemplo]</div></div>
 <p>Leia a tabela com calma. Quer mudar alguma coisa? Diga antes de aprovar, por exemplo: o corredor A tem que ficar perto da doca 1 ou a bateria baixa tem que piscar em vermelho.</p>
 <h2>05 · Prompt 2: monte a cena em 3D</h2>
 <p>Foi esse que montou o armazém do carrossel</p>
 <p>Com o plano do jeito que você quer, mande o prompt 2. O Claude escreve o jogo inteiro e ele abre num artifact, ao lado da conversa.</p>
 <div class="lbl2">Prompt 2 · mande depois do plano</div>
-<div class="code">Aprovado. Agora crie o artifact: uma página só, em HTML com Three.js, com o mundo que você planejou.</div>
-<p>- Cena 3D em visão isométrica, estilo maquete low-poly, com cores claras e suaves e sombras macias.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Aprovado. Agora crie o artifact: uma página só, em HTML com Three.js, com o mundo que você planejou.
+
+- Cena 3D em visão isométrica, estilo maquete low-poly, com cores claras e suaves e sombras macias.
 - Tudo se mexendo: os veículos e as pessoas fazem o trabalho de verdade (chegam, levam, entregam), e os números da tela mudam conforme isso acontece.
 - Clicar em qualquer coisa abre um painel lateral com o que ela está fazendo agora.
 - Por cima da cena, a interface de um dashboard: os indicadores principais em cards no topo, uma linha do tempo com as etapas do processo embaixo e a lista dos lugares com o status de cada um.
 - A câmera gira, aproxima e arrasta com o mouse e com o dedo no celular.
-- Tudo em português, com um selo &quot;dados de exemplo&quot; no topo enquanto os dados forem de exemplo.</p>
+- Tudo em português, com um selo &quot;dados de exemplo&quot; no topo enquanto os dados forem de exemplo.</div></div>
 <p>No artifact, arraste pra girar a câmera, use a rodinha do mouse (ou a pinça, no celular) pra aproximar e clique em qualquer coisa pra abrir o painel. Pra ver maior, abra o artifact em tela cheia.</p>
 <p>Veio algo estranho? Diga o que você viu, do seu jeito: a tela ficou branca, o caminhão atravessa o galpão, o painel cobre a cena. O Claude corrige no mesmo artifact.</p>
 <h2>06 · Prompt 3: troque pelos seus dados</h2>
 <p>Mantém o visual, muda os números</p>
 <p>Anexe a sua planilha (ou cole a tabela) junto com este prompt, no mesmo chat.</p>
 <div class="lbl2">Prompt 3</div>
-<div class="code">Troque os dados de exemplo pelos da planilha que eu anexei. Mantenha o visual e tire o selo de dados de exemplo. Se faltar alguma informação, me pergunte em vez de inventar.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Troque os dados de exemplo pelos da planilha que eu anexei. Mantenha o visual e tire o selo de dados de exemplo. Se faltar alguma informação, me pergunte em vez de inventar.</div></div>
 <p>A sua planilha é de outro negócio? Mande primeiro o prompt 1 com ela, num chat novo: o Claude planeja um mundo novo (um restaurante, uma clínica) em vez de um armazém.</p>
 <h2>07 · Prompt 4: alertas e controles</h2>
 <p>O que precisa de atenção aparece sozinho</p>
 <p>Troque os exemplos entre parênteses pelos limites que fazem sentido no seu negócio.</p>
 <div class="lbl2">Prompt 4</div>
-<div class="code">Adicione alertas: quando algo passar do limite (por exemplo, bateria abaixo de 20% ou caminhão esperando mais de 30 minutos), o objeto fica vermelho e aparece um aviso no canto da tela. Adicione também botões pra pausar e acelerar o movimento.
-08
-Prompt 5: deixe bom no celular</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Adicione alertas: quando algo passar do limite (por exemplo, bateria abaixo de 20% ou caminhão esperando mais de 30 minutos), o objeto fica vermelho e aparece um aviso no canto da tela. Adicione também botões pra pausar e acelerar o movimento.</div></div>
+<h2>08 · Prompt 5: deixe bom no celular</h2>
 <p>Pra mandar o link pro time</p>
 <p>Mande quando o jogo já estiver do jeito que você quer no computador.</p>
 <div class="lbl2">Prompt 5</div>
-<div class="code">Deixe o artifact bom no celular: toque pra selecionar, pinça pra aproximar, os painéis não podem cobrir a cena e os textos têm que dar pra ler.
-09
-Compartilhe</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Deixe o artifact bom no celular: toque pra selecionar, pinça pra aproximar, os painéis não podem cobrir a cena e os textos têm que dar pra ler.</div></div>
+<h2>09 · Compartilhe</h2>
 <p>O artifact começa privado</p>
 <p>Só você vê o artifact até compartilhar. Pra mandar pro time, abra o artifact, clique em Share e, em quem tem acesso, escolha Anyone with the link (qualquer pessoa com o link). Nos planos Pro e Max essa opção já aparece. No Team e no Enterprise, ela depende de o dono da conta liberar o compartilhamento externo. Depois, é só copiar o link e mandar.</p>
 <p>Atenção: quem abrir o link precisa de uma conta no Claude (pode ser a grátis). Se o jogo usa dados da empresa, pense duas vezes antes de mandar o link pra fora.</p>
@@ -135,4 +140,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Faça a primeira vez com os dados de exemplo, pra ver o jogo funcionando antes de mexer nos seus. Depois, peça um ajuste por mensagem: se algo sair errado, você sabe na hora qual pedido causou. E guarde o plano do prompt 1: ele é o mapa pra refazer o jogo com outra planilha.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b29/guia.pdf">https://guias.avoraai.io/b29/guia.pdf</a></td><td>Caminho padrão /b29/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b29</td><td><a href="https://guias.avoraai.io/b29/obrigado">https://guias.avoraai.io/b29/obrigado</a></td></tr><tr><td>Claude claude.ai</td><td><a href="https://claude.ai">https://claude.ai</a></td></tr><tr><td>Planos e preços do Claude claude.com/pricing</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>O que são artifacts e como usar Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them</a></td></tr><tr><td>Como compartilhar um artifact Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9547008-share-artifacts">https://support.claude.com/en/articles/9547008-share-artifacts</a></td></tr><tr><td>Claude Opus 5.5 Anúncio oficial da Anthropic</td><td><a href="https://www.anthropic.com/claude-opus-5-5">https://www.anthropic.com/claude-opus-5-5</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DeuMtCmluvr/">instagram.com/p/DeuMtCmluvr</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: dashboard-vira-jogo-opus.</footer></div></body></html>
+<p>Faça a primeira vez com os dados de exemplo, pra ver o jogo funcionando antes de mexer nos seus. Depois, peça um ajuste por mensagem: se algo sair errado, você sabe na hora qual pedido causou. E guarde o plano do prompt 1: ele é o mapa pra refazer o jogo com outra planilha.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.ai">Claude claude.ai</a><span>claude.ai</span></li><li><a href="https://claude.com/pricing">Planos e preços do Claude claude.com/pricing</a><span>claude.com</span></li><li><a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">O que são artifacts e como usar Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9547008-share-artifacts">Como compartilhar um artifact Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.anthropic.com/claude-opus-5-5">Claude Opus 5.5 Anúncio oficial da Anthropic</a><span>anthropic.com</span></li><li><a href="https://www.instagram.com/p/DeuMtCmluvr">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

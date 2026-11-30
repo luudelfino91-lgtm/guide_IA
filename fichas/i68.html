@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i68 · Ruflo: o seu time de agentes no Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Ruflo: o seu time de agentes no Claude Code</h1><p class="lead">Guia i68 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Ruflo: o seu time de agentes no Claude Code</p>
-<p>O Ruflo é um projeto de código aberto no GitHub (ruvnet/ruflo), grátis e com licença MIT, criado por Reuven Cohen em junho de 2025 com o nome de Claude Flow. Em 8 de novembro de 2026 ele tinha mais de 81 mil estrelas e continuava sendo atualizado (a última mudança era da véspera).</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>i68 · Ruflo: o seu time de agentes no Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Ruflo: o seu time de agentes no Claude Code</h1><p class="meta-line"><span class="id">i68</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/i68/obrigado">ver original</a></p><div class="raw"><p>O Ruflo é um projeto de código aberto no GitHub (ruvnet/ruflo), grátis e com licença MIT, criado por Reuven Cohen em junho de 2025 com o nome de Claude Flow. Em 8 de novembro de 2026 ele tinha mais de 81 mil estrelas e continuava sendo atualizado (a última mudança era da véspera).</p>
 <p>Ele funciona por cima do Claude Code (a versão do Claude que trabalha com os arquivos do seu computador, nos planos pagos) e também do Codex. Você continua pedindo do jeito de sempre; o Ruflo coloca no projeto mais de 100 agentes especialistas (contamos 108 arquivos na pasta de agentes), uma memória compartilhada do projeto e regras que dividem o trabalho: um planeja, outro pesquisa, outro constrói, outro testa e outro revisa.</p>
 <p>O projeto é grátis, mas o uso do Claude não: cada agente que trabalha gasta do seu limite. Por isso o guia começa pequeno. Para uma mudança de duas linhas, um agente só resolve melhor que um time inteiro (a própria documentação do Ruflo diz isso).</p>
 <p>Instale e coloque o time pra trabalhar</p>
@@ -8,29 +6,25 @@
 <p>Claude Code e Node.js 20 ou mais novo</p>
 <p>Você precisa do Claude Code instalado e funcionando e do Node.js na versão 20 ou mais nova (é o programa que roda o instalador do Ruflo). Para conferir, abra o Terminal e rode o comando abaixo: se aparecer v20 ou um número maior, está pronto. Se não aparecer nada, baixe a versão LTS em nodejs.org.</p>
 <div class="lbl2">No Terminal</div>
-<div class="code">node -v
-02
-Instale com um comando</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">node -v</div></div>
+<h2>02 · Instale com um comando</h2>
 <p>Na pasta do seu projeto</p>
 <p>Crie uma pasta para o projeto (por exemplo, minha-landing), abra o Terminal dentro dela e rode o comando abaixo. Ele coloca no projeto os agentes, a memória, as regras automáticas e o servidor do Ruflo. Prefere responder perguntas em vez de aceitar o padrão? Troque init por init wizard.</p>
 <p>Depois, abra o Claude Code nessa mesma pasta (ou feche e abra de novo, se já estava aberto). Ele carrega tudo sozinho.</p>
 <div class="lbl2">No Terminal, dentro da pasta do projeto</div>
-<div class="code">npx ruflo@latest init
-03
-Dê o primeiro pedido</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx ruflo@latest init</div></div>
+<h2>03 · Dê o primeiro pedido</h2>
 <p>Um objetivo claro, uma coisa pequena</p>
 <p>Comece com algo que você quer de verdade e que cabe numa tarde: uma página de vendas, uma ferramenta interna ou aquela função que você vem adiando. Peça o time com o objetivo, para quem é e o que não pode faltar, e confira o resultado antes de aumentar o projeto.</p>
 <div class="lbl2">Pedido pronto (adaptado do exemplo do README)</div>
-<div class="code">Usa um time de agentes do ruflo pra criar uma página de vendas pro meu curso de confeitaria: topo com título e botão, 3 benefícios, depoimentos e preço, funcionando bem no celular. O planner divide em etapas, o coder constrói, o tester testa no celular e no computador e o reviewer revisa antes de me entregar. No fim, me resume o que foi feito e o que foi testado.
-04
-Conheça o time</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa um time de agentes do ruflo pra criar uma página de vendas pro meu curso de confeitaria: topo com título e botão, 3 benefícios, depoimentos e preço, funcionando bem no celular. O planner divide em etapas, o coder constrói, o tester testa no celular e no computador e o reviewer revisa antes de me entregar. No fim, me resume o que foi feito e o que foi testado.</div></div>
+<h2>04 · Conheça o time</h2>
 <p>Os especialistas do carrossel, com o nome de verdade</p>
 <p>planner: quebra o seu objetivo em etapas de construção. researcher: pesquisa soluções e exemplos que dá para reaproveitar. coder: escreve a primeira versão que funciona. tester: testa os casos que o seu cliente vai encontrar. reviewer: revisa o código antes de você lançar. backend-dev: liga o seu app aos dados de verdade (cadastro, banco de dados, pagamentos). security-auditor: procura brechas de segurança.</p>
 <p>O Claude escolhe o agente sozinho, mas você pode chamar pelo nome, como no pedido abaixo.</p>
 <div class="lbl2">Pedido pronto</div>
-<div class="code">Antes de eu publicar, usa o agente security-auditor pra revisar este projeto inteiro e o tester pra testar o formulário de cadastro. Me explica em palavras simples o que estava errado e o que foi corrigido.
-05
-Roteamento automático</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Antes de eu publicar, usa o agente security-auditor pra revisar este projeto inteiro e o tester pra testar o formulário de cadastro. Me explica em palavras simples o que estava errado e o que foi corrigido.</div></div>
+<h2>05 · Roteamento automático</h2>
 <p>Tarefa simples no Haiku, difícil no Opus</p>
 <p>Nem toda tarefa precisa do modelo mais caro. Depois do init, as regras automáticas do Ruflo olham a dificuldade de cada tarefa e recomendam o modelo: Haiku para as simples (o mais barato), Sonnet para as médias e Opus para as difíceis, como arquitetura e segurança. Algumas edições bem simples nem passam pela IA.</p>
 <p>A conta é sua: a economia depende do tipo de trabalho. A própria documentação avisa que mais agentes não quer dizer mais barato, e que o certo é medir o custo por resultado aceito.</p>
@@ -38,11 +32,11 @@ Roteamento automático</div>
 <p>Sem mexer na pasta do projeto</p>
 <p>Quer só experimentar? Dá para instalar o núcleo do Ruflo como plugin, de dentro do Claude Code (versão 2.1.287 ou mais nova). Esse caminho traz comandos e alguns agentes, mas não traz as regras automáticas: para o time completo e o roteamento, use o init do passo 2.</p>
 <div class="lbl2">Dentro do Claude Code, uma linha por vez</div>
-<div class="code">/plugin marketplace add ruvnet/ruflo
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add ruvnet/ruflo
 /plugin install ruflo-core@ruflo
-/reload-plugins
-Bônus: antes de começar
-Comece com uma coisa só</div>
+/reload-plugins</div></div>
+<p>Bônus: antes de começar
+Comece com uma coisa só</p>
 <p>Uma página, uma ferramenta, uma função. Quando o primeiro resultado estiver bom, aumente o escopo.</p>
 <p>&quot;Pronto&quot; não é teste</p>
 <p>Peça sempre o que foi testado e como. Agente dizendo que terminou não prova que funciona: abra e confira você também.</p>
@@ -64,4 +58,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>O segredo não é ter 100 agentes, é dar um objetivo claro. Escreva o que você quer, para quem é e como vai saber que ficou pronto. Com isso, o planner divide direito e o reviewer tem com o que comparar. Sem isso, você só tem 100 agentes chutando.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/i68/guia.pdf">https://guias.avoraai.io/i68/guia.pdf</a></td><td>Caminho padrão /i68/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia i68</td><td><a href="https://guias.avoraai.io/i68/obrigado">https://guias.avoraai.io/i68/obrigado</a></td></tr><tr><td>Ruflo no GitHub O repositório (MIT)</td><td><a href="https://github.com/ruvnet/ruflo">https://github.com/ruvnet/ruflo</a></td></tr><tr><td>Ruflo explicado Guia do autor, do zero ao primeiro pedido</td><td><a href="https://github.com/ruvnet/ruflo/blob/main/docs/ruflo-explained.md">https://github.com/ruvnet/ruflo/blob/main/docs/ruflo-explained.md</a></td></tr><tr><td>Guia do usuário Documentação completa</td><td><a href="https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md">https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md</a></td></tr><tr><td>Node.js Download da versão LTS</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Agentes no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Dff1Fb1DLL4/">https://www.instagram.com/p/Dff1Fb1DLL4/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Dff1Fb1DLL4//">instagram.com/p/Dff1Fb1DLL4/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: ruflo-agentes-claude-code.</footer></div></body></html>
+<p>O segredo não é ter 100 agentes, é dar um objetivo claro. Escreva o que você quer, para quem é e como vai saber que ficou pronto. Com isso, o planner divide direito e o reviewer tem com o que comparar. Sem isso, você só tem 100 agentes chutando.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/ruvnet/ruflo">Ruflo no GitHub O repositório (MIT)</a><span>github.com</span></li><li><a href="https://github.com/ruvnet/ruflo/blob/main/docs/ruflo-explained.md">Ruflo explicado Guia do autor, do zero ao primeiro pedido</a><span>github.com</span></li><li><a href="https://github.com/ruvnet/ruflo/blob/main/docs/USERGUIDE.md">Guia do usuário Documentação completa</a><span>github.com</span></li><li><a href="https://nodejs.org">Node.js Download da versão LTS</a><span>nodejs.org</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Agentes no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dff1Fb1DLL4/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

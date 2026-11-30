@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b44 · Seu estúdio de vídeo dentro do Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Seu estúdio de vídeo dentro do Claude Code</h1><p class="lead">Guia b44 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Seu estúdio de vídeo dentro do Claude Code</p>
-<p>O OpenMontage é um projeto de código aberto (licença AGPL-3.0) que transforma o Claude Code num estúdio de vídeo. Você descreve o vídeo, ou cola o link de um Reel, de um vídeo do YouTube ou de um TikTok que você ama, e o próprio Claude conduz a produção inteira seguindo um manual por etapa: pesquisa o assunto na internet, faz a proposta, escreve o roteiro, planeja as cenas, junta os materiais, edita e monta o vídeo pronto. Nas partes importantes, ele para e pede a sua aprovação.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b44 · Seu estúdio de vídeo dentro do Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Seu estúdio de vídeo dentro do Claude Code</h1><p class="meta-line"><span class="id">b44</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/b44/obrigado">ver original</a></p><div class="raw"><p>O OpenMontage é um projeto de código aberto (licença AGPL-3.0) que transforma o Claude Code num estúdio de vídeo. Você descreve o vídeo, ou cola o link de um Reel, de um vídeo do YouTube ou de um TikTok que você ama, e o próprio Claude conduz a produção inteira seguindo um manual por etapa: pesquisa o assunto na internet, faz a proposta, escreve o roteiro, planeja as cenas, junta os materiais, edita e monta o vídeo pronto. Nas partes importantes, ele para e pede a sua aprovação.</p>
 <p>O projeto é grátis e já passou de 70 mil estrelas no GitHub. Sem pagar nenhuma ferramenta extra, ele narra, anima textos e gráficos, puxa vídeos de verdade de arquivos abertos e coloca legenda. Imagens e vídeos criados por IA dependem de um serviço pago, e ele avisa o custo antes de gastar: um dos exemplos do projeto, um curta animado de 60 segundos, saiu por US$ 1,33.</p>
 <p>O que você precisa: um computador (Mac, Windows ou Linux) e o Claude Code, que vem nos planos pagos do Claude (Pro, Max, Team e Enterprise). Os 10 pedidos foram adaptados da galeria oficial do projeto, onde cada um foi testado. Tudo foi conferido nas páginas oficiais em 20 de outubro de 2026, e os links estão no fim.</p>
 <p>Instale em 3 comandos e use os 10 pedidos</p>
@@ -9,97 +7,89 @@
 <p>O OpenMontage funciona dentro do Claude Code, que não vem no plano grátis do Claude: o mais barato que dá acesso é o Pro. Também funciona no Max, no Team e no Enterprise, ou com uma conta do Claude Console.</p>
 <p>No Mac, abra o Terminal (Cmd + Espaço, digite Terminal e aperte Enter), cole o comando abaixo e espere terminar. Ele não mostra o progresso enquanto baixa: é normal.</p>
 <div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
 <p>No Windows, abra o PowerShell e use irm https://claude.ai/install.ps1 | iex. Depois, abra uma janela nova do Terminal e digite claude --version: se aparecer um número de versão, deu certo. Na primeira vez que você abrir o Claude Code, ele pede para você entrar na sua conta pelo navegador.</p>
 <h2>02 · Instale o que o OpenMontage usa</h2>
 <p>Python, FFmpeg e Node.js</p>
 <p>O OpenMontage roda no seu computador e usa três programas grátis: o Python (versão 3.10 ou mais nova), o FFmpeg (que corta, junta e converte os vídeos) e o Node.js (o projeto pede a versão 18 ou mais nova, e o HyperFrames, que faz as animações de texto, pede a 22: baixe a versão LTS do site oficial, que já é mais nova). Confira no Terminal o que você já tem:</p>
 <div class="lbl2">Conferir os programas (no Terminal)</div>
-<div class="code">python3 --version
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">python3 --version
 ffmpeg -version
-node --version</div>
+node --version</div></div>
 <p>Se algum comando der erro, instale o programa pelo site oficial (links no fim). No Mac com Homebrew, o FFmpeg instala com brew install ffmpeg. Prefere não mexer nisso? Abra o Claude Code e peça: &quot;Confira se eu tenho Python 3.10 ou mais novo, FFmpeg e Node.js 22 ou mais novo, e me ajude a instalar o que faltar&quot;. Ele roda os comandos e pede para você aprovar cada um.</p>
 <h2>03 · Baixe e instale o OpenMontage</h2>
 <p>Os 3 comandos</p>
 <p>No Terminal, entre na pasta onde quer guardar o projeto (por exemplo, cd Documents) e cole os 3 comandos abaixo. O primeiro baixa o projeto do GitHub, o segundo entra na pasta dele e o terceiro instala tudo o que ele precisa, o que pode levar alguns minutos.</p>
 <div class="lbl2">Os 3 comandos (no Terminal)</div>
-<div class="code">git clone https://github.com/calesthio/OpenMontage.git
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/calesthio/OpenMontage.git
 cd OpenMontage
-make setup</div>
+make setup</div></div>
 <p>No Mac, se aparecer um aviso pedindo para instalar as ferramentas de linha de comando (são elas que trazem o git e o make), clique em Instalar e rode os comandos de novo. No Windows, ou se o make não existir no seu computador, a seção Quick Start do README traz os comandos equivalentes (link no fim). Também dá para pedir ao Claude Code: &quot;Baixe o projeto github.com/calesthio/OpenMontage nesta pasta e rode a instalação que o README ensina&quot;.</p>
 <h2>04 · Abra o OpenMontage no Claude Code</h2>
 <p>Ele já sabe o que fazer</p>
 <p>Entre na pasta do projeto e abra o Claude Code ali dentro. O OpenMontage já vem com um arquivo de instruções para o Claude (CLAUDE.md), que manda ele ler o manual do projeto antes de responder qualquer coisa. Você não precisa configurar nada.</p>
 <div class="lbl2">Comandos (no Terminal)</div>
-<div class="code">cd OpenMontage
-claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cd OpenMontage
+claude</div></div>
 <p>Se você acabou de rodar a instalação, já está dentro da pasta: digite só claude. Agora é só colar um dos 10 pedidos abaixo. Em cada um, o Claude para e pede a sua aprovação na proposta, no roteiro, no plano de cenas e nos materiais, e só segue quando você responde no chat, por exemplo: &quot;Aprovado, pode seguir&quot; ou &quot;Gostei, mas deixe o roteiro mais curto&quot;.</p>
 <p>Quando a produção começa, ele abre sozinho um painel no seu computador (o Backlot), que mostra cada etapa acendendo. Antes de entregar, ele mesmo confere imagem, som e legenda. O vídeo pronto fica na pasta projects/ do OpenMontage, dentro da pasta da produção, com o nome renders/final.mp4.</p>
 <h2>05 · Pedido 1: a sua versão de um Reel que você ama</h2>
 <p>Começa de um vídeo</p>
 <p>Cole o link de um Reel, de um vídeo do YouTube, de um Short ou de um TikTok (ou o caminho de um vídeo do seu computador). O Claude baixa o vídeo, analisa o ritmo, o gancho, as cenas e o estilo e te devolve 2 ou 3 ideias diferentes, cada uma com o que mantém, o que muda, as ferramentas e quanto vai custar, antes de produzir. Troque o que está entre colchetes.</p>
 <div class="lbl2">Pedido 1</div>
-<div class="code">Aqui está um Reel que eu adoro: [cole o link]. Faça algo nessa linha, mas sobre [o seu assunto], com narração em português do Brasil.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Aqui está um Reel que eu adoro: [cole o link]. Faça algo nessa linha, mas sobre [o seu assunto], com narração em português do Brasil.</div></div>
 <p>Na primeira vez, o Claude pode pedir para instalar o yt-dlp, o programa que baixa o vídeo do link: é só aprovar. Se um link do YouTube não baixar, peça para ele instalar o que falta ou mande o arquivo do vídeo. Quer só o caminho grátis? Acrescente no fim: &quot;Use só ferramentas grátis&quot;.</p>
 <h2>06 · Pedido 2: 3 versões pro seu produto</h2>
 <p>Começa de um vídeo</p>
 <p>Bom para quem vende: ele estuda um Reel que funcionou e propõe versões originais para o seu lançamento, sem copiar o vídeo.</p>
 <div class="lbl2">Pedido 2</div>
-<div class="code">Analise este Reel: [cole o link]. Me dê 3 variações originais que eu possa fazer para o lançamento do meu produto: [o nome do produto e o que ele faz].
-07
-Pedido 3: o mesmo ritmo, outro assunto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Analise este Reel: [cole o link]. Me dê 3 variações originais que eu possa fazer para o lançamento do meu produto: [o nome do produto e o que ele faz].</div></div>
+<h2>07 · Pedido 3: o mesmo ritmo, outro assunto</h2>
 <p>Começa de um vídeo</p>
 <p>Quando você gosta do jeito do vídeo, mas quer falar de outra coisa: ele mantém a energia e o gancho e troca o conteúdo.</p>
 <div class="lbl2">Pedido 3</div>
-<div class="code">Gostei do ritmo e do gancho deste vídeo: [cole o link]. Mantenha essa energia, mas transforme num vídeo explicativo de 45 segundos sobre [o seu assunto], com narração em português do Brasil.
-08
-Pedido 4: explicativo animado</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Gostei do ritmo e do gancho deste vídeo: [cole o link]. Mantenha essa energia, mas transforme num vídeo explicativo de 45 segundos sobre [o seu assunto], com narração em português do Brasil.</div></div>
+<h2>08 · Pedido 4: explicativo animado</h2>
 <p>Grátis, sem chave nenhuma</p>
 <p>Só com o que já vem grátis: narração, textos e gráficos animados e legenda. A narração grátis (Piper) vem com voz em inglês, mas tem vozes em português do Brasil, e o pedido já pede uma delas. Pela galeria do projeto, leva de 5 a 10 minutos.</p>
 <div class="lbl2">Pedido 4</div>
-<div class="code">Faça um vídeo explicativo animado de 45 segundos sobre por que o céu é azul. Use gráficos, cartões com números e texto animado, sem imagens. Narração em português do Brasil com uma voz pt_BR grátis do Piper, e legendas. Use só ferramentas grátis, sem nenhuma chave paga.
-09
-Pedido 5: vídeo com dados e gráficos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faça um vídeo explicativo animado de 45 segundos sobre por que o céu é azul. Use gráficos, cartões com números e texto animado, sem imagens. Narração em português do Brasil com uma voz pt_BR grátis do Piper, e legendas. Use só ferramentas grátis, sem nenhuma chave paga.</div></div>
+<h2>09 · Pedido 5: vídeo com dados e gráficos</h2>
 <p>Grátis, sem chave nenhuma</p>
 <p>Os números saem da etapa de pesquisa, que o Claude faz na internet antes do roteiro e entrega com as fontes. Confira as fontes antes de aprovar.</p>
 <div class="lbl2">Pedido 5</div>
-<div class="code">Crie um vídeo de 60 segundos com dados sobre o consumo de café no mundo, com um gráfico de barras comparando os países e um gráfico de pizza com os tipos de café. Narração em português do Brasil com uma voz pt_BR grátis do Piper, e legendas. Use só ferramentas grátis.
-10
-Pedido 6: montagem com vídeos de verdade</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um vídeo de 60 segundos com dados sobre o consumo de café no mundo, com um gráfico de barras comparando os países e um gráfico de pizza com os tipos de café. Narração em português do Brasil com uma voz pt_BR grátis do Piper, e legendas. Use só ferramentas grátis.</div></div>
+<h2>10 · Pedido 6: montagem com vídeos de verdade</h2>
 <p>Grátis, sem chave nenhuma</p>
 <p>Em vez de animação, ele monta o vídeo com cenas de verdade de arquivos abertos (Archive.org, NASA e Wikimedia Commons). Para cair nesse caminho, o pedido precisa dizer montagem e só vídeos de verdade.</p>
 <div class="lbl2">Pedido 6</div>
-<div class="code">Faça uma montagem documental de 90 segundos sobre como é uma cidade às 4 da manhã. Use só vídeos de verdade, sem narração, com um tom melancólico.
-11
-Pedido 7: anúncio com letras animadas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faça uma montagem documental de 90 segundos sobre como é uma cidade às 4 da manhã. Use só vídeos de verdade, sem narração, com um tom melancólico.</div></div>
+<h2>11 · Pedido 7: anúncio com letras animadas</h2>
 <p>Grátis, pede o Node.js 22</p>
 <p>Para um vídeo curto de lançamento, com tipografia grande e animada. Usa o HyperFrames, que vem grátis com o OpenMontage e pede o Node.js 22 ou mais novo (passo 2).</p>
 <div class="lbl2">Pedido 7</div>
-<div class="code">Faça um vídeo de lançamento de 20 segundos para [o nome do seu produto], que [o que ele faz]. Tipografia grande e animada, três destaques do produto, uma cor de destaque forte e um cartão final com a chamada. Use o HyperFrames.
-12
-Pedido 8: animação no estilo anime</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faça um vídeo de lançamento de 20 segundos para [o nome do seu produto], que [o que ele faz]. Tipografia grande e animada, três destaques do produto, uma cor de destaque forte e um cartão final com a chamada. Use o HyperFrames.</div></div>
+<h2>12 · Pedido 8: animação no estilo anime</h2>
 <p>Com IA paga, cerca de US$ 0,15</p>
 <p>Precisa de uma chave do fal.ai (passo 15). Ele gera as imagens e dá movimento a elas com câmera, partículas de luz e música ambiente. A galeria do projeto estima cerca de US$ 0,15 por vídeo de 30 segundos.</p>
 <div class="lbl2">Pedido 8</div>
-<div class="code">Crie um vídeo animado de 30 segundos no estilo anime de uma biblioteca mágica flutuando nas nuvens no fim da tarde. Livros flutuam entre as estantes, uma luz quente atravessa os vitrais e um gatinho dorme numa mesa de leitura.
-13
-Pedido 9: teaser de produto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um vídeo animado de 30 segundos no estilo anime de uma biblioteca mágica flutuando nas nuvens no fim da tarde. Livros flutuam entre as estantes, uma luz quente atravessa os vitrais e um gatinho dorme numa mesa de leitura.</div></div>
+<h2>13 · Pedido 9: teaser de produto</h2>
 <p>Com IA paga, cerca de US$ 0,60</p>
 <p>Também com a chave do fal.ai: fotos do produto geradas por IA, números animados e um fechamento forte. A galeria do projeto estima cerca de US$ 0,60. Troque a garrafa pelo seu produto quando quiser.</p>
 <div class="lbl2">Pedido 9</div>
-<div class="code">Faça um teaser de lançamento de 45 segundos de uma garrafa de água inteligente fictícia chamada AquaPulse. Moderno e minimalista, com fotos do produto geradas por IA.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faça um teaser de lançamento de 45 segundos de uma garrafa de água inteligente fictícia chamada AquaPulse. Moderno e minimalista, com fotos do produto geradas por IA.</div></div>
 <p>Quer narração? Acrescente no fim: &quot;Com narração em português do Brasil&quot;.</p>
 <h2>14 · Pedido 10: trailer de cinema</h2>
 <p>Com IA paga, cerca de US$ 2,50</p>
 <p>O mais caro da lista: usa um gerador de vídeo pago para as cenas em movimento, como o Veo ou o Kling (os dois vêm com a mesma chave do fal.ai). A galeria do projeto estima cerca de US$ 2,50 e de 25 a 40 minutos de produção.</p>
 <div class="lbl2">Pedido 10</div>
-<div class="code">Crie um trailer de cinema de 30 segundos para uma ideia de ficção científica: a humanidade recebe um aviso de 1000 anos no futuro. Use cenas em movimento geradas por IA, uma trilha de cinema e letreiros dramáticos.
-15
-Para os pedidos pagos: conecte um serviço</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um trailer de cinema de 30 segundos para uma ideia de ficção científica: a humanidade recebe um aviso de 1000 anos no futuro. Use cenas em movimento geradas por IA, uma trilha de cinema e letreiros dramáticos.</div></div>
+<h2>15 · Para os pedidos pagos: conecte um serviço</h2>
 <p>Opcional</p>
 <p>Imagens e vídeos criados por IA dependem de um serviço pago. O mais simples é o fal.ai, que libera imagens (FLUX) e vídeos (Veo, Kling e outros) com uma chave só. Crie a conta no site do serviço, copie a chave de acesso e cole no arquivo .env da pasta do OpenMontage, que a instalação já criou. Preencha só a linha do serviço que você assinou:</p>
 <div class="lbl2">No arquivo .env</div>
-<div class="code">FAL_KEY=cole-sua-chave-aqui</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">FAL_KEY=cole-sua-chave-aqui</div></div>
 <p>No Mac, o .env fica escondido na pasta: no Terminal, dentro da pasta do OpenMontage, open -e .env abre ele no editor de texto. Antes de gerar, o Claude mostra quanto vai custar. Por padrão, o teto de gasto total é de US$ 10, e ele pede confirmação para qualquer ação acima de US$ 0,50. Nunca cole a sua chave no chat: ela fica só no arquivo.</p>
 <p>Bônus: o caminho grátis e o que é pago
 Grátis, sem chave nenhuma</p>
@@ -112,32 +102,5 @@ Grátis, sem chave nenhuma</p>
 <p>Imagens e vídeos de IA (fal.ai, OpenAI, Google Imagen e Veo, Runway, Kling e outros). Nos exemplos do README, os vídeos com IA custaram de US$ 1,33 a cerca de US$ 5. Quem tem uma placa de vídeo NVIDIA pode gerar vídeo no próprio computador, de graça.</p>
 <p>E o Claude Code?</p>
 <p>O OpenMontage é grátis, mas o Claude Code precisa de um plano pago do Claude (o Pro é o mais barato). Como o Claude conduz todas as etapas, cada vídeo gasta uma parte do limite do seu plano.</p>
-<p>Links e recursos
-OpenMontage
-Repositório oficial no GitHub
-Galeria de pedidos testados
-Documentação do projeto, em inglês
-Provedores, preços e planos grátis
-Documentação do projeto, em inglês
-Vídeos feitos com o OpenMontage
-Canal oficial no YouTube, com o pedido e o custo de cada um
-Vozes grátis do Piper
-Lista oficial (procure pt_BR)
-Instalar o Claude Code
-Documentação oficial
-Primeira vez no Terminal
-Documentação oficial
-Planos do Claude
-Preços oficiais
-Python
-Baixe a versão mais nova
-FFmpeg
-Site oficial
-Node.js
-Baixe a versão LTS
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Faça o primeiro vídeo com o pedido 4 ou o 6, que são grátis: curto e sobre um assunto que você conhece bem. Assim você aprende o caminho das aprovações sem gastar nada. Quando quiser imagens de IA, conecte um serviço com um teto de gasto baixo e comece pelo pedido 8, o mais barato.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b44/guia.pdf">https://guias.avoraai.io/b44/guia.pdf</a></td><td>Caminho padrão /b44/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b44</td><td><a href="https://guias.avoraai.io/b44/obrigado">https://guias.avoraai.io/b44/obrigado</a></td></tr><tr><td>OpenMontage Repositório oficial no GitHub</td><td><a href="https://github.com/calesthio/OpenMontage">https://github.com/calesthio/OpenMontage</a></td></tr><tr><td>Galeria de pedidos testados Documentação do projeto, em inglês</td><td><a href="https://github.com/calesthio/OpenMontage/blob/main/PROMPT_GALLERY.md">https://github.com/calesthio/OpenMontage/blob/main/PROMPT_GALLERY.md</a></td></tr><tr><td>Provedores, preços e planos grátis Documentação do projeto, em inglês</td><td><a href="https://github.com/calesthio/OpenMontage/blob/main/docs/PROVIDERS.md">https://github.com/calesthio/OpenMontage/blob/main/docs/PROVIDERS.md</a></td></tr><tr><td>Vídeos feitos com o OpenMontage Canal oficial no YouTube, com o pedido</td><td><a href="https://www.youtube.com/@OpenMontage">https://www.youtube.com/@OpenMontage</a></td></tr><tr><td>Vozes grátis do Piper Lista oficial (procure pt_BR)</td><td><a href="https://github.com/rhasspy/piper/blob/master/VOICES.md">https://github.com/rhasspy/piper/blob/master/VOICES.md</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Primeira vez no Terminal Documentação oficial</td><td><a href="https://code.claude.com/docs/en/terminal-guide">https://code.claude.com/docs/en/terminal-guide</a></td></tr><tr><td>Planos do Claude Preços oficiais</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Python Baixe a versão mais nova</td><td><a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a></td></tr><tr><td>FFmpeg Site oficial</td><td><a href="https://ffmpeg.org/download.html">https://ffmpeg.org/download.html</a></td></tr><tr><td>Node.js Baixe a versão LTS</td><td><a href="https://nodejs.org">https://nodejs.org</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DeuycMxlqaL/">instagram.com/p/DeuycMxlqaL</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: openmontage-estudio-video.</footer></div></body></html>
+<p>Faça o primeiro vídeo com o pedido 4 ou o 6, que são grátis: curto e sobre um assunto que você conhece bem. Assim você aprende o caminho das aprovações sem gastar nada. Quando quiser imagens de IA, conecte um serviço com um teto de gasto baixo e comece pelo pedido 8, o mais barato.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/calesthio/OpenMontage">OpenMontage Repositório oficial no GitHub</a><span>github.com</span></li><li><a href="https://github.com/calesthio/OpenMontage/blob/main/PROMPT_GALLERY.md">Galeria de pedidos testados Documentação do projeto, em inglês</a><span>github.com</span></li><li><a href="https://github.com/calesthio/OpenMontage/blob/main/docs/PROVIDERS.md">Provedores, preços e planos grátis Documentação do projeto, em inglês</a><span>github.com</span></li><li><a href="https://www.youtube.com/@OpenMontage">Vídeos feitos com o OpenMontage Canal oficial no YouTube, com o pedido</a><span>youtube.com</span></li><li><a href="https://github.com/rhasspy/piper/blob/master/VOICES.md">Vozes grátis do Piper Lista oficial (procure pt_BR)</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/terminal-guide">Primeira vez no Terminal Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Preços oficiais</a><span>claude.com</span></li><li><a href="https://www.python.org/downloads/">Python Baixe a versão mais nova</a><span>python.org</span></li><li><a href="https://ffmpeg.org/download.html">FFmpeg Site oficial</a><span>ffmpeg.org</span></li><li><a href="https://nodejs.org">Node.js Baixe a versão LTS</a><span>nodejs.org</span></li><li><a href="https://www.instagram.com/p/DeuycMxlqaL">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

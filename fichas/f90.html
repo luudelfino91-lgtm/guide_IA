@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f90 · 5 projetos pra montar no Claude neste fim de semana — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>5 projetos pra montar no Claude neste fim de semana</h1><p class="lead">Guia f90 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>5 projetos pra montar no Claude neste fim de semana</p>
-<p>Os 5 projetos estão na ordem do carrossel. Três deles você monta no próprio app do Claude (claude.ai), sem instalar nada. Os outros usam o Claude Code, a versão do Claude que trabalha direto no seu computador: você instala com um comando e conversa com ele em português, como no chat.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f90 · 5 projetos pra montar no Claude neste fim de semana</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>5 projetos pra montar no Claude neste fim de semana</h1><p class="meta-line"><span class="id">f90</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/f90/obrigado">ver original</a></p><div class="raw"><p>Os 5 projetos estão na ordem do carrossel. Três deles você monta no próprio app do Claude (claude.ai), sem instalar nada. Os outros usam o Claude Code, a versão do Claude que trabalha direto no seu computador: você instala com um comando e conversa com ele em português, como no chat.</p>
 <p>Do que você precisa: uma conta no Claude e, para o Claude Code e as tarefas agendadas, um plano pago (Pro, Max, Ultra, Team ou Enterprise). Instalar o Claude Code é colar um comando no Terminal (no Mac) ou no PowerShell (no Windows) e depois digitar claude pra entrar com a sua conta.</p>
 <p>Em cada projeto tem onde montar, o passo a passo e um prompt pronto. Troque o que está entre [colchetes] pelo seu caso. Comece pelo que resolve o seu maior problema hoje e só depois passe pro próximo.</p>
 <p>Os 5 projetos, um por um</p>
@@ -10,9 +8,8 @@
 <p>Depois, crie uma pasta pro projeto, entre nela pelo Terminal e digite claude. Na primeira vez ele abre o navegador pra você entrar com a sua conta do Claude.</p>
 <p>Se preferir sem Terminal, o app do Claude pro computador tem a aba Code, que faz a mesma coisa com janelas.</p>
 <div class="lbl2">Instalar no Mac ou no Linux</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash
-02
-1. Seu próprio Jarvis</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · 1. Seu próprio Jarvis</h2>
 <p>Um agente que você chama pelo Telegram e que olha seu e-mail e sua agenda</p>
 <p>Onde montar: Claude Code + os canais (channels), que deixam você mandar mensagem pro Claude pelo Telegram e receber a resposta lá. Os canais oficiais são Telegram, Discord e iMessage; o WhatsApp não está entre eles. É um recurso em prévia de pesquisa: pode mudar.</p>
 <p>Passo 1. Ligue seu e-mail e sua agenda: no claude.ai, em Configurações › Conectores, conecte o Gmail e o Google Agenda. Como você entra no Claude Code com a mesma conta, esses conectores aparecem lá sozinhos (confira com /mcp).</p>
@@ -21,31 +18,36 @@
 <p>Passo 4. Dentro do Claude Code, instale e configure o canal do Telegram com os dois primeiros comandos do bloco abaixo (troque SEU_TOKEN pelo token do BotFather).</p>
 <p>Passo 5. Saia do Claude Code e abra de novo pelo Terminal com o comando do meio do bloco, que liga o Telegram. Mande qualquer mensagem pro seu bot: ele responde com um código. Volte ao Claude Code e rode os dois últimos comandos: o primeiro pareia o bot com você, e o segundo (allowlist) deixa só você falar com ele.</p>
 <div class="lbl2">Comandos do canal do Telegram</div>
-<div class="code"># Dentro do Claude Code: instalar e configurar
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Dentro do Claude Code: instalar e configurar
 /plugin install telegram@claude-plugins-official
-/telegram:configure SEU_TOKEN</div>
-<p># No Terminal: abrir o Claude Code com o Telegram ligado
-claude --channels plugin:telegram@claude-plugins-official</p>
-<p># Dentro do Claude Code: parear e fechar pra estranhos
+/telegram:configure SEU_TOKEN
+
+# No Terminal: abrir o Claude Code com o Telegram ligado
+claude --channels plugin:telegram@claude-plugins-official
+
+# Dentro do Claude Code: parear e fechar pra estranhos
 /telegram:access pair SEU_CODIGO
-/telegram:access policy allowlist</p>
+/telegram:access policy allowlist</div></div>
 <h2>03 · 1. Seu próprio Jarvis · as instruções</h2>
 <p>O que ele faz quando você manda mensagem</p>
 <p>Passo 6. Na mesma pasta, cole no Claude Code o prompt abaixo. Ele cria o arquivo de instruções (CLAUDE.md) que o Claude lê sempre que abre nessa pasta.</p>
 <p>Passo 7. Teste pelo Telegram: mande &quot;bom dia&quot; pro seu bot.</p>
 <p>O que esperar do 24 h: o Jarvis só recebe mensagem enquanto o Claude Code estiver aberto e o computador ligado. Deixe uma janela do Terminal aberta só pra ele. Se o Claude precisar da sua permissão pra fazer algo, ele espera você responder no computador.</p>
 <div class="lbl2">Prompt das instruções do Jarvis</div>
-<div class="code">Crie um arquivo CLAUDE.md nesta pasta com as instruções abaixo, pra você seguir sempre que eu falar com você pelo Telegram.</div>
-<p>Você é o meu assistente pessoal. Eu sou [SEU NOME], trabalho com [O QUE VOCÊ FAZ] e moro em [CIDADE, FUSO].</p>
-<p>O que você faz quando eu pedir:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um arquivo CLAUDE.md nesta pasta com as instruções abaixo, pra você seguir sempre que eu falar com você pelo Telegram.
+
+Você é o meu assistente pessoal. Eu sou [SEU NOME], trabalho com [O QUE VOCÊ FAZ] e moro em [CIDADE, FUSO].
+
+O que você faz quando eu pedir:
 - &quot;Bom dia&quot;: me mande a agenda de hoje (Google Agenda) e os e-mails importantes que chegaram desde ontem (Gmail), em no máximo 10 linhas.
 - &quot;Resume meus e-mails&quot;: separe em: precisa de resposta / pode esperar / dá pra ignorar.
 - &quot;Responde [pessoa]&quot;: escreva o rascunho da resposta e me mostre antes. Nunca envie nada sem eu dizer &quot;pode mandar&quot;.
-- &quot;Marca [compromisso]&quot;: confira se o horário está livre e me mostre antes de criar.</p>
-<p>Regras:
+- &quot;Marca [compromisso]&quot;: confira se o horário está livre e me mostre antes de criar.
+
+Regras:
 - Respostas curtas, em português, do jeito que se fala no celular.
 - Nunca apague e-mail nem evento.
-- Se não tiver certeza, pergunte.</p>
+- Se não tiver certeza, pergunte.</div></div>
 <h2>04 · 2. Um segundo cérebro</h2>
 <p>O contexto da sua vida num lugar só, pro Claude te conhecer cada vez melhor</p>
 <p>Onde montar: no app do Claude, num Projeto (menu lateral › Projetos). Tudo o que você põe no conhecimento e nas instruções do Projeto vale pra toda conversa dentro dele.</p>
@@ -55,16 +57,19 @@ claude --channels plugin:telegram@claude-plugins-official</p>
 <p>Passo 4. Atualize uma vez por mês: &quot;O que mudou desde o último resumo?&quot; e troque os documentos pela versão nova.</p>
 <p>No Claude Code: dá pra fazer o mesmo numa pasta com um CLAUDE.md que aponta pros três arquivos. O Claude Code também anota sozinho o que aprende com as suas correções (a memória automática).</p>
 <div class="lbl2">Prompt da entrevista do segundo cérebro</div>
-<div class="code">Quero montar o meu segundo cérebro aqui, pra você me conhecer cada vez melhor.</div>
-<p>Me entreviste sobre três áreas, nesta ordem:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero montar o meu segundo cérebro aqui, pra você me conhecer cada vez melhor.
+
+Me entreviste sobre três áreas, nesta ordem:
 1. SUA VIDA: rotina, cidade, família, horários, o que me dá energia e o que me cansa.
 2. SEU NEGÓCIO: o que eu faço, pra quem, como ganho dinheiro, metas do ano, o que trava.
-3. SUAS ÁREAS PESSOAIS: saúde, estudos, finanças, projetos paralelos.</p>
-<p>Regras:
+3. SUAS ÁREAS PESSOAIS: saúde, estudos, finanças, projetos paralelos.
+
+Regras:
 - Uma pergunta por vez. Espere a minha resposta.
 - Se a resposta for vaga, peça um exemplo.
-- Umas 8 perguntas por área.</p>
-<p>No fim, escreva três documentos separados (Vida, Negócio, Áreas pessoais), em tópicos curtos, só com o que eu disse. Nada inventado. Marque com [PREENCHER] o que ficou faltando.</p>
+- Umas 8 perguntas por área.
+
+No fim, escreva três documentos separados (Vida, Negócio, Áreas pessoais), em tópicos curtos, só com o que eu disse. Nada inventado. Marque com [PREENCHER] o que ficou faltando.</div></div>
 <h2>05 · 3. O painel da sua vida</h2>
 <p>Vendas, hábitos, tarefas, negócio e dinheiro numa tela só</p>
 <p>Onde montar: no app do Claude. Ele cria o painel como um artefato, uma página que abre ao lado da conversa.</p>
@@ -73,13 +78,15 @@ claude --channels plugin:telegram@claude-plugins-official</p>
 <p>Passo 3. Mande a planilha com o prompt abaixo.</p>
 <p>Passo 4. Pra atualizar, mande a planilha nova na mesma conversa e peça &quot;atualiza o painel com estes dados&quot;.</p>
 <div class="lbl2">Prompt do painel</div>
-<div class="code">Com a planilha em anexo, crie um painel em um artefato, com fundo escuro e 5 blocos:</div>
-<p>1. VENDAS: gráfico de barras das vendas por semana.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Com a planilha em anexo, crie um painel em um artefato, com fundo escuro e 5 blocos:
+
+1. VENDAS: gráfico de barras das vendas por semana.
 2. HÁBITOS: os dias da semana com bolinha cheia (feito) e vazia (não feito), um por hábito.
 3. TAREFAS: lista com caixinha marcada pras feitas, as atrasadas em destaque.
 4. NEGÓCIO: gráfico de linha de [SEU NÚMERO PRINCIPAL, ex.: clientes novos] mês a mês.
-5. DINHEIRO: total de entradas, de saídas e o que sobrou no mês, em reais.</p>
-<p>Use só os dados da planilha. Se faltar algum, deixe o bloco vazio com o aviso &quot;sem dados&quot;. Embaixo, escreva 3 frases sobre o que mais chamou atenção.</p>
+5. DINHEIRO: total de entradas, de saídas e o que sobrou no mês, em reais.
+
+Use só os dados da planilha. Se faltar algum, deixe o bloco vazio com o aviso &quot;sem dados&quot;. Embaixo, escreva 3 frases sobre o que mais chamou atenção.</div></div>
 <h2>06 · 4. Um agente de conteúdo</h2>
 <p>Pesquisa, lê as notícias e monta os roteiros enquanto você dorme</p>
 <p>Onde montar: nas tarefas agendadas do Claude, em claude.ai/code/routines. Elas rodam na nuvem da Anthropic, então funcionam com o computador desligado. Precisam do plano Pro, Max, Ultra, Team ou Enterprise. É um recurso em prévia de pesquisa.</p>
@@ -89,15 +96,18 @@ claude --channels plugin:telegram@claude-plugins-official</p>
 <p>Passo 4. Não precisa escolher repositório: sem ele, a tarefa roda como uma conversa do Claude. Em Connectors, deixe só o que ela usa.</p>
 <p>Passo 5. De manhã, abra a tarefa e clique na última execução: os roteiros estão lá. Cada execução gasta do limite de uso do seu plano.</p>
 <div class="lbl2">Prompt do agente de conteúdo</div>
-<div class="code">Você é o meu agente de conteúdo. Eu faço vídeos curtos sobre [SEU NICHO] para [SEU PÚBLICO], no Instagram.</div>
-<p>Todo dia, faça três coisas:</p>
-<p>1. CONCORRÊNCIA: pesquise na internet o que [CONCORRENTE 1], [CONCORRENTE 2] e [CONCORRENTE 3] publicaram nos últimos dias. Liste os 5 temas que mais aparecem.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é o meu agente de conteúdo. Eu faço vídeos curtos sobre [SEU NICHO] para [SEU PÚBLICO], no Instagram.
+
+Todo dia, faça três coisas:
+
+1. CONCORRÊNCIA: pesquise na internet o que [CONCORRENTE 1], [CONCORRENTE 2] e [CONCORRENTE 3] publicaram nos últimos dias. Liste os 5 temas que mais aparecem.
 2. NOTÍCIAS: pesquise as notícias de hoje sobre [SEU NICHO]. Escolha as 3 mais úteis pro meu público, com o link da fonte de cada uma.
-3. ROTEIROS: escreva 3 roteiros de até 60 segundos, um por notícia ou tema. Cada um com: gancho (1 frase), 3 pontos principais e chamada final.</p>
-<p>Regras:
+3. ROTEIROS: escreva 3 roteiros de até 60 segundos, um por notícia ou tema. Cada um com: gancho (1 frase), 3 pontos principais e chamada final.
+
+Regras:
 - Só fatos que estão nas fontes. Se não achar a fonte, não use.
 - Nada de copiar o texto dos concorrentes: use só o tema.
-- Linguagem simples, como se fosse pra um amigo.</p>
+- Linguagem simples, como se fosse pra um amigo.</div></div>
 <h2>07 · 5. Uma equipe de agentes</h2>
 <p>Você passa a tarefa pro chefe e ele divide entre os subagentes</p>
 <p>Onde montar: Claude Code. Os subagentes são ajudantes com função própria: o Claude principal (o chefe) passa um pedaço do trabalho pra cada um e junta as respostas no fim. Cada um trabalha com a própria memória da conversa, então o chefe não se perde em tarefa longa.</p>
@@ -106,12 +116,14 @@ claude --channels plugin:telegram@claude-plugins-official</p>
 <p>Passo 3. Agora é só dar a tarefa grande pro chefe, por exemplo: &quot;Monta a página de vendas do meu curso de [TEMA]: usa o pesquisador, depois o redator e no fim o revisor.&quot;</p>
 <p>Pra quem quer ir além: o Claude Code também tem as equipes de agentes (agent teams), em que os agentes conversam entre si. É experimental e vem desligado; comece pelos subagentes.</p>
 <div class="lbl2">Prompt pra criar a equipe</div>
-<div class="code">Crie três subagentes pessoais em ~/.claude/agents/, cada um num arquivo próprio, com nome, uma descrição curta de quando usar e as instruções:</div>
-<p>1. pesquisador: pesquisa na internet sobre o tema que eu passar e devolve um resumo em tópicos, com o link da fonte de cada informação. Não escreve texto final.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie três subagentes pessoais em ~/.claude/agents/, cada um num arquivo próprio, com nome, uma descrição curta de quando usar e as instruções:
+
+1. pesquisador: pesquisa na internet sobre o tema que eu passar e devolve um resumo em tópicos, com o link da fonte de cada informação. Não escreve texto final.
 2. redator: recebe o resumo do pesquisador e escreve o texto pedido (post, página, e-mail), em português simples, no tom de [COMO VOCÊ FALA].
-3. revisor: lê o texto do redator, confere se cada informação está no resumo do pesquisador, corrige erros e aponta o que está confuso.</p>
-<p>Depois, me explique em 3 linhas como eu peço uma tarefa que use os três em sequência.
-Bônus: pra não travar no caminho
+3. revisor: lê o texto do redator, confere se cada informação está no resumo do pesquisador, corrige erros e aponta o que está confuso.
+
+Depois, me explique em 3 linhas como eu peço uma tarefa que use os três em sequência.</div></div>
+<p>Bônus: pra não travar no caminho
 Comece pelo mais simples</p>
 <p>O segundo cérebro e o painel saem em uma tarde, sem instalar nada. Depois vem o agente de conteúdo, e por último o Jarvis e a equipe, que usam o Claude Code.</p>
 <p>Proteja o seu Jarvis</p>
@@ -120,32 +132,5 @@ Comece pelo mais simples</p>
 <p>Deixe nas instruções que e-mail, evento e mensagem só saem depois do seu &quot;pode mandar&quot;. O agente prepara; você decide.</p>
 <p>Fique de olho no limite</p>
 <p>Tarefas agendadas e subagentes gastam do limite de uso do seu plano. Comece com uma execução por dia e aumente se fizer falta.</p>
-<p>Links
-Instalar o Claude Code
-Documentação do Claude Code
-Canais (Telegram, Discord e iMessage)
-Documentação do Claude Code
-Conectores do claude.ai no Claude Code
-Documentação do Claude Code
-Bun
-bun.sh
-BotFather
-Telegram
-Como o Claude lembra de você (CLAUDE.md e memória)
-Documentação do Claude Code
-Tarefas agendadas
-Documentação do Claude Code
-Criar uma tarefa agendada
-claude.ai
-Subagentes
-Documentação do Claude Code
-Equipes de agentes
-Documentação do Claude Code
-Planos do Claude
-Claude
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não queira montar os 5 no mesmo dia. Escolha um pro sábado, use de verdade durante a semana e anote o que faltou. No fim de semana seguinte você melhora esse e começa o próximo. Quem monta e usa aprende muito mais do que quem só assiste.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/f90/guia.pdf">https://guias.avoraai.io/f90/guia.pdf</a></td><td>Caminho padrão /f90/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia f90</td><td><a href="https://guias.avoraai.io/f90/obrigado">https://guias.avoraai.io/f90/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Canais (Telegram, Discord e iMessage) Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/channels">https://code.claude.com/docs/en/channels</a></td></tr><tr><td>Conectores do claude.ai no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr><tr><td>Bun bun.sh</td><td><a href="https://bun.sh">https://bun.sh</a></td></tr><tr><td>BotFather Telegram</td><td><a href="https://t.me/BotFather">https://t.me/BotFather</a></td></tr><tr><td>Como o Claude lembra de você (CLAUDE.md e memória) Documentação do Cla</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Tarefas agendadas Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/routines">https://code.claude.com/docs/en/routines</a></td></tr><tr><td>Criar uma tarefa agendada claude.ai</td><td><a href="https://claude.ai/code/routines">https://claude.ai/code/routines</a></td></tr><tr><td>Subagentes Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Equipes de agentes Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/agent-teams">https://code.claude.com/docs/en/agent-teams</a></td></tr><tr><td>Planos do Claude Claude</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfMvRIom_Tx/">instagram.com/p/DfMvRIom_Tx</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 5-projetos-claude-fim-semana.</footer></div></body></html>
+<p>Não queira montar os 5 no mesmo dia. Escolha um pro sábado, use de verdade durante a semana e anote o que faltou. No fim de semana seguinte você melhora esse e começa o próximo. Quem monta e usa aprende muito mais do que quem só assiste.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/channels">Canais (Telegram, Discord e iMessage) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectores do claude.ai no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://bun.sh">Bun bun.sh</a><span>bun.sh</span></li><li><a href="https://t.me/BotFather">BotFather Telegram</a><span>t.me</span></li><li><a href="https://code.claude.com/docs/en/memory">Como o Claude lembra de você (CLAUDE.md e memória) Documentação do Cla</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/routines">Tarefas agendadas Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.ai/code/routines">Criar uma tarefa agendada claude.ai</a><span>claude.ai</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/agent-teams">Equipes de agentes Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Claude</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DfMvRIom_Tx">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

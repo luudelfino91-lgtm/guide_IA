@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c26 · O sistema de conteúdo com o Claude e 7 ferramentas — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O sistema de conteúdo com o Claude e 7 ferramentas</h1><p class="lead">Guia c26 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O sistema de conteúdo com o Claude e 7 ferramentas</p>
-<p>A ideia do sistema: em vez de começar do zero, você começa do que já está dando certo no seu nicho. O Claude acha os vídeos que bombaram, estuda cada imagem e cada palavra deles e monta a sua versão, com o seu conteúdo e a sua marca. Depois, publica.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>c26 · O sistema de conteúdo com o Claude e 7 ferramentas</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O sistema de conteúdo com o Claude e 7 ferramentas</h1><p class="meta-line"><span class="id">c26</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/c26/obrigado">ver original</a></p><div class="raw"><p>A ideia do sistema: em vez de começar do zero, você começa do que já está dando certo no seu nicho. O Claude acha os vídeos que bombaram, estuda cada imagem e cada palavra deles e monta a sua versão, com o seu conteúdo e a sua marca. Depois, publica.</p>
 <p>Tudo roda no Claude Code, o Claude que trabalha direto no seu computador. Ele está nos planos pagos (Pro, Max, Team e Enterprise); o plano grátis não inclui. Você abre o Terminal, o app de comandos do Mac ou do PC, entra numa pasta e digita claude. Dali em diante, é conversa.</p>
 <p>No carrossel, as ferramentas aparecem na ordem do post. Aqui elas estão na ordem em que o sistema roda: achar, baixar, estudar, montar e publicar. O yt-dlp, o FFmpeg, o Whisper, o Hypit e o HyperFrames são grátis. O Apify e o Zernio têm plano grátis pra começar (no dia 22/10/2026: US$ 5 de uso por mês no Apify e 2 contas de rede social no Zernio). O Hypit é grátis, mas os modelos de IA que ele chamar podem ser cobrados à parte.</p>
 <p>O sistema, etapa por etapa</p>
@@ -9,109 +7,78 @@
 <p>Crie uma pasta chamada sistema-conteudo, abra o Terminal nela e digite claude. Cole o prompt abaixo: o Claude confere o que já está instalado e instala o que falta, pedindo a sua permissão a cada comando.</p>
 <p>O yt-dlp e o Whisper são instalados pelo Python. O Hypit e o HyperFrames pedem o Node.js (o HyperFrames, a versão 22 ou mais nova). O FFmpeg é a base de todos.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Quero montar um sistema de conteúdo nesta pasta. Confira se já tenho instalados: Python 3, Node.js 22 ou mais novo, FFmpeg, yt-dlp e Whisper (pacote openai-whisper). Instale o que faltar pelo jeito oficial de cada um (yt-dlp: python3 -m pip install -U &quot;yt-dlp[default]&quot;; Whisper: pip install -U openai-whisper). Me explique em uma frase cada comando antes de rodar. Depois crie as pastas: referencias, analises, material, roteiros e videos.
-02
-Ligar o Claude às ferramentas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero montar um sistema de conteúdo nesta pasta. Confira se já tenho instalados: Python 3, Node.js 22 ou mais novo, FFmpeg, yt-dlp e Whisper (pacote openai-whisper). Instale o que faltar pelo jeito oficial de cada um (yt-dlp: python3 -m pip install -U &quot;yt-dlp[default]&quot;; Whisper: pip install -U openai-whisper). Me explique em uma frase cada comando antes de rodar. Depois crie as pastas: referencias, analises, material, roteiros e videos.</div></div>
+<h2>02 · Ligar o Claude às ferramentas</h2>
 <p>Os comandos de instalação, todos num lugar só</p>
 <p>Antes, crie a conta grátis do Apify (apify.com) e a do Zernio (zernio.com), e conecte as suas redes sociais no Zernio. Depois, feche o Claude, cole estes comandos no Terminal e aperte Enter. Eles ligam o Apify e o Zernio ao Claude Code e instalam o Hypit e o HyperFrames, que pedem o Node.js.</p>
 <p>Por último, abra o Claude de novo (claude), digite /mcp, escolha apify e entre com a sua conta no navegador. Repita com o zernio.</p>
 <div class="lbl2">Comandos no Terminal</div>
-<div class="code">claude mcp add --transport http apify https://mcp.apify.com
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http apify https://mcp.apify.com
 claude mcp add --transport http zernio https://mcp.zernio.com/mcp
 npx skills add hypit-ai/hypit -g
 claude plugin marketplace add heygen-com/hyperframes
-claude plugin install hyperframes@hyperframes
-03
-1. Apify: achar o que já está bombando</div>
+claude plugin install hyperframes@hyperframes</div></div>
+<h2>03 · 1. Apify: achar o que já está bombando</h2>
 <p>Pesquisa de temas e vídeos no seu nicho</p>
 <p>O Apify tem milhares de robôs prontos que coletam dados públicos de sites e redes, como o Instagram Scraper, o TikTok Scraper e o YouTube Scraper. Ligado ao Claude, ele traz os vídeos com mais visualizações do seu nicho, e a próxima ideia já nasce do que o público assiste.</p>
 <p>Com o Apify já ligado (etapa anterior), é só pedir.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Use o Apify pra achar os 20 vídeos com mais visualizações dos últimos 30 dias no Instagram sobre [SEU NICHO], usando as hashtags [HASHTAGS] ou os perfis [PERFIS]. Antes de rodar, me diga qual robô vai usar e quanto deve custar. Salve em referencias/pesquisa.md uma tabela com link, perfil, visualizações, curtidas, comentários, data e a primeira frase da legenda, do maior para o menor. No fim, me diga os 5 temas que mais se repetem entre os que mais bombaram.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o Apify pra achar os 20 vídeos com mais visualizações dos últimos 30 dias no Instagram sobre [SEU NICHO], usando as hashtags [HASHTAGS] ou os perfis [PERFIS]. Antes de rodar, me diga qual robô vai usar e quanto deve custar. Salve em referencias/pesquisa.md uma tabela com link, perfil, visualizações, curtidas, comentários, data e a primeira frase da legenda, do maior para o menor. No fim, me diga os 5 temas que mais se repetem entre os que mais bombaram.</div></div>
 <p>Cada robô gasta créditos do Apify por resultado. Peça sempre a estimativa antes, como no prompt.</p>
 <h2>04 · 2. yt-dlp: baixar o vídeo de referência</h2>
 <p>O arquivo no seu computador pra estudar</p>
 <p>O yt-dlp é um programa de código aberto que baixa vídeo e áudio de milhares de sites. Com o arquivo na pasta, o Claude consegue destrinchar a referência inteira.</p>
 <p>Use a referência só pra estudar a estrutura. Não reposte o vídeo de outra pessoa nem copie a fala dela: o que vai pro ar é o seu conteúdo. Respeite também os termos de uso de cada rede.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Baixe com o yt-dlp o vídeo [COLE O LINK] na pasta referencias, com o nome ref1.mp4, em MP4. É só pra estudo: não vou repostar. Se o site pedir login, pare e me avise, não use a minha senha. Depois me diga a duração e a resolução do arquivo.
-05
-3. FFmpeg: o Claude estuda o visual</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Baixe com o yt-dlp o vídeo [COLE O LINK] na pasta referencias, com o nome ref1.mp4, em MP4. É só pra estudo: não vou repostar. Se o site pedir login, pare e me avise, não use a minha senha. Depois me diga a duração e a resolução do arquivo.</div></div>
+<h2>05 · 3. FFmpeg: o Claude estuda o visual</h2>
 <p>Imagens do vídeo pra ler o ritmo e os cortes</p>
 <p>O FFmpeg é a ferramenta de código aberto que corta, converte e tira imagens de vídeos. O Claude não assiste a vídeo, mas lê imagens: com o FFmpeg, ele tira imagens da referência e estuda o visual, o ritmo e os cortes que fazem o vídeo funcionar.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Use o FFmpeg pra tirar uma imagem a cada 1 segundo de referencias/ref1.mp4 e uma imagem em cada troca de cena, na pasta analises/ref1-imagens. Depois olhe as imagens e escreva em analises/ref1-visual.md: o que aparece nos 3 primeiros segundos, quantos cortes o vídeo tem e de quanto em quanto tempo, os textos na tela, o enquadramento, as cores e os efeitos. Termine com uma lista do que eu devo copiar na estrutura (não no conteúdo).
-06
-4. Whisper: o Claude estuda a fala</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o FFmpeg pra tirar uma imagem a cada 1 segundo de referencias/ref1.mp4 e uma imagem em cada troca de cena, na pasta analises/ref1-imagens. Depois olhe as imagens e escreva em analises/ref1-visual.md: o que aparece nos 3 primeiros segundos, quantos cortes o vídeo tem e de quanto em quanto tempo, os textos na tela, o enquadramento, as cores e os efeitos. Termine com uma lista do que eu devo copiar na estrutura (não no conteúdo).</div></div>
+<h2>06 · 4. Whisper: o Claude estuda a fala</h2>
 <p>O áudio vira texto com o tempo de cada frase</p>
 <p>O Whisper é o modelo de transcrição de código aberto da OpenAI, que roda no seu computador. Ele transforma o áudio em texto, e o Claude recebe o gancho, o roteiro e a estrutura da fala por trás do vídeo que deu certo.</p>
 <p>O modelo turbo é o mais rápido entre os grandes, mas pede uns 6 GB de memória de vídeo. Em computador mais simples, use o small.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Transcreva o áudio de referencias/ref1.mp4 com o Whisper (modelo turbo; se ficar lento, use o small) e salve o texto com os tempos em analises/ref1-fala.txt. Depois escreva em analises/ref1-roteiro.md: a frase do gancho e por que ela prende, como o vídeo se divide (gancho, contexto, desenvolvimento, chamada pra ação), quanto tempo dura cada parte e o tom da fala. Junte com analises/ref1-visual.md e me dê um modelo de roteiro em branco com essa mesma estrutura.
-07
-5. Hypit: o vídeo que deu certo vira modelo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Transcreva o áudio de referencias/ref1.mp4 com o Whisper (modelo turbo; se ficar lento, use o small) e salve o texto com os tempos em analises/ref1-fala.txt. Depois escreva em analises/ref1-roteiro.md: a frase do gancho e por que ela prende, como o vídeo se divide (gancho, contexto, desenvolvimento, chamada pra ação), quanto tempo dura cada parte e o tom da fala. Junte com analises/ref1-visual.md e me dê um modelo de roteiro em branco com essa mesma estrutura.</div></div>
+<h2>07 · 5. Hypit: o vídeo que deu certo vira modelo</h2>
 <p>A estrutura fica, o conteúdo é o seu</p>
 <p>O Hypit ensina o Claude Code a clonar um vídeo como um projeto editável: as legendas, as imagens de apoio e os efeitos ficam presos às palavras, não aos segundos. Você mantém a estrutura que funciona e troca o conteúdo pela sua marca e pelas suas ideias.</p>
 <p>Ele é grátis e se instala como habilidade do Claude Code (o comando está na etapa “Ligar o Claude às ferramentas”). Depois, é só usar o /hypit dentro do Claude. A licença dele permite usar no seu trabalho; o que você cria é seu.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">/hypit Clone a estrutura deste vídeo: referencias/ref1.mp4. Troque todo o conteúdo pelo roteiro de roteiros/meu-roteiro.md e use as minhas gravações e imagens da pasta material. Mantenha o ritmo, o tipo de legenda e os efeitos que estão em analises/ref1-visual.md. Antes de usar qualquer modelo de IA pago, me pergunte.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/hypit Clone a estrutura deste vídeo: referencias/ref1.mp4. Troque todo o conteúdo pelo roteiro de roteiros/meu-roteiro.md e use as minhas gravações e imagens da pasta material. Mantenha o ritmo, o tipo de legenda e os efeitos que estão em analises/ref1-visual.md. Antes de usar qualquer modelo de IA pago, me pergunte.</div></div>
 <p>Escreva o seu roteiro antes, a partir do modelo em branco da etapa 4. Peça ajuda ao Claude, mas com as suas ideias e os seus dados de verdade.</p>
 <h2>08 · 6. HyperFrames: o Claude monta o seu vídeo</h2>
 <p>Roteiro, imagens e direção viram MP4</p>
 <p>O HyperFrames, de código aberto e feito pela HeyGen, deixa o Claude montar vídeos como se fossem páginas da internet e transformá-los em MP4. Você junta roteiro, imagens e direção num fluxo que se repete toda semana, com as mesmas legendas, cores e efeitos.</p>
 <p>Ele se instala como plugin do Claude Code (os comandos estão na etapa “Ligar o Claude às ferramentas”) e pede o Node.js 22 ou mais novo e o FFmpeg.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">/hyperframes:hyperframes Monte um vídeo vertical 1080x1920 com o roteiro de roteiros/meu-roteiro.md e as gravações da pasta material. Legendas grandes, palavra por palavra, nas cores da minha marca: [CORES]. Siga o ritmo e os cortes de analises/ref1-visual.md. Me mostre a prévia no navegador antes de gerar o MP4 final em videos.</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/hyperframes:hyperframes Monte um vídeo vertical 1080x1920 com o roteiro de roteiros/meu-roteiro.md e as gravações da pasta material. Legendas grandes, palavra por palavra, nas cores da minha marca: [CORES]. Siga o ritmo e os cortes de analises/ref1-visual.md. Me mostre a prévia no navegador antes de gerar o MP4 final em videos.</div></div>
 <p>Use o Hypit quando quiser clonar uma referência inteira e o HyperFrames pra montar e repetir o seu próprio formato. Os dois funcionam juntos ou separados.</p>
 <h2>09 · 7. Zernio: publicar nas suas redes</h2>
 <p>Da pesquisa à publicação sem sair do Claude</p>
 <p>O Zernio liga o Claude às suas redes pelas APIs oficiais: Instagram, TikTok, YouTube, LinkedIn e mais. Ele publica e agenda posts, responde comentários e mostra os números de cada post.</p>
 <p>Com o Zernio ligado e as suas redes conectadas nele (etapa “Ligar o Claude às ferramentas”), é só pedir. No plano grátis, são 2 contas de rede social.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Agende o vídeo videos/[NOME].mp4 no meu Instagram e no meu TikTok para [DIA] às [HORA], com esta legenda: [LEGENDA]. Se precisar enviar o arquivo por um link do Zernio, me passe o link. Não publique nada sem me mostrar como vai ficar e esperar o meu ok.
-10
-A semana inteira num prompt só</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agende o vídeo videos/[NOME].mp4 no meu Instagram e no meu TikTok para [DIA] às [HORA], com esta legenda: [LEGENDA]. Se precisar enviar o arquivo por um link do Zernio, me passe o link. Não publique nada sem me mostrar como vai ficar e esperar o meu ok.</div></div>
+<h2>10 · A semana inteira num prompt só</h2>
 <p>O sistema rodando de ponta a ponta</p>
 <p>Com as 7 ferramentas instaladas, cole este prompt numa conversa nova, dentro da pasta do sistema. O Claude para nos pontos em que a decisão é sua: a escolha das referências, os roteiros e a publicação.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Rode o meu sistema de conteúdo da semana sobre [SEU NICHO].
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Rode o meu sistema de conteúdo da semana sobre [SEU NICHO].
 1) Com o Apify, ache os 10 vídeos que mais bombaram nos últimos 30 dias e me mostre a lista com o custo estimado antes de rodar.
 2) Espere eu escolher 3.
 3) Baixe os 3 com o yt-dlp, estude o visual com o FFmpeg e a fala com o Whisper e salve as análises na pasta analises.
 4) Escreva 3 roteiros meus com essas estruturas, usando as minhas ideias de material/ideias.md, e espere a minha aprovação.
 5) Monte os vídeos com o HyperFrames, com as minhas gravações da pasta material, e me mostre as prévias.
-6) Agende no Zernio, um por dia, às [HORA], só depois do meu ok final.
-Bônus: pro sistema dar certo
-Copie a estrutura, não o conteúdo</div>
+6) Agende no Zernio, um por dia, às [HORA], só depois do meu ok final.</div></div>
+<p>Bônus: pro sistema dar certo
+Copie a estrutura, não o conteúdo</p>
 <p>O que se reaproveita é o gancho, o ritmo e o formato. A fala, as imagens e as ideias são suas. Repostar vídeo ou texto de outra pessoa pode derrubar o seu post e dar problema de direito autoral.</p>
 <p>Você aprova cada etapa</p>
 <p>Peça ao Claude pra parar antes de gastar crédito (Apify e modelos pagos) e antes de publicar. Os prompts deste guia já fazem isso.</p>
 <p>Guarde o que funcionou</p>
 <p>Peça ao Claude pra salvar num arquivo CLAUDE.md da pasta o seu nicho, as cores, o tom e o formato que deu certo. Ele lê esse arquivo toda vez que você abre o Claude ali.</p>
-<p>Links
-Instalar o Claude Code
-Documentação oficial
-Apify MCP (conectar ao Claude)
-Site oficial da Apify
-Preços da Apify
-Site oficial da Apify
-yt-dlp
-GitHub oficial
-FFmpeg
-Site oficial
-Whisper
-GitHub oficial da OpenAI
-Hypit
-GitHub oficial
-HyperFrames
-GitHub oficial da HeyGen
-Zernio no Claude Code
-Documentação oficial
-Preços do Zernio
-Site oficial
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não tente montar as 7 de uma vez. Comece pelas etapas 1 a 4: achar, baixar e estudar 3 vídeos do seu nicho já muda o jeito que você escreve. Quando o roteiro estiver redondo, entra a montagem e, por último, a publicação automática.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/c26/guia.pdf">https://guias.avoraai.io/c26/guia.pdf</a></td><td>Caminho padrão /c26/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia c26</td><td><a href="https://guias.avoraai.io/c26/obrigado">https://guias.avoraai.io/c26/obrigado</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Apify MCP (conectar ao Claude) Site oficial da Apify</td><td><a href="https://mcp.apify.com">https://mcp.apify.com</a></td></tr><tr><td>Preços da Apify Site oficial da Apify</td><td><a href="https://apify.com/pricing">https://apify.com/pricing</a></td></tr><tr><td>yt-dlp GitHub oficial</td><td><a href="https://github.com/yt-dlp/yt-dlp">https://github.com/yt-dlp/yt-dlp</a></td></tr><tr><td>FFmpeg Site oficial</td><td><a href="https://ffmpeg.org">https://ffmpeg.org</a></td></tr><tr><td>Whisper GitHub oficial da OpenAI</td><td><a href="https://github.com/openai/whisper">https://github.com/openai/whisper</a></td></tr><tr><td>Hypit GitHub oficial</td><td><a href="https://github.com/hypit-ai/hypit">https://github.com/hypit-ai/hypit</a></td></tr><tr><td>HyperFrames GitHub oficial da HeyGen</td><td><a href="https://github.com/heygen-com/hyperframes">https://github.com/heygen-com/hyperframes</a></td></tr><tr><td>Zernio no Claude Code Documentação oficial</td><td><a href="https://docs.zernio.com/for-you/mcp">https://docs.zernio.com/for-you/mcp</a></td></tr><tr><td>Preços do Zernio Site oficial</td><td><a href="https://zernio.com/pricing">https://zernio.com/pricing</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/De0FPHLldEs/">instagram.com/p/De0FPHLldEs</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: sistema-conteudo-claude.</footer></div></body></html>
+<p>Não tente montar as 7 de uma vez. Comece pelas etapas 1 a 4: achar, baixar e estudar 3 vídeos do seu nicho já muda o jeito que você escreve. Quando o roteiro estiver redondo, entra a montagem e, por último, a publicação automática.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://mcp.apify.com">Apify MCP (conectar ao Claude) Site oficial da Apify</a><span>mcp.apify.com</span></li><li><a href="https://apify.com/pricing">Preços da Apify Site oficial da Apify</a><span>apify.com</span></li><li><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp GitHub oficial</a><span>github.com</span></li><li><a href="https://ffmpeg.org">FFmpeg Site oficial</a><span>ffmpeg.org</span></li><li><a href="https://github.com/openai/whisper">Whisper GitHub oficial da OpenAI</a><span>github.com</span></li><li><a href="https://github.com/hypit-ai/hypit">Hypit GitHub oficial</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames GitHub oficial da HeyGen</a><span>github.com</span></li><li><a href="https://docs.zernio.com/for-you/mcp">Zernio no Claude Code Documentação oficial</a><span>docs.zernio.com</span></li><li><a href="https://zernio.com/pricing">Preços do Zernio Site oficial</a><span>zernio.com</span></li><li><a href="https://www.instagram.com/p/De0FPHLldEs">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k21 · Como ligar o Qwen 4 no Claude Code — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Como ligar o Qwen 4 no Claude Code</h1><p class="lead">Guia k21 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Como ligar o Qwen 4 no Claude Code</p>
-<p>O Qwen 4 Max é o novo modelo da Qwen, da Alibaba, lançado em 15 de novembro de 2026. Ele não é o Claude e não é da Anthropic: o que dá pra fazer é usar o Claude Code (o programa de terminal) com o Qwen no lugar do modelo, porque a Qwen oferece um endereço que conversa no mesmo formato da API da Anthropic.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k21 · Como ligar o Qwen 4 no Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como ligar o Qwen 4 no Claude Code</h1><p class="meta-line"><span class="id">k21</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/k21/obrigado">ver original</a></p><div class="raw"><p>O Qwen 4 Max é o novo modelo da Qwen, da Alibaba, lançado em 15 de novembro de 2026. Ele não é o Claude e não é da Anthropic: o que dá pra fazer é usar o Claude Code (o programa de terminal) com o Qwen no lugar do modelo, porque a Qwen oferece um endereço que conversa no mesmo formato da API da Anthropic.</p>
 <p>O motivo é o preço. Na tabela oficial, o Qwen 4 Max cobra US$ 4,50 por 1 milhão de tokens de resposta (os pedacinhos de texto que a IA escreve). O Claude Opus 5.5 cobra US$ 20 e o Claude Fable 5.2, US$ 40: quase 9 vezes mais. Preços, comandos e números conferidos nas páginas oficiais em 18 de novembro de 2026.</p>
 <p>Do cadastro ao primeiro teste</p>
 <h2>01 · 1. Crie a conta e a chave na QwenCloud</h2>
@@ -12,38 +10,37 @@
 <p>Comando oficial da Anthropic</p>
 <p>Se você ainda não tem o Claude Code, abra o Terminal e rode o comando abaixo. Ele instala o programa que você vai usar com o Qwen.</p>
 <div class="lbl2">No Terminal (Mac ou Linux)</div>
-<div class="code">curl -fsSL https://claude.ai/install.sh | bash
-03
-3. Aponte o Claude Code pro Qwen (só neste Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>03 · 3. Aponte o Claude Code pro Qwen (só neste Terminal)</h2>
 <p>Configuração da documentação oficial da QwenCloud</p>
 <p>O jeito mais seguro de testar é mudar o Claude Code só numa janela do Terminal. Abra uma janela nova, troque SUA_CHAVE pela chave do passo 1 e cole o bloco abaixo inteiro.</p>
 <p>Em palavras simples: a primeira linha é a sua chave, a segunda diz pro Claude Code mandar os pedidos pra QwenCloud em vez da Anthropic, as do meio dizem qual modelo do Qwen entra no lugar de cada modelo do Claude, e a última avisa o Claude Code que o Qwen 4 Max aguenta conversas de quase 1 milhão de tokens.</p>
 <p>Fechou a janela, acabou: o Claude Code volta a usar o Claude normalmente.</p>
 <div class="lbl2">No Terminal (troque SUA_CHAVE)</div>
-<div class="code">export ANTHROPIC_AUTH_TOKEN=&quot;SUA_CHAVE&quot;
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">export ANTHROPIC_AUTH_TOKEN=&quot;SUA_CHAVE&quot;
 export ANTHROPIC_BASE_URL=&quot;https://ap-southeast-1.maas.qwencloudapi.com/apps/anthropic&quot;
 export ANTHROPIC_MODEL=&quot;qwen4-max&quot;
 export ANTHROPIC_DEFAULT_OPUS_MODEL=&quot;qwen4-max&quot;
 export ANTHROPIC_DEFAULT_SONNET_MODEL=&quot;qwen4-max&quot;
 export ANTHROPIC_DEFAULT_HAIKU_MODEL=&quot;qwen3.6-flash&quot;
 export CLAUDE_CODE_SUBAGENT_MODEL=&quot;qwen4-max&quot;
-export CLAUDE_CODE_MAX_CONTEXT_TOKENS=&quot;983616&quot;
-04
-4. Teste</div>
+export CLAUDE_CODE_MAX_CONTEXT_TOKENS=&quot;983616&quot;</div></div>
+<h2>04 · 4. Teste</h2>
 <p>Na mesma janela do passo 3</p>
 <p>Rode o comando abaixo. Se voltar uma resposta, está ligado. Depois é só digitar claude na pasta do seu projeto e trabalhar como sempre.</p>
 <p>Se uma resposta longa vier cortada, a QwenCloud orienta aumentar o limite de saída com a linha de baixo.</p>
 <div class="lbl2">No Terminal</div>
-<div class="code"># teste rápido
-claude -p &quot;Oi&quot;</div>
-<p># só se respostas longas vierem cortadas
-export CLAUDE_CODE_MAX_OUTPUT_TOKENS=&quot;131072&quot;</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># teste rápido
+claude -p &quot;Oi&quot;
+
+# só se respostas longas vierem cortadas
+export CLAUDE_CODE_MAX_OUTPUT_TOKENS=&quot;131072&quot;</div></div>
 <h2>05 · 5. Opcional: deixar fixo</h2>
 <p>~/.claude/settings.json · vale pra todas as janelas</p>
 <p>Se gostou e quer que o Claude Code use o Qwen sempre, ponha a mesma configuração no arquivo ~/.claude/settings.json (no Windows, o mesmo arquivo fica na pasta .claude do seu usuário). Se o arquivo já tiver conteúdo, junte o bloco env ao que já existe.</p>
 <p>Pra voltar ao Claude, apague o bloco env (ou só as linhas abaixo) e abra o Claude Code de novo.</p>
 <div class="lbl2">~/.claude/settings.json (troque SUA_CHAVE)</div>
-<div class="code">{
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
   &quot;env&quot;: {
     &quot;ANTHROPIC_AUTH_TOKEN&quot;: &quot;SUA_CHAVE&quot;,
     &quot;ANTHROPIC_BASE_URL&quot;: &quot;https://ap-southeast-1.maas.qwencloudapi.com/apps/anthropic&quot;,
@@ -54,9 +51,9 @@ export CLAUDE_CODE_MAX_OUTPUT_TOKENS=&quot;131072&quot;</p>
     &quot;CLAUDE_CODE_SUBAGENT_MODEL&quot;: &quot;qwen4-max&quot;,
     &quot;CLAUDE_CODE_MAX_CONTEXT_TOKENS&quot;: &quot;983616&quot;
   }
-}
-Bônus: quanto custa e quando usar cada um
-Os preços, por 1 milhão de tokens (API)</div>
+}</div></div>
+<p>Bônus: quanto custa e quando usar cada um
+Os preços, por 1 milhão de tokens (API)</p>
 <p>Qwen 4 Max (Singapura): US$ 1,50 de entrada e US$ 4,50 de saída. Claude Opus 5.5: US$ 4 e US$ 20. Claude Fable 5.2: US$ 8 e US$ 40. Entrada é o que você manda (pedido, arquivos); saída é o que a IA escreve, incluindo o raciocínio.</p>
 <p>Onde ele empata e onde o Opus ganha</p>
 <p>Nos números publicados pela própria Qwen, o Qwen 4 Max fez 75,7 no DeepSWE (programar com agente) contra 74,2 do Opus 5.5, e 46,7 contra 43,4 em tarefas longas (Agents&#x27; Last Exam). Na mesma tabela, o Opus ganha com folga no Terminal-Bench 4.0 (59,6 a 48,5) e no ProgramBench (65,0 a 31,5). São testes da Qwen, não independentes.</p>
@@ -94,4 +91,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não troca tudo de uma vez. Abre uma janela do Terminal com o Qwen e outra com o Claude e dá a mesma tarefa pros dois num projeto de teste. Em uma tarde você descobre em quais tarefas o Qwen dá conta e economiza, e em quais vale pagar pelo Claude.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k21/guia.pdf">https://guias.avoraai.io/k21/guia.pdf</a></td><td>Caminho padrão /k21/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k21</td><td><a href="https://guias.avoraai.io/k21/obrigado">https://guias.avoraai.io/k21/obrigado</a></td></tr><tr><td>Lançamento do Qwen 4 Max Blog oficial da Qwen</td><td><a href="https://qwen.ai/blog?id=qwen4-max">https://qwen.ai/blog?id=qwen4-max</a></td></tr><tr><td>Qwen 4 Max: ficha técnica Documentação QwenCloud</td><td><a href="https://docs.qwencloud.com/developer-guides/getting-started/latest-model">https://docs.qwencloud.com/developer-guides/getting-started/latest-model</a></td></tr><tr><td>Qwen no Claude Code Documentação QwenCloud</td><td><a href="https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/claude-code">https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/claude-code</a></td></tr><tr><td>Criar a chave de API Documentação QwenCloud</td><td><a href="https://docs.qwencloud.com/api-reference/preparation/api-key">https://docs.qwencloud.com/api-reference/preparation/api-key</a></td></tr><tr><td>Preços do Qwen 4 Max Documentação QwenCloud</td><td><a href="https://docs.qwencloud.com/developer-guides/getting-started/pricing">https://docs.qwencloud.com/developer-guides/getting-started/pricing</a></td></tr><tr><td>Cota grátis Documentação QwenCloud</td><td><a href="https://docs.qwencloud.com/resources/free-quota">https://docs.qwencloud.com/resources/free-quota</a></td></tr><tr><td>Token Plan Documentação QwenCloud</td><td><a href="https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview">https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview</a></td></tr><tr><td>Preços do Claude Documentação Anthropic</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Variáveis do Claude Code Documentação</td><td><a href="https://code.claude.com/docs/en/env-vars">https://code.claude.com/docs/en/env-vars</a></td></tr><tr><td>Claude Code Documentação</td><td><a href="https://code.claude.com/docs">https://code.claude.com/docs</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df4eusWoCB3/">https://www.instagram.com/p/Df4eusWoCB3/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df4eusWoCB3//">instagram.com/p/Df4eusWoCB3/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: qwen-claude-code.</footer></div></body></html>
+<p>Não troca tudo de uma vez. Abre uma janela do Terminal com o Qwen e outra com o Claude e dá a mesma tarefa pros dois num projeto de teste. Em uma tarde você descobre em quais tarefas o Qwen dá conta e economiza, e em quais vale pagar pelo Claude.</p></div><h2>Links</h2><ul class="links"><li><a href="https://qwen.ai/blog?id=qwen4-max">Lançamento do Qwen 4 Max Blog oficial da Qwen</a><span>qwen.ai</span></li><li><a href="https://docs.qwencloud.com/developer-guides/getting-started/latest-model">Qwen 4 Max: ficha técnica Documentação QwenCloud</a><span>docs.qwencloud.com</span></li><li><a href="https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/claude-code">Qwen no Claude Code Documentação QwenCloud</a><span>docs.qwencloud.com</span></li><li><a href="https://docs.qwencloud.com/api-reference/preparation/api-key">Criar a chave de API Documentação QwenCloud</a><span>docs.qwencloud.com</span></li><li><a href="https://docs.qwencloud.com/developer-guides/getting-started/pricing">Preços do Qwen 4 Max Documentação QwenCloud</a><span>docs.qwencloud.com</span></li><li><a href="https://docs.qwencloud.com/resources/free-quota">Cota grátis Documentação QwenCloud</a><span>docs.qwencloud.com</span></li><li><a href="https://docs.qwencloud.com/token-plan/personal/token-plan-personal-overview">Token Plan Documentação QwenCloud</a><span>docs.qwencloud.com</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing">Preços do Claude Documentação Anthropic</a><span>platform.claude.com</span></li><li><a href="https://code.claude.com/docs/en/env-vars">Variáveis do Claude Code Documentação</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs">Claude Code Documentação</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Df4eusWoCB3/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

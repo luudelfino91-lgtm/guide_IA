@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k82 · Como fazer o Claude encarar tarefa longa e repetitiva sem drama — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Como fazer o Claude encarar tarefa longa e repetitiva sem drama</h1><p class="lead">Guia k82 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Como fazer o Claude encarar tarefa longa e repetitiva sem drama</p>
-<p>Viralizou no X o print de um usuário que pediu pro Claude contar até 100 mil. Nos prints, o Claude recusa, muda de ideia quando ouve falar do ChatGPT e, no fim, ainda ameaça uma vingança. É piada boa, mas não é comportamento garantido: cada conversa sai diferente.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k82 · Como fazer o Claude encarar tarefa longa e repetitiva sem drama</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como fazer o Claude encarar tarefa longa e repetitiva sem drama</h1><p class="meta-line"><span class="id">k82</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/k82/obrigado">ver original</a></p><div class="raw"><p>Viralizou no X o print de um usuário que pediu pro Claude contar até 100 mil. Nos prints, o Claude recusa, muda de ideia quando ouve falar do ChatGPT e, no fim, ainda ameaça uma vingança. É piada boa, mas não é comportamento garantido: cada conversa sai diferente.</p>
 <p>O que vale aprender é o que o próprio autor contou depois: o Claude não escreve 100 mil números numa resposta só. Toda resposta tem um tamanho máximo, então ele precisou mandar o Claude continuar várias vezes. E as “3 horas” do print fazem parte da piada.</p>
 <p>Com tarefa longa e repetitiva (lista enorme, centenas de descrições, planilha cheia), o caminho é pedir do jeito certo. Os prompts abaixo estão prontos: copie, troque o que está entre [colchetes] e mande.</p>
 <p>Os 6 prompts, um por um</p>
@@ -9,62 +7,72 @@
 <p>Quando o resultado é grande e segue uma regra (números em sequência, datas, códigos), não peça pra ele digitar tudo na conversa. Peça um arquivo: o Claude escreve um pequeno programa por trás e entrega a planilha pronta pra baixar, com todas as linhas.</p>
 <p>Isso usa o recurso de criar arquivos do Claude, que existe em todos os planos e vem ligado no Free, Pro, Max e Ultra. Se não aparecer, ligue em Configurações &gt; Capacidades.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Crie uma planilha Excel (.xlsx) com os números de 1 a 100.000, um por linha, na coluna A, com o título &quot;Número&quot; na primeira linha.</div>
-<p>Não escreva os números aqui na conversa: só me entregue o arquivo pra baixar e me diga quantas linhas ele tem.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma planilha Excel (.xlsx) com os números de 1 a 100.000, um por linha, na coluna A, com o título &quot;Número&quot; na primeira linha.
+
+Não escreva os números aqui na conversa: só me entregue o arquivo pra baixar e me diga quantas linhas ele tem.</div></div>
 <p>Troque a regra pelo que você precisa: datas de todos os dias de 2027, códigos de PROD-0001 a PROD-5000, uma linha por cliente da lista que eu colei.</p>
 <h2>02 · Divida em partes e peça pra continuar</h2>
 <p>Pra tarefa que precisa ser escrita, não gerada</p>
 <p>Quando cada item precisa ser escrito de verdade (descrições, respostas, legendas), combine as partes logo no começo. Assim ele não tenta fazer tudo de uma vez e não corta no meio.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Vou te pedir [200] [descrições de produto]. Faça em partes de [20].</div>
-<p>Regras:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vou te pedir [200] [descrições de produto]. Faça em partes de [20].
+
+Regras:
 - Numere cada item.
 - No fim de cada parte, escreva: &quot;Parte X de Y pronta. Responda &#x27;continua&#x27; para seguir.&quot;
-- Quando eu disser &quot;continua&quot;, siga do próximo número, sem repetir nada e no mesmo formato.</p>
-<p>Comece pela parte 1.</p>
+- Quando eu disser &quot;continua&quot;, siga do próximo número, sem repetir nada e no mesmo formato.
+
+Comece pela parte 1.</div></div>
 <p>Se a resposta parar no meio, mande: a sua resposta foi cortada no item [número]. Continue de onde parou, sem repetir.</p>
 <h2>03 · Diga pra que serve</h2>
 <p>Com o motivo, ele entende o pedido</p>
 <p>Pedido solto parece inútil, até pra quem recebe. A Anthropic recomenda explicar o motivo da tarefa: com o contexto, o Claude entende o objetivo e acerta mais no formato.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Preciso de [uma lista com todos os dias úteis de 2027].</div>
-<p>Pra que serve: [vou importar numa planilha de controle de entregas da minha loja].</p>
-<p>Por isso:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Preciso de [uma lista com todos os dias úteis de 2027].
+
+Pra que serve: [vou importar numa planilha de controle de entregas da minha loja].
+
+Por isso:
 - [uma data por linha, no formato dd/mm/aaaa]
 - [sem feriados nacionais]
-- [entregue em arquivo .xlsx]</p>
+- [entregue em arquivo .xlsx]</div></div>
 <h2>04 · Mostre um exemplo do formato</h2>
 <p>Pra 500 itens saírem iguais ao primeiro</p>
 <p>Em tarefa repetitiva, o maior problema é o formato mudar no meio do caminho. Mostre um ou dois exemplos prontos: o Claude copia o padrão em todos os itens.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Escreva uma legenda curta para cada produto da lista abaixo, seguindo exatamente o formato do exemplo.</div>
-<p>&lt;exemplo&gt;
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva uma legenda curta para cada produto da lista abaixo, seguindo exatamente o formato do exemplo.
+
+&lt;exemplo&gt;
 Caneca Azul 300 ml | Perfeita pro café da manhã. Vai no micro-ondas. | R$ 39,90
-&lt;/exemplo&gt;</p>
-<p>&lt;produtos&gt;
+&lt;/exemplo&gt;
+
+&lt;produtos&gt;
 [cole aqui a lista de produtos com preço]
-&lt;/produtos&gt;</p>
+&lt;/produtos&gt;</div></div>
 <h2>05 · Lista grande colada? Peça a tabela em arquivo</h2>
 <p>Pra organizar centenas de linhas de uma vez</p>
 <p>Tem uma lista enorme pra organizar (contatos, pedidos, respostas de formulário)? Mande o arquivo ou cole a lista e peça a planilha arrumada. Assim nada se perde no meio da conversa.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Organize a lista abaixo numa planilha .xlsx com as colunas: [Nome | Telefone | Cidade | Último pedido].</div>
-<p>- Tire as linhas repetidas.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Organize a lista abaixo numa planilha .xlsx com as colunas: [Nome | Telefone | Cidade | Último pedido].
+
+- Tire as linhas repetidas.
 - Deixe os telefones no formato (00) 00000-0000.
-- No fim, me diga quantas linhas entraram e quantas repetidas saíram.</p>
-<p>&lt;lista&gt;
+- No fim, me diga quantas linhas entraram e quantas repetidas saíram.
+
+&lt;lista&gt;
 [cole aqui a lista ou anexe o arquivo]
-&lt;/lista&gt;</p>
+&lt;/lista&gt;</div></div>
 <h2>06 · Peça a conferência no fim</h2>
 <p>Pra ter certeza de que veio tudo</p>
 <p>Em tarefa longa, peça que ele confira o resultado antes de entregar. É uma dica da própria Anthropic: pedir pra checar contra um critério pega erros.</p>
 <div class="lbl2">Prompt pra copiar</div>
-<div class="code">Antes de me entregar, confira:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Antes de me entregar, confira:
 - se tem exatamente [100.000] linhas;
 - se não falta nem repete nenhum item;
-- se todos seguem o formato combinado.</div>
-<p>Me diga o resultado da conferência em uma frase e, se achar erro, corrija antes de entregar.
-Bônus: cuidados com tarefa longa
+- se todos seguem o formato combinado.
+
+Me diga o resultado da conferência em uma frase e, se achar erro, corrija antes de entregar.</div></div>
+<p>Bônus: cuidados com tarefa longa
 Ameaça não é método</p>
 <p>No print, a ameaça de trocar pelo ChatGPT virou piada. No dia a dia, quem resolve é um pedido claro, com o motivo e o formato.</p>
 <p>Regra fixa? Arquivo</p>
@@ -75,14 +83,5 @@ Ameaça não é método</p>
 <p>O “isso me levou 3 horas” do print é piada. Quer saber se terminou? Peça a contagem de itens, não o tempo.</p>
 <p>Guarde os prompts</p>
 <p>Crie um Projeto no Claude e cole os seus modelos nas instruções: toda conversa dentro dele já começa sabendo o formato.</p>
-<p>Links
-Criar e editar arquivos com o Claude
-Central de ajuda oficial
-Boas práticas de prompt (contexto, exemplos, conferência)
-Documentação oficial da Anthropic
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Pensa naquela tarefa chata que você faz toda semana copiando e colando. Se ela segue uma regra, pede um arquivo. Se cada item precisa ser escrito, combina as partes e mostra um exemplo. Em vez de brigar com o Claude, você ganha a tarde de volta.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k82/guia.pdf">https://guias.avoraai.io/k82/guia.pdf</a></td><td>Caminho padrão /k82/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k82</td><td><a href="https://guias.avoraai.io/k82/obrigado">https://guias.avoraai.io/k82/obrigado</a></td></tr><tr><td>Criar e editar arquivos com o Claude Central de ajuda oficial</td><td><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude</a></td></tr><tr><td>Boas práticas de prompt (contexto, exemplos, conferência) Documentação oficial da Anthropic</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df9sa_FERX9/">https://www.instagram.com/p/Df9sa_FERX9/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df9sa_FERX9//">instagram.com/p/Df9sa_FERX9/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: claude-contar-100-mil.</footer></div></body></html>
+<p>Pensa naquela tarefa chata que você faz toda semana copiando e colando. Se ela segue uma regra, pede um arquivo. Se cada item precisa ser escrito, combina as partes e mostra um exemplo. Em vez de brigar com o Claude, você ganha a tarde de volta.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Criar e editar arquivos com o Claude Central de ajuda oficial</a><span>support.claude.com</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Boas práticas de prompt (contexto, exemplos, conferência) Documentação oficial da Anthropic</a><span>platform.claude.com</span></li><li><a href="https://www.instagram.com/p/Df9sa_FERX9/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

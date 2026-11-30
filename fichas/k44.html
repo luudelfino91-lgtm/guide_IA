@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k44 · O canal dark de GTA 6 com 6 agentes do Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O canal dark de GTA 6 com 6 agentes do Claude</h1><p class="lead">Guia k44 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O canal dark de GTA 6 com 6 agentes do Claude</p>
-<p>Canal dark é aquele em que você não aparece: o vídeo é gameplay, narração e legenda. O trabalho pesado é sempre o mesmo, todo dia: achar o assunto, escrever, gravar a voz, editar, fazer a capa e postar. Este guia transforma cada etapa num agente do Claude Code.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k44 · O canal dark de GTA 6 com 6 agentes do Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O canal dark de GTA 6 com 6 agentes do Claude</h1><p class="meta-line"><span class="id">k44</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/k44/obrigado">ver original</a></p><div class="raw"><p>Canal dark é aquele em que você não aparece: o vídeo é gameplay, narração e legenda. O trabalho pesado é sempre o mesmo, todo dia: achar o assunto, escrever, gravar a voz, editar, fazer a capa e postar. Este guia transforma cada etapa num agente do Claude Code.</p>
 <p>Cada agente é um arquivo de texto com as instruções dele, que o Claude chama na hora certa. Eles passam o trabalho um pro outro: pauta → roteiro → voz → vídeo → capa → publicação. Você entra no fim, pra conferir e aprovar.</p>
 <p>A verdade sobre o que é de quem: o Claude pesquisa, escreve, organiza e comanda os programas do seu computador. A voz sai de uma ferramenta de voz (aqui, a ElevenLabs) e a edição sai do ffmpeg, um programa gratuito de vídeo. O gameplay é seu: grave os seus próprios trechos do jogo.</p>
 <p>Montando a linha de produção</p>
@@ -15,8 +13,9 @@
 <p>Crie uma pasta chamada canal-gta6, abra o Claude Code dentro dela e cole o pedido abaixo. Ele monta as pastas, confere o ffmpeg e escreve o arquivo de regras do canal.</p>
 <p>Depois, coloque os seus vídeos de gameplay dentro da pasta gameplay.</p>
 <div class="lbl2">Cole no Claude Code, dentro da pasta canal-gta6</div>
-<div class="code">Prepare esta pasta para um canal dark de Shorts sobre GTA 6.</div>
-<p>1. Crie as pastas: gameplay, pautas, roteiros, audio, videos, capas, publicacao.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Prepare esta pasta para um canal dark de Shorts sobre GTA 6.
+
+1. Crie as pastas: gameplay, pautas, roteiros, audio, videos, capas, publicacao.
 2. Veja se o ffmpeg está instalado (ffmpeg -version). Se não estiver, me explique como instalar no meu sistema e instale com a minha autorização.
 3. Crie um arquivo .env com a linha ELEVENLABS_API_KEY= (eu mesmo vou colar a chave depois) e um .gitignore com .env dentro.
 4. Crie um CLAUDE.md com as regras do canal:
@@ -24,120 +23,138 @@
 - Só fatos com fonte oficial ou de veículo confiável. Boato sempre aparece como boato.
 - Nada de vazamento, pirataria ou conteúdo de outro canal.
 - Gameplay só da pasta gameplay (gravações do dono do canal).
-- Nenhum vídeo é publicado sem a aprovação do dono.</p>
+- Nenhum vídeo é publicado sem a aprovação do dono.</div></div>
 <h2>03 · Agente 1: o caçador de pautas</h2>
 <p>Acha o que está em alta sobre o jogo</p>
 <p>Agora os 6 agentes. Cada um é um arquivo .md dentro de .claude/agents/. Você pode criar os arquivos você mesmo ou colar o texto no Claude Code e pedir: salve isto como .claude/agents/&lt;nome&gt;.md.</p>
 <p>O caçador usa a busca na web do Claude Code e devolve 5 ideias ranqueadas, com a fonte de cada uma.</p>
 <div class="lbl2">.claude/agents/cacador-de-pautas.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: cacador-de-pautas
 description: Pesquisa o que está em alta sobre GTA 6 e sugere pautas de Shorts. Use no começo de cada vídeo.
 tools: WebSearch, WebFetch, Write
----</div>
-<p>Você é o caçador de pautas de um canal dark de Shorts sobre GTA 6.</p>
-<p>1. Pesquise na web as notícias e anúncios oficiais mais recentes do jogo, o que as pessoas estão perguntando e o que está sendo comentado em comunidades e vídeos.
+---
+
+Você é o caçador de pautas de um canal dark de Shorts sobre GTA 6.
+
+1. Pesquise na web as notícias e anúncios oficiais mais recentes do jogo, o que as pessoas estão perguntando e o que está sendo comentado em comunidades e vídeos.
 2. Separe o que é OFICIAL (com a fonte) do que é BOATO.
 3. Sugira 5 ideias de Short, ranqueadas da melhor para a pior. Para cada uma: título provisório, por que pode chamar atenção agora, a fonte e se é oficial ou boato.
 4. Evite assunto que o canal já fez: confira a pasta pautas.
-5. Salve em pautas/AAAA-MM-DD.md e devolva a ideia número 1 em uma linha.</p>
+5. Salve em pautas/AAAA-MM-DD.md e devolva a ideia número 1 em uma linha.</div></div>
 <h2>04 · Agente 2: o roteirista</h2>
 <p>Transforma a pauta em roteiro curto que prende</p>
 <p>O roteiro tem três partes: o gancho nos 3 primeiros segundos, o corpo e o final com uma pergunta pra gerar comentário.</p>
 <div class="lbl2">.claude/agents/roteirista.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: roteirista
 description: Escreve o roteiro de um Short a partir da pauta escolhida. Use depois do cacador-de-pautas.
 tools: Read, Write
----</div>
-<p>Você escreve roteiros de Shorts de 25 a 35 segundos sobre GTA 6, em português do Brasil falado.</p>
-<p>Estrutura:
+---
+
+Você escreve roteiros de Shorts de 25 a 35 segundos sobre GTA 6, em português do Brasil falado.
+
+Estrutura:
 - GANCHO (0 a 3 s): uma frase que faz a pessoa parar de rolar.
 - CORPO (3 a 25 s): 3 ou 4 frases curtas, uma informação por frase.
-- FINAL (25 a 30 s): uma pergunta que convida a comentar.</p>
-<p>Regras:
+- FINAL (25 a 30 s): uma pergunta que convida a comentar.
+
+Regras:
 - No máximo 85 palavras no total (uns 30 segundos de fala).
 - Só use fatos que estão na pauta, com a fonte. Boato é dito como boato.
-- Escreva como se fala: frases curtas, sem palavras difíceis.</p>
-<p>Salve em roteiros/&lt;nome-curto&gt;.md com o texto da narração e, embaixo, 4 frases curtas para a legenda na tela.</p>
+- Escreva como se fala: frases curtas, sem palavras difíceis.
+
+Salve em roteiros/&lt;nome-curto&gt;.md com o texto da narração e, embaixo, 4 frases curtas para a legenda na tela.</div></div>
 <h2>05 · Agente 3: o narrador</h2>
 <p>Gera a voz sem você gravar</p>
 <p>O narrador manda o texto do roteiro para a API de voz da ElevenLabs e salva o áudio. A chave fica no arquivo .env, nunca no agente.</p>
 <p>Escolha a voz na biblioteca da ElevenLabs e troque o ID_DA_VOZ pelo código dela.</p>
 <div class="lbl2">.claude/agents/narrador.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: narrador
 description: Gera a narração em áudio de um roteiro pela API da ElevenLabs. Use depois do roteirista.
 tools: Read, Bash, Write
----</div>
-<p>Você transforma o roteiro em áudio.</p>
-<p>1. Leia o roteiro em roteiros/ e pegue só o texto da narração (sem títulos nem marcações de tempo).
+---
+
+Você transforma o roteiro em áudio.
+
+1. Leia o roteiro em roteiros/ e pegue só o texto da narração (sem títulos nem marcações de tempo).
 2. Carregue a chave com: set -a; source .env; set +a
 3. Gere o áudio com a API de texto para fala da ElevenLabs:
 curl -s -X POST &quot;https://api.elevenlabs.io/v1/text-to-speech/ID_DA_VOZ?output_format=mp3_44100_128&quot; -H &quot;xi-api-key: $ELEVENLABS_API_KEY&quot; -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;text&quot;: &quot;&lt;texto&gt;&quot;, &quot;model_id&quot;: &quot;eleven_multilingual_v2&quot;}&#x27; -o audio/&lt;nome-curto&gt;.mp3
 4. Confira se o arquivo saiu e a duração dele (ffprobe). Se passar de 35 segundos, avise e peça ao roteirista para cortar.
-5. Nunca mostre a chave na tela.</p>
+5. Nunca mostre a chave na tela.</div></div>
 <h2>06 · Agente 4: o editor</h2>
 <p>Junta gameplay, voz e legenda no 9:16</p>
 <p>O editor usa o ffmpeg para cortar o gameplay em vertical, colocar a narração e escrever a legenda na tela.</p>
 <div class="lbl2">.claude/agents/editor.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: editor
 description: Monta o Short final com gameplay, narração e legenda usando o ffmpeg. Use depois do narrador.
 tools: Read, Bash, Write
----</div>
-<p>Você edita Shorts verticais com o ffmpeg.</p>
-<p>1. Meça a duração do áudio em audio/ com o ffprobe.
+---
+
+Você edita Shorts verticais com o ffmpeg.
+
+1. Meça a duração do áudio em audio/ com o ffprobe.
 2. Escolha trechos dos vídeos da pasta gameplay que somem essa duração. Varie os trechos e evite tela de menu ou de carregamento.
 3. Corte e redimensione para 1080x1920 (9:16), preenchendo a tela sem faixas pretas.
 4. Coloque a narração como áudio principal e o som do jogo bem baixo por baixo.
 5. Escreva as 4 frases de legenda do roteiro na tela, uma por vez, distribuídas pela duração, em letra grande e branca com contorno preto, no meio da tela.
-6. Exporte em MP4 (H.264, AAC) em videos/&lt;nome-curto&gt;.mp4 e confira a duração final.</p>
-<p>Se algum comando do ffmpeg falhar, leia o erro e corrija antes de seguir.</p>
+6. Exporte em MP4 (H.264, AAC) em videos/&lt;nome-curto&gt;.mp4 e confira a duração final.
+
+Se algum comando do ffmpeg falhar, leia o erro e corrija antes de seguir.</div></div>
 <h2>07 · Agente 5: o criador de capas</h2>
 <p>Capa e título que dão vontade de clicar</p>
 <p>O capista tira uma imagem forte do vídeo, escreve o título por cima e sugere 3 títulos para o post.</p>
 <div class="lbl2">.claude/agents/capista.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: capista
 description: Cria a capa e 3 opções de título para o Short. Use depois do editor.
 tools: Read, Bash, Write
----</div>
-<p>Você cria a capa e os títulos.</p>
-<p>1. Tire 5 imagens do vídeo em videos/ com o ffmpeg, em momentos diferentes, e escolha a mais forte (cena clara, com ação).
+---
+
+Você cria a capa e os títulos.
+
+1. Tire 5 imagens do vídeo em videos/ com o ffmpeg, em momentos diferentes, e escolha a mais forte (cena clara, com ação).
 2. Escreva por cima, com o ffmpeg, um texto de no máximo 4 palavras: grande, em maiúsculas, branco com contorno preto e uma palavra em destaque colorido.
 3. Salve em capas/&lt;nome-curto&gt;.jpg, em 1080x1920.
-4. Sugira 3 títulos de até 60 caracteres, sem promessa falsa e sem dizer que é vazamento se não for. Salve em capas/&lt;nome-curto&gt;.md.</p>
+4. Sugira 3 títulos de até 60 caracteres, sem promessa falsa e sem dizer que é vazamento se não for. Salve em capas/&lt;nome-curto&gt;.md.</div></div>
 <h2>08 · Agente 6: o publicador</h2>
 <p>Descrição, tags e a agenda de postagem</p>
 <p>O publicador deixa tudo pronto pra postar e espera a sua aprovação. Ele não posta sozinho: você sobe o vídeo no YouTube Studio e escolhe Agendar.</p>
 <div class="lbl2">.claude/agents/publicador.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: publicador
 description: Prepara título, descrição, tags e horário de postagem do Short. Use por último.
 tools: Read, Write
----</div>
-<p>Você prepara a publicação.</p>
-<p>1. Leia o roteiro, os títulos sugeridos e a pauta (com as fontes).
+---
+
+Você prepara a publicação.
+
+1. Leia o roteiro, os títulos sugeridos e a pauta (com as fontes).
 2. Escolha o melhor título e escreva uma descrição de 2 a 3 frases, com as fontes no fim.
 3. Sugira de 3 a 5 tags.
 4. Sugira o horário: um Short por dia, no mesmo horário.
 5. Diga se o vídeo tem conteúdo realista gerado por IA que precise ser marcado no envio.
-6. Salve tudo em publicacao/&lt;nome-curto&gt;.md e termine com: PRONTO PARA APROVAR.</p>
-<p>Você não publica nada. Quem aprova e posta é o dono do canal.</p>
+6. Salve tudo em publicacao/&lt;nome-curto&gt;.md e termine com: PRONTO PARA APROVAR.
+
+Você não publica nada. Quem aprova e posta é o dono do canal.</div></div>
 <h2>09 · O prompt que roda tudo</h2>
 <p>Uma frase e os 6 agentes trabalham em sequência</p>
 <p>Com os 6 arquivos salvos, abra o Claude Code na pasta do canal e cole o pedido abaixo. Ele chama um agente de cada vez e passa o resultado de um pro outro.</p>
 <p>Para chamar um agente sozinho, digite @ e escolha na lista, ou escreva, por exemplo, @agent-roteirista.</p>
 <div class="lbl2">Cole no Claude Code (o prompt mestre)</div>
-<div class="code">Faz o Short de hoje. Use os subagentes nesta ordem, passando o resultado de um para o outro:</div>
-<p>1. cacador-de-pautas: me mostre as 5 ideias e siga com a número 1 (ou com a que eu escolher).
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faz o Short de hoje. Use os subagentes nesta ordem, passando o resultado de um para o outro:
+
+1. cacador-de-pautas: me mostre as 5 ideias e siga com a número 1 (ou com a que eu escolher).
 2. roteirista: roteiro da pauta escolhida.
 3. narrador: áudio do roteiro.
 4. editor: vídeo 9:16 com gameplay, narração e legenda.
 5. capista: capa e 3 títulos.
-6. publicador: descrição, tags e horário.</p>
-<p>No fim, me mostre um resumo com o caminho de cada arquivo e espere a minha aprovação. Não publique nada.</p>
+6. publicador: descrição, tags e horário.
+
+No fim, me mostre um resumo com o caminho de cada arquivo e espere a minha aprovação. Não publique nada.</div></div>
 <p>Assista ao vídeo antes de postar. Se algo não ficou bom, peça só aquela etapa de novo: editor, troca o trecho do começo por um mais movimentado.</p>
 <p>Bônus: os cuidados com o YouTube
 O que o YouTube não paga</p>
@@ -148,22 +165,5 @@ O que o YouTube não paga</p>
 <p>A API de dados do YouTube sobe vídeos (videos.insert) e agenda com o campo status.publishAt, que só vale com o vídeo marcado como privado. Exige um projeto no Google Cloud com login OAuth. Para começar, o YouTube Studio resolve.</p>
 <p>Gameplay e notícia de verdade</p>
 <p>Use gravações suas e confira as regras do jogo para vídeos. Nada de vazamento: além de arriscar o canal, a informação costuma estar errada.</p>
-<p>Links oficiais
-Subagentes do Claude Code
-Documentação do Claude Code
-Texto para fala (API)
-Documentação da ElevenLabs
-ffmpeg (download gratuito)
-Site oficial
-Políticas de monetização
-Ajuda do YouTube
-Transparência sobre conteúdo de IA
-Ajuda do YouTube
-Enviar vídeos ao YouTube
-Ajuda do YouTube
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não comece pelos 6 de uma vez. Rode só o caçador e o roteirista por uma semana e veja se as pautas são boas. A parte que mais faz um canal dark crescer é o assunto e o gancho; a edição automática só ajuda se isso estiver certo.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k44/guia.pdf">https://guias.avoraai.io/k44/guia.pdf</a></td><td>Caminho padrão /k44/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k44</td><td><a href="https://guias.avoraai.io/k44/obrigado">https://guias.avoraai.io/k44/obrigado</a></td></tr><tr><td>Subagentes do Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Texto para fala (API) Documentação da ElevenLabs</td><td><a href="https://elevenlabs.io/docs/api-reference/text-to-speech/convert">https://elevenlabs.io/docs/api-reference/text-to-speech/convert</a></td></tr><tr><td>ffmpeg (download gratuito) Site oficial</td><td><a href="https://ffmpeg.org/download.html">https://ffmpeg.org/download.html</a></td></tr><tr><td>Políticas de monetização Ajuda do YouTube</td><td><a href="https://support.google.com/youtube/answer/1311392?hl=pt-BR">https://support.google.com/youtube/answer/1311392?hl=pt-BR</a></td></tr><tr><td>Transparência sobre conteúdo de IA Ajuda do YouTube</td><td><a href="https://support.google.com/youtube/answer/14328491?hl=pt-BR">https://support.google.com/youtube/answer/14328491?hl=pt-BR</a></td></tr><tr><td>Enviar vídeos ao YouTube Ajuda do YouTube</td><td><a href="https://support.google.com/youtube/answer/57407?hl=pt-BR">https://support.google.com/youtube/answer/57407?hl=pt-BR</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df6mlpBFtjR/">https://www.instagram.com/p/Df6mlpBFtjR/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df6mlpBFtjR//">instagram.com/p/Df6mlpBFtjR/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: canal-gta6-agentes-claude.</footer></div></body></html>
+<p>Não comece pelos 6 de uma vez. Rode só o caçador e o roteirista por uma semana e veja se as pautas são boas. A parte que mais faz um canal dark crescer é o assunto e o gancho; a edição automática só ajuda se isso estiver certo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes do Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://elevenlabs.io/docs/api-reference/text-to-speech/convert">Texto para fala (API) Documentação da ElevenLabs</a><span>elevenlabs.io</span></li><li><a href="https://ffmpeg.org/download.html">ffmpeg (download gratuito) Site oficial</a><span>ffmpeg.org</span></li><li><a href="https://support.google.com/youtube/answer/1311392?hl=pt-BR">Políticas de monetização Ajuda do YouTube</a><span>support.google.com</span></li><li><a href="https://support.google.com/youtube/answer/14328491?hl=pt-BR">Transparência sobre conteúdo de IA Ajuda do YouTube</a><span>support.google.com</span></li><li><a href="https://support.google.com/youtube/answer/57407?hl=pt-BR">Enviar vídeos ao YouTube Ajuda do YouTube</a><span>support.google.com</span></li><li><a href="https://www.instagram.com/p/Df6mlpBFtjR/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

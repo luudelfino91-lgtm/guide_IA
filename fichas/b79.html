@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b79 · Transforme o Claude num editor de vídeo — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Transforme o Claude num editor de vídeo</h1><p class="lead">Guia b79 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Transforme o Claude num editor de vídeo</p>
-<p>O segredo não é pedir &quot;edita meu vídeo&quot; de uma vez. É dar ao Claude 6 trabalhos, um de cada vez, como você faria com uma equipe: roteiro, corte, design, animação, revisão e notas. Cada etapa abaixo tem o que ela faz e um prompt pronto pra copiar.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>b79 · Transforme o Claude num editor de vídeo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Transforme o Claude num editor de vídeo</h1><p class="meta-line"><span class="id">b79</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/b79/obrigado">ver original</a></p><div class="raw"><p>O segredo não é pedir &quot;edita meu vídeo&quot; de uma vez. É dar ao Claude 6 trabalhos, um de cada vez, como você faria com uma equipe: roteiro, corte, design, animação, revisão e notas. Cada etapa abaixo tem o que ela faz e um prompt pronto pra copiar.</p>
 <p>Você precisa do Claude Code, que vem em todos os planos pagos do Claude. É ele que mexe nos arquivos do seu computador e roda os programas de vídeo por você. Na primeira vez, peça: instala o FFmpeg e o Whisper aqui no meu computador e me avisa quando estiver pronto. Os dois são grátis: o FFmpeg corta e junta vídeo, e o Whisper (da OpenAI) transforma a fala em texto com o tempo de cada palavra.</p>
 <p>Crie uma pasta pro vídeo, coloque o arquivo gravado dentro e abra o Claude Code nela. Faça uma etapa por conversa e só passe pra próxima quando gostar do resultado.</p>
 <p>As 6 etapas, uma por uma</p>
@@ -9,47 +7,53 @@
 <p>Vídeo bonito não segura ninguém se o roteiro é fraco. O Claude não assiste vídeo do YouTube sozinho, então você leva o material até ele: copie os títulos e as transcrições (no YouTube, em Mostrar transcrição) dos 5 a 10 vídeos que mais deram certo no seu tema e salve num arquivo referencias.txt na pasta.</p>
 <p>O Claude separa o que esses vídeos têm em comum e guarda numa biblioteca, que você reaproveita em todo roteiro novo.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Leia o arquivo referencias.txt. São títulos e transcrições dos vídeos que mais deram certo no meu tema.</div>
-<p>1. Separe os ganchos (as primeiras frases) e diga em uma linha por que cada um prende.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia o arquivo referencias.txt. São títulos e transcrições dos vídeos que mais deram certo no meu tema.
+
+1. Separe os ganchos (as primeiras frases) e diga em uma linha por que cada um prende.
 2. Separe os formatos: como o vídeo é organizado do começo ao fim.
-3. Salve tudo em biblioteca-ganchos.md, agrupado por tipo de gancho.</p>
-<p>Depois, escreva o roteiro do meu próximo vídeo sobre [TEMA] usando essa biblioteca: 3 opções de gancho, o roteiro completo em frases curtas, do jeito que eu falo, com até [X] segundos de fala.</p>
+3. Salve tudo em biblioteca-ganchos.md, agrupado por tipo de gancho.
+
+Depois, escreva o roteiro do meu próximo vídeo sobre [TEMA] usando essa biblioteca: 3 opções de gancho, o roteiro completo em frases curtas, do jeito que eu falo, com até [X] segundos de fala.</div></div>
 <h2>02 · Corte do vídeo cru</h2>
 <p>Etapa 2 · Whisper + FFmpeg</p>
 <p>O vídeo cru tem gaguejo, recomeço e silêncio. O Whisper transcreve com o tempo de cada palavra, e o Claude usa esse tempo pra ficar com a última tentativa boa de cada frase e cortar o resto com o FFmpeg.</p>
 <p>Peça sempre uma lista do que vai ser cortado antes do corte: assim você confere se ele não tirou uma frase boa.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">O vídeo cru é o arquivo [NOME.mp4] desta pasta.</div>
-<p>1. Transcreva com o Whisper, modelo turbo, em português, com o tempo de cada palavra (--word_timestamps True). Salve a transcrição em JSON.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">O vídeo cru é o arquivo [NOME.mp4] desta pasta.
+
+1. Transcreva com o Whisper, modelo turbo, em português, com o tempo de cada palavra (--word_timestamps True). Salve a transcrição em JSON.
 2. Quando eu repeti uma frase, fique só com a última tentativa completa e sem erro.
 3. Marque pra cortar: falso começo, palavra repetida, frase que eu não terminei e silêncio maior que 0,4 segundo.
 4. Me mostre a lista do que vai sair, com o tempo de cada trecho, e espere eu aprovar.
-5. Depois de aprovado, corte com o FFmpeg sem cortar no meio de palavra, com uma folga de uns 50 milissegundos em cada corte e um fade de áudio bem curto pra não estalar. Salve como corte1.mp4.</p>
+5. Depois de aprovado, corte com o FFmpeg sem cortar no meio de palavra, com uma folga de uns 50 milissegundos em cada corte e um fade de áudio bem curto pra não estalar. Salve como corte1.mp4.</div></div>
 <h2>03 · Mostre como é um vídeo bom</h2>
 <p>Etapa 3 · o mapa de cenas</p>
 <p>Pedir animação sem referência dá slide sem graça. Tire prints de 3 a 5 momentos de vídeos que você admira e coloque numa pasta refs/. Uma boa fonte de ideias é o prompt-motion.com, uma galeria de animações feitas com o Claude, com os prompts usados em cada uma.</p>
 <p>Com as referências, o Claude monta o mapa de cenas: cada ideia do roteiro e o que aparece na tela enquanto você fala. É ele que guia as próximas etapas.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Olhe as imagens da pasta refs/. São vídeos com a edição que eu gosto.</div>
-<p>1. Me diga o que faz cada uma funcionar: cores, tamanho do texto, ritmo, onde fica cada elemento.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Olhe as imagens da pasta refs/. São vídeos com a edição que eu gosto.
+
+1. Me diga o que faz cada uma funcionar: cores, tamanho do texto, ritmo, onde fica cada elemento.
 2. Resuma isso num guia de estilo curto em estilo.md (cores, fontes, regras do que pode e do que não pode).
-3. Agora leia a transcrição do corte1 e monte o mapa de cenas em mapa-de-cenas.md: uma linha por ideia, com o tempo em que eu falo, a frase, o que aparece na tela e por quê. Nada de gráfico em cima do meu rosto: use as laterais ou a tela cheia.</p>
+3. Agora leia a transcrição do corte1 e monte o mapa de cenas em mapa-de-cenas.md: uma linha por ideia, com o tempo em que eu falo, a frase, o que aparece na tela e por quê. Nada de gráfico em cima do meu rosto: use as laterais ou a tela cheia.</div></div>
 <h2>04 · Animações feitas com código</h2>
 <p>Etapa 4 · HyperFrames + subagentes</p>
 <p>Aqui nenhum programa de edição abre. O HyperFrames, ferramenta grátis e de código aberto da HeyGen, transforma uma página da web em vídeo: o Claude escreve a cena como página, e o HyperFrames grava ela em MP4. Ele tem plugin pro Claude Code e precisa do Node.js 22 ou mais novo e do FFmpeg.</p>
 <p>Pra ir mais rápido, peça uma cena por subagente: outra cópia do Claude, com uma tarefa só, que trabalha separada e devolve o resultado. Cada subagente gasta do mesmo limite do seu plano.</p>
 <p>Instale o plugin com dois comandos no terminal, um por vez: claude plugin marketplace add heygen-com/hyperframes e depois claude plugin install hyperframes@hyperframes. Aí abra o Claude Code na pasta do vídeo.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Use o /hyperframes:hyperframes e siga o estilo.md.</div>
-<p>1. Leia o mapa-de-cenas.md e faça uma animação pra cada linha que pede gráfico na tela.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o /hyperframes:hyperframes e siga o estilo.md.
+
+1. Leia o mapa-de-cenas.md e faça uma animação pra cada linha que pede gráfico na tela.
 2. Dê cada cena pra um subagente diferente, todos ao mesmo tempo. Cada subagente faz uma cena só, no formato vertical 1080x1920, com a duração exata da fala daquela cena, e salva em cenas/cena-NN.mp4.
-3. Quando todas estiverem prontas, coloque cada cena no corte1.mp4, no tempo marcado no mapa, sem cobrir o meu rosto, e gere o corte com as animações.</p>
+3. Quando todas estiverem prontas, coloque cada cena no corte1.mp4, no tempo marcado no mapa, sem cobrir o meu rosto, e gere o corte com as animações.</div></div>
 <h2>05 · O Claude confere o próprio trabalho</h2>
 <p>Etapa 5 · a lista de erros</p>
 <p>Antes de te mostrar o vídeo, o Claude tira imagens dele com o FFmpeg (várias por segundo nos trechos com animação), olha cada uma e confere uma lista de erros. Comece com a lista abaixo, salva como erros.md, e acrescente os erros que você sempre pega: é essa lista que faz o Claude melhorar.</p>
 <div class="lbl2">Salve como erros.md</div>
-<div class="code"># Lista de erros pra conferir antes de entregar</div>
-<p>1. Animação que roda duas vezes ou recomeça do meio.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Lista de erros pra conferir antes de entregar
+
+1. Animação que roda duas vezes ou recomeça do meio.
 2. Gráfico que pisca: some e volta em um ou dois quadros.
 3. Texto que entra tarde demais pra dar tempo de ler (tem que aparecer junto com a fala).
 4. Gráfico em cima do meu rosto.
@@ -58,25 +62,29 @@
 7. Estalo no áudio em algum corte.
 8. Legenda escondida atrás de um gráfico.
 9. Palavra escrita errada ou sem acento na tela.
-10. Vídeo final com duração diferente da soma dos trechos.</p>
-<p>## Os meus erros de sempre
-- [escreva aqui os que você pega toda vez]</p>
+10. Vídeo final com duração diferente da soma dos trechos.
+
+## Os meus erros de sempre
+- [escreva aqui os que você pega toda vez]</div></div>
 <p>Depois, peça a revisão: antes de me mostrar o vídeo, tire com o FFmpeg 10 imagens por segundo dos trechos com animação e 1 por segundo no resto. Olhe cada imagem e confira tudo o que está no erros.md; use o FFmpeg também pra conferir o áudio dos cortes e a duração. Corrija o que achar e me diga o que encontrou, com o tempo de cada erro.</p>
 <h2>06 · Notas de editor</h2>
 <p>Etapa 6 · o Claude aprende com cada corte</p>
 <p>Assista ao corte e passe pro Claude as mesmas notas que você daria a um editor de verdade, com o tempo de cada uma. Ele arruma o vídeo e, mais importante, acha a instrução que deveria ter evitado cada erro e reescreve ela, pro próximo vídeo não repetir.</p>
 <p>Não é um prompt só que faz o vídeo: são as notas que você junta com o tempo. Quanto mais vídeos você edita assim, menos nota precisa dar.</p>
 <div class="lbl2">Cole no Claude Code</div>
-<div class="code">Estas são as minhas notas do corte 1:</div>
-<p>- [0:04] O título entra tarde: tem que aparecer junto com a fala.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Estas são as minhas notas do corte 1:
+
+- [0:04] O título entra tarde: tem que aparecer junto com a fala.
 - [0:17] O gráfico cobre o meu rosto. Joga ele pro lado.
-- [escreva as suas notas aqui, uma por linha, com o tempo]</p>
-<p>Pra cada nota:
+- [escreva as suas notas aqui, uma por linha, com o tempo]
+
+Pra cada nota:
 1. Corrija o vídeo.
 2. Ache a instrução (no estilo.md, no erros.md ou no mapa de cenas) que deveria ter evitado esse erro e reescreva ela pra ele não voltar.
-3. Se a instrução não existia, crie.</p>
-<p>No fim, me mostre o que mudou em cada arquivo e gere o corte 2.
-Bônus: pra dar certo de primeira
+3. Se a instrução não existia, crie.
+
+No fim, me mostre o que mudou em cada arquivo e gere o corte 2.</div></div>
+<p>Bônus: pra dar certo de primeira
 Comece pequeno</p>
 <p>Faça o primeiro teste com um vídeo de 30 a 60 segundos. Cada etapa fica rápida de conferir, e você vê onde o Claude erra antes de partir pra um vídeo longo.</p>
 <p>Uma etapa por conversa</p>
@@ -101,4 +109,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>A etapa que mais faz diferença é a última. No começo, você vai dar muita nota; com o tempo, o erros.md e o estilo.md ficam tão completos que o primeiro corte já sai quase pronto. Trate esses dois arquivos como o manual do seu editor.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/b79/guia.pdf">https://guias.avoraai.io/b79/guia.pdf</a></td><td>Caminho padrão /b79/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia b79</td><td><a href="https://guias.avoraai.io/b79/obrigado">https://guias.avoraai.io/b79/obrigado</a></td></tr><tr><td>Whisper openai/whisper · transcrição grátis</td><td><a href="https://github.com/openai/whisper">https://github.com/openai/whisper</a></td></tr><tr><td>FFmpeg ffmpeg.org · corta e junta vídeo</td><td><a href="https://ffmpeg.org/download.html">https://ffmpeg.org/download.html</a></td></tr><tr><td>HyperFrames heygen-com/hyperframes · vídeo feito com código</td><td><a href="https://github.com/heygen-com/hyperframes">https://github.com/heygen-com/hyperframes</a></td></tr><tr><td>Prompt Motion Galeria de animações feitas com o Claude</td><td><a href="https://prompt-motion.com">https://prompt-motion.com</a></td></tr><tr><td>Subagentes no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DewuDFaAAqi/">instagram.com/p/DewuDFaAAqi</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-editor-video.</footer></div></body></html>
+<p>A etapa que mais faz diferença é a última. No começo, você vai dar muita nota; com o tempo, o erros.md e o estilo.md ficam tão completos que o primeiro corte já sai quase pronto. Trate esses dois arquivos como o manual do seu editor.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/openai/whisper">Whisper openai/whisper · transcrição grátis</a><span>github.com</span></li><li><a href="https://ffmpeg.org/download.html">FFmpeg ffmpeg.org · corta e junta vídeo</a><span>ffmpeg.org</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames heygen-com/hyperframes · vídeo feito com código</a><span>github.com</span></li><li><a href="https://prompt-motion.com">Prompt Motion Galeria de animações feitas com o Claude</a><span>prompt-motion.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DewuDFaAAqi">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

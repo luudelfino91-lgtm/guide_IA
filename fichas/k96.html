@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k96 · Seu agente de IA no WhatsApp, com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Seu agente de IA no WhatsApp, com o Claude</h1><p class="lead">Guia k96 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Seu agente de IA no WhatsApp, com o Claude</p>
-<p>Um agente de IA no WhatsApp é um contato que responde e faz coisas por você: pesquisa, lembra, resume, organiza. Você manda mensagem como pra um amigo, e o Claude é quem pensa por trás.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>k96 · Seu agente de IA no WhatsApp, com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Seu agente de IA no WhatsApp, com o Claude</h1><p class="meta-line"><span class="id">k96</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/k96/obrigado">ver original</a></p><div class="raw"><p>Um agente de IA no WhatsApp é um contato que responde e faz coisas por você: pesquisa, lembra, resume, organiza. Você manda mensagem como pra um amigo, e o Claude é quem pensa por trás.</p>
 <p>O caminho deste guia usa o OpenClaw, um agente grátis e de código aberto (licença MIT) que roda no seu computador e conversa pelo WhatsApp e por mais de 20 apps de mensagem. No fim tem o caminho com o Hermes, da Nous Research, que também é grátis e aberto e se destaca pela memória.</p>
 <p>O que você precisa: um computador (Mac, Windows ou Linux) que possa ficar ligado, o celular com WhatsApp e uma chave da API do Claude. O programa é grátis; você paga só o uso da IA, direto pra Anthropic.</p>
 <p>O passo a passo</p>
@@ -11,51 +9,54 @@
 <p>É ela que liga o agente ao Claude</p>
 <p>Entre no Console da Anthropic (link abaixo), faça login, coloque créditos na área de cobrança e crie uma chave da API. Ela começa com sk-ant-. Copie e guarde num lugar seguro: quem tem a chave gasta os seus créditos.</p>
 <div class="lbl2">Onde criar a chave</div>
-<div class="code">https://platform.claude.com/settings/keys</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://platform.claude.com/settings/keys</div></div>
 <p>Na API, você paga por uso. Em 20/11/2026, o Claude Sonnet 5.5 custava US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de saída, e o Haiku 5.5 sai bem mais barato. Confira o preço do dia em claude.com/pricing.</p>
 <h2>03 · 3. Instale o OpenClaw</h2>
 <p>Um comando só</p>
 <p>Abra o Terminal (no Windows, o PowerShell) e cole o comando do seu sistema. O instalador baixa o que faltar e já abre o assistente de configuração.</p>
 <div class="lbl2">Cole só a linha do seu sistema</div>
-<div class="code"># Mac e Linux (Terminal)
-curl -fsSL https://openclaw.ai/install.sh | bash</div>
-<p># Windows (PowerShell)
-iwr -useb https://openclaw.ai/install.ps1 | iex</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Mac e Linux (Terminal)
+curl -fsSL https://openclaw.ai/install.sh | bash
+
+# Windows (PowerShell)
+iwr -useb https://openclaw.ai/install.ps1 | iex</div></div>
 <h2>04 · 4. Responda o assistente e cole a chave</h2>
 <p>O cérebro do agente</p>
 <p>No assistente, escolha Anthropic API key e cole a chave do passo 2. Ele confere se o Claude responde, cria a pasta do agente e deixa o serviço rodando. Se o assistente não abrir sozinho, rode o comando abaixo.</p>
 <div class="lbl2">Abrir o assistente de novo</div>
-<div class="code">openclaw onboard --install-daemon</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">openclaw onboard --install-daemon</div></div>
 <p>Pra conferir se está tudo de pé: openclaw gateway status. E openclaw dashboard abre o painel no navegador, onde dá pra mandar uma mensagem de teste.</p>
 <h2>05 · 5. Conecte o WhatsApp pelo QR code</h2>
 <p>Igual ao WhatsApp Web</p>
 <p>Rode o comando abaixo. Vai aparecer um QR code. No celular do número do agente, abra o WhatsApp, vá em Configurações → Aparelhos conectados → Conectar um aparelho e aponte a câmera pro QR.</p>
 <div class="lbl2">Comando</div>
-<div class="code">openclaw channels login --channel whatsapp</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">openclaw channels login --channel whatsapp</div></div>
 <p>Se for a primeira vez, ele oferece instalar o módulo do WhatsApp: é só aceitar.</p>
 <h2>06 · 6. Libere o seu número</h2>
 <p>Só fala com o agente quem você deixar</p>
 <p>Por padrão, quem manda mensagem pela primeira vez recebe um código e fica esperando a sua aprovação. Mande um “oi” do seu celular pro número do agente e aprove pelo painel (Settings → Channels → DM access requests) ou pelos comandos abaixo.</p>
 <div class="lbl2">Ver e aprovar os pedidos</div>
-<div class="code">openclaw pairing list whatsapp
-openclaw pairing approve whatsapp CODIGO</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">openclaw pairing list whatsapp
+openclaw pairing approve whatsapp CODIGO</div></div>
 <p>Troque CODIGO pelo código que aparecer na lista. O pedido vence em 1 hora.</p>
 <h2>07 · 7. Mande a primeira tarefa</h2>
 <p>Mensagens prontas pra testar</p>
 <p>Agora é conversar. Comece por pedidos simples e vá aumentando. Três pra copiar:</p>
 <div class="lbl2">Mensagens pra mandar pro agente</div>
-<div class="code">Acha 3 restaurantes italianos perto de [SEU BAIRRO] abertos hoje à noite e me diz qual é o mais bem avaliado.</div>
-<p>Me lembra amanhã às 9h de pagar o boleto da internet.</p>
-<p>Resume em 5 tópicos o que é [ASSUNTO] e me diz por onde começar a estudar.</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Acha 3 restaurantes italianos perto de [SEU BAIRRO] abertos hoje à noite e me diz qual é o mais bem avaliado.
+
+Me lembra amanhã às 9h de pagar o boleto da internet.
+
+Resume em 5 tópicos o que é [ASSUNTO] e me diz por onde começar a estudar.</div></div>
 <p>O lembrete usa as automações agendadas do OpenClaw. Pra ele te achar na hora marcada, o computador precisa estar ligado.</p>
 <h2>08 · Caminho alternativo: o Hermes</h2>
 <p>Mesma ideia, com foco em memória</p>
 <p>O Hermes Agent, da Nous Research, também é grátis e aberto. Ele guarda o que aprende sobre você entre as conversas e cria habilidades novas com o uso. A sequência é parecida: instalar, escolher o Claude como modelo, ligar o WhatsApp pelo QR code e subir o serviço de mensagens.</p>
 <div class="lbl2">Mac, Linux e WSL2</div>
-<div class="code">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
 hermes model
 hermes whatsapp
-hermes gateway</div>
+hermes gateway</div></div>
 <p>No hermes model, escolha Anthropic e use a sua chave da API. O hermes whatsapp pergunta se é número separado ou conversa com você mesmo e mostra o QR code.</p>
 <p>Bônus: custos e cuidados de verdade
 O programa é grátis</p>
@@ -68,24 +69,5 @@ O programa é grátis</p>
 <p>O agente roda na sua máquina. Computador desligado ou sem internet, ele não responde. Quem quer ele 24 horas costuma deixar num computador que fica sempre ligado ou num servidor.</p>
 <p>Proteja a chave</p>
 <p>Não mande a chave da API pra ninguém nem cole em print. Se vazar, apague no Console e crie outra. Dá pra pôr um limite de gasto mensal na área de cobrança.</p>
-<p>Links oficiais
-OpenClaw
-Código no GitHub
-WhatsApp no OpenClaw
-Documentação oficial
-Hermes Agent
-Código no GitHub
-WhatsApp no Hermes
-Documentação oficial
-Chaves da API do Claude
-Console da Anthropic
-Preços do Claude
-Página oficial
-Preços da API do WhatsApp Business
-Documentação da Meta
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece com o Haiku 5.5 pras tarefas do dia a dia e passe pro Sonnet 5.5 quando precisar de mais raciocínio: a conta da API fica bem menor. E dê ao agente só o acesso que ele precisa. Ele faz o que você pede, então trate como um assistente novo: primeiro tarefas simples, depois mais confiança.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/k96/guia.pdf">https://guias.avoraai.io/k96/guia.pdf</a></td><td>Caminho padrão /k96/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia k96</td><td><a href="https://guias.avoraai.io/k96/obrigado">https://guias.avoraai.io/k96/obrigado</a></td></tr><tr><td>OpenClaw Código no GitHub</td><td><a href="https://github.com/openclaw/openclaw">https://github.com/openclaw/openclaw</a></td></tr><tr><td>WhatsApp no OpenClaw Documentação oficial</td><td><a href="https://docs.openclaw.ai/channels/whatsapp">https://docs.openclaw.ai/channels/whatsapp</a></td></tr><tr><td>Hermes Agent Código no GitHub</td><td><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></td></tr><tr><td>WhatsApp no Hermes Documentação oficial</td><td><a href="https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp">https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp</a></td></tr><tr><td>Chaves da API do Claude Console da Anthropic</td><td><a href="https://platform.claude.com/settings/keys">https://platform.claude.com/settings/keys</a></td></tr><tr><td>Preços do Claude Página oficial</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Preços da API do WhatsApp Business Documentação da Meta</td><td><a href="https://developers.facebook.com/docs/whatsapp/pricing/">https://developers.facebook.com/docs/whatsapp/pricing/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/Df-qe6ZFcqA/">https://www.instagram.com/p/Df-qe6ZFcqA/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/Df-qe6ZFcqA//">instagram.com/p/Df-qe6ZFcqA/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: agente-whatsapp.</footer></div></body></html>
+<p>Comece com o Haiku 5.5 pras tarefas do dia a dia e passe pro Sonnet 5.5 quando precisar de mais raciocínio: a conta da API fica bem menor. E dê ao agente só o acesso que ele precisa. Ele faz o que você pede, então trate como um assistente novo: primeiro tarefas simples, depois mais confiança.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/openclaw/openclaw">OpenClaw Código no GitHub</a><span>github.com</span></li><li><a href="https://docs.openclaw.ai/channels/whatsapp">WhatsApp no OpenClaw Documentação oficial</a><span>docs.openclaw.ai</span></li><li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent Código no GitHub</a><span>github.com</span></li><li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/messaging/whatsapp">WhatsApp no Hermes Documentação oficial</a><span>hermes-agent.nousresearch.com</span></li><li><a href="https://platform.claude.com/settings/keys">Chaves da API do Claude Console da Anthropic</a><span>platform.claude.com</span></li><li><a href="https://claude.com/pricing">Preços do Claude Página oficial</a><span>claude.com</span></li><li><a href="https://developers.facebook.com/docs/whatsapp/pricing/">Preços da API do WhatsApp Business Documentação da Meta</a><span>developers.facebook.com</span></li><li><a href="https://www.instagram.com/p/Df-qe6ZFcqA/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

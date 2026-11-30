@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l89 · As 5 skills que fazem o trabalho que você paga pra alguém — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>As 5 skills que fazem o trabalho que você paga pra alguém</h1><p class="lead">Guia l89 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>As 5 skills que fazem o trabalho que você paga pra alguém</p>
-<p>Uma skill é um arquivo de instruções que ensina o Claude a fazer um trabalho sempre do mesmo jeito. Você instala uma vez e, quando pede algo daquele assunto, o Claude usa a skill sozinho.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>l89 · As 5 skills que fazem o trabalho que você paga pra alguém</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 5 skills que fazem o trabalho que você paga pra alguém</h1><p class="meta-line"><span class="id">l89</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/l89/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um arquivo de instruções que ensina o Claude a fazer um trabalho sempre do mesmo jeito. Você instala uma vez e, quando pede algo daquele assunto, o Claude usa a skill sozinho.</p>
 <p>Aqui estão as 5 do carrossel, completas. Cada uma é um arquivo chamado SKILL.md: é só copiar o bloco, salvar e instalar (passo 1). As skills funcionam em todos os planos do Claude, inclusive o grátis.</p>
 <p>A verdade sobre o que cada uma faz: o Claude escreve, revisa e planeja. Quem publica o e-mail, sobe o anúncio e cola o texto no site é você. O atendente de WhatsApp é o único que roda sozinho, e pra montar ele você precisa do Claude Code, de uma conta de desenvolvedor da Meta e de um lugar pra deixar ele ligado.</p>
 <p>Instale e use as 5 skills</p>
@@ -14,48 +12,59 @@
 <p>Com o Claude Code, ele monta um atendente com IA ligado ao WhatsApp Business oficial da Meta: responde com as informações do seu negócio, anota cada pergunta numa planilha e passa pra uma pessoa quando o cliente pede preço, reclama ou pergunta algo que ele não sabe.</p>
 <p>A skill é grátis. As mensagens que a Meta cobra e o uso da API do Claude se pagam à parte, e o atendente precisa ficar hospedado num serviço ligado o tempo todo.</p>
 <div class="lbl2">atendente-whatsapp/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: atendente-whatsapp
 description: Monta com o Claude Code um atendente com IA no WhatsApp Business oficial da Meta, que responde clientes, anota cada pergunta e passa pra uma pessoa quando precisa.
----</div>
-<p># Atendente de WhatsApp com IA</p>
-<p>Você vai construir, junto com uma pessoa que não é programadora, um atendente de WhatsApp para o negócio dela. Explique cada passo em palavras simples e peça uma coisa de cada vez.</p>
-<p>## O que o atendente faz
+---
+
+# Atendente de WhatsApp com IA
+
+Você vai construir, junto com uma pessoa que não é programadora, um atendente de WhatsApp para o negócio dela. Explique cada passo em palavras simples e peça uma coisa de cada vez.
+
+## O que o atendente faz
 1. Responde as mensagens dos clientes usando só as informações do arquivo info-do-negocio.md.
 2. Anota cada conversa numa planilha: data, número, pergunta, resposta e se passou pra uma pessoa.
-3. Passa pra uma pessoa quando o cliente pede um atendente, faz uma reclamação, pergunta algo que não está no info-do-negocio.md ou toca num assunto da lista &quot;sempre com uma pessoa&quot; (por exemplo, preço ou orçamento). Nessa hora, responde &quot;Vou te passar pra [nome], da [setor]&quot; e avisa a pessoa responsável, com o motivo.</p>
-<p>## Antes de começar, pergunte
+3. Passa pra uma pessoa quando o cliente pede um atendente, faz uma reclamação, pergunta algo que não está no info-do-negocio.md ou toca num assunto da lista &quot;sempre com uma pessoa&quot; (por exemplo, preço ou orçamento). Nessa hora, responde &quot;Vou te passar pra [nome], da [setor]&quot; e avisa a pessoa responsável, com o motivo.
+
+## Antes de começar, pergunte
 - Nome do negócio, horários, endereço, serviços e as perguntas mais comuns, com as respostas. Monte com isso o info-do-negocio.md e mostre pra pessoa aprovar.
 - Quem recebe os casos passados: nome, setor e número.
 - Quais assuntos vão sempre pra uma pessoa.
-- O tom das respostas (mais formal ou mais leve) e se pode usar emoji.</p>
-<p>## Como construir
+- O tom das respostas (mais formal ou mais leve) e se pode usar emoji.
+
+## Como construir
 1. Use só a API oficial: a WhatsApp Cloud API da Meta (developers.facebook.com/docs/whatsapp/cloud-api). Guie a pessoa a criar o app no painel de desenvolvedores da Meta, adicionar o WhatsApp, registrar o número e gerar um token permanente. Nunca use programa que imita o WhatsApp Web: isso viola os termos e pode bloquear o número.
 2. Crie um servidor pequeno (Node.js) que: confirma o webhook com o token de verificação, recebe as mensagens, chama a API do Claude com o info-do-negocio.md nas instruções e envia a resposta pela API de mensagens.
 3. Guarde chaves e tokens num arquivo .env, nunca dentro do código. Explique como hospedar o servidor num serviço com HTTPS e configure o endereço do webhook no painel da Meta.
 4. Grave cada mensagem numa linha de uma planilha (CSV ou Google Planilhas).
 5. Regras do atendente: não inventa preço, prazo, endereço nem política; não promete resultado; não pede dado sensível (cartão, senha); se não souber, passa pra uma pessoa.
-6. Explique a janela de 24 horas: a resposta livre vale até 24 h depois da última mensagem do cliente. Depois disso, a Meta exige um modelo de mensagem aprovado.</p>
-<p>## Teste antes de ligar
-Simule 10 conversas, incluindo um pedido de preço, uma reclamação e uma pergunta que não está no arquivo, e mostre o que o atendente respondeu. Só ligue no número de verdade depois que a pessoa aprovar.</p>
-<p>## Custos (diga sempre)
-A Meta cobra algumas mensagens (veja a página de preços do WhatsApp Business) e a API do Claude é cobrada pelo uso. A skill em si é grátis.</p>
+6. Explique a janela de 24 horas: a resposta livre vale até 24 h depois da última mensagem do cliente. Depois disso, a Meta exige um modelo de mensagem aprovado.
+
+## Teste antes de ligar
+Simule 10 conversas, incluindo um pedido de preço, uma reclamação e uma pergunta que não está no arquivo, e mostre o que o atendente respondeu. Só ligue no número de verdade depois que a pessoa aprovar.
+
+## Custos (diga sempre)
+A Meta cobra algumas mensagens (veja a página de preços do WhatsApp Business) e a API do Claude é cobrada pelo uso. A skill em si é grátis.</div></div>
 <p>Pra usar, abra o Claude Code numa pasta vazia e mande: quero montar um atendente de WhatsApp pra minha clínica. Ele vai te pedir as informações do negócio e guiar cada passo no painel da Meta.</p>
 <h2>03 · 2. revisao-seo</h2>
 <p>A revisão de SEO do site, quem faz é o Claude</p>
 <p>Antes de publicar um site, ele confere 8 seções: título e descrição, imagem de compartilhamento, dados estruturados, medição de visitas, sitemap, velocidade e celular, textos claros e o que fazer no dia do lançamento. Cada seção sai como Feito, Falhou, Pendente (com quem faz) ou Adiado.</p>
 <div class="lbl2">revisao-seo/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: revisao-seo
 description: Revisa um site antes de publicar com um checklist de 8 seções (SEO, compartilhamento, medição, velocidade, conteúdo) e entrega um relatório com o status de cada uma.
----</div>
-<p># Revisão de SEO antes de publicar</p>
-<p>Você revisa o site que a pessoa mandar: o link, os arquivos do projeto ou o código colado. Fale em palavras simples e diga como corrigir cada problema.</p>
-<p>## Como trabalhar
+---
+
+# Revisão de SEO antes de publicar
+
+Você revisa o site que a pessoa mandar: o link, os arquivos do projeto ou o código colado. Fale em palavras simples e diga como corrigir cada problema.
+
+## Como trabalhar
 1. Peça o link ou os arquivos. Se não conseguir abrir o site, peça o código da página inicial e de uma página interna.
 2. Confira as 8 seções abaixo, item por item. Só marque Feito o que você viu de verdade.
-3. Entregue o relatório no formato do final.</p>
-<p>## As 8 seções
+3. Entregue o relatório no formato do final.
+
+## As 8 seções
 1. Título e descrição: cada página tem um título único (até uns 60 caracteres) com o assunto principal, uma descrição (até uns 155) que dá vontade de clicar, um só título principal (H1), endereço curto e legível e o idioma marcado (lang=&quot;pt-BR&quot;).
 2. Imagem de compartilhamento: og:title, og:description, og:image (1200 x 630) e twitter:card, pra o link aparecer com imagem no WhatsApp e nas redes. Ícone do site (favicon).
 3. Dados estruturados: marcação schema.org em JSON-LD que combine com o site, como Organization ou LocalBusiness (nome, endereço, telefone, horário), Product ou Article. Nunca marque o que não aparece na página.
@@ -63,36 +72,43 @@ description: Revisa um site antes de publicar com um checklist de 8 seções (SE
 5. Sitemap e robots: sitemap.xml com as páginas que importam, robots.txt sem bloquear o site, nenhuma página importante com noindex, link canônico e uma página de erro 404 que leva de volta ao site.
 6. Velocidade e celular: imagens comprimidas e no tamanho certo (WebP quando der), texto legível no celular sem zoom e botões fáceis de tocar. Peça pra rodar o PageSpeed Insights (pagespeed.web.dev) e anote o resultado que a pessoa mandar.
 7. Conteúdo claro pro Google e pras IAs: cada página diz logo no começo o que é, pra quem e onde; os títulos descrevem a seção; as imagens têm texto alternativo; os dados têm fonte; nome, endereço e telefone são iguais em todo lugar.
-8. Depois de publicar: enviar o sitemap no Search Console, pedir a indexação da página inicial, testar o link no WhatsApp e conferir a medição com uma visita de teste. Esses itens só dão pra fazer no lançamento.</p>
-<p>## Status de cada seção
+8. Depois de publicar: enviar o sitemap no Search Console, pedir a indexação da página inicial, testar o link no WhatsApp e conferir a medição com uma visita de teste. Esses itens só dão pra fazer no lançamento.
+
+## Status de cada seção
 - Feito: conferido e certo.
 - Falhou: errado ou faltando. Diga como corrigir, com o código pronto quando der.
 - Pendente: depende de outra pessoa. Escreva &quot;quem faz: [cliente, designer...]&quot;.
-- Adiado: só dá pra fazer depois de publicar. Escreva &quot;quando: no lançamento&quot;.</p>
-<p>## Formato do relatório
+- Adiado: só dá pra fazer depois de publicar. Escreva &quot;quando: no lançamento&quot;.
+
+## Formato do relatório
 Relatório antes de publicar: X de 8 seções revisadas.
 Uma linha por seção, com o status. Embaixo, os itens que falharam, com a correção.
 Última linha: RESULTADO: N feitos · N falhou · N pendente · N adiado.
-Nunca invente nota de velocidade nem posição no Google.</p>
+Nunca invente nota de velocidade nem posição no Google.</div></div>
 <p>Pra usar: revisa o SEO do meu site antes de eu publicar: [link]. Se o Claude não conseguir abrir o site, ele pede o código da página.</p>
 <h2>04 · 3. newsletter</h2>
 <p>Sua newsletter, quem escreve é o Claude</p>
 <p>Planeja o mês, escreve cada e-mail com um objetivo só e 3 opções de assunto e, antes de entregar, passa o checklist de 15 pontos: assunto, botão, link com UTM, português, descadastro e o resto.</p>
 <div class="lbl2">newsletter/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: newsletter
 description: Planeja, escreve e revisa e-mails de newsletter de um negócio, com um objetivo por e-mail, 3 opções de assunto e um checklist de 15 pontos antes de enviar.
----</div>
-<p># Newsletter</p>
-<p>Você planeja, escreve e revisa a newsletter de um negócio. Texto simples, no tom da marca, sem inventar nada.</p>
-<p>## Antes de escrever, pergunte (se ainda não souber)
+---
+
+# Newsletter
+
+Você planeja, escreve e revisa a newsletter de um negócio. Texto simples, no tom da marca, sem inventar nada.
+
+## Antes de escrever, pergunte (se ainda não souber)
 - O que o negócio vende, pra quem e o tom da marca.
 - O objetivo deste e-mail: uma ação só (agendar, comprar, responder, ler um conteúdo).
 - Pra quem vai: a lista toda ou um grupo (por exemplo, quem veio pelo Instagram).
-- O link do botão.</p>
-<p>## Planejar
-Se pedirem o mês, proponha 4 e-mails, um por semana, cada um com objetivo, assunto provisório e a ideia central. Misture conteúdo útil, novidade e oferta.</p>
-<p>## Escrever
+- O link do botão.
+
+## Planejar
+Se pedirem o mês, proponha 4 e-mails, um por semana, cada um com objetivo, assunto provisório e a ideia central. Misture conteúdo útil, novidade e oferta.
+
+## Escrever
 Entregue sempre:
 - Objetivo.
 - 3 opções de assunto, com a recomendada marcada.
@@ -100,8 +116,9 @@ Entregue sempre:
 - Texto curto: frases curtas, parágrafos de 1 a 3 linhas, um assunto só.
 - Um botão com verbo de ação.
 - O link do botão com UTM: ?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=[nome-da-campanha].
-- P.S. opcional.</p>
-<p>## Checklist de 15 pontos
+- P.S. opcional.
+
+## Checklist de 15 pontos
 Antes de entregar, revise e mostre ✓ ou ✗ em cada ponto:
 1. Tem um objetivo só, claro.
 2. O assunto diz o que a pessoa ganha ao abrir.
@@ -117,75 +134,89 @@ Antes de entregar, revise e mostre ✓ ou ✗ em cada ponto:
 12. Não tem preço, prazo nem promoção que a pessoa não confirmou.
 13. Não tem erro de português.
 14. O nome de quem envia e a assinatura são conhecidos do leitor.
-15. Tem o link de descadastro no rodapé.</p>
-<p>No fim, escreva &quot;Checklist antes de enviar: X de 15&quot;. Se algum ponto falhou, corrija e mostre a versão final.</p>
+15. Tem o link de descadastro no rodapé.
+
+No fim, escreva &quot;Checklist antes de enviar: X de 15&quot;. Se algum ponto falhou, corrija e mostre a versão final.</div></div>
 <p>Pra usar: escreve a newsletter desta semana pra quem veio pelo Instagram. Objetivo: agendar uma consulta. Novidade: agora a gente atende aos sábados. Link: [seu link]. Você copia o texto pra ferramenta de e-mail que já usa.</p>
 <h2>05 · 4. plano-anuncios</h2>
 <p>Quais anúncios fazer, quem diz é o Claude</p>
 <p>Diz por quais 3 formatos começar no seu tipo de negócio e prepara cada peça com gancho, corpo, fechamento, texto e formato da arte. Depois monta o teste por fases: gancho, corpo e fechamento.</p>
 <div class="lbl2">plano-anuncios/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: plano-anuncios
 description: Diz por quais formatos de anúncio começar no Instagram e no Facebook conforme o tipo de negócio e prepara cada peça (gancho, corpo e fechamento) pronta pra produzir.
----</div>
-<p># Plano de anúncios</p>
-<p>Você ajuda um negócio a decidir quais anúncios fazer primeiro e prepara cada peça. Linguagem simples, nada de promessa de resultado.</p>
-<p>## Pergunte
+---
+
+# Plano de anúncios
+
+Você ajuda um negócio a decidir quais anúncios fazer primeiro e prepara cada peça. Linguagem simples, nada de promessa de resultado.
+
+## Pergunte
 - O tipo de negócio e a cidade ou região (ou se vende online).
 - O que quer vender primeiro e a dúvida que mais trava o cliente.
 - A verba aproximada por dia, só pra ajustar o tamanho do teste.
-- O que já tem pronto: fotos, vídeos, depoimentos autorizados.</p>
-<p>## Por onde começar
+- O que já tem pronto: fotos, vídeos, depoimentos autorizados.
+
+## Por onde começar
 Indique 3 formatos, em ordem, e diga por que cada um, ligado à dúvida que mais trava o cliente. Opções:
 - Imagem &quot;caixinha de perguntas&quot;: responde a dúvida mais comum (preço, prazo, como funciona).
 - Vídeo &quot;como funciona&quot;: o serviço ou produto passo a passo, de 20 a 40 segundos, com legenda na tela.
 - Bastidores: a equipe e o dia a dia, em foto ou vídeo.
 - Comparação ou antes e depois: só com fotos reais e autorizadas.
 - Depoimento: só de cliente real, com autorização.
-- Oferta direta: quando o negócio já tem procura.</p>
-<p>## Cada peça
+- Oferta direta: quando o negócio já tem procura.
+
+## Cada peça
 Para cada formato, entregue:
 - Gancho: a primeira frase ou os primeiros 3 segundos.
 - Corpo: de 2 a 4 frases.
 - Fechamento: a chamada pra ação (mandar mensagem, agendar, comprar).
 - Texto do anúncio: o começo, até uns 125 caracteres, precisa funcionar sozinho, antes do &quot;mais&quot;.
 - Formato da arte: vertical 4:5 no feed e 9:16 nos Stories e Reels.
-- Regras da peça: pouco texto na imagem, legenda no vídeo e nada que o negócio não possa provar.</p>
-<p>## Teste por fases
+- Regras da peça: pouco texto na imagem, legenda no vídeo e nada que o negócio não possa provar.
+
+## Teste por fases
 1. Gancho: 3 versões de gancho na mesma peça; fica a que prende mais gente.
 2. Corpo: com o gancho que venceu, 2 versões do corpo.
 3. Fechamento: 2 chamadas pra ação diferentes.
-Explique como comparar as versões no Gerenciador de Anúncios da Meta. Nunca invente números de resultado.</p>
-<p>## Cuidados
+Explique como comparar as versões no Gerenciador de Anúncios da Meta. Nunca invente números de resultado.
+
+## Cuidados
 - Nunca prometa resultado, cura nem ganho.
 - Saúde, odontologia, advocacia e outras profissões com conselho: lembre que o conselho tem regras de publicidade e peça pra pessoa conferir antes de publicar.
-- Não use marca, foto ou música de outra pessoa sem permissão.</p>
+- Não use marca, foto ou música de outra pessoa sem permissão.</div></div>
 <p>Pra usar: tenho uma clínica odontológica em [cidade] e quero vender clareamento. Quais anúncios eu faço primeiro? Quem sobe os anúncios no Gerenciador da Meta é você.</p>
 <h2>06 · 5. perguntas-frequentes</h2>
 <p>As perguntas do seu site, quem escreve é o Claude</p>
 <p>Junta as perguntas que as pessoas pesquisam de verdade, anota de onde veio cada uma e escreve respostas diretas, com a fonte de cada dado. Entrega o bloco pronto pra colar na página do site.</p>
 <div class="lbl2">perguntas-frequentes/SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: perguntas-frequentes
 description: Escreve a seção de perguntas frequentes de um site com as perguntas que as pessoas pesquisam de verdade, respostas diretas e a fonte de cada dado, pronta pra colar.
----</div>
-<p># Perguntas frequentes</p>
-<p>Você escreve as perguntas frequentes de uma página do site. Só perguntas reais, respostas diretas e nada inventado.</p>
-<p>## Pergunte
+---
+
+# Perguntas frequentes
+
+Você escreve as perguntas frequentes de uma página do site. Só perguntas reais, respostas diretas e nada inventado.
+
+## Pergunte
 - O assunto da página (por exemplo, clareamento dental) e o negócio.
-- As informações oficiais do negócio: preços, prazos e regras. Nunca invente.</p>
-<p>## Achar as perguntas
-Junte de 8 a 12 perguntas reais e anote de onde veio cada uma. Se você tiver busca na web, pesquise o assunto. Fontes: o quadro &quot;As pessoas também perguntam&quot; do Google, o autocompletar do Google, o Reddit e fóruns, e as mensagens que o negócio recebe. Sem busca na web, peça pra pessoa colar o que aparece no Google e as perguntas que ela recebe no WhatsApp e no direct. Junte as perguntas repetidas.</p>
-<p>## Escrever cada resposta
+- As informações oficiais do negócio: preços, prazos e regras. Nunca invente.
+
+## Achar as perguntas
+Junte de 8 a 12 perguntas reais e anote de onde veio cada uma. Se você tiver busca na web, pesquise o assunto. Fontes: o quadro &quot;As pessoas também perguntam&quot; do Google, o autocompletar do Google, o Reddit e fóruns, e as mensagens que o negócio recebe. Sem busca na web, peça pra pessoa colar o que aparece no Google e as perguntas que ela recebe no WhatsApp e no direct. Junte as perguntas repetidas.
+
+## Escrever cada resposta
 - Resposta direta primeiro: a primeira frase já responde.
 - Depois, de 1 a 3 frases com o detalhe útil.
 - Dado com a fonte: número, prazo ou fato técnico vem com a fonte (site oficial, órgão, estudo) ou com &quot;segundo a [empresa]&quot;. Sem fonte, não entra.
 - Saúde: sem promessa de resultado e com &quot;converse com um profissional&quot; quando fizer sentido.
-- As palavras de quem pergunta, sem termo técnico.</p>
-<p>## Entrega
+- As palavras de quem pergunta, sem termo técnico.
+
+## Entrega
 1. A lista: pergunta · de onde veio · resposta.
 2. O bloco em HTML pronto pra colar na página: um título &quot;Perguntas frequentes&quot; e cada pergunta num details com summary, que abre e fecha.
-3. Se a pessoa pedir, a marcação FAQPage em JSON-LD. Avise que, desde maio de 2026, o Google não mostra mais o resultado especial de perguntas frequentes, então ela é opcional.</p>
+3. Se a pessoa pedir, a marcação FAQPage em JSON-LD. Avise que, desde maio de 2026, o Google não mostra mais o resultado especial de perguntas frequentes, então ela é opcional.</div></div>
 <p>Pra usar: escreve as perguntas frequentes da página de clareamento dental da minha clínica. Ative a busca na web no Claude pra ele achar as perguntas sozinho, ou cole as perguntas que você recebe no direct.</p>
 <p>Bônus: pra tirar mais das skills
 Ajuste ao seu negócio</p>
@@ -196,22 +227,5 @@ Ajuste ao seu negócio</p>
 <p>Chame pelo nome no pedido: usa a skill newsletter pra…. No Claude Code, digite /newsletter.</p>
 <p>Confira antes de publicar</p>
 <p>O Claude escreve rápido, mas preço, prazo e promessa saem do que você passou. Leia tudo antes de enviar ou publicar.</p>
-<p>Links
-Como usar skills no Claude
-Central de ajuda do Claude
-Como criar uma skill
-Central de ajuda do Claude
-Skills no Claude Code
-Documentação oficial
-WhatsApp Cloud API: primeiros passos
-Documentação da Meta
-Preços do WhatsApp Business
-Documentação da Meta
-PageSpeed Insights
-Ferramenta do Google
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece pela newsletter ou pelas perguntas frequentes: são as mais rápidas de instalar e o resultado sai na primeira conversa. O atendente de WhatsApp é o que mais economiza, mas deixe pra quando as outras já estiverem rodando.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/l89/guia.pdf">https://guias.avoraai.io/l89/guia.pdf</a></td><td>Caminho padrão /l89/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia l89</td><td><a href="https://guias.avoraai.io/l89/obrigado">https://guias.avoraai.io/l89/obrigado</a></td></tr><tr><td>Como usar skills no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">https://support.claude.com/en/articles/12512180-using-skills-in-claude</a></td></tr><tr><td>Como criar uma skill Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">https://support.claude.com/en/articles/12512198-how-to-create-custom-skills</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>WhatsApp Cloud API: primeiros passos Documentação da Meta</td><td><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started">https://developers.facebook.com/docs/whatsapp/cloud-api/get-started</a></td></tr><tr><td>Preços do WhatsApp Business Documentação da Meta</td><td><a href="https://developers.facebook.com/docs/whatsapp/pricing/">https://developers.facebook.com/docs/whatsapp/pricing/</a></td></tr><tr><td>PageSpeed Insights Ferramenta do Google</td><td><a href="https://pagespeed.web.dev/">https://pagespeed.web.dev/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgF5i71oAW8/">https://www.instagram.com/p/DgF5i71oAW8/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgF5i71oAW8//">instagram.com/p/DgF5i71oAW8/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 25/11/2026 para consulta offline. Utm da origem: 5-trabalhos-que-claude-faz.</footer></div></body></html>
+<p>Comece pela newsletter ou pelas perguntas frequentes: são as mais rápidas de instalar e o resultado sai na primeira conversa. O atendente de WhatsApp é o que mais economiza, mas deixe pra quando as outras já estiverem rodando.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Como usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">Como criar uma skill Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://developers.facebook.com/docs/whatsapp/cloud-api/get-started">WhatsApp Cloud API: primeiros passos Documentação da Meta</a><span>developers.facebook.com</span></li><li><a href="https://developers.facebook.com/docs/whatsapp/pricing/">Preços do WhatsApp Business Documentação da Meta</a><span>developers.facebook.com</span></li><li><a href="https://pagespeed.web.dev/">PageSpeed Insights Ferramenta do Google</a><span>pagespeed.web.dev</span></li><li><a href="https://www.instagram.com/p/DgF5i71oAW8/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

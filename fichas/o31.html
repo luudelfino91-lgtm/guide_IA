@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o31 · Seus dados do WHOOP no Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Seus dados do WHOOP no Claude</h1><p class="lead">Guia o31 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Seus dados do WHOOP no Claude</p>
-<p>O WHOOP dá acesso grátis aos seus próprios dados pela API oficial. Com isso, você entrega o seu histórico pro Claude Code, e ele monta as telas que você quiser: um resumo de manhã, o seu sono, os seus números contra a sua própria média.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o31 · Seus dados do WHOOP no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Seus dados do WHOOP no Claude</h1><p class="meta-line"><span class="id">o31</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o31/obrigado">ver original</a></p><div class="raw"><p>O WHOOP dá acesso grátis aos seus próprios dados pela API oficial. Com isso, você entrega o seu histórico pro Claude Code, e ele monta as telas que você quiser: um resumo de manhã, o seu sono, os seus números contra a sua própria média.</p>
 <p>Você não precisa saber programar nem ter site. São 5 passos: 3 no painel do WHOOP e 2 no Claude Code, com os 2 prompts prontos pra copiar.</p>
 <p>Tudo foi conferido na documentação oficial do WHOOP e do Claude em 29 de novembro de 2026.</p>
 <p>Passo a passo</p>
@@ -19,9 +17,8 @@
 <p>Política de privacidade: você não precisa de site. Crie um Google Doc com 2 ou 3 frases (&quot;Este app é de uso pessoal e só lê os meus próprios dados do WHOOP. Nada é compartilhado.&quot;), vá em Arquivo &gt; Compartilhar &gt; Publicar na Web e cole esse link no campo.</p>
 <p>Redirect URL: cole exatamente o endereço abaixo. Nada roda nele, e é de propósito: no passo 4 você só vai copiar o endereço que aparece.</p>
 <div class="lbl2">Redirect URL</div>
-<div class="code">https://localhost:8080/callback
-04
-Passo 3 · Marque as 6 permissões</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://localhost:8080/callback</div></div>
+<h2>04 · Passo 3 · Marque as 6 permissões</h2>
 <p>E guarde o Client ID e o Client Secret</p>
 <p>Marque os 6 escopos. Todos são só de leitura: o app não muda nada na sua conta.</p>
 <p>read:recovery (recuperação, VFC e FC de repouso), read:cycles (esforço do dia), read:workout (treinos), read:sleep (sono), read:profile (nome e e-mail) e read:body_measurement (altura, peso e FC máxima).</p>
@@ -32,36 +29,41 @@ Passo 3 · Marque as 6 permissões</div>
 <p>O Claude te passa o link de autorização. Abra, entre no WHOOP e aprove. Aí a página vai dar erro (&quot;Não é possível acessar esse site&quot;). É assim mesmo: o endereço no alto da página traz o código que termina a conexão.</p>
 <p>Copie o endereço inteiro e cole de volta no Claude Code. Ele termina a conexão e baixa o seu histórico pro arquivo whoop_data.json.</p>
 <div class="lbl2">Prompt 1 · Conectar e baixar os dados</div>
-<div class="code">Quero puxar os meus dados do WHOOP pela API oficial (developer.whoop.com) pra um arquivo whoop_data.json nesta pasta. Eu não sei programar: faz tudo por mim e me explica cada passo em português simples.</div>
-<p>Dados do meu app no painel do WHOOP:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero puxar os meus dados do WHOOP pela API oficial (developer.whoop.com) pra um arquivo whoop_data.json nesta pasta. Eu não sei programar: faz tudo por mim e me explica cada passo em português simples.
+
+Dados do meu app no painel do WHOOP:
 - Client ID: [cole aqui]
 - Client Secret: [cole aqui]
-- Redirect URL: https://localhost:8080/callback</p>
-<p>1. Guarda o Client ID e o Client Secret num arquivo .env nesta pasta e nunca mostra o Secret na tela.
+- Redirect URL: https://localhost:8080/callback
+
+1. Guarda o Client ID e o Client Secret num arquivo .env nesta pasta e nunca mostra o Secret na tela.
 2. Monta o meu link de autorização (https://api.prod.whoop.com/oauth/oauth2/auth) com os 6 escopos de leitura (read:recovery read:cycles read:workout read:sleep read:profile read:body_measurement), o escopo offline e um state de 8 caracteres. Me passa o link.
 3. Espera eu abrir o link, aprovar e colar aqui o endereço inteiro da página que não carregou.
 4. Pega o código desse endereço, troca pelo token (https://api.prod.whoop.com/oauth/oauth2/token) e guarda os tokens só no .env.
 5. Baixa todo o meu histórico (perfil, medidas do corpo, ciclos, recuperação, sono e treinos), página por página, respeitando o limite de pedidos da API, e salva tudo em whoop_data.json.
-6. Me mostra um resumo: quantos dias, noites e treinos vieram e de que data a que data.</p>
-<p>É só leitura: não muda nada na minha conta.</p>
+6. Me mostra um resumo: quantos dias, noites e treinos vieram e de que data a que data.
+
+É só leitura: não muda nada na minha conta.</div></div>
 <h2>06 · Passo 5 · Monte as suas telas (prompt 2)</h2>
 <p>O Claude te entrevista antes de construir</p>
 <p>Na mesma pasta, cole o prompt 2. O Claude te pergunta pra que você treina, que recado quer receber toda manhã e o visual que você curte. Só depois ele constrói.</p>
 <p>As telas abrem no seu navegador, no seu computador. Não precisa de site.</p>
 <div class="lbl2">Prompt 2 · Entrevista e painel</div>
-<div class="code">Você vai montar um painel pessoal com os meus dados do WHOOP que estão em whoop_data.json. Antes de escrever qualquer código, me entrevista, uma pergunta por vez:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você vai montar um painel pessoal com os meus dados do WHOOP que estão em whoop_data.json. Antes de escrever qualquer código, me entrevista, uma pergunta por vez:
 1. Pra que eu estou treinando e como é a minha rotina de treino.
 2. Que recado eu quero receber toda manhã (ex.: se hoje dá pra puxar ou é dia leve).
 3. Quais telas eu quero (ex.: resumo do dia, sono, meus números contra a minha média, treinos).
-4. O visual que eu curto (claro ou escuro, cores, apps que eu acho bonitos).</div>
-<p>Depois:
+4. O visual que eu curto (claro ou escuro, cores, apps que eu acho bonitos).
+
+Depois:
 - monta as telas numa página que abre no meu navegador, sem site e sem servidor na internet;
 - usa só os dados do whoop_data.json e mostra de onde vem cada número;
 - compara os meus números com a minha própria média, sem diagnosticar nada, e escreve na tela &quot;Não é conselho médico&quot;;
 - cria um comando simples que eu rodo pra baixar os dias novos e atualizar as telas;
-- me explica em português simples como abrir e como atualizar.</p>
-<p>Mostra uma tela por vez e espera eu aprovar antes de seguir.
-Bônus: bom saber
+- me explica em português simples como abrir e como atualizar.
+
+Mostra uma tela por vez e espera eu aprovar antes de seguir.</div></div>
+<p>Bônus: bom saber
 Um plano de treino da semana</p>
 <p>Com as telas prontas, peça no mesmo chat: &quot;Com base nos meus últimos 30 dias de recuperação, sono e esforço, monta um plano de treino pra próxima semana, com os dias leves e os dias fortes, e me explica o porquê de cada um.&quot; Quem decide é você: é uma sugestão, não um plano de médico ou treinador.</p>
 <p>O que cada pulseira manda</p>
@@ -70,24 +72,5 @@ Um plano de treino da semana</p>
 <p>O painel compara os seus números com a sua própria média. Ele não diagnostica nada. Se você não estiver bem, procure um médico.</p>
 <p>Pra tirar o acesso</p>
 <p>Dá pra desligar a conexão pelo app do WHOOP quando quiser, ou apagar o app no painel de desenvolvedor.</p>
-<p>Links oficiais
-Painel de desenvolvedor do WHOOP
-WHOOP Developer
-Primeiros passos (Team, app, escopos)
-Documentação do WHOOP
-OAuth 2.0 (link de autorização e token)
-Documentação do WHOOP
-Perguntas frequentes (API grátis)
-Documentação do WHOOP
-Referência da API (dados e escopos)
-Documentação do WHOOP
-Publicar um Google Doc na Web
-Ajuda do Google Docs
-Claude Code: visão geral
-Documentação do Claude Code
-Planos do Claude
-claude.com
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Comece com uma tela só: o recado da manhã. Usa uma semana. O que você sentir falta vira a próxima tela. E guarda o Client Secret como senha: ele fica no .env do seu computador e em nenhum outro lugar.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/o31/guia.pdf">https://guias.avoraai.io/o31/guia.pdf</a></td><td>Caminho padrão /o31/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia o31</td><td><a href="https://guias.avoraai.io/o31/obrigado">https://guias.avoraai.io/o31/obrigado</a></td></tr><tr><td>Painel de desenvolvedor do WHOOP WHOOP Developer</td><td><a href="https://developer-dashboard.whoop.com">https://developer-dashboard.whoop.com</a></td></tr><tr><td>Primeiros passos (Team, app, escopos) Documentação do WHOOP</td><td><a href="https://developer.whoop.com/docs/developing/getting-started">https://developer.whoop.com/docs/developing/getting-started</a></td></tr><tr><td>OAuth 2.0 (link de autorização e token) Documentação do WHOOP</td><td><a href="https://developer.whoop.com/docs/developing/oauth">https://developer.whoop.com/docs/developing/oauth</a></td></tr><tr><td>Perguntas frequentes (API grátis) Documentação do WHOOP</td><td><a href="https://developer.whoop.com/docs/developing/support">https://developer.whoop.com/docs/developing/support</a></td></tr><tr><td>Referência da API (dados e escopos) Documentação do WHOOP</td><td><a href="https://developer.whoop.com/api">https://developer.whoop.com/api</a></td></tr><tr><td>Publicar um Google Doc na Web Ajuda do Google Docs</td><td><a href="https://support.google.com/docs/answer/183965?hl=pt-BR">https://support.google.com/docs/answer/183965?hl=pt-BR</a></td></tr><tr><td>Claude Code: visão geral Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>Planos do Claude claude.com</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: whoop-dados-claude.</footer></div></body></html>
+<p>Comece com uma tela só: o recado da manhã. Usa uma semana. O que você sentir falta vira a próxima tela. E guarda o Client Secret como senha: ele fica no .env do seu computador e em nenhum outro lugar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://developer-dashboard.whoop.com">Painel de desenvolvedor do WHOOP WHOOP Developer</a><span>developer-dashboard.whoop.com</span></li><li><a href="https://developer.whoop.com/docs/developing/getting-started">Primeiros passos (Team, app, escopos) Documentação do WHOOP</a><span>developer.whoop.com</span></li><li><a href="https://developer.whoop.com/docs/developing/oauth">OAuth 2.0 (link de autorização e token) Documentação do WHOOP</a><span>developer.whoop.com</span></li><li><a href="https://developer.whoop.com/docs/developing/support">Perguntas frequentes (API grátis) Documentação do WHOOP</a><span>developer.whoop.com</span></li><li><a href="https://developer.whoop.com/api">Referência da API (dados e escopos) Documentação do WHOOP</a><span>developer.whoop.com</span></li><li><a href="https://support.google.com/docs/answer/183965?hl=pt-BR">Publicar um Google Doc na Web Ajuda do Google Docs</a><span>support.google.com</span></li><li><a href="https://code.claude.com/docs/en/overview">Claude Code: visão geral Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude claude.com</a><span>claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

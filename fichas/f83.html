@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f83 · A fábrica de software com agentes do Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>A fábrica de software com agentes do Claude</h1><p class="lead">Guia f83 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>A fábrica de software com agentes do Claude</p>
-<p>A ideia da fábrica é simples: o segredo não é ter mais agentes, é ter conferência boa o bastante pra você não precisar ler cada linha que eles escrevem. Quem faz o trabalho é o Claude Code, em várias sessões ao mesmo tempo. Você só aparece duas vezes: pra dizer sim a um pedido e pra dar o ok da publicação.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f83 · A fábrica de software com agentes do Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A fábrica de software com agentes do Claude</h1><p class="meta-line"><span class="id">f83</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/f83/obrigado">ver original</a></p><div class="raw"><p>A ideia da fábrica é simples: o segredo não é ter mais agentes, é ter conferência boa o bastante pra você não precisar ler cada linha que eles escrevem. Quem faz o trabalho é o Claude Code, em várias sessões ao mesmo tempo. Você só aparece duas vezes: pra dizer sim a um pedido e pra dar o ok da publicação.</p>
 <p>Pra usar, você precisa do Claude Code instalado e de um projeto guardado no git (o programa que guarda o histórico de versões do código). Algumas palavras que aparecem no guia: teste é um pedacinho de código que confere sozinho se uma parte do app funciona; branch é uma linha separada de mudanças; worktree é uma cópia separada da pasta do projeto, pra duas sessões não mexerem no mesmo arquivo; subagente é um ajudante do Claude com instruções e permissões próprias, guardado num arquivo em .claude/agents/.</p>
 <p>Isso é um jeito de trabalhar pra quem já constrói software com o Claude Code e quer ir além de uma conversa por vez. Comece pequeno: monte as etapas 1, 2 e 5 primeiro (pedido, briefing e revisão) e só depois ponha várias sessões em paralelo.</p>
 <p>As 7 etapas, uma por uma</p>
@@ -12,21 +10,24 @@
 <p>Modelo: Haiku, o mais rápido e barato. É muito volume e pouca dúvida.</p>
 <p>Como criar: salve o arquivo abaixo em .claude/agents/fila.md, dentro do projeto. Depois é só pedir ao Claude: manda esse erro pro agente da fila.</p>
 <div class="lbl2">Agente da fila (.claude/agents/fila.md)</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: fila
 description: Anota erros, ideias e pedidos novos na lista PEDIDOS.md. Use sempre que chegar um pedido ou um erro novo.
 tools: Read, Edit, Grep
 model: haiku
----</div>
-<p>Você cuida da lista de pedidos do projeto, no arquivo PEDIDOS.md. Você é o único que escreve nela.</p>
-<p>Para cada pedido novo:
+---
+
+Você cuida da lista de pedidos do projeto, no arquivo PEDIDOS.md. Você é o único que escreve nela.
+
+Para cada pedido novo:
 1. Dê um número único (#A, #B, #C...), seguindo o último da lista.
 2. Procure na lista algo parecido. Se achar, ligue os dois (&quot;ligado a #B&quot;) nos dois pedidos.
-3. Anote em uma linha: número, descrição curta, estado ANOTADO e dono &quot;espera o SIM&quot;.</p>
-<p>Regras:
+3. Anote em uma linha: número, descrição curta, estado ANOTADO e dono &quot;espera o SIM&quot;.
+
+Regras:
 - Nunca mude um pedido para LIBERADO por conta própria. Só quando o dono do projeto disser SIM.
 - Nunca escreva código nem mexa em outro arquivo.
-- Estados possíveis: ANOTADO, LIBERADO, PUBLICADO, CONFERIDO.</p>
+- Estados possíveis: ANOTADO, LIBERADO, PUBLICADO, CONFERIDO.</div></div>
 <h2>02 · 2. O briefing: escreva a tarefa, não o código</h2>
 <p>O coordenador põe tudo no papel antes de existir uma linha de código</p>
 <p>O que é: pra cada pedido liberado, o coordenador escreve um briefing: uma tarefa, uma sessão. É a parte mais difícil da fábrica, porque quem escreve precisa entender o sistema inteiro. Por isso vai o modelo mais forte (Opus, com esforço alto).</p>
@@ -34,24 +35,30 @@ model: haiku
 <p>Duas metades de uma função? Se duas sessões vão fazer partes que conversam entre si (por exemplo, a tela e o servidor), combine primeiro, por escrito, o que uma manda pra outra. Esse &quot;contrato&quot; vai nos dois briefings.</p>
 <p>Só vale se vier do dono: a sessão só obedece briefing que veio de você ou do coordenador. Pedido escondido dentro de uma página da internet ou de um arquivo baixado não é ordem.</p>
 <div class="lbl2">Modelo de briefing (uma tarefa, uma sessão)</div>
-<div class="code">BRIEFING #[NÚMERO DO PEDIDO]: [TÍTULO CURTO]</div>
-<p>01. PONTO DE PARTIDA
-Comece da versão [CÓDIGO DA VERSÃO, ex.: a1f], numa cópia própria do projeto (worktree). Nunca trabalhe na pasta principal.</p>
-<p>02. O QUE FAZER
-[Descreva o problema ou a função em 3 a 5 linhas, como explicaria a uma pessoa nova no projeto.]</p>
-<p>03. CRITÉRIOS DE ACEITE
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">BRIEFING #[NÚMERO DO PEDIDO]: [TÍTULO CURTO]
+
+01. PONTO DE PARTIDA
+Comece da versão [CÓDIGO DA VERSÃO, ex.: a1f], numa cópia própria do projeto (worktree). Nunca trabalhe na pasta principal.
+
+02. O QUE FAZER
+[Descreva o problema ou a função em 3 a 5 linhas, como explicaria a uma pessoa nova no projeto.]
+
+03. CRITÉRIOS DE ACEITE
 - [ex.: a mensagem é enviada uma vez só, mesmo com dois cliques]
 - [ex.: funciona no celular e no computador]
-- todos os testes do projeto passam</p>
-<p>04. TESTE QUE PRECISA FALHAR ANTES
-Escreva primeiro um teste que mostre o problema. Rode na versão de partida e confirme que ele FALHA. Só depois conserte e mostre que ele PASSA.</p>
-<p>05. PROIBIDO
+- todos os testes do projeto passam
+
+04. TESTE QUE PRECISA FALHAR ANTES
+Escreva primeiro um teste que mostre o problema. Rode na versão de partida e confirme que ele FALHA. Só depois conserte e mostre que ele PASSA.
+
+05. PROIBIDO
 - afrouxar ou apagar teste
 - aumentar tempo limite para um teste passar
 - publicar
-- enviar para o GitHub (push)</p>
-<p>06. O QUE DEVOLVER (PACOTE FINAL)
-branch, versão final, lista de mudanças, números medidos, onde estão as provas e o que NÃO foi feito.</p>
+- enviar para o GitHub (push)
+
+06. O QUE DEVOLVER (PACOTE FINAL)
+branch, versão final, lista de mudanças, números medidos, onde estão as provas e o que NÃO foi feito.</div></div>
 <h2>03 · 3. Em paralelo: dezenas de agentes, cada um na sua cópia</h2>
 <p>O coordenador dispara uma sessão por tarefa e escolhe o modelo certo</p>
 <p>Cada sessão na sua cópia do projeto: no Terminal, claude --worktree conserto-b abre o Claude Code numa cópia separada (worktree), com a própria branch. Num subagente, o campo isolation: worktree faz o mesmo. Assim ninguém atropela o arquivo de ninguém.</p>
@@ -63,15 +70,16 @@ branch, versão final, lista de mudanças, números medidos, onde estão as prov
 <p>Haiku: ajustes repetitivos, documentação, resumos de registro, triagem dos pedidos e a lista.</p>
 <p>Quem parou? Dentro da sessão do coordenador, o /loop repete um pedido de tempos em tempos. Com /loop 10m, ele olha a cada 10 minutos quem ficou quieto sem entregar.</p>
 <div class="lbl2">Prompt do coordenador</div>
-<div class="code">Você é o coordenador da fábrica deste projeto. Você não escreve código: você planeja, dispara e junta.</div>
-<p>Para cada pedido LIBERADO em PEDIDOS.md:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é o coordenador da fábrica deste projeto. Você não escreve código: você planeja, dispara e junta.
+
+Para cada pedido LIBERADO em PEDIDOS.md:
 1. Leia o pedido e o código envolvido.
 2. Escreva o briefing no modelo de BRIEFING.md (ponto de partida, o que fazer, critérios de aceite, teste que falha antes, proibido, pacote final).
 3. Escolha o modelo: Opus para arquitetura, segurança e decisões difíceis; Sonnet para telas, correções e testes; Haiku para ajustes repetitivos e documentação.
 4. Dispare um subagente por briefing, cada um na sua própria worktree. Tarefas que mexem nos mesmos arquivos vão em sequência, não em paralelo.
 5. Quando um subagente devolver o PACOTE FINAL, mande para o agente revisor. Nunca junte nada que o revisor não aprovou.
 6. Junte as entregas aprovadas numa branch só, que dê para desfazer.
-7. No fim, me mande UMA mensagem: o que mudou, o que passou, o que não foi feito e o que você recomenda. Não publique: a publicação é minha.</p>
+7. No fim, me mande UMA mensagem: o que mudou, o que passou, o que não foi feito e o que você recomenda. Não publique: a publicação é minha.</div></div>
 <h2>04 · 4. Falha primeiro: todo conserto começa no vermelho</h2>
 <p>Prove que falha na versão antiga e que passa na nova</p>
 <p>Por quê: um teste que nunca falhou nunca provou nada. Se ele passa antes e depois do conserto, ele não está testando o problema.</p>
@@ -79,14 +87,15 @@ branch, versão final, lista de mudanças, números medidos, onde estão as prov
 <p>O pacote final: toda sessão devolve a mesma coisa: branch, versão final, lista de mudanças, números medidos, onde estão as provas (prints, registros) e, principalmente, o que NÃO foi feito. Isso evita o &quot;está tudo pronto&quot; que não está.</p>
 <p>Onde pôr a regra: no CLAUDE.md do projeto, o arquivo de instruções que o Claude Code lê em toda sessão.</p>
 <div class="lbl2">Regras para o CLAUDE.md do projeto</div>
-<div class="code">## Como consertar qualquer coisa neste projeto</div>
-<p>1. Antes de mudar código, escreva um teste que mostre o problema.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">## Como consertar qualquer coisa neste projeto
+
+1. Antes de mudar código, escreva um teste que mostre o problema.
 2. Rode esse teste na versão de partida e confirme que ele FALHA. Anote a saída.
 3. Conserte.
 4. Rode o teste de novo e confirme que ele PASSA. Rode também todos os outros testes.
 5. Teste do guarda: desligue as proteções que você acabou de criar e confirme que os testes ficam vermelhos. Religue.
 6. Nunca afrouxe, apague ou pule um teste, e nunca aumente um tempo limite para um teste passar.
-7. Termine com o PACOTE FINAL: branch, versão final, lista de mudanças, números medidos, onde estão as provas e o que NÃO foi feito.</p>
+7. Termine com o PACOTE FINAL: branch, versão final, lista de mudanças, números medidos, onde estão as provas e o que NÃO foi feito.</div></div>
 <h2>05 · 5. A revisão: outro agente tenta quebrar</h2>
 <p>O revisor não escreveu nenhuma linha do código e não pode editar nada</p>
 <p>A regra de ouro: quem escreveu não revisa. O revisor é um subagente separado, sem permissão de editar arquivo (disallowedTools: Edit, Write), que roda as checagens na mesma versão que vai ser publicada.</p>
@@ -99,34 +108,41 @@ branch, versão final, lista de mudanças, números medidos, onde estão as prov
 <p>Falha aleatória: se um teste falhou do nada, rode ele de novo, sozinho, 3 vezes em cada versão (a nova e a antiga). Falhou nas duas? É um problema antigo: anota um pedido. Falhou só na nova? Bloqueia.</p>
 <p>No Claude Code: o comando /code-review revisa as mudanças da sua branch e procura bugs, em qualquer plano. Nos planos Team e Enterprise, o Code Review revisa sozinho cada pull request no GitHub.</p>
 <div class="lbl2">Agente revisor (.claude/agents/revisor.md)</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: revisor
 description: Revisa uma entrega antes de juntar ou publicar. Use sempre que uma sessão devolver o PACOTE FINAL.
 disallowedTools: Edit, Write
 model: opus
 effort: high
----</div>
-<p>Você é o revisor da fábrica. Você não escreveu nada deste código e nunca edita arquivos. Seu trabalho é tentar quebrar a entrega.</p>
-<p>Na versão exata que recebeu, rode e registre:
+---
+
+Você é o revisor da fábrica. Você não escreveu nada deste código e nunca edita arquivos. Seu trabalho é tentar quebrar a entrega.
+
+Na versão exata que recebeu, rode e registre:
 1. Checagem de tipos e build final.
 2. Todos os testes. Liste antes as falhas que já existiam. Conte à parte os testes que não conferem nada.
 3. Todo arquivo de teste de navegador que foi mexido, inteiro.
 4. A rodada completa num ambiente limpo, procurando também senha ou chave esquecida no código.
-5. O app ligado por 10 minutos: arquivos abertos, memória, reinícios e desligamento.</p>
-<p>Se um teste falhar do nada, rode ele sozinho 3 vezes na versão nova e 3 na antiga. Falhou nas duas: anote como problema antigo. Falhou só na nova: BLOQUEIE.</p>
-<p>Responda com APROVADO ou BLOQUEADO, a lista do que rodou, o resultado de cada checagem e, se bloqueou, o motivo exato para a sessão consertar com um teste que falha antes.</p>
+5. O app ligado por 10 minutos: arquivos abertos, memória, reinícios e desligamento.
+
+Se um teste falhar do nada, rode ele sozinho 3 vezes na versão nova e 3 na antiga. Falhou nas duas: anote como problema antigo. Falhou só na nova: BLOQUEIE.
+
+Responda com APROVADO ou BLOQUEADO, a lista do que rodou, o resultado de cada checagem e, se bloqueou, o motivo exato para a sessão consertar com um teste que falha antes.</div></div>
 <h2>06 · 6. Use como gente: agentes clicam no app</h2>
 <p>Caminhos reais na versão pronta, com os registros abertos</p>
 <p>O que é: além dos testes automáticos, um agente usa o app como uma pessoa: abre, digita, envia, volta, arrasta, gira a tela, recarrega e tira a internet, no celular e no computador, no tema claro e no escuro.</p>
 <p>No Claude Code: instale a extensão Claude in Chrome e abra o Claude Code com claude --chrome. Ele passa a abrir páginas no seu Chrome, clicar, preencher formulários e ler o console do navegador (onde aparecem os erros da página).</p>
 <p>A prova vai junto: peça um print de cada passo. O veredito sem print não vale.</p>
 <div class="lbl2">Prompt de uso de verdade</div>
-<div class="code">Abra a versão pronta em [ENDEREÇO DO ENSAIO] e use o app como uma pessoa faria.</div>
-<p>Faça estes caminhos: [ex.: criar conta, enviar uma mensagem, anexar um arquivo, sair e entrar de novo].
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Abra a versão pronta em [ENDEREÇO DO ENSAIO] e use o app como uma pessoa faria.
+
+Faça estes caminhos: [ex.: criar conta, enviar uma mensagem, anexar um arquivo, sair e entrar de novo].
 Repita em largura de celular e de computador, no tema claro e no escuro.
-Teste também: voltar no meio do caminho, recarregar a página e ficar sem internet no meio do envio.</p>
-<p>Deixe o console do navegador aberto o tempo todo. Tire um print de cada passo.</p>
-<p>No fim, me diga: o que funcionou, o que quebrou (com o passo e o print), e todo erro ou aviso que apareceu no console.</p>
+Teste também: voltar no meio do caminho, recarregar a página e ficar sem internet no meio do envio.
+
+Deixe o console do navegador aberto o tempo todo. Tire um print de cada passo.
+
+No fim, me diga: o que funcionou, o que quebrou (com o passo e o print), e todo erro ou aviso que apareceu no console.</div></div>
 <h2>07 · 7. Ensaio e publicação: deixe rodar, depois um toque</h2>
 <p>Nada vai pro ar sem ensaio e sem o seu ok</p>
 <p>Ensaio: é uma cópia do seu app igual à de verdade, que só você vê (muitos serviços de hospedagem chamam de staging ou prévia). A versão aprovada roda ali primeiro, por uns 10 minutos, sem reinícios e sem erros.</p>
@@ -136,16 +152,16 @@ Teste também: voltar no meio do caminho, recarregar a página e ficar sem inter
 <p>Problema no ar vira pedido novo: mede primeiro, sem mexer; acha a causa; confere se foi mesmo a versão nova; e abre um pedido com teste que falha antes. Nada de reiniciar na pressa.</p>
 <p>Trave publicar e enviar sem você: no arquivo .claude/settings.json do projeto, as regras de deny impedem os agentes de rodar esses comandos. Troque o comando de publicar pelo do seu projeto.</p>
 <div class="lbl2">Regras de bloqueio (.claude/settings.json)</div>
-<div class="code">{
-&quot;permissions&quot;: {
-&quot;deny&quot;: [
-&quot;Bash(git push *)&quot;,
-&quot;Bash([SEU COMANDO DE PUBLICAR] *)&quot;
-]
-}
-}
-O que ainda quebra
-Mais agentes, mais gasto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;permissions&quot;: {
+    &quot;deny&quot;: [
+      &quot;Bash(git push *)&quot;,
+      &quot;Bash([SEU COMANDO DE PUBLICAR] *)&quot;
+    ]
+  }
+}</div></div>
+<p>O que ainda quebra
+Mais agentes, mais gasto</p>
 <p>Cada sessão e cada subagente consome do seu plano ou da sua API. A própria documentação avisa: várias sessões ao mesmo tempo multiplicam o uso. Comece com 2 ou 3.</p>
 <p>O bloqueio não pega tudo</p>
 <p>A regra Bash(git push *) barra o comando escrito daquele jeito, mas não as variações (a documentação dá exemplos). E um revisor sem Edit e Write ainda roda comandos. Pra travar de verdade, use também um hook que bloqueia e proteja a branch principal no GitHub.</p>
@@ -155,26 +171,5 @@ Mais agentes, mais gasto</div>
 <p>A fábrica é tão boa quanto as checagens. Se o projeto quase não tem teste, comece escrevendo testes antes de pôr agentes em paralelo.</p>
 <p>O ok final é seu</p>
 <p>O revisor reduz muito o risco, mas não zera. Leia a mensagem final com calma, principalmente a parte do que NÃO foi feito.</p>
-<p>Links
-Rodar agentes em paralelo
-Documentação oficial do Claude Code
-Criar subagentes
-Documentação oficial do Claude Code
-Sessões em worktrees
-Documentação oficial do Claude Code
-Revisar com /code-review
-Documentação oficial do Claude Code
-Claude Code no Chrome
-Documentação oficial do Claude Code
-Permissões (deny)
-Documentação oficial do Claude Code
-Hooks
-Documentação oficial do Claude Code
-Tarefas repetidas com /loop
-Documentação oficial do Claude Code
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não começa pelos agentes em paralelo. Começa pelo revisor: cria o subagente revisor, usa ele em toda mudança por uma semana e vê o que ele pega. Quando você confiar na revisão, aí sim abre mais sessões. A fábrica só escala se a conferência for boa.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/f83/guia.pdf">https://guias.avoraai.io/f83/guia.pdf</a></td><td>Caminho padrão /f83/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia f83</td><td><a href="https://guias.avoraai.io/f83/obrigado">https://guias.avoraai.io/f83/obrigado</a></td></tr><tr><td>Rodar agentes em paralelo Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/agents">https://code.claude.com/docs/en/agents</a></td></tr><tr><td>Criar subagentes Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></td></tr><tr><td>Sessões em worktrees Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/worktrees">https://code.claude.com/docs/en/worktrees</a></td></tr><tr><td>Revisar com /code-review Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/code-review-local">https://code.claude.com/docs/en/code-review-local</a></td></tr><tr><td>Claude Code no Chrome Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/chrome">https://code.claude.com/docs/en/chrome</a></td></tr><tr><td>Permissões (deny) Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/permissions">https://code.claude.com/docs/en/permissions</a></td></tr><tr><td>Hooks Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/hooks-guide">https://code.claude.com/docs/en/hooks-guide</a></td></tr><tr><td>Tarefas repetidas com /loop Documentação oficial do Claude Code</td><td><a href="https://code.claude.com/docs/en/scheduled-tasks">https://code.claude.com/docs/en/scheduled-tasks</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfMb1VmjUIQ/">instagram.com/p/DfMb1VmjUIQ</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: fabrica-software-agentes.</footer></div></body></html>
+<p>Não começa pelos agentes em paralelo. Começa pelo revisor: cria o subagente revisor, usa ele em toda mudança por uma semana e vê o que ele pega. Quando você confiar na revisão, aí sim abre mais sessões. A fábrica só escala se a conferência for boa.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/agents">Rodar agentes em paralelo Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Criar subagentes Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/worktrees">Sessões em worktrees Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/code-review-local">Revisar com /code-review Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/chrome">Claude Code no Chrome Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permissions">Permissões (deny) Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/hooks-guide">Hooks Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/scheduled-tasks">Tarefas repetidas com /loop Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DfMb1VmjUIQ">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j55 · Os 8 repositórios do GitHub que economizam seus tokens do Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 8 repositórios do GitHub que economizam seus tokens do Claude</h1><p class="lead">Guia j55 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>Os 8 repositórios do GitHub que economizam seus tokens do Claude</p>
-<p>Token é o pedacinho de texto que o Claude lê e escreve. Tudo conta: a sua mensagem, cada arquivo que ele abre, cada resultado de comando que aparece no terminal e a conversa inteira, que ele relê a cada resposta. Quanto mais token, mais rápido o limite do seu plano acaba (ou maior a conta, se você paga a API).</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>j55 · Os 8 repositórios do GitHub que economizam seus tokens do Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 8 repositórios do GitHub que economizam seus tokens do Claude</h1><p class="meta-line"><span class="id">j55</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/j55/obrigado">ver original</a></p><div class="raw"><p>Token é o pedacinho de texto que o Claude lê e escreve. Tudo conta: a sua mensagem, cada arquivo que ele abre, cada resultado de comando que aparece no terminal e a conversa inteira, que ele relê a cada resposta. Quanto mais token, mais rápido o limite do seu plano acaba (ou maior a conta, se você paga a API).</p>
 <p>Os 8 projetos deste guia atacam esse desperdício por caminhos diferentes: resumem o que o Claude lê, guardam os textos grandes fora da conversa, ensinam o Claude a achar só o trecho que importa ou a responder mais curto. Quase todos funcionam no Claude Code, a versão do Claude que trabalha com os arquivos do seu computador (pede plano pago). Dois são pra quem cria aplicativos com a API do Claude, e isso está marcado em cada item.</p>
 <p>As porcentagens são as que cada projeto mede nos próprios testes: no seu uso, o resultado muda. Conferi tudo no GitHub em 16 de novembro de 2026. Instale um de cada vez, use por uns dias e veja se faz diferença pra você.</p>
 <p>Os 8 links</p>
@@ -9,65 +7,58 @@
 <p>O que faz: Quando o Claude Code roda um comando (testes, Git, lista de arquivos), a saída costuma ter dezenas de linhas que ele lê inteiras. O RTK fica no meio e entrega um resumo curto: em vez de 40 linhas, 3. Funciona sozinho depois de instalado, e o comando rtk gain mostra quanto você economizou.</p>
 <p>Bom saber: O projeto diz cortar de 60% a 90% dos tokens nos comandos mais comuns. Mac, Linux e Windows. Repositório rtk-ai/rtk, licença Apache 2.0 (o proxy opcional é BUSL-1.1). Depois de instalar, reinicie o Claude Code.</p>
 <div class="lbl2">No Terminal (Mac com Homebrew), um comando de cada vez</div>
-<div class="code">brew install rtk
-rtk init -g
-02
-Context Mode</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">brew install rtk
+rtk init -g</div></div>
+<h2>02 · Context Mode</h2>
 <p>Tira os resultados gigantes da conversa</p>
 <p>O que faz: Em vez de jogar milhares de linhas dentro da conversa, ele guarda o resultado completo num banco de dados no seu computador e entrega ao Claude só a parte que ele pediu. O Claude busca o que precisa, quando precisa.</p>
 <p>Bom saber: É um plugin grátis e local, sem envio de dados. Precisa do Node.js 24.15 ou mais novo. Existe um serviço pago à parte (Context Mode Gateway), que você não precisa pra usar o plugin. Repositório mksglu/context-mode, licença Elastic 2.0 (código aberto pra ler, uso grátis).</p>
 <div class="lbl2">No Terminal, um comando de cada vez</div>
-<div class="code">claude plugin marketplace add mksglu/context-mode
-claude plugin install context-mode@context-mode
-03
-OmniGlyph</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add mksglu/context-mode
+claude plugin install context-mode@context-mode</div></div>
+<h2>03 · OmniGlyph</h2>
 <p>Transforma contexto caro em imagem</p>
 <p>O que faz: O Claude cobra texto por token, mas cobra imagem pelo tamanho dela, não pela quantidade de texto dentro. O OmniGlyph aproveita isso: transforma instruções longas, documentação e conversa antiga em imagens compactas antes de mandar pro Claude.</p>
 <p>Bom saber: O projeto diz cortar de 59% a 70% da conta de quem paga a API. No plano por assinatura você não paga menos, mas o limite rende de 2 a 3 vezes mais, segundo o README. A leitura das imagens foi testada no Claude Fable; em modelos mais antigos o ganho cai. Precisa do Node.js 18+. Repositório diegosouzapw/OmniGlyph, licença MIT.</p>
 <p>No Terminal: o primeiro abre o OmniGlyph, o segundo (em outra janela) abre o Claude Code passando por ele</p>
-<div class="code">npx omniglyph
-ANTHROPIC_BASE_URL=http://127.0.0.1:47821 claude
-04
-Ferro AI Gateway</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx omniglyph
+ANTHROPIC_BASE_URL=http://127.0.0.1:47821 claude</div></div>
+<h2>04 · Ferro AI Gateway</h2>
 <p>Pra quem cria app com a API</p>
 <p>O que faz: É uma central que fica entre o seu aplicativo e as IAs. Ela manda cada pedido pro provedor que você escolher pelo critério que quiser (inclusive o mais barato), guarda respostas repetidas pra não pagar duas vezes e põe limite de gasto por chave. São 30 provedores numa entrada só.</p>
 <p>Bom saber: Não é pra quem usa o chat do Claude nem o Claude Code no dia a dia: serve pra quem tem um sistema que chama a API. Tem painel com gasto, provedores e registros. Repositório ferro-labs/ai-gateway, licença Apache 2.0.</p>
 <div class="lbl2">No Terminal (Mac ou Linux)</div>
-<div class="code">curl -fsSL https://get.ferrolabs.ai | sh
-ferrogw init
-05
-Code Context Engine</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://get.ferrolabs.ai | sh
+ferrogw init</div></div>
+<h2>05 · Code Context Engine</h2>
 <p>Para de reler o projeto inteiro</p>
 <p>O que faz: Faz um índice do seu projeto, tipo o índice de um livro. Aí o Claude procura o trecho exato que precisa em vez de abrir arquivos inteiros a cada pergunta. Tudo fica no seu computador.</p>
 <p>Bom saber: O projeto mede 94% menos contexto do que ler os arquivos completos, num teste com 20 perguntas. O próprio README avisa que o Claude Code já não lê tudo sempre, então no uso real a economia é menor. Precisa do Python 3.11+ e do uv. Repositório elara-labs/code-context-engine, licença MIT.</p>
 <div class="lbl2">No Terminal, dentro da pasta do seu projeto</div>
-<div class="code">uvx --from &quot;code-context-engine[local]&quot; cce init
-06
-Headroom</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uvx --from &quot;code-context-engine[local]&quot; cce init</div></div>
+<h2>06 · Headroom</h2>
 <p>Comprime tudo o que o Claude lê</p>
 <p>O que faz: Encolhe logs, JSON, resultados de busca, arquivos e o histórico da conversa antes de chegarem ao Claude. As respostas continuam as mesmas, com menos token de entrada. A compressão roda no seu computador.</p>
 <p>Bom saber: O projeto mede de 21% a 57% menos tokens em 4 testes com agentes, mais de 90% em dados repetidos (como logs) e quase nada em texto corrido. Pro Claude Code, basta abrir o Claude pelo comando headroom wrap claude. Repositório headroomlabs-ai/headroom, licença Apache 2.0.</p>
 <div class="lbl2">No Terminal, um comando de cada vez</div>
-<div class="code">uv tool install --python 3.13 &quot;headroom-ai[all]&quot;
-headroom wrap claude
-07
-Code Review Graph</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uv tool install --python 3.13 &quot;headroom-ai[all]&quot;
+headroom wrap claude</div></div>
+<h2>07 · Code Review Graph</h2>
 <p>Para de ler arquivo à toa</p>
 <p>O que faz: Monta um mapa do seu código: o que chama o quê, o que depende do quê. Quando você muda alguma coisa, ele mostra quais arquivos aquela mudança afeta de verdade, e o Claude recebe só esse pedaço em vez de explorar o projeto inteiro.</p>
 <p>Bom saber: Roda no seu computador, num arquivo só. O comando install configura sozinho as ferramentas de IA que ele achar, e depois é só pedir ao Claude &quot;revisa as minhas mudanças&quot;. Precisa do Python 3.10+. Repositório tirth8205/code-review-graph, licença MIT.</p>
 <div class="lbl2">No Terminal, dentro da pasta do seu projeto</div>
-<div class="code">uv tool install code-review-graph
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uv tool install code-review-graph
 code-review-graph install
-code-review-graph build
-08
-Caveman</div>
+code-review-graph build</div></div>
+<h2>08 · Caveman</h2>
 <p>Faz o Claude usar menos palavras</p>
 <p>O que faz: Ensina o Claude a responder curto, sem explicação desnecessária, com o código igualzinho. E encolhe logs, JSON e resultados de teste antes de ele ler. No exemplo do README, a mesma resposta caiu de 63 pra 20 tokens.</p>
 <p>Bom saber: Nos testes do projeto, foram 33,2% menos tokens de entrada por sessão. Funciona com o seu login do Claude Pro ou Max. Precisa do Node.js 22.13+. Repositório JuliusBrussee/caveman, licença Apache 2.0.</p>
 <div class="lbl2">No Terminal</div>
-<div class="code">npx @caveman-ai/cli@latest
-Bônus: por onde começar
-Usa o Claude Code todo dia</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx @caveman-ai/cli@latest</div></div>
+<p>Bônus: por onde começar
+Usa o Claude Code todo dia</p>
 <p>Comece pelo RTK (instala e esquece) e pelo Caveman (respostas mais curtas). São os mais simples.</p>
 <p>Trabalha num projeto grande</p>
 <p>Code Context Engine ou Code Review Graph, pro Claude achar o trecho certo sem abrir tudo.</p>
@@ -97,4 +88,4 @@ Carrossel original
 Claude Academy
 O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Antes de instalar qualquer coisa, use o /context no Claude Code pra ver o que está ocupando a conversa. Se o problema é saída de comando, vá de RTK; se são arquivos grandes, de Context Mode ou Code Context Engine. E separe um chat por tarefa: conversa longa é o maior gasto de token que existe.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/j55/guia.pdf">https://guias.avoraai.io/j55/guia.pdf</a></td><td>Caminho padrão /j55/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia j55</td><td><a href="https://guias.avoraai.io/j55/obrigado">https://guias.avoraai.io/j55/obrigado</a></td></tr><tr><td>RTK 1 · Resume o terminal</td><td><a href="https://github.com/rtk-ai/rtk">https://github.com/rtk-ai/rtk</a></td></tr><tr><td>Context Mode 2 · Resultados fora da conversa</td><td><a href="https://github.com/mksglu/context-mode">https://github.com/mksglu/context-mode</a></td></tr><tr><td>OmniGlyph 3 · Contexto em imagem</td><td><a href="https://github.com/diegosouzapw/OmniGlyph">https://github.com/diegosouzapw/OmniGlyph</a></td></tr><tr><td>Ferro AI Gateway 4 · Central da API</td><td><a href="https://github.com/ferro-labs/ai-gateway">https://github.com/ferro-labs/ai-gateway</a></td></tr><tr><td>Code Context Engine 5 · Índice do projeto</td><td><a href="https://github.com/elara-labs/code-context-engine">https://github.com/elara-labs/code-context-engine</a></td></tr><tr><td>Headroom 6 · Comprime o que o Claude lê</td><td><a href="https://github.com/headroomlabs-ai/headroom">https://github.com/headroomlabs-ai/headroom</a></td></tr><tr><td>Code Review Graph 7 · Mapa do código</td><td><a href="https://github.com/tirth8205/code-review-graph">https://github.com/tirth8205/code-review-graph</a></td></tr><tr><td>Caveman 8 · Respostas mais curtas</td><td><a href="https://github.com/JuliusBrussee/caveman">https://github.com/JuliusBrussee/caveman</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DfzltMjDv2Q/">https://www.instagram.com/p/DfzltMjDv2Q/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfzltMjDv2Q//">instagram.com/p/DfzltMjDv2Q/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 19/11/2026 para consulta offline. Utm da origem: ferramentas-ia-links.</footer></div></body></html>
+<p>Antes de instalar qualquer coisa, use o /context no Claude Code pra ver o que está ocupando a conversa. Se o problema é saída de comando, vá de RTK; se são arquivos grandes, de Context Mode ou Code Context Engine. E separe um chat por tarefa: conversa longa é o maior gasto de token que existe.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/rtk-ai/rtk">RTK 1 · Resume o terminal</a><span>github.com</span></li><li><a href="https://github.com/mksglu/context-mode">Context Mode 2 · Resultados fora da conversa</a><span>github.com</span></li><li><a href="https://github.com/diegosouzapw/OmniGlyph">OmniGlyph 3 · Contexto em imagem</a><span>github.com</span></li><li><a href="https://github.com/ferro-labs/ai-gateway">Ferro AI Gateway 4 · Central da API</a><span>github.com</span></li><li><a href="https://github.com/elara-labs/code-context-engine">Code Context Engine 5 · Índice do projeto</a><span>github.com</span></li><li><a href="https://github.com/headroomlabs-ai/headroom">Headroom 6 · Comprime o que o Claude lê</a><span>github.com</span></li><li><a href="https://github.com/tirth8205/code-review-graph">Code Review Graph 7 · Mapa do código</a><span>github.com</span></li><li><a href="https://github.com/JuliusBrussee/caveman">Caveman 8 · Respostas mais curtas</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DfzltMjDv2Q/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f66 · 5 projetos de IA pra construir e ser contratado — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>5 projetos de IA pra construir e ser contratado</h1><p class="lead">Guia f66 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>5 projetos de IA pra construir e ser contratado</p>
-<p>Curso e certificado ensinam o conceito. O que prova que você sabe usar IA é um projeto funcionando, que a pessoa do outro lado abre e testa. Aqui estão os 5 projetos do carrossel, do mais simples de explicar ao mais completo.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>f66 · 5 projetos de IA pra construir e ser contratado</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>5 projetos de IA pra construir e ser contratado</h1><p class="meta-line"><span class="id">f66</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/f66/obrigado">ver original</a></p><div class="raw"><p>Curso e certificado ensinam o conceito. O que prova que você sabe usar IA é um projeto funcionando, que a pessoa do outro lado abre e testa. Aqui estão os 5 projetos do carrossel, do mais simples de explicar ao mais completo.</p>
 <p>Você não precisa saber programar pra começar: quem escreve o código é o Claude Code, o Claude que trabalha direto nas pastas do seu computador. Cada projeto tem um prompt pronto. Cola no Claude Code, responde o que ele perguntar e pede pra ele explicar cada etapa. Numa entrevista, você vai precisar contar como o projeto funciona, então entenda cada peça.</p>
 <p>Faça um projeto por vez. Um projeto pronto e publicado vale mais que cinco pela metade.</p>
 <p>O passo a passo</p>
@@ -11,27 +9,32 @@
 <p>3. Conta no GitHub. É onde o projeto fica guardado e onde quem vai te contratar olha o código.</p>
 <p>4. Uma pasta por projeto. Cria uma pasta vazia, abre ela no Claude Code e cola o prompt abaixo. Ele confere o que falta no seu computador e instala com a sua permissão.</p>
 <div class="lbl2">Prompt de preparação</div>
-<div class="code">Vou construir projetos de IA pro meu portfólio e sou iniciante em programação. Antes de começar:</div>
-<p>1. Confira se tenho Python 3, Git e Docker instalados e me diga como instalar o que faltar no meu sistema.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vou construir projetos de IA pro meu portfólio e sou iniciante em programação. Antes de começar:
+
+1. Confira se tenho Python 3, Git e Docker instalados e me diga como instalar o que faltar no meu sistema.
 2. Crie um ambiente virtual do Python nesta pasta.
 3. Crie um arquivo .env pras chaves de API e um .gitignore que nunca deixe o .env ir pro GitHub.
-4. Inicie um repositório Git aqui.</p>
-<p>Explique cada passo em linguagem simples antes de fazer e me peça confirmação antes de instalar qualquer coisa.</p>
+4. Inicie um repositório Git aqui.
+
+Explique cada passo em linguagem simples antes de fazer e me peça confirmação antes de instalar qualquer coisa.</div></div>
 <h2>02 · Projeto 1: Chatbot de Documentos</h2>
 <p>Python · Voyage AI · Claude · Qdrant · FastAPI · Streamlit</p>
 <p>O que é: você manda um PDF (contrato, apostila, manual) e conversa com ele. A resposta sai do texto do documento, com a página de onde veio, em vez de o Claude responder de cabeça. O nome técnico disso é RAG.</p>
 <p>Como as peças se ligam: o programa corta o documento em trechos. A Voyage AI transforma cada trecho numa lista de números que guarda o sentido dele (os embeddings; a própria Anthropic indica a Voyage pra isso, porque o Claude não faz essa parte). O Qdrant guarda esses números e, quando chega uma pergunta, acha os trechos mais parecidos. O Claude lê só esses trechos e responde citando a página. A FastAPI liga tudo por trás, e o Streamlit faz a tela do chat.</p>
 <p>Você vai precisar: a chave da API do Claude e uma chave da Voyage AI (crie a conta no site deles e confira o preço lá).</p>
 <div class="lbl2">Prompt do projeto 1</div>
-<div class="code">Quero construir um chatbot que conversa com documentos (RAG) pro meu portfólio. Sou iniciante: explique cada etapa antes de fazer.</div>
-<p>Ferramentas: Python, Voyage AI pros embeddings, Qdrant como banco de vetores (rodando no meu computador), Claude pela API pra responder, FastAPI pro back-end e Streamlit pra tela.</p>
-<p>Como deve funcionar:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero construir um chatbot que conversa com documentos (RAG) pro meu portfólio. Sou iniciante: explique cada etapa antes de fazer.
+
+Ferramentas: Python, Voyage AI pros embeddings, Qdrant como banco de vetores (rodando no meu computador), Claude pela API pra responder, FastAPI pro back-end e Streamlit pra tela.
+
+Como deve funcionar:
 1. Eu envio um ou mais PDFs pela tela.
 2. O programa divide o texto em trechos, guardando o nome do arquivo e a página de cada um.
 3. Gera os embeddings com a Voyage AI e salva no Qdrant.
 4. Quando eu pergunto, busca os 5 trechos mais parecidos e manda pro Claude com a instrução de responder só com base neles.
-5. A resposta mostra a fonte (arquivo e página). Se a resposta não estiver nos documentos, ele diz que não encontrou.</p>
-<p>As chaves ficam no .env (ANTHROPIC_API_KEY e VOYAGE_API_KEY). Vá por partes: primeiro a leitura do PDF, depois os embeddings, depois a busca, depois o Claude e por último a tela. Teste cada parte antes de seguir e me diga como rodar no final.</p>
+5. A resposta mostra a fonte (arquivo e página). Se a resposta não estiver nos documentos, ele diz que não encontrou.
+
+As chaves ficam no .env (ANTHROPIC_API_KEY e VOYAGE_API_KEY). Vá por partes: primeiro a leitura do PDF, depois os embeddings, depois a busca, depois o Claude e por último a tela. Teste cada parte antes de seguir e me diga como rodar no final.</div></div>
 <p>Pra testar: use um PDF que você conhece bem e faça perguntas cuja resposta você sabe. Depois pergunte algo que não está no documento: ele tem que dizer que não encontrou.</p>
 <h2>03 · Projeto 2: Agente de IA Autônomo</h2>
 <p>Python · Claude Agent SDK · Claude · FastAPI · Redis · Docker</p>
@@ -39,13 +42,15 @@
 <p>Como as peças se ligam: o Claude Agent SDK é a biblioteca oficial da Anthropic pra criar agentes, com o mesmo ciclo de trabalho e as mesmas ferramentas do Claude Code, só que dentro do seu programa. Ele repete o ciclo planejar → usar ferramenta → conferir até terminar. A FastAPI recebe o pedido, o Redis guarda a fila de tarefas e o andamento de cada uma, e o Docker empacota tudo pra rodar igual em qualquer computador.</p>
 <p>Você vai precisar: a chave da API do Claude. O Agent SDK usa a chave da API, não o login do claude.ai.</p>
 <div class="lbl2">Prompt do projeto 2</div>
-<div class="code">Quero construir um agente de IA autônomo de pesquisa pro meu portfólio, usando o Claude Agent SDK em Python (pip install claude-agent-sdk). Sou iniciante: explique cada etapa antes de fazer.</div>
-<p>Como deve funcionar:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero construir um agente de IA autônomo de pesquisa pro meu portfólio, usando o Claude Agent SDK em Python (pip install claude-agent-sdk). Sou iniciante: explique cada etapa antes de fazer.
+
+Como deve funcionar:
 1. Eu mando um objetivo pela API (FastAPI), por exemplo: &quot;pesquise X e escreva um relatório&quot;.
 2. A tarefa entra numa fila no Redis e eu recebo um número pra acompanhar.
 3. O agente planeja as etapas, usa as ferramentas de busca e leitura na web, confere o que encontrou e escreve um relatório em Markdown com as fontes.
-4. Eu consulto o andamento e baixo o relatório quando terminar.</p>
-<p>Limite o número de rodadas do agente e o que ele pode fazer no computador (só ler a web e escrever na pasta de relatórios). A chave fica no .env (ANTHROPIC_API_KEY). No final, empacote tudo com Docker Compose (API, agente e Redis) e me diga como subir com um comando só.</p>
+4. Eu consulto o andamento e baixo o relatório quando terminar.
+
+Limite o número de rodadas do agente e o que ele pode fazer no computador (só ler a web e escrever na pasta de relatórios). A chave fica no .env (ANTHROPIC_API_KEY). No final, empacote tudo com Docker Compose (API, agente e Redis) e me diga como subir com um comando só.</div></div>
 <p>Pra testar: peça uma pesquisa curta e confira as fontes do relatório. Agente bom de portfólio mostra no relatório o caminho que fez: o plano, as ferramentas que usou e por quê.</p>
 <h2>04 · Projeto 3: Modelo de IA como API</h2>
 <p>Python · PyTorch · scikit-learn · FastAPI · Docker · Render</p>
@@ -53,14 +58,16 @@
 <p>Como as peças se ligam: o scikit-learn treina um classificador de sentimento (positivo ou negativo) com um conjunto de dados público; é o caminho mais simples pra começar. O PyTorch entra se você quiser a versão com imagens. O modelo treinado vira um arquivo. A FastAPI abre o endereço que recebe os pedidos, o Docker empacota, e o Render coloca no ar.</p>
 <p>Aqui o Claude não responde as perguntas: ele te ajuda a construir. Quem responde é o modelo que você treinou, e é isso que esse projeto prova.</p>
 <div class="lbl2">Prompt do projeto 3</div>
-<div class="code">Quero treinar um modelo de classificação de sentimento (positivo ou negativo) e publicar como API, pro meu portfólio. Sou iniciante: explique cada etapa antes de fazer.</div>
-<p>1. Escolha um conjunto de dados público e gratuito de avaliações com sentimento, de preferência em português, e me diga a fonte e a licença.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero treinar um modelo de classificação de sentimento (positivo ou negativo) e publicar como API, pro meu portfólio. Sou iniciante: explique cada etapa antes de fazer.
+
+1. Escolha um conjunto de dados público e gratuito de avaliações com sentimento, de preferência em português, e me diga a fonte e a licença.
 2. Treine com scikit-learn (comece simples), separe uma parte pra teste e me mostre a precisão no teste, explicando o que o número quer dizer.
 3. Salve o modelo treinado num arquivo.
 4. Crie uma API com FastAPI com a rota POST /prever, que recebe um texto e devolve {&quot;resultado&quot;: ..., &quot;certeza&quot;: ...}.
 5. Escreva testes simples da API.
-6. Crie o Dockerfile e me explique, passo a passo, como publicar no Render a partir do GitHub.</p>
-<p>No final, me dê exemplos de como chamar a API.</p>
+6. Crie o Dockerfile e me explique, passo a passo, como publicar no Render a partir do GitHub.
+
+No final, me dê exemplos de como chamar a API.</div></div>
 <p>Pra ir além: peça pro Claude Code uma segunda versão com PyTorch, que classifica imagens (por exemplo, tipos de roupa), e compare as duas no README.</p>
 <h2>05 · Projeto 4: Motor de Recomendação</h2>
 <p>Python · Pandas · scikit-learn · PostgreSQL · Redis · React</p>
@@ -68,15 +75,18 @@
 <p>Como as peças se ligam: o Pandas organiza o histórico (quem assistiu o quê e que nota deu). O scikit-learn transforma cada filme e cada pessoa em números e calcula quais são parecidos (o modelo de semelhança), e o programa ordena os 10 melhores. O PostgreSQL guarda usuários, filmes e notas. O Redis guarda as recomendações prontas, pra tela abrir rápido. O React faz a tela.</p>
 <p>Os dados: o MovieLens, uma base pública de notas de filmes mantida pelo GroupLens, da Universidade de Minnesota, feita pra pesquisa e estudo. Confira a licença no site antes de publicar.</p>
 <div class="lbl2">Prompt do projeto 4</div>
-<div class="code">Quero construir um motor de recomendação de filmes pro meu portfólio, com a base pública MovieLens (a versão pequena). Sou iniciante: explique cada etapa antes de fazer.</div>
-<p>Ferramentas: Python com Pandas e scikit-learn, PostgreSQL pro banco, Redis pra guardar as recomendações prontas, uma API em Python e uma tela em React.</p>
-<p>Como deve funcionar:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero construir um motor de recomendação de filmes pro meu portfólio, com a base pública MovieLens (a versão pequena). Sou iniciante: explique cada etapa antes de fazer.
+
+Ferramentas: Python com Pandas e scikit-learn, PostgreSQL pro banco, Redis pra guardar as recomendações prontas, uma API em Python e uma tela em React.
+
+Como deve funcionar:
 1. Baixe a base, explique o que tem nela e carregue no PostgreSQL.
 2. Crie as recomendações por semelhança (filmes parecidos com os que a pessoa avaliou bem) e mostre os 10 melhores.
 3. Separe uma parte das notas pra teste e me mostre uma medida simples de qualidade, explicando o que ela quer dizer.
 4. Guarde as recomendações no Redis e atualize quando a pessoa avaliar um filme novo.
-5. Na tela em React, eu escolho um usuário (ou avalio alguns filmes) e vejo &quot;Porque você assistiu…&quot; com as sugestões.</p>
-<p>Use Docker Compose pra subir banco, Redis, API e tela juntos, e me diga como rodar com um comando.</p>
+5. Na tela em React, eu escolho um usuário (ou avalio alguns filmes) e vejo &quot;Porque você assistiu…&quot; com as sugestões.
+
+Use Docker Compose pra subir banco, Redis, API e tela juntos, e me diga como rodar com um comando.</div></div>
 <p>Pra testar: avalie bem três filmes do mesmo gênero e veja se as sugestões fazem sentido. Anote no README um caso que funcionou e um que não funcionou: mostrar o limite do projeto conta ponto.</p>
 <h2>06 · Projeto 5: Painel de Dados</h2>
 <p>Python · Pandas · DuckDB · Airflow · Plotly · Streamlit</p>
@@ -84,15 +94,19 @@
 <p>Como as peças se ligam: o Pandas limpa e organiza os dados (datas, valores, nomes repetidos). O DuckDB é o armazém: um banco num arquivo só, rápido pra fazer contas em muitos dados. O Airflow é o agendador: roda a coleta e a limpeza no horário marcado. O Plotly desenha os gráficos e o Streamlit monta o painel.</p>
 <p>Os dados: uma planilha sua (vendas, finanças, conteúdo) ou uma base pública do assunto que você quer trabalhar. Se for planilha de empresa, tira nomes e dados pessoais antes de publicar.</p>
 <div class="lbl2">Prompt do projeto 5</div>
-<div class="code">Quero construir um painel de dados que se atualiza sozinho, pro meu portfólio. Sou iniciante: explique cada etapa antes de fazer.</div>
-<p>Os dados: [descreva aqui a planilha ou a base pública e de onde ela vem]</p>
-<p>Ferramentas: Python com Pandas pra limpar, DuckDB como armazém de dados, Airflow pra agendar a atualização, Plotly pros gráficos e Streamlit pro painel.</p>
-<p>Como deve funcionar:
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero construir um painel de dados que se atualiza sozinho, pro meu portfólio. Sou iniciante: explique cada etapa antes de fazer.
+
+Os dados: [descreva aqui a planilha ou a base pública e de onde ela vem]
+
+Ferramentas: Python com Pandas pra limpar, DuckDB como armazém de dados, Airflow pra agendar a atualização, Plotly pros gráficos e Streamlit pro painel.
+
+Como deve funcionar:
 1. Uma etapa de coleta lê os dados crus.
 2. Uma etapa de limpeza corrige datas, valores e linhas repetidas e salva no DuckDB.
 3. O Airflow roda as duas etapas todo dia num horário que eu escolher.
-4. O painel no Streamlit mostra de 4 a 6 gráficos que respondem perguntas de quem decide (me sugira quais, a partir dos dados) e a data da última atualização.</p>
-<p>Rode o Airflow com Docker Compose e me diga como subir tudo. Se o Airflow ficar pesado demais pro meu computador, me explique a alternativa mais leve antes de trocar.</p>
+4. O painel no Streamlit mostra de 4 a 6 gráficos que respondem perguntas de quem decide (me sugira quais, a partir dos dados) e a data da última atualização.
+
+Rode o Airflow com Docker Compose e me diga como subir tudo. Se o Airflow ficar pesado demais pro meu computador, me explique a alternativa mais leve antes de trocar.</div></div>
 <p>Pra testar: mude um valor nos dados crus, espere a próxima rodada (ou rode na mão pelo Airflow) e confira se o painel mudou.</p>
 <h2>07 · Publica e põe no currículo</h2>
 <p>Vale pros 5 projetos</p>
@@ -100,11 +114,12 @@
 <p>2. A página do projeto no GitHub. O README é a vitrine: o que o projeto faz, um print ou GIF, o desenho de como as peças se ligam, como rodar e o que você aprendeu. Use o prompt abaixo.</p>
 <p>3. No currículo e no LinkedIn. Uma linha por projeto: o problema, o que você construiu, com quais ferramentas e o link. Sem número inventado: se não mediu, não escreve.</p>
 <div class="lbl2">Prompt do README e do currículo</div>
-<div class="code">Este projeto está pronto. Agora:</div>
-<p>1. Escreva o README.md em português com: o que o projeto faz (2 frases), um lugar pro print da tela, um desenho simples de como as partes se ligam (em Mermaid), as ferramentas usadas e por que cada uma, como rodar no computador, o link de onde ele está no ar e uma seção &quot;O que aprendi&quot; que eu vou completar.
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Este projeto está pronto. Agora:
+
+1. Escreva o README.md em português com: o que o projeto faz (2 frases), um lugar pro print da tela, um desenho simples de como as partes se ligam (em Mermaid), as ferramentas usadas e por que cada uma, como rodar no computador, o link de onde ele está no ar e uma seção &quot;O que aprendi&quot; que eu vou completar.
 2. Confira se nenhuma chave de API ou dado pessoal vai pro GitHub.
-3. Escreva 3 versões de uma linha pro meu currículo e um post curto pro LinkedIn contando o projeto. Use só o que está no código e nos testes: não invente números nem resultados.
-Pra tirar mais dos projetos
+3. Escreva 3 versões de uma linha pro meu currículo e um post curto pro LinkedIn contando o projeto. Use só o que está no código e nos testes: não invente números nem resultados.</div></div>
+<p>Pra tirar mais dos projetos
 Comece pelo projeto 1</p>
 <p>O chatbot de documentos é o mais fácil de mostrar numa entrevista: a pessoa manda um PDF e vê funcionando na hora. Depois vá pro 5 (painel), que conversa com qualquer área.</p>
 <p>Peça a explicação, não só o código</p>
@@ -113,24 +128,5 @@ Comece pelo projeto 1</p>
 <p>Ela fica no arquivo .env, que o .gitignore deixa de fora. Se uma chave vazar, apague ela no Console na hora e crie outra.</p>
 <p>Adapte pro seu mercado</p>
 <p>Troque os exemplos pelo seu mundo: chatbot com os manuais da sua empresa, painel com dados do seu setor. Projeto que resolve um problema real chama mais atenção que exemplo de curso.</p>
-<p>Links oficiais
-Claude Code: visão geral e instalação
-Documentação do Claude Code
-Claude Agent SDK
-Documentação do Claude Code
-Embeddings (indicação da Voyage AI)
-Documentação do Claude
-Planos do Claude
-claude.com
-Base MovieLens
-GroupLens
-Publicar no Streamlit Community Cloud
-Documentação do Streamlit
-Instâncias grátis do Render
-Documentação do Render
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Escolhe um projeto e dá a você mesmo uma semana pra ele ficar no ar, com README e link. Termina antes de começar o próximo. Na entrevista, abre o projeto funcionando e conta uma coisa que deu errado no caminho e como você resolveu: isso mostra mais do que qualquer certificado.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/f66/guia.pdf">https://guias.avoraai.io/f66/guia.pdf</a></td><td>Caminho padrão /f66/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia f66</td><td><a href="https://guias.avoraai.io/f66/obrigado">https://guias.avoraai.io/f66/obrigado</a></td></tr><tr><td>Claude Code: visão geral e instalação Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/overview">https://code.claude.com/docs/en/overview</a></td></tr><tr><td>Claude Agent SDK Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/agent-sdk/overview">https://code.claude.com/docs/en/agent-sdk/overview</a></td></tr><tr><td>Embeddings (indicação da Voyage AI) Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/embeddings">https://platform.claude.com/docs/en/build-with-claude/embeddings</a></td></tr><tr><td>Planos do Claude claude.com</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Base MovieLens GroupLens</td><td><a href="https://grouplens.org/datasets/movielens/">https://grouplens.org/datasets/movielens/</a></td></tr><tr><td>Publicar no Streamlit Community Cloud Documentação do Streamlit</td><td><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud">https://docs.streamlit.io/deploy/streamlit-community-cloud</a></td></tr><tr><td>Instâncias grátis do Render Documentação do Render</td><td><a href="https://render.com/docs/free">https://render.com/docs/free</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfKzw7LHMp7/">instagram.com/p/DfKzw7LHMp7</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: 5-projetos-ia-portfolio.</footer></div></body></html>
+<p>Escolhe um projeto e dá a você mesmo uma semana pra ele ficar no ar, com README e link. Termina antes de começar o próximo. Na entrevista, abre o projeto funcionando e conta uma coisa que deu errado no caminho e como você resolveu: isso mostra mais do que qualquer certificado.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/overview">Claude Code: visão geral e instalação Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/embeddings">Embeddings (indicação da Voyage AI) Documentação do Claude</a><span>platform.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude claude.com</a><span>claude.com</span></li><li><a href="https://grouplens.org/datasets/movielens/">Base MovieLens GroupLens</a><span>grouplens.org</span></li><li><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud">Publicar no Streamlit Community Cloud Documentação do Streamlit</a><span>docs.streamlit.io</span></li><li><a href="https://render.com/docs/free">Instâncias grátis do Render Documentação do Render</a><span>render.com</span></li><li><a href="https://www.instagram.com/p/DfKzw7LHMp7">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

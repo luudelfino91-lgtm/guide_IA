@@ -1,6 +1,4 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g97 · O Claude editando os seus vídeos — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O Claude editando os seus vídeos</h1><p class="lead">Guia g97 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
-<p>O Claude editando os seus vídeos</p>
-<p>Uma skill é um arquivo de instruções que ensina o Claude a fazer uma tarefa do jeito certo. Com 3 skills, o Claude Code passa a montar vídeo: ele corta a gravação, põe legenda, imagem de apoio e efeito sonoro, e gera o arquivo final.</p>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>g97 · O Claude editando os seus vídeos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Claude editando os seus vídeos</h1><p class="meta-line"><span class="id">g97</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/g97/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um arquivo de instruções que ensina o Claude a fazer uma tarefa do jeito certo. Com 3 skills, o Claude Code passa a montar vídeo: ele corta a gravação, põe legenda, imagem de apoio e efeito sonoro, e gera o arquivo final.</p>
 <p>As 3 do carrossel: o HyperFrames, da HeyGen, que cuida de legenda, sobreposições e som; as skills do Remotion, que juntam as gravações e geram o vídeo; e a sua própria skill, que conta pro Claude como você edita. É ela que faz cada vídeo sair com a mesma cara.</p>
 <p>Do que você precisa: o Claude Code (o Claude que roda no computador), com um plano pago do Claude (Pro, Max, Ultra, Team ou Enterprise) ou uma conta do Claude Console. E dois programas gratuitos que as skills usam pra gerar o vídeo: o Node.js (versão 22 ou mais nova) e o FFmpeg. Se não souber instalar, peça pro próprio Claude Code: &quot;instala o Node.js e o FFmpeg pra mim&quot;.</p>
 <p>Das skills ao vídeo pronto</p>
@@ -9,52 +7,57 @@
 <p>O HyperFrames é um projeto aberto e gratuito da HeyGen que transforma uma página feita em HTML em vídeo MP4. O Claude escreve essa página, e o HyperFrames gera o vídeo. Ele vem com legendas animadas, títulos, transições, sobreposições e uma parte só de mídia: música, efeitos sonoros, imagens e transcrição.</p>
 <p>Pra instalar, abra o terminal e rode os dois comandos abaixo, um de cada vez. Eles instalam o plugin oficial do HyperFrames no Claude Code. Depois, dentro do Claude Code, o atalho é /hyperframes:hyperframes.</p>
 <div class="lbl2">Instalar o HyperFrames</div>
-<div class="code">claude plugin marketplace add heygen-com/hyperframes
-claude plugin install hyperframes@hyperframes
-02
-Skill 2 · Remotion</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</div></div>
+<h2>02 · Skill 2 · Remotion</h2>
 <p>Junta as gravações, gera e exporta (github.com/remotion-dev/skills)</p>
 <p>O Remotion é uma ferramenta de vídeo por código, e as skills dele ensinam o Claude a usar do jeito certo: montar as cenas, colocar as gravações em sequência, criar legendas (/remotion-captions) e gerar o arquivo final (/remotion-render). Na dúvida, chame /remotion-best-practices, que reúne todas.</p>
 <p>Pra instalar, rode o comando abaixo no terminal, dentro da pasta do seu projeto de vídeo.</p>
 <p>O Remotion é grátis pra pessoa física e empresa pequena. Empresa maior paga licença: confira na página oficial (link no fim).</p>
 <div class="lbl2">Instalar as skills do Remotion</div>
-<div class="code">npx skills add remotion-dev/skills
-03
-Skill 3 · A sua skill de edição</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add remotion-dev/skills</div></div>
+<h2>03 · Skill 3 · A sua skill de edição</h2>
 <p>O arquivo que faz todo vídeo sair do seu jeito</p>
 <p>Sem ela, o Claude decide sozinho o tamanho da legenda, o ritmo dos cortes e as transições, e cada vídeo sai de um jeito. Com ela, ele segue as suas regras toda vez.</p>
 <p>Crie a pasta ~/.claude/skills/minha-edicao/ e, dentro dela, um arquivo chamado SKILL.md com o modelo abaixo. Troque o que está entre [colchetes] pelo seu jeito. Ou mais fácil: cole o modelo no Claude Code e peça &quot;cria essa skill pra mim e me pergunta o que falta&quot;.</p>
 <p>Vale anexar 2 ou 3 vídeos seus que você acha que ficaram bons: peça pro Claude olhar e anotar o estilo deles na skill.</p>
 <div class="lbl2">Modelo do SKILL.md</div>
-<div class="code">---
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
 name: minha-edicao
 description: Meu jeito de editar vídeo. Use sempre que for cortar, legendar ou montar um vídeo meu.
----</div>
-<p># Como eu edito</p>
-<p>## Formato
-- Vertical 1080x1920, até [DURAÇÃO MÁXIMA].</p>
-<p>## Cortes
+---
+
+# Como eu edito
+
+## Formato
+- Vertical 1080x1920, até [DURAÇÃO MÁXIMA].
+
+## Cortes
 - Tira pausas, gaguejadas e frases que eu repeti. Fica a melhor gravação de cada frase.
-- Nunca corta no meio de uma palavra.</p>
-<p>## Legendas
-- [2 A 4] palavras por vez, fonte [NOME DA FONTE], cor [COR], destaque em [COR] nas palavras importantes.</p>
-<p>## Transições e som
+- Nunca corta no meio de uma palavra.
+
+## Legendas
+- [2 A 4] palavras por vez, fonte [NOME DA FONTE], cor [COR], destaque em [COR] nas palavras importantes.
+
+## Transições e som
 - [EX.: CORTE SECO, ZOOM LEVE NA TROCA DE ASSUNTO]
-- Efeito sonoro só em [EX.: TROCA DE CENA], música baixa embaixo da voz.</p>
-<p>## Vídeos de referência
-- [LINKS OU ARQUIVOS DE VÍDEOS QUE VOCÊ GOSTA]</p>
-<p>## Meu jeito de falar
+- Efeito sonoro só em [EX.: TROCA DE CENA], música baixa embaixo da voz.
+
+## Vídeos de referência
+- [LINKS OU ARQUIVOS DE VÍDEOS QUE VOCÊ GOSTA]
+
+## Meu jeito de falar
 - [EX.: INFORMAL, FALO &quot;PRA&quot;, USO MUITO EXEMPLO]
-- As legendas seguem exatamente o que eu falei.</p>
+- As legendas seguem exatamente o que eu falei.</div></div>
 <h2>04 · Na prática · Simples assim</h2>
 <p>Manda a gravação, vai fazer outra coisa, volta e confere</p>
 <p>1. Manda a gravação. Ponha o arquivo do vídeo bruto numa pasta, abra o Claude Code nela e mande o pedido abaixo.</p>
 <p>2. Vai fazer outra coisa. O Claude transcreve, corta, põe legenda e efeito sonoro e gera o vídeo. Na primeira vez ele pode pedir permissão pra instalar ou rodar alguma coisa: leia e aprove.</p>
 <p>3. Volta e confere. Assista ao vídeo inteiro antes de postar. Não gostou de algo? Fale em palavras normais (&quot;a legenda tá grande&quot;, &quot;corta essa parte&quot;) e peça pra ele anotar a regra na sua skill, pra não errar de novo.</p>
 <div class="lbl2">Pedido pra editar</div>
-<div class="code">Edita o vídeo [NOME DO ARQUIVO] seguindo a minha skill minha-edicao. Corta as pausas e as partes repetidas, põe legenda com o que eu falei, imagem de apoio onde fizer sentido e efeito sonoro nas trocas de cena. Use o HyperFrames ou o Remotion pra montar e gerar o vídeo final em MP4 vertical. Antes de gerar, me mostra a lista dos cortes que você vai fazer.
-Bônus: pra sair melhor a cada vídeo
-Grave pensando no corte</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Edita o vídeo [NOME DO ARQUIVO] seguindo a minha skill minha-edicao. Corta as pausas e as partes repetidas, põe legenda com o que eu falei, imagem de apoio onde fizer sentido e efeito sonoro nas trocas de cena. Use o HyperFrames ou o Remotion pra montar e gerar o vídeo final em MP4 vertical. Antes de gerar, me mostra a lista dos cortes que você vai fazer.</div></div>
+<p>Bônus: pra sair melhor a cada vídeo
+Grave pensando no corte</p>
 <p>Errou uma frase? Pare, respire e fale a frase inteira de novo. Fica fácil pro Claude achar a melhor versão.</p>
 <p>Peça a lista dos cortes antes</p>
 <p>Conferir a lista leva 1 minuto e evita gerar o vídeo de novo por causa de um corte errado.</p>
@@ -62,22 +65,5 @@ Grave pensando no corte</div>
 <p>Toda correção que você pedir duas vezes vira uma regra na skill. Em poucas semanas ela edita do seu jeito.</p>
 <p>Comece com um vídeo curto</p>
 <p>Teste com um vídeo de 30 segundos antes de mandar um longo: é mais rápido ajustar o estilo.</p>
-<p>Links
-HyperFrames
-GitHub da HeyGen
-Documentação do HyperFrames
-HeyGen
-Skills do Remotion
-Remotion
-Licença do Remotion
-Remotion
-Como criar uma skill
-Documentação do Claude Code
-Instalar o Claude Code
-Documentação do Claude Code
-Carrossel original
-@gut1n no Instagram
-Claude Academy
-O curso completo</p>
 <p>DICA DO GUTIN</p>
-<p>Não espere a skill ficar perfeita pra começar. Escreva o básico, edite o primeiro vídeo e vá corrigindo: cada ajuste que você pede vira regra, e o Claude vai pegando o seu jeito.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/g97/guia.pdf">https://guias.avoraai.io/g97/guia.pdf</a></td><td>Caminho padrão /g97/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia g97</td><td><a href="https://guias.avoraai.io/g97/obrigado">https://guias.avoraai.io/g97/obrigado</a></td></tr><tr><td>HyperFrames GitHub da HeyGen</td><td><a href="https://github.com/heygen-com/hyperframes">https://github.com/heygen-com/hyperframes</a></td></tr><tr><td>Documentação do HyperFrames HeyGen</td><td><a href="https://hyperframes.heygen.com/introduction">https://hyperframes.heygen.com/introduction</a></td></tr><tr><td>Skills do Remotion Remotion</td><td><a href="https://www.remotion.dev/docs/ai/skills">https://www.remotion.dev/docs/ai/skills</a></td></tr><tr><td>Licença do Remotion Remotion</td><td><a href="https://www.remotion.dev/docs/license">https://www.remotion.dev/docs/license</a></td></tr><tr><td>Como criar uma skill Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Instalar o Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DfSsfHcgIQh/">instagram.com/p/DfSsfHcgIQh</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 12/11/2026 para consulta offline. Utm da origem: claude-edita-videos-3-skills.</footer></div></body></html>
+<p>Não espere a skill ficar perfeita pra começar. Escreva o básico, edite o primeiro vídeo e vá corrigindo: cada ajuste que você pede vira regra, e o Claude vai pegando o seu jeito.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames GitHub da HeyGen</a><span>github.com</span></li><li><a href="https://hyperframes.heygen.com/introduction">Documentação do HyperFrames HeyGen</a><span>hyperframes.heygen.com</span></li><li><a href="https://www.remotion.dev/docs/ai/skills">Skills do Remotion Remotion</a><span>remotion.dev</span></li><li><a href="https://www.remotion.dev/docs/license">Licença do Remotion Remotion</a><span>remotion.dev</span></li><li><a href="https://code.claude.com/docs/en/skills">Como criar uma skill Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DfSsfHcgIQh">Carrossel original (@gut1n)</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
