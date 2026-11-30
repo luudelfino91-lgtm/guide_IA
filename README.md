@@ -3,11 +3,10 @@
 Arquivo offline e pesquisável dos guias gratuitos da **Avora AI** (autor: @gut1n), mantido por Lucas Delfino.
 Cada guia fica salvo em texto integral, com os links originais, para consulta sem depender do site.
 
-**Página (busca e filtros por tema):** https://luudelfino91-lgtm.github.io/avora-guias-offline/
-**Repositório:** https://github.com/luudelfino91-lgtm/avora-guias-offline
+**Repositório (privado):** https://github.com/luudelfino91-lgtm/avora-guias-offline
 
-> A página só abre se o GitHub Pages estiver ligado em *Settings → Pages* (Source: branch `main`, pasta `/ (root)`).
-> Em repositório privado, o Pages exige plano pago do GitHub. Sem Pages, baixe o repositório (*Code → Download ZIP*) e abra o `index.html` no navegador: ele funciona sem internet.
+**Como usar:** baixe o repositório (*Code → Download ZIP*), descompacte e abra o `index.html` no navegador. Funciona sem internet, com busca e filtros por tema.
+O repositório é privado e não há página publicada: o GitHub Pages não está disponível para repositório privado no plano atual.
 
 Créditos: Avora AI / @gut1n. Arquivo pessoal para estudo; os PDFs originais não são incluídos.
 
