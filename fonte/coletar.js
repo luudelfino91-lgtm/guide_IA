@@ -92,6 +92,7 @@
   const erros = achados.filter((g) => g.erro);
   const ok = achados.filter((g) => !g.erro);
   const saida = { geradoEm: new Date().toISOString(), a_partir_de: proximo(ULTIMO_ARQUIVADO), primeiro_404: fim[0] || null, guias: ok, erros };
+  if (window.__CI) { window.__RESULT = saida; return; }   // execução automática (GitHub Actions): devolve o objeto em vez de baixar
   const blob = new Blob([JSON.stringify(saida)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);

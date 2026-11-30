@@ -1,0 +1,52 @@
+name: Atualizar guias
+
+on:
+  schedule:
+    - cron: '17 9 * * *'   # todo dia, 09:17 UTC (06:17 em Brasília)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-guias
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Instalar Chrome automático
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Coletar só os guias depois do maior ID arquivado
+        id: coleta
+        run: |
+          ULTIMO=$(python3 -I fonte/arquivar.py --ultimo)
+          echo "Maior ID arquivado: $ULTIMO"
+          node fonte/ci_coletar.js "$ULTIMO" /tmp/coleta.json
+          N=$(python3 -c "import json;print(len(json.load(open('/tmp/coleta.json'))['guias']))")
+          echo "novos=$N" >> "$GITHUB_OUTPUT"
+      - name: Importar, regerar índice e verificar
+        if: steps.coleta.outputs.novos != '0'
+        run: |
+          python3 -I fonte/arquivar.py --importar /tmp/coleta.json
+          python3 -I fonte/arquivar.py --teste | tee /tmp/teste.txt
+          grep -q "diferentes: 0" /tmp/teste.txt
+      - name: Commit e push
+        if: steps.coleta.outputs.novos != '0'
+        run: |
+          ULTIMO=$(python3 -I fonte/arquivar.py --ultimo)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Atualização automática: ${{ steps.coleta.outputs.novos }} guias novos (até $ULTIMO)"
+          git push
