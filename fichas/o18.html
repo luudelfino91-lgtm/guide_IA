@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o18 · 5 skills pro Claude editar seus Reels — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>5 skills pro Claude editar seus Reels</h1><p class="lead">Guia o18 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>5 skills pro Claude editar seus Reels</p>
+<p>Sozinho, o Claude não edita vídeo. Mas o Claude Code consegue usar programas que editam, como o ffmpeg (corta, junta, dá zoom e mixa o som) e o Whisper (transcreve sua fala com o tempo de cada palavra). Uma skill é um arquivo de instruções que ensina o Claude Code a fazer uma tarefa sempre do mesmo jeito.</p>
+<p>As 5 skills abaixo foram escritas pra este guia, em português, uma pra cada etapa da edição de um Reel falado. Cada uma vira um comando: /corta-takes, /legendas, /zoom-no-corte, /som-e-trilha e /meu-estilo.</p>
+<p>Como instalar cada skill: abra o Claude Code e escreva Cria o arquivo ~/.claude/skills/corta-takes/SKILL.md com este conteúdo: e cole o texto da skill logo abaixo (troque o nome da pasta pra cada uma). Na pasta ~/.claude/skills/, a skill vale pra todos os seus projetos. Depois, digite / e o nome dela pra usar.</p>
+<p>Prepare o computador e instale as 5</p>
+<h2>01 · Antes de tudo: ffmpeg e Whisper</h2>
+<p>Uma vez só, antes das skills</p>
+<p>As skills usam dois programas grátis: o ffmpeg, que edita o vídeo, e o Whisper da OpenAI, que transcreve a fala no seu computador. No Mac, com o Homebrew instalado, rode no Terminal:</p>
+<div class="lbl2">Comandos · copia e cola no Terminal do Mac</div>
+<div class="code">brew install ffmpeg
+pip3 install -U openai-whisper</div>
+<p>No Windows (ou se der erro), é mais fácil pedir pro próprio Claude Code: Instala o ffmpeg e o Whisper da OpenAI no meu computador e confere se os dois funcionam.</p>
+<p>Crie uma pasta pra cada vídeo, ponha o bruto lá dentro e abra o Claude Code nessa pasta. As skills salvam tudo numa subpasta edit/.</p>
+<h2>02 · /corta-takes: tira pausas, “éé” e regravações</h2>
+<p>Skill 1 · ~/.claude/skills/corta-takes/SKILL.md</p>
+<p>Transcreve o bruto com o tempo de cada palavra, fica com a última versão de cada frase que você repetiu e corta sempre entre palavras, com uma folga de 0,15 s. Antes de cortar, mostra a lista e espera você aprovar.</p>
+<div class="lbl2">Skill 1 · cola o texto inteiro</div>
+<div class="code">---
+name: corta-takes
+description: Corta pausas, &quot;éé&quot; e regravações de um vídeo bruto falado e monta a versão enxuta. Use quando eu pedir pra limpar, cortar ou montar um vídeo que gravei.
+---
+# Corta-takes</div>
+<p>Recebo o caminho de um vídeo bruto (eu falando pra câmera).
+Se existir ~/.claude/skills/meu-estilo/meu-estilo.md, leia antes e siga.</p>
+<p>1. Transcreva com o tempo de cada palavra:
+   whisper &quot;&lt;vídeo&gt;&quot; --model turbo --language Portuguese --word_timestamps True --output_format json --output_dir edit
+2. Agrupe as palavras em frases. Quando eu repetir uma frase (regravação), fique só com a ÚLTIMA vez que ela sai inteira. Descarte frases pela metade, &quot;éé&quot;, &quot;hum&quot; e falsos começos.
+3. Monte a lista dos trechos que ficam (início e fim). Corte sempre entre palavras, nunca no meio de uma. Deixe 0,15 s de folga antes e depois de cada trecho.
+4. Me mostre a lista (o texto de cada trecho e a duração final) e espere eu aprovar.
+5. Corte cada trecho com o ffmpeg, com um fade de áudio de 30 ms no começo e no fim (evita estalo), e junte tudo em edit/cortado.mp4, na mesma resolução do original. Salve a lista em edit/trechos.json.
+6. Transcreva o resultado de novo e compare com o texto aprovado. Se faltar ou sobrar palavra, ajuste o corte. Me diga a duração antes e depois.</p>
+<p>Como usar: /corta-takes bruto.mov</p>
+<h2>03 · /legendas: cada palavra na tela, no tempo certo</h2>
+<p>Skill 2 · ~/.claude/skills/legendas/SKILL.md</p>
+<p>Legenda em blocos curtos, no máximo 2 linhas, sincronizada com a fala. E corrige os nomes que a legenda automática erra, como “cláudio” no lugar de Claude.</p>
+<div class="lbl2">Skill 2 · cola o texto inteiro</div>
+<div class="code">---
+name: legendas
+description: Cria legendas sincronizadas palavra a palavra e queima no vídeo, com no máximo 2 linhas e os nomes de ferramentas escritos certo. Use quando eu pedir legenda.
+---
+# Legendas</div>
+<p>Se existir ~/.claude/skills/meu-estilo/meu-estilo.md, leia antes e siga.</p>
+<p>1. Transcreva o vídeo com o tempo de cada palavra:
+   whisper &quot;&lt;vídeo&gt;&quot; --model turbo --language Portuguese --word_timestamps True --output_format json --output_dir edit
+2. Corrija a grafia dos nomes que a transcrição erra (ex.: &quot;cláudio&quot; → Claude, &quot;antrópico&quot; → Anthropic, &quot;super base&quot; → Supabase). Use a lista do arquivo nomes.txt desta pasta, se existir. Na dúvida, me pergunte.
+3. Quebre em blocos curtos: no máximo 2 linhas e umas 4 palavras por linha, quebrando na pontuação e nas pausas. O bloco aparece quando a primeira palavra é dita e some quando a última termina.
+4. Gere um arquivo .ass: fonte grossa, letra branca com contorno preto, centralizada, no terço de baixo, mas acima da faixa que a interface do Instagram cobre. Destaque em verde a palavra-chave de cada bloco.
+5. Queime a legenda com o ffmpeg (filtro subtitles). Se o seu ffmpeg não tiver esse filtro, gere cada bloco como imagem PNG transparente com Python e sobreponha com o filtro overlay. Saída: edit/legendado.mp4.
+6. Extraia 5 quadros com legenda e me mostre pra eu conferir.</p>
+<p>Como usar: /legendas edit/cortado.mp4. Dica: crie um nomes.txt na pasta da skill com os nomes que você mais fala (ferramentas, marcas, seu @).</p>
+<h2>04 · /zoom-no-corte: esconde o pulo da imagem</h2>
+<p>Skill 3 · ~/.claude/skills/zoom-no-corte/SKILL.md</p>
+<p>A cada corte, o enquadramento alterna entre 100% e 105%, centrado no seu rosto. O pulo de um trecho pro outro some, e parece que você gravou com duas câmeras.</p>
+<div class="lbl2">Skill 3 · cola o texto inteiro</div>
+<div class="code">---
+name: zoom-no-corte
+description: Aplica um zoom rápido de 5% a cada corte de um vídeo falado, pra esconder o pulo da imagem. Use quando eu pedir zoom, punch-in ou mais ritmo.
+---
+# Zoom no corte</div>
+<p>Se existir ~/.claude/skills/meu-estilo/meu-estilo.md, leia antes e siga.</p>
+<p>1. Pegue os cortes da lista edit/trechos.json (do /corta-takes). Se ela não existir, detecte as emendas com o ffmpeg (filtros select=&#x27;gt(scene,0.1)&#x27; e showinfo) e me mostre a lista antes de seguir.
+2. Alterne o enquadramento a cada trecho: 100%, 105%, 100%, 105%... O zoom fica centrado no rosto (ache o rosto num quadro de cada trecho) e nunca corta o topo da cabeça.
+3. A troca é seca, bem no corte. Trecho com mais de 8 s ganha mais um zoom de 105% no meio, numa frase de destaque, com uma transição de 0,15 s.
+4. Aplique com o ffmpeg (crop e scale de volta pra resolução original), trecho a trecho, sem mexer no áudio. Saída: edit/zoom.mp4.
+5. Extraia um quadro antes e um depois de cada corte e me mostre lado a lado.</p>
+<p>Como usar: /zoom-no-corte edit/cortado.mp4. Rode antes das legendas, pra legenda não crescer junto com o zoom.</p>
+<h2>05 · /som-e-trilha: efeitos e música que abaixa quando você fala</h2>
+<p>Skill 4 · ~/.claude/skills/som-e-trilha/SKILL.md</p>
+<p>Põe um whoosh, um clique ou um ding nos momentos-chave e uma trilha que abaixa uns 8 dB enquanto você fala. Os sons são seus: separe uma pasta com os efeitos e uma música que você tem direito de usar.</p>
+<div class="lbl2">Skill 4 · cola o texto inteiro</div>
+<div class="code">---
+name: som-e-trilha
+description: Põe efeitos sonoros (whoosh, clique, ding) nos momentos-chave e uma música que abaixa sob a voz. Use quando eu pedir som, trilha ou efeitos.
+---
+# Som e trilha</div>
+<p>Se existir ~/.claude/skills/meu-estilo/meu-estilo.md, leia antes e siga.
+Materiais: a pasta sons/ (efeitos whoosh, clique e ding, em .wav ou .mp3) e uma música na pasta musica/. Use só arquivos que eu tenho direito de usar. Se faltar algum, me peça.</p>
+<p>1. Ache os momentos-chave: cortes e trocas de cena (whoosh), números e itens de lista (clique), a frase principal ou a revelação (ding). Me mostre a lista com o tempo de cada um antes de aplicar.
+2. Efeitos curtos e bem abaixo da voz, sem tampar nenhuma palavra.
+3. Música: uma trilha só, do começo ao fim, com fade de 1 s na entrada e de 2 s na saída. Enquanto eu falo, ela abaixa uns 8 dB (ffmpeg sidechaincompress, com a minha voz como controle) e volta nas pausas.
+4. Normalize o volume final pra -14 LUFS (filtro loudnorm). Saída: edit/com_som.mp4, copiando o vídeo sem recodificar.
+5. Me diga onde entrou cada efeito.</p>
+<p>Como usar: /som-e-trilha edit/legendado.mp4</p>
+<h2>06 · /meu-estilo: o seu jeito de editar, salvo num arquivo</h2>
+<p>Skill 5 · ~/.claude/skills/meu-estilo/SKILL.md</p>
+<p>Você mostra um Reel que ama e o Claude mede o estilo dele: ritmo dos cortes, legendas, zooms, efeitos, música e cor. Tudo vai pro arquivo meu-estilo.md, junto com cada ajuste que você pedir. As outras 4 skills leem esse arquivo antes de editar.</p>
+<div class="lbl2">Skill 5 · cola o texto inteiro</div>
+<div class="code">---
+name: meu-estilo
+description: Estuda um Reel de referência, mede o estilo de edição e guarda no arquivo meu-estilo.md, junto com cada ajuste que eu peço. Use quando eu mandar um vídeo de referência ou der uma nota sobre a edição.
+---
+# Meu estilo</div>
+<p>Arquivo do estilo: ~/.claude/skills/meu-estilo/meu-estilo.md (crie se não existir).</p>
+<p>Quando eu mandar um vídeo de referência:
+1. Meça com o ffmpeg: duração, resolução e trocas de cena (filtros select=&#x27;gt(scene,0.3)&#x27; e showinfo). Calcule o tempo médio entre cortes.
+2. Extraia 1 quadro por segundo e olhe: posição, tamanho, fonte e cor da legenda, quantas linhas, zooms, cor e brilho da imagem.
+3. Analise o áudio: transcreva com o Whisper e compare com o volume (filtro astats) pra achar música e efeitos onde não há fala.
+4. Escreva no meu-estilo.md, em tópicos com valores concretos: CORTES, LEGENDAS, ZOOMS, EFEITOS, MÚSICA e COR.</p>
+<p>Quando eu der uma nota (ex.: &quot;legenda no meio da tela, não embaixo&quot;):
+5. Aplique a nota e acrescente no meu-estilo.md, com a data. Nota nova vale mais que medida antiga.</p>
+<p>Como usar: /meu-estilo referencia.mp4 com um Reel que você curte (baixado do seu celular). Depois, sempre que não gostar de algo, diga: /meu-estilo nota: legenda no meio da tela, não embaixo.</p>
+<p>Bônus: a ordem pra editar um Reel inteiro
+1 · Estilo primeiro</p>
+<p>Rode o /meu-estilo uma vez com um Reel de referência. Daí em diante, toda edição já começa no seu estilo.</p>
+<p>2 · Depois, a sequência</p>
+<p>Num bruto novo: /corta-takes, /zoom-no-corte, /legendas e /som-e-trilha, nessa ordem. Cada uma usa o arquivo que a anterior gerou na pasta edit/.</p>
+<p>3 · Ou tudo de uma vez</p>
+<p>Peça: Edita o bruto.mov usando as skills corta-takes, zoom-no-corte, legendas e som-e-trilha, nessa ordem, e me mostra cada etapa antes de seguir.</p>
+<p>4 · Nota vira regra</p>
+<p>Não gostou de algo? Em vez de corrigir na mão, dê a nota pelo /meu-estilo. Ela fica salva e vale no próximo vídeo.</p>
+<p>Links
+Skills no Claude Code
+Documentação oficial
+Whisper
+GitHub · OpenAI
+ffmpeg
+Site oficial
+Homebrew (Mac)
+Site oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não espera a edição perfeita na primeira vez. Roda as skills num vídeo curto, de 30 segundos, e vai dando nota pelo /meu-estilo. Com o tempo, as notas salvas fazem o Claude editar cada vez mais do seu jeito, e você só confere.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/o18/guia.pdf">https://guias.avoraai.io/o18/guia.pdf</a></td><td>Caminho padrão /o18/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia o18</td><td><a href="https://guias.avoraai.io/o18/obrigado">https://guias.avoraai.io/o18/obrigado</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Whisper GitHub · OpenAI</td><td><a href="https://github.com/openai/whisper">https://github.com/openai/whisper</a></td></tr><tr><td>ffmpeg Site oficial</td><td><a href="https://ffmpeg.org">https://ffmpeg.org</a></td></tr><tr><td>Homebrew (Mac) Site oficial</td><td><a href="https://brew.sh">https://brew.sh</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgXMTCVHO4i/">https://www.instagram.com/p/DgXMTCVHO4i/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgXMTCVHO4i//">instagram.com/p/DgXMTCVHO4i/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: claude-edita-reels-5-skills.</footer></div></body></html>

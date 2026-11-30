@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o21 · Crie seu jogo no Roblox com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Crie seu jogo no Roblox com o Claude</h1><p class="lead">Guia o21 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Crie seu jogo no Roblox com o Claude</p>
+<p>Jogo no Roblox é feito no Roblox Studio, o programa gratuito do Roblox pra criar jogos. A parte que assusta quem não programa é o código, escrito em Luau, a linguagem do Roblox. É aí que o Claude entra: ele escreve os scripts, monta o mapa e te explica cada passo em português.</p>
+<p>O jeito mais prático é ligar o Claude ao Studio. O Roblox Studio já vem com uma conexão própria pra assistentes de IA (o servidor MCP), e com ela o Claude consegue ler e mexer no jogo aberto: criar objetos, escrever scripts, rodar um teste e ler os erros. Sem a conexão, também funciona: você pede o código na conversa e cola no Studio.</p>
+<p>Um aviso honesto: ninguém garante quanto um jogo vai render. O guia mostra o caminho pra fazer um jogo bom, publicar e melhorar pelos números de verdade.</p>
+<p>O passo a passo</p>
+<h2>01 · Instale o Roblox Studio e o Claude</h2>
+<p>O que você precisa antes de começar</p>
+<p>Baixe o Roblox Studio em create.roblox.com e entre com a sua conta do Roblox. Baixe também o Claude Desktop (claude.ai/download). Se você já usa o Claude Code, ele serve do mesmo jeito.</p>
+<p>Abra os dois pelo menos uma vez e deixe o Studio atualizado: a conexão com o Claude precisa da versão mais nova.</p>
+<h2>02 · Ligue o Claude ao Roblox Studio</h2>
+<p>A conexão oficial, já embutida no Studio</p>
+<p>No Roblox Studio, abra o Assistant, clique nos três pontinhos (…) e em Manage MCP Servers. Ligue a opção Enable Studio as MCP server.</p>
+<p>Na mesma tela, abra Quick connect e ligue o Claude Desktop ou o Claude Code. Feche e abra o Claude de novo. Quando a conexão pega, aparece uma bolinha verde com o número de programas conectados.</p>
+<p>Se o seu Claude não aparecer na lista, dá pra ligar pelo arquivo de configuração do Claude Desktop (Configurações &gt; Desenvolvedor &gt; Editar configuração). No Mac, a configuração é esta:</p>
+<div class="lbl2">Configuração no Mac</div>
+<div class="code">{
+  &quot;mcpServers&quot;: {
+    &quot;Roblox_Studio&quot;: {
+      &quot;command&quot;: &quot;/Applications/RobloxStudio.app/Contents/MacOS/StudioMCP&quot;
+    }
+  }
+}</div>
+<p>No Windows, o comando é outro (ele chama o arquivo mcp.bat da pasta do Roblox): copie a versão do Windows na página oficial da conexão, no link do fim do guia. Se você já tem outros servidores no arquivo, copie só o bloco Roblox_Studio pra dentro do mcpServers, separado por vírgula.</p>
+<p>Cuidado: com a conexão ligada, o Claude lê e altera o jogo que está aberto. Salve uma cópia antes de pedir mudanças grandes e só conecte programas em que você confia.</p>
+<h2>03 · Prompt 1: escolha a ideia do jogo</h2>
+<p>Passo 1 do carrossel</p>
+<p>Comece pela ideia. Peça pro Claude comparar estilos de jogo e escolher um que você consiga fazer sozinho. Ele pode pesquisar na internet o que está fazendo sucesso, mas confira os exemplos que ele citar.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Quero criar meu primeiro jogo no Roblox sozinho, sem saber programar. Compare 3 estilos de jogo que fazem sucesso no Roblox (por exemplo: tycoon, simulador de pets e jogo incremental) e me diga, pra cada um: como funciona, o que deixa o jogador voltando, o que dá pra vender dentro do jogo e o quanto é difícil de fazer. Depois recomende um e escreva a ideia em uma frase, o nome provisório e o que entra na primeira versão (só o essencial pra ficar jogável).
+04
+Prompt 2: do mapa vazio ao cenário</div>
+<p>Passo 2 do carrossel</p>
+<p>Abra o Studio com o modelo Baseplate (o chão cinza vazio) e salve o arquivo uma vez. Com o Claude ligado, mande o pedido abaixo. Ele cria as peças, os objetos e os scripts direto no Studio.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Você está ligado ao meu Roblox Studio. Monte a primeira versão de um tycoon de vários mundos no lugar aberto: uma praça inicial com um caminho, um arco de entrada, um ponto de melhorias de um lado e uma barraca de pets do outro, e a área onde o jogador constrói a base dele. Use peças simples e organizadas em pastas com nomes claros no Workspace. Antes de começar, me mostre o plano em tópicos. Depois de montar, rode um teste rápido, leia os erros do Output e corrija o que der errado.
+05
+Prompt 3: o código do jogo</div>
+<p>Passo 3 do carrossel</p>
+<p>Agora os sistemas: dinheiro, renda automática, melhorias, progresso salvo e placar. Peça tudo em partes pequenas: fica mais fácil testar e achar erro.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Escreva o código em Luau do meu tycoon, um sistema de cada vez, e coloque cada script no lugar certo (ServerScriptService pro que roda no servidor). Sistemas: 1) dinheiro do jogo mostrado no placar (leaderstats); 2) renda automática a cada segundo; 3) botões de melhoria que custam moedas e aumentam a renda; 4) progresso salvo com DataStoreService, usando pcall e salvando quando o jogador sai e quando o servidor fecha; 5) funcionar com vários jogadores ao mesmo tempo. Explique em português, em poucas linhas, o que cada script faz. No fim, rode um teste e corrija os erros do Output.
+06
+Código pronto: dinheiro que fica salvo</div>
+<p>Pra ver funcionando em 2 minutos</p>
+<p>Se quiser ver o básico antes de pedir ao Claude, este script dá moedas ao jogador a cada segundo, mostra no placar e guarda o valor quando ele sai. No Studio, clique com o botão direito em ServerScriptService, escolha Insert Object &gt; Script e cole.</p>
+<div class="lbl2">Script em Luau (ServerScriptService)</div>
+<div class="code">local DataStoreService = game:GetService(&quot;DataStoreService&quot;)
+local Players = game:GetService(&quot;Players&quot;)</div>
+<p>local banco = DataStoreService:GetDataStore(&quot;MoedasDosJogadores&quot;)
+local RENDA = 10       -- moedas por vez
+local INTERVALO = 1    -- segundos entre cada renda</p>
+<p>local function carregar(player)
+  local leaderstats = Instance.new(&quot;Folder&quot;)
+  leaderstats.Name = &quot;leaderstats&quot;
+  leaderstats.Parent = player</p>
+<p>  local moedas = Instance.new(&quot;IntValue&quot;)
+  moedas.Name = &quot;Moedas&quot;
+  moedas.Parent = leaderstats</p>
+<p>  local ok, salvo = pcall(function()
+    return banco:GetAsync(&quot;jogador_&quot; .. player.UserId)
+  end)
+  if ok and salvo then
+    moedas.Value = salvo
+  end</p>
+<p>  task.spawn(function()
+    while player.Parent do
+      task.wait(INTERVALO)
+      moedas.Value += RENDA
+    end
+  end)
+end</p>
+<p>local function salvar(player)
+  local leaderstats = player:FindFirstChild(&quot;leaderstats&quot;)
+  if not leaderstats then return end
+  local ok, erro = pcall(function()
+    banco:SetAsync(&quot;jogador_&quot; .. player.UserId, leaderstats.Moedas.Value)
+  end)
+  if not ok then
+    warn(&quot;Não salvou: &quot; .. tostring(erro))
+  end
+end</p>
+<p>Players.PlayerAdded:Connect(carregar)
+Players.PlayerRemoving:Connect(salvar)
+game:BindToClose(function()
+  for _, player in Players:GetPlayers() do
+    salvar(player)
+  end
+end)</p>
+<p>Pra testar o salvamento dentro do Studio, o jogo precisa estar publicado e com o acesso liberado: File &gt; Experience Settings &gt; Security &gt; Enable Studio Access to API Services. A documentação do Roblox recomenda fazer isso numa cópia de teste, nunca no jogo que já tem jogadores, porque o Studio usa os mesmos dados do jogo de verdade.</p>
+<h2>07 · Prompt 4: motivos pra voltar amanhã</h2>
+<p>Passo 4 do carrossel</p>
+<p>Jogo que a pessoa termina em 5 minutos não volta. Peça os sistemas que fazem o jogador querer voltar: progressão, mundos novos, pets, recompensa diária, missões e eventos.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Agora quero que o jogador tenha motivo pra voltar. Planeje e depois implemente, um de cada vez e testando cada um: 1) progressão com melhorias cada vez mais caras; 2) um segundo mundo liberado quando o jogador junta X moedas, com um portal na praça; 3) pets pra colecionar que dão um bônus pequeno de renda (sem sorteio pago); 4) recompensa diária com sequência de dias, salva no DataStore; 5) 3 missões simples por dia. Antes de começar, me diga os números que você sugere (preços, bônus, X) pra eu aprovar.
+08
+Prompt 5: a loja do jogo</div>
+<p>Passo 5 do carrossel</p>
+<p>O Roblox deixa você vender dentro do jogo, em Robux. Os dois jeitos mais comuns: Passes, compra única com uma vantagem fixa (área VIP, dinheiro em dobro), e Developer Products, que a pessoa compra quantas vezes quiser (moedas, poções). Também existem assinaturas e servidores privados.</p>
+<p>Os passes e produtos são criados no site, não no Studio: o jogo precisa estar publicado. Vá em Creations, escolha o jogo e abra Monetization &gt; Passes (ou Developer Products). Crie o item, defina o preço e copie o ID. Depois peça o código ao Claude:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Criei estes itens na loja do meu jogo: [cole o nome, o tipo (Pass ou Developer Product) e o ID de cada um]. Escreva o código em Luau com o MarketplaceService pra: mostrar a compra quando o jogador tocar no botão da loja, dar a vantagem certa depois da compra, conferir quem já tem cada Pass quando entra no jogo e guardar no DataStore o que foi comprado com Developer Products. Siga a documentação oficial do Roblox e explique em português onde colocar cada script.</div>
+<p>Não use itens de sorteio pago (caixas com prêmio aleatório) sem ler antes a política do Roblox para itens aleatórios: a regra é ser transparente com as chances.</p>
+<h2>09 · Teste e publique</h2>
+<p>Antes de chamar os primeiros jogadores</p>
+<p>No Studio, clique em Play e jogue como se fosse a primeira vez. Abra o Output pra ver os erros e cole qualquer mensagem vermelha pro Claude: esse erro apareceu, corrija. Com a conexão ligada, ele mesmo pode rodar o teste e ler o Output.</p>
+<p>Quando estiver jogável, publique em File &gt; Publish to Roblox. Comece chamando amigos pra jogar e ouça o que eles dizem.</p>
+<h2>10 · Prompt 6: o plano das primeiras semanas</h2>
+<p>Passo 6 do carrossel</p>
+<p>Depois de publicar, os números do painel de análise do Roblox (no Creator Hub) mostram se o jogo está bom. A própria documentação do Roblox sugere olhar primeiro a retenção D1 (quem volta no dia seguinte) e o tempo médio de sessão, depois a retenção D7 e D30, e a conversão de pagantes. Só depois vale chamar mais gente.</p>
+<p>O plano do carrossel: semana 1, o jogo base; semana 2, progressão e loja; semana 3, publicar e chamar os amigos; semanas 4 a 6, ajustar pelo painel; do mês 2 em diante, atualizações e eventos. Toda semana, cole os números no Claude:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Esses são os números do painel do meu jogo no Roblox nesta semana: [cole retenção D1, D7, tempo médio de sessão, conversão de pagantes e o que mais tiver]. E isto é o que mudei desde a semana passada: [liste]. Me diga onde o jogador está desistindo, o que eu mudo primeiro e por quê, e escreva a lista de mudanças da próxima atualização em ordem de prioridade. Não invente números: use só os que eu colei.
+Bônus: pra não travar no caminho
+Peça em partes pequenas</div>
+<p>Um sistema por vez, testando cada um. Pedido gigante gera código gigante, e o erro fica difícil de achar.</p>
+<p>Salve antes de mudanças grandes</p>
+<p>Com o Claude ligado ao Studio, ele altera o jogo aberto. Salve uma cópia (File &gt; Save to File As) antes de pedir algo grande.</p>
+<p>Erro vermelho? Cole no Claude</p>
+<p>Copie a mensagem do Output e mande. Ele explica o que aconteceu e corrige.</p>
+<p>Comece pequeno e publique logo</p>
+<p>Uma praça, uma melhoria e uma loja já são um jogo. O resto vem pelas atualizações, guiadas pelos números do painel.</p>
+<p>Links
+Ligar o Claude ao Roblox Studio (MCP)
+Documentação do Roblox
+Passes
+Documentação do Roblox
+Developer Products
+Documentação do Roblox
+Salvar progresso (data stores)
+Documentação do Roblox
+Números do jogo (Analytics)
+Documentação do Roblox
+Baixar o Claude Desktop
+Site oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pelo jogo dos sonhos. Faça a versão mais simples que já dá pra jogar, publique e chame cinco amigos. O que eles fazem nos primeiros minutos te ensina mais do que qualquer plano, e o Claude transforma isso na próxima atualização.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/o21/guia.pdf">https://guias.avoraai.io/o21/guia.pdf</a></td><td>Caminho padrão /o21/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia o21</td><td><a href="https://guias.avoraai.io/o21/obrigado">https://guias.avoraai.io/o21/obrigado</a></td></tr><tr><td>Ligar o Claude ao Roblox Studio (MCP) Documentação do Roblox</td><td><a href="https://create.roblox.com/docs/studio/mcp">https://create.roblox.com/docs/studio/mcp</a></td></tr><tr><td>Passes Documentação do Roblox</td><td><a href="https://create.roblox.com/docs/production/monetization/passes">https://create.roblox.com/docs/production/monetization/passes</a></td></tr><tr><td>Developer Products Documentação do Roblox</td><td><a href="https://create.roblox.com/docs/production/monetization/developer-products">https://create.roblox.com/docs/production/monetization/developer-products</a></td></tr><tr><td>Salvar progresso (data stores) Documentação do Roblox</td><td><a href="https://create.roblox.com/docs/cloud-services/data-stores">https://create.roblox.com/docs/cloud-services/data-stores</a></td></tr><tr><td>Números do jogo (Analytics) Documentação do Roblox</td><td><a href="https://create.roblox.com/docs/production/analytics">https://create.roblox.com/docs/production/analytics</a></td></tr><tr><td>Baixar o Claude Desktop Site oficial</td><td><a href="https://claude.ai/download">https://claude.ai/download</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgXZEijodo1/">https://www.instagram.com/p/DgXZEijodo1/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgXZEijodo1//">instagram.com/p/DgXZEijodo1/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: jogo-roblox-com-claude.</footer></div></body></html>

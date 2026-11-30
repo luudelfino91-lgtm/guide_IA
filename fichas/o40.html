@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o40 · O Claude respondendo seus clientes no WhatsApp — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O Claude respondendo seus clientes no WhatsApp</h1><p class="lead">Guia o40 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O Claude respondendo seus clientes no WhatsApp</p>
+<p>Seus clientes já te chamam no WhatsApp. A ideia aqui é simples: o cliente manda mensagem pro número do seu negócio e quem responde é um atendente feito com o Claude. A ponte é a Cloud API, a API oficial da própria Meta, sem plataforma no meio. E quem escreve a integração é o Claude Code, o Claude trabalhando no seu computador.</p>
+<p>Antes, a verdade: o Claude não tem um WhatsApp oficial. Você cria o número na Meta e o Claude responde por ele. Tudo aqui foi conferido na documentação da Meta e da Anthropic em 29 de novembro de 2026. Regras e preços mudam, então confira antes de colocar no ar.</p>
+<p>O passo a passo</p>
+<h2>01 · Crie o app na Meta</h2>
+<p>Painel de desenvolvedor, sem custo pra criar</p>
+<p>Entre em developers.facebook.com/apps com a sua conta do Facebook e clique em Criar app.</p>
+<p>Dê um nome, escolha o caso de uso Conectar-se com clientes pelo WhatsApp e selecione um portfólio empresarial (ou crie um na hora).</p>
+<p>Confira os dados e clique em Criar app. O painel te leva pro Início rápido do WhatsApp.</p>
+<h2>02 · Pegue o número de teste e mande a primeira mensagem</h2>
+<p>Clique em Começar a usar a API. Na tela Configuração da API, conecte o app a uma conta do WhatsApp Business (se você criou o portfólio agora, ela pode já ter sido criada).</p>
+<p>A Meta gera e registra um número de teste pra você automaticamente. Clique em Gerar token de acesso, escolha o número de teste no campo De, coloque o seu WhatsApp no campo Para e clique em Enviar mensagem.</p>
+<p>Chegou no seu celular? Responda a mensagem. Isso abre a janela de 24 horas, em que o número pode te mandar mensagem livre (não só modelo pronto).</p>
+<p>Anote o ID do número de telefone e o ID da conta que aparecem nessa tela. O Claude vai precisar deles.</p>
+<p>O token gerado nessa tela vence rápido. Pra deixar o atendente no ar, você vai criar um token permanente no passo 6.</p>
+<h2>03 · Instale o Claude Code</h2>
+<p>O Claude Code lê arquivos, roda comandos e escreve o código pra você. Ele pede um plano pago do Claude (Pro, Max, Ultra, Team ou Enterprise) ou uma conta do Console.</p>
+<p>Crie uma pasta pro projeto e abra o Claude Code dentro dela:</p>
+<div class="lbl2">Terminal (Mac e Linux)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash
+mkdir atendente-whatsapp &amp;&amp; cd atendente-whatsapp
+claude</div>
+<p>No Windows, instale pelo PowerShell com irm https://claude.ai/install.ps1 | iex.</p>
+<h2>04 · Peça pro Claude ler a documentação e montar o atendente</h2>
+<p>O cérebro do atendente é a API do Claude. Crie uma chave em platform.claude.com (o uso é cobrado por consumo). Pra atendimento, o Claude Sonnet 5.5 equilibra rapidez e qualidade; com muito volume, o Claude Haiku 5.5 é o mais rápido e barato.</p>
+<p>Dentro do Claude Code, cole o pedido abaixo, trocando o que está entre colchetes pelos dados do seu negócio. Ele lê a documentação da Meta, escreve o código e pergunta o que faltar.</p>
+<div class="lbl2">Prompt para colar no Claude Code</div>
+<div class="code">Leia a documentação da Cloud API do WhatsApp (developers.facebook.com/documentation/business-messaging/whatsapp) e monte um atendente de IA pro meu negócio, usando a API do Claude.</div>
+<p>Sobre o negócio: [nome, o que vende, horário de atendimento, endereço, preços e as 5 perguntas que mais chegam, com as respostas].</p>
+<p>O atendente deve:
+1. Receber as mensagens por um webhook da Cloud API, fazer a verificação do webhook (hub.challenge) e conferir a assinatura de cada aviso.
+2. Responder com o modelo Claude Sonnet 5.5, em português, curto e simpático, usando só as informações do negócio acima. O que fugir disso, ele avisa que vai chamar uma pessoa e me manda a conversa.
+3. Ver os horários livres na minha agenda [Google Agenda ou Cal.com] e marcar quando o cliente escolher, confirmando pelo WhatsApp.
+4. Mandar as respostas pelo endpoint /messages da Cloud API, só dentro da janela de 24 horas.
+5. Registrar o status de cada resposta (sent, delivered, read, failed).</p>
+<p>Antes de escrever o código, me mostre o plano e a lista do que você precisa de mim (IDs, tokens e onde publicar). Guarde as chaves em variáveis de ambiente, nunca no código. Comece pelo número de teste da Meta e me pergunte antes de colocar qualquer coisa no ar.</p>
+<p>Pra funcionar 24 horas por dia, o código precisa ficar num servidor com HTTPS, e não no seu computador. Peça pro Claude sugerir onde publicar e te guiar no passo a passo.</p>
+<h2>05 · Por dentro: mandar uma resposta são 8 linhas</h2>
+<p>Se quiser entender o que o Claude escreveu, mandar uma mensagem de texto é uma chamada só pra Meta. Troque $PHONE_ID pelo ID do número, $TOKEN pelo token e o to pelo número do cliente com código do país, só dígitos (no Brasil, começa com 55).</p>
+<div class="lbl2">send.sh</div>
+<div class="code">curl -X POST \
+ https://graph.facebook.com/v23.0/\
+$PHONE_ID/messages \
+ -H &quot;Authorization: Bearer $TOKEN&quot; \
+ -H &quot;Content-Type: application/json&quot; \
+ -d &#x27;{&quot;messaging_product&quot;: &quot;whatsapp&quot;,
+  &quot;to&quot;: &quot;5511912345678&quot;, &quot;type&quot;: &quot;text&quot;,
+  &quot;text&quot;: {&quot;body&quot;: &quot;Sim! Sábado 14h tá livre.&quot;}}&#x27;</div>
+<p>Mensagem livre assim só vale dentro da janela de 24 horas depois da última mensagem do cliente. Pra puxar conversa fora dela, é preciso um modelo de mensagem aprovado pela Meta.</p>
+<h2>06 · Ligue o webhook e crie o token permanente</h2>
+<p>Webhook: é o endereço do seu servidor que recebe cada mensagem nova e cada status (enviada, entregue, lida, falhou). No painel do app, em WhatsApp → Configuração, coloque a URL do servidor e um token de verificação que você inventa, e assine o campo messages. O código que o Claude escreveu responde a essa verificação.</p>
+<p>Token permanente: em Configurações do negócio → Usuários do sistema, crie um usuário do sistema, dê a ele controle total do app e da conta do WhatsApp e clique em Gerar token, com as permissões business_management, whatsapp_business_messaging e whatsapp_business_management. Guarde como se fosse uma senha.</p>
+<h2>07 · Troque pro número de verdade</h2>
+<p>Testou tudo? Hora do número do negócio. Pelo painel (WhatsApp → Configuração da API), adicione um número que seja seu, com código do país e de área, e que receba código por SMS ou ligação.</p>
+<p>Atenção: um número que já está no WhatsApp precisa ser apagado do app antes de ir pra API.</p>
+<p>Quer continuar usando o app WhatsApp Business no celular com o mesmo número? Isso existe (a Meta chama de coexistência), mas é feito pelo cadastro de um parceiro oficial da Meta, e não pelo painel direto.</p>
+<p>Bônus: as regras e os custos antes de colocar no ar
+Janela de 24 horas</p>
+<p>Quando o cliente te escreve, abre uma janela de 24 horas, e cada mensagem nova dele renova o prazo. Dentro dela você responde livre. Fora, só com modelo de mensagem aprovado.</p>
+<p>Permissão antes de chamar</p>
+<p>A política do WhatsApp Business só deixa a empresa mandar mensagem pra quem passou o número e aceitou receber. Nada de lista comprada.</p>
+<p>1.000 mensagens de atendimento grátis por mês</p>
+<p>Desde 1º de outubro de 2026, as respostas dentro da janela de 24 horas são cobradas, mas cada número tem 1.000 grátis por mês (o que sobra não acumula). Sem forma de pagamento cadastrada, as respostas param quando a franquia acaba.</p>
+<p>Modelos de mensagem são pagos</p>
+<p>Marketing, utilidade e autenticação têm preço por mensagem entregue, conforme o país de quem recebe. A tabela fica na página de preços da Meta.</p>
+<p>Atendente do seu negócio, não um chat aberto</p>
+<p>Desde 15 de janeiro de 2026, os termos do WhatsApp Business restringem assistentes de IA de uso geral (o tipo &quot;pergunte qualquer coisa&quot;). Use o Claude pra atender os clientes do seu negócio: dúvidas, horários, pedidos.</p>
+<p>Formulários dentro do chat</p>
+<p>Os WhatsApp Flows abrem um formulário na própria conversa (agendamento, orçamento, cadastro), sem link e sem o cliente baixar nada. Peça pro Claude montar quando o básico estiver rodando.</p>
+<p>A API do Claude é por consumo</p>
+<p>Cada resposta do atendente gasta um pouco de crédito da sua conta na platform.claude.com. Acompanhe o gasto no painel enquanto testa.</p>
+<p>Links oficiais
+Começar com a Cloud API
+Documentação da Meta
+Números de telefone
+Documentação da Meta
+Preços do WhatsApp
+Documentação da Meta
+Regras para provedores de IA
+Documentação da Meta
+WhatsApp Flows
+Documentação da Meta
+Política do WhatsApp Business
+WhatsApp
+Instalar o Claude Code
+Documentação oficial
+Chave da API do Claude
+Claude Console
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Começa pequeno: o Claude responde só as 5 perguntas que mais chegam e passa todo o resto pra você. Quando ele acertar as conversas no número de teste, aí sim troca pro número de verdade.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/o40/guia.pdf">https://guias.avoraai.io/o40/guia.pdf</a></td><td>Caminho padrão /o40/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia o40</td><td><a href="https://guias.avoraai.io/o40/obrigado">https://guias.avoraai.io/o40/obrigado</a></td></tr><tr><td>Começar com a Cloud API Documentação da Meta</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started">https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started</a></td></tr><tr><td>Números de telefone Documentação da Meta</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers">https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers</a></td></tr><tr><td>Preços do WhatsApp Documentação da Meta</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing</a></td></tr><tr><td>Regras para provedores de IA Documentação da Meta</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers">https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers</a></td></tr><tr><td>WhatsApp Flows Documentação da Meta</td><td><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/flows">https://developers.facebook.com/documentation/business-messaging/whatsapp/flows</a></td></tr><tr><td>Política do WhatsApp Business WhatsApp</td><td><a href="https://whatsappbusiness.com/pt-br/policy/">https://whatsappbusiness.com/pt-br/policy/</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/setup">https://code.claude.com/docs/en/setup</a></td></tr><tr><td>Chave da API do Claude Claude Console</td><td><a href="https://platform.claude.com/">https://platform.claude.com/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: claude-responde-whatsapp.</footer></div></body></html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m95 · Sua busca de emprego no automático com o Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Sua busca de emprego no automático com o Claude</h1><p class="lead">Guia m95 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Sua busca de emprego no automático com o Claude</p>
+<p>A ideia do carrossel: em vez de passar a manhã rolando site de vaga, você deixa o Claude fazer a parte chata. Ele busca as vagas, compara cada uma com o seu currículo e te entrega uma planilha com as 20 que mais combinam, com o link pra se candidatar.</p>
+<p>Quem faz o quê: a Apify é uma plataforma de robôs que entram nos sites de vaga (como o LinkedIn) e copiam as vagas abertas. O Claude conversa com a Apify por um conector, lê o seu currículo, dá a nota de combinação e monta a planilha. A candidatura continua sendo sua: o Claude não se candidata por você.</p>
+<p>Você não precisa programar. O que precisa: uma conta no Claude (o grátis serve pra busca no chat; a busca automática toda manhã é dos planos pagos) e uma conta grátis na Apify, que dá US$ 5 por mês pra gastar com os robôs, sem cartão.</p>
+<p>O passo a passo</p>
+<h2>01 · Crie a sua conta na Apify</h2>
+<p>2 minutos, sem cartão</p>
+<p>Entre em apify.com e clique em Start for free. O plano grátis vem com US$ 5 por mês pra gastar com os robôs, e o saldo renova todo mês.</p>
+<p>Quanto custa uma busca: os robôs de vaga cobram por resultado. O Linkedin Jobs Scraper, por exemplo, cobrava US$ 0,002 por vaga no plano grátis em 26/11/2026, ou seja, uns US$ 0,12 por busca de 60 vagas. O preço de cada robô aparece na página dele, na Apify Store.</p>
+<h2>02 · Conecte o Claude à Apify</h2>
+<p>O passo 1 do carrossel</p>
+<p>No Claude (claude.ai ou o app de computador), abra Customize › Connectors, clique em + Add e depois em Add custom connector.</p>
+<p>Em nome, escreva Apify. No endereço, cole o link abaixo e clique em Add. Depois clique em Connect: abre a página da Apify, você entra na sua conta e autoriza. Pronto, o Claude já consegue usar os robôs da Apify.</p>
+<p>No plano grátis do Claude dá pra ter 1 conector personalizado. Nos pagos, mais de um.</p>
+<div class="lbl2">Endereço do conector da Apify</div>
+<div class="code">https://mcp.apify.com</div>
+<p>Pra usar numa conversa, clique no + embaixo da caixa de mensagem, vá em Connectors e confira se a Apify está ligada.</p>
+<p>Confira também se a opção de criar arquivos está ligada: em Settings › Capabilities, Code execution and file creation (ou Create and edit files). Ela já vem ligada no grátis e no Pro, e é ela que gera a planilha de Excel.</p>
+<h2>03 · Envie o seu currículo e o prompt</h2>
+<p>Os passos 2 e 3 do carrossel</p>
+<p>Abra um chat novo, clique no + e anexe o seu currículo (PDF ou DOCX). Copie o prompt abaixo, troque o que está entre colchetes e envie junto.</p>
+<p>Na primeira vez o Claude pode pedir permissão pra usar as ferramentas da Apify. Leia o que ele vai rodar e libere.</p>
+<div class="lbl2">Prompt: a busca de vagas</div>
+<div class="code">Anexei o meu currículo. Quero que você seja o meu assistente de busca de emprego, usando o conector da Apify.</div>
+<p>O que eu procuro:
+- Cargo: [ex.: Analista de Marketing]
+- Onde: [ex.: São Paulo ou remoto]
+- Nível: [júnior, pleno ou sênior]
+- O que eu não quero: [ex.: vaga presencial em outra cidade]</p>
+<p>Faça assim:
+1. Na Apify, procure um robô de vagas do LinkedIn (por exemplo, o &quot;Linkedin Jobs Scraper&quot;). Antes de rodar, me diga qual robô vai usar e quanto ele cobra por vaga.
+2. Busque as vagas publicadas nos últimos 7 dias pra esse cargo e esse lugar. Limite a busca a no máximo 60 vagas.
+3. Leia o meu currículo e compare com cada vaga: requisitos, experiência, ferramentas e nível.
+4. Dê uma nota de 0 a 100 de combinação pra cada vaga e explique em uma frase o porquê.
+5. Fique com as 20 vagas de nota mais alta. Não invente vaga, empresa nem link: use só o que veio da Apify. Se vierem menos de 20 boas, me entregue só as boas.
+6. Crie uma planilha de Excel (.xlsx) chamada &quot;Vagas_[cargo]_[data de hoje]&quot; com as colunas: Empresa, Vaga, Cidade ou remoto, Data da vaga, Nota, Por que combina, O que me falta, Link da vaga e Status (preencha &quot;a candidatar&quot;).
+7. Ordene da maior nota pra menor e deixe o filtro ligado no cabeçalho.</p>
+<p>No fim, me diga em 3 linhas quais 3 vagas eu devo olhar primeiro e por quê.</p>
+<p>O Claude devolve o arquivo .xlsx na conversa. Clique pra baixar e abra no Excel ou no Google Planilhas.</p>
+<h2>04 · Confira a planilha</h2>
+<p>Antes de se candidatar</p>
+<p>Abra o link de cada vaga antes de se candidatar: vaga encerra, muda de cidade, e o robô só copia o que estava no site na hora da busca.</p>
+<p>A nota é a leitura do Claude sobre o seu currículo, não uma regra. Use pra decidir por onde começar. A coluna O que me falta mostra o que vale destacar (ou estudar) antes de mandar o currículo.</p>
+<div class="lbl2">Prompt: refinar a busca</div>
+<div class="code">Das vagas da planilha, as que eu mais gostei foram as de número [3, 7 e 12]. As que eu não quero são as de número [5 e 9], porque [motivo].</div>
+<p>Ajuste os critérios com base nisso, rode a busca de novo e me entregue uma planilha nova no mesmo formato, sem repetir as vagas que já estão na primeira.</p>
+<h2>05 · Toda manhã, sem abrir nada</h2>
+<p>Tarefa agendada (planos pagos)</p>
+<p>O Claude tem tarefas agendadas: você descreve uma vez e ele roda sozinho no horário, na nuvem, mesmo com o computador desligado. Elas existem nos planos pagos (Pro, Max, Ultra, Team e Enterprise), no Cowork e na nova experiência do Claude, e usam os mesmos conectores.</p>
+<p>Como criar: numa conversa, peça a tarefa com o horário (o prompt abaixo já pede) e clique em Schedule quando o Claude mostrar o nome, o horário e as instruções. Ou clique em Scheduled na barra lateral, depois em New task. As execuções ficam em Scheduled.</p>
+<p>Dois cuidados: cole o seu currículo em texto no prompt (assim a tarefa não depende do arquivo) e, se você deixou a Apify em Always ask, a tarefa pode ficar parada esperando a sua resposta.</p>
+<div class="lbl2">Prompt: a tarefa de todo dia</div>
+<div class="code">Crie uma tarefa agendada que rode de segunda a sexta, às 7h da manhã, com estas instruções:</div>
+<p>&quot;Usando o conector da Apify e o mesmo robô de vagas do LinkedIn da minha busca anterior, busque as vagas de [cargo] em [lugar] publicadas nas últimas 24 horas, no máximo 60 vagas. Compare cada uma com o meu currículo abaixo, dê uma nota de 0 a 100 e fique com as 20 de nota mais alta. Não invente vaga, empresa nem link. Crie a planilha de Excel &quot;Vagas_[cargo]_[data de hoje]&quot; com as colunas Empresa, Vaga, Cidade ou remoto, Data da vaga, Nota, Por que combina, O que me falta, Link da vaga e Status, da maior nota pra menor. No fim, escreva em 3 linhas quais vagas olhar primeiro.</p>
+<p>Meu currículo:
+[COLE AQUI O TEXTO DO SEU CURRÍCULO]&quot;</p>
+<p>Dica de custo: com 60 vagas por dia, de segunda a sexta, o robô do exemplo gasta perto de US$ 2,60 por mês, dentro dos US$ 5 do plano grátis da Apify. Se trocar de robô, confira o preço dele.</p>
+<p>Bônus: 4 jeitos de tirar mais da sua lista
+Vagas do Brasil</p>
+<p>Além do LinkedIn, a Apify tem robôs de outros sites de vaga, inclusive da Gupy. Peça: &quot;procure na Apify um robô de vagas da Gupy e me diga o preço&quot;.</p>
+<p>Currículo sob medida</p>
+<p>Escolha uma vaga da planilha e peça: &quot;ajuste o meu currículo pra esta vaga, sem inventar nada que eu não fiz&quot;.</p>
+<p>Acompanhe as candidaturas</p>
+<p>Use a coluna Status: &quot;a candidatar&quot;, &quot;enviado&quot;, &quot;entrevista&quot;, &quot;recusado&quot;. Uma olhada por semana mostra onde você trava.</p>
+<p>Use o tempo que sobrou</p>
+<p>O tempo que ia pra rolar site de vaga vai pra caprichar na candidatura e se preparar pras entrevistas.</p>
+<p>Links
+Servidor MCP da Apify
+Documentação da Apify
+Planos da Apify
+Página oficial
+Conectores personalizados no Claude
+Central de ajuda do Claude
+Criar planilhas e arquivos com o Claude
+Central de ajuda do Claude
+Tarefas agendadas
+Central de ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelo chat, não pela tarefa agendada. Rode a busca 2 ou 3 vezes, ajuste o cargo e o que você não quer até a planilha vir certeira, e só aí agende. Uma tarefa agendada com critério ruim te entrega 20 vagas erradas todo dia.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m95/guia.pdf">https://guias.avoraai.io/m95/guia.pdf</a></td><td>Caminho padrão /m95/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m95</td><td><a href="https://guias.avoraai.io/m95/obrigado">https://guias.avoraai.io/m95/obrigado</a></td></tr><tr><td>Servidor MCP da Apify Documentação da Apify</td><td><a href="https://docs.apify.com/platform/integrations/mcp">https://docs.apify.com/platform/integrations/mcp</a></td></tr><tr><td>Planos da Apify Página oficial</td><td><a href="https://apify.com/pricing">https://apify.com/pricing</a></td></tr><tr><td>Conectores personalizados no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp</a></td></tr><tr><td>Criar planilhas e arquivos com o Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude</a></td></tr><tr><td>Tarefas agendadas Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork">https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgOBaZLoUa4/">https://www.instagram.com/p/DgOBaZLoUa4/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgOBaZLoUa4//">instagram.com/p/DgOBaZLoUa4/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: busca-emprego-claude-apify.</footer></div></body></html>

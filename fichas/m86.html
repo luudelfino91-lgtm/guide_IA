@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>m86 · Os 7 truques pro Claude não bater no limite tão rápido — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 7 truques pro Claude não bater no limite tão rápido</h1><p class="lead">Guia m86 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 7 truques pro Claude não bater no limite tão rápido</p>
+<p>Nos planos do Claude, o uso tem dois limites: uma janela de 5 horas, que começa na sua primeira mensagem e zera por completo 5 horas depois, e um limite semanal. Você acompanha os dois em Configurações &gt; Uso.</p>
+<p>O que gasta esse limite são os tokens: os pedacinhos de texto que o Claude lê e escreve. Pesam o modelo escolhido, o esforço, o pensamento estendido, os apps conectados, a busca na web, os arquivos anexados e o tamanho da conversa. Os 7 truques abaixo atacam cada um desses pontos.</p>
+<p>Os 7 truques, um por um</p>
+<h2>01 · Modo homem das cavernas</h2>
+<p>Respostas curtas gastam menos</p>
+<p>Boa parte do texto de uma resposta é enrolação: &quot;Claro, vou te ajudar&quot;, resumo do que você perguntou, conclusão repetindo tudo. Pedir só a resposta corta isso.</p>
+<p>Cole o prompt abaixo no começo da conversa. Pra valer em todas as conversas, cole nas preferências do seu perfil, nas Configurações do Claude.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Responda no modo homem das cavernas: sem enrolação, sem introdução, sem repetir a minha pergunta e sem resumo no final. Frases de 3 a 6 palavras. Só a resposta. Código, números, nomes e comandos ficam exatos e completos. Se eu escrever &quot;explica&quot;, aí pode responder normal.</div>
+<p>De onde vem a ideia: o projeto caveman, grátis e aberto no GitHub. No exemplo do próprio projeto, a mesma resposta caiu de 63 pra 20 tokens. Em conversa de código, o ganho é menor, porque o código não encolhe.</p>
+<p>Se você usa o Claude Code, o caveman instala com um comando só no terminal: npx @caveman-ai/cli@latest (precisa do Node.js 22.13 ou mais novo).</p>
+<h2>02 · Code Review Graph</h2>
+<p>Pra quem usa o Claude Code em projetos de código</p>
+<p>Quando você pede pro Claude Code revisar uma mudança, ele costuma abrir um monte de arquivo pra entender o projeto. O code-review-graph monta um mapa do seu código (quem chama quem, o que depende do quê) e entrega pro Claude só os arquivos que a mudança toca.</p>
+<p>É grátis, de código aberto (licença MIT) e roda no seu computador, sem nuvem. No exemplo do README, ler o projeto inteiro custava 143.594 tokens, e a resposta pelo mapa, 2.196. Precisa do Python 3.10 ou mais novo.</p>
+<div class="lbl2">Comandos no terminal, dentro da pasta do projeto</div>
+<div class="code">pipx install code-review-graph
+code-review-graph install --platform claude-code
+code-review-graph build</div>
+<p>Depois, abra o Claude Code de novo no projeto e peça: Review my changes (ou &quot;revisa as minhas mudanças&quot;). Pra desfazer tudo: code-review-graph uninstall.</p>
+<h2>03 · Não usa o Opus pra tudo</h2>
+<p>Modelo maior gasta mais</p>
+<p>O modelo escolhido pesa no seu limite. Use o mais leve que resolve a tarefa:</p>
+<p>Haiku 5.5: tarefas rápidas, como corrigir um texto, classificar, traduzir uma frase.</p>
+<p>Sonnet 5.5: o dia a dia, como textos, planilhas, resumos e código.</p>
+<p>Opus 5.5: problemas difíceis, decisões críticas e análises longas.</p>
+<p>Pra ter uma ideia do peso: na API, o Opus 5.5 custa US$ 4 por milhão de tokens de entrada e US$ 20 de saída, o dobro do Sonnet 5.5 (US$ 2 e US$ 10). O modelo muda no seletor embaixo da caixa de mensagem. No Claude Code, é o comando /model.</p>
+<h2>04 · Nunca manda PDF direto</h2>
+<p>Passe pra texto limpo antes</p>
+<p>Segundo a documentação da Anthropic, cada página de PDF usa de 1.500 a 3.000 tokens só de texto, fora as imagens das páginas. Um PDF de 40 páginas pode comer uma boa parte da sua janela.</p>
+<p>Quando o que importa é o texto, mande só o texto:</p>
+<p>1. Abra o PDF no leitor, selecione tudo (Ctrl+A ou Cmd+A) e copie.</p>
+<p>2. Se a seleção não funcionar (PDF escaneado, que é uma foto), use um conversor de PDF pra texto.</p>
+<p>3. Cole só as páginas que importam, não o documento inteiro.</p>
+<p>4. Mande junto o prompt abaixo.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="code">Abaixo está o texto de um PDF, copiado sem formatação. Use só esse texto pra responder. Se faltar alguma informação, me diga qual página devo mandar, em vez de supor.</div>
+<p>[COLE O TEXTO AQUI]</p>
+<p>Gráfico, tabela complexa ou imagem importa? Aí vale mandar o PDF, mas só as páginas que interessam.</p>
+<h2>05 · O truque do horário</h2>
+<p>Comece a janela antes de precisar dela</p>
+<p>A janela de 5 horas começa na sua primeira mensagem e zera por completo 5 horas depois. Então você escolhe quando ela começa.</p>
+<p>Exemplo: você vai trabalhar pesado a partir das 9h. Às 6h, mande uma mensagem curta (&quot;oi&quot; já serve). A janela vai das 6h às 11h. Você trabalha das 9h às 11h e, se o limite acabar, às 11h ele zera e você segue com uma janela nova.</p>
+<p>Confira o horário em que a sessão atual zera em Configurações &gt; Uso. O truque não aumenta o limite semanal: só organiza melhor as janelas de 5 horas.</p>
+<h2>06 · A skill «Compact»</h2>
+<p>Leve o que importa pra um chat novo</p>
+<p>Cada mensagem nova faz o Claude reler a conversa inteira. Conversa longa gasta mais, e a própria central de ajuda recomenda começar um chat novo quando você chega perto do limite.</p>
+<p>A skill abaixo faz o resumo pra você: escreva COMPACT e o Claude devolve um resumo pronto pra colar num chat novo. Salve o texto num arquivo chamado SKILL.md, dentro de uma pasta chamada compact, e compacte a pasta em .zip.</p>
+<div class="lbl2">Arquivo SKILL.md pra copiar</div>
+<div class="code">---
+name: compact
+description: Use quando eu escrever COMPACT. Resume a conversa atual num bloco curto pra eu colar num chat novo e continuar de onde parei.
+---</div>
+<p># Compact</p>
+<p>Quando eu escrever COMPACT, responda só com um bloco de texto, nesta ordem:</p>
+<p>1. Objetivo: o que estou tentando fazer, em uma frase.
+2. Decisões: o que já ficou decidido, em tópicos curtos.
+3. Dados importantes: nomes, números, links, trechos de texto ou código que não podem se perder, copiados exatos.
+4. Onde paramos: o último passo feito.
+5. Próximo passo: o que falta fazer.</p>
+<p>Regras: no máximo 250 palavras, fora os trechos exatos. Sem comentários antes ou depois do bloco. Escreva como instrução pra um chat novo, começando com &quot;Contexto da conversa anterior:&quot;.</p>
+<p>Pra instalar: ligue a execução de código nas Configurações, na parte de recursos (Capabilities), vá em Customize &gt; Skills, clique em +, depois em Create skill e em Upload a skill, e envie o .zip. Skills funcionam em todos os planos.</p>
+<p>Sem skill, dá pra fazer na mão. Mande no fim da conversa longa, copie a resposta e cole como primeira mensagem de um chat novo: Resuma esta conversa num bloco que eu vou colar num chat novo pra continuar de onde parei. Inclua: o objetivo, as decisões tomadas, os dados que não podem se perder (copiados exatos), onde paramos e o próximo passo. No máximo 250 palavras, fora os trechos exatos. Comece com &quot;Contexto da conversa anterior:&quot;.</p>
+<p>No Claude Code isso já existe: /compact resume a conversa e libera espaço, /context mostra o que está ocupando a janela e /clear começa do zero.</p>
+<h2>07 · Desliga o que você não usa</h2>
+<p>Cada recurso ligado custa tokens</p>
+<p>Pela central de ajuda do Claude, estes recursos pesam no limite. Numa conversa simples, deixe desligados:</p>
+<p>Busca na web: se a pergunta não precisa de informação de hoje, peça pro Claude não pesquisar.</p>
+<p>Apps conectados: desligue os conectores que a conversa não usa (Gmail, Drive, Agenda…).</p>
+<p>Pensamento estendido: desligue nas tarefas simples. Nos modelos que sempre pensam, escolha um esforço mais baixo.</p>
+<p>Instruções e arquivos de projeto: deixe as instruções curtas e tire os arquivos que você não usa mais.</p>
+<p>Bônus: hábitos que fazem o limite render
+Junte as perguntas</p>
+<p>Três perguntas na mesma mensagem gastam menos que três mensagens separadas, porque cada mensagem nova faz o Claude reler a conversa.</p>
+<p>Revise antes de mandar</p>
+<p>Um pedido claro e completo evita as mensagens de correção depois.</p>
+<p>Use projetos pro que você consulta sempre</p>
+<p>Arquivos que você sobe num projeto ficam guardados pra usar de novo, em vez de anexar a cada conversa.</p>
+<p>Fique de olho na barra</p>
+<p>Em Configurações &gt; Uso você vê quanto já gastou da sessão de 5 horas e da semana, e quando cada uma zera.</p>
+<p>Links
+Como funcionam os limites de uso
+Central de ajuda do Claude
+Boas práticas pro limite de uso
+Central de ajuda do Claude
+Usar skills no Claude
+Central de ajuda do Claude
+Tokens por página de PDF
+Documentação da Anthropic
+Preço de cada modelo
+Documentação da Anthropic
+code-review-graph
+GitHub (grátis, MIT)
+caveman
+GitHub (grátis, Apache-2.0)
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelos dois truques que custam zero esforço: o modo homem das cavernas nas suas preferências e o Sonnet como modelo do dia a dia. Só esses dois já mudam o quanto a sua janela de 5 horas rende. O Opus fica pra quando o problema for difícil de verdade.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/m86/guia.pdf">https://guias.avoraai.io/m86/guia.pdf</a></td><td>Caminho padrão /m86/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia m86</td><td><a href="https://guias.avoraai.io/m86/obrigado">https://guias.avoraai.io/m86/obrigado</a></td></tr><tr><td>Como funcionam os limites de uso Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work</a></td></tr><tr><td>Boas práticas pro limite de uso Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices">https://support.claude.com/en/articles/9797557-usage-limit-best-practices</a></td></tr><tr><td>Usar skills no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">https://support.claude.com/en/articles/12512180-using-skills-in-claude</a></td></tr><tr><td>Tokens por página de PDF Documentação da Anthropic</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">https://platform.claude.com/docs/en/build-with-claude/pdf-support</a></td></tr><tr><td>Preço de cada modelo Documentação da Anthropic</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>code-review-graph GitHub (grátis, MIT)</td><td><a href="https://github.com/tirth8205/code-review-graph">https://github.com/tirth8205/code-review-graph</a></td></tr><tr><td>caveman GitHub (grátis, Apache-2.0)</td><td><a href="https://github.com/JuliusBrussee/caveman">https://github.com/JuliusBrussee/caveman</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgNbObSIStB/">https://www.instagram.com/p/DgNbObSIStB/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgNbObSIStB//">instagram.com/p/DgNbObSIStB/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: 7-truques-limite-claude.</footer></div></body></html>

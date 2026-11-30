@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o19 · O roteiro pra aprender engenharia de IA do zero — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O roteiro pra aprender engenharia de IA do zero</h1><p class="lead">Guia o19 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O roteiro pra aprender engenharia de IA do zero</p>
+<p>Engenharia de IA não é treinar modelo nem fazer faculdade de machine learning. É construir apps de verdade em cima de modelos como o Claude: um atendente que lê os documentos da sua empresa, um agente que faz uma tarefa sozinho, uma automação que você confia.</p>
+<p>O caminho tem 5 passos, nessa ordem. Em cada um você encontra o material grátis, o que prestar atenção e um código ou prompt pra praticar. A maioria dos materiais é em inglês, mas o YouTube gera legenda em português, e você pode colar qualquer trecho no Claude e pedir pra ele explicar.</p>
+<p>Pros códigos você precisa de Python instalado e de uma chave da API do Claude (no console da Anthropic, pago por uso). Links, preços e números conferidos nas páginas oficiais em 29 de novembro de 2026.</p>
+<p>Os 5 passos, um por vez</p>
+<h2>01 · Aprenda Python + as bibliotecas</h2>
+<p>CS50P, de Harvard (grátis no YouTube e no site do curso)</p>
+<p>Por quê Python: quase toda ferramenta e biblioteca de IA sai primeiro pra ele, inclusive o SDK oficial do Claude.</p>
+<p>O curso: o CS50P (CS50&#x27;s Introduction to Programming with Python) tem 10 aulas: funções e variáveis, condicionais, repetições, exceções, bibliotecas, testes, arquivos, expressões regulares, orientação a objetos e um extra. Quando você souber escrever funções, repetições e ler arquivos, já pode seguir. O resto se aprende usando.</p>
+<p>As bibliotecas: NumPy faz conta com muitos números de uma vez. pandas trabalha com tabelas. Pydantic confere se o JSON que o modelo devolveu está no formato certo. FastAPI coloca seu app no ar como uma API. Jupyter é o caderno onde você testa código bloco por bloco.</p>
+<p>A primeira chamada ao Claude: o código abaixo é o do guia oficial de início rápido, com a pergunta em português. Antes, rode pip install anthropic e salve sua chave na variável ANTHROPIC_API_KEY.</p>
+<p>O que ninguém conta: o modelo não lembra de nada entre uma chamada e outra. Todo chatbot reenvia a conversa inteira a cada mensagem, e por isso conversa longa fica mais lenta e mais cara.</p>
+<div class="lbl2">primeira_chamada.py</div>
+<div class="code">import anthropic</div>
+<p>client = anthropic.Anthropic()  # lê a chave em ANTHROPIC_API_KEY</p>
+<p>message = client.messages.create(
+    model=&quot;claude-opus-5-5&quot;,
+    max_tokens=1000,
+    messages=[
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Me explica em 3 frases o que é um token.&quot;}
+    ],
+)</p>
+<p>for block in message.content:
+    if block.type == &quot;text&quot;:
+        print(block.text)</p>
+<h2>02 · Entenda como um LLM funciona</h2>
+<p>3Blue1Brown + o tutorial de prompt da Anthropic</p>
+<p>Os vídeos: comece por Large Language Models explained briefly (8 minutos) e depois veja Transformers, the tech behind LLMs (27 minutos), os dois do 3Blue1Brown. Juntos passam de 20 milhões de visualizações.</p>
+<p>A ideia central: o modelo só prevê o próximo pedaço de texto, um de cada vez. Esse pedaço, o token, é um pedaço de palavra, não uma letra. No tokenizador do GPT-4, carrossel vira car + ross + el. Por isso a IA escreve uma redação inteira mas erra quantos r tem numa palavra: ela nunca vê as letras soltas.</p>
+<p>O tutorial de prompt: o Prompt Engineering Interactive Tutorial da Anthropic (40 mil estrelas no GitHub) tem 9 capítulos com exercícios. Ele foi feito com um modelo antigo, o Claude 3 Haiku, mas as técnicas valem igual: troque pelo modelo atual.</p>
+<p>O que mais rende: exemplos de boas respostas, documentos longos antes da pergunta, um formato fixo de saída (como JSON) e pedir pro modelo pensar antes nas tarefas difíceis. Instrução clara ganha de truque esperto. Resposta errada? Mude uma coisa só e teste de novo.</p>
+<div class="lbl2">Prompt pra estudar com o Claude</div>
+<div class="code">Acabei de assistir o vídeo do 3Blue1Brown sobre como os LLMs funcionam. Quero ter certeza de que entendi.</div>
+<p>1. Me faz 5 perguntas, uma de cada vez, sobre tokens, previsão do próximo token e atenção.
+2. Depois de cada resposta minha, me diz o que eu acertei e o que faltou, em português simples.
+3. No fim, me explica por que um LLM erra ao contar letras de uma palavra.</p>
+<p>Sem jargão: eu não sou programador.</p>
+<h2>03 · Construa com RAG + ferramentas</h2>
+<p>RAG From Scratch (LangChain) + o curso grátis da API do Claude</p>
+<p>RAG é o que faz a IA responder com base nos seus documentos. A receita: corte os arquivos em trechos, transforme cada trecho em números (o embedding, em que significados parecidos ficam perto), guarde num banco e, a cada pergunta, cole no prompt os trechos mais parecidos com ela.</p>
+<p>O curso: o RAG From Scratch, da LangChain, tem uma playlist no YouTube e os cadernos com o código no GitHub (10 mil estrelas). Começa pelo básico: indexar, buscar e gerar.</p>
+<p>O erro mais comum: a resposta ruim quase sempre vem do trecho errado. No texto Contextual Retrieval, a Anthropic acrescentou a cada trecho uma frase de contexto e as falhas na busca caíram 49%. Somando a reordenação dos resultados, caíram 67%.</p>
+<p>Ferramentas (tool use): você descreve uma ferramenta (pesquisar, ler um banco, mandar e-mail) e o Claude decide quando usar, com base no pedido e na descrição. Com ferramentas suas, ele não roda nada sozinho: responde com o nome da ferramenta e os dados, e o seu código executa. Por isso escreva a descrição com capricho.</p>
+<p>O curso grátis da Anthropic: Building with the Claude API, na Anthropic Academy, cobre prompts, ferramentas, RAG e agentes.</p>
+<div class="lbl2">Uma ferramenta, do jeito que a API recebe</div>
+<div class="code">FERRAMENTAS = [{
+    &quot;name&quot;: &quot;clima&quot;,
+    &quot;description&quot;: &quot;Devolve o clima atual de uma cidade. Use quando perguntarem do tempo.&quot;,
+    &quot;input_schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+            &quot;cidade&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Nome da cidade, ex.: São Paulo&quot;}
+        },
+        &quot;required&quot;: [&quot;cidade&quot;],
+    },
+}]</div>
+<p># Quando o Claude quiser usar, a resposta vem com stop_reason == &quot;tool_use&quot;
+# e um bloco assim: {&quot;type&quot;: &quot;tool_use&quot;, &quot;name&quot;: &quot;clima&quot;, &quot;input&quot;: {&quot;cidade&quot;: &quot;São Paulo&quot;}}
+# Quem roda a função é o seu código (passo 4).</p>
+<h2>04 · Programe seu próprio agente</h2>
+<p>Tech With Tim + os textos de engenharia da Anthropic</p>
+<p>O que é um agente: uma repetição. Chama o modelo, roda a ferramenta que ele pediu, devolve o resultado e repete até ele parar de pedir. O Claude Code funciona nessa mesma lógica. O código abaixo é um agente inteiro, com a ferramenta do passo 3.</p>
+<p>Os vídeos: Build an AI Agent From Scratch in Python, do Tech With Tim (34 minutos), e Tips for building AI agents, do time da Anthropic (18 minutos).</p>
+<p>Nem tudo precisa de agente: no texto Building effective AI agents, a Anthropic mostra que, quando os passos são sempre os mesmos, uma sequência simples de prompts é mais barata e mais previsível.</p>
+<p>Por que agentes falham: erro pequeno se acumula. Se cada passo dá certo 95% das vezes, uma tarefa de 20 passos dá certo só 36% das vezes (0,95 elevado a 20). E resultado longo de ferramenta enche a janela de contexto, a memória de curto prazo do modelo, até ele perder o objetivo.</p>
+<p>As soluções: o texto Effective context engineering for AI agents explica como resumir a conversa quando ela enche, fazer anotações fora da janela e passar tarefas pra subagentes, cada um com o próprio contexto limpo.</p>
+<div class="lbl2">agente.py</div>
+<div class="code">import anthropic</div>
+<p>client = anthropic.Anthropic()
+MODELO = &quot;claude-sonnet-5-5&quot;
+FERRAMENTAS = [...]  # a lista do passo 3</p>
+<p>def clima(cidade):
+    return f&quot;22 °C e chuva em {cidade}&quot;  # exemplo: troque por uma API de verdade</p>
+<p>def rodar(bloco):
+    if bloco.name == &quot;clima&quot;:
+        resultado = clima(**bloco.input)
+    else:
+        resultado = f&quot;ferramenta desconhecida: {bloco.name}&quot;
+    return {&quot;type&quot;: &quot;tool_result&quot;, &quot;tool_use_id&quot;: bloco.id, &quot;content&quot;: resultado}</p>
+<p>msgs = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Como está o tempo em São Paulo?&quot;}]
+while True:
+    resp = client.messages.create(model=MODELO, max_tokens=1024,
+                                  tools=FERRAMENTAS, messages=msgs)
+    msgs.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: resp.content})
+    if resp.stop_reason != &quot;tool_use&quot;:
+        break
+    resultados = [rodar(b) for b in resp.content if b.type == &quot;tool_use&quot;]
+    msgs.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: resultados})</p>
+<p>print(next(b.text for b in resp.content if b.type == &quot;text&quot;))</p>
+<h2>05 · Prove que funciona</h2>
+<p>Evals, custo por resposta e competições no Kaggle</p>
+<p>Evals são os testes que separam uma demo de um produto. O texto Demystifying evals for AI agents (Anthropic, janeiro de 2026) diz que de 20 a 50 tarefas simples, tiradas de falhas reais, já são um ótimo começo. Rode depois de cada mudança.</p>
+<p>Como avaliar: leia as primeiras falhas na mão. Depois avalie o resto com código (a resposta tem a palavra certa?) ou com um segundo modelo, com critérios claros.</p>
+<p>Agente precisa de constância: rode cada teste algumas vezes. pass@k mede se ele acertou pelo menos uma vez em k tentativas. pass^k mede se acertou todas. Pra quem atende cliente, o que importa é o segundo.</p>
+<p>Custo: olhe o custo por resposta, não por token, porque um agente faz dezenas de chamadas. No Opus 5.5, o milhão de tokens custa US$ 4 na entrada e US$ 20 na saída, e ler do cache custa US$ 0,20, ou seja, 20 vezes menos que a entrada normal. Um modelo menor, como o Haiku 5.5 (US$ 0,10 e 0,50 até 100 mil tokens), muitas vezes dá conta das perguntas fáceis.</p>
+<p>Pra provar: entre nas competições do Kaggle. Muitas têm prêmio em dinheiro, e um projeto com números reais fala mais que qualquer certificado.</p>
+<div class="lbl2">evals.py (um teste simples, com nota por código)</div>
+<div class="code"># perguntar(pergunta) é a função do seu app que chama o Claude e devolve o texto
+TESTES = [
+    (&quot;Vocês entregam em Portugal?&quot;, &quot;sim&quot;),
+    (&quot;Qual o prazo pra pedir reembolso?&quot;, &quot;7 dias&quot;),
+    # ... comece com 20 perguntas reais, tiradas de falhas reais
+]
+RODADAS = 3</div>
+<p>alguma_vez, sempre = 0, 0
+for pergunta, esperado in TESTES:
+    acertos = [esperado.lower() in perguntar(pergunta).lower() for _ in range(RODADAS)]
+    alguma_vez += any(acertos)
+    sempre += all(acertos)
+    if not all(acertos):
+        print(&quot;FALHOU:&quot;, pergunta)</p>
+<p>print(f&quot;Passou pelo menos uma vez: {alguma_vez}/{len(TESTES)}&quot;)
+print(f&quot;Passou nas {RODADAS} rodadas: {sempre}/{len(TESTES)}&quot;)
+Bônus: cache pra pagar menos
+Uma linha</p>
+<p>Pra reaproveitar o começo do prompt entre chamadas (instruções longas, um documento grande), acrescente cache_control={&quot;type&quot;: &quot;ephemeral&quot;} no client.messages.create. O cache dura 5 minutos por padrão.</p>
+<p>Confira se pegou</p>
+<p>Depois da segunda chamada, olhe response.usage.cache_read_input_tokens. Se for maior que zero, a leitura saiu do cache.</p>
+<p>Conte antes de mandar</p>
+<p>client.messages.count_tokens(...) diz quantos tokens a mensagem tem antes de você pagar por ela.</p>
+<p>Plano de estudo</p>
+<p>Um passo por semana é um ritmo bom. Comece pelo passo 1 neste fim de semana e não pule pro agente antes de entender tokens e RAG.</p>
+<p>Links oficiais
+CS50P: Introduction to Programming with Python
+Harvard (grátis)
+NumPy para iniciantes
+Documentação oficial
+Tutoriais do pandas
+Documentação oficial
+Pydantic
+Documentação oficial
+Tutorial do FastAPI
+Documentação oficial
+Primeira chamada à API do Claude
+Documentação do Claude
+Large Language Models explained briefly
+3Blue1Brown no YouTube
+Transformers, the tech behind LLMs
+3Blue1Brown no YouTube
+Prompt Engineering Interactive Tutorial
+Anthropic no GitHub
+RAG From Scratch (cadernos)
+LangChain no GitHub
+RAG From Scratch (vídeos)
+LangChain no YouTube
+Contextual Retrieval
+Anthropic
+Tool use (ferramentas)
+Documentação do Claude
+Building with the Claude API
+Anthropic Academy (grátis)
+Build an AI Agent From Scratch in Python
+Tech With Tim no YouTube
+Tips for building AI agents
+Anthropic no YouTube
+Building effective AI agents
+Anthropic Engineering
+Effective context engineering for AI agents
+Anthropic Engineering
+Demystifying evals for AI agents
+Anthropic Engineering
+Prompt caching
+Documentação do Claude
+Preços da API do Claude
+Documentação do Claude
+Competições do Kaggle
+Kaggle
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não fique só assistindo. Em cada passo, abre o Claude do lado e pede pra ele te testar, explicar o trecho que você não entendeu e revisar o seu código. E não pula pro agente antes de entender token e RAG: quase todo agente que dá errado tropeça ali.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/o19/guia.pdf">https://guias.avoraai.io/o19/guia.pdf</a></td><td>Caminho padrão /o19/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia o19</td><td><a href="https://guias.avoraai.io/o19/obrigado">https://guias.avoraai.io/o19/obrigado</a></td></tr><tr><td>CS50P: Introduction to Programming with Python Harvard (grátis)</td><td><a href="https://cs50.harvard.edu/python/">https://cs50.harvard.edu/python/</a></td></tr><tr><td>NumPy para iniciantes Documentação oficial</td><td><a href="https://numpy.org/doc/stable/user/absolute_beginners.html">https://numpy.org/doc/stable/user/absolute_beginners.html</a></td></tr><tr><td>Tutoriais do pandas Documentação oficial</td><td><a href="https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html">https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html</a></td></tr><tr><td>Pydantic Documentação oficial</td><td><a href="https://docs.pydantic.dev/latest/">https://docs.pydantic.dev/latest/</a></td></tr><tr><td>Tutorial do FastAPI Documentação oficial</td><td><a href="https://fastapi.tiangolo.com/tutorial/">https://fastapi.tiangolo.com/tutorial/</a></td></tr><tr><td>Primeira chamada à API do Claude Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/get-started">https://platform.claude.com/docs/en/get-started</a></td></tr><tr><td>Large Language Models explained briefly 3Blue1Brown no YouTube</td><td><a href="https://www.youtube.com/watch?v=LPZh9BOjkQs">https://www.youtube.com/watch?v=LPZh9BOjkQs</a></td></tr><tr><td>Transformers, the tech behind LLMs 3Blue1Brown no YouTube</td><td><a href="https://www.youtube.com/watch?v=wjZofJX0v4M">https://www.youtube.com/watch?v=wjZofJX0v4M</a></td></tr><tr><td>Prompt Engineering Interactive Tutorial Anthropic no GitHub</td><td><a href="https://github.com/anthropics/prompt-eng-interactive-tutorial">https://github.com/anthropics/prompt-eng-interactive-tutorial</a></td></tr><tr><td>RAG From Scratch (cadernos) LangChain no GitHub</td><td><a href="https://github.com/langchain-ai/rag-from-scratch">https://github.com/langchain-ai/rag-from-scratch</a></td></tr><tr><td>RAG From Scratch (vídeos) LangChain no YouTube</td><td><a href="https://www.youtube.com/playlist?list=PLfaIDFEXuae2LXbO1_PKyVJiQ23ZztA0x">https://www.youtube.com/playlist?list=PLfaIDFEXuae2LXbO1_PKyVJiQ23ZztA0x</a></td></tr><tr><td>Contextual Retrieval Anthropic</td><td><a href="https://www.anthropic.com/news/contextual-retrieval">https://www.anthropic.com/news/contextual-retrieval</a></td></tr><tr><td>Tool use (ferramentas) Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview">https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview</a></td></tr><tr><td>Building with the Claude API Anthropic Academy (grátis)</td><td><a href="https://anthropic.skilljar.com/claude-with-the-anthropic-api">https://anthropic.skilljar.com/claude-with-the-anthropic-api</a></td></tr><tr><td>Build an AI Agent From Scratch in Python Tech With Tim no YouTube</td><td><a href="https://www.youtube.com/watch?v=bTMPwUgLZf0">https://www.youtube.com/watch?v=bTMPwUgLZf0</a></td></tr><tr><td>Tips for building AI agents Anthropic no YouTube</td><td><a href="https://www.youtube.com/watch?v=LP5OCa20Zpg">https://www.youtube.com/watch?v=LP5OCa20Zpg</a></td></tr><tr><td>Building effective AI agents Anthropic Engineering</td><td><a href="https://www.anthropic.com/engineering/building-effective-agents">https://www.anthropic.com/engineering/building-effective-agents</a></td></tr><tr><td>Effective context engineering for AI agents Anthropic Engineering</td><td><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></td></tr><tr><td>Demystifying evals for AI agents Anthropic Engineering</td><td><a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents</a></td></tr><tr><td>Prompt caching Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">https://platform.claude.com/docs/en/build-with-claude/prompt-caching</a></td></tr><tr><td>Preços da API do Claude Documentação do Claude</td><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></td></tr><tr><td>Competições do Kaggle Kaggle</td><td><a href="https://www.kaggle.com/competitions">https://www.kaggle.com/competitions</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgXQklZIfly/">https://www.instagram.com/p/DgXQklZIfly/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgXQklZIfly//">instagram.com/p/DgXQklZIfly/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: roteiro-aprender-engenharia-ia.</footer></div></body></html>

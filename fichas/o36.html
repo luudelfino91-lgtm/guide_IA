@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o36 · 6 repositórios do GitHub que substituem software pago — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>6 repositórios do GitHub que substituem software pago</h1><p class="lead">Guia o36 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>6 repositórios do GitHub que substituem software pago</p>
+<p>Repositório é a pasta pública de um programa no GitHub: o código fica aberto e você pode baixar e rodar no seu computador ou num servidor seu, sem pagar a assinatura do serviço pronto.</p>
+<p>Os 6 daqui somam mais de 1 milhão de estrelas no GitHub (conferido em 29/11/2026). Mas “grátis” não quer dizer a mesma coisa em todos: cada um tem a sua licença, e ela está explicada em cada passo.</p>
+<p>Quase todos instalam pelo Docker, um programa grátis que roda outros programas numa caixinha isolada. Se você nunca usou, instale o Docker Desktop antes (link no fim) ou peça ajuda ao Claude: cole o comando na conversa e pergunte me explica o que esse comando faz e como rodar no meu computador.</p>
+<p>Os 6, um por um</p>
+<h2>01 · n8n</h2>
+<p>Automação com IA no lugar do Zapier</p>
+<p>Você monta fluxos arrastando blocos: chegou um lead, manda pro CRM, responde no e-mail, avisa no WhatsApp. Tem mais de 1.500 integrações e blocos de IA prontos, incluindo o Claude (nó Anthropic Chat Model).</p>
+<p>Licença: fair-code, não é open source puro. A Sustainable Use License deixa usar de graça dentro da sua empresa, mas não deixa vender o n8n como serviço pra terceiros. Os recursos Enterprise são pagos. 212 mil estrelas.</p>
+<div class="lbl2">Instalar (precisa do Docker)</div>
+<div class="code">docker volume create n8n_data
+docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n</div>
+<p>Depois abra http://localhost:5678 no navegador. Não quer instalar nada? O n8n também tem a versão na nuvem, paga.</p>
+<h2>02 · Firecrawl</h2>
+<p>Lê qualquer site e entrega pronto pra IA</p>
+<p>Transforma páginas da internet em texto limpo, do jeito que a IA lê melhor. Serve pra pesquisar concorrentes, juntar preços ou montar uma lista de possíveis clientes a partir de sites públicos.</p>
+<p>Ele entra no Claude Code e no Claude Desktop como ferramenta (MCP): o comando abaixo instala e liga sozinho. O plano grátis da nuvem dá 1.000 créditos por mês sem cadastro.</p>
+<p>Licença: AGPL-3.0 (open source; as bibliotecas são MIT). Pode usar à vontade; se você modificar e oferecer como serviço, tem que abrir o código. Respeite as regras de cada site. 213 mil estrelas.</p>
+<div class="lbl2">Ligar no Claude Code (precisa do Node.js)</div>
+<div class="code">npx -y firecrawl-cli@latest init --all --browser</div>
+<p>Depois feche e abra o Claude Code de novo e peça: lê o site [ENDEREÇO] e me resume os preços e os planos.</p>
+<h2>03 · Ollama</h2>
+<p>IA rodando no seu computador</p>
+<p>Roda modelos de IA abertos (Gemma, Qwen, DeepSeek, gpt-oss e outros) direto no seu computador. Com modelo local, o que você digita não sai da máquina: bom pra dado sensível de cliente.</p>
+<p>O Claude não roda no seu computador: ele funciona pela internet. O que o Ollama faz é ligar o Claude Code a um modelo aberto local (ollama launch claude). A qualidade depende do modelo e da memória da sua máquina.</p>
+<p>Licença: MIT, open source de verdade. 188 mil estrelas.</p>
+<div class="lbl2">Instalar no Mac ou Linux</div>
+<div class="code">curl -fsSL https://ollama.com/install.sh | sh
+ollama run gemma4</div>
+<p>No Windows, baixe o instalador em ollama.com/download. O segundo comando baixa um modelo e já abre a conversa.</p>
+<h2>04 · Dify</h2>
+<p>Agentes e chatbots com os seus documentos</p>
+<p>Monta agentes e chatbots num painel visual, sem programar pesado. Você sobe os documentos da empresa (manual, tabela de preços, FAQ) e o chatbot responde com base neles. Aceita o Claude como modelo, pelo plugin oficial da Anthropic.</p>
+<p>Licença: Apache 2.0 com condições. Pode usar comercialmente de graça, mas não pode tirar o logo do Dify da tela nem vender como plataforma com vários clientes (multi-tenant) sem licença comercial. 162 mil estrelas.</p>
+<div class="lbl2">Instalar (precisa do Docker e do Git)</div>
+<div class="code">git clone https://github.com/langgenius/dify.git
+cd dify/docker
+cp .env.example .env
+openssl rand -hex 32</div>
+<p>Abra o arquivo .env, cole o código que o último comando gerou em DIFY_AGENT_LOCAL_SANDBOX_AUTH_TOKEN e rode docker compose up -d. Depois abra http://localhost/install pra criar a sua conta.</p>
+<h2>05 · Open WebUI</h2>
+<p>Um chat de IA só da sua equipe</p>
+<p>Um app de chat no estilo do ChatGPT que fica no seu servidor. Você liga nos modelos que escolher (do Ollama, local, ou de serviços pela API) e a equipe usa com login próprio, histórico e documentos.</p>
+<p>Licença: própria (Open WebUI License, baseada na BSD-3). É grátis; a regra extra é não tirar o nome e o logo do Open WebUI se mais de 50 pessoas usarem em 30 dias. 159 mil estrelas.</p>
+<div class="lbl2">Instalar (precisa do Python)</div>
+<div class="code">pip install open-webui
+open-webui serve</div>
+<p>Depois abra http://localhost:8080. Se o Ollama estiver rodando no mesmo computador, os modelos dele aparecem pra escolher.</p>
+<h2>06 · Browser Use</h2>
+<p>Um agente que clica no navegador por você</p>
+<p>A IA abre o navegador, preenche formulários, copia dados de um site pro outro e faz o trabalho repetitivo na web. Funciona dentro do Claude Code: você cola o pedido abaixo e ele instala e conecta sozinho.</p>
+<p>Licença: MIT, open source. A biblioteca é grátis; o modelo de IA e o navegador na nuvem deles são cobrados à parte, se você usar. 122 mil estrelas.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="code">Install browser-use with `uv tool install browser-use==1.0.9`, run `browser-use skill install` to register the skill, and connect it to my browser. If setup or connection fails, run `browser-use --doctor` and follow its output and the error message.</div>
+<p>O pedido está em inglês porque é o texto oficial do repositório; o Claude entende igual. Sempre revise o que o agente fez antes de mandar ou pagar qualquer coisa.</p>
+<p>Bônus: confira antes de instalar qualquer repositório
+A licença</p>
+<p>Leia o arquivo LICENSE. MIT e Apache são as mais livres; AGPL e fair-code têm regras pra quem revende ou oferece como serviço.</p>
+<p>O último commit</p>
+<p>Na página do repositório, veja a data da última atualização. Projeto parado há meses pode ter falha de segurança sem correção.</p>
+<p>Quem mantém</p>
+<p>Prefira o repositório oficial (o mesmo endereço do site do projeto) a cópias e forks com nome parecido.</p>
+<p>Dado de cliente</p>
+<p>Rodar no seu servidor só protege os dados se o servidor tiver senha forte e atualização em dia.</p>
+<p>Peça ajuda ao Claude</p>
+<p>Cole o comando ou o README e pergunte: o que isso instala, o que pode dar errado e como desfazer.</p>
+<p>Links
+n8n
+GitHub · fair-code
+Firecrawl
+GitHub · AGPL-3.0
+Ollama
+GitHub · MIT
+Dify
+GitHub · Apache 2.0 com condições
+Open WebUI
+GitHub · licença própria
+Browser Use
+GitHub · MIT
+Claude no n8n (nó Anthropic)
+Documentação do n8n
+Ollama com o Claude Code
+Documentação do Ollama
+Docker Desktop
+Download oficial
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instala os 6 de uma vez. Escolhe um problema que te custa tempo toda semana (lead sem resposta, pesquisa de concorrente, tarefa repetida no navegador) e começa pelo repositório que resolve ele. E deixa o Claude do lado: cole o README na conversa e peça o passo a passo pro seu computador.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/o36/guia.pdf">https://guias.avoraai.io/o36/guia.pdf</a></td><td>Caminho padrão /o36/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia o36</td><td><a href="https://guias.avoraai.io/o36/obrigado">https://guias.avoraai.io/o36/obrigado</a></td></tr><tr><td>n8n GitHub · fair-code</td><td><a href="https://github.com/n8n-io/n8n">https://github.com/n8n-io/n8n</a></td></tr><tr><td>Firecrawl GitHub · AGPL-3.0</td><td><a href="https://github.com/firecrawl/firecrawl">https://github.com/firecrawl/firecrawl</a></td></tr><tr><td>Ollama GitHub · MIT</td><td><a href="https://github.com/ollama/ollama">https://github.com/ollama/ollama</a></td></tr><tr><td>Dify GitHub · Apache 2.0 com condições</td><td><a href="https://github.com/langgenius/dify">https://github.com/langgenius/dify</a></td></tr><tr><td>Open WebUI GitHub · licença própria</td><td><a href="https://github.com/open-webui/open-webui">https://github.com/open-webui/open-webui</a></td></tr><tr><td>Browser Use GitHub · MIT</td><td><a href="https://github.com/browser-use/browser-use">https://github.com/browser-use/browser-use</a></td></tr><tr><td>Claude no n8n (nó Anthropic) Documentação do n8n</td><td><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/">https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/</a></td></tr><tr><td>Ollama com o Claude Code Documentação do Ollama</td><td><a href="https://docs.ollama.com/integrations/claude-code">https://docs.ollama.com/integrations/claude-code</a></td></tr><tr><td>Docker Desktop Download oficial</td><td><a href="https://www.docker.com/products/docker-desktop/">https://www.docker.com/products/docker-desktop/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: 6-repos-substituem-software-pago.</footer></div></body></html>

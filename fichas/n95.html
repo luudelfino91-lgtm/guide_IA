@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n95 · O Claude Code no GoHighLevel — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>O Claude Code no GoHighLevel</h1><p class="lead">Guia n95 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>O Claude Code no GoHighLevel</p>
+<p>O GoHighLevel (GHL) é um sistema de CRM e automação de marketing muito usado por agências: guarda os contatos, o funil de vendas, a agenda, as mensagens e as automações de cada cliente. O jeito normal de montar uma automação lá é arrastar bloco por bloco no editor.</p>
+<p>A HighLevel tem um conector oficial pro Claude (um servidor MCP). Ligado ao Claude Code, ele deixa o Claude fazer pra você o que você faria clicando: montar automações, criar campos, cadastrar contatos, criar oportunidades e ler o histórico de cada automação. São mais de 700 ações em 38 áreas do GHL, e não tem chave pra copiar: você entra com a sua conta.</p>
+<p>O que ele ainda não faz, pela lista oficial de hoje: montar funil, página e formulário do zero. Essa parte continua no editor do GHL. O passo a passo abaixo segue a ordem dos slides: conectar, planejar, montar, criar os campos e testar.</p>
+<p>Passo a passo</p>
+<h2>01 · Passo 1: conecta o GHL ao Claude Code</h2>
+<p>Uma linha no terminal e um login</p>
+<p>Você precisa do Claude Code instalado e de uma conta no GoHighLevel com acesso à subconta (o cliente) em que vai trabalhar.</p>
+<p>No terminal, rode o comando abaixo. Depois abra o claude, digite /mcp e siga o login: você entra com a sua conta do GHL e aprova as permissões. Pra conferir se ligou, rode claude mcp list no terminal.</p>
+<p>Pra usar em todos os projetos, e não só na pasta atual, acrescente --scope user logo depois de add.</p>
+<div class="lbl2">Terminal</div>
+<div class="code">claude mcp add --transport http highlevel https://services.leadconnectorhq.com/mcp/anthropic/v2
+02
+Passo 2: pede o mapa antes de montar</div>
+<p>Modo plano: ele mostra, você aprova</p>
+<p>Aperte Shift+Tab até aparecer plan mode on embaixo da caixa de texto. Nesse modo, o Claude pensa e mostra o plano, mas não mexe em nada até você aprovar.</p>
+<p>Descreva a automação do jeito que você falaria pra alguém da equipe. Troque o exemplo pelo seu caso. Se o plano não estiver bom, peça ajustes antes de aprovar.</p>
+<div class="lbl2">Pedido 1 · o plano</div>
+<div class="code">Planeja a entrada de leads no meu GHL: quando chegar um lead novo, põe a etiqueta &quot;lead novo&quot;, manda um SMS de boas-vindas, espera 1 dia e cria uma tarefa pra eu ligar. Me mostra os passos antes de montar.
+03
+Passo 3: monta a automação</div>
+<p>Ela nasce em rascunho</p>
+<p>Aprovado o plano, peça pra montar. Toda automação nova que o conector cria fica salva como rascunho: nada vai pro ar até você publicar.</p>
+<p>Abra a automação no editor do GHL, confira passo por passo e publique quando estiver certa. Publicar é o que liga os gatilhos, ou seja, é a partir daí que ela começa a rodar pros contatos de verdade.</p>
+<p>O SMS só sai se a subconta já tiver um número de envio configurado. O conector usa o que já existe na conta; ele não configura isso por você.</p>
+<div class="lbl2">Pedido 2 · a automação</div>
+<div class="code">Monta no GHL a automação do plano que eu aprovei, com o nome &quot;Entrada de leads&quot;. Deixa em rascunho e me diz o que eu preciso conferir antes de publicar.
+04
+Passo 4: cria os campos numa frase</div>
+<p>O que você quer guardar de cada cliente</p>
+<p>Campo personalizado é a informação extra que você guarda em cada contato, além de nome, e-mail e telefone. Em vez de entrar nas configurações e criar um por um, peça de uma vez.</p>
+<p>Diga o nome de cada campo e, se quiser, o tipo (texto, data, lista de opções). Depois confira nas configurações da subconta.</p>
+<div class="lbl2">Pedido 3 · os campos</div>
+<div class="code">Cria nos contatos os campos Orçamento (lista de opções), Nicho (texto) e Data de início (data). Me mostra a lista dos campos criados.
+05
+Passo 5: testa tudo com o /goal</div>
+<p>Ele segue sozinho até cumprir o objetivo</p>
+<p>Depois de publicar, use o /goal, um comando do Claude Code. Você escreve o objetivo, e o Claude continua trabalhando, turno após turno, até que ele seja cumprido, ou até concluir que não dá.</p>
+<p>Escreva um objetivo que o Claude consiga provar na conversa: no exemplo, mostrar no histórico da automação que ela rodou. Se quiser limitar, acrescente &quot;ou para depois de 10 turnos&quot;.</p>
+<p>No modo normal, ele ainda pede sua permissão antes de cada mudança. Pra cancelar o objetivo no meio, digite /goal clear.</p>
+<div class="lbl2">Pedido 4 · o teste</div>
+<div class="code">/goal Cria um contato de teste chamado &quot;Teste Claude&quot;, põe na automação Entrada de leads e mostra no histórico da automação que ela rodou. Corrige o que falhar.
+Os cuidados antes de soltar o Claude no GHL
+Comece numa subconta de teste</div>
+<p>A própria HighLevel recomenda testar pedidos novos numa subconta de teste antes de usar na conta de um cliente.</p>
+<p>Deixe a aprovação ligada</p>
+<p>No modo normal, o Claude Code pede permissão antes de cada mudança. Mantenha assim no começo e leia o que ele vai fazer antes de aprovar.</p>
+<p>Trate cada mudança como final</p>
+<p>O que o conector faz no GHL não se desfaz sozinho. Quando estiver em dúvida, peça a prévia: ele mostra o pedido sem executar.</p>
+<p>Algumas ações custam dinheiro</p>
+<p>Comprar um número de telefone, por exemplo, gera cobrança na sua conta do GHL. Leia com atenção antes de aprovar esse tipo de ação.</p>
+<p>Funil e formulário continuam na mão</p>
+<p>Pela lista oficial, o conector só lê os formulários e mexe nos redirecionamentos dos funis. Monte essas partes no editor do GHL e peça ao Claude os textos da página e as perguntas do formulário.</p>
+<p>Links
+Conector oficial da HighLevel (MCP)
+Documentação oficial
+Conectar o Claude Code a um MCP
+Documentação oficial
+O comando /goal
+Documentação oficial
+Modos de permissão (modo plano)
+Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Monta primeiro uma automação pequena, de 3 ou 4 passos, numa subconta de teste. Quando ela rodar do jeito certo, pede pro Claude copiar o mesmo jeito pros próximos clientes. O ganho não está na primeira automação, está na décima.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n95/guia.pdf">https://guias.avoraai.io/n95/guia.pdf</a></td><td>Caminho padrão /n95/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n95</td><td><a href="https://guias.avoraai.io/n95/obrigado">https://guias.avoraai.io/n95/obrigado</a></td></tr><tr><td>Conector oficial da HighLevel (MCP) Documentação oficial</td><td><a href="https://marketplace.gohighlevel.com/docs/other/mcp/index.html">https://marketplace.gohighlevel.com/docs/other/mcp/index.html</a></td></tr><tr><td>Conectar o Claude Code a um MCP Documentação oficial</td><td><a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></td></tr><tr><td>O comando /goal Documentação oficial</td><td><a href="https://code.claude.com/docs/en/goal">https://code.claude.com/docs/en/goal</a></td></tr><tr><td>Modos de permissão (modo plano) Documentação oficial</td><td><a href="https://code.claude.com/docs/en/permission-modes">https://code.claude.com/docs/en/permission-modes</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgVdMmeEddk/">https://www.instagram.com/p/DgVdMmeEddk/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgVdMmeEddk//">instagram.com/p/DgVdMmeEddk/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: claude-code-gohighlevel.</footer></div></body></html>

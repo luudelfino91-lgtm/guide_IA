@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n56 · Transforme o Claude num coach de negócios — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Transforme o Claude num coach de negócios</h1><p class="lead">Guia n56 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Transforme o Claude num coach de negócios</p>
+<p>A ideia: em vez de pedir conselho genérico pra IA, você dá pro Claude Code uma biblioteca de verdade pra consultar. A skill grátis hormozi-ai-skill traz as transcrições de 2.039 vídeos públicos do canal MoreMozi, com os conselhos de negócio do Alex Hormozi, divididas em 9.330 trechos com o minuto exato de cada um.</p>
+<p>Com ela instalada, o Claude te entrevista sobre o seu negócio, uma pergunta por vez, busca nos vídeos o que se aplica ao seu caso e escreve um diagnóstico com os 3 maiores gargalos, cada um com a fonte (o link do vídeo no minuto certo) e uma ação pra testar.</p>
+<p>Precisa de: o Claude Code instalado (ele funciona com os planos pagos do Claude), o Git no computador e uns 400 MB de download. A busca roda no seu computador e não precisa de chave de API. O acervo é em inglês, mas você conversa e pede o relatório em português.</p>
+<p>Passo a passo</p>
+<h2>01 · 1. Instale o Claude Code</h2>
+<p>Pule este passo se ele já está instalado</p>
+<p>Abra o Terminal (no Mac) ou o PowerShell (no Windows) e rode o comando de instalação da documentação oficial. Depois, pra conferir, digite claude e entre com a sua conta.</p>
+<div class="lbl2">Mac e Linux (Terminal) · Windows (PowerShell)</div>
+<div class="code">curl -fsSL https://claude.ai/install.sh | bash</div>
+<p>irm https://claude.ai/install.ps1 | iex</p>
+<h2>02 · 2. Crie a pasta Coach IA</h2>
+<p>Um lugar só pras conversas sobre o seu negócio</p>
+<p>Crie uma pasta chamada Coach IA e abra o Claude Code nela. Pelo Terminal, são os comandos abaixo. No aplicativo do Claude, abra a aba do Code e escolha essa pasta.</p>
+<div class="lbl2">No terminal</div>
+<div class="code">mkdir &quot;Coach IA&quot;
+cd &quot;Coach IA&quot;
+claude
+03
+3. Instale a skill do GitHub</div>
+<p>github.com/viclaranja/hormozi-ai-skill · grátis · código MIT</p>
+<p>Feche o Claude Code, abra um terminal novo e rode os 3 comandos do seu sistema. Eles baixam o projeto, instalam o buscador, descompactam os vídeos transcritos e colocam as skills no Claude Code. Leva alguns minutos e não pergunta nada.</p>
+<p>Não precisa instalar o Python antes: se faltar, o instalador baixa uma cópia só pra ele, sem mexer no resto do computador. Precisa do Git; se o terminal disser que não encontrou o git, instale pelo site oficial (link no fim do guia).</p>
+<div class="lbl2">Mac e Linux (Terminal)</div>
+<div class="code">git clone https://github.com/viclaranja/hormozi-ai-skill.git
+cd hormozi-ai-skill
+./install.sh
+04
+4. Instalação no Windows</div>
+<p>No PowerShell</p>
+<p>No Windows, são os mesmos passos no PowerShell; só a última linha muda. Quando terminar (no Mac ou no Windows), feche e abra o Claude Code de novo, dentro da pasta Coach IA.</p>
+<div class="lbl2">Windows (PowerShell)</div>
+<div class="code">git clone https://github.com/viclaranja/hormozi-ai-skill.git
+cd hormozi-ai-skill
+.\install.ps1
+05
+5. Peça o seu diagnóstico</div>
+<p>Prompt 1: o comando que já vem na skill</p>
+<p>Digite o comando abaixo. Ele te entrevista, confirma o que entendeu, faz de 8 a 14 buscas nos vídeos e escreve o relatório. Pra receber tudo em português, mande junto o pedido da segunda linha.</p>
+<div class="lbl2">Prompt 1 · no Claude Code</div>
+<div class="code">/hormozi-report</div>
+<p>Conversa comigo em português e escreve o relatório em português.</p>
+<h2>06 · 6. Ou use o prompt da entrevista</h2>
+<p>Prompt 2: diagnóstico direto na conversa</p>
+<p>Se você quer só a resposta na conversa, sem o relatório completo, cole este prompt. O Claude usa a skill pra buscar nos vídeos.</p>
+<div class="lbl2">Prompt 2 · no Claude Code</div>
+<div class="code">Me entrevista uma pergunta por vez sobre o meu negócio. Depois, ranqueia os 3 maiores gargalos de crescimento. Pra cada um, mostra os meus números, o vídeo de origem com o minuto e uma ação pra testar. Busca nos vídeos da skill ask-hormozi e responde em português.
+07
+7. Passe os seus números</div>
+<p>Use o mesmo período em todas as respostas</p>
+<p>A entrevista tem 12 perguntas (o checklist está no bônus). Responda pensando sempre no mesmo período, por exemplo os últimos 90 dias. Se não souber um número, diga &quot;não sei&quot;: a skill marca como desconhecido e segue, sem inventar.</p>
+<p>Antes de pesquisar, ela mostra uma tabela com o que entendeu e espera você corrigir. Confira com calma: o diagnóstico é tão bom quanto esses números.</p>
+<h2>08 · 8. Ache os 3 maiores gargalos</h2>
+<p>Prompts 3 e 4: o ranking e o teste do ranking</p>
+<p>Depois das respostas, peça o ranking. Em seguida, pergunte que dado mudaria a ordem: é o jeito de saber se o Claude está seguro ou chutando.</p>
+<div class="lbl2">Prompts 3 e 4 · no Claude Code</div>
+<div class="code">Ranqueia os meus 3 maiores gargalos de crescimento usando os meus números. Pra cada um, diz o que mostra o problema e cita o vídeo de onde veio a ideia.</div>
+<p>Que dado mudaria esse ranking? O que eu deveria medir na próxima semana pra ter certeza do gargalo nº 1?</p>
+<h2>09 · 9. Abra o seu painel de crescimento</h2>
+<p>Na pasta Documentos/Hormozi Reports</p>
+<p>O /hormozi-report salva um arquivo HTML em Documentos/Hormozi Reports/, numa pasta com o nome do negócio e a data. Ele abre em qualquer navegador, funciona sem internet e imprime bem. No topo ficam os 3 gargalos, e cada citação leva ao minuto exato do vídeo.</p>
+<p>Pra tirar dúvidas sobre um relatório pronto, peça pro Claude ler o report.md da mesma pasta: é o texto do relatório, mais leve que o HTML.</p>
+<h2>10 · 10. Transforme o gargalo em plano</h2>
+<p>Prompt 5: um teste de 30 dias</p>
+<p>Com o relatório pronto, peça um plano curto pra testar a solução do gargalo nº 1.</p>
+<div class="lbl2">Prompt 5 · no Claude Code</div>
+<div class="code">Pega o gargalo nº 1 do relatório e monta um teste de 30 dias: o que eu faço em cada semana, qual número eu acompanho, qual resultado conta como sucesso e o que eu faço se não der certo. Em português, em tópicos curtos.
+Bônus: checklist dos números e mais 2 prompts
+Checklist: as 12 perguntas da entrevista</div>
+<p>1) O que você vende e por quanto. 2) Quem é o cliente e que problema urgente você resolve. 3) Tamanho hoje: faturamento, lucro, clientes ativos e equipe. 4) A meta, o prazo e por quê. 5) De onde vêm os clientes: canais, contatos por mês, gasto e custo por contato. 6) Do contato à venda: tempo de resposta, agendamentos, comparecimento, fechamento e ticket. 7) Depois da venda: entrega, resultado do cliente, reembolso e quanto tempo ele fica. 8) As contas: custo pra trazer um cliente, margem e em quanto tempo o dinheiro volta. 9) Quem faz o quê e o que espera por você. 10) O gargalo principal hoje. 11) O que você já tentou e o resultado. 12) Qual decisão precisa tomar agora.</p>
+<p>Prompt 6: pergunta rápida</p>
+<p>Pra uma dúvida pontual, sem entrevista, mande: “/ask-hormozi O que o Hormozi fala sobre aumentar o preço de uma oferta? Responde em português, com os links no minuto exato.” Troque a pergunta pelo seu assunto: oferta, preço, anúncios, vendas, equipe.</p>
+<p>Prompt 7: use as suas anotações</p>
+<p>Já tem os números no Obsidian ou numa pasta de notas? Peça: “Configura a minha pasta de notas como fonte da skill e usa ela no lugar da entrevista: [CAMINHO DA PASTA]”. A skill pede a sua permissão e puxa só os trechos que importam, nunca a pasta inteira.</p>
+<p>Privacidade</p>
+<p>Os vídeos e a busca ficam no seu computador. Os trechos escolhidos e os dados que você conta vão pro Claude, como em qualquer conversa, sob a política da Anthropic. Não cole senha nem dado pessoal de cliente.</p>
+<p>O que ela não é</p>
+<p>É um projeto independente da comunidade, sem ligação com o Alex Hormozi nem com a Acquisition.com. Os direitos dos vídeos são dos donos. O relatório é análise e ideia de teste, não consultoria jurídica, financeira nem promessa de resultado: decida com os seus números.</p>
+<p>Links
+hormozi-ai-skill
+Repositório no GitHub
+Exemplo de relatório
+Pasta examples do repositório
+Instalar o Claude Code
+Documentação oficial
+Skills no Claude Code
+Documentação oficial
+Instalar o Git
+Site oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Rode o diagnóstico de novo daqui a 30 dias, com os números novos e no mesmo período. Se o gargalo nº 1 mudou de lugar, o teste funcionou; se não mudou, você já sabe onde insistir.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n56/guia.pdf">https://guias.avoraai.io/n56/guia.pdf</a></td><td>Caminho padrão /n56/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n56</td><td><a href="https://guias.avoraai.io/n56/obrigado">https://guias.avoraai.io/n56/obrigado</a></td></tr><tr><td>hormozi-ai-skill Repositório no GitHub</td><td><a href="https://github.com/viclaranja/hormozi-ai-skill">https://github.com/viclaranja/hormozi-ai-skill</a></td></tr><tr><td>Exemplo de relatório Pasta examples do repositório</td><td><a href="https://github.com/viclaranja/hormozi-ai-skill/tree/main/examples">https://github.com/viclaranja/hormozi-ai-skill/tree/main/examples</a></td></tr><tr><td>Instalar o Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/quickstart">https://code.claude.com/docs/en/quickstart</a></td></tr><tr><td>Skills no Claude Code Documentação oficial</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Instalar o Git Site oficial</td><td><a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgSo1oVoREj/">https://www.instagram.com/p/DgSo1oVoREj/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgSo1oVoREj//">instagram.com/p/DgSo1oVoREj/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: claude-coach-de-negocios.</footer></div></body></html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o13 · As novas regras do contexto no Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>As novas regras do contexto no Claude</h1><p class="lead">Guia o13 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>As novas regras do contexto no Claude</p>
+<p>Contexto é tudo o que o Claude enxerga antes de responder: o seu pedido, as instruções fixas, os exemplos, os arquivos e as ferramentas conectadas. Os modelos novos (Fable 5.2, Opus 5.5, Sonnet 5.5 e Haiku 5.5) seguem as instruções com mais precisão, e por isso alguns truques antigos passaram a atrapalhar.</p>
+<p>Este guia junta as recomendações da própria Anthropic (links no fim) em 6 trocas simples. Explique menos, mostre melhor.</p>
+<p>As 6 regras novas</p>
+<h2>01 · 1. Menos regra, mais critério</h2>
+<p>Antes: dar regras · Agora: deixar o Claude usar o critério</p>
+<p>Lista de &quot;nunca faça isso, sempre faça aquilo&quot; deixa o Claude engessado. A Anthropic recomenda instruções claras, diretas e na altura certa: específicas o bastante pra guiar, flexíveis o bastante pra ele decidir.</p>
+<p>O truque é contar o objetivo e o porquê. Em vez de &quot;NUNCA use reticências&quot;, escreva &quot;a resposta vai ser lida em voz alta por um programa de voz, então não use reticências, porque ele não sabe pronunciar&quot;. Com o motivo, o Claude generaliza e acerta até o caso que você não previu.</p>
+<h2>02 · 2. Mostra, não lista</h2>
+<p>Antes: listar todos os casos · Agora: mostrar exemplos reais</p>
+<p>Tentar prever cada situação numa lista enorme não funciona. O que funciona é mostrar de 3 a 5 exemplos bons e variados do resultado que você quer.</p>
+<p>Coloque cada exemplo entre &lt;exemplo&gt; e &lt;/exemplo&gt;, pro Claude não confundir exemplo com instrução. Pra IA, o exemplo é a imagem que vale mais que mil palavras.</p>
+<h2>03 · 3. Contexto em camadas</h2>
+<p>Antes: pôr tudo no começo · Agora: dar contexto em camadas</p>
+<p>Despejar tudo no início enche a conversa de coisa que talvez nem sirva. Deixe o essencial sempre à mão e o resto em arquivos que o Claude abre só quando precisa.</p>
+<p>É assim que as skills funcionam: o Claude lê só o nome e a descrição de cada uma, e as instruções completas entram na conversa quando o assunto aparece.</p>
+<p>Quando for colar um documento grande pra ele analisar, aí sim: o documento vai no começo, e a sua pergunta vai no fim.</p>
+<h2>04 · 4. Fala normal, sem gritar</h2>
+<p>Antes: repetir em MAIÚSCULAS · Agora: pedir em tom normal</p>
+<p>&quot;IMPORTANTE: você DEVE usar…&quot; ajudava nos modelos antigos, que às vezes ignoravam a instrução. Os novos levam as instruções mais a sério, e o exagero faz o Claude exagerar também (usar a ferramenta ou a regra até onde não precisa).</p>
+<p>Diga uma vez, com calma: &quot;Use isso quando…&quot;. Se ele continuar exagerando, diminua o nível de esforço em vez de gritar mais alto.</p>
+<h2>05 · 5. CLAUDE.md curto + memória automática</h2>
+<p>Antes: encher o CLAUDE.md · Agora: deixar a memória trabalhar</p>
+<p>No Claude Code, o CLAUDE.md é o arquivo de instruções que ele lê em toda sessão. A documentação recomenda menos de 200 linhas: arquivo longo gasta mais contexto e é seguido com menos fidelidade.</p>
+<p>Deixe nele só o que vale sempre. Passo a passo longo vira skill, e regra de uma parte só do projeto vira arquivo em .claude/rules/.</p>
+<p>O resto o Claude anota sozinho na memória automática: suas correções, preferências e decisões do projeto. Ela vem ligada por padrão; pra ver, ligar ou desligar, use /memory.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="code">/memory
+/context all
+06
+6. Poucas ferramentas, bem descritas</div>
+<p>Antes: ferramentas de sobra · Agora: poucas e bem explicadas</p>
+<p>Cada ferramenta conectada ao Claude (conectores, MCP) entra no contexto. Ferramenta demais, ou duas que fazem quase a mesma coisa, confundem a escolha. Conecte só o que você usa.</p>
+<p>Quando criar uma skill ou ferramenta, a descrição é o que faz o Claude saber quando usar. Escreva como explicaria pra alguém novo na equipe: o que faz, quando usar e o que ela espera receber.</p>
+<h2>07 · 7. O prompt antes × agora</h2>
+<p>O mesmo pedido, nos dois jeitos</p>
+<p>Antes: regra em cima de regra, maiúsculas e nenhum motivo.</p>
+<p>Agora: objetivo, contexto, o porquê e exemplos. Copie o modelo de baixo e troque o que está entre colchetes.</p>
+<div class="lbl2">Prompt antes × agora (copie e adapte)</div>
+<div class="code">ANTES
+Você é um redator. REGRAS: NUNCA use emojis. SEMPRE escreva curto. NUNCA fale de preço. IMPORTANTE: você DEVE seguir TODAS as regras.</div>
+<p>AGORA
+Vou postar legendas no Instagram de [meu negócio], pra [quem é meu público].
+Quero legendas curtas, de até 3 frases, porque a maioria lê no celular e para no meio se o texto for longo.
+Não cite preço: ele muda toda semana e fica desatualizado no post.
+O tom é de conversa, como alguém explicando pra um amigo.</p>
+<p>Dois exemplos de legendas que deram certo:
+&lt;exemplo&gt;[cole uma legenda sua que foi bem]&lt;/exemplo&gt;
+&lt;exemplo&gt;[cole outra]&lt;/exemplo&gt;</p>
+<p>Agora escreva 3 opções de legenda pra este post: [descreva o post].
+Bônus: arrume o que você já tem
+Revisão automática das instruções</p>
+<p>No Claude Code, /doctor prompt-audit procura nas suas instruções (CLAUDE.md, skills, regras) o que foi escrito pra modelos antigos, o que se contradiz e o que aponta pra arquivo que não existe. Ele propõe as mudanças e não altera nada até você pedir.</p>
+<p>Peça a reescrita</p>
+<p>No app, cole um prompt antigo seu e peça: &quot;Reescreva este prompt explicando o porquê de cada pedido, sem maiúsculas e sem palavras como NUNCA e SEMPRE.&quot;</p>
+<p>Comece pequeno</p>
+<p>A Anthropic sugere testar primeiro um prompt mínimo com o melhor modelo e só acrescentar instrução e exemplo onde ele errar.</p>
+<p>Links
+Engenharia de contexto pra agentes
+Blog de engenharia da Anthropic
+Boas práticas de prompt
+Documentação da Anthropic
+Como escrever ferramentas pra agentes
+Blog de engenharia da Anthropic
+CLAUDE.md e memória automática
+Documentação do Claude Code
+Skills
+Documentação do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Pega o prompt que você mais usa e risca toda palavra em maiúscula e todo NUNCA e SEMPRE. No lugar, escreve uma frase dizendo por que aquilo importa e cola dois exemplos bons. Roda os dois lado a lado: na maioria das vezes, o novo ganha.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/o13/guia.pdf">https://guias.avoraai.io/o13/guia.pdf</a></td><td>Caminho padrão /o13/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia o13</td><td><a href="https://guias.avoraai.io/o13/obrigado">https://guias.avoraai.io/o13/obrigado</a></td></tr><tr><td>Engenharia de contexto pra agentes Blog de engenharia da Anthropic</td><td><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></td></tr><tr><td>Boas práticas de prompt Documentação da Anthropic</td><td><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices</a></td></tr><tr><td>Como escrever ferramentas pra agentes Blog de engenharia da Anthropic</td><td><a href="https://www.anthropic.com/engineering/writing-tools-for-agents">https://www.anthropic.com/engineering/writing-tools-for-agents</a></td></tr><tr><td>CLAUDE.md e memória automática Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/memory">https://code.claude.com/docs/en/memory</a></td></tr><tr><td>Skills Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgWQm7MobJh/">https://www.instagram.com/p/DgWQm7MobJh/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgWQm7MobJh//">instagram.com/p/DgWQm7MobJh/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: novas-regras-contexto-claude.</footer></div></body></html>

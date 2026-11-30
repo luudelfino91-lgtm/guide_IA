@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n91 · Sua recepcionista de IA no telefone — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Sua recepcionista de IA no telefone</h1><p class="lead">Guia n91 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Sua recepcionista de IA no telefone</p>
+<p>A ideia é simples: alguém liga pro negócio, uma assistente de voz atende, responde as dúvidas com as informações que você deu e, se a pessoa quiser marcar, olha a agenda e marca o horário. No fim, cada ligação vira uma linha numa planilha e o dono recebe um e-mail.</p>
+<p>Você vai usar três peças: o Vapi (a plataforma que fala e atende o telefone), o Claude (o cérebro que entende e responde, escolhido dentro do Vapi) e o n8n (a ferramenta de automação que conversa com o Google Agenda, o Google Planilhas e o Gmail). Não precisa programar: é tudo clicando nos painéis.</p>
+<p>Antes de começar, anote os dados do negócio: serviços, preços, horário de funcionamento, endereço e as regras de marcação. A recepcionista só é tão boa quanto essas informações.</p>
+<p>Crie as contas primeiro. No Vapi (vapi.ai), você ganha US$ 5 de crédito pra testar e pode criar um número grátis sem cadastrar cartão. No n8n, use a versão Community, grátis no seu próprio servidor, ou o teste grátis da nuvem do n8n (sem cartão; depois do teste, a nuvem é paga). No Google, uma conta comum já dá Agenda, Planilhas e Gmail.</p>
+<p>Os 7 passos, um por um</p>
+<h2>01 · Crie a assistente no Vapi</h2>
+<p>A voz e o jeito de falar</p>
+<p>No painel do Vapi, vá em Assistants → Create Assistant. Pode começar do zero ou de um modelo pronto.</p>
+<p>Na parte do modelo, escolha o provedor Anthropic e um modelo Claude. Em ligação, resposta rápida importa: comece com o Claude mais leve da lista e só suba se precisar.</p>
+<p>Escolha uma voz natural e configure o idioma pra português, pra ela entender e falar com quem liga.</p>
+<p>Escreva a First Message, o que ela fala quando atende. Curta e simpática:</p>
+<div class="lbl2">Primeira mensagem (exemplo)</div>
+<div class="code">Oi, obrigada por ligar pra Clínica Sorriso! Eu sou a Ana, a assistente virtual. Como posso te ajudar?</div>
+<p>Pra testar na hora, use o botão Talk do painel: é uma ligação pelo navegador, com o seu microfone.</p>
+<h2>02 · Escreva o prompt de sistema</h2>
+<p>O passo mais importante</p>
+<p>O prompt de sistema diz quem ela é e como agir. Cole no campo System Prompt da assistente e troque o que está entre colchetes:</p>
+<div class="lbl2">Prompt de sistema (o do carrossel)</div>
+<div class="code">Você é a Ana, recepcionista da [NOME DO NEGÓCIO].
+- Respostas curtas: 1 ou 2 frases, uma pergunta por vez.
+- Responda só com as informações do negócio. Se não souber, ofereça anotar um recado.
+- Pra marcar: peça nome, telefone e horário → chame checkAvailability → ofereça os horários livres → chame bookAppointment.
+- Repita data, hora e nome antes de confirmar.
+- Nunca invente preço, promoção ou orientação médica.</div>
+<p>Por que funciona: resposta curta soa como gente no telefone, e os passos da marcação não deixam ela chutar.</p>
+<p>Continue melhorando: depois de cada ligação de teste, leia a transcrição no painel e ajuste o prompt onde ela se perdeu.</p>
+<h2>03 · Ensine tudo sobre o negócio</h2>
+<p>O arquivo de perguntas frequentes</p>
+<p>Faça um arquivo com as perguntas que os clientes mais fazem: serviços, preços, horários, endereço e regras. Escreva do jeito que o cliente pergunta.</p>
+<p>No Vapi, vá em Resources → Files e suba o arquivo. Aceita PDF, DOCX, DOC, TXT, CSV, MD, JSON e outros. A própria documentação recomenda arquivos com menos de 300 KB.</p>
+<p>Abra a assistente e, no campo Files (abaixo da First Message), selecione o arquivo. Ao publicar, o Vapi cria sozinho a busca nesse arquivo.</p>
+<div class="lbl2">Modelo do arquivo de perguntas</div>
+<div class="code">P: Qual o horário de vocês?
+R: De segunda a sábado, das 10h às 19h. Domingo fechado.</div>
+<p>P: Quanto custa uma limpeza?
+R: [SEU PREÇO], e leva uns 30 minutos.</p>
+<p>P: Onde vocês ficam?
+R: [ENDEREÇO COMPLETO], [PONTO DE REFERÊNCIA].</p>
+<p>P: Aceita convênio?
+R: [SUA RESPOSTA].</p>
+<p>P: Posso remarcar?
+R: [SUA REGRA DE REMARCAÇÃO].</p>
+<h2>04 · Monte a agenda no n8n</h2>
+<p>O caminho que a marcação faz</p>
+<p>Atalho: na galeria de modelos do n8n (n8n.io/workflows) tem modelos prontos de agendamento com Vapi e Google Agenda. Importe um e adapte. Se preferir montar do zero, o fluxo tem estes blocos:</p>
+<p>1. Webhook (método POST): é a porta de entrada. Copie a Production URL dele.</p>
+<p>2. Switch: separa pelo nome da ferramenta que o Vapi pediu, checkAvailability ou bookAppointment.</p>
+<p>3. Google Calendar: no caminho de ver horários, busca os horários ocupados do dia; no caminho de marcar, cria o evento com nome e telefone.</p>
+<p>4. Respond to Webhook: devolve a resposta pro Vapi. O Vapi espera uma lista results com o toolCallId que veio no pedido e o result em texto.</p>
+<p>No fim, ative o fluxo. Sem ativar, a Production URL não responde.</p>
+<h2>05 · Conecte as ferramentas no Vapi</h2>
+<p>Ensine quando usar a agenda</p>
+<p>No Vapi, vá em Tools → Create Tool e escolha o tipo Function. Crie duas ferramentas:</p>
+<p>checkAvailability, com o parâmetro da data; e bookAppointment, com nome, telefone e horário.</p>
+<p>Em cada uma, o Server URL é a Production URL do seu webhook no n8n. Depois, abra a assistente, adicione as duas e salve.</p>
+<div class="lbl2">Exemplo de ferramenta</div>
+<div class="code">Nome: bookAppointment (tipo Function)
+Parâmetros: name (texto), phone (texto), startTime (data e hora)
+Server URL: https://seu-n8n.com/webhook/vapi
+Segurança: uma credencial com chave secreta, pra só o Vapi chamar</div>
+<p>Erro mais comum: o nome da ferramenta tem que ser igual no Vapi, no n8n e no prompt. E use a Production URL, não a Test URL do webhook.</p>
+<p>Dá pra testar cada ferramenta pelo painel de teste dela, sem fazer ligação, antes de testar a conversa toda.</p>
+<h2>06 · Pegue um número e teste</h2>
+<p>Hora de ouvir ela falar</p>
+<p>Teste primeiro pelo botão Talk do painel, pelo navegador.</p>
+<p>Depois vá em Phone Numbers → Create Phone Number → Free Vapi Number, digite um código de área dos EUA e crie. O número pode levar alguns minutos pra ativar.</p>
+<p>Abra o número e, em Inbound Settings, escolha a assistente e salve. Agora é só ligar.</p>
+<p>Faça estas 4 ligações de teste: pergunte um preço ou horário; marque um horário e confira no Google Agenda; pergunte algo que não está no arquivo; interrompa ela no meio da frase.</p>
+<h2>07 · Registre tudo e coloque no ar</h2>
+<p>A prova de que ela trabalha</p>
+<p>Na assistente, coloque no Server URL o endereço de um segundo webhook do n8n. Quando a ligação acaba, o Vapi manda o relatório de fim de ligação (end-of-call-report), que já vem ligado por padrão.</p>
+<p>No n8n, pegue desse relatório quem ligou, a transcrição e como a ligação terminou, e salve uma linha no Google Planilhas.</p>
+<p>Quando houver horário marcado, mande um e-mail pelo Gmail pro dono do negócio.</p>
+<p>Como cobrar de um cliente: uma taxa pra montar + uma mensalidade que cobre os minutos e o suporte. Mostre a planilha todo mês pro cliente ver o valor.</p>
+<p>Bônus: quanto custa testar e colocar no ar
+Vapi</p>
+<p>Começa com US$ 5 de crédito grátis. Depois, você paga por minuto: US$ 0,05 de plataforma, mais a voz, a transcrição e o modelo pelo preço de custo. Confira a tabela atual em vapi.ai/pricing.</p>
+<p>O número grátis</p>
+<p>É um número dos EUA e só recebe ligação (não liga pra ninguém). O número é grátis, mas cada chamada gasta crédito.</p>
+<p>Número do Brasil</p>
+<p>Compre um número numa operadora parceira (Twilio, Telnyx, Vonage e outras) e importe no Vapi, em Phone Numbers. Esse número é pago na operadora.</p>
+<p>n8n</p>
+<p>A versão Community é grátis no seu próprio servidor. Na nuvem do n8n, você tem um teste grátis sem cartão e depois paga um plano.</p>
+<p>Google</p>
+<p>Agenda, Planilhas e Gmail funcionam com uma conta comum, sem custo.</p>
+<p>Links
+Primeira assistente no Vapi
+Documentação do Vapi
+Claude no Vapi (Anthropic)
+Documentação do Vapi
+Base de conhecimento (arquivos)
+Documentação do Vapi
+Ferramentas do tipo Function
+Documentação do Vapi
+Número grátis do Vapi
+Documentação do Vapi
+Relatório de fim de ligação
+Documentação do Vapi
+Preços do Vapi
+Site oficial do Vapi
+Modelos prontos com Vapi
+Galeria do n8n
+Planos do n8n
+Site oficial do n8n
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de oferecer pra um cliente, monte uma pro seu próprio negócio ou pra um amigo e faça umas 20 ligações de teste, tentando confundir ela. Cada erro que aparecer vira uma linha no prompt ou no arquivo de perguntas. E deixe sempre um caminho pra falar com gente de verdade: quando ela não souber, anota o recado.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n91/guia.pdf">https://guias.avoraai.io/n91/guia.pdf</a></td><td>Caminho padrão /n91/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n91</td><td><a href="https://guias.avoraai.io/n91/obrigado">https://guias.avoraai.io/n91/obrigado</a></td></tr><tr><td>Primeira assistente no Vapi Documentação do Vapi</td><td><a href="https://docs.vapi.ai/assistants/quickstart">https://docs.vapi.ai/assistants/quickstart</a></td></tr><tr><td>Claude no Vapi (Anthropic) Documentação do Vapi</td><td><a href="https://docs.vapi.ai/providers/model/anthropic">https://docs.vapi.ai/providers/model/anthropic</a></td></tr><tr><td>Base de conhecimento (arquivos) Documentação do Vapi</td><td><a href="https://docs.vapi.ai/knowledge-base">https://docs.vapi.ai/knowledge-base</a></td></tr><tr><td>Ferramentas do tipo Function Documentação do Vapi</td><td><a href="https://docs.vapi.ai/tools/custom-tools">https://docs.vapi.ai/tools/custom-tools</a></td></tr><tr><td>Número grátis do Vapi Documentação do Vapi</td><td><a href="https://docs.vapi.ai/free-telephony">https://docs.vapi.ai/free-telephony</a></td></tr><tr><td>Relatório de fim de ligação Documentação do Vapi</td><td><a href="https://docs.vapi.ai/server-url/end-of-call-report">https://docs.vapi.ai/server-url/end-of-call-report</a></td></tr><tr><td>Preços do Vapi Site oficial do Vapi</td><td><a href="https://vapi.ai/pricing">https://vapi.ai/pricing</a></td></tr><tr><td>Modelos prontos com Vapi Galeria do n8n</td><td><a href="https://n8n.io/workflows/?q=vapi">https://n8n.io/workflows/?q=vapi</a></td></tr><tr><td>Planos do n8n Site oficial do n8n</td><td><a href="https://n8n.io/pricing/">https://n8n.io/pricing/</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgVDg1sIYEc/">https://www.instagram.com/p/DgVDg1sIYEc/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgVDg1sIYEc//">instagram.com/p/DgVDg1sIYEc/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: recepcionista-voz-ia.</footer></div></body></html>

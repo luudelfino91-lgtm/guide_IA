@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n40 · Deixa o Claude Code cuidar do seu Instagram — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Deixa o Claude Code cuidar do seu Instagram</h1><p class="lead">Guia n40 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Deixa o Claude Code cuidar do seu Instagram</p>
+<p>O pacote se chama instagram-agent-skill: são 13 skills grátis, de código aberto (licença MIT), que ensinam o Claude Code a fazer o trabalho de um Instagram. Skill é um arquivo de instruções que o Claude segue quando você chama pelo nome, tipo /ig-reel.</p>
+<p>Neste guia você instala tudo com uma linha e usa 6 delas, na ordem do carrossel: ig-reel (roteiro de Reels), ig-dm (mensagem de quem comenta), ig-reply e ig-profile (comentários e perfil), ig-plan (a semana) e ig-viral (ganchos que funcionam no seu nicho).</p>
+<p>A verdade, antes de começar: as skills escrevem, você posta. Elas não publicam, não comentam e não mandam DM por você, porque automatizar isso fora das ferramentas oficiais quebra as regras do Instagram e pode bloquear a conta. Cada skill termina com um texto pronto pra copiar.</p>
+<p>O que precisa: o Claude Code, que pede um plano pago do Claude. As skills em si são de graça, sem cadastro e sem chave.</p>
+<p>Os 6 passos</p>
+<h2>01 · 1. Cole uma linha no Claude Code</h2>
+<p>Instala as 13 skills e escreve o seu voice.md</p>
+<p>Abra o Claude Code numa pasta qualquer (pode ser uma pasta nova, só pro Instagram) e cole a mensagem abaixo. Ele baixa o pacote, instala e testa o /ig-reel.</p>
+<p>Prefere fazer você mesmo? No terminal, os dois comandos de clonar e copiar. Ou como plugin, dentro do Claude Code, os dois comandos /plugin. Instalado como plugin, os comandos podem aparecer com o nome do plugin na frente, tipo /instagram-agent:ig-reel.</p>
+<p>Logo depois, o seu voice.md (10 minutos que mudam tudo). Todas as skills leem esse arquivo com o seu jeito de falar; sem ele, o texto sai genérico. O pacote traz um modelo em templates/voice.md, e o lugar dele é ~/.claude/instagram/voice.md. O jeito mais rápido é o segundo prompt do bloco: mande 3 Reels seus e peça pro Claude escrever.</p>
+<div class="lbl2">Instalação (3 jeitos) e o prompt do voice.md</div>
+<div class="code">Instala as skills de https://github.com/Jakeschincariol/instagram-agent-skill e confirma que o /ig-reel funciona.</div>
+<p>--- Jeito 2, no terminal:
+git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
+cp -r instagram-agent-skill/skills/ig-* ~/.claude/skills/</p>
+<p>--- Jeito 3, como plugin (dentro do Claude Code):
+/plugin marketplace add Jakeschincariol/instagram-agent-skill
+/plugin install instagram-agent@instagram-agent-skill</p>
+<p>--- Depois, o voice.md (prompt):
+Aqui estão 3 Reels meus, com o texto falado de cada um:</p>
+<p>[Reel 1]
+[Reel 2]
+[Reel 3]</p>
+<p>Use o modelo templates/voice.md do instagram-agent-skill e escreva o meu voice.md em ~/.claude/instagram/voice.md: como eu falo, palavras que eu uso, o que eu nunca diria, pra quem eu falo e o que eu vendo. Escreva em português. Se faltar alguma informação, me pergunte em vez de inventar.</p>
+<h2>02 · 2. ig-reel: o Reel a partir de 26 fórmulas de gancho</h2>
+<p>Você só grava</p>
+<p>Você conta a ideia; ele propõe 3 ganchos de fórmulas diferentes (são 26 no pacote, como Negative Command, Nobody Tells You e The Receipt), dá nota pra cada um antes de você gravar e escreve o roteiro, o texto da tela e o tempo de cada cena.</p>
+<p>A nota vem de um programinha que roda no seu computador. O próprio autor mediu: ela é boa pra barrar gancho fraco, mas não adivinha qual de dois ganchos bons vai viralizar. Use pra cortar o ruim e confie nos seus números depois.</p>
+<div class="lbl2">Prompt</div>
+<div class="code">/ig-reel</div>
+<p>Ideia: [o que você quer ensinar ou contar]. Quem assiste: [seu público]. Duração: [30 / 45 / 60] segundos.</p>
+<p>Escreva em português, no meu voice.md. Me mostre os 3 ganchos com a nota de cada um, espere eu escolher e depois escreva o roteiro, o texto da tela e o tempo de cada cena. Não invente número nem resultado: onde precisar de um dado meu, deixe {{seu número}}.</p>
+<h2>03 · 3. ig-dm: a DM de quem comenta a palavra</h2>
+<p>Ele escreve; quem envia é uma ferramenta aprovada</p>
+<p>Quem comentou a palavra-chave está esperando o que você prometeu. O ig-dm escreve essa mensagem do jeito certo: entrega o que você prometeu já na primeira mensagem, explica em uma linha como usar e termina com uma pergunta curta, que abre a conversa.</p>
+<p>O envio automático (comentou, recebeu) não é das skills. Ele funciona por uma ferramenta própria do Instagram ou de um parceiro aprovado, como o ManyChat. Você cola lá a mensagem que o Claude escreveu.</p>
+<div class="lbl2">Prompt</div>
+<div class="code">/ig-dm</div>
+<p>Vou postar um Reel pedindo pra comentar a palavra [PALAVRA]. Quem comentar recebe: [o que você vai mandar, com o link].</p>
+<p>Escreva a mensagem de entrega em português, no meu voice.md: o que eu prometi já na primeira linha, uma linha de como usar e uma pergunta que a pessoa responda em poucas palavras. Escreva também a versão curta da resposta pública no comentário.</p>
+<h2>04 · 4. ig-reply e ig-profile: comentários e perfil</h2>
+<p>Respostas no seu tom, perfil com nota</p>
+<p>ig-reply: cole os comentários do seu post (texto ou print). Ele separa em palavra-chave, possível cliente, comentário com conteúdo, pergunta, apoio e ruído, e escreve as respostas nessa ordem. Pergunta que muita gente tem vira ideia de Reel.</p>
+<p>ig-profile: dá nota de 0 a 100 pro seu perfil numa régua de 12 itens (nome, primeira linha da bio, resto da bio, posts fixados, link, destaques, foto e outros) e reescreve primeiro o que perdeu mais ponto.</p>
+<div class="lbl2">Dois prompts</div>
+<div class="code">/ig-reply</div>
+<p>Estes são os comentários do meu último post: [cole os comentários, com o @ de cada um]. Separe por tipo, me diga quantos tem de cada e escreva as respostas em português, no meu voice.md. Nada é publicado: eu copio e respondo.</p>
+<p>---</p>
+<p>/ig-profile</p>
+<p>Meu perfil: nome: [nome do perfil]; @: [seu @]; bio: [cole a bio]; link: [seu link]; posts fixados: [descreva os 3]; destaques: [nomes]. Dê a nota de 0 a 100 item por item e reescreva, em português, o que perdeu mais ponto primeiro.</p>
+<h2>05 · 5. ig-plan: a semana planejada, você agenda</h2>
+<p>O que postar, em qual formato e quando</p>
+<p>O ig-plan monta a semana: de 4 a 5 posts, pelo menos 3 Reels, sem repetir o mesmo tipo em seguida, cada um com o tema, o ângulo, o formato e a fórmula de gancho. Também lista 10 contas pra você interagir.</p>
+<p>Ele não posta nem agenda. Com o plano na mão, você agenda no próprio app do Instagram (conta profissional) ou posta na hora.</p>
+<div class="lbl2">Prompt</div>
+<div class="code">/ig-plan</div>
+<p>O que eu vendo e pra quem: [resposta]. Os 3 ou 4 temas pelos quais quero ser conhecido: [temas]. O que aconteceu de verdade nesta semana: [um cliente, um número, um erro, algo que você fez]. 10 contas que eu quero que me vejam: [lista de @].</p>
+<p>Monte a semana em português: dia, formato, tema, ângulo e número da fórmula de gancho. No fim, a lista das 10 contas pra eu interagir.</p>
+<h2>06 · 6. ig-viral: copia o gancho, nunca o vídeo</h2>
+<p>Ranqueado pela média de cada conta</p>
+<p>Views sozinhas enganam: 400 mil views numa conta de 2 milhões de seguidores é um dia normal; numa conta de 4 mil, é um achado. O ig-viral compara cada Reel com a mediana da própria conta (o valor do meio dos Reels recentes dela), dá nome à fórmula do gancho e monta um arquivo de ganchos (swipe file) pro seu próximo roteiro.</p>
+<p>Como ele olha: pelo seu navegador, com você logado, em ritmo de gente. Ele nunca pede a sua senha e não faz coleta em massa. Escolha de 6 a 12 contas parecidas com a sua, até umas 10 vezes maiores.</p>
+<div class="lbl2">Prompt</div>
+<div class="code">/ig-viral</div>
+<p>Meu nicho: [nicho]. Meu @: [seu @], com [número] seguidores. Contas pra olhar: [6 a 12 @, parecidas com a minha].</p>
+<p>Ranqueie os Reels pelo quanto cada um passou da mediana da própria conta, dê o nome da fórmula de gancho de cada um e salve o swipe file. No fim, transforme os 3 melhores ganchos em ideias pro meu próximo /ig-reel, em português, sem copiar o vídeo de ninguém.
+Bônus: pra não se enrolar
+Comece pelo voice.md</p>
+<p>É o arquivo que todas as skills leem. Dez minutos nele valem mais que qualquer prompt.</p>
+<p>As outras 7 skills</p>
+<p>O pacote ainda traz ig-caption (legenda que funciona antes do &quot;mais&quot;), ig-carousel, ig-story, ig-comment (comentar no post dos outros), ig-repurpose (um conteúdo vira vários), ig-audit (o que funcionou no que você já postou) e ig-human (tira a cara de texto de IA).</p>
+<p>Sem Claude Code? Ainda dá</p>
+<p>Cole o conteúdo de um SKILL.md do pacote no começo de uma conversa no Claude e ele segue aquele modo. Você perde os programinhas que dão nota e marcam o tempo, mas o resto funciona.</p>
+<p>Ele escreve, você posta</p>
+<p>Nada sai sem você. Se uma ferramenta prometer postar, comentar ou mandar DM por você fora dos parceiros oficiais do Instagram, desconfie: é o que bloqueia conta.</p>
+<p>Links oficiais
+instagram-agent-skill (as 13 skills)
+GitHub
+Instalar plugins no Claude Code
+Documentação do Claude Code
+O que são skills
+Documentação do Claude Code
+Planos e preços do Claude
+claude.com
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instala e sai usando as 13 de uma vez. Faz o voice.md, roda o /ig-reel pra um Reel só e grava. Quando ficar natural, soma o /ig-plan na segunda-feira e o /ig-reply depois de cada post. O Claude acelera o que você já faz; quem aparece na câmera e aperta publicar continua sendo você.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n40/guia.pdf">https://guias.avoraai.io/n40/guia.pdf</a></td><td>Caminho padrão /n40/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n40</td><td><a href="https://guias.avoraai.io/n40/obrigado">https://guias.avoraai.io/n40/obrigado</a></td></tr><tr><td>instagram-agent-skill (as 13 skills) GitHub</td><td><a href="https://github.com/Jakeschincariol/instagram-agent-skill">https://github.com/Jakeschincariol/instagram-agent-skill</a></td></tr><tr><td>Instalar plugins no Claude Code Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/discover-plugins">https://code.claude.com/docs/en/discover-plugins</a></td></tr><tr><td>O que são skills Documentação do Claude Code</td><td><a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></td></tr><tr><td>Planos e preços do Claude claude.com</td><td><a href="https://claude.com/pricing">https://claude.com/pricing</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgQvieXIQfK/">https://www.instagram.com/p/DgQvieXIQfK/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgQvieXIQfK//">instagram.com/p/DgQvieXIQfK/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: claude-code-cuida-instagram.</footer></div></body></html>

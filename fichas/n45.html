@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>n45 · Os 3 prompts que criam a sua primeira skill no Claude — Arquivo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Lucas Delfino</b> · Biblioteca de IA · arquivo fiel (texto integral)</span><a class="badge" href="../index.html" target="_top">← Portfólio</a></header><h1>Os 3 prompts que criam a sua primeira skill no Claude</h1><p class="lead">Guia n45 · conteúdo arquivado da página original. Crédito: Avora AI / @gut1n.</p><div class="raw"><p>Guia exclusivo</p>
+<p>Os 3 prompts que criam a sua primeira skill no Claude</p>
+<p>Numa palestra no AI Engineer, dois engenheiros da Anthropic, Barry Zhang e Mahesh Murag, defenderam uma ideia com um título direto: não crie agentes, crie skills. Em vez de montar um agente novo pra cada tarefa (um pra código, outro pra pesquisa, outro pra marketing), você usa um Claude só e dá a ele uma skill pra cada tarefa.</p>
+<p>Uma skill é uma pasta com instruções (o arquivo SKILL.md) e, se precisar, exemplos e outros arquivos. O Claude só abre a pasta quando aparece a tarefa daquela skill, então ela não pesa nas outras conversas.</p>
+<p>Funciona em todos os planos, inclusive o grátis. Antes de começar, abra Configurações &gt; Capacidades (Settings &gt; Capabilities) e ligue a opção de criar e editar arquivos (execução de código). As suas skills ficam em Personalizar &gt; Skills (Customize &gt; Skills).</p>
+<p>Os 3 prompts abaixo são os 3 passos do carrossel. Mande um de cada vez, na mesma conversa, e troque o que está entre [colchetes].</p>
+<p>Os 3 prompts, um por um</p>
+<h2>01 · 1. Deixa o Claude te entrevistar</h2>
+<p>Uma skill pra uma tarefa só, montada com as suas respostas</p>
+<p>Escolha uma tarefa que você repete toda semana: proposta, resposta pra cliente, roteiro, relatório. Quanto mais específica, melhor a skill. O Claude faz as perguntas, e a sua parte é só responder e mandar os seus melhores exemplos.</p>
+<div class="lbl2">Prompt 1: a entrevista</div>
+<div class="code">Quero criar uma skill pra [TAREFA QUE VOCÊ REPETE TODA SEMANA]. Antes de escrever qualquer coisa, me entrevista: faz uma pergunta por vez sobre como eu faço esse trabalho hoje, pra quem é, o que nunca pode faltar, o que eu não quero que saia de jeito nenhum e qual é o formato final. Depois, me pede 2 ou 3 exemplos do meu melhor trabalho nessa tarefa. Só quando tiver tudo, monta a skill: uma pasta com o arquivo SKILL.md (com name e uma description de até 200 caracteres dizendo o que a skill faz e quando usar) e os meus exemplos num arquivo exemplos.md, que a skill manda consultar antes de começar. No fim, me entrega a pasta num arquivo .zip.</div>
+<p>Pra subir: Personalizar &gt; Skills, botão +, criar skill e a opção de enviar (upload) uma skill. Escolha o .zip e confira se a skill ficou ligada.</p>
+<h2>02 · 2. Diz o que é “pronto”</h2>
+<p>Critérios que até um estranho usaria pra corrigir o trabalho</p>
+<p>Sem critério, o Claude acha que terminou quando o texto parece bom. Com critério, ele confere cada rascunho antes de te entregar. Bons critérios são perguntas de sim ou não: “o preço aparece com valor exato?”, e não “o texto é bom?”. De 6 a 10 já resolvem.</p>
+<div class="lbl2">Prompt 2: os critérios de pronto</div>
+<div class="code">Agora vamos definir o que é “pronto” nessa skill. Me ajuda a listar de 6 a 10 critérios que até um estranho conseguiria usar pra corrigir o trabalho. Cada critério tem que ser uma pergunta de sim ou não, sobre algo que dá pra conferir no texto (ex.: “O prazo aparece com data?”). Me mostra a lista pra eu aprovar. Depois, coloca no SKILL.md uma seção “Antes de entregar” mandando conferir cada rascunho com esses critérios, refazer o que não passar e só me mostrar a versão que passa em todos, com a lista marcada no fim. Me devolve a skill atualizada em .zip.</div>
+<p>Suba o .zip de novo no mesmo lugar. Se o Claude perguntar, substitua a versão antiga.</p>
+<h2>03 · 3. Corrige a skill, não o chat</h2>
+<p>Cada erro vira uma linha nova, e nunca mais se repete</p>
+<p>Quando o resultado sai errado, a vontade é discutir na conversa. Só que a correção morre ali, e na próxima vez o erro volta. Corrigindo a skill, toda vez que você usar depois a correção já vem junto. É assim que o Claude vai aprendendo o seu trabalho: no dia 1 sem skill, no dia 30 com várias, cada uma afinada.</p>
+<div class="lbl2">Prompt 3: corrigir a skill</div>
+<div class="code">Esse resultado saiu errado: [O QUE SAIU ERRADO]. Não corrige só esta resposta. Descobre qual instrução da skill [NOME DA SKILL] faltou ou ficou confusa e me propõe a menor mudança possível no SKILL.md, de preferência uma linha, pra isso não acontecer de novo. Me mostra a linha antes e depois. Quando eu aprovar, refaz o resultado seguindo a skill nova e me devolve a skill atualizada em .zip.</div>
+<p>Use sempre que algo sair fora do padrão. Depois de algumas rodadas, a skill fica com a sua cara.</p>
+<h2>04 · Exemplo pronto: a skill de propostas comerciais</h2>
+<p>Uma skill inteira, pra usar hoje ou pra ver como ela é por dentro</p>
+<p>Esse é o conteúdo do SKILL.md de uma skill completa, já com os critérios de pronto. Troque o que está entre [colchetes] pelo seu negócio.</p>
+<p>Jeito mais fácil de transformar em skill: cole o texto inteiro numa conversa com o Claude e peça transforma isso numa skill e me entrega a pasta em .zip. Depois, suba como no passo 1.</p>
+<div class="lbl2">SKILL.md pra copiar</div>
+<div class="code">---
+name: propostas-comerciais
+description: Escreve propostas comerciais no meu padrão. Use sempre que eu pedir proposta, orçamento, cotação ou pra mandar o valor pra um cliente.
+---</div>
+<p># Propostas comerciais</p>
+<p>## Pra quem
+Pequenas empresas que pediram orçamento de [SEU SERVIÇO]. Quem lê é o dono: sem tempo e sem paciência pra termo técnico.</p>
+<p>## Antes de escrever
+Se faltar alguma destas informações, pergunte antes de começar: nome do cliente, o que ele pediu, prazo que ele quer e valor que ele comentou (se comentou).</p>
+<p>## Estrutura, nesta ordem
+1. Uma frase com o problema do cliente, nas palavras dele.
+2. O que vou entregar, em até 5 itens.
+3. Prazo, com data.
+4. Preço total e forma de pagamento: [SUAS CONDIÇÕES].
+5. Próximo passo: uma pergunta simples, de sim ou não.</p>
+<p>## Tom
+Direto, educado, frases curtas. Nada de “prezado” nem “venho por meio desta”. Assine como [SEU NOME].</p>
+<p>## Antes de entregar
+Confira cada rascunho com estes critérios. Se algum falhar, refaça antes de me mostrar. No fim, mostre a lista marcada.
+- O preço aparece com valor exato?
+- O prazo aparece com data?
+- Cabe em uma página?
+- Nenhuma palavra técnica ficou sem explicação?
+- O nome do cliente está escrito certo?
+- O próximo passo é uma pergunta de sim ou não?</p>
+<p>Tem propostas que fecharam? Mande junto pro Claude e peça pra guardar num exemplos.md dentro da skill. Exemplo bom ensina mais que instrução.</p>
+<p>Bônus: pra skill funcionar de primeira
+Uma skill, uma tarefa</p>
+<p>Várias skills pequenas funcionam melhor que uma gigante que tenta fazer tudo. O Claude combina as skills sozinho quando precisa.</p>
+<p>A descrição decide quando ela entra</p>
+<p>O Claude lê a descrição pra saber quando usar a skill. Diga o que ela faz e as palavras que você usa quando pede essa tarefa.</p>
+<p>Teste com pedidos diferentes</p>
+<p>Depois de subir, peça a tarefa de 3 ou 4 jeitos. Se a skill não entrar, ajuste a descrição.</p>
+<p>Skill não é projeto</p>
+<p>O projeto guarda um contexto fixo que fica sempre aberto. A skill é um jeito de fazer uma tarefa, que só abre quando ela aparece, em qualquer conversa.</p>
+<p>Só instale skill de quem você confia</p>
+<p>Skill pode trazer instruções e programas. Antes de subir uma skill pronta de outra pessoa, leia os arquivos.</p>
+<p>Links
+Palestra “Don&#x27;t Build Agents, Build Skills Instead”
+Anthropic no AI Engineer (YouTube, em inglês)
+Usar skills no Claude
+Central de ajuda do Claude
+Como criar skills personalizadas
+Central de ajuda do Claude
+Skills de exemplo da Anthropic
+GitHub (anthropics/skills)
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela tarefa que mais te irrita repetir, não pela mais difícil. Uma skill pequena que você usa toda semana vale mais que uma enorme que fica parada. E toda vez que você corrigir o Claude duas vezes pelo mesmo motivo, isso é sinal: vira linha na skill.</p></div><h2>Downloads e links</h2><p class="dl">Links de download</p><div class="tblwrap"><table><tbody><tr><td>PDF do guia</td><td><a href="https://guias.avoraai.io/n45/guia.pdf">https://guias.avoraai.io/n45/guia.pdf</a></td><td>Caminho padrão /n45/guia.pdf (não baixado)</td></tr></tbody></table></div><p class="lbl">Todos os links da página</p><div class="tblwrap"><table><thead><tr><th>Item</th><th>Endereço</th></tr></thead><tbody><tr><td>Guia n45</td><td><a href="https://guias.avoraai.io/n45/obrigado">https://guias.avoraai.io/n45/obrigado</a></td></tr><tr><td>Palestra “Don&#x27;t Build Agents, Build Skills Instead” Anthropic no AI Engineer (YouTube, em inglês)</td><td><a href="https://www.youtube.com/watch?v=CEvIs9y1uog">https://www.youtube.com/watch?v=CEvIs9y1uog</a></td></tr><tr><td>Usar skills no Claude Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">https://support.claude.com/en/articles/12512180-using-skills-in-claude</a></td></tr><tr><td>Como criar skills personalizadas Central de ajuda do Claude</td><td><a href="https://support.claude.com/en/articles/12512198-creating-custom-skills">https://support.claude.com/en/articles/12512198-creating-custom-skills</a></td></tr><tr><td>Skills de exemplo da Anthropic GitHub (anthropics/skills)</td><td><a href="https://github.com/anthropics/skills">https://github.com/anthropics/skills</a></td></tr><tr><td>Carrossel original @gut1n no Instagram</td><td><a href="https://www.instagram.com/p/DgR19_MIZKf/">https://www.instagram.com/p/DgR19_MIZKf/</a></td></tr><tr><td>Carrossel original (@gut1n)</td><td><a href="https://www.instagram.com/p/DgR19_MIZKf//">instagram.com/p/DgR19_MIZKf/</a></td></tr></tbody></table></div><footer>Guia Avora AI · autor @gut1n · arquivado em 30/11/2026 para consulta offline. Utm da origem: engenheiros-anthropic-skills-nao-agentes.</footer></div></body></html>
