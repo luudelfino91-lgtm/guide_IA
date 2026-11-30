@@ -1,5 +1,7 @@
 # Como atualizar o arquivo com guias novos
 
+> Visão geral do projeto e atualização automática diária: ver [README.md](README.md).
+
 Os guias novos da Avora AI saem em sequência (…, j99, **k10**, k11, …). O arquivo guarda cada guia em `fichas/<id>.html`
 e o `index.html` é o portfólio com busca. Atualizar = coletar o que saiu depois do último ID e regerar. São 4 passos.
 
