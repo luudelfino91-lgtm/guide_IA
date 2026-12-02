@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o80 · O roteiro de vibe coding em 8 passos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O roteiro de vibe coding em 8 passos</h1><p class="meta-line"><span class="id">o80</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o80/obrigado">ver original</a></p><div class="raw"><p>Vibe coding é criar um app conversando com a IA: você descreve o que quer e ela escreve o código. O erro mais comum é abrir a ferramenta, digitar faz um app pra mim e travar no meio. O que falta quase sempre não é a ferramenta, é a ordem.</p>
+<p>Este guia segue a ordem do carrossel. Em cada passo tem o que aprender e um prompt inicial pra colar no Claude Code. Troque o que está entre [colchetes] pelo seu projeto. Os prompts funcionam em outras ferramentas também, mas foram escritos pensando no Claude Code.</p>
+<p>Pra usar o Claude Code você precisa de um plano pago do Claude (Pro, Max, Ultra, Team ou Enterprise) ou de uma conta do Claude Console. Ele roda no terminal, no app do Claude pra computador e dentro do VS Code.</p>
+<p>A instalação e os 8 passos, na ordem</p>
+<h2>01 · Antes de tudo · Instale o Claude Code</h2>
+<p>Uma linha no terminal e o login</p>
+<p>No Mac ou no Linux, abra o Terminal, cole a linha abaixo e aperte Enter. No Windows, abra o PowerShell e use irm https://claude.ai/install.ps1 | iex.</p>
+<p>Depois crie uma pasta pro seu projeto, entre nela pelo terminal, digite claude e faça login com a sua conta do Claude. Se preferir não usar o terminal, o Claude Code também roda no app do Claude pra computador e no VS Code.</p>
+<div class="lbl2">Instalar (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · Passo 1 · Planeje antes de pedir o código</h2>
+<p>Seu primeiro trabalho é escrever o produto</p>
+<p>A IA constrói o que você descreve. Quanto mais claro o documento, melhor o código. Antes de qualquer tela, crie uma pasta pro projeto e peça ao Claude pra montar com você estes arquivos: PRD.md (o que o app faz e pra quem), DESIGN.md (visual, cores e telas), DADOS.md (o que o app guarda), FLUXOS.md (o caminho de quem usa) e TAREFAS.md (a ordem de construir).</p>
+<p>Depois rode /init no Claude Code: ele cria o CLAUDE.md, o arquivo de regras que ele lê sozinho no começo de toda conversa. Pra ele pensar antes de mexer em qualquer coisa, aperte Shift+Tab até aparecer plan mode: ele lê, propõe um plano e só edita depois que você aprovar.</p>
+<div class="lbl2">Prompt inicial</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero criar um app e ainda não escrevi nenhum código. A ideia é: [DESCREVA O APP EM 2 OU 3 FRASES]. Quem vai usar: [PÚBLICO]. Antes de programar, me faça até 10 perguntas, uma de cada vez, pra entender o que eu quero. Depois crie nesta pasta os arquivos PRD.md (o que o app faz e pra quem), DESIGN.md (visual, cores e cada tela), DADOS.md (o que o app precisa guardar), FLUXOS.md (cada passo que a pessoa faz) e TAREFAS.md (lista de tarefas pequenas, na ordem de construir). Escreva em português simples, sem jargão.</div></div>
+<h2>03 · Passo 2 · Escolha uma ferramenta e vá fundo</h2>
+<p>Trocar de ferramenta toda semana atrasa mais do que ajuda</p>
+<p>Tem opção pra todo gosto: Claude Code, Cursor, Codex, Copilot, Lovable, Bolt, v0, Replit. As que criam o app a partir de um pedido (Lovable, Bolt, v0) são rápidas pra começar. O Claude Code trabalha direto nos arquivos do seu projeto, roda comandos e vai até o app no ar.</p>
+<p>Escolha uma e use todo dia por algumas semanas. Aqui a escolha é o Claude Code. Se ainda não instalou, veja o primeiro bloco deste guia, Antes de tudo.</p>
+<div class="lbl2">Prompt inicial</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia os arquivos .md desta pasta e me explique, em português simples, o que você entendeu do app. Aponte o que ainda está confuso ou faltando no planejamento e me faça as perguntas pra completar. Depois me diga qual é a primeira tarefa do TAREFAS.md e como você pretende fazê-la, mas não comece ainda: espere eu aprovar.</div></div>
+<h2>04 · Passo 3 · Construa as telas e o banco de dados</h2>
+<p>Telas que funcionam no celular e dados guardados de verdade</p>
+<p>As telas são o que a pessoa vê e clica (o frontend). O banco de dados é onde ficam as informações: usuários, pedidos, anotações (o backend). Pra começar, uma combinação comum é Next.js nas telas e Supabase no banco, que já traz login e cadastro prontos.</p>
+<p>Vá uma tarefa por vez. Peça uma tela, abra no navegador, teste no celular e só depois siga.</p>
+<div class="lbl2">Prompt inicial</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Siga o PRD.md, o DESIGN.md e o DADOS.md. Monte a base do app com Next.js e Supabase. Faça só a primeira tarefa do TAREFAS.md: [TAREFA]. As telas precisam funcionar bem no celular e no computador. Crie o login e o cadastro pelo Supabase, e as tabelas do banco a partir do DADOS.md. No fim, me diga como abrir o app no meu navegador e o que eu preciso configurar no Supabase, passo a passo, como se eu nunca tivesse usado.</div></div>
+<h2>05 · Passo 4 · Conecte APIs e integrações</h2>
+<p>É aqui que o app ganha superpoderes</p>
+<p>API é o jeito de um app conversar com outro. Com ela, o seu app usa a IA do Claude, cobra pelo Stripe, manda e-mail pelo Resend ou mensagem pelo WhatsApp. Cada serviço te dá uma chave de API, que funciona como uma senha: ela nunca vai dentro do código. Webhook é quando um serviço avisa o seu app que algo aconteceu, como um pagamento aprovado.</p>
+<div class="lbl2">Prompt inicial</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero ligar o app a [SERVIÇO: API do Claude, Stripe, Resend…] pra [O QUE VOCÊ QUER QUE ACONTEÇA]. Antes de programar, me explique em palavras simples como essa integração funciona e o que eu preciso criar na conta do serviço. Guarde as chaves só no arquivo .env (nunca no código) e confira se o .env está no .gitignore. Se precisar de webhook, me explique pra que ele serve neste caso e como testar.</div></div>
+<h2>06 · Passo 5 · Teste e deixe o app seguro</h2>
+<p>Um app que funciona não é o mesmo que um app seguro</p>
+<p>Código de IA nem sempre está certo. Quando der erro, copie a mensagem inteira e cole pro Claude, sem resumir. Teste os casos estranhos: campo vazio, texto errado, um texto gigante. O Playwright testa o app como uma pessoa, clique por clique, e o Claude Code pode escrever esses testes pra você.</p>
+<p>Na segurança, o básico: chaves só no .env, conferir tudo o que a pessoa digita, login de um serviço pronto (como o do Supabase) e cada usuário vendo só os próprios dados. No Supabase isso se chama Row Level Security.</p>
+<div class="lbl2">Prompt inicial</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Revise o app como se você fosse um testador e um especialista em segurança. 1) Liste os caminhos principais de quem usa e escreva testes com Playwright pra eles. 2) Teste campo vazio, texto errado e texto gigante em cada formulário. 3) Confira se alguma chave ou senha está no código ou pode ir pro GitHub. 4) Confira se cada usuário só consegue ver e mudar os próprios dados (Row Level Security no Supabase). Me mostre o que encontrou numa lista simples, do mais grave pro menos grave, e só corrija depois que eu aprovar.</div></div>
+<h2>07 · Passo 6 · Salve cada versão com Git e GitHub</h2>
+<p>Guarde o que funciona e desfaça qualquer erro</p>
+<p>Git guarda o histórico do projeto. Cada commit é um ponto salvo pra voltar depois. Uma branch é uma cópia pra testar uma ideia sem quebrar o que já funciona. O GitHub guarda tudo na internet, e é grátis pra começar. O arquivo .gitignore diz o que nunca sobe, como o .env com as chaves.</p>
+<p>No próprio Claude Code, /rewind (ou Esc duas vezes com o campo vazio) volta os arquivos que ele editou pra um ponto anterior da conversa. Não substitui o Git: arquivo mudado só por comando de terminal não volta.</p>
+<div class="lbl2">Prompt inicial</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Configure o Git neste projeto e me explique cada passo em português simples. Crie um .gitignore que deixe de fora o .env, as chaves e as pastas que não precisam subir. Faça o primeiro commit com uma mensagem clara. Depois me ensine a criar um repositório privado no GitHub e enviar o projeto pra lá. Daqui pra frente, ao terminar cada tarefa que funcionar, me sugira um commit.</div></div>
+<h2>08 · Passo 7 · Publique e lance o seu projeto</h2>
+<p>Do seu computador pro mundo</p>
+<p>Publicar é colocar o app num endereço que qualquer pessoa abre. Vercel, Netlify, Cloudflare e Replit fazem isso, e a Vercel combina bem com Next.js. As chaves do .env vão no painel da hospedagem, como variáveis de ambiente. Um domínio próprio (seuapp.com.br) passa mais confiança que um link aleatório. E antes de divulgar, abra o link no celular e teste tudo.</p>
+<div class="lbl2">Prompt inicial</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero publicar o app na [Vercel / Netlify / outra]. Antes, confira se ele está pronto: o build passa sem erro, nenhuma chave está no código e o .env.example lista todas as variáveis que a hospedagem precisa (sem os valores). Depois me guie, um passo de cada vez, pra conectar o repositório do GitHub, cadastrar as variáveis de ambiente no painel e ligar o meu domínio [SEU DOMÍNIO]. No fim, me passe uma lista do que testar no celular.</div></div>
+<h2>09 · Passo 8 · Construa 4 projetos e mostre o que fez</h2>
+<p>Estudar ajuda, construir ensina</p>
+<p>Quatro projetos completos, no ar, ensinam mais que meses de curso. Ideias pra começar: gerador de currículo (Next.js + API do Claude + Supabase), chatbot de atendimento que responde com os seus documentos (React + API do Claude), bot de pedidos no WhatsApp pra uma loja (n8n + WhatsApp + planilha) e controle de gastos que lê o comprovante e soma o gasto (Next.js + API do Claude + Supabase).</p>
+<p>Pra cada um: um README com prints e o que o app faz, o link no ar e um post contando o que você aprendeu. Depois, melhore um pouco toda semana.</p>
+<div class="lbl2">Prompt inicial</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero transformar este projeto em portfólio. 1) Escreva um README.md em português com: o problema que o app resolve, para quem é, as principais funções, as ferramentas usadas, como rodar e um espaço para prints. 2) Sugira 3 melhorias pequenas que eu consigo fazer numa semana cada. 3) Escreva um rascunho de post curto contando o que eu construí e o que aprendi, sem exagero e sem prometer o que o app não faz.</div></div>
+<p>Bônus: pra não travar no meio
+Uma tarefa por conversa</p>
+<p>Peça uma coisa pequena, teste e siga. Pedido gigante de uma vez é o jeito mais rápido de travar.</p>
+<p>Peça o plano antes do código</p>
+<p>Com Shift+Tab até o plan mode, o Claude lê, propõe e só edita depois que você aprovar.</p>
+<p>Errou? Volte e tente de novo</p>
+<p>Use o /rewind pra desfazer a última edição do Claude, ou volte pro último commit do Git.</p>
+<p>Cole o erro inteiro</p>
+<p>A mensagem de erro completa, com o que você estava fazendo, resolve mais rápido que qualquer resumo.</p>
+<p>Atualize o CLAUDE.md</p>
+<p>Toda vez que você corrigir o Claude na mesma coisa duas vezes, escreva a regra no CLAUDE.md.</p>
+<p>DICA DO GUTIN</p>
+<p>Não pule o passo 1. Meia hora escrevendo o PRD.md e o TAREFAS.md economiza dias de retrabalho, porque o Claude passa a construir o que você quer, e não o que ele imaginou. E comece pequeno: um app com uma função que funciona vale mais que dez funções pela metade.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Começar no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md e memória Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permission-modes">Modo de planejamento Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/checkpointing">Desfazer com /rewind Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://supabase.com/docs">Supabase Banco de dados e login</a><span>supabase.com</span></li><li><a href="https://playwright.dev">Playwright Testes automáticos</a><span>playwright.dev</span></li><li><a href="https://github.com">GitHub Guardar o código</a><span>github.com</span></li><li><a href="https://vercel.com/docs">Vercel Publicar o app</a><span>vercel.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o53 · Vídeos animados “Nessa cidade…” com 5 robôs de IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Vídeos animados “Nessa cidade…” com 5 robôs de IA</h1><p class="meta-line"><span class="id">o53</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o53/obrigado">ver original</a></p><div class="raw"><p>O formato é sempre o mesmo: uma regra estranha, um garoto que não se encaixa, o perigo aumentando e uma reviravolta no fim. Personagens de bloquinho, uma cidade pequena e um narrador rápido e seco, que começa com Nessa cidade…. Como a fórmula não muda, dá pra dividir o trabalho entre 5 robôs.</p>
+<p>Cada robô é um subagente do Claude Code: um arquivo de texto com a função dele. Um prompt chama os 5, um depois do outro.</p>
+<p>A verdade sobre o que é de quem: o Claude escreve a história, os pedidos de imagem e comanda os programas do seu computador. Ele não desenha: as imagens saem do Nano Banana, o gerador de imagens do Google que fica no Gemini. A voz sai da ElevenLabs e a edição sai do ffmpeg, um programa gratuito de vídeo que o Claude Code usa por você. Você gera as imagens, revisa e posta.</p>
+<p>Montando os 5 robôs</p>
+<h2>01 · A lista das ferramentas</h2>
+<p>O que cada uma faz no vídeo</p>
+<p>Claude Code: roda os 5 robôs. Precisa de uma assinatura paga do Claude (os planos estão em claude.com/pricing).</p>
+<p>Gemini com o Nano Banana: desenha o personagem e as cenas. Tem uso grátis com limite, e os planos pagos liberam mais.</p>
+<p>ElevenLabs: gera a narração e o tempo de cada palavra, que vira a legenda. Tem plano grátis pra testar. A chave de API fica no seu perfil, em API Keys.</p>
+<p>ffmpeg: junta as cenas, a voz e a legenda num vídeo 9:16. É gratuito. Se não tiver, o Claude Code te ajuda a instalar no próximo passo.</p>
+<h2>02 · Crie a pasta dos vídeos</h2>
+<p>Tudo organizado num lugar só</p>
+<p>Crie uma pasta chamada nessa-cidade, abra o Claude Code dentro dela e cole o pedido abaixo. Ele monta as pastas, confere o ffmpeg e escreve as regras do formato.</p>
+<div class="lbl2">Cole no Claude Code, dentro da pasta nessa-cidade</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Prepare esta pasta para uma série de vídeos animados no formato &quot;Nessa cidade…&quot;.
+
+1. Crie as pastas: roteiros, personagens, cenas, audio, videos.
+2. Veja se o ffmpeg está instalado (ffmpeg -version) e se ele tem o filtro de legenda (ffmpeg -filters | grep subtitles). Se faltar algo, me explique como instalar no meu sistema e instale com a minha autorização.
+3. Crie um arquivo .env com a linha ELEVENLABS_API_KEY= (eu mesmo vou colar a chave depois) e um .gitignore com .env dentro.
+4. Crie um CLAUDE.md com as regras do formato:
+- Vídeos em português do Brasil, de 30 a 50 segundos, em pé (9:16).
+- Sempre começa com &quot;Nessa cidade…&quot; e segue a fórmula: regra estranha, garoto que não se encaixa, perigo aumentando, reviravolta.
+- Personagens e cidade em estilo 3D de bloquinhos, inventados. Nada de personagem, marca ou jogo que já existe.
+- História para todas as idades: sem violência explícita.
+- Nenhum vídeo é publicado sem a minha revisão.</div></div>
+<h2>03 · Robô 1: o roteirista</h2>
+<p>Inventa a regra e escreve o roteiro</p>
+<p>Agora os 5 robôs. Cada um é um arquivo .md dentro de .claude/agents/. Crie os arquivos você mesmo ou cole o texto no Claude Code e peça: salve isto como .claude/agents/&lt;nome&gt;.md.</p>
+<div class="lbl2">.claude/agents/roteirista.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: roteirista
+description: Inventa a regra e escreve o roteiro de um vídeo &quot;Nessa cidade…&quot;. Use primeiro.
+tools: Read, Write
+---
+
+Você escreve roteiros de vídeos animados no formato &quot;Nessa cidade…&quot;, em português do Brasil falado.
+
+Se eu não mandar uma regra, invente uma: estranha, simples de entender e que dá vontade de saber o que acontece.
+
+Estrutura (de 90 a 130 palavras, uns 30 a 45 segundos de fala):
+1. A REGRA: começa com &quot;Nessa cidade,&quot; e diz a regra em uma frase.
+2. O GAROTO: um garoto novo, que não se encaixa, quebra a regra.
+3. O PERIGO: 2 ou 3 frases em que a coisa só piora.
+4. A REVIRAVOLTA: uma última frase que muda tudo o que a pessoa achava.
+
+Regras:
+- Frases curtas, uma ideia por frase, como um narrador rápido e seco.
+- Nada de violência explícita.
+- Divida o texto em 6 a 8 CENAS e diga, em cada uma, o que aparece na tela.
+
+Salve em roteiros/&lt;nome-curto&gt;.md com: a regra, a narração (só o texto falado) e a lista de cenas.</div></div>
+<h2>04 · Robô 2: o elenco</h2>
+<p>Cria o personagem e escreve o pedido da imagem</p>
+<p>O elenco descreve os personagens e escreve o pedido pro Nano Banana. Você cola o pedido no Gemini, salva a imagem e segue: o personagem fica igual em todas as cenas porque você anexa essa mesma imagem em cada cena.</p>
+<div class="lbl2">.claude/agents/elenco.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: elenco
+description: Cria os personagens do roteiro e escreve o pedido de imagem de cada um para o Nano Banana. Use depois do roteirista.
+tools: Read, Write
+---
+
+Você cria os personagens de um vídeo &quot;Nessa cidade…&quot;.
+
+1. Leia o roteiro em roteiros/.
+2. Para o garoto e para no máximo 2 outros personagens, defina: nome, idade, roupa, cores e o jeito de ser (em uma linha).
+3. Escreva, para cada um, um pedido de imagem em português neste modelo:
+&quot;Ficha de personagem em 3D, estilo bloquinhos de brinquedo com formas lisas e arredondadas (sem pinos, sem marca, sem logo): [descrição]. O mesmo personagem 3 vezes lado a lado, de corpo inteiro: de frente, de lado e de costas. Fundo cinza-escuro liso. Sem texto, letras ou números.&quot;
+4. Salve em personagens/&lt;nome-curto&gt;.md e me diga: &quot;Cole cada pedido no Gemini (Criar imagens), salve como personagens/&lt;nome&gt;.png e me avise.&quot;</div></div>
+<h2>05 · Robô 3: o cenário</h2>
+<p>Monta a cidade e cada cena do vídeo</p>
+<p>O cenário escreve um pedido de imagem por cena, sempre no mesmo estilo e no formato em pé. Gere uma por uma no Gemini, anexando a ficha do personagem que aparece na cena, e salve na pasta cenas com o número.</p>
+<div class="lbl2">.claude/agents/cenario.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: cenario
+description: Escreve o pedido de imagem de cada cena do roteiro para o Nano Banana. Use depois do elenco.
+tools: Read, Write
+---
+
+Você monta a cidade e as cenas de um vídeo &quot;Nessa cidade…&quot;.
+
+1. Leia o roteiro (lista de cenas) e as fichas em personagens/.
+2. Defina a cidade uma vez: 3 ou 4 lugares principais (ex.: a quadra, a escola, a rua das casas), a hora do dia e as cores. Mantenha igual em todas as cenas.
+3. Para cada cena, escreva um pedido de imagem em português neste modelo:
+&quot;Cena de animação 3D em estilo bloquinhos de brinquedo, formas lisas e arredondadas, sem marca nem logo. Formato vertical 9:16. [lugar, hora do dia e luz]. [o que o personagem faz e a expressão dele]. Use o personagem da imagem anexada, igualzinho. Deixe o terço de baixo da imagem sem nada importante (é onde entra a legenda). Sem texto, letras ou números.&quot;
+4. Salve em cenas/pedidos.md, numerados (cena-01, cena-02…), e diga qual ficha anexar em cada um.
+5. Termine com: &quot;Gere cada cena no Gemini, salve como cenas/cena-01.png, cena-02.png… e me avise.&quot;</div></div>
+<p>No Gemini: abra uma conversa, escolha Criar imagens, anexe a ficha do personagem e cole o pedido da cena. Se a imagem vier com texto ou com o personagem diferente, peça refaça igual, sem texto e com o personagem da imagem anexada.</p>
+<h2>06 · Robô 4: a voz</h2>
+<p>Narrador rápido e seco, com o tempo de cada palavra</p>
+<p>A voz manda a narração pra ElevenLabs e pede também o tempo de cada letra falada. É com esse tempo que a legenda entra certinha. A chave fica no .env, nunca no robô.</p>
+<p>Escolha uma voz séria na biblioteca da ElevenLabs e troque o ID_DA_VOZ pelo código dela.</p>
+<div class="lbl2">.claude/agents/voz.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: voz
+description: Gera a narração e o tempo de cada palavra pela API da ElevenLabs. Use depois do cenario.
+tools: Read, Bash, Write
+---
+
+Você transforma a narração do roteiro em áudio.
+
+1. Leia o roteiro em roteiros/ e pegue só o texto falado.
+2. Carregue a chave com: set -a; source .env; set +a
+3. Chame a API &quot;Create speech with timing&quot; da ElevenLabs e salve a resposta:
+curl -s -X POST &quot;https://api.elevenlabs.io/v1/text-to-speech/ID_DA_VOZ/with-timestamps&quot; -H &quot;xi-api-key: $ELEVENLABS_API_KEY&quot; -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;text&quot;: &quot;&lt;texto&gt;&quot;, &quot;model_id&quot;: &quot;eleven_multilingual_v2&quot;}&#x27; -o audio/&lt;nome-curto&gt;.json
+4. Do JSON, salve o campo audio_base64 decodificado como audio/&lt;nome-curto&gt;.mp3.
+5. Com o campo alignment (characters, character_start_times_seconds, character_end_times_seconds), monte a lista de palavras com início e fim e salve em audio/&lt;nome-curto&gt;-palavras.json.
+6. Confira a duração com o ffprobe. Se passar de 50 segundos, avise e peça ao roteirista para cortar.
+7. Nunca mostre a chave na tela.</div></div>
+<h2>07 · Robô 5: a edição</h2>
+<p>Junta cenas, voz e legenda no 9:16</p>
+<p>A edição usa o ffmpeg: cada imagem vira um trecho com um zoom lento, a narração entra por baixo e a legenda aparece de 2 em 2 palavras, no tempo da fala.</p>
+<div class="lbl2">.claude/agents/edicao.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: edicao
+description: Monta o vídeo 9:16 com as cenas, a narração e a legenda usando o ffmpeg. Use por último.
+tools: Read, Bash, Write
+---
+
+Você edita vídeos verticais com o ffmpeg.
+
+1. Leia o roteiro (qual frase é de qual cena), audio/&lt;nome-curto&gt;-palavras.json e confira se existem todas as imagens cenas/cena-XX.png. Se faltar alguma, pare e me diga qual.
+2. Calcule quanto tempo cada cena fica na tela: do começo da primeira palavra da frase dela até o começo da frase seguinte.
+3. Transforme cada imagem num trecho de 1080x1920 com um zoom lento (de 100% a 110%), preenchendo a tela sem faixas pretas.
+4. Junte os trechos na ordem e coloque a narração como áudio.
+5. Crie uma legenda .ass com 2 palavras por vez, no tempo das palavras: letra grande, branca, em negrito, com fundo preto arredondado, no terço de baixo da tela. Queime a legenda no vídeo.
+6. Exporte em MP4 (H.264, AAC, 30 quadros por segundo) em videos/&lt;nome-curto&gt;.mp4 e confira a duração.
+
+Se algum comando do ffmpeg falhar, leia o erro e corrija antes de seguir.</div></div>
+<h2>08 · O prompt completo</h2>
+<p>Uma regra entra, um vídeo pronto sai</p>
+<p>Com os 5 arquivos salvos, abra o Claude Code na pasta e cole o prompt abaixo. Ele chama um robô de cada vez e para nas duas vezes em que precisa de você: pra gerar as imagens no Gemini.</p>
+<p>Pra chamar um robô sozinho, digite @ e escolha na lista, ou escreva, por exemplo, @agent-roteirista.</p>
+<div class="lbl2">Cole no Claude Code (o prompt completo)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faz um vídeo novo do formato &quot;Nessa cidade…&quot;. Regra: [ESCREVA A REGRA ou deixe &quot;invente uma&quot;].
+
+Use os subagentes nesta ordem, passando o resultado de um para o outro:
+1. roteirista: regra, narração e lista de cenas. Me mostre o roteiro e espere eu aprovar.
+2. elenco: fichas e pedidos de imagem dos personagens. Espere eu gerar as imagens no Gemini e avisar.
+3. cenario: pedido de imagem de cada cena. Espere eu gerar todas e avisar.
+4. voz: narração em áudio e o tempo de cada palavra.
+5. edicao: vídeo 9:16 com as cenas, a narração e a legenda.
+
+No fim, me mostre o caminho do vídeo e a duração, e espere a minha revisão. Não publique nada.</div></div>
+<p>Assista antes de postar. Se algo não ficou bom, peça só aquela etapa de novo: edicao, deixa a cena 3 mais tempo na tela ou voz, gera de novo mais devagar.</p>
+<h2>09 · 15 ideias de regras</h2>
+<p>Pra começar a série</p>
+<p>1. Nessa cidade, ninguém pode falar depois das 8 da noite.</p>
+<p>2. Nessa cidade, todo aluno novo passa por um teste no primeiro dia.</p>
+<p>3. Nessa cidade, tem um jogador escondido em todo jogo de basquete.</p>
+<p>4. Nessa cidade, ninguém pode sorrir na foto da escola.</p>
+<p>5. Nessa cidade, quem perde no basquete troca de casa.</p>
+<p>6. Nessa cidade, o sino toca 13 vezes à meia-noite.</p>
+<p>7. Nessa cidade, ninguém pode olhar pra janela da casa amarela.</p>
+<p>8. Nessa cidade, todo mundo usa boné vermelho, menos um garoto.</p>
+<p>9. Nessa cidade, o ônibus da escola nunca para no último ponto.</p>
+<p>10. Nessa cidade, é proibido assobiar na rua.</p>
+<p>11. Nessa cidade, toda sexta-feira alguém some da lista de chamada.</p>
+<p>12. Nessa cidade, ninguém pode entrar na quadra depois que as luzes apagam.</p>
+<p>13. Nessa cidade, cada criança ganha um número no dia em que chega.</p>
+<p>14. Nessa cidade, o sorvete só é vendido para quem sabe a senha.</p>
+<p>15. Nessa cidade, ninguém pode correr, nem quando está atrasado.</p>
+<p>Bônus: pra série ficar boa
+O mesmo personagem em todas as cenas</p>
+<p>Gere a ficha do personagem primeiro e anexe essa imagem em todo pedido de cena. Sem a ficha, cada imagem sai com um garoto diferente.</p>
+<p>Nada de personagem que já existe</p>
+<p>Os bonecos de bloquinho são seus: não peça o visual de um jogo, de um desenho ou de uma marca. Se a imagem sair parecida com algo conhecido, gere de novo.</p>
+<p>Quer movimento de verdade?</p>
+<p>O zoom lento do ffmpeg já dá vida às cenas. Se quiser os personagens se mexendo, anime cada imagem num gerador de vídeo por imagem e peça à edição pra usar os vídeos no lugar das fotos.</p>
+<p>Uma regra boa vale mais que a edição</p>
+<p>O que segura a pessoa é a regra e a reviravolta. Teste várias regras com o roteirista antes de gerar as imagens: elas são a parte que mais dá trabalho.</p>
+<p>DICA DO GUTIN</p>
+<p>Faça os 3 primeiros vídeos com o mesmo garoto e a mesma cidade, mudando só a regra. Você reaproveita as fichas e boa parte das cenas, e a série ganha cara de série. Depois que o fluxo estiver redondo, aí sim invente personagens novos.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes do Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://gemini.google/br/overview/image-generation/?hl=pt-BR">Criar imagens no Gemini (Nano Banana) Página oficial do Google</a><span>gemini.google</span></li><li><a href="https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps">Voz com o tempo de cada palavra (API) Documentação da ElevenLabs</a><span>elevenlabs.io</span></li><li><a href="https://ffmpeg.org/download.html">ffmpeg (download gratuito) Site oficial</a><span>ffmpeg.org</span></li><li><a href="https://www.instagram.com/p/DgbWx3IoUbm/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

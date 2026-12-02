@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o81 · A linha de cada conector pra ligar no Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A linha de cada conector pra ligar no Claude Code</h1><p class="meta-line"><span class="id">o81</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o81/obrigado">ver original</a></p><div class="raw"><p>O Claude Code já vem com o básico: lê e cria arquivos no seu computador, roda comandos e faz buscas simples na web. Um conector é um plugue que dá a ele uma habilidade nova. O nome técnico é MCP. Você liga uma vez e o Claude usa sozinho quando a tarefa pede.</p>
+<p>Aqui estão os cinco do carrossel, cada um com a linha pronta pra colar no Terminal (o mesmo lugar onde você abre o Claude Code). Se preferir, cole a linha dentro do próprio Claude Code e peça: &quot;adiciona esse conector pra mim&quot;. Tudo foi conferido nas páginas oficiais em 2 de dezembro de 2026, e os links estão no fim.</p>
+<p>Os cinco, um por um</p>
+<h2>01 · Antes de tudo: como um conector entra</h2>
+<p>Uma linha no Terminal</p>
+<p>Todo conector entra com o mesmo comando: claude mcp add, depois o nome que você escolhe e o endereço do conector (um link na internet ou um programa que roda no seu computador).</p>
+<div class="lbl2">Ver os conectores ligados (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp list</div></div>
+<p>Dentro do Claude Code, digite /mcp: ali aparecem os conectores ligados e é por ali que você entra na conta quando um deles pede login.</p>
+<p>Quer tirar um? claude mcp remove seguido do nome, por exemplo claude mcp remove firecrawl.</p>
+<h2>02 · Perplexity: pesquisa a fundo, com as fontes</h2>
+<p>Precisa de chave da API, pago por uso</p>
+<p>O Claude Code já faz buscas simples. Com o Perplexity, ele pesquisa na web com informação de agora, traz as fontes e tem um modo de pesquisa a fundo, que pode levar alguns minutos.</p>
+<p>Importante: cada pesquisa é cobrada na sua conta de API do Perplexity, por uso. Crie a conta em console.perplexity.ai, ponha crédito e gere uma chave. Depois rode, trocando SUA_CHAVE pela sua chave:</p>
+<div class="lbl2">Ligar o Perplexity (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http perplexity https://api.perplexity.ai/mcp --header &quot;Authorization: Bearer SUA_CHAVE&quot;</div></div>
+<p>Pra testar: &quot;Pesquisa a fundo como estão os preços dos meus concorrentes e me traz as fontes.&quot;</p>
+<p>A chave é como uma senha que gasta dinheiro: não mande pra ninguém e não cole em print.</p>
+<h2>03 · Firecrawl: o Claude lê qualquer página</h2>
+<p>Grátis, sem conta pra começar</p>
+<p>Você passa um endereço e o Firecrawl entrega ao Claude a página inteira em texto limpo, sem você copiar e colar. Também faz busca na web e converte arquivos em texto.</p>
+<p>O endereço abaixo funciona sem conta e sem chave, com limite de uso. Sem conta você tem três funções: ler uma página, buscar e converter arquivo.</p>
+<div class="lbl2">Ligar o Firecrawl (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp</div></div>
+<p>Pra testar: &quot;Lê o site da minha concorrente e me faz uma tabela com os produtos e os preços.&quot;</p>
+<p>Quando quiser mais (ler um site inteiro, mapear todas as páginas), crie a conta grátis no Firecrawl: o plano Free dá 1.000 créditos por mês e não pede cartão.</p>
+<h2>04 · Playwright: o Claude ganha mãos</h2>
+<p>Grátis, feito pela Microsoft</p>
+<p>O Playwright dá ao Claude um navegador próprio. Ele abre páginas, clica em botões, preenche formulários e testa o site que acabou de criar. É da Microsoft, é grátis e o projeto tem mais de 40 mil estrelas no GitHub.</p>
+<p>Ele roda no seu computador e precisa do Node.js 20 ou mais novo (link no fim). Com o Node.js instalado, rode:</p>
+<div class="lbl2">Ligar o Playwright (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add playwright npx @playwright/mcp@latest</div></div>
+<p>Pra testar: &quot;Abre o meu site, testa o formulário de contato e me diz se alguma coisa quebrou.&quot;</p>
+<h2>05 · PostHog: os números de verdade do seu site</h2>
+<p>Precisa de conta no PostHog, grátis pra começar</p>
+<p>O PostHog registra o que as pessoas fazem no seu site: por onde passam, onde desistem, que erros aparecem. Com o conector, você pergunta e o Claude responde com os seus dados, não no chute.</p>
+<p>Por isso ele só serve se o PostHog já estiver no seu site. O plano Free não pede cartão. Com ele instalado, rode:</p>
+<div class="lbl2">Ligar o PostHog (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http posthog https://mcp.posthog.com/mcp -s user</div></div>
+<p>O -s user deixa o conector ligado em todas as suas pastas, não só na atual. No primeiro uso, o Claude Code pede pra você entrar na conta do PostHog.</p>
+<p>Pra testar: &quot;Em que etapa da compra as pessoas mais desistem no meu site?&quot;</p>
+<h2>06 · Composio: os seus outros apps</h2>
+<p>Precisa de conta na Composio, plano Free</p>
+<p>Em vez de ligar app por app, a Composio liga o Claude em mais de 1.500 apps por um caminho só: Gmail, Slack, Notion, GitHub e muito mais. Você conecta cada app uma vez e o Claude age nele.</p>
+<p>Pro Claude Code, a página oficial manda instalar o programa da Composio, entrar na conta e ligar no Claude. São três linhas, uma de cada vez:</p>
+<div class="lbl2">Ligar a Composio (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://composio.dev/install | sh
+composio login
+composio setup --target claude</div></div>
+<p>Depois da primeira linha, feche e abra o Terminal antes da segunda. O composio login abre o navegador pra você entrar ou criar a conta (o plano Free custa US$ 0).</p>
+<p>Pra testar: &quot;Resume os e-mails não lidos que chegaram hoje no meu Gmail.&quot; Se o Gmail ainda não estiver conectado, o Claude te manda um link pra autorizar.</p>
+<p>Bônus: cuidados antes de ligar
+Comece pelos dois grátis</p>
+<p>O Firecrawl e o Playwright não pedem conta. Ligue os dois, teste com uma tarefa de verdade e só depois parta pros que pedem conta.</p>
+<p>Leia antes de aprovar</p>
+<p>O Claude Code pede permissão antes de usar um conector. Leia o que ele vai fazer, principalmente quando for mandar e-mail ou preencher formulário em seu nome.</p>
+<p>Fique de olho no que é pago</p>
+<p>O Perplexity cobra cada pesquisa pela API. O Firecrawl, o PostHog e a Composio têm plano grátis com limite. O Playwright é grátis.</p>
+<p>Só endereços oficiais</p>
+<p>Um conector pode ver as suas contas. Copie as linhas deste guia ou das páginas oficiais abaixo, nunca de fonte desconhecida.</p>
+<p>DICA DO GUTIN</p>
+<p>Liga hoje só o Firecrawl e o Playwright: uma linha cada, sem conta. Pede pro Claude ler o site de um concorrente e testar o seu. Quando ver os dois funcionando, aí vale ligar os que pedem conta.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/mcp">Conectores (MCP) no Claude Code Documentação oficial (em inglês)</a><span>code.claude.com</span></li><li><a href="https://github.com/perplexityai/modelcontextprotocol">Perplexity Página oficial do conector (em inglês)</a><span>github.com</span></li><li><a href="https://console.perplexity.ai">Conta de API do Perplexity Para gerar a chave</a><span>console.perplexity.ai</span></li><li><a href="https://github.com/firecrawl/firecrawl-mcp-server">Firecrawl Página oficial do conector (em inglês)</a><span>github.com</span></li><li><a href="https://github.com/microsoft/playwright-mcp">Playwright Página oficial da Microsoft (em inglês)</a><span>github.com</span></li><li><a href="https://nodejs.org">Node.js Para o Playwright</a><span>nodejs.org</span></li><li><a href="https://posthog.com/docs/model-context-protocol/claude-code">PostHog no Claude Code Documentação oficial (em inglês)</a><span>posthog.com</span></li><li><a href="https://docs.composio.dev/docs/agent-plugins">Composio no Claude Code Documentação oficial (em inglês)</a><span>docs.composio.dev</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

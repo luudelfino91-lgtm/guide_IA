@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o70 · Edite vídeo de imóvel com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Edite vídeo de imóvel com o Claude</h1><p class="meta-line"><span class="id">o70</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o70/obrigado">ver original</a></p><div class="raw"><p>Quem edita é o Claude Code, a versão do Claude que trabalha com os arquivos do seu computador e roda programas por você. Sozinho ele não mexe em vídeo: quem dá essa habilidade é o HyperFrames, um editor de vídeo aberto e grátis da HeyGen, feito pra ser usado por IA. Ele transcreve a fala, recorta você do fundo, faz legenda, gráficos e som, e exporta o MP4.</p>
+<p>Você grava o tour do imóvel no celular, coloca o arquivo numa pasta e cola um prompt. O Claude mostra o plano, espera o seu ok e faz a edição em 5 etapas, mostrando o resultado de cada uma.</p>
+<p>O Claude Code está nos planos pagos do Claude (Pro, Max, Ultra, Team e Enterprise). O HyperFrames é grátis e roda no seu computador. Nos prompts, o que está entre [colchetes] você troca pelo seu.</p>
+<p>Do zero ao Reel pronto</p>
+<h2>01 · Instala o Claude Code</h2>
+<p>Uma vez só</p>
+<p>No Mac ou no Linux, abra o Terminal e cole o comando abaixo. No Windows, o comando está na página oficial de instalação (link no fim do guia). Depois, digite claude e entre com a sua conta do Claude.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · Instala o HyperFrames no Claude Code</h2>
+<p>As skills que ensinam o Claude a editar vídeo</p>
+<p>No Terminal, rode os dois comandos abaixo, um de cada vez. O primeiro adiciona a loja de plugins do HyperFrames, e o segundo instala o plugin.</p>
+<div class="lbl2">Comandos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</div></div>
+<p>O HyperFrames precisa de dois programas no computador: o Node.js 22.19 ou mais novo e o FFmpeg. Não precisa instalar na mão: abra o Claude Code e mande o prompt abaixo.</p>
+<h2>03 · Confere o que falta</h2>
+<p>O Claude instala pra você</p>
+<p>Cole no Claude Code. Ele confere e pede a sua permissão antes de instalar qualquer coisa.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Confira se o meu computador tem o Node.js 22.19 ou mais novo e o FFmpeg, que o HyperFrames precisa. Se faltar algum, me explique o que vai instalar e instale. No fim, me diga se está tudo pronto pra editar vídeo.</div></div>
+<h2>04 · Grava o vídeo pensando na edição</h2>
+<p>É aqui que a edição fica boa</p>
+<p>Grave em pé no celular (vertical). Fale as palavras que disparam os efeitos: “três motivos”, depois “o primeiro motivo”, “o segundo” e “o terceiro”. Errou? Repita a frase inteira: o Claude fica com a melhor tentativa.</p>
+<p>Crie uma pasta só pra esse vídeo e coloque o arquivo nela (por exemplo, tour-casa-cru.mp4). Se quiser música, ponha o arquivo da música na mesma pasta, de uma música que você tem direito de usar. Depois, abra o Claude Code dentro da pasta:</p>
+<div class="lbl2">No Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cd [caminho da pasta do vídeo]
+claude</div></div>
+<h2>05 · Cola o prompt de partida</h2>
+<p>O mesmo do carrossel, completo</p>
+<p>Troque a lista da etapa 4 pelos destaques do seu imóvel e a música da etapa 5 pela sua. O Claude mostra o plano primeiro: leia, ajuste o que quiser e só então mande seguir.</p>
+<div class="lbl2">Prompt de partida</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você vai editar o vídeo de imóvel desta pasta e transformar num Reel pronto, em 9:16. Use as skills do HyperFrames. Antes de mexer em qualquer coisa, me mostre o plano e espere eu aprovar.
+
+A edição que eu quero:
+1. Quando eu falar “três motivos”, um 3 gigante aparece atrás de mim.
+2. Quando eu falar “o primeiro motivo”, “o segundo” e “o terceiro”, a linha certa da lista surge do meu lado.
+3. A legenda acompanha a minha voz o tempo todo.
+
+Trabalhe em 5 etapas, uma de cada vez. No fim de cada etapa, me mostre o resultado e espere o meu ok.
+
+Etapa 1 – Ouça e corte. Transcreva o vídeo em português, com o tempo de cada palavra (npx hyperframes transcribe com --model small --language pt, sem traduzir). Se eu comecei uma frase duas vezes, fique com a melhor tentativa. Tire os “é…”, os “hã” e os silêncios longos, mas mantenha a pausa antes da parte importante. Nunca corte no meio de uma palavra. Use essa mesma linha do tempo pro corte, pra legenda e pros gráficos.
+
+Etapa 2 – Gráfico atrás de mim. Na cena em que eu falo “três motivos”, recorte a minha imagem do fundo (npx hyperframes remove-background) e ponha um 3 gigante entre o fundo e eu: o número fica atrás do meu ombro, o meu rosto fica livre e eu continuo olhando pra câmera.
+
+Etapa 3 – Legendas. Legenda em frases curtas, de 2 a 4 palavras, no ritmo da fala, em português e sem erro. As palavras importantes (“primeiro motivo”, “segundo”, “terceiro”) acendem na hora em que eu falo. A legenda nunca cobre o meu rosto.
+
+Etapa 4 – Infográfico. Quando eu falar “primeiro”, a linha 1 da lista aparece do meu lado; no “segundo”, entra a linha 2; no “terceiro”, a linha 3. Cada linha entra exatamente na palavra. A lista é: 1. [VARANDA COBERTA] 2. [SUÍTE COM CLOSET] 3. [QUINTAL COM CHURRASQUEIRA].
+
+Etapa 5 – Som e exportação. Um clique suave a cada linha que entra. Música de fundo baixa o bastante pra ouvir cada palavra: [use a música que eu deixei na pasta]. Volume da voz igual no vídeo todo. Antes de exportar, confira o tempo da legenda, o volume e se nada cobre o meu rosto. Exporte o Reel em MP4, 1080 × 1920 (9:16).</div></div>
+<h2>06 · Etapa 1 — Ouve e corta</h2>
+<p>Pra refazer só o corte</p>
+<p>Se o corte ficou picotado ou tirou algo que você queria, mande este:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Refaça só a etapa 1. Releia a transcrição com o tempo de cada palavra e corte de novo: fique com a melhor tentativa de cada frase, tire as hesitações e os silêncios longos, mantenha [a pausa antes de “três motivos”] e nunca corte no meio de uma palavra. Me mostre a lista do que entrou e do que saiu antes de gerar o vídeo.</div></div>
+<h2>07 · Etapa 2 — Gráfico atrás de você</h2>
+<p>Pra ajustar o número gigante</p>
+<p>Use pra mudar o tamanho, a cor ou o lugar do número:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Refaça só a etapa 2. Na cena de “três motivos”, recorte a minha imagem do fundo e ponha o 3 entre o fundo e eu, [atrás do meu ombro esquerdo], na cor [vermelha], grande o bastante pra ocupar [metade da altura do vídeo]. Meu rosto não pode ficar coberto. Confira o recorte do cabelo e dos braços quadro a quadro e me mostre 3 imagens do resultado.</div></div>
+<h2>08 · Etapa 3 — Legendas</h2>
+<p>Pra mudar o estilo da legenda</p>
+<p>O Claude escreve a legenda a partir da transcrição. Confira nome de bairro, rua e valores: a transcrição pode errar.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Refaça só a etapa 3. Legenda em frases de 2 a 4 palavras, [em letra maiúscula, branca e grossa], no ritmo da minha fala. As palavras [“primeiro motivo”, “segundo”, “terceiro”] acendem em [vermelho] na hora em que eu falo. A legenda fica abaixo do meu rosto e nunca cobre ele. Corrija estes nomes se a transcrição errar: [nome do bairro, da rua, do condomínio].</div></div>
+<h2>09 · Etapa 4 — Infográfico</h2>
+<p>Pra trocar ou ajustar a lista</p>
+<p>Os itens da lista são seus: o Claude só desenha o que você passar.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Refaça só a etapa 4. Ao lado de mim, monte uma lista numerada que entra linha por linha, exatamente na palavra: “primeiro” mostra a linha 1, “segundo” a linha 2 e “terceiro” a linha 3. Os itens são: 1. [ITEM 1] 2. [ITEM 2] 3. [ITEM 3]. Cartões brancos com o número em [vermelho], texto grande e fácil de ler no celular, sem cobrir o meu rosto. A lista fica na tela até o fim da frase.</div></div>
+<h2>10 · Etapa 5 — Som e exportação</h2>
+<p>Pra acertar o áudio e gerar o MP4</p>
+<p>Ouça o resultado de fone antes de postar.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Refaça só a etapa 5. Ponha um clique suave a cada linha do infográfico que entra. Deixe a música [que está na pasta] baixa o bastante pra ouvir cada palavra e abaixe mais ainda quando eu falo. Deixe o volume da voz igual no vídeo todo. Antes de exportar, confira o tempo da legenda, o volume e se nada cobre o meu rosto, e me diga o que encontrou. Exporte em MP4, 1080 × 1920 (9:16), com o nome reel-final.mp4.</div></div>
+<p>Bônus: pra edição sair boa
+Sempre peça o plano antes</p>
+<p>O prompt já pede: o Claude mostra o que vai fazer e espera o seu ok. É muito mais rápido corrigir o plano do que o vídeo pronto.</p>
+<p>Uma etapa de cada vez</p>
+<p>Aprovou o corte? Aí sim vem o gráfico. Se algo sair errado, use o prompt da etapa e refaça só ela.</p>
+<p>Sem terminal? Tem o app</p>
+<p>O HyperFrames também tem um app pra computador (Mac, Windows e Linux), com plano grátis: você solta o vídeo e edita pedindo por texto. E existe o conector do HyperFrames no Claude, em teste, pra criar vídeo direto na conversa.</p>
+<p>Outra opção: video-use</p>
+<p>Skill aberta pro Claude Code que corta, faz a legenda e a cor do vídeo. Ela usa a transcrição da ElevenLabs, então pede uma chave da ElevenLabs.</p>
+<p>Música com direito de uso</p>
+<p>Use música que você pode usar no Instagram. Entrando com a conta grátis da HeyGen, o HyperFrames também dá acesso a uma biblioteca de músicas e efeitos.</p>
+<p>DICA DO GUTIN</p>
+<p>Salve o prompt de partida com os destaques que você mais usa e grave sempre com as mesmas palavras-gatilho. Aí cada imóvel novo vira um vídeo cru, um prompt e um Reel pronto. E assista inteiro antes de postar: a IA edita, mas quem assina o vídeo é você.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames no GitHub Código aberto da HeyGen</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://claude.com/connectors/hyperframes-heygen">Conector do HyperFrames no Claude Diretório de conectores</a><span>claude.com</span></li><li><a href="https://github.com/browser-use/video-use">video-use no GitHub Alternativa aberta</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

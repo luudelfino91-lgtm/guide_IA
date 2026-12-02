@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o82 · O Claude Code cuidando das suas vendas, operação e caixa</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Claude Code cuidando das suas vendas, operação e caixa</h1><p class="meta-line"><span class="id">o82</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o82/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: o Claude Code acorda num horário marcado, lê as ferramentas que você já usa (e-mail, agenda, planilhas, Slack, CRM, Stripe) e deixa o trabalho chato pronto pra você. Ele escreve os rascunhos, aponta o que travou e manda um resumo. Quem aprova e envia é você.</p>
+<p>São 3 tarefas: vendas (retorno pros clientes parados), operação (o relatório de segunda) e finanças (o resumo do caixa e as cobranças). Monte uma, veja funcionando por uns dias e só depois passe pra próxima.</p>
+<p>Nenhum desses passos exige saber programar. Você vai conversar com o Claude Code em português, como numa conversa normal.</p>
+<p>O passo a passo</p>
+<h2>01 · O que você precisa</h2>
+<p>Plano pago e o app do Claude no computador</p>
+<p>Um plano pago do Claude (Pro ou Max servem) e o app do Claude no computador, que tem a aba Code. É nela que ficam as tarefas agendadas.</p>
+<p>As tarefas locais rodam com o app aberto e o computador acordado. Pra não perder o horário, ligue Manter o computador acordado (Keep computer awake) nas configurações do app. Se o computador dormiu na hora marcada, o app roda a tarefa uma vez quando ele acordar.</p>
+<h2>02 · Conecte as suas ferramentas</h2>
+<p>Uma vez só, no site do Claude</p>
+<p>Abra claude.ai/customize/connectors e conecte o que você usa: Gmail e Google Agenda (vendas), Slack, Asana e Google Drive pras planilhas (operação), Stripe (finanças) e o seu CRM, como o HubSpot. Cada um pede pra você entrar na conta e autorizar.</p>
+<p>Os conectores que você liga no site aparecem sozinhos no Claude Code, desde que você esteja logado com a sua conta do Claude. Pra conferir, digite /mcp numa conversa do Claude Code: a lista mostra cada conector e se ele está conectado.</p>
+<p>Não usa alguma dessas ferramentas? Sem problema. Troque pela sua no prompt, ou use uma planilha no Google Drive no lugar do CRM.</p>
+<h2>03 · Crie a pasta do assistente</h2>
+<p>As regras que valem pra todas as tarefas</p>
+<p>Crie uma pasta no computador chamada assistente-empresa. Abra essa pasta na aba Code do app e mande o pedido abaixo. Ele cria o arquivo de regras (CLAUDE.md), que o Claude lê antes de qualquer tarefa feita nessa pasta.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie nesta pasta um arquivo CLAUDE.md com as regras abaixo, exatamente assim, e uma pasta chamada relatorios.
+
+# Regras do assistente da empresa
+- Você trabalha pra [NOME DA EMPRESA], que vende [O QUE A EMPRESA VENDE].
+- Nunca envie e-mail, mensagem pra cliente, pagamento, cobrança ou estorno. Você só escreve rascunhos. Quem aprova e envia é sempre uma pessoa.
+- Nunca apague nada: e-mail, evento, tarefa, linha de planilha ou registro do CRM.
+- No Slack, poste só no canal [NOME DO CANAL], que é só pra mim.
+- Escreva em português, curto e direto, como eu escreveria.
+- Se faltar informação ou algo parecer estranho, não chute: aponte no resumo.
+- Guarde cada resumo em relatorios/, com a data no nome do arquivo.</div></div>
+<h2>04 · Ponha a trava extra</h2>
+<p>Mesmo que alguém peça, ele não consegue enviar</p>
+<p>As regras já dizem pra não enviar, mas dá pra bloquear de vez as ferramentas de envio. Na mesma pasta, mande o pedido abaixo. Ele cria o arquivo .claude/settings.json com uma lista de bloqueio: o que está nela o Claude não usa.</p>
+<p>O nome de cada ferramenta pode mudar um pouco na sua conta. Por isso o pedido manda o Claude conferir os nomes no /mcp antes de escrever. Pra ver as regras que valem, digite /permissions.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/settings.json nesta pasta com regras de permissão &quot;deny&quot; que bloqueiem as ferramentas de enviar, responder e encaminhar e-mail do conector do Gmail, e a ferramenta de escrita do conector do Stripe (a que cria ou muda cobranças, pagamentos e estornos). Antes, confira em /mcp o nome exato de cada ferramenta desses conectores e use os nomes completos, no formato mcp__servidor__ferramenta. Não bloqueie a criação de rascunho do Gmail nem o envio de mensagem do Slack. No fim, me mostre o arquivo e explique em uma frase o que cada regra bloqueia.</div></div>
+<h2>05 · Tarefa 1: vendas</h2>
+<p>Nenhum cliente fica no vácuo</p>
+<p>Toda manhã, ele lê o CRM e o e-mail, acha quem está há mais de 2 dias sem resposta sua e deixa o retorno pronto como rascunho no Gmail. Você abre os rascunhos, ajusta e envia. Troque o que está entre [colchetes].</p>
+<div class="lbl2">Prompt da tarefa de vendas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você cuida do retorno pros clientes de [NOME DA EMPRESA].
+1. Abra o [HubSpot ou o nome do seu CRM] e o Gmail. Liste os clientes em negociação que mandaram a última mensagem e estão há mais de 2 dias sem resposta minha.
+2. Pra cada um, leia o histórico da conversa e o que está no CRM. Escreva um retorno curto, no meu tom, que retome o assunto onde parou e termine com uma pergunta simples. Use como modelo os meus e-mails enviados que tiveram resposta.
+3. Salve cada retorno como RASCUNHO no Gmail, na mesma conversa. Não envie nada.
+4. Se algum cliente já aceitou conversar, veja na Google Agenda 3 horários livres nos próximos 3 dias úteis, das [9h às 18h], e ponha os horários no rascunho. Não crie evento.
+5. No fim, poste no Slack, no canal [NOME DO CANAL], a lista: nome do cliente, há quantos dias está sem resposta e o assunto do rascunho.</div></div>
+<p>Agende em Weekdays (dias úteis), às 8h.</p>
+<h2>06 · Tarefa 2: operação</h2>
+<p>O relatório de segunda, já escrito</p>
+<p>Toda segunda, ele lê o Slack, o quadro de tarefas e as planilhas e escreve um relatório de uma página: o que andou, o que travou e o que precisa de você.</p>
+<div class="lbl2">Prompt da tarefa de operação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você escreve o relatório semanal de operação de [NOME DA EMPRESA].
+1. Leia o que aconteceu nos últimos 7 dias: as tarefas no [Asana ou o seu quadro de tarefas], as mensagens nos canais [CANAIS DO TIME] do Slack e a planilha [NOME DA PLANILHA] no Google Drive.
+2. Aponte toda tarefa passada do prazo ou parada há mais de 3 dias, com o nome de quem cuida dela e há quantos dias está assim.
+3. Escreva um relatório de no máximo uma página, em 3 partes: O que andou, O que travou (com o responsável) e O que precisa de mim (decisões que só eu posso tomar).
+4. Poste o relatório no Slack, no canal [NOME DO CANAL], e salve uma cópia em relatorios/. Não mude nenhuma tarefa nem a planilha.</div></div>
+<p>Agende em Weekly (toda semana), na segunda, às 7h.</p>
+<h2>07 · Tarefa 3: finanças</h2>
+<p>O seu caixa antes do café</p>
+<p>Toda manhã, ele lê as vendas do Stripe, a planilha do caixa e o extrato do banco, escreve o lembrete das contas atrasadas e manda o resumo do dia. Ele só lê e escreve rascunho: não paga, não cobra e não mexe em dinheiro.</p>
+<p>O extrato do banco não tem conector: baixe o arquivo no app do banco (OFX, CSV ou PDF) e salve na pasta extratos dentro de assistente-empresa. Se você não usa Stripe, troque por onde ficam as suas vendas, como uma planilha.</p>
+<div class="lbl2">Prompt da tarefa de finanças</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você cuida do resumo do caixa de [NOME DA EMPRESA]. Você só lê e escreve rascunhos: nunca crie, mude ou cancele cobrança, pagamento ou estorno.
+1. Leia as vendas e os pagamentos recebidos ontem no Stripe, a planilha [NOME DA PLANILHA DO CAIXA] no Google Drive e o extrato mais recente na pasta extratos/.
+2. Liste as contas a receber vencidas há mais de 30 dias. Pra cada uma, escreva um lembrete educado e salve como RASCUNHO no Gmail, pro e-mail do cliente. Não envie.
+3. Aponte o que parecer estranho: gasto repetido, assinatura que subiu de preço, valor muito acima do normal ou entrada que não bate com a planilha.
+4. Poste no Slack, no canal [NOME DO CANAL], um resumo curto em português claro: o que entrou, o que saiu, o saldo da planilha e a única coisa que merece a minha atenção hoje. Salve uma cópia em relatorios/.</div></div>
+<p>Agende em Weekdays (dias úteis), às 7h30.</p>
+<h2>08 · Agende as tarefas</h2>
+<p>Uma tarefa agendada pra cada prompt</p>
+<p>No app do Claude, aba Code, clique em Scheduled (Agendadas) na barra lateral e depois em New task. Dê um nome (vendas, operacao, financas), cole o prompt, ligue Only on this computer em Advanced settings, escolha a pasta assistente-empresa e o horário. Se o app mostrar Routines no lugar de Scheduled, é o nome antigo da mesma coisa.</p>
+<p>Depois de criar, clique em Run now pra rodar uma vez e acompanhe. Quando ele pedir permissão pra usar um conector, escolha sempre permitir pras ferramentas de leitura e de rascunho. Assim as próximas rodadas não travam esperando você.</p>
+<p>Prefere pedir em vez de clicar? Numa conversa dentro da pasta, mande algo como agende a tarefa de vendas pra rodar de segunda a sexta às 8h com este prompt: e cole o prompt.</p>
+<p>Bônus: pra funcionar bem desde o primeiro dia
+Comece por uma tarefa</p>
+<p>Rode a de vendas por uma semana, leia os rascunhos com calma e ajuste o prompt. Só depois ligue as outras.</p>
+<p>Ajuste o tom com exemplo</p>
+<p>Se os rascunhos não soarem como você, cole no CLAUDE.md dois ou três e-mails seus que funcionaram e peça pra ele seguir aquele jeito.</p>
+<p>Rodar com o computador desligado</p>
+<p>As tarefas na nuvem rodam mesmo com o computador desligado. Você cria com o comando /schedule no Claude Code ou em claude.ai/code/routines. Elas pedem um repositório do GitHub com o CLAUDE.md e não leem arquivos do seu computador, como o extrato.</p>
+<p>Confira o histórico</p>
+<p>Na página de cada tarefa agendada fica o histórico de rodadas. Clique numa delas pra ver tudo o que o Claude leu e fez.</p>
+<p>Dados sensíveis</p>
+<p>Conecte só o que a tarefa precisa e deixe o canal do Slack só pra você. Na nuvem, todos os seus conectores entram por padrão: tire os que a tarefa não usa.</p>
+<p>DICA DO GUTIN</p>
+<p>O segredo não é deixar a IA fazer tudo sozinha, é tirar de você a parte chata. Ler, organizar e escrever o rascunho é com o Claude. Decidir e apertar enviar é com você. Assim você ganha o tempo sem correr o risco de sair uma mensagem errada pro cliente.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Tarefas agendadas no app do Claude Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/routines">Tarefas agendadas na nuvem Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectores no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permissions">Permissões e bloqueios Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/connectors">Conectores do Claude Diretório oficial</a><span>claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

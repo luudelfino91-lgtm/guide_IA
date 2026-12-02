@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o52 · O passo a passo pra o Claude editar seus vídeos no Edits</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O passo a passo pra o Claude editar seus vídeos no Edits</h1><p class="meta-line"><span class="id">o52</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o52/obrigado">ver original</a></p><div class="raw"><p>O Edits é o editor de vídeo grátis do Instagram. Desde novembro de 2026 ele tem versão para Mac, e essa versão abre uma porta para assistentes de IA mexerem no projeto. O Claude Code (o Claude que trabalha dentro do seu computador) se liga nessa porta e passa a usar as ferramentas do Edits: cortar, pôr texto, legenda, música, filtro e cor.</p>
+<p>Na prática, você fala com o Claude como falaria com um editor de vídeo, e o corte aparece na sua linha do tempo do Edits. Você confere, ajusta o que quiser e posta direto no Instagram.</p>
+<p>Pra ser claro: não é um conector oficial do Claude. Quem abre a porta é o próprio Edits, e o Claude Code se conecta nela. Por isso funciona só no Mac em que o Edits está aberto.</p>
+<p>Passo a passo</p>
+<h2>01 · Passo 1 · O que você precisa</h2>
+<p>Antes de instalar qualquer coisa</p>
+<p>Mac com Apple silicon (M1 ou mais novo). O Edits de computador só existe para Mac: não tem versão para Windows.</p>
+<p>Edits para Mac: é grátis. Baixa em edits.instagram.com/desktop e entra com a sua conta do Instagram.</p>
+<p>Plano do Claude: o Claude Code precisa do plano Pro ou maior (Pro, Max, Ultra, Team ou Enterprise) ou de uma conta do Console. O plano grátis não inclui o Claude Code.</p>
+<h2>02 · Passo 2 · Instalar o Claude Code</h2>
+<p>Um comando no Terminal</p>
+<p>Abre o app Terminal do Mac, cola o comando e aperta Enter. Quando terminar, fecha e abre o Terminal de novo.</p>
+<p>Depois digita claude e aperta Enter: o navegador abre pra você entrar na sua conta do Claude. Pra conferir, claude --version mostra o número da versão.</p>
+<div class="lbl2">Comando · instalar o Claude Code (Mac)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>03 · Passo 3 · Ligar o servidor no Edits</h2>
+<p>A porta que deixa o Claude mexer no projeto</p>
+<p>Abre o Edits no Mac e abre os ajustes do app (Settings) e vai na aba Automation (Automação). Liga a opção Enable Automation Server.</p>
+<p>A tela mostra o endereço do servidor, um código de acesso (token) e um bloco Connect an AI client, com o comando pronto para o Claude Code. Clica em Copy ao lado do Claude Code.</p>
+<p>Trata esse código como uma senha: quem tem ele consegue mexer nos seus projetos enquanto o servidor está ligado. Se vazar, o botão Regenerate cria outro.</p>
+<h2>04 · Passo 4 · Colar o comando no Terminal</h2>
+<p>É assim que o Claude passa a enxergar o Edits</p>
+<p>Cola no Terminal o comando que você copiou do Edits e aperta Enter. Ele tem o formato do quadro abaixo, com a porta e o código da sua tela: use sempre o que o Edits te deu.</p>
+<p>Depois abre uma conversa nova com claude. Dentro dela, digita /mcp: o Edits tem que aparecer na lista como conectado.</p>
+<p>O Edits precisa estar aberto e com o servidor ligado sempre que você for usar.</p>
+<div class="lbl2">Formato do comando · use o que o Edits te deu</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http --scope user metapilot-native http://127.0.0.1:[PORTA]/mcp --header &quot;Authorization: Bearer [SEU_CÓDIGO]&quot;</div></div>
+<h2>05 · Passo 5 · Pedir o primeiro corte</h2>
+<p>Fala como se fosse um editor de vídeo</p>
+<p>Coloca o vídeo bruto na pasta Filmes do Mac (o Edits só abre arquivo de lá ou escolhido na janela de abrir arquivo). Depois manda o pedido no Claude Code.</p>
+<p>O Claude mostra o que vai fazer e pede sua permissão antes de mexer no Edits: é só aprovar. Quando ele terminar, o corte está na sua linha do tempo.</p>
+<div class="lbl2">Pedido · o primeiro corte</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um projeto novo no Edits com o vídeo [nome-do-video.mov] da pasta Filmes.
+Escolhe os melhores [30] segundos, olhando as imagens do vídeo inteiro.
+Começa e termina o corte numa troca de cena, sem cortar no meio de uma fala.
+Põe um título curto nos primeiros segundos: &quot;[o gancho do vídeo]&quot;.
+Formato vertical, pra Reels.</div></div>
+<h2>06 · Passo 6 · Os pedidos pra cada parte</h2>
+<p>Um de cada vez, pra ajustar só o que precisa</p>
+<p>Pede só aquele pedaço. Assim, se algo sair errado, você sabe onde foi e ajusta só aquilo.</p>
+<p>A legenda automática erra nome próprio e palavra técnica: confere o texto antes de postar.</p>
+<div class="lbl2">Pedidos · por partes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1. Legenda: põe as legendas automáticas em português, grandes, no meio de baixo da tela, longe da área dos botões do Reels.
+2. Texto: no segundo [8], mostra na tela &quot;[frase curta]&quot; entrando com uma animação suave.
+3. Zoom: dá um zoom leve no meu rosto quando eu falar &quot;[palavra-chave]&quot;.
+4. Música: põe uma música de fundo baixinha, que não atrapalhe a minha voz.
+5. Cor: deixa a imagem um pouco mais quente e com mais contraste, sem estourar a pele.
+6. Final: exporta o vídeo em MP4 vertical e me diz quanto tempo ele ficou.</div></div>
+<h2>07 · Passo 7 · Conferir e postar</h2>
+<p>A última palavra é sua</p>
+<p>Assiste o vídeo inteiro no Edits. Quer mudar algo? Pede pro Claude (&quot;tira os 2 segundos do começo&quot;) ou ajusta você mesmo na linha do tempo.</p>
+<p>Pra postar, usa o botão de compartilhar do próprio Edits: ele posta direto no Instagram. O Claude não publica por você, ele só edita e exporta.</p>
+<p>Pra dar certo de primeira
+Testa num vídeo curto</p>
+<p>Começa com um vídeo de 1 minuto. Fica mais rápido pra ver o que o Claude faz e pra ajustar o jeito de pedir.</p>
+<p>Desliga quando não estiver usando</p>
+<p>O servidor do Edits abre o seu projeto para quem tem o código. Terminou de editar? Desliga na aba Automation dos ajustes do Edits.</p>
+<p>Ele não enxergou o Edits?</p>
+<p>Confere se o Edits está aberto e com o servidor ligado, e abre uma conversa nova do Claude Code. Se você gerou outro código no Edits, cola o comando novo.</p>
+<p>DICA DO GUTIN</p>
+<p>Pensa no Claude como o editor que faz o primeiro corte, não o vídeo pronto. Ele tira o trabalho chato (escolher trecho, pôr legenda, título, música) e você usa o tempo que sobrou pra deixar o vídeo com a sua cara.</p></div><h2>Links</h2><ul class="links"><li><a href="https://edits.instagram.com/desktop">Baixar o Edits para Mac edits.instagram.com</a><span>edits.instagram.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar ferramentas no Claude Code (MCP) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude claude.com</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DgbSwpEFMU3/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

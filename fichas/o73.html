@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o73 · A skill do scan de audiência pro Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A skill do scan de audiência pro Claude Code</h1><p class="meta-line"><span class="id">o73</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o73/obrigado">ver original</a></p><div class="raw"><p>Visualização e curtida dizem quantas pessoas viram o seu post, não quem elas são. Se você mudou a oferta, começou uma série nova ou trocou de nicho, não tem como saber se os posts novos chegam em quem compra.</p>
+<p>Esta skill resolve isso: o Claude pega quem comentou nos seus últimos 5 a 10 posts, lê a bio pública de cada pessoa pelo Apify (um serviço que coleta dados públicos de sites), compara com o comprador que você descreveu e dá uma nota pra cada post. No fim, diz o que postar mais e o que postar menos.</p>
+<p>Uma skill é um arquivo de instruções que fica salvo no seu Claude Code: quando você pede o scan, ele abre a skill e segue o método. A versão daqui é uma adaptação em português da Audience Scan, do Liam Johnston, que é gratuita e tem licença aberta (MIT).</p>
+<p>Os 4 passos</p>
+<h2>01 · Cria uma conta grátis no Apify</h2>
+<p>Sem cartão</p>
+<p>Entra em apify.com e cria a conta. O plano grátis dá US$ 5 de crédito por mês, sem cartão. Quando o crédito acaba, o Apify só para até o mês seguinte: não cobra nada.</p>
+<p>Preços do plano grátis em 01/12/2026: US$ 0,0026 por comentário, US$ 0,0026 por perfil e US$ 0,0017 por post. Um scan de 10 posts com 100 comentários cada, de umas 600 pessoas diferentes, sai por cerca de US$ 4,20. A skill mostra o custo de hoje e espera o seu sim antes de cada etapa paga.</p>
+<h2>02 · Conecta o Apify ao Claude Code</h2>
+<p>Um comando, uma vez só</p>
+<p>Abre o Terminal e cola o comando abaixo. Ele liga o Claude Code ao Apify, pra o Claude conseguir usar as ferramentas de lá.</p>
+<p>Depois abre o Claude Code, digita /mcp, escolhe apify e faz o login no navegador. Pronto: não precisa copiar chave nenhuma.</p>
+<div class="lbl2">Comando pro Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http apify https://mcp.apify.com</div></div>
+<h2>03 · Salva a skill na pasta de skills</h2>
+<p>O arquivo SKILL.md, completo</p>
+<p>A skill é o bloco abaixo. O que ela faz, em resumo: pega os seus posts e quem comentou, lê as bios (a etapa paga), separa cada pessoa em comprador, perto, não é comprador ou não dá pra saber, te mostra 20 exemplos pra conferir e monta o relatório.</p>
+<p>Pra salvar, o jeito mais fácil: copia o bloco inteiro, com as linhas de --- do começo (elas dizem o nome da skill e quando o Claude deve usar). Abre o Claude Code e manda: Cria a pasta ~/.claude/skills/scan-audiencia e, dentro dela, o arquivo SKILL.md com o texto abaixo, exatamente como está. Na linha de baixo, cola a skill.</p>
+<p>Dá pra ajustar o texto; só não mude a parte entre os --- nem o crédito do fim.</p>
+<div class="lbl2">SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: scan-audiencia
+description: Confere se os seus últimos posts do Instagram chegam no comprador que você quer. Pega quem comentou nos últimos 5 a 10 posts, lê a bio pública dessas pessoas pelo Apify, separa cada uma conforme o comprador que você descreveu e dá uma nota pra cada post. Mostra o custo e espera um sim antes de gastar. Use quando eu falar em scan de audiência, &quot;roda o scan de audiência&quot;, quem está comentando, se os meus posts chegam em quem compra, ou quando eu mudar a oferta, começar uma série nova ou trocar de nicho.
+---
+
+# Scan de audiência
+
+Visualização e curtida dizem quantas pessoas viram um post, não quem elas são. Esta skill lê a bio pública de quem comentou nos meus posts recentes e diz, post por post, quantas dessas pessoas parecem o comprador que eu quero.
+
+Ela é mais útil logo depois de uma mudança: oferta nova, série nova de conteúdo, nicho novo. Assim eu descubro se os posts novos trazem as pessoas certas ou só mais do público antigo.
+
+Responda sempre em português.
+
+## Regras que nunca mudam
+
+1. Nada é gasto sem um sim. Antes de rodar qualquer ferramenta paga do Apify, mostre quantos itens ela vai ler, o preço de hoje na página da ferramenta e o total. Depois pare e espere.
+2. Fique dentro do crédito grátis. Leia no máximo 1.000 perfis por scan, a menos que eu aumente esse limite. O plano grátis do Apify dá US$ 5 por mês.
+3. Use só o que está no perfil público: a bio, o link da bio e a categoria da conta. Nunca chute renda, idade ou qualquer dado pessoal. Na dúvida, a resposta é &quot;Não dá pra saber&quot;.
+4. Proteja as pessoas. Os dados brutos ficam na pasta do scan, neste computador. O relatório mostra só totais, nunca @, nome ou bio de ninguém. Nunca mande mensagem, siga ou procure contato de ninguém.
+5. Amostra pequena é marcada. Post com menos de 15 comentaristas públicos ganha a marca &quot;amostra pequena&quot; e nunca é chamado de melhor ou pior post sozinho.
+6. Números exatos. Toda conta sai de um script que lê os arquivos, nunca de cabeça.
+
+## Antes de começar
+
+Peça o que eu ainda não disse, numa mensagem curta, e espere:
+
+1. O meu comprador: quem é, o que faz e o que eu esperaria ver na bio ou no link dele. Exemplo: &quot;Donos de pequenos negócios de serviço: clínicas, agências, consultorias, escritórios. A bio fala do negócio, tem link de agendamento, WhatsApp ou site.&quot; Se eu for vago, escreva o comprador numa linha e pergunte se está certo.
+2. O meu @ do Instagram e quantos posts recentes conferir: de 5 a 10 (o padrão é 10, sem os fixados).
+3. Opcional: o que mudou (oferta, série ou nicho) e mais ou menos quando. Se eu disser, o relatório compara os posts de antes e de depois.
+
+Crie a pasta scan-audiencia/AAAA-MM-DD/ na pasta atual. Tudo é salvo nela.
+
+## Passo 1: os posts e quem comentou
+
+Use o Apify, que está conectado por MCP.
+
+- Posts: rode o apify/instagram-post-scraper com o meu @ em username, resultsLimit igual ao número de posts e skipPinnedPosts ligado. Salve posts.csv com: post_id, link, data e a primeira linha da legenda.
+- Comentários: rode o apify/instagram-comment-scraper com os links dos posts em directUrls. Antes, mostre o custo (número de comentários vezes o preço por comentário) e espere o sim. Salve comentarios.csv com: post_id e o @ de quem comentou.
+
+Depois:
+
+- Tire o dono da conta e as repetições dentro de cada post. Guarde em qual post ou posts cada pessoa comentou.
+- Me diga: posts conferidos, total de comentários e pessoas diferentes. Se passar do limite de perfis, pegue uma parte igual de cada post, pra todos continuarem com nota.
+
+## Passo 2: as bios (a etapa paga)
+
+Mostre: &quot;Vou ler N perfis com o Instagram Profile Scraper do Apify. Preço de hoje: US$ X por 1.000 (da página da ferramenta). Total: cerca de US$ Y. O seu plano grátis tem US$ 5 por mês. Posso rodar?&quot; E espere.
+
+Com o sim, rode o apify/instagram-profile-scraper com os @ em usernames, sem o complemento pago &quot;about&quot;. De cada pessoa guarde só: se o perfil é privado, a bio, o link da bio, a categoria e se é conta comercial. Salve perfis.csv. Conte os perfis privados e deixe eles de fora daqui pra frente.
+
+## Passo 3: a separação
+
+Cada perfil público entra em um grupo só, conforme o comprador que eu descrevi:
+
+- Comprador: é claramente o comprador descrito.
+- Perto: tem negócio ou é profissional, mas não é bem o comprador (outro nicho, outro tamanho, outra fase).
+- Não é comprador: escreva um rótulo curto do que a pessoa é, como &quot;criador de conteúdo&quot;, &quot;estudante&quot;, &quot;perfil pessoal&quot;, &quot;procurando emprego&quot;, &quot;outra marca&quot;.
+- Não dá pra saber: o perfil não tem informação suficiente.
+
+Escreva um motivo curto pra cada pessoa. Salve separacao.csv com as colunas pessoa, post_id, grupo, rotulo, motivo: uma linha por pessoa e por post em que ela comentou. A coluna pessoa é um número (1, 2, 3...), nunca o @. A ligação entre número e @ fica só no perfis.csv.
+
+Depois me mostre 20 pessoas sorteadas, sem nome nem @: o resumo da bio, o grupo e o motivo. Pergunte: &quot;Essa separação parece certa?&quot; Se eu disser que não, ajuste a descrição do comprador e separe de novo. Separar de novo não custa nada.
+
+## Passo 4: o relatório
+
+Escreva e rode um script Python simples, só com a biblioteca padrão, que lê o separacao.csv e o posts.csv e conta: a parcela de compradores no geral e em cada post, a parcela de comprador mais perto, os 3 rótulos mais comuns de quem não é comprador e o tamanho de cada amostra. Os números do relatório saem desse script.
+
+Monte o relatorio.md, em palavras simples, nesta ordem:
+
+1. A manchete: &quot;Das N pessoas públicas que comentaram nos seus últimos X posts, Y% parecem o seu comprador.&quot;
+2. Cada post com nota: uma tabela do que tem mais compradores pro que tem menos, com o post (data e começo da legenda), comentaristas públicos, % comprador, % comprador + perto e a marca &quot;amostra pequena&quot; quando valer.
+3. Quem está aparecendo no lugar: os 3 rótulos mais comuns de quem não é comprador, com a parcela de cada um.
+4. O seu melhor post pra compradores e o que os posts do topo têm em comum, comparados com os de baixo (tema, formato, gancho, chamada). Só o que dá pra ver nos posts.
+5. O que mudou (só se eu falei de uma mudança): a parcela de compradores nos posts antes e depois dela.
+6. O que fazer agora, em palavras simples. Nunca pare nas porcentagens. Diga exatamente que tipo de post fazer mais e qual fazer menos, pelo tema e pelo formato, com os números do lado. Depois sugira três próximos posts, cada um ligado a um post que foi bem.
+7. O quanto dá pra confiar: perfis privados deixados de fora, parcela de &quot;Não dá pra saber&quot; e amostras pequenas. Bio é uma pista forte, não uma prova.
+
+O relatório não tem nenhum @. No fim, diga onde estão os arquivos brutos e que eu posso apagar a pasta quando terminar.
+
+---
+Adaptado em português da skill Audience Scan, de Liam Johnston (github.com/Liamrjohnston/audience-scan-skill), licença MIT.</div></div>
+<h2>04 · Descreve o seu comprador e pede o scan</h2>
+<p>O primeiro uso</p>
+<p>Abre uma conversa nova no Claude Code e manda o pedido abaixo, ou digita /scan-audiencia. Quanto mais claro o comprador, melhor a separação.</p>
+<p>O Claude mostra o custo antes de cada etapa paga, te mostra 20 pessoas sorteadas (sem nome nem @) pra você conferir se a separação está certa e entrega o relatorio.md: a nota de cada post, quem está aparecendo no lugar do seu comprador, o seu melhor post e o que fazer mais.</p>
+<div class="lbl2">Pedido</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Roda o scan de audiência.
+
+Meu @: [seu @ do Instagram]
+Posts pra conferir: [de 5 a 10]
+Meu comprador: [quem é, o que faz e o que aparece na bio dele. Ex.: donos de pequenos negócios de serviço, com link de agendamento, WhatsApp ou site na bio]
+O que mudou (opcional): [oferta, série ou nicho novo, e quando]</div></div>
+<p>Pra tirar mais do scan
+Só o que é público</p>
+<p>A skill lê o @, a bio, o link e a categoria de quem comentou, nada além. Os dados brutos ficam numa pasta no seu computador, o relatório não mostra @ de ninguém e ela nunca manda mensagem nem segue alguém. Terminou? Pode apagar a pasta.</p>
+<p>Roda depois de cada mudança</p>
+<p>O scan mostra mais quando compara: roda antes de mudar a oferta ou a série e de novo umas semanas depois. Conta pra skill o que mudou e quando.</p>
+<p>Bio é pista, não prova</p>
+<p>Post com menos de 15 comentaristas públicos sai marcado como amostra pequena. Olhe a tendência entre vários posts, não um número solto.</p>
+<p>DICA DO GUTIN</p>
+<p>Não olha só pro post campeão: olha quem está aparecendo no lugar do seu comprador. Se a maioria é criador de conteúdo ou estudante, o tema está certo pra crescer, mas errado pra vender. Usa os três próximos posts que a skill sugere e roda o scan de novo daqui a umas semanas.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Liamrjohnston/audience-scan-skill">Audience Scan (original, em inglês) GitHub · Liam Johnston · licença MIT</a><span>github.com</span></li><li><a href="https://apify.com/pricing">Preços do Apify apify.com</a><span>apify.com</span></li><li><a href="https://apify.com/apify/instagram-comment-scraper">Instagram Comments Scraper Apify Store</a><span>apify.com</span></li><li><a href="https://apify.com/apify/instagram-profile-scraper">Instagram Profile Scraper Apify Store</a><span>apify.com</span></li><li><a href="https://docs.apify.com/platform/integrations/mcp">Servidor MCP do Apify Documentação do Apify</a><span>docs.apify.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

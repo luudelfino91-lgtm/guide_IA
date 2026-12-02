@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o71 · 7 repositórios pra criar em 3D com IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>7 repositórios pra criar em 3D com IA</h1><p class="meta-line"><span class="id">o71</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o71/obrigado">ver original</a></p><div class="raw"><p>São 7 projetos abertos no GitHub, que você baixa sem pagar. Os dois primeiros ligam uma IA, como o Claude, ao Blender (o programa de 3D gratuito mais usado). Os outros transformam foto em objeto 3D, criam materiais a partir de uma foto ou montam uma cena 3D a partir de um vídeo.</p>
+<p>O que é verdade e o que não é: nenhum deles faz tudo sozinho com um clique, e eles não substituem o olhar de quem entende de 3D. Eles tiram o trabalho repetitivo: montar a cena, modelar uma primeira versão, criar o material. O acabamento ainda é seu.</p>
+<p>O que você precisa: o Blender (grátis, em blender.org) para os itens 1, 2 e 6. Os itens 3 a 7 rodam modelos de IA no seu computador e pedem uma placa de vídeo NVIDIA. Para o TRELLIS.2, o Hunyuan3D e o TripoSR existe demo online oficial: dá pra testar sem instalar nada.</p>
+<p>Sobre o &quot;grátis&quot;: o código de todos é aberto e de graça. O Hunyuan3D usa a licença comunitária da Tencent, que vale no Brasil (não vale na União Europeia, no Reino Unido e na Coreia do Sul). O ShaderAgent chama uma IA paga por uso (a do Claude, por exemplo) e o modelo de pontuação dele é só para uso não comercial. Estrelas conferidas no GitHub em 02/12/2026.</p>
+<p>Os 7 repositórios, um por um</p>
+<h2>01 · MCP for Blender</h2>
+<p>github.com/ahujasid/mcp-for-blender · 36,7 mil estrelas · GPL-3.0</p>
+<p>Liga o Claude ao Blender. Você descreve o objeto, o material e a luz no chat e ele monta a cena no Blender, que fica aberto ao lado. Antes se chamava blender-mcp. Não é um projeto oficial do Blender.</p>
+<p>Precisa de: Blender aberto e o Claude no app do computador (Claude Desktop) ou o Claude Code. A instalação abaixo configura os dois e já instala o complemento no Blender.</p>
+<div class="lbl2">Instalação (Terminal ou PowerShell)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Mac ou Linux, no Terminal:
+curl -LsSf https://www.mcp-for-blender.com/install.sh | sh
+
+# Windows, no PowerShell:
+irm https://www.mcp-for-blender.com/install.ps1 | iex</div></div>
+<p>Se já usa o Claude Code e tem o uv, dá pra ligar direto com claude mcp add blender uvx mcp-for-blender.</p>
+<p>Depois, fecha o Claude por completo e abre de novo, abre o Blender e testa: &quot;cria uma pirâmide de madeira com as bordas suavizadas e põe uma luz suave vindo da esquerda&quot;. No Blender, a tecla N abre a aba MCP for Blender (se o servidor não estiver ligado, clica em Start MCP Server).</p>
+<h2>02 · BlendRelay MCP</h2>
+<p>github.com/shefq/blendrelay-mcp · 61 estrelas · MIT</p>
+<p>Um painel dentro do Blender onde você escreve o pedido, anexa imagens de referência e rabisca por cima da tela pra mostrar onde quer a mudança. Funciona com o Claude Code, que precisa estar instalado e com login feito.</p>
+<p>Precisa de: Blender 4.5 ou mais novo (abre ele uma vez antes) e o uv ou Python 3.11.</p>
+<div class="lbl2">Instalação (Terminal ou PowerShell)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uvx blendrelay-mcp setup</div></div>
+<p>Reinicia o Blender, vai em Edit → Preferences → Add-ons e liga o BlendRelay MCP. Na tela 3D, aperta N, abre a aba BlendRelay, clica em Connect e escolhe Claude no painel.</p>
+<h2>03 · TRELLIS.2</h2>
+<p>github.com/microsoft/TRELLIS.2 · 13,3 mil estrelas · MIT</p>
+<p>Da Microsoft. Você manda uma imagem e ele devolve um objeto 3D com textura e materiais que reagem à luz, pronto pra abrir em programas de 3D.</p>
+<p>Precisa de: placa NVIDIA com pelo menos 24 GB de memória para rodar em casa. Sem isso, usa a demo online oficial no Hugging Face (link no fim).</p>
+<div class="lbl2">Instalação (Linux, com conda)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone -b main https://github.com/microsoft/TRELLIS.2.git --recursive
+cd TRELLIS.2
+. ./setup.sh --new-env --basic --flash-attn --nvdiffrast --nvdiffrec --cumesh --o-voxel --flexgemm</div></div>
+<p>Depois de instalar, python app.py abre uma página no navegador: você arrasta a imagem e baixa o objeto 3D.</p>
+<h2>04 · Hunyuan3D</h2>
+<p>github.com/Tencent-Hunyuan/Hunyuan3D-2 · 15,6 mil estrelas · licença comunitária Tencent</p>
+<p>Da Tencent. A partir de uma imagem de referência, cria a forma do objeto e depois a pintura (a textura). Tem um complemento pro Blender e funciona no Mac, no Windows e no Linux.</p>
+<p>Precisa de: cerca de 6 GB de memória de vídeo só pra forma e 16 GB pra forma e pintura juntas. Pra testar antes, tem a demo online oficial.</p>
+<div class="lbl2">Instalação (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/Tencent-Hunyuan/Hunyuan3D-2.git
+cd Hunyuan3D-2
+pip install -r requirements.txt
+pip install -e .
+cd hy3dgen/texgen/custom_rasterizer &amp;&amp; python3 setup.py install &amp;&amp; cd ../../..
+cd hy3dgen/texgen/differentiable_renderer &amp;&amp; python3 setup.py install &amp;&amp; cd ../../..
+python3 gradio_app.py --model_path tencent/Hunyuan3D-2 --subfolder hunyuan3d-dit-v2-0 --texgen_model_path tencent/Hunyuan3D-2 --low_vram_mode</div></div>
+<p>As duas linhas do meio instalam a parte da pintura. O último comando abre a página no navegador. No Windows, o README indica um instalador pronto feito pela comunidade (Hunyuan3D-2-WinPortable).</p>
+<h2>05 · TripoSR</h2>
+<p>github.com/VAST-AI-Research/TripoSR · 7,5 mil estrelas · MIT</p>
+<p>Feito pela Tripo AI com a Stability AI. Tem só uma foto do objeto? Ele monta o modelo 3D a partir dela, rápido. É o mais leve da lista: cerca de 6 GB de memória de vídeo por imagem.</p>
+<div class="lbl2">Instalação e primeiro teste (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/VAST-AI-Research/TripoSR.git
+cd TripoSR
+pip install --upgrade setuptools
+pip install -r requirements.txt
+python run.py examples/chair.png --output-dir output/</div></div>
+<p>Antes, instala o PyTorch do jeito que o site dele indica pro seu computador. Pra usar com a sua foto, troca examples/chair.png pelo caminho dela. Quer uma página no navegador? python gradio_app.py.</p>
+<h2>06 · ShaderAgent</h2>
+<p>github.com/VAST-AI-Research/ShaderAgent · 84 estrelas · MIT (código)</p>
+<p>Você manda a foto de um material (madeira, tecido, vidro) e ele cria um material editável no Blender, feito de nós que você ajusta, não uma imagem colada. Já vem com uma configuração pronta pro Claude.</p>
+<p>Precisa de: placa NVIDIA, Blender 4.1 ou mais novo e uma chave da API do Claude (paga por uso). O modelo de pontuação que ele baixa é só para pesquisa e uso não comercial.</p>
+<div class="lbl2">Instalação (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/VAST-AI-Research/ShaderAgent.git
+cd ShaderAgent
+pip install -r requirements.txt
+export PYTHONPATH=src</div></div>
+<p>Pra usar com o Claude, coloca a sua chave em ANTHROPIC_API_KEY e roda com --config config/default-claude.yaml, apontando --image pra sua foto e escrevendo em --text qual parte da foto é o material. Cada rodada salva o custo em usage.json: confere antes de rodar várias.</p>
+<h2>07 · Nerfstudio</h2>
+<p>github.com/nerfstudio-project/nerfstudio · 12,3 mil estrelas · Apache-2.0</p>
+<p>Você filma um lugar andando em volta, de vários ângulos, e ele monta uma cena 3D pra você passear pelo navegador.</p>
+<p>Precisa de: placa NVIDIA com CUDA. O vídeo é preparado pelo próprio Nerfstudio (com o programa gratuito COLMAP) ou por apps de iPhone com LiDAR, como o Polycam.</p>
+<div class="lbl2">Instalação e uso (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pip install nerfstudio
+ns-process-data video --data meu_video.mp4 --output-dir minha_cena
+ns-train nerfacto --data minha_cena</div></div>
+<p>Enquanto treina, ele mostra um link do visualizador: abre no navegador e passeia pela cena. Antes, instala o PyTorch com CUDA como o README explica.</p>
+<p>Bônus: por onde começar
+Não tem placa NVIDIA</p>
+<p>Começa pelo MCP for Blender: quem trabalha é o Blender e o Claude, não a sua placa. Pra foto que vira 3D, usa as demos online do TRELLIS.2, do Hunyuan3D e do TripoSR.</p>
+<p>Salva antes de pedir</p>
+<p>Os itens 1 e 2 deixam a IA mexer na sua cena do Blender. Salva o arquivo antes de cada pedido grande. O BlendRelay ainda guarda pontos de volta automáticos.</p>
+<p>Pede em partes</p>
+<p>Em vez de &quot;faz uma cidade inteira&quot;, pede o chão, depois os prédios, depois a luz e a câmera. Cada passo fica mais fácil de corrigir.</p>
+<p>Só baixa do lugar certo</p>
+<p>Usa os links oficiais abaixo. O próprio MCP for Blender avisa que não distribui arquivo ZIP por outras contas.</p>
+<p>DICA DO GUTIN</p>
+<p>Se você só vai testar um, testa o MCP for Blender. Você não precisa saber mexer no Blender pra começar: pede uma cena simples, olha o que o Claude fez e pede pra ele te explicar cada passo. Em uma tarde você aprende o básico do programa conversando.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/ahujasid/mcp-for-blender">MCP for Blender Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/shefq/blendrelay-mcp">BlendRelay MCP Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/microsoft/TRELLIS.2">TRELLIS.2 Repositório no GitHub</a><span>github.com</span></li><li><a href="https://huggingface.co/spaces/microsoft/TRELLIS.2">TRELLIS.2 (demo online) Hugging Face</a><span>huggingface.co</span></li><li><a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2">Hunyuan3D-2 Repositório no GitHub</a><span>github.com</span></li><li><a href="https://huggingface.co/spaces/tencent/Hunyuan3D-2">Hunyuan3D-2 (demo online) Hugging Face</a><span>huggingface.co</span></li><li><a href="https://github.com/VAST-AI-Research/TripoSR">TripoSR Repositório no GitHub</a><span>github.com</span></li><li><a href="https://huggingface.co/spaces/stabilityai/TripoSR">TripoSR (demo online) Hugging Face</a><span>huggingface.co</span></li><li><a href="https://github.com/VAST-AI-Research/ShaderAgent">ShaderAgent Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/nerfstudio-project/nerfstudio">Nerfstudio Repositório no GitHub</a><span>github.com</span></li><li><a href="https://www.blender.org">Blender O programa de 3D, grátis</a><span>blender.org</span></li><li><a href="https://code.claude.com/docs/en/mcp">MCP no Claude Code Documentação oficial</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

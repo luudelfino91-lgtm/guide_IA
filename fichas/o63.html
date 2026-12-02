@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o63 · Seu configurador de joias em 3D com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Seu configurador de joias em 3D com o Claude</h1><p class="meta-line"><span class="id">o63</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o63/obrigado">ver original</a></p><div class="raw"><p>A ideia: uma página interativa onde o cliente vê a sua joia em 3D, gira, aproxima, troca a luz e compara os acabamentos (prata, ouro e rosé) antes de escolher.</p>
+<p>O Claude monta essa página como um artifact: uma página que abre ali do lado da conversa e que você pode compartilhar por link. Por dentro, ele usa uma biblioteca de 3D chamada three.js, mas você não precisa saber nada disso: é só pedir.</p>
+<p>Uma verdade antes de começar: o Claude não escaneia a peça. Ele olha as suas fotos e redesenha a forma da joia em código. Joias de formas simples (gota, argola, aro, chapa) ficam bem parecidas; peças muito cheias de detalhe ficam mais simplificadas. Você ajusta conversando até ficar fiel.</p>
+<p>São 5 passos, um prompt em cada. Faça tudo na mesma conversa, um prompt depois do outro, conferindo a página entre eles.</p>
+<p>O passo a passo</p>
+<h2>01 · Passo 1: comece pela peça em 3D</h2>
+<p>Fotos da joia + o primeiro rascunho</p>
+<p>Crie um Projeto no Claude (ex.: Configurador de joias) e suba nos arquivos 2 a 4 fotos da peça: de frente, de lado e de cima, com fundo limpo. Se tiver, inclua as medidas.</p>
+<p>Depois, abra uma conversa no projeto e mande o prompt. Compare a peça 3D com as fotos e peça os ajustes que faltarem, um de cada vez (&quot;a ponta da gota mais fina&quot;, &quot;o sulco mais fundo&quot;).</p>
+<div class="lbl2">Prompt 1</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Nos arquivos estão as fotos de um brinco da minha marca: [descreva a peça, ex.: gota abaulada de prata polida, com dois sulcos que acompanham o contorno, 2,5 cm de altura].
+
+Crie um artifact com um configurador 3D dessa joia, numa página só, usando three.js:
+1. Redesenhe a forma da peça em 3D, o mais fiel possível às fotos. Mostre o par.
+2. Metal espelhado, com reflexos de estúdio, em cima de um fundo claro com sombra suave no chão.
+3. O cliente gira a peça arrastando e dá zoom rolando (ou com dois dedos no celular).
+4. Layout: a peça ocupando a maior parte da tela e um painel branco e limpo à direita, que vamos preencher nos próximos passos.
+5. Em cima, à esquerda, as abas &quot;Estúdio 3D&quot; e &quot;Referência&quot;. A aba Referência mostra as minhas fotos da peça, embutidas na página.
+
+Depois de montar, me diga em que pontos a forma 3D ainda é diferente das fotos.</div></div>
+<h2>02 · Passo 2: crie as vistas</h2>
+<p>Principal, Detalhe e De cima</p>
+<p>Com o modelo pronto, crie jeitos diferentes de olhar a peça. As vistas são posições de câmera prontas: o cliente clica e a câmera vai até lá, sem trocar o modelo.</p>
+<div class="lbl2">Prompt 2</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora adicione no painel a seção &quot;Vista&quot; com três opções:
+- Principal: o par inteiro, levemente de cima, como numa foto de catálogo.
+- Detalhe: a câmera bem perto de um dos brincos, pra ver o acabamento e os sulcos.
+- De cima: a peça vista do alto, mostrando o contorno.
+
+A câmera tem que ir de uma vista pra outra com uma transição suave. O mesmo modelo, sem mudar nada da peça. Marque a vista escolhida com um sublinhado discreto.</div></div>
+<h2>03 · Passo 3: ajuste a luz</h2>
+<p>Luz do dia, softbox e contraste</p>
+<p>A luz muda como o metal brilha. Em metal espelhado, o que muda o visual é o ambiente que ele reflete: por isso o prompt pede um ambiente de reflexo diferente pra cada luz, não só uma lâmpada mais forte.</p>
+<div class="lbl2">Prompt 3</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Adicione a seção &quot;Luz&quot; com três opções:
+- Luz do dia: ambiente claro e quente, sombra média.
+- Softbox: luz de estúdio grande e suave, quase sem sombra.
+- Contraste: fundo escuro com faixas de luz estreitas, pra o metal mostrar reflexos fortes de claro e escuro.
+
+Pra cada luz, crie um ambiente de reflexo diferente (o metal espelhado precisa de algo pra refletir). Mantenha a vista e o acabamento quando a luz mudar, pra dar pra comparar só a luz.</div></div>
+<h2>04 · Passo 4: teste os acabamentos</h2>
+<p>Prata, ouro e rosé no mesmo design</p>
+<p>Agora o cliente compara a mesma peça em metais diferentes. Peça também o controle de superfície, de polida a escovada.</p>
+<div class="lbl2">Prompt 4</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Adicione a seção &quot;Acabamento&quot; com Prata, Ouro e Rosé. Use cores de metal realistas (o ouro amarelo e quente, o rosé puxando pro cobre claro), não cores chapadas.
+
+Adicione também dois controles deslizantes:
+- Rotação: gira o par de -90° a 90°, mostrando o valor ao lado.
+- Superfície: de Polida (espelhada) a Escovada (fosca), com o nome do acabamento ao lado.
+
+A forma da peça, a vista e a luz não mudam quando o acabamento muda.</div></div>
+<h2>05 · Passo 5: refine e teste</h2>
+<p>Controles, reflexos e celular</p>
+<p>Por último, o acabamento da página. Abra no computador e no celular, mexa em tudo e peça ao Claude pra corrigir o que travar ou ficar estranho.</p>
+<p>O botão de salvar imagem precisa de permissão de download na página: o Claude ativa quando você pede o botão. Se ele não baixar nada, peça de novo dizendo que o download não funcionou.</p>
+<div class="lbl2">Prompt 5</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vamos refinar o configurador:
+1. Adicione no fim do painel um botão &quot;Salvar imagem&quot; que baixa um PNG da vista atual, e um link &quot;Resetar&quot; que volta pra vista Principal, luz Contraste, Prata, rotação 10° e superfície polida.
+2. Embaixo, à esquerda, um botão &quot;Girar sozinho&quot; que liga e desliga uma rotação lenta. À direita, a dica &quot;Arraste pra girar · role pra dar zoom&quot;.
+3. Confira se os reflexos e as sombras continuam bonitos em todas as combinações de vista, luz e acabamento.
+4. No celular, o painel vai pra baixo da peça e os controles têm tamanho de dedo.
+5. Revise a página inteira e me diga o que você corrigiu.</div></div>
+<p>Bônus: pra ficar com cara de loja
+Um produto de cada vez</p>
+<p>Comece com a peça mais vendida. Quando ela estiver redonda, peça: &quot;mesmo configurador, outra peça&quot; e mande as fotos novas.</p>
+<p>Fiel antes de bonito</p>
+<p>Confira forma, proporção e cor com a joia de verdade antes de mostrar pro cliente. O 3D é um redesenho, e não pode prometer o que a peça não tem.</p>
+<p>Fotos boas, 3D melhor</p>
+<p>Quanto mais limpas as fotos (fundo liso, vários ângulos, medidas), mais parecida fica a peça em 3D.</p>
+<p>Compartilhe pelo link</p>
+<p>O artifact começa privado. Pra mostrar a alguém, use o botão de compartilhar da página.</p>
+<p>DICA DO GUTIN</p>
+<p>Quando o configurador ficar do jeito que você quer, peça pro Claude: &quot;escreva um prompt único que recria essa página do zero com outra joia&quot;. Guarde esse prompt nos arquivos do Projeto e cada peça nova vira um configurador em minutos.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">O que são artifacts Central de ajuda do Claude (em inglês)</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/artifacts">Artifacts: o que a página pode carregar Documentação oficial (em inglês), seção Page constraints</a><span>code.claude.com</span></li><li><a href="https://threejs.org">three.js A biblioteca de 3D que o Claude usa na página</a><span>threejs.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o75 · O mapa do AIOS, camada por camada</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O mapa do AIOS, camada por camada</h1><p class="meta-line"><span class="id">o75</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o75/obrigado">ver original</a></p><div class="raw"><p>AIOS é o apelido que a galera deu pra um &quot;sistema operacional de IA&quot;: o Claude configurado pra conhecer você, usar os seus apps e fazer parte do trabalho sozinho. Parece coisa complicada, mas são 7 camadas, e a maioria já vem pronta dentro do Claude.</p>
+<p>As 7 camadas: 1. Conectores (os apps que o Claude usa), 2. Integrações (o resto, por chave de API ou CLI), 3. Memória (quem você é), 4. Skills (como você faz as coisas), 5. Regras (o que ele pode e não pode), 6. Tarefas (a sua lista) e 7. Rotinas (o que ele faz sozinho, no horário).</p>
+<p>Você vai ver dois lugares: o Claude (site e app, o chat) e o Claude Code (o Claude que trabalha nos arquivos do seu computador, no app Desktop ou no terminal). As camadas 1, 3 e 4 existem nos dois. As camadas 2, 5 e 7 ficam mais completas no Claude Code.</p>
+<p>O que é pago: conectores, memória e skills funcionam no plano grátis com limites. O Claude Code e as tarefas agendadas na nuvem pedem um plano pago (Pro ou acima). Confira os planos do dia em claude.com/pricing.</p>
+<p>O passo a passo</p>
+<h2>01 · Desenhe o seu mapa</h2>
+<p>Antes de ligar qualquer coisa</p>
+<p>O mapa do carrossel é só isso: as 7 camadas e o que entra em cada uma. Comece com uma conversa com o Claude e deixe ele montar o seu, com o que você já usa no dia a dia.</p>
+<div class="lbl2">Prompt 1: o mapa do meu AIOS</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero montar o meu AIOS no Claude, em 7 camadas:
+1. Conectores (apps ligados direto)
+2. Integrações (o resto, por chave de API ou CLI)
+3. Memória (o que você precisa saber de mim)
+4. Skills (tarefas que eu repito)
+5. Regras (o que você pode e não pode fazer)
+6. Tarefas (a minha lista)
+7. Rotinas (o que você faz sozinho, no horário)
+
+Me faça 10 perguntas, uma de cada vez, sobre o meu trabalho, os apps que eu uso e o que eu repito toda semana.
+No fim, me devolva o mapa: uma tabela com as 7 camadas, o que entra em cada uma e a ordem pra eu montar.
+Não invente app nem tarefa que eu não citei.</div></div>
+<h2>02 · Camada 1: Conectores (MCP)</h2>
+<p>Os apps que o Claude consegue usar</p>
+<p>Conector é a ponte entre o Claude e um app: Gmail, Google Agenda, Google Drive, Notion, Slack, Canva, Figma e muitos outros. Ligado, o Claude lê e faz coisas dentro do app quando você pede. Por trás, isso se chama MCP.</p>
+<p>No Claude (site ou app): Configurações &gt; Conectores. Escolha um da lista (o diretório fica em claude.ai/directory), clique em Conectar e faça o login no app. Para um app que não está na lista, use &quot;Adicionar conector personalizado&quot; com o endereço que o próprio app fornece.</p>
+<p>No Claude Code: rode o comando abaixo com o nome e o endereço do conector, depois digite /mcp pra ver o que está ligado e fazer o login.</p>
+<p>Separe como no mapa: conectados (os que você usa), disponíveis (os que vale ligar) e sem uso (desligue, pra o Claude não se perder).</p>
+<div class="lbl2">Comando do Claude Code (troque nome e endereço)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http &lt;nome&gt; &lt;endereço-do-conector&gt;
+
+# depois, dentro do Claude Code:
+/mcp</div></div>
+<h2>03 · Camada 2: Integrações (chave de API ou CLI)</h2>
+<p>O que não tem conector</p>
+<p>Nem todo serviço tem conector. Aí entram dois caminhos, os dois no Claude Code:</p>
+<p>CLI é o programinha de linha de comando do próprio serviço (o gh do GitHub, o vercel, o wrangler da Cloudflare). Você instala e faz o login uma vez; depois o Claude usa ele por você.</p>
+<p>Chave de API é a senha que o serviço dá pra programas (Stripe, Supabase, ElevenLabs, Resend, Twilio…). Guarde num arquivo .env na pasta do projeto e peça pro Claude ler dali. Nunca cole chave no chat e nunca suba o .env pro GitHub.</p>
+<div class="lbl2">Prompt 2: ligar uma integração (no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero que você use o [nome do serviço] neste projeto.
+
+1. Me diga se ele tem CLI oficial ou se é por chave de API.
+2. Se for CLI: me passe o comando de instalação e o de login, e espere eu rodar.
+3. Se for chave: crie um arquivo .env com o nome da variável vazio, coloque o .env no .gitignore e me diga onde pegar a chave no site do serviço.
+4. Faça um teste simples que só lê dados, sem criar nem apagar nada.
+
+Nunca me peça pra colar a chave aqui no chat.</div></div>
+<h2>04 · Camada 3: Memória</h2>
+<p>O que o Claude sabe sobre você</p>
+<p>No Claude (site ou app): Configurações &gt; Your Claude (no layout antigo, Configurações &gt; Memória) e ligue &quot;Generate memory from chats&quot;. O Claude passa a lembrar do que importa das suas conversas. Cada Projeto tem a própria memória, separada, o que é ótimo pra separar clientes.</p>
+<p>No Claude Code: a memória é o arquivo CLAUDE.md. O ~/.claude/CLAUDE.md vale pra todos os projetos; o CLAUDE.md da pasta vale só pra ela. O comando /init cria um pra você. Além disso, a auto memory guarda sozinha o que você corrige; liga e desliga pelo /memory.</p>
+<p>Organize por assunto, como no mapa: sobre você, clientes e conteúdo.</p>
+<div class="lbl2">Modelo de memória (cole no ~/.claude/CLAUDE.md ou nas instruções de um Projeto)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Sobre mim
+- Nome: [seu nome]
+- O que eu faço: [ex.: tenho uma agência de IA]
+- Cidade: [cidade]
+- Jeito de escrever: frases curtas e simples, sem jargão
+
+# Clientes
+- [Cliente 1]: [o que faz, o que eu entrego pra ele]
+- [Cliente 2]: [...]
+
+# Conteúdo
+- Melhores ganchos: [exemplos]
+- Estilo dos Reels: [ex.: 60 a 90 segundos, fala direta pra câmera]
+- Cores da marca: [cores]
+- Horário dos posts: [horários]</div></div>
+<h2>05 · Camada 4: Skills</h2>
+<p>Como você faz as coisas, salvo uma vez</p>
+<p>Skill é uma receita salva: o passo a passo de uma tarefa que você repite (roteiro, legenda, proposta, relatório). O Claude usa sozinho quando a tarefa aparece, ou você chama pelo nome.</p>
+<p>No Claude (site ou app): em Configurações &gt; Capabilities, deixe ligada a criação de arquivos (&quot;Code execution and file creation&quot;). Depois vá em Customize &gt; Skills pra ligar, desligar ou enviar as suas.</p>
+<p>No Claude Code: cada skill é uma pasta com um arquivo SKILL.md, em ~/.claude/skills/&lt;nome&gt;/. O nome da pasta vira o comando (/legenda). Use nomes simples, sem acento.</p>
+<p>Agrupe por área (conteúdo, vendas, design, dia a dia) e apague as que você não usa.</p>
+<div class="lbl2">Exemplo: ~/.claude/skills/legenda/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+description: Escreve a legenda de um post do Instagram no meu tom. Use quando eu pedir legenda, texto do post ou copy de carrossel.
+---
+
+## Como fazer
+1. Leia o texto do post ou dos slides que eu mandar.
+2. Escreva em 3 partes: uma frase de chamada, um resumo de 2 a 3 frases e uma pergunta pro público.
+3. Português falado, frases curtas, sem hashtag.
+4. Não invente número nem resultado que não esteja no post.</div></div>
+<h2>06 · Camada 5: Regras</h2>
+<p>CLAUDE.md, permissões e hooks</p>
+<p>São três níveis de regra no Claude Code:</p>
+<p>CLAUDE.md: o jeito de trabalhar (&quot;faz um plano antes&quot;, &quot;escreve no meu tom&quot;). O Claude segue, mas é orientação, não trava.</p>
+<p>Permissões: a trava de verdade. Pelo /permissions ou no settings.json, você diz o que ele faz sem perguntar (allow), o que ele pergunta antes (ask) e o que ele nunca faz (deny).</p>
+<p>Hooks: comandos que rodam sozinhos num momento certo, como avisar quando o Claude terminar ou precisar de você.</p>
+<div class="lbl2">Exemplo: ~/.claude/settings.json com permissões e o hook de aviso (Mac)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [&quot;Bash(npm run *)&quot;],
+    &quot;ask&quot;: [&quot;Bash(git push *)&quot;],
+    &quot;deny&quot;: [&quot;Bash(rm *)&quot;]
+  },
+  &quot;hooks&quot;: {
+    &quot;Notification&quot;: [
+      {
+        &quot;matcher&quot;: &quot;&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;osascript -e &#x27;display notification \&quot;O Claude precisa de você\&quot; with title \&quot;Claude Code\&quot;&#x27;&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<h2>07 · Camada 6: Tarefas</h2>
+<p>Uma lista só, que o Claude lê</p>
+<p>Junte tudo numa lista só: uma página no Notion ou um documento no Google Drive (com o conector ligado) ou um arquivo tarefas.md na pasta do Claude Code. Separe por área (clientes, conteúdo, negócio) e marque o que é urgente.</p>
+<p>Depois é só perguntar: o que eu faço hoje?</p>
+<div class="lbl2">Prompt 3: o que eu faço hoje</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia a minha lista de tarefas em [onde ela está: página do Notion / documento / tarefas.md] e a minha agenda de hoje.
+
+1. Me diga as 3 coisas mais importantes pra hoje e por quê.
+2. Marque o que está atrasado.
+3. Para cada tarefa de cliente, sugira o primeiro passo em uma frase.
+
+Não mude nada na lista sem eu pedir.</div></div>
+<h2>08 · Camada 7: Rotinas (tarefas agendadas)</h2>
+<p>O que o Claude faz sozinho, no horário</p>
+<p>O nome oficial hoje é tarefas agendadas (antes, rotinas). São dois tipos no Claude Code:</p>
+<p>No computador: no app do Claude Code (Desktop), em Scheduled &gt; New task, ligando &quot;Only on this computer&quot;. Usa os seus arquivos, mas só roda com o app aberto e o computador acordado.</p>
+<p>Na nuvem: em claude.ai/code/routines ou com o comando /schedule. Roda mesmo com o computador desligado, com os conectores que você escolher. Pede plano pago, roda no máximo de hora em hora e ainda está em teste (research preview).</p>
+<p>Comece com uma rotina de leitura, que só resume e escreve rascunhos. Deixe pra enviar depois de ver ela funcionando.</p>
+<div class="lbl2">Exemplo de tarefa agendada (cole no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/schedule todo dia útil às 8h07: leia a minha agenda de hoje e os e-mails não lidos do Gmail, escreva rascunhos de resposta (sem enviar nenhum) e me mande um resumo com o que é urgente.</div></div>
+<p>Bônus: monte sem dor de cabeça
+Uma camada por vez</p>
+<p>Comece pela memória e por 2 ou 3 conectores. Só depois vá pras skills e rotinas. AIOS bom é o que você usa todo dia.</p>
+<p>Menos é mais</p>
+<p>Conector e skill que você não usa só atrapalham. Revise o mapa de vez em quando e desligue o que sobrou.</p>
+<p>Rascunho antes de enviar</p>
+<p>Em tudo que sai em seu nome (e-mail, mensagem, post), deixe o Claude escrever o rascunho e você aprova. As permissões com &quot;ask&quot; garantem isso no Claude Code.</p>
+<p>Chave é senha</p>
+<p>Chave de API fica no .env, fora do GitHub e fora do chat. Se vazar, apague no site do serviço e crie outra.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente montar as 7 camadas num dia. Escolha uma tarefa que você repete toda semana e monte só o que ela precisa: a memória, um conector e uma skill. Quando ela rodar sozinha, você já tem o seu AIOS. O resto cresce em cima disso.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.ai/directory">Diretório de conectores do Claude claude.ai</a><span>claude.ai</span></li><li><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Conectores personalizados no Claude Ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar ferramentas ao Claude Code (MCP) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/11817273">Memória do Claude Ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">Memória no Claude Code (CLAUDE.md) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512180">Skills no Claude Ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permissions">Permissões Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/hooks-guide">Hooks Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/routines">Tarefas agendadas na nuvem Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Tarefas agendadas no computador Documentação do Claude Code</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

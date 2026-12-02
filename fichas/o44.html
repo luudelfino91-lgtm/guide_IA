@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o44 · As 42 skills que deixam o Claude bom de design</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 42 skills que deixam o Claude bom de design</h1><p class="meta-line"><span class="id">o44</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o44/obrigado">ver original</a></p><div class="raw"><p>Sem orientação, o Claude tende a fazer sempre o mesmo site: degradê roxo, a mesma fonte e quatro cartões em fila. As skills resolvem isso. Skill é uma pasta de instruções que ensina ao Claude um jeito de trabalhar. Depois de instalada, ele puxa a skill sozinho quando o seu pedido combina com ela, ou você cita o nome dela no pedido.</p>
+<p>As 42 deste guia são grátis e de código aberto, e cada uma vem com o repositório de onde saiu. Elas rodam no Claude Code, o Claude que trabalha no seu computador. Os comandos que começam com /plugin você digita dentro do Claude Code. Os que começam com npx ou npm vão no Terminal.</p>
+<p>Não quer mexer em comando? Abra o Claude Code e mande: Instala pra mim esta skill e me diz quando estiver pronta: seguido do link do repositório. Ele lê as instruções do próprio repositório e faz a instalação.</p>
+<p>Os números de estrelas e os nomes foram conferidos no GitHub em 01/12/2026. Alguns nomes do carrossel original estavam abreviados; aqui eles estão como aparecem no repositório.</p>
+<p>As 42 skills, por camada</p>
+<h2>01 · Camada 1: site e interface (01 a 10)</h2>
+<p>O visual da página, do layout à animação</p>
+<p>01. frontend-design: tira o Claude do layout genérico de IA e faz ele escolher uma direção visual ousada antes de escrever o código. Da Anthropic (anthropics/skills).</p>
+<p>02. impeccable: um vocabulário de design pro Claude (deixar mais polido, mais ousado) e uma revisão que caça os vícios de site feito por IA. Repositório pbakaus/impeccable, +120 mil estrelas.</p>
+<p>03. taste-skill: dá ao Claude direção de arte, com imagens de referência e uma conferência no navegador. Repositório Leonxlnx/taste-skill, +124 mil estrelas.</p>
+<p>04. ui-ux-pro-max: uma biblioteca de estilos, paletas e combinações de fontes pra escolher o visual certo pro tipo de site. Repositório nextlevelbuilder/ui-ux-pro-max-skill, +156 mil estrelas.</p>
+<p>05. animate: constrói uma animação na ordem certa de decisões, pra ela parecer natural. Faz parte do pacote emilkowalski/skills.</p>
+<p>06. design-motion-principles: cria ou revisa animações com propósito, sem movimento à toa. Repositório kylezantos/design-motion-principles.</p>
+<p>07. theme-factory: aplica temas prontos de cor e fonte em slides, documentos e páginas. Da Anthropic (anthropics/skills).</p>
+<p>08. web-design-guidelines: revisa a página pelas regras de boa interface (leitura, acessibilidade, uso). Da Vercel (vercel-labs/agent-skills).</p>
+<p>09. figma-design-to-code: transforma um desenho do Figma em página, fiel ao original. Vem no plugin oficial do Figma.</p>
+<p>10. playwright-cli: abre a página num navegador de verdade, clica e tira print, pra conferir o resultado. Da Microsoft (microsoft/playwright-cli).</p>
+<div class="lbl2">Instalar a camada 1</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># dentro do Claude Code
+/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills
+/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+/plugin marketplace add emilkowalski/skills
+/plugin install emil@emilkowalski
+/plugin install figma@claude-plugins-official
+
+# no Terminal
+npx impeccable install
+npx skills add kylezantos/design-motion-principles
+npx skills add vercel-labs/agent-skills
+npm install -g @playwright/cli@latest
+playwright-cli install --skills</div></div>
+<p>O pacote example-skills da Anthropic traz a 01 e a 07 (e também a 13 e a 14 da próxima camada). O plugin do Figma traz a 09 e as skills 19 e 22.</p>
+<h2>02 · Camada 2: imagem, arte e vídeo (11 a 18)</h2>
+<p>Imagens, pôsteres e vídeos pedindo em português</p>
+<p>O Claude não gera imagem sozinho. As duas primeiras skills ligam ele ao Nano Banana, o gerador de imagens do Google, e precisam de uma chave da API do Gemini.</p>
+<p>11. nano-banana: gera e edita imagens com o Nano Banana, pelo Gemini CLI. Repositório kkoppenhaver/cc-nano-banana.</p>
+<p>12. banana-claude: um diretor criativo de imagens que monta o prompt e gera pelo Gemini. Repositório AgriciDaniel/banana-claude. Ele vem desligado, porque a geração de imagem é paga.</p>
+<p>13. canvas-design: cria pôsteres e artes em PNG e PDF, desenhados com código. Da Anthropic.</p>
+<p>14. algorithmic-art: arte gerada por código, com padrões e movimentos que você ajusta. Da Anthropic.</p>
+<p>15. remotion-superpowers: um estúdio de vídeo completo dentro do Claude Code, com o Remotion. Repositório DojoCodingLabs/remotion-superpowers.</p>
+<p>16. remotion-best-practices: as regras oficiais do Remotion pra fazer vídeo com código do jeito certo. Repositório remotion-dev/skills.</p>
+<p>17. motion-design: princípios de animação (tempo, curva e coreografia). Repositório LottieFiles/motion-design-skill.</p>
+<p>18. claude-motion-design: vídeos de motion design feitos só com código, sem After Effects. Repositório howseen-ai/claude-motion-design.</p>
+<div class="lbl2">Instalar a camada 2</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># dentro do Claude Code
+/plugin marketplace add AgriciDaniel/banana-claude
+/plugin install banana-claude@banana-claude-marketplace
+/plugin enable banana-claude@banana-claude-marketplace
+/plugin marketplace add DojoCodingLabs/remotion-superpowers
+/plugin install remotion-superpowers@remotion-superpowers
+
+# no Terminal
+npx skills add remotion-dev/skills
+npx skills add LottieFiles/motion-design-skill
+git clone https://github.com/kkoppenhaver/cc-nano-banana ~/.claude/skills/nano-banana</div></div>
+<p>A 11 também pede o Gemini CLI e a extensão nanobanana, e a 18 pede alguns programas do Python. O passo a passo está no README de cada uma, ou mande o link pro Claude Code instalar. A 13 e a 14 já vieram com o pacote da Anthropic na camada 1.</p>
+<h2>03 · Camadas 3 e 4: produto e interação (19 a 28)</h2>
+<p>Telas, sistema visual e como o seu produto conversa</p>
+<p>19. figma-generate-design: monta telas direto no Figma a partir de uma página ou de uma descrição. Plugin oficial do Figma.</p>
+<p>20. design-system: organiza cores, fontes e componentes num padrão que se repete em tudo. Do plugin design da Anthropic (anthropics/knowledge-work-plugins).</p>
+<p>21. pptx: cria e edita apresentações de slides. Da Anthropic (pacote document-skills).</p>
+<p>22. figma-use: lê e edita o seu arquivo do Figma. Plugin oficial do Figma.</p>
+<p>As seis seguintes são do plugin model-interaction-design, do repositório Owl-Listener/ai-design-skills, e servem pra quem está criando um chatbot ou um produto com IA:</p>
+<p>23. context-window-design: decide o que a IA lembra ao longo da conversa. 24. conversation-patterns: conversas que não travam. 25. generative-ui: telas que se montam na hora, conforme o pedido. 26. progressive-disclosure: mostra uma coisa de cada vez, sem afogar o usuário. 27. frustration-detection: percebe quando o usuário está irritado e muda o jeito de responder. 28. feedback-loops: usa o retorno do usuário pra melhorar.</p>
+<div class="lbl2">Instalar as camadas 3 e 4</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># dentro do Claude Code
+/plugin install figma@claude-plugins-official
+/plugin marketplace add anthropics/knowledge-work-plugins
+/plugin install design@knowledge-work-plugins
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+/plugin marketplace add Owl-Listener/ai-design-skills
+/plugin install model-interaction-design@ai-design-skills</div></div>
+<h2>04 · Camada 5: comportamento e prompts (29 a 36)</h2>
+<p>Prompts com estrutura, personalidade e regras</p>
+<p>Do repositório Owl-Listener/ai-design-skills: as 29, 33, 34, 35 e 36 vêm do plugin prompt-architecture, e as 30, 31 e 32 vêm do plugin system-behavior-shaping.</p>
+<p>29. system-prompt-structure: a anatomia de um bom prompt de sistema. 30. persona-architecture: personalidade e limites do seu assistente. 31. tone-calibration: ajusta o tom, do formal ao descontraído. 32. emotional-design: acalma quem chega nervoso ou frustrado.</p>
+<p>33. template-design: modelos de prompt que você reaproveita. 34. few-shot-patterns: ensina pelo exemplo, com bons casos. 35. chain-of-thought-design: faz a IA raciocinar passo a passo. 36. constraint-specification: regras de formato que a resposta precisa seguir.</p>
+<div class="lbl2">Instalar a camada 5</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># dentro do Claude Code
+/plugin marketplace add Owl-Listener/ai-design-skills
+/plugin install prompt-architecture@ai-design-skills
+/plugin install system-behavior-shaping@ai-design-skills</div></div>
+<h2>05 · Camada 6: confiança e avaliação (37 a 42)</h2>
+<p>Limites, transparência e conferência</p>
+<p>Também do Owl-Listener/ai-design-skills: as 37, 38, 39 e 42 vêm do plugin ai-alignment-reasoning, e as 40 e 41 vêm do plugin evaluation.</p>
+<p>37. guardrail-design: limites que o seu assistente não cruza. 38. trust-calibration: mostra ao usuário quando confiar na resposta. 39. transparency-patterns: deixa claro o que a IA fez e por quê.</p>
+<p>40. output-quality-rubrics: critérios de aprovado ou reprovado pra conferir as respostas. 41. failure-taxonomy: classifica onde a IA erra, pra corrigir na raiz. 42. escalation-design: passa a conversa pra uma pessoa na hora certa.</p>
+<div class="lbl2">Instalar a camada 6</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># dentro do Claude Code
+/plugin marketplace add Owl-Listener/ai-design-skills
+/plugin install ai-alignment-reasoning@ai-design-skills
+/plugin install evaluation@ai-design-skills</div></div>
+<p>Os plugins do Owl-Listener trazem outras skills além das que estão no carrossel. Não tem problema: o Claude só usa a que combina com o pedido.</p>
+<h2>06 · Como usar depois de instalar</h2>
+<p>Peça normalmente ou cite o nome da skill</p>
+<p>Feche e abra o Claude Code de novo depois de instalar. Digite /skills pra ver a lista das que estão ativas.</p>
+<p>Na maioria das vezes, basta pedir em português: o Claude escolhe a skill pela descrição dela. Pra garantir que ele use uma, cite o nome dela no pedido, como no exemplo abaixo. Também dá pra chamar pelo menu que abre quando você digita /.</p>
+<div class="lbl2">Pedido pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa a skill frontend-design e cria a página de vendas do meu curso de confeitaria. Quero um visual que não pareça feito por IA: escolha uma direção de arte, uma combinação de fontes e uma paleta, me mostre antes de começar e, no fim, abra a página no navegador e confira se ficou bom no celular.</div></div>
+<p>Bônus: por onde começar
+Comece com 4</p>
+<p>Você não precisa das 42. Pra sair do visual genérico, instale a frontend-design, a taste-skill, a animate e a playwright-cli: uma dá a direção, outra o gosto, outra o movimento, e a última confere o resultado.</p>
+<p>Peça a direção antes do código</p>
+<p>Mande o Claude propor o estilo (fontes, cores, referências) e aprovar com você antes de construir. Mudar a direção depois sai bem mais caro.</p>
+<p>Dê referências</p>
+<p>Um print de um site que você gosta vale mais que dez adjetivos. Cole a imagem na conversa e diga o que quer aproveitar dela.</p>
+<p>Camadas 3 a 6 são pra produto com IA</p>
+<p>Se você não está criando um chatbot ou um app com IA, fique nas camadas 1 e 2. As outras ajudam quando o seu produto conversa com o cliente.</p>
+<p>DICA DO GUTIN</p>
+<p>Skill não substitui gosto, ela organiza. Antes de pedir a página, escolha 2 ou 3 sites que você admira e mostre pro Claude junto com a skill. É essa combinação que tira o resultado da cara de IA.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/plugins/install">Instalar plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://github.com/anthropics/skills">Skills da Anthropic (01, 07, 13, 14, 21) GitHub</a><span>github.com</span></li><li><a href="https://github.com/pbakaus/impeccable">impeccable (02) GitHub</a><span>github.com</span></li><li><a href="https://github.com/Leonxlnx/taste-skill">taste-skill (03) GitHub</a><span>github.com</span></li><li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">ui-ux-pro-max (04) GitHub</a><span>github.com</span></li><li><a href="https://github.com/emilkowalski/skills">Skills do Emil Kowalski (05) GitHub</a><span>github.com</span></li><li><a href="https://github.com/kylezantos/design-motion-principles">design-motion-principles (06) GitHub</a><span>github.com</span></li><li><a href="https://github.com/vercel-labs/agent-skills">Skills da Vercel (08) GitHub</a><span>github.com</span></li><li><a href="https://github.com/figma/mcp-server-guide">Plugin do Figma (09, 19, 22) GitHub</a><span>github.com</span></li><li><a href="https://github.com/microsoft/playwright-cli">playwright-cli (10) GitHub</a><span>github.com</span></li><li><a href="https://github.com/kkoppenhaver/cc-nano-banana">cc-nano-banana (11) GitHub</a><span>github.com</span></li><li><a href="https://github.com/AgriciDaniel/banana-claude">banana-claude (12) GitHub</a><span>github.com</span></li><li><a href="https://github.com/DojoCodingLabs/remotion-superpowers">remotion-superpowers (15) GitHub</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/skills">Skills do Remotion (16) GitHub</a><span>github.com</span></li><li><a href="https://github.com/LottieFiles/motion-design-skill">motion-design da LottieFiles (17) GitHub</a><span>github.com</span></li><li><a href="https://github.com/howseen-ai/claude-motion-design">claude-motion-design (18) GitHub</a><span>github.com</span></li><li><a href="https://github.com/anthropics/knowledge-work-plugins">Plugins da Anthropic pro trabalho (20) GitHub</a><span>github.com</span></li><li><a href="https://github.com/Owl-Listener/ai-design-skills">AI Design Skills (23 a 42) GitHub</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/Dgayiu4oXk7/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
