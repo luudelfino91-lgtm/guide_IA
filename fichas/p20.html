@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p20 · O Rust Anything com o Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Rust Anything com o Claude Code</h1><p class="meta-line"><span class="id">p20</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p20/obrigado">ver original</a></p><div class="raw"><p>O Rust Anything é um projeto gratuito e de código aberto (licença MIT ou Apache-2.0) que ajuda a passar um app pra Rust, uma linguagem de programação conhecida por gerar programas rápidos e que travam pouco. Foi criado em 16/11/2026 e passou de 13 mil estrelas no GitHub em 17 dias.</p>
+<p>A ideia é simples: ele grava o que o seu app faz hoje (cada resposta, cada erro, cada e-mail e aviso enviado), o Claude reescreve um pedaço em Rust, e a versão nova só é ligada quando bate com todas as gravações. A IA não pode dizer &quot;pronto&quot; na palavra dela.</p>
+<p>Ele funciona com apps em TypeScript/JavaScript, Python, Go, Ruby, Java, C, C# e PHP, e tem outras linguagens em teste. Este guia é pra quem tem um app (ou alguém da equipe tem) e quer entender o que dá pra fazer antes de rodar.</p>
+<p>Passo a passo</p>
+<h2>01 · Passo 1: faz uma cópia do seu projeto</h2>
+<p>Antes de qualquer coisa</p>
+<p>A gravação roda o código de verdade do seu app, muitas vezes seguidas, com entradas geradas. Se o app manda e-mail, grava no banco ou chama outro serviço, ele faz isso a cada caso gravado.</p>
+<p>Por isso a documentação oficial manda: trabalhe numa cópia do projeto, aponte pra um banco de teste e não deixe senha nem chave de produção no ambiente.</p>
+<h2>02 · Passo 2: cola o prompt no Claude Code</h2>
+<p>O jeito mais fácil, o mesmo dos slides</p>
+<p>Abra o Claude Code na pasta da cópia e cole o pedido abaixo. Troque &lt;comando lento deste app&gt; pelo comando que roda a parte lenta do seu app (por exemplo, o comando que gera um relatório ou processa os arquivos).</p>
+<p>O Claude instala o Rust Anything, liga ele ao Claude Code e segue o processo até a prova passar. Precisa ter o Node.js instalado (é ele que traz o npm).</p>
+<div class="lbl2">Prompt · cola no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instala o Rust Anything com npm i -g rust-anything e roda rust-anything setup. Depois roda rust-anything go -- &lt;comando lento deste app&gt; e termina a conversão até o rust-anything gate passar.</div></div>
+<h2>03 · Passo 3: ou instala você mesmo</h2>
+<p>Os comandos oficiais, no terminal</p>
+<p>Se preferir instalar na mão, rode os comandos abaixo. O setup adiciona o Rust Anything ao Claude Code (e a outros assistentes de código que ele achar). O doctor confere se falta alguma coisa no seu computador e diz como resolver.</p>
+<p>Quem já tem o Rust instalado pode trocar a primeira linha por cargo install rust-anything.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npm install -g rust-anything
+rust-anything setup
+rust-anything doctor</div></div>
+<h2>04 · Passo 4: entende os 3 comandos</h2>
+<p>go, gate e disable</p>
+<p>go: mede o app rodando de verdade, acha a parte mais lenta, grava o que ela faz e entrega pro Claude reescrever. Depois confere e só liga a versão nova se tudo bater. Cada go cuida de um pedaço; um app inteiro é um go por pedaço.</p>
+<p>gate: é a prova. Passa só quando cada caso gravado bate e as checagens do Rust passam. Se falhar, o Claude volta pra corrigir (por padrão, até 3 rodadas).</p>
+<p>disable: volta pro código antigo, removendo exatamente as linhas que o Rust Anything tinha colocado. Ligar e desligar no próprio arquivo funciona em TypeScript/JavaScript, Python e PowerShell.</p>
+<div class="lbl2">Os 3 comandos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">rust-anything go -- &lt;comando lento deste app&gt;
+rust-anything gate &lt;pasta do pedaço em Rust&gt;
+rust-anything disable &lt;pasta do pedaço em Rust&gt;</div></div>
+<p>O que você precisa saber antes de confiar
+A prova só vale pro que foi gravado</p>
+<p>Passar no gate quer dizer que a versão nova bate com cada caso gravado, nada além disso. Se uma situação nunca apareceu na gravação, ela não foi conferida.</p>
+<p>Rust nem sempre é mais rápido</p>
+<p>A própria documentação avisa: uma função pequena chamada muitas vezes pode ficar mais lenta em Rust. O comando bench compara os dois lados antes de você decidir.</p>
+<p>Os casos estranhos contam</p>
+<p>Pra apps inteiros, dá pra gravar também os e-mails e avisos que o app manda. Uma versão nova que esquece de mandar um deles reprova.</p>
+<p>O modo isolado</p>
+<p>record --sandbox grava sem internet e sem deixar o app mexer na pasta do projeto. No Linux esse caminho ainda não foi testado, segundo o próprio projeto.</p>
+<p>DICA DO GUTIN</p>
+<p>Não começa pelo app inteiro. Escolhe uma parte que você sabe que é lenta, roda o go só nela numa cópia e olha o resultado do bench. Se ficou mais rápido e o gate passou, aí sim vale ir pro próximo pedaço.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/erkamyaman/rust-anything">Rust Anything no GitHub Repositório oficial</a><span>github.com</span></li><li><a href="https://rustanything.ai/">Documentação do Rust Anything Site oficial</a><span>rustanything.ai</span></li><li><a href="https://rustanything.ai/docs/introduction/quick-start">Quick start Documentação oficial</a><span>rustanything.ai</span></li><li><a href="https://rustanything.ai/docs/concepts/limits">O que a prova não pega Documentação oficial</a><span>rustanything.ai</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

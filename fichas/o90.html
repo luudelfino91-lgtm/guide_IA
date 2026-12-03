@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o90 · O agente de IA que prospecta clientes enquanto você dorme</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O agente de IA que prospecta clientes enquanto você dorme</h1><p class="meta-line"><span class="id">o90</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o90/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: toda noite, um fluxo automático procura empresas do seu nicho no Google Maps, acha o e-mail de cada uma, pede pro Claude dar uma nota e escrever um e-mail sob medida pras melhores, envia pelo seu Gmail e te avisa no celular quando alguém responde. Você só entra na hora de conversar.</p>
+<p>Quem faz o trabalho é o n8n, uma ferramenta de automação em que você liga caixinhas (os nós) em vez de programar. Cada etapa abaixo é um pedaço desse fluxo.</p>
+<p>Sobre custo: o n8n no seu computador é grátis, o Apify e o Hunter têm planos grátis com limite por mês, e o Gmail, a planilha e o Telegram não cobram. A única parte paga é a API do Claude, que cobra por uso e à parte da assinatura do Claude. Com o Haiku, o modelo mais barato, uma noite de 50 empresas custa centavos.</p>
+<p>Antes de começar: e-mail de prospecção é contato que a pessoa não pediu. Faça do jeito certo, com poucos envios, e-mails comerciais e opção de sair da lista em todos. O checklist do final explica. Isso não garante resposta: o agente faz o trabalho chato, e a sua oferta é que convence.</p>
+<p>As 6 etapas, na ordem (a do Claude em duas partes)</p>
+<h2>01 · Etapa 1 · Escolha o seu nicho</h2>
+<p>No Claude, de graça, em 2 minutos</p>
+<p>Abra o claude.ai (o plano grátis serve) e mande o prompt abaixo, trocando o que está entre [colchetes] pelo que você vende. Escolha UM nicho em UMA cidade. Dentistas em Campinas é muito mais certeiro do que empresas.</p>
+<div class="lbl2">Prompt 1 · Nicho</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Eu ofereço [O SEU SERVIÇO, ex.: criação de sites] pra negócios locais em [SUA CIDADE]. Me dá 5 nichos de negócio local que mais precisam disso e, pra cada um, o maior problema que eu consigo resolver e um sinal que eu consigo ver de fora (no site, no Google Maps ou nas avaliações) de que a empresa tem esse problema. Responde numa lista curta.</div></div>
+<p>Guarde o nicho escolhido e o sinal visível: ele vira o critério da nota na etapa 5.</p>
+<h2>02 · Etapa 2 · Instale o n8n e pegue um fluxo pronto</h2>
+<p>O cérebro do agente, grátis no seu computador</p>
+<p>Instale o Node.js (versão 20.19 até 24.x, segundo a documentação do n8n) e abra o Terminal. Rode o comando abaixo. Quando aparecer Editor is now accessible via, abra http://localhost:5678 no navegador e crie a sua conta local.</p>
+<div class="lbl2">Comando pra abrir o n8n</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx n8n</div></div>
+<p>Não comece do zero: no repositório enescingoz/awesome-n8n-templates (mais de 280 fluxos grátis), abra a pasta Gmail_and_Email_Automation e baixe o arquivo Website-Grounded Cold Email Writer.json. Ele lê o site de uma empresa e escreve um e-mail baseado só no que está lá. No n8n, clique nos três pontinhos do canto e escolha Import from File.</p>
+<p>Troque o nó de IA dele pelo Claude: apague o Chat Model da OpenAI, adicione o nó Anthropic Chat Model, crie a credencial com a sua chave da API (etapa 5) e escolha um modelo Haiku na lista.</p>
+<p>Importante: o agente só roda com o n8n aberto. Pra ele trabalhar de madrugada, deixe o computador ligado ou suba o n8n num servidor.</p>
+<h2>03 · Etapa 3 · Puxe empresas do Google Maps com o Apify</h2>
+<p>Nome, telefone, site e nota em minutos</p>
+<p>Crie a conta grátis no Apify (US$ 5 por mês pra gastar, sem cartão). O robô que você vai usar é o Google Maps Scraper: no plano grátis, cada empresa custa US$ 0,004, o que dá uns 1.200 lugares por mês.</p>
+<p>No n8n, vá em Settings &gt; Community Nodes &gt; Install e instale o pacote abaixo. Depois adicione o nó Apify, cole o seu token (Apify &gt; Settings &gt; API &amp; Integrations), escolha o Google Maps Scraper e preencha a busca (dentistas em Campinas) e o máximo de resultados.</p>
+<div class="lbl2">Pacote do nó do Apify</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">@apify/n8n-nodes-apify</div></div>
+<p>Comece com 50 resultados por noite. Dá pra testar o robô antes direto no site do Apify, sem o n8n.</p>
+<h2>04 · Etapa 4 · Ache e confira os e-mails</h2>
+<p>Site primeiro, Hunter quando o site não mostra</p>
+<p>Primeiro, de graça: um nó HTTP Request abre o site de cada empresa e um nó HTML puxa o texto da página de contato, onde costuma estar o e-mail comercial. O fluxo da etapa 2 já faz essa leitura do site.</p>
+<p>Quando o site não mostra o e-mail, use o nó Hunter do n8n. O plano grátis do Hunter tem 50 créditos por mês: achar um e-mail gasta 1 crédito, e conferir gasta meio.</p>
+<p>Antes de enviar, tire todo e-mail que o Hunter marcar como inválido. Muito e-mail voltando faz o Gmail te tratar como spam.</p>
+<h2>05 · Etapa 5 · O Claude dá a nota</h2>
+<p>Só quem tira 7 ou mais recebe e-mail</p>
+<p>Crie a sua chave da API no Claude Console (platform.claude.com) e coloque créditos: a API é paga por uso. O Haiku 5.5 custa US$ 0,10 por milhão de tokens de entrada e US$ 0,50 por milhão de saída, então centenas de empresas custam centavos.</p>
+<p>No n8n, use o nó Anthropic Chat Model com dois pedidos: o primeiro dá a nota (prompt 2) e devolve um JSON. Um nó If deixa passar só nota 7 ou mais. O segundo escreve o e-mail (prompt 3, logo abaixo).</p>
+<div class="lbl2">Prompt 2 · Nota</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você avalia empresas pra prospecção. Eu ofereço [O SEU SERVIÇO]. Dados da empresa: nome [NOME], nota no Google [NOTA], site [TEXTO DO SITE ou &quot;sem site&quot;]. Dê uma nota de 1 a 10 pra quanto esta empresa precisa do meu serviço, olhando o site, as avaliações e se dá pra agendar ou comprar online. Use só os dados acima e não invente nada. Responda só com JSON, assim: {&quot;nota&quot;: 8, &quot;problema&quot;: &quot;uma frase curta com um problema real que aparece nos dados&quot;}</div></div>
+<p>Teste o prompt antes no claude.ai com 3 ou 4 empresas e veja se as notas fazem sentido pra você.</p>
+<h2>06 · Etapa 5 · O Claude escreve o e-mail</h2>
+<p>Curto, pessoal e com a opção de sair</p>
+<p>O segundo pedido ao Claude, só pras empresas com nota 7 ou mais. Ele usa o problema que veio no JSON da nota. Peça o assunto e o corpo separados, pra cada um ir no seu campo do nó do Gmail.</p>
+<div class="lbl2">Prompt 3 · E-mail</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva um e-mail de prospecção de até 70 palavras, em português, para [NOME DO RESPONSÁVEL ou &quot;a equipe&quot;] da [EMPRESA]. Cite este problema real: [PROBLEMA]. Ofereça uma solução rápida de [O SEU SERVIÇO] e termine com uma pergunta leve, sem pressão. Tom simpático, sem exagero e sem promessa de resultado. Assine como [SEU NOME], [SUA EMPRESA]. Na última linha, escreva: &quot;Se não quiser receber outros e-mails, é só responder SAIR.&quot; Devolva o assunto (até 6 palavras) e o corpo.</div></div>
+<h2>07 · Etapa 6 · Envie, faça o follow-up e receba o aviso</h2>
+<p>Agende uma vez e ele roda toda noite</p>
+<p>Agendamento: troque o gatilho do fluxo por um Schedule Trigger (todo dia, 02:00).</p>
+<p>Envio: nó Gmail, mandando de 30 a 50 por dia. O Gmail trava o envio de quem passa de 500 e-mails num dia, e ficar bem abaixo disso protege a conta.</p>
+<p>Registro: nó Google Sheets, uma linha por empresa (nome, e-mail, nota, data do envio, respondeu, pediu pra sair). A planilha evita mandar duas vezes pra mesma empresa.</p>
+<p>Follow-up: um segundo fluxo, também agendado, procura na planilha quem recebeu há 3 dias e não respondeu, e manda uma só mensagem curta (prompt 4). Depois disso, para.</p>
+<p>Aviso: nó Gmail Trigger olhando as respostas + nó Telegram mandando o alerta pro seu celular. Pra ter o bot, fale com o @BotFather no Telegram e crie um.</p>
+<div class="lbl2">Prompt 4 · Follow-up</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva um follow-up de até 40 palavras, em português, para a [EMPRESA], que recebeu há 3 dias este e-mail: [E-MAIL ENVIADO]. Retome o problema em uma frase, sem cobrar resposta e sem repetir o e-mail. Termine com uma pergunta de sim ou não. Última linha: &quot;Se não quiser receber outros e-mails, é só responder SAIR.&quot;</div></div>
+<p>Checklist anti-spam e LGPD
+As contas e chaves, na ordem</p>
+<p>Node.js e n8n no computador, conta grátis no Apify (token), conta grátis no Hunter (chave da API), chave da API do Claude com créditos, Gmail separado pra prospecção, uma planilha no Google Sheets e um bot do Telegram.</p>
+<p>Só e-mail comercial da empresa</p>
+<p>Use o e-mail que a empresa publica no site ou no Google (contato@, comercial@). Nunca e-mail pessoal, nunca lista comprada. A LGPD protege dados de pessoas, e prospectar com dado pessoal sem base legal é risco.</p>
+<p>Identificação e saída em todo e-mail</p>
+<p>Seu nome real, sua empresa e uma forma simples de sair da lista (&quot;responda SAIR&quot;). Pediu pra sair ou pediu pra apagar os dados: tire da planilha na hora e não mande mais nada.</p>
+<p>Guarde só o necessário</p>
+<p>Nome da empresa, e-mail comercial, nota e datas. Apague quem não respondeu depois de um tempo. Se alguém perguntar de onde veio o contato, responda com a fonte (o site ou o Google Maps).</p>
+<p>Comece devagar</p>
+<p>10 por dia na primeira semana e aumente aos poucos até 30 a 50. Conta nova que dispara muito de uma vez cai no spam.</p>
+<p>Gmail separado</p>
+<p>Prospecte com outro endereço, pra sua caixa principal ficar protegida se algo der errado.</p>
+<p>Pessoal ganha de massa</p>
+<p>Um problema real por e-mail, curto e sem promessa. Confira os primeiros e-mails do Claude antes de ligar o envio automático.</p>
+<p>DICA DO GUTIN</p>
+<p>Rode a primeira semana sem envio automático: deixe o fluxo salvar os e-mails como rascunho no Gmail e leia um por um. Quando os rascunhos do Claude estiverem do jeito que você mandaria, aí sim liga o envio. Automação boa é a que você confia.</p></div><h2>Links</h2><ul class="links"><li><a href="https://docs.n8n.io/hosting/installation/npm/">Instalar o n8n com npx Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://github.com/enescingoz/awesome-n8n-templates">awesome-n8n-templates GitHub · 280+ fluxos prontos</a><span>github.com</span></li><li><a href="https://github.com/enescingoz/awesome-n8n-templates/blob/main/Gmail_and_Email_Automation/Website-Grounded%20Cold%20Email%20Writer.json">Website-Grounded Cold Email Writer O fluxo pra importar</a><span>github.com</span></li><li><a href="https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatanthropic/">Nó Anthropic Chat Model Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://apify.com/compass/crawler-google-places">Google Maps Scraper Apify</a><span>apify.com</span></li><li><a href="https://docs.apify.com/platform/integrations/n8n">Apify no n8n Documentação do Apify</a><span>docs.apify.com</span></li><li><a href="https://hunter.io/pricing">Planos do Hunter Hunter.io</a><span>hunter.io</span></li><li><a href="https://platform.claude.com/">Chave da API do Claude Claude Console</a><span>platform.claude.com</span></li><li><a href="https://www.anthropic.com/pricing">Preços da API do Claude Anthropic</a><span>anthropic.com</span></li><li><a href="https://support.google.com/mail/answer/22839?hl=pt-BR">Limites de envio do Gmail Ajuda do Google</a><span>support.google.com</span></li><li><a href="https://core.telegram.org/bots/tutorial">Criar um bot no Telegram Tutorial oficial</a><span>core.telegram.org</span></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">LGPD (Lei 13.709/2018) Texto da lei</a><span>planalto.gov.br</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

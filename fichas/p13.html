@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p13 · Canal de desenho animado sem animador</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Canal de desenho animado sem animador</h1><p class="meta-line"><span class="id">p13</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p13/obrigado">ver original</a></p><div class="raw"><p>O formato é simples: uma história verdadeira, com um herói só, contada como desenho animado em uns 100 segundos e com uma virada no final. Ninguém aparece na câmera e ninguém desenha à mão.</p>
+<p>O caminho deste guia tem três partes: o Claude escreve o roteiro, o Lemo Opuscar faz o Claude desenhar o filme inteiro em código (imagem, narração e trilha) e, se quiser mexer depois, o HyperFrames ajusta o vídeo quando você pede.</p>
+<p>Do que precisa: o roteiro sai em qualquer plano do Claude. Pra fazer o vídeo, o Lemo Opuscar roda no Claude Code, que vem nos planos pagos (Pro, Max, Ultra, Team e Enterprise) e funciona no computador.</p>
+<p>Tudo foi conferido no GitHub, no README de cada projeto, na documentação do Claude Code e na política do YouTube em 2 de dezembro de 2026. Os links estão no fim, em Links.</p>
+<p>Passo a passo</p>
+<h2>01 · Escolha uma história verdadeira e confira</h2>
+<p>Antes de qualquer prompt</p>
+<p>Procure histórias com um herói, um momento difícil e uma virada que ninguém espera: invenções que nasceram de erro, gente que fez muito com pouco, bichos que viraram lenda.</p>
+<p>Confira os fatos em duas fontes confiáveis (enciclopédia, jornal, museu, site oficial): data, lugar, nome e números. Um erro no vídeo vira comentário e derruba a confiança no canal.</p>
+<p>Fuja de histórias de outros canais. Contar a mesma história do seu jeito, com fontes suas, tudo bem. Copiar o roteiro ou a arte de alguém, não.</p>
+<h2>02 · O prompt da história (roteiro de 100 segundos)</h2>
+<p>Funciona em qualquer plano do Claude, no app ou no site</p>
+<p>Abra uma conversa nova, cole o prompt abaixo e troque o trecho entre colchetes pela história que você conferiu. Se tiver os links das fontes, cole junto.</p>
+<p>O Claude devolve o roteiro dividido em cenas, com o texto da narração e o que aparece na tela, e 3 opções de título. Leia em voz alta e corte o que soar duro.</p>
+<div class="lbl2">Prompt da história</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é roteirista de um canal de desenho animado com histórias verdadeiras nos Shorts e Reels.
+
+Transforme a história abaixo num roteiro de 100 segundos (no máximo 250 palavras de narração), em português do Brasil, falado e simples.
+
+Regras:
+- Gancho nos 3 primeiros segundos: a frase mais surpreendente da história, sem contar o final.
+- Um herói só. Diga o nome dele logo no começo.
+- Uma cena por momento da história (de 5 a 8 cenas).
+- Guarde a virada pro final e termine logo depois dela, sem moral da história.
+- Use só os fatos que estão abaixo. Se faltar uma informação, não invente: marque [CONFERIR].
+- Nada de violência explícita.
+
+Entregue:
+1. Uma tabela com: cena, tempo (de-até em segundos), narração e o que aparece na tela.
+2. A narração inteira corrida, pronta pra gravar.
+3. Três títulos curtos que soem como contradição, cada um com no máximo 60 caracteres.
+
+História (com as fontes):
+[cole aqui a história e os links]</div></div>
+<h2>03 · Instale o Claude Code</h2>
+<p>Uma vez só, no computador</p>
+<p>Abra o Terminal (no Mac, procure &quot;Terminal&quot;; no Windows, o PowerShell) e cole o comando de instalação. Depois feche, abra um Terminal novo e digite claude pra entrar com a sua conta.</p>
+<p>Lemo Opuscar precisa também de: Node 20 ou mais novo, ffmpeg 7 ou mais novo e Python 3.11 ou mais novo. Se não souber se tem, peça ao próprio Claude Code: &quot;confere se tenho Node 20+, ffmpeg 7+ e Python 3.11+ e me ajuda a instalar o que faltar&quot;.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash
+
+No Windows (PowerShell):
+irm https://claude.ai/install.ps1 | iex
+
+No Mac, com Homebrew:
+brew install --cask claude-code</div></div>
+<h2>04 · Instale o Lemo Opuscar</h2>
+<p>lemomo-ai/lemo-opuscar · 24,3 mil estrelas · grátis</p>
+<p>O que faz: uma caixa de 99 estilos de filme pro Claude Code. Você escolhe o estilo, conta a história, e o Claude desenha cada quadro em código, compõe a trilha com instrumentos de bibliotecas grátis, põe a narração e entrega o arquivo de vídeo. Não usa gerador de vídeo nem banco de imagens.</p>
+<p>Cole os dois comandos no Terminal. No primeiro uso, ele baixa os guias e os estilos pra uma pasta lemo-opuscar no seu computador.</p>
+<p>Licença: o código é MIT e os filmes que você faz são seus, inclusive pra uso comercial. Os textos dos estilos são CC BY-NC 4.0: você pode usar pra fazer os seus filmes, mas não pode revender os estilos.</p>
+<div class="lbl2">No Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add lemomo-ai/lemo-opuscar
+claude plugin install lemo-opuscar@lemolab</div></div>
+<h2>05 · Escolha o estilo</h2>
+<p>São 99 na galeria; estes combinam com desenho animado</p>
+<p>Abra a galeria (link no fim), assista ao filme de demonstração e copie o nome do estilo em inglês, do jeito que aparece lá. Alguns que funcionam bem pra histórias:</p>
+<p>Desenho clássico: 1930s Rubber Hose Cartoon (desenho preto e branco dos anos 30), Mid-century Cartoon (desenho dos anos 50), 80s Cel Anime (anime dos anos 80) e Sci-Fi Sitcom Toon (desenho de comédia).</p>
+<p>Pintura e ilustração: Watercolor Brush (aquarela), Crayon Picture Book (livro infantil de giz de cera), Impasto Oil Painting (pintura a óleo) e Urban Sketch · Pen &amp; Wash (caneta e aguada).</p>
+<p>Artes tradicionais: Ukiyo-e (gravura japonesa), Chinese Ink Wash (tinta nanquim), Shadow Puppetry (teatro de sombras) e Red Paper-cut (recorte de papel vermelho).</p>
+<p>Explicação desenhada: Whiteboard Explainer (quadro branco), Chalkboard (lousa) e Stick-figure Explainer (bonequinho de palito).</p>
+<p>Atenção: 3 estilos (Manga Panels, Text Flash Cuts e Comic History Cartoon) pedem um gerador de imagem à parte. Os outros funcionam sem ele.</p>
+<h2>06 · Peça o primeiro vídeo</h2>
+<p>Na vertical, em português, com a sua voz</p>
+<p>A voz: a narração automática do Lemo Opuscar é em inglês (ou chinês). Pra narrar em português, grave você mesmo a narração do roteiro no celular, num lugar silencioso, e mande o arquivo junto. O próprio README diz que, se você trouxer uma gravação, ele usa a sua.</p>
+<p>O formato: o padrão é horizontal (1920×1080). Pra Shorts e Reels, peça vertical, 1080×1920.</p>
+<p>Crie uma pasta pro vídeo, abra o Terminal nela, digite claude, depois /effort high (o README recomenda esforço alto) e cole o pedido abaixo. Ele faz perguntas no começo, como se você quer ver um storyboard antes.</p>
+<p>Tempo e uso: segundo o README, um filme leva de 30 a 60 minutos e gasta bastante do limite do seu plano. Comece com um vídeo curto pra testar.</p>
+<div class="lbl2">Pedido no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usando o lemo-opuscar, faça um filme de 100 segundos no estilo Watercolor Brush, na vertical (1080x1920), sobre a história do roteiro abaixo.
+A narração é a minha gravação no arquivo narracao.m4a, nesta pasta: use ela no lugar da voz automática.
+Legendas em português do Brasil.
+
+Roteiro:
+[cole aqui o roteiro que o Claude escreveu]</div></div>
+<h2>07 · Quer ajustar? HyperFrames</h2>
+<p>heygen-com/hyperframes · 94,8 mil estrelas · Apache-2.0 · grátis</p>
+<p>O que faz: é um editor de vídeo de código aberto da HeyGen. Você pede &quot;legenda maior&quot;, &quot;corte mais rápido&quot; ou &quot;título novo&quot; e ele muda só isso. Não é obrigatório: o Lemo Opuscar já entrega o vídeo pronto.</p>
+<p>Três jeitos de usar: o app HyperFrames Studio (Mac, Windows e Linux), que tem plano grátis e não pede código; as skills no Claude Code; ou o conector HyperFrames by HeyGen, que está no diretório de conectores do Claude (em beta).</p>
+<p>Pelo Claude Code ele pede Node 22.19 ou mais novo e o ffmpeg.</p>
+<div class="lbl2">No Terminal (Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</div></div>
+<p>Bônus: as 3 fórmulas de título, com 9 exemplos reais
+Fórmula 1: O/A [pessoa] que [fez o impossível] com [o pouco que tinha]</p>
+<p>O garoto que levou luz pra casa com sucata (William Kamkwamba, Malawi). · O menino cego que criou a escrita que os cegos usam até hoje (Louis Braille). · A mulher que ganhou o Nobel em duas ciências diferentes (Marie Curie, Física e Química).</p>
+<p>Fórmula 2: O/A [coisa] que nasceu de [um erro]</p>
+<p>O remédio que nasceu de uma bagunça no laboratório (a penicilina, de Alexander Fleming). · O papelzinho amarelo que nasceu de uma cola que não colava (o Post-it). · O forno que nasceu de um doce derretido no bolso (o micro-ondas, de Percy Spencer).</p>
+<p>Fórmula 3: [Alguém] fez [algo] por [tempo absurdo]. E [virada].</p>
+<p>Ele esperou o dono por 9 anos. E virou estátua. (o cão Hachiko, no Japão). · Ele plantou árvores sozinho por décadas. E criou uma floresta. (Jadav Payeng, na Índia). · Ele pintou por 10 anos e quase não vendeu nada. E virou um dos pintores mais famosos do mundo. (Vincent van Gogh).</p>
+<p>Copie o formato, não a história</p>
+<p>Os exemplos são pra mostrar o formato. Pra cada vídeo, confira os fatos da sua história em fontes confiáveis antes de publicar.</p>
+<p>Uma regra pra continuar ganhando no YouTube</p>
+<p>A política de monetização do YouTube não paga por conteúdo inautêntico: vídeo repetitivo ou feito em massa. Cada vídeo com uma história diferente, fatos conferidos e arte e roteiro seus.</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de pensar em canal, faz um vídeo só e posta. Um filme leva tempo e gasta limite do plano, então escolhe a história que você mais gostaria de contar pra um amigo. Se ela te prende, prende quem assiste.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo Opuscar Repositório no GitHub</a><span>github.com</span></li><li><a href="https://lemomo-ai.github.io/lemo-opuscar/">Galeria dos 99 estilos Site do Lemo Opuscar</a><span>lemomo-ai.github.io</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames Repositório no GitHub (HeyGen)</a><span>github.com</span></li><li><a href="https://hyperframes.studio">HyperFrames Studio App com plano grátis</a><span>hyperframes.studio</span></li><li><a href="https://claude.com/connectors/hyperframes-heygen">HyperFrames no Claude Diretório de conectores</a><span>claude.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://support.google.com/youtube/answer/1311392?hl=pt-BR">Políticas de monetização Central de Ajuda do YouTube</a><span>support.google.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

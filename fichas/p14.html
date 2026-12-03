@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p14 · Os 5 conceitos de IA pra dominar antes de 2027</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 5 conceitos de IA pra dominar antes de 2027</h1><p class="meta-line"><span class="id">p14</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p14/obrigado">ver original</a></p><div class="raw"><p>Escrever um bom prompt é só a parte fácil. O que decide se uma IA acerta, erra ou inventa é o que fica em volta dela: de onde ela tira a informação, que ferramentas ela usa, como ela é montada e quanto custa cada resposta.</p>
+<p>Aqui estão os 5 conceitos do carrossel, explicados em palavras do dia a dia, cada um com o prompt pronto pra copiar. Os prompts funcionam no Claude: no app, no site ou no Claude Code. O último é do Google, porque o Claude não cria mundos em 3D.</p>
+<p>Os 5 conceitos, um por um</p>
+<h2>01 · 1. RAG e STAIR</h2>
+<p>A IA consulta os seus documentos antes de responder</p>
+<p>RAG é quando a IA procura a resposta nos seus documentos antes de responder, em vez de chutar com o que ela lembra. O jeito mais comum é picotar os documentos em pedaços e buscar os pedaços parecidos com a pergunta. O problema: o pedaço certo às vezes fica de fora, e a IA completa o resto inventando.</p>
+<p>O STAIR é um estudo de setembro de 2026 que usa o sumário do documento no lugar dos pedaços: a IA primeiro olha o sumário, escolhe a seção e só depois busca. Nos testes, ele achou a seção certa de primeira em 82,6% das vezes, contra 59,5% da busca por palavra-chave, e alucinou em menos de 0,05% dos casos.</p>
+<p>Você não precisa programar nada pra usar a ideia: dá pra pedir ao Claude que siga o mesmo caminho quando você manda um PDF, um manual ou um contrato.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Antes de responder com base nos meus documentos, leia o sumário, escolha a seção e cite o trecho. Se não estiver lá, diga que não está.</div></div>
+<p>Use junto com o arquivo anexado (ou dentro de um projeto do Claude com os seus documentos). Se o documento não tiver sumário, peça antes: monte um sumário deste documento com o título de cada seção.</p>
+<h2>02 · 2. IA com agentes (MCP e A2A)</h2>
+<p>A IA que usa ferramentas e passa tarefa pra outras IAs</p>
+<p>Um agente é uma IA que não só conversa: ela usa ferramentas, como os seus arquivos, o GitHub, o navegador, o e-mail, e faz a tarefa em vários passos.</p>
+<p>O MCP é a tomada padrão que liga a IA a essas ferramentas. O site oficial compara com uma porta USB-C da IA: um encaixe só, que serve pra qualquer ferramenta. No Claude, é o que aparece como conectores.</p>
+<p>O A2A é a camada seguinte: um padrão pra um agente passar trabalho pra outro agente. É código aberto, mantido pela Linux Foundation, e o site oficial lista mais de 170 parceiros.</p>
+<p>Quanto mais ferramentas ligadas, mais a IA pode errar a escolha. Por isso vale perguntar o que ela tem na mão e desligar o que não serve pra tarefa.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Liste todas as ferramentas que você consegue usar agora e o que cada uma faz. Depois me diga quais você desligaria neste projeto.</div></div>
+<p>No app do Claude, os conectores ligam e desligam no menu de ferramentas da conversa. No Claude Code, digite /mcp pra ver os servidores conectados e desligar os que não usa.</p>
+<h2>03 · 3. Harness engineering</h2>
+<p>O que fica em volta do modelo muda o resultado</p>
+<p>O harness (algo como arreio) é tudo o que fica em volta do modelo: o arquivo de instruções, as ferramentas que ele pode usar e as checagens que dizem se o trabalho ficou pronto. O modelo é o mesmo; o harness decide como ele trabalha.</p>
+<p>No artigo do SWE-agent (NeurIPS 2024), o mesmo modelo resolveu 18% das tarefas de programação do teste com ferramentas feitas pra ele, 11% com um terminal comum e 2,7% só lendo trechos do código, sem poder agir.</p>
+<p>No Claude Code, a peça mais simples do harness é o CLAUDE.md: um arquivo de instruções que o Claude lê no começo de toda sessão. A documentação recomenda menos de 200 linhas; o prompt abaixo pede 50, pra ficar enxuto.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia este projeto e escreva um CLAUDE.md: o que o app faz, como rodar os testes e como é o “pronto”. No máximo 50 linhas.</div></div>
+<p>Atalho: no Claude Code, o comando /init gera um CLAUDE.md inicial sozinho, olhando o seu projeto. Depois, complete com o que ele não tem como descobrir, como as regras da sua empresa.</p>
+<h2>04 · 4. Inferência otimizada</h2>
+<p>Respostas mais rápidas e mais baratas</p>
+<p>Inferência é a IA respondendo de fato, palavra por palavra. Cada resposta custa tempo e dinheiro, e dá pra cortar os dois.</p>
+<p>Na decodificação especulativa, um modelo pequeno escreve um rascunho e o modelo grande só confere. No estudo do Google, isso deixou as respostas de 2 a 3x mais rápidas, com o mesmo resultado. Isso acontece do lado de quem oferece a IA.</p>
+<p>O que você usa hoje é o cache de prompt: quando você manda o mesmo começo de prompt várias vezes (instruções longas, um documento grande), o Claude guarda essa parte. Na leitura do cache, ela sai a 10% do preço normal; por isso a Anthropic fala em até 90% de economia em prompts longos repetidos.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Olhe como o meu app chama a IA. Ache as partes do prompt que se repetem em toda chamada e configure o cache de prompt pra elas.</div></div>
+<p>Esse vale pra quem tem um app ou automação que chama a API do Claude. Mande no Claude Code, dentro da pasta do projeto. Quem só usa o app do Claude não precisa configurar nada.</p>
+<h2>05 · 5. Modelos de mundo</h2>
+<p>IA que cria um mundo pra você entrar</p>
+<p>Um modelo de mundo é uma IA que, em vez de texto ou imagem parada, cria um ambiente que você explora, como num jogo, e que reage ao que acontece.</p>
+<p>O exemplo mais conhecido hoje é o Genie 4, do Google DeepMind: você descreve o lugar e, no meio do passeio, manda mudar o clima, pôr um personagem ou mexer no som. Ele está no Project Genie (pra assinantes do Google AI Ultra) e na API do Gemini, pelo Google AI Studio.</p>
+<p>O Claude não faz isso: aqui a ferramenta é do Google. Mas o Claude ajuda a escrever a descrição da cena.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Uma rua de Tóquio com neon, à noite, na chuva. Depois, já andando: faz nevar.</div></div>
+<p>A primeira frase monta o mundo. A segunda você manda depois, já andando nele: é o prompt ao vivo, que muda a cena enquanto você explora.</p>
+<p>Bônus: glossário sem jargão
+Alucinação</p>
+<p>Quando a IA responde com confiança uma coisa que não é verdade.</p>
+<p>RAG</p>
+<p>A IA busca nos seus documentos antes de responder, em vez de chutar.</p>
+<p>Agente</p>
+<p>Uma IA que usa ferramentas e faz a tarefa em vários passos, não só conversa.</p>
+<p>MCP</p>
+<p>A tomada padrão que liga a IA a ferramentas e dados. No Claude, vira os conectores.</p>
+<p>A2A</p>
+<p>O padrão pra um agente passar trabalho pra outro agente.</p>
+<p>Harness</p>
+<p>Tudo em volta do modelo: instruções, ferramentas e checagens.</p>
+<p>Inferência</p>
+<p>O momento em que a IA gera a resposta. É o que você paga por uso.</p>
+<p>Cache de prompt</p>
+<p>A parte repetida do prompt fica guardada e sai bem mais barata nas próximas vezes.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelo RAG e pelo harness: são os dois que mais mudam o resultado no dia a dia. Mande o prompt do sumário toda vez que trabalhar com um documento grande, e deixe as suas regras num arquivo de instruções em vez de repetir tudo em cada conversa.</p></div><h2>Links</h2><ul class="links"><li><a href="https://arxiv.org/abs/2609.03874">STAIR: busca pelo sumário Estudo no arXiv (set. 2026)</a><span>arxiv.org</span></li><li><a href="https://modelcontextprotocol.io/docs/getting-started/intro">O que é o MCP Site oficial do MCP</a><span>modelcontextprotocol.io</span></li><li><a href="https://a2a-protocol.org/latest/">Protocolo A2A Site oficial do A2A</a><span>a2a-protocol.org</span></li><li><a href="https://code.claude.com/docs/en/mcp">MCP no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://arxiv.org/abs/2405.15793">SWE-agent Artigo no arXiv (NeurIPS 2024)</a><span>arxiv.org</span></li><li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md e memória Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://arxiv.org/abs/2211.17192">Decodificação especulativa Estudo do Google no arXiv</a><span>arxiv.org</span></li><li><a href="https://docs.claude.com/en/docs/build-with-claude/prompt-caching">Cache de prompt Documentação da Anthropic</a><span>docs.claude.com</span></li><li><a href="https://deepmind.google/models/genie/">Genie 4 Google DeepMind</a><span>deepmind.google</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

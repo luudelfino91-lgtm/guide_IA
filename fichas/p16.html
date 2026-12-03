@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p16 · Animação cinza do Blender → comercial de cinema com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Animação cinza do Blender → comercial de cinema com o Claude</h1><p class="meta-line"><span class="id">p16</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p16/obrigado">ver original</a></p><div class="raw"><p>A ideia é dividir o trabalho em duas partes. Primeiro o Claude monta a cena e anima tudo no Blender, o programa grátis de 3D, sem cor nem textura: é o rascunho, com o movimento e a câmera certos. Depois o Seedance 2.5, o modelo de vídeo da ByteDance, refaz esse rascunho com cara de filme, usando a sua animação como referência.</p>
+<p>O Claude faz as duas coisas por conectores, que são pontes entre ele e outros programas. Um liga o Claude ao Blender no seu computador. O outro liga o Claude ao Magnific (o antigo Freepik), que tem o Seedance 2.5.</p>
+<p>O que você precisa: o app do Claude no computador (o conector do Blender roda na sua máquina, então não funciona no site), o Blender 3.0 ou mais novo e um plano pago do Magnific, porque cada vídeo gasta crédito de lá. No Claude, use o modelo mais forte que o seu plano tiver, como o Fable 5.2 ou o Opus 5.5.</p>
+<p>Passo a passo</p>
+<h2>01 · Liga o Claude ao Blender</h2>
+<p>Conector MCP for Blender, grátis e de código aberto</p>
+<p>Com o Blender instalado, abra o Terminal (no Windows, o PowerShell), cole o comando abaixo e aperte Enter. Ele instala o que falta, encontra o app do Claude no seu computador e põe o complemento dentro do Blender.</p>
+<div class="lbl2">Mac e Linux (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -LsSf https://www.mcp-for-blender.com/install.sh | sh</div></div>
+<p>No Windows, o comando é o do próximo passo.</p>
+<p>Depois, feche o app do Claude de vez e abra de novo (no Windows, feche também pelo ícone perto do relógio). Abra o Blender, aperte N na área 3D, entre na aba MCP for Blender e clique em Start MCP Server se ele não estiver ligado.</p>
+<h2>02 · No Windows</h2>
+<p>O mesmo instalador, pelo PowerShell</p>
+<p>Abra o PowerShell, cole o comando e aperte Enter. Depois siga igual: feche e abra o app do Claude e ligue o servidor na aba MCP for Blender.</p>
+<div class="lbl2">Windows (PowerShell)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">irm https://www.mcp-for-blender.com/install.ps1 | iex</div></div>
+<h2>03 · Liga o Claude ao Magnific</h2>
+<p>Conector personalizado com o Seedance 2.5</p>
+<p>No app do Claude, vá em Personalizar › Conectores (Customize › Connectors), clique em + Adicionar e em Adicionar conector personalizado. Dê o nome Magnific e cole o endereço abaixo. Clique em Adicionar, depois em Conectar, e entre com a sua conta do Magnific.</p>
+<div class="lbl2">Endereço do conector</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://mcp.magnific.com</div></div>
+<p>No plano grátis do Claude cabe um conector personalizado só. No Team ou no Enterprise, quem adiciona é o dono da conta, em Configurações da organização.</p>
+<h2>04 · Usa o Claude Code?</h2>
+<p>Os dois conectores pelo terminal</p>
+<p>Rode os três comandos abaixo, um de cada vez. O primeiro liga o Blender, o segundo põe o complemento dentro do Blender e o terceiro liga o Magnific. Depois, dentro do Claude Code, rode /mcp, escolha magnific, clique em Authenticate e entre pelo navegador.</p>
+<div class="lbl2">Comandos do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add blender uvx mcp-for-blender
+uvx mcp-for-blender install-addon
+claude mcp add --transport http magnific https://mcp.magnific.com</div></div>
+<h2>05 · Prompt 1: a animação cinza</h2>
+<p>Mande com o Blender aberto</p>
+<p>Este é o rascunho do comercial. Troque o tema se quiser (um carro numa estrada, um tênis girando, um produto seu), mas mantenha os passos: cena simples, animação curta, câmera definida e o vídeo salvo no fim.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o conector do Blender pra montar e animar a cena de um comercial de futebol, toda em cinza, sem textura e sem cor:
+1. Monta um estádio simples: gramado com faixas, um gol com rede, arquibancadas em volta, quatro torres de refletor e um telão em branco. Sem nome, logo ou escrita em lugar nenhum.
+2. Põe um boneco de jogador simples, tipo manequim, e uma bola.
+3. Anima 5 segundos a 24 quadros por segundo: o jogador corre, chuta a bola e ela voa na direção do gol.
+4. Cria uma câmera baixa que acompanha o chute e chega mais perto no momento em que o pé toca a bola.
+5. Antes de seguir, me mostra alguns quadros da animação vistos pela câmera pra eu aprovar.
+6. Depois que eu aprovar, renderiza a animação da câmera em MP4, 1920×1080, e salva como animacao-base.mp4 na minha Área de Trabalho.
+Vai em partes e me conta o que fez em cada uma.</div></div>
+<p>Não gostou de alguma coisa? Peça a mudança direto: deixa a câmera mais baixa, o chute mais forte, a bola mais devagar. O Claude ajusta e mostra de novo.</p>
+<h2>06 · Leve o vídeo até o Magnific</h2>
+<p>O conector não recebe arquivo anexado</p>
+<p>Segundo a central de ajuda do Claude, um conector personalizado não recebe arquivos que você anexa na conversa. Então o animacao-base.mp4 precisa chegar ao Magnific por outro caminho: suba o arquivo na sua conta do Magnific, pelo site, e peça ao Claude pra usar esse vídeo da sua biblioteca.</p>
+<p>Se ele não achar o vídeo, pergunte: como eu mando um vídeo de referência pelo conector do Magnific? O conector lista o que consegue fazer, e o Claude te explica o caminho.</p>
+<h2>07 · Prompt 2: o vídeo final</h2>
+<p>O do carrossel e a versão completa</p>
+<p>O prompt do carrossel é curto e funciona. Ele pede o Seedance 2.5, manda usar o seu vídeo como referência e segura o tempo do chute:</p>
+<div class="lbl2">Prompt do carrossel</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Gera o vídeo final com o Seedance 2.5. Usa o meu vídeo como referência e mantém o tempo do chute.</div></div>
+<p>Pra ter mais controle do resultado, use a versão completa abaixo. Ela descreve o estilo e pede o custo antes de gastar crédito.</p>
+<h2>08 · Prompt 2, versão completa</h2>
+<p>Com o estilo do comercial</p>
+<p>Troque a cor da camisa, o horário e o clima pelo que você quiser. Só não peça marca, escudo ou jogador de verdade.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Gera o vídeo final com o Seedance 2.5. Usa o meu vídeo animacao-base.mp4 como referência e mantém o tempo do chute. Antes de gerar, me diz quantos créditos vai gastar e espera eu confirmar.
+Estilo: comercial de esporte com cara de cinema. Jogador de verdade com camisa laranja lisa e calção branco, sem número, sem escudo e sem patrocínio. Bola de couro gasta, grama de verdade, estádio lotado com refletores ao entardecer, um pouco de névoa e cores quentes.
+Mantém a câmera, o movimento e o tempo de cada quadro do vídeo de referência. Nenhum texto, logo ou marca na tela.</div></div>
+<p>Bônus: pra não gastar crédito à toa
+Pergunte o custo antes</p>
+<p>O conector do Magnific calcula quantos créditos um vídeo vai gastar sem gastar nada. Peça sempre a estimativa antes de gerar.</p>
+<p>Acerte a animação primeiro</p>
+<p>Mexer no Blender não gasta crédito do Magnific. Deixe o movimento e a câmera do jeito que você quer antes de mandar pro Seedance.</p>
+<p>Salve o arquivo do Blender</p>
+<p>O conector do Blender roda comandos direto no programa. Salve o seu arquivo antes de começar, como o próprio projeto recomenda.</p>
+<p>Modo seguro</p>
+<p>Quer que o conector do Blender confira cada comando antes de rodar? O projeto tem um modo seguro (BLENDER_MCP_SAFE_MODE=1), explicado no repositório.</p>
+<p>Vídeos curtos</p>
+<p>Comece com 5 segundos. Vídeo maior gasta mais crédito e demora mais, e um erro no meio obriga a refazer tudo.</p>
+<p>DICA DO GUTIN</p>
+<p>O segredo desse fluxo é separar as duas coisas: o movimento você resolve no Blender, de graça e quantas vezes quiser, e o visual você pede pro Seedance uma vez só, no fim. Vale pra qualquer produto: um tênis girando, um carro passando, uma garrafa caindo na água. Anima em cinza, aprova e só depois deixa bonito.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/ahujasid/mcp-for-blender">MCP for Blender Repositório no GitHub</a><span>github.com</span></li><li><a href="https://www.magnific.com/mcp">Magnific MCP Página oficial do Magnific</a><span>magnific.com</span></li><li><a href="https://seed.bytedance.com/en/seedance2_5">Seedance 2.5 Página oficial da ByteDance</a><span>seed.bytedance.com</span></li><li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Conectores personalizados no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://platform.claude.com/docs/en/models/fable-5-2/overview">Claude Fable 5.2 Documentação da Anthropic</a><span>platform.claude.com</span></li><li><a href="https://www.blender.org/download/">Blender Site oficial (grátis)</a><span>blender.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o99 · Os 9 prompts pra criar esses apps com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 9 prompts pra criar esses apps com o Claude</h1><p class="meta-line"><span class="id">o99</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o99/obrigado">ver original</a></p><div class="raw"><p>Pacote de prompts</p>
+<p>Os 9 prompts pra criar esses apps com o Claude</p>
+<p>Muita gente paga todo mês por app que usa 10%. A ideia aqui é outra: pedir pro Claude criar a sua versão de cada um, só com o que você usa. Você não precisa saber programar: copia o prompt, cola no Claude e ele monta o app. Depois é só pedir ajuste em português.</p>
+<p>Os 9 apps saem de dois lugares. Seis viram artefato, que é o app que o Claude cria na lateral da conversa, no site ou no aplicativo do Claude. Artefato funciona em todos os planos, inclusive no grátis. Só uma coisa: pra ele guardar os seus dados entre uma visita e outra (gastos, clientes, tarefas) ou se ligar nos seus apps, precisa do plano pago (Pro pra cima). No grátis o app funciona, mas os dados somem quando você fecha.</p>
+<p>Três rodam no seu computador, porque mexem nos seus arquivos de vídeo, foto e áudio. Esses precisam do Claude Code, que é o Claude que trabalha direto nas pastas do seu computador (no aplicativo do Claude, aba Code, ou no terminal). O Claude Code é do plano pago.</p>
+<p>Antes de começar e os 9 prompts</p>
+<h2>01 · Antes de colar: ligue os artefatos</h2>
+<p>Uma configuração de 10 segundos</p>
+<p>Os artefatos dependem da opção Criar e editar arquivos ligada. Vá em Configurações &gt; Capacidades no Claude e confira se ela está ativa. Depois, abra uma conversa nova pra cada app: fica mais fácil pedir ajuste.</p>
+<p>Pros três apps do Claude Code (editor de vídeo, editor de imagens e anotações de reunião): abra o aplicativo do Claude, clique na aba Code e escolha uma pasta vazia, tipo Meus apps. Ele pede licença antes de instalar qualquer coisa; leia e aprove.</p>
+<p>Onde aparece [entre colchetes] no prompt, troque pelo seu caso antes de mandar.</p>
+<h2>02 · Editor de vídeo</h2>
+<p>Claude Code · tira os silêncios e põe legenda</p>
+<p>Ele monta um editor que abre no seu navegador, mas roda no seu computador: você escolhe o vídeo, ele corta as pausas e gera a legenda com uma ferramenta gratuita de transcrição que funciona sem internet. O vídeo não sai da sua máquina.</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie pra mim um editor de vídeo simples que roda no meu computador e abre no navegador. Eu não sei programar, então me explique cada passo em português e me peça licença antes de instalar qualquer coisa.
+
+O que ele precisa fazer:
+1. Eu escolho um vídeo do meu computador (MP4 ou MOV, gravado no celular).
+2. Opção &quot;Tirar silêncios&quot;: acha as pausas maiores que [0,5] segundo e corta, deixando um respiro curto antes e depois de cada frase, pra não comer o começo nem o fim das palavras.
+3. Opção &quot;Legenda automática&quot;: transcreve a fala em português com uma ferramenta gratuita que roda no meu computador, sem mandar o vídeo pra internet, e gera a legenda. Quero escolher entre legenda gravada no vídeo (letra branca grande com contorno preto, 2 a 3 palavras por vez) ou um arquivo .srt separado.
+4. Mostra a lista dos cortes com o tempo antes e depois, pra eu conferir.
+5. Botão &quot;Exportar&quot;: salva um MP4 novo na mesma pasta, com &quot;_editado&quot; no nome. Nunca altere nem apague o vídeo original.
+
+Use o ffmpeg pra cortar e juntar. Quando terminar, me diga como abrir o editor da próxima vez e teste com um vídeo curto meu: [caminho do vídeo].</div></div>
+<h2>03 · Editor de imagens em lote</h2>
+<p>Claude Code · a pasta inteira de uma vez</p>
+<p>Você aponta uma pasta e ele aplica as mesmas mudanças em todas as fotos: tamanho, formato, peso e marca d&#x27;água. As fotos originais ficam intactas; as novas vão pra uma subpasta.</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie pra mim um editor de imagens em lote que roda no meu computador e abre no navegador. Eu não sei programar: explique cada passo em português e peça licença antes de instalar qualquer coisa.
+
+O que ele precisa fazer:
+1. Eu escolho uma pasta, e ele mostra as miniaturas de todas as imagens (JPG, PNG, WebP e HEIC do iPhone), com uma caixa pra marcar quais entram.
+2. Tamanho: opções prontas (1080×1350 pro feed, 1080×1920 pro Stories, 1080×1080 quadrado) e uma opção livre. Quero escolher entre cortar no centro ou encaixar com borda.
+3. Formato: JPG, PNG ou WebP.
+4. Comprimir: um controle de qualidade e o peso antes e depois de cada arquivo.
+5. Marca d&#x27;água: um texto (tipo [© seu nome]) ou a minha logo em PNG, com posição, tamanho e transparência.
+6. Brilho e contraste, com prévia numa imagem antes de aplicar em todas.
+7. Botão &quot;Aplicar em todas&quot;: salva as novas numa subpasta &quot;editadas&quot;. Nunca mexa nas originais.
+
+No fim, me diga como abrir de novo e teste com a pasta [caminho da pasta].</div></div>
+<h2>04 · Controle de gastos</h2>
+<p>Artefato · guardar os dados: plano pago</p>
+<p>Você cola as linhas do extrato do banco ou do cartão (dá pra copiar do app do banco ou do arquivo CSV que ele exporta) e o app separa por categoria, mostra o limite de cada uma e caça as assinaturas que se repetem todo mês.</p>
+<p>Ele aponta a assinatura; quem cancela é você, no app de cada serviço.</p>
+<div class="lbl2">Prompt pro chat do Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um artefato: um app de controle de gastos pessoal, em português e em reais (R$), com visual escuro e limpo.
+
+1. Uma caixa onde eu colo as linhas do extrato do banco ou do cartão (data, descrição, valor). Entenda formatos diferentes de data e de valor (1.234,56).
+2. Separe cada gasto numa categoria (Casa e contas, Mercado, Transporte, Compras, Lazer, Saúde, Assinaturas, Outros) e me deixe trocar a categoria com um clique. Quando eu trocar, lembre da regra pra próxima vez (ex.: tudo que tiver &quot;posto&quot; vai pra Transporte).
+3. No topo: quanto eu gastei no mês, o meu limite total e quanto sobra, com a comparação com o mês anterior.
+4. Um limite por categoria, com barra de progresso que fica amarela em 80% e vermelha quando passa.
+5. Um quadro &quot;Assinaturas encontradas&quot;: cobranças com a mesma descrição e valor parecido todo mês, com o total por mês e por ano.
+6. Guarde os dados entre uma visita e outra.
+
+Comece com estes exemplos pra eu ver funcionando: [cole aqui umas 10 linhas do seu extrato].</div></div>
+<h2>05 · Anotações de reunião</h2>
+<p>Claude Code · uma skill que vira /ata</p>
+<p>Aqui o Claude Code cria uma skill: um pacote de instruções que ensina ele a fazer a mesma tarefa sempre do mesmo jeito. Depois, é só digitar /ata e o nome da gravação. Ele transcreve no seu computador, escreve o resumo e separa as tarefas com o nome de quem faz.</p>
+<p>A gravação pode ser a que o seu programa de reunião já salva ou um áudio do celular. Avise as pessoas antes de gravar.</p>
+<div class="lbl2">Prompt pro Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie pra mim uma skill do Claude Code chamada &quot;ata&quot;, que eu chamo com /ata seguido do caminho de uma gravação de reunião (MP4, M4A, MP3 ou WAV). Eu não sei programar: explique em português e peça licença antes de instalar qualquer coisa.
+
+Quando eu usar /ata, você deve:
+1. Transcrever a gravação em português com uma ferramenta gratuita que roda no meu computador, sem mandar o áudio pra internet. Separe as falas por pessoa quando der.
+2. Escrever um resumo de no máximo 5 linhas: o que foi decidido e o que ficou pendente.
+3. Listar as tarefas em caixinhas, cada uma com quem ficou responsável e o prazo, se alguém falou. Se não ficou claro quem faz, escreva &quot;sem dono&quot; em vez de chutar.
+4. Escrever uma mensagem curta pronta pra eu mandar no WhatsApp ou no e-mail pra quem participou.
+5. Salvar tudo num arquivo ata.md na mesma pasta da gravação, com a data no nome.
+
+Instale a skill em ~/.claude/skills/ata/SKILL.md e teste com a gravação [caminho da gravação].</div></div>
+<h2>06 · Gerador de cobranças</h2>
+<p>Artefato · guardar os clientes: plano pago</p>
+<p>Monta a cobrança com a sua marca, guarda os clientes e mostra quem pagou, quem está pendente e quem atrasou. Atenção: cobrança não é nota fiscal. A nota continua sendo emitida no sistema da sua prefeitura ou do seu contador.</p>
+<div class="lbl2">Prompt pro chat do Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um artefato: um gerador de cobranças pro meu trabalho, em português e em reais (R$), com visual escuro e a cobrança numa folha branca.
+
+Meus dados: [seu nome ou empresa], [cor da marca], [chave Pix], [prazo padrão, ex.: 7 dias].
+
+1. Lista de clientes (nome, contato) que fica salva, com o status de cada cobrança: Pago (verde), Pendente (amarelo) e Atrasado (rosa, automático quando passa do vencimento).
+2. Botão &quot;+ Nova cobrança&quot;: escolho o cliente, adiciono os itens (descrição e valor), desconto se tiver, e ele numera sozinho (#0001, #0002...).
+3. A cobrança aparece numa folha branca com a minha marca, os itens, o total, o vencimento e a chave Pix, pronta pra eu tirar print ou copiar o texto.
+4. Botão pra marcar como paga, com a data.
+5. Embaixo da lista: total a receber e total atrasado.
+6. Guarde os dados entre uma visita e outra.
+
+Comece com 3 clientes de exemplo pra eu ver funcionando.</div></div>
+<h2>07 · Painel de números</h2>
+<p>Artefato · ligar nos seus apps: plano pago</p>
+<p>Junta visitas, cadastros, vendas e custos numa tela só. No plano pago, o artefato pode puxar os dados direto dos apps que você já conectou ao Claude (as conexões ficam em Configurações &gt; Conectores). Sem isso, você cola os números de uma planilha e ele monta igual.</p>
+<div class="lbl2">Prompt pro chat do Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um artefato: um painel dos números do meu negócio, em português, com visual escuro.
+
+Meu negócio: [o que você vende e onde]. Os números que importam pra mim: [ex.: visitas no site, cadastros, vendas em R$, cancelamentos].
+
+1. No topo, um cartão por número, com o total do período e a variação em relação ao período anterior (verde se melhorou, vermelho se piorou).
+2. Um gráfico de linha das vendas por dia e um seletor de período: 7, 30 e 90 dias.
+3. Um quadro &quot;Fontes&quot; mostrando de onde vem cada número.
+4. Os dados: [se você tem plano pago e conectou um app ao Claude, escreva: &quot;puxe os dados de [nome do app conectado]&quot;; se não, escreva: &quot;vou colar os dados de uma planilha, com data e valor de cada número&quot;].
+5. Uma linha no fim com o que mais mudou no período, em uma frase.
+
+Não invente número: se faltar dado, mostre o cartão vazio com &quot;sem dado&quot;.</div></div>
+<h2>08 · O seu próprio CRM</h2>
+<p>Artefato · guardar os contatos: plano pago</p>
+<p>Um funil do jeito que você vende: os contatos em colunas, você arrasta cada negociação de etapa e, toda vez que abre o app, ele mostra quem você precisa chamar hoje. O lembrete aparece quando você abre o CRM; ele não manda notificação no celular.</p>
+<div class="lbl2">Prompt pro chat do Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um artefato: um CRM simples pras minhas vendas, em português e em reais (R$), com visual escuro.
+
+O que eu vendo: [seu produto ou serviço]. As etapas do meu funil: [ex.: Novo, Reunião marcada, Proposta, Fechado, Perdido].
+
+1. Colunas com as etapas e um cartão por negociação (nome, contato, valor). Arrasto o cartão de uma coluna pra outra.
+2. No topo: quantas negociações estão em aberto e o valor total.
+3. Cada cartão tem a data do próximo retorno. Quando eu abrir o app, mostre em destaque &quot;Retornos de hoje&quot; e os atrasados.
+4. Ao clicar num cartão: anotações com data, telefone e um botão que abre a conversa no WhatsApp com o número.
+5. Busca por nome e um filtro por etapa.
+6. Guarde os dados entre uma visita e outra.
+
+Comece com 6 negociações de exemplo pra eu ver funcionando.</div></div>
+<h2>09 · Radar de tendências</h2>
+<p>Artefato com o Claude dentro · qualquer plano</p>
+<p>Esse app usa o próprio Claude por dentro: você cola os posts que foram bem no seu nicho (a legenda e os números de cada um) e ele agrupa os assuntos, explica por que os melhores funcionaram e sugere ideias. Ele não entra no Instagram sozinho; quem junta os posts é você.</p>
+<p>Na primeira vez, o Claude pede licença pro app usar ele. O uso conta no limite do seu plano.</p>
+<div class="lbl2">Prompt pro chat do Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um artefato que usa o Claude por dentro: um radar de tendências do meu nicho, em português, com visual escuro.
+
+Meu nicho: [ex.: IA pra pequenos negócios]. Meu público: [quem você quer atingir].
+
+1. Uma caixa onde eu colo vários posts que foram bem no meu nicho, um por bloco: o @, a legenda ou o que é falado, e os números (visualizações, curtidas, comentários).
+2. Botão &quot;Analisar&quot;: o Claude agrupa os posts por assunto e mostra os assuntos que mais aparecem, com quantos posts cada um teve e a média de visualizações.
+3. Um quadro &quot;Por que funcionou&quot; pros 3 melhores: o gancho, o formato e a chamada pra ação de cada um.
+4. Um quadro &quot;Ideias pra postar&quot; com 5 ideias pro meu perfil, cada uma com o gancho escrito e o formato (Reel ou carrossel).
+5. Use só o que eu colei: não invente número nem post.</div></div>
+<h2>10 · Alternativa ao Notion</h2>
+<p>Artefato · guardar as páginas: plano pago</p>
+<p>Notas, documentos, tarefas e tabelas num lugar só, com só as partes que você usa. Comece pequeno: dá pra pedir uma parte nova depois, quando sentir falta.</p>
+<div class="lbl2">Prompt pro chat do Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um artefato: o meu espaço de trabalho pessoal, em português, com visual escuro e limpo, tipo um Notion simplificado.
+
+Eu uso pra: [ex.: organizar conteúdo, clientes e tarefas da semana].
+
+1. Menu lateral com: Início, Notas, Documentos, Tarefas e as tabelas que eu criar.
+2. Início: um cartão por área com a contagem (12 notas, 5 tarefas pra fazer...) e as tarefas da semana.
+3. Notas e Documentos: páginas com título, texto com negrito, listas e títulos, e busca.
+4. Tarefas: caixinha pra marcar, data e prioridade, com filtro &quot;hoje&quot; e &quot;esta semana&quot;.
+5. Tabelas: eu crio uma tabela, dou nome às colunas e escolho o tipo de cada uma (texto, data, número ou status com cores). Comece com uma tabela &quot;Conteúdo&quot; com as colunas Título e Status (Ideia, Rascunho, Postado).
+6. Guarde os dados entre uma visita e outra.
+
+Nada de recurso que eu não pedi: quero tudo simples.</div></div>
+<p>Bônus: os pedidos de ajuste
+Deu erro ou ficou em branco</p>
+<p>Copie a mensagem de erro (ou descreva o que aconteceu) e mande: &quot;Deu isso aqui. Corrige sem mudar o que já funciona.&quot;</p>
+<p>Quer mudar uma parte</p>
+<p>Seja específico: &quot;Muda só o quadro de assinaturas: mostra também o total por ano.&quot; Pedido pequeno, um de cada vez, sai melhor que um pedido enorme.</p>
+<p>Quer mudar o visual</p>
+<p>&quot;Deixa com as cores da minha marca: [cor principal] e [cor de destaque], letra maior e mais espaço entre os blocos.&quot;</p>
+<p>Quer testar antes de usar de verdade</p>
+<p>&quot;Preenche com dados de exemplo e me mostra o que acontece quando eu [ação].&quot; Depois: &quot;Apaga os exemplos.&quot;</p>
+<p>Quer compartilhar</p>
+<p>O artefato tem um botão de compartilhar. Quem abre usa a própria conta do Claude, e os dados de cada um ficam separados, a não ser que você peça dados compartilhados (tipo o CRM da equipe).</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente criar os 9 no mesmo dia. Escolha o app que você mais paga e crie só ele. Use por uma semana e vá pedindo ajuste conforme sente falta. Em poucos dias ele fica do seu jeito, e aí você decide se cancela a assinatura.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">O que são artefatos e como usar Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude (o que cada um inclui) Claude</a><span>claude.com</span></li><li><a href="https://code.claude.com/docs/en/overview">Começar no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">O que são skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

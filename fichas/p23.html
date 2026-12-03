@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p23 · O plugin que faz o Claude e o Codex conferirem um ao outro</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O plugin que faz o Claude e o Codex conferirem um ao outro</h1><p class="meta-line"><span class="id">p23</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p23/obrigado">ver original</a></p><div class="raw"><p>Toda IA que programa um dia diz pronto sem estar pronto. O jeito mais simples de pegar isso é pôr uma segunda IA, de outra empresa, pra conferir o trabalho da primeira. Uma pensa diferente da outra, e o erro que uma deixa passar a outra costuma ver.</p>
+<p>O plugin deste guia é o plugin oficial da OpenAI pro Claude Code. Ele põe o Codex (o agente de programação da OpenAI) dentro do Claude Code. O Claude continua sendo o seu assistente principal, e o Codex vira o revisor: lê o que mudou e aponta os problemas. Quando você quiser, os dois trocam de lugar: o Codex faz e o Claude confere.</p>
+<p>O Claude não tem um Codex próprio, por isso o Codex fica: a graça é justamente ser outra IA olhando. O plugin é grátis e de código aberto. Ele não é só pra Mac: o que ele pede é o Node.js 18.18 ou mais novo instalado.</p>
+<p>Do zero ao ciclo completo</p>
+<h2>01 · O que você precisa antes</h2>
+<p>Três coisas, uma vez só</p>
+<p>1. Claude Code. É o Claude que trabalha direto nos arquivos do seu computador. Ele pede um plano pago do Claude (Pro, Max, Ultra, Team ou Enterprise) ou uma conta do Console; o plano grátis não inclui.</p>
+<p>2. Uma conta do ChatGPT, pode ser a grátis, ou uma chave da API da OpenAI. O uso do Codex sai dos limites dessa conta, não dos do Claude.</p>
+<p>3. Node.js 18.18 ou mais novo. É o programa que roda o Codex no seu computador. Se não souber se tem, pergunte ao próprio Claude Code: eu tenho o Node.js instalado? Qual versão?</p>
+<p>O projeto precisa estar no git, porque a revisão do Codex olha o que mudou desde a última versão salva. Se não estiver, peça ao Claude: transforma essa pasta num repositório git e salva a versão atual.</p>
+<h2>02 · Instale o plugin (4 comandos)</h2>
+<p>Digite um por vez, dentro do Claude Code</p>
+<p>Abra o Claude Code na pasta do seu projeto e mande cada linha abaixo como se fosse uma mensagem. A primeira adiciona a loja de plugins da OpenAI, a segunda instala o plugin, a terceira recarrega os plugins e a quarta confere se o Codex está pronto.</p>
+<div class="lbl2">Comandos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add openai/codex-plugin-cc
+/plugin install codex@openai-codex
+/reload-plugins
+/codex:setup</div></div>
+<p>Se o /codex:setup disser que falta o Codex, ele mesmo oferece a instalação. Se disser que você não está logado, mande !codex login e entre com a sua conta do ChatGPT.</p>
+<p>Deu certo quando os comandos /codex: aparecem ao digitar a barra.</p>
+<h2>03 · Missão 1: o plano</h2>
+<p>O Claude planeja antes de escrever uma linha</p>
+<p>Aperte Shift+Tab até aparecer plan mode on embaixo. Nesse modo o Claude lê os arquivos e monta um plano, mas não mexe em nada até você aprovar.</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero [O QUE VOCÊ QUER FAZER]. Antes de mexer em qualquer arquivo, me mostre o plano: o que vai mudar, em quais arquivos, e como a gente vai saber que ficou pronto de verdade (o que tem que funcionar e como testar).</div></div>
+<p>Leia o plano, peça ajustes se precisar e aprove. A parte como saber que ficou pronto é a que o Codex vai cobrar depois.</p>
+<h2>04 · Missão 2: o serviço</h2>
+<p>O Claude faz e diz “pronto”</p>
+<p>Com o plano aprovado, o Claude mexe nos arquivos. No fim ele vai dizer que terminou. É aqui que a maioria das pessoas para. Você não para.</p>
+<h2>05 · Missão 3: a virada</h2>
+<p>O Codex revisa tudo o que mudou</p>
+<p>Peça a revisão do Codex. Ela só lê, não muda nada, e devolve a lista do que achou. Como pode demorar, rode em segundo plano e confira depois.</p>
+<div class="lbl2">Comandos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/codex:review --background
+/codex:status
+/codex:result</div></div>
+<p>O /codex:status mostra se a revisão ainda está rodando, e o /codex:result mostra o resultado.</p>
+<p>Quer uma revisão mais dura, que questiona até o jeito que o Claude escolheu fazer? Use a revisão adversária e diga onde ela deve apertar:</p>
+<h2>06 · Revisão adversária</h2>
+<p>Pra coisa importante, antes de publicar</p>
+<p>Ela também só lê. A diferença é que aceita um foco escrito depois do comando.</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/codex:adversarial-review --background procure o que pode quebrar quando um cliente usar isso de verdade e questione se esse foi o jeito mais simples de fazer</div></div>
+<h2>07 · Missão 4: o conserto</h2>
+<p>O Codex lista, o Claude conserta</p>
+<p>Com o resultado da revisão na tela, passe a bola pro Claude:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia o resultado da revisão do Codex. Para cada problema, me diga se você concorda e por quê. Conserte os que forem reais, um por um, e no fim me mostre o que mudou. Não diga que está pronto sem testar o que o plano dizia que tinha que funcionar.</div></div>
+<p>Depois do conserto, rode o /codex:review de novo. Só chame de pronto quando a revisão voltar sem problema importante.</p>
+<h2>08 · Missão 5: troca de lugar</h2>
+<p>Agora o Codex faz e o Claude confere</p>
+<p>O /codex:rescue entrega uma tarefa pro Codex fazer: investigar um erro, tentar um conserto, continuar um trabalho. Ele mexe nos arquivos. Depois, quem confere é o Claude.</p>
+<div class="lbl2">Comandos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/codex:rescue --background descubra por que [O ERRO] acontece e conserte com a menor mudança segura
+/codex:status
+/codex:result</div></div>
+<p>Quando o Codex terminar, peça ao Claude: revise o que o Codex mudou, teste e me diga se está certo antes de eu aceitar.</p>
+<p>Também dá pra pedir em português, sem comando: pede pro Codex investigar por que o formulário não envia. O Claude repassa a tarefa.</p>
+<h2>09 · A trava do “pronto” (opcional)</h2>
+<p>Revisão automática toda vez que o Claude termina</p>
+<p>Com a trava ligada, cada vez que o Claude vai encerrar uma resposta o Codex faz uma revisão rápida. Se achar problema, o Claude não encerra: volta e conserta primeiro.</p>
+<p>Atenção: isso pode virar um vai e volta longo entre os dois e gastar os limites rápido. A própria OpenAI recomenda ligar só quando você estiver acompanhando a sessão. Vem desligada.</p>
+<div class="lbl2">Ligar e desligar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/codex:setup --enable-review-gate
+/codex:setup --disable-review-gate</div></div>
+<p>Bônus: pra conferência valer
+Diga o que é pronto antes de começar</p>
+<p>Sem isso, nenhuma das duas IAs sabe o que cobrar. Coloque no plano o que tem que funcionar e como testar.</p>
+<p>Revisão longa, em segundo plano</p>
+<p>Mudança em muitos arquivos demora. Use --background e siga trabalhando; o /codex:status avisa quando terminou.</p>
+<p>Discordou? Peça a prova</p>
+<p>Se o Claude e o Codex disserem coisas diferentes, peça ao Claude um teste que mostre quem tem razão, em vez de escolher no chute.</p>
+<p>Continuar no Codex</p>
+<p>O /codex:result mostra o número da sessão do Codex. Com ele, dá pra abrir o mesmo trabalho direto no Codex depois.</p>
+<p>DICA DO GUTIN</p>
+<p>Não precisa rodar o ciclo inteiro em toda tarefinha. Guarde pra o que vai pro ar: site de cliente, automação que mexe com dinheiro, qualquer coisa que dá dor de cabeça se quebrar. Aí sim: o Claude faz, o Codex confere, e o pronto passa a ter prova.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/openai/codex-plugin-cc">Plugin oficial do Codex pro Claude Code GitHub da OpenAI</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/common-workflows">Modo de planejamento do Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://developers.openai.com/codex/pricing">Limites e planos do Codex Documentação da OpenAI</a><span>developers.openai.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p15 · Um cérebro na nuvem pra todos os seus agentes</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Um cérebro na nuvem pra todos os seus agentes</h1><p class="meta-line"><span class="id">p15</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p15/obrigado">ver original</a></p><div class="raw"><p>Cada agente de IA começa do zero. O Claude Code resolve isso no seu computador: o CLAUDE.md guarda as suas regras e a memória automática anota sozinha o que você corrige e prefere, em arquivos de texto numa pasta sua. O problema é que esse cérebro mora num computador só, e os outros agentes (o Cursor, o Gemini CLI, uma automação no n8n) não enxergam nada dele.</p>
+<p>A ideia deste guia é levar esse cérebro pra nuvem. Ele fica num banco de dados online (o Supabase), e uma porta de entrada própria (um servidor MCP, hospedado no Railway) deixa qualquer agente que fala MCP ler e gravar nele, de qualquer lugar. O cérebro local continua sendo o principal: a nuvem só copia ele.</p>
+<p>Você não precisa programar: o Claude Code escreve e publica tudo, e você cola os 5 prompts abaixo, na ordem dos slides. Leia cada resposta antes de aprovar, principalmente quando ele mexer em chave e em banco de dados.</p>
+<p>Passo a passo</p>
+<h2>01 · Antes de começar: as contas e o cérebro local</h2>
+<p>Uns 10 minutos de preparo</p>
+<p>Você precisa do Claude Code instalado, de uma conta no Supabase (o plano grátis serve) e de uma conta no Railway (novas contas ganham um teste de 30 dias com US$ 5 em créditos, sem cartão).</p>
+<p>Ainda não tem um cérebro local? Abra o Claude Code na pasta do seu projeto e rode /init: ele cria um CLAUDE.md com o que descobre do projeto. A memória automática já vem ligada; pra conferir, digite /memory.</p>
+<p>Pra o Claude criar o projeto no Supabase por você, ligue o conector oficial do Supabase com o comando abaixo e faça o login digitando /mcp dentro do Claude Code. Pro Railway, instale o programa dele (npm i -g @railway/cli) e rode railway login uma vez.</p>
+<div class="lbl2">Terminal · conector do Supabase</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http supabase https://mcp.supabase.com/mcp</div></div>
+<h2>02 · Passo 1: sobe o cérebro pro Supabase</h2>
+<p>As tabelas e a busca por significado</p>
+<p>O pgvector é uma extensão do banco que permite buscar por significado, e não só por palavra exata: você pergunta &quot;como eu publico o site?&quot; e ele acha a anotação &quot;o deploy vai pelo Railway&quot;.</p>
+<p>Pra essa busca, cada anotação precisa de um embedding (uma sequência de números que representa o sentido do texto). O Claude não gera embeddings, mas o Supabase tem um modelo pronto pra isso (o gte-small, que roda nas funções do próprio Supabase). O prompt já pede pra usar ele.</p>
+<p>No fim, confira a contagem que o Claude mostrar: o número de regras, decisões e aprendizados na nuvem tem que bater com o local.</p>
+<div class="lbl2">Prompt 1 · subir o cérebro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um projeto no Supabase, liga o pgvector (busca por significado) e monta tabelas pras minhas regras, decisões, aprendizados e projetos, com uma coluna de embedding em cada uma. Gera os embeddings com o modelo gte-small das Edge Functions do Supabase. Sobe tudo do meu CLAUDE.md e da minha pasta de memória automática e confere se a contagem bate com o local.</div></div>
+<h2>03 · Passo 2: cria o seu MCP no Railway</h2>
+<p>A porta de entrada do cérebro</p>
+<p>O MCP é o jeito padrão de um agente de IA usar uma ferramenta de fora. O seu servidor MCP vai ter 5 ferramentas: ler o contexto, gravar um aprendizado, registrar uma decisão, atualizar uma regra e buscar por significado.</p>
+<p>O Claude escreve o servidor com o kit oficial do MCP (o SDK de TypeScript) e publica no Railway, que deixa ele no ar 24 horas. A chave em toda chamada é o que impede um estranho de ler o seu cérebro.</p>
+<p>Quando terminar, peça pro Claude gerar o domínio público do serviço no Railway (o botão Generate Domain). O endereço fica parecido com https://seu-app.up.railway.app.</p>
+<div class="lbl2">Prompt 2 · o servidor MCP</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria do zero um servidor MCP remoto com o SDK oficial de TypeScript, via Streamable HTTP, no caminho /mcp. Ferramentas: ler_contexto, gravar_aprendizado, registrar_decisao, atualizar_regra e busca_por_significado, modeladas nas tabelas do meu cérebro. Exige uma chave de API no cabeçalho Authorization (Bearer) em toda chamada e recusa o resto. Publica no Railway e gera o domínio público.</div></div>
+<h2>04 · Passo 3: liga o Supabase no MCP</h2>
+<p>As chaves ficam no Railway, nunca no código</p>
+<p>O servidor precisa de 3 variáveis no Railway: o endereço do projeto (SUPABASE_URL), a chave secreta do Supabase (SUPABASE_SECRET_KEY, a que começa com sb_secret_) e a chave que os agentes vão usar (MCP_API_KEY).</p>
+<p>A chave secreta do Supabase abre o banco inteiro: ela fica só nas variáveis do Railway. Nunca cole ela no código, num print ou num agente. A antiga service_role ainda funciona, mas o Supabase recomenda as chaves novas.</p>
+<p>O teste ao vivo é a prova de que tudo está ligado: gravar uma anotação, ler de volta e achar ela pela busca por significado.</p>
+<div class="lbl2">Prompt 3 · ligar e testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Liga o meu MCP do Railway no Supabase. Põe a URL do projeto e a chave secreta (sb_secret) como variáveis no Railway, junto com uma MCP_API_KEY forte que você gera. Conecta cada ferramenta às tabelas do cérebro e testa uma por uma, ao vivo: grava uma anotação, lê de volta e acha ela pela busca por significado. Me mostra o resultado de cada teste.</div></div>
+<h2>05 · Passo 4: sincroniza toda sessão</h2>
+<p>O local manda, a nuvem copia</p>
+<p>Um gancho (hook) é um comando que o Claude Code roda sozinho num momento certo. O SessionEnd roda quando a sessão termina (ao sair, no /clear ou ao trocar de sessão). É a hora de mandar pra nuvem o que mudou.</p>
+<p>Atenção: por padrão, os ganchos do fim de sessão têm só 1,5 segundo pra rodar. Por isso o &quot;timeout&quot;: 60 no exemplo, que dá até 60 segundos pra sincronização terminar.</p>
+<p>O comando /sincronizar serve pra mandar na hora, sem esperar o fim da sessão. Se o mesmo item mudar nos dois lados, vale o local.</p>
+<div class="lbl2">Prompt 4 · sincronizar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um comando /sincronizar e um script sincronizar-cerebro que roda no gancho SessionEnd, com &quot;timeout&quot;: 60 no .claude/settings.json. Compara o meu cérebro local (CLAUDE.md e pasta de memória) com o da nuvem e manda só as mudanças. No conflito, o local sempre ganha. Me mostra o settings.json final.</div></div>
+<h2>06 · Passo 5: entrega a chave pra qualquer agente</h2>
+<p>Um cérebro, vários agentes</p>
+<p>No Claude Code, uma linha no terminal liga o cérebro. Troque o endereço e a chave pelos seus. Pra usar em todos os projetos, acrescente --scope user logo depois de add.</p>
+<p>Nos outros agentes, o caminho é o mesmo: o endereço do MCP e o cabeçalho Authorization: Bearer SUA_CHAVE. No Cursor e no Gemini CLI, isso vai no arquivo de configuração de MCP (com headers); no Codex, o servidor aceita a chave por uma variável de ambiente; no n8n, o nó de cliente MCP tem a opção de autenticação Bearer. O prompt abaixo gera o passo a passo pra cada um que você usa.</p>
+<p>A skill que o prompt pede ensina o agente quando ler o cérebro (no começo de uma tarefa) e quando gravar (quando você corrige algo ou toma uma decisão).</p>
+<div class="lbl2">Terminal · Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http cerebro https://seu-app.up.railway.app/mcp --header &quot;Authorization: Bearer SUA_CHAVE&quot;</div></div>
+<h2>07 · Prompt 5: empacota pros outros agentes</h2>
+<p>README, skill e instalação</p>
+<p>Cole este no Claude Code depois de ligar o cérebro. Troque o fim pela lista dos agentes que você usa de verdade.</p>
+<div class="lbl2">Prompt 5 · empacotar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Empacota o MCP do meu cérebro: um README com o endereço, o cabeçalho de acesso e cada ferramenta, mais uma skill que ensina o agente quando ler e gravar no cérebro. Me dá o passo a passo de instalação pra cada agente que eu uso: Claude Code, Cursor, Gemini CLI, Codex e n8n.</div></div>
+<p>Custos e cuidados
+Supabase grátis pausa se ficar parado</p>
+<p>No plano grátis, o projeto pausa depois de 1 semana sem uso. Com o gancho de sincronização rodando, ele recebe uso sempre que você trabalha.</p>
+<p>Railway: teste e depois o plano Hobby</p>
+<p>A conta nova ganha 30 dias de teste com US$ 5 em créditos. Depois, o plano Hobby custa a partir de US$ 5 por mês, com US$ 5 de uso incluídos.</p>
+<p>Nunca exponha a chave secreta</p>
+<p>A chave sb_secret do Supabase abre o banco inteiro. Ela fica só nas variáveis do Railway. Os agentes usam a MCP_API_KEY, e você pode trocar ela quando quiser.</p>
+<p>Não guarde senha no cérebro</p>
+<p>O cérebro é lido por todos os seus agentes. Regras, decisões e aprendizados, sim; senhas, dados de cliente e chaves, não.</p>
+<p>O local é o original</p>
+<p>Se algo der errado na nuvem, apague as tabelas e rode a sincronização de novo: o cérebro local tem tudo.</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de levar pra nuvem, deixa o cérebro local bom. Passa uma semana corrigindo o Claude e anotando as decisões no CLAUDE.md. Um cérebro bagunçado na nuvem só espalha a bagunça pra todos os agentes.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/memory">Memória do Claude Code (CLAUDE.md e memória automática) Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/hooks">Ganchos (hooks) do Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar o Claude Code a um MCP Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://supabase.com/docs/guides/getting-started/mcp">Conector oficial do Supabase (MCP) Documentação oficial</a><span>supabase.com</span></li><li><a href="https://supabase.com/docs/guides/api/api-keys">Chaves de API do Supabase Documentação oficial</a><span>supabase.com</span></li><li><a href="https://docs.railway.com/guides/cli">Railway: programa de linha de comando Documentação oficial</a><span>docs.railway.com</span></li><li><a href="https://github.com/modelcontextprotocol/typescript-sdk">SDK oficial do MCP em TypeScript GitHub</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

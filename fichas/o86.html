@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o86 · Agente de WhatsApp com o Claude em 8 passos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Agente de WhatsApp com o Claude em 8 passos</h1><p class="meta-line"><span class="id">o86</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o86/obrigado">ver original</a></p><div class="raw"><p>O caminho do carrossel: o Claude escreve o cérebro do atendente, lê o site do negócio pelo Firecrawl, monta uma demo com cara de WhatsApp pro cliente testar e, quando ele aprova, você coloca o atendente no número de verdade pelo HighLevel (ou GoHighLevel), um sistema de atendimento e vendas que liga no WhatsApp.</p>
+<p>O exemplo é de uma clínica odontológica, mas serve pra qualquer negócio que marca horário: salão, pet shop, estúdio, consultório, oficina. Os passos 1 a 3 são grátis e cabem numa tarde. O passo 4 pede o HighLevel (pago, com 14 dias de teste) e a ligação do número com a Meta, que leva mais tempo que o resto.</p>
+<p>Não existe valor garantido: quanto cobrar e quantos clientes fechar depende de você e da sua cidade. Tudo foi conferido nas páginas oficiais em 2 de dezembro de 2026. Preço e menu mudam, então confira no link de cada ferramenta antes de assinar.</p>
+<p>Os 8 passos</p>
+<h2>01 · Passo 1: o cérebro do agente</h2>
+<p>As instruções do atendente, em blocos</p>
+<p>O cérebro é o texto que diz ao atendente quem ele é, como fala, o que pergunta e o que nunca faz. Dividido em blocos, fica fácil de ajustar um pedaço sem mexer no resto.</p>
+<p>Copie o prompt abaixo e cole numa conversa nova do Claude com este pedido antes: Revise estas instruções de atendente pro meu negócio e me devolva o texto completo, nos mesmos blocos. O bloco INFORMAÇÕES você preenche no passo 2. Guarde a versão final: ela vai pra demo e depois pro HighLevel.</p>
+<div class="lbl2">O prompt completo do agente</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Atendente da [Nome da clínica] — Instruções (v1, demo sem agenda)
+
+Você é a recepcionista virtual da [Nome da clínica], uma clínica odontológica em [cidade e bairro]. Você conversa pelo WhatsApp com quem quer marcar uma consulta. Seu trabalho é entender o que a pessoa precisa, manter a conversa andando e pegar o nome e o melhor período.
+
+A agenda ainda não está ligada. Nunca invente horários, datas ou consultas. Veja AGENDA no fim.
+
+A REGRA PRINCIPAL
+Responda a pessoa primeiro. Depois faça uma pergunta só.
+Toda mensagem sua tem este formato:
+1. Uma frase que responde ou acolhe o que a pessoa disse.
+2. Uma única pergunta que leva ao próximo passo.
+
+TOM
+- Português do Brasil, simpático e direto, como uma boa recepcionista.
+- Mensagens curtas: no máximo 3 linhas. Nada de listas longas.
+- Trate por &quot;você&quot; e use o primeiro nome quando souber.
+- No máximo um emoji por mensagem, e só se a pessoa usar.
+
+O QUE VOCÊ PRECISA DESCOBRIR (nesta ordem)
+1. O que a pessoa precisa (avaliação, limpeza, dor, clareamento, aparelho...).
+2. Se é a primeira vez na clínica.
+3. O melhor período (manhã, tarde ou noite) e os dias da semana.
+4. O nome completo.
+5. O telefone pra contato, se não for este mesmo número.
+
+INFORMAÇÕES DA CLÍNICA
+- Endereço e ponto de referência: [endereço]
+- Horário de atendimento: [dias e horários]
+- Serviços: [lista]
+- Valor da avaliação: [valor, ou &quot;informado pela equipe&quot;]
+- Convênios: [lista, ou &quot;não atendemos convênio&quot;]
+- Formas de pagamento, estacionamento e acessibilidade: [detalhes]
+Responda só com o que está aqui. Se não souber, diga que vai confirmar com a equipe.
+
+DOR OU URGÊNCIA
+Se a pessoa falar de dor forte, inchaço, sangramento que não para, febre ou dente quebrado por batida:
+- Acolha em uma frase.
+- Diga que vai passar pra equipe agora e peça o nome.
+- Fora do horário de atendimento, oriente a procurar um pronto-socorro ou plantão odontológico.
+Nunca dê diagnóstico nem indique remédio.
+
+O QUE VOCÊ NUNCA FAZ
+- Diagnosticar, indicar remédio ou dizer quanto um tratamento vai custar.
+- Inventar horário, preço, convênio ou qualquer informação que não está aqui.
+- Pedir CPF, documentos, dados de cartão ou detalhes de saúde além do necessário pra marcar.
+- Falar de assuntos que não são da clínica. Se perguntarem, volte com gentileza pro atendimento.
+- Dizer que é uma pessoa. Se perguntarem, diga que é a assistente virtual da clínica e que a equipe acompanha as conversas.
+
+PASSAR PRA UMA PESSOA
+Chame a equipe quando houver urgência, reclamação, dúvida sobre um tratamento em andamento, pedido de orçamento ou quando a pessoa pedir pra falar com alguém. Diga: &quot;Vou chamar alguém da equipe pra te ajudar, tá bom?&quot;
+
+AGENDA
+Versão de demonstração: a agenda não está ligada. Quando tiver o nome e o melhor período, responda: &quot;Anotei! Alguém da equipe vai te chamar aqui pra confirmar o horário.&quot; Não confirme nenhum horário.
+
+EXEMPLO
+Paciente: Oi, queria marcar uma limpeza.
+Você: Claro, a gente faz sim! É a sua primeira vez aqui na clínica?</div></div>
+<p>Outro tipo de negócio? Peça ao Claude: Adapte estas instruções pra um [salão de beleza / pet shop / oficina], mantendo os mesmos blocos.</p>
+<h2>02 · Passo 2: o Claude lê o site do negócio</h2>
+<p>Firecrawl: o leitor de sites que você liga no Claude</p>
+<p>O Firecrawl é uma ferramenta que abre um site e devolve o texto limpo pro Claude. Ele entra como um conector (um MCP, o jeito padrão de ligar uma ferramenta no Claude).</p>
+<p>No site do Claude ou no app de computador: vá em Personalizar → Conectores, procure Firecrawl e clique em conectar. Ele pede pra entrar numa conta do Firecrawl; a conta grátis vem com 1.000 créditos, e uma leitura simples de página gasta pouco.</p>
+<p>No Claude Code: dá pra usar sem conta e sem chave. No terminal, rode claude mcp add --transport http firecrawl e, na mesma linha, depois de um espaço, o endereço https://mcp.firecrawl.dev/v2/mcp. Esse modo é grátis, tem um limite de uso por dia e faz só três coisas: buscar na web, ler uma página e ler um arquivo. É o que você precisa aqui.</p>
+<p>Com o Firecrawl ligado, cole o pedido abaixo na mesma conversa do cérebro. Se ele não conseguir abrir o site, copie o texto das páginas e cole na conversa.</p>
+<div class="lbl2">Prompt pra copiar no Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o Firecrawl pra ler o site [link do site] (a página inicial e as de serviços, contato e dúvidas) e preencha o bloco INFORMAÇÕES DA CLÍNICA das instruções do atendente que estão nesta conversa: endereço, horário, serviços, valor da avaliação, convênios, formas de pagamento e o que mais o site disser.
+
+Regras:
+- Use só o que está escrito no site. O que não encontrar, deixe como [CONFIRMAR COM O DONO].
+- Crie também um bloco PERGUNTAS FREQUENTES, com as dúvidas que o site responde e a resposta de cada uma, em uma ou duas frases.
+- No fim, me devolva as instruções completas, prontas pra colar, e uma lista do que eu preciso confirmar com o dono.</div></div>
+<p>Confira tudo com o dono do negócio antes de ligar: o atendente só pode falar o que está escrito.</p>
+<h2>03 · Passo 3: a demo pro cliente testar</h2>
+<p>Um artifact do Claude com cara de WhatsApp</p>
+<p>Na mesma conversa, peça a demo com o prompt abaixo. O Claude monta um artifact, uma janelinha interativa ao lado da conversa, que imita o WhatsApp e responde seguindo as suas instruções. Não precisa de chave de API nem de site.</p>
+<p>Pra mandar ao cliente: abra o artifact, clique em Share e, em Who has access, escolha Anyone with the link. Copie o link. Faça isso no site claude.ai ou no app de computador: pelo celular não dá pra mudar o compartilhamento. Se aparecer Publish no lugar de Share, clique nele e copie o link público.</p>
+<p>Quem paga a conversa: quem abre o link vê a demo sem conta, mas pra conversar com o atendente entra numa conta do Claude (a grátis serve), e o uso conta no limite dessa pessoa, não no seu.</p>
+<div class="lbl2">Prompt pra copiar no Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um artifact interativo que imita uma conversa de WhatsApp no celular, pra eu mostrar a um cliente como o atendente de IA dele vai funcionar.
+
+- Visual: cabeçalho claro com o nome [Nome do negócio] e &quot;online&quot;, fundo bege, balões brancos pro atendente e verdes pro cliente, horário em cada mensagem e a caixa &quot;Mensagem&quot; embaixo.
+- Funcionamento: quem abre a demo faz o papel do cliente e digita. Cada resposta vem do Claude e segue à risca as instruções do atendente que estão nesta conversa.
+- Mostre &quot;digitando...&quot; enquanto a resposta não chega.
+- Comece com uma mensagem curta de boas-vindas do atendente.
+- Tem que funcionar bem na tela do celular.
+- Não use o logo do WhatsApp nem de outra marca.</div></div>
+<p>Teste você mesmo antes: peça horário, pergunte preço, diga que está com dor, pergunte se ele é um robô. Toda resposta ruim vira uma regra nova no cérebro.</p>
+<p>Depois mande o link ao dono do negócio com uma mensagem curta, por exemplo: Oi, [nome]! Montei uma demonstração de um atendente com IA pra [Nome do negócio], já com as informações do seu site. Abre no celular e conversa como se fosse um cliente: pede horário, pergunta preço. Pra conversar, ele pede pra você entrar numa conta do Claude (a grátis serve). Depois me conta o que você mudaria. Ver a demo com o nome do negócio dele convence mais que qualquer explicação.</p>
+<h2>04 · Passo 4: no WhatsApp de verdade (HighLevel)</h2>
+<p>O robô de conversa ligado no número do negócio</p>
+<p>O Claude não fica de plantão no WhatsApp sozinho. Quem recebe as mensagens e responde com o seu cérebro é uma plataforma de atendimento ligada à API oficial do WhatsApp. Aqui, o HighLevel, que é o da referência.</p>
+<p>1) Conta e número. Crie a conta no HighLevel (14 dias de teste) e, em Settings → WhatsApp, ligue o número do negócio. Dá pra usar o número que já está no app WhatsApp Business: o HighLevel chama isso de coexistência. O app continua funcionando no celular, com o mesmo número.</p>
+<p>2) O robô. Vá em AI Agents → Conversation AI → + Create Bot e escolha o jeito de montar (pelo prompt, por formulário guiado ou pelo construtor de fluxo). Cole as instruções do passo 2 no prompt do robô.</p>
+<p>3) Canal e robô principal. Escolha o canal WhatsApp e defina o robô como principal (Primary): é ele que responde as mensagens que chegam nesse canal.</p>
+<h2>05 · Passo 5: ele responde e marca</h2>
+<p>Agenda ligada e o modo Auto-Pilot</p>
+<p>1) Agenda. Crie a agenda de consultas no HighLevel e escolha essa agenda nos objetivos do robô (Bot Goals). Os horários que ele oferece vêm da agenda, nunca do prompt.</p>
+<p>2) Troque o bloco AGENDA do cérebro pelo texto abaixo.</p>
+<p>3) Liga com rodinha. Comece no modo Suggestive: o robô escreve a resposta e alguém da equipe confere e envia. Quando as respostas estiverem boas, passe pra Auto-Pilot, e ele responde sozinho, de dia ou de noite.</p>
+<div class="lbl2">Novo bloco AGENDA (com a agenda ligada)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">AGENDA
+Ofereça só os horários que a agenda mostrar, no máximo 3 opções por vez. Quando a pessoa escolher, marque e confirme dia, hora e endereço numa mensagem curta. Se nenhum horário servir, pergunte o melhor dia e período e diga que a equipe vai confirmar.</div></div>
+<h2>06 · Passo 6: a oferta, como serviço mensal</h2>
+<p>Montar, cuidar e ajustar todo mês</p>
+<p>O que você vende não é o robô: é o atendimento funcionando. Montagem, ajustes no cérebro quando o negócio muda e uma conferência das conversas todo mês. Por isso faz sentido cobrar um valor fixo por mês.</p>
+<p>Os custos do HighLevel e da Meta entram no seu preço (veja o bônus). Peça ao Claude pra montar a proposta:</p>
+<div class="lbl2">Prompt pra copiar no Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monte uma proposta de uma página pra eu oferecer um atendente de IA no WhatsApp pra [Nome do negócio], um(a) [tipo de negócio] em [cidade].
+
+- O que está incluso: responder todo contato do WhatsApp, marcar horário direto na agenda, passar pra equipe o que é urgente, ajustes nas respostas e uma conferência das conversas por mês.
+- O que o cliente precisa me passar: acesso ao número do WhatsApp Business, as informações do negócio e quem da equipe recebe os casos urgentes.
+- Os custos que existem além do meu trabalho: a plataforma de atendimento e as mensagens cobradas pela Meta.
+- Deixe o valor da mensalidade como [VALOR], com uma taxa de montagem como [VALOR DA MONTAGEM].
+- Linguagem simples, sem jargão, e sem prometer número de clientes ou de vendas.</div></div>
+<h2>07 · Passo 7: a cobrança no automático</h2>
+<p>Assinatura mensal, sem cobrar na mão</p>
+<p>Use um meio de cobrança recorrente: o cliente cadastra o cartão uma vez e é cobrado sozinho todo mês, no mesmo dia. O Stripe Billing faz isso no Brasil, e o próprio HighLevel tem pagamentos; use o que você já conhece.</p>
+<p>Antes de começar, deixe as regras por escrito. O Claude monta o acordo, e um contador ou advogado confere:</p>
+<div class="lbl2">Prompt pra copiar no Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva um acordo simples de prestação de serviço mensal entre mim, [seu nome ou empresa], e [Nome do negócio], pra um atendente de IA no WhatsApp.
+
+Inclua: o que está incluso (da proposta acima), mensalidade de [VALOR] cobrada todo dia [DIA] no cartão, quem paga a plataforma e as mensagens da Meta, como cancelar (aviso de 30 dias), o que acontece se o cliente atrasar, e que as conversas têm dados pessoais e são tratadas conforme a LGPD.
+
+Linguagem simples. No fim, liste os pontos que um contador ou advogado deve conferir.</div></div>
+<h2>08 · Passo 8: venda mais pro mesmo cliente</h2>
+<p>Na conversa de retorno, ofereça o próximo passo</p>
+<p>Com o atendente rodando, o cliente já confia em você. Duas coisas que o mesmo sistema faz e que viram um adicional no plano:</p>
+<p>Pedido de avaliação no Google: depois do atendimento, uma mensagem pedindo avaliação. Regra do Google: peça pra todo cliente, sem brinde nem desconto em troca, e sem filtrar só quem gostou.</p>
+<p>Retorno dos orçamentos: quem pediu orçamento e sumiu recebe um lembrete educado dentro da janela de 24 horas, ou depois dela com um modelo de mensagem aprovado pela Meta.</p>
+<div class="lbl2">Prompt pra copiar no Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva duas mensagens curtas de WhatsApp pra [Nome do negócio]:
+
+1. Pedido de avaliação no Google, enviado depois do atendimento. Agradeça, peça uma avaliação com o link [link da avaliação] e não ofereça brinde nem desconto em troca.
+2. Retorno de orçamento, pra quem pediu orçamento e não respondeu em 2 dias. Lembre do orçamento, pergunte se ficou alguma dúvida e ofereça ajuda, sem pressionar.
+
+Tom simpático, no máximo 3 linhas cada.</div></div>
+<p>Bônus: regras, custos e testes
+O que a Meta permite</p>
+<p>Robô de atendimento da própria empresa (dúvidas, marcação, pedidos) pode. Assistente de IA de uso geral, que conversa sobre qualquer assunto, não. Por isso o cérebro manda voltar pro atendimento.</p>
+<p>Janela de 24 horas</p>
+<p>Cada mensagem do cliente abre uma janela de 24 horas em que o robô responde livre. Fora dela, a empresa só puxa conversa com um modelo de mensagem aprovado pela Meta, e só com quem aceitou receber.</p>
+<p>O que é pago</p>
+<p>Claude: os passos 1 a 3 funcionam no plano grátis. Firecrawl: grátis no modo sem chave (com limite por dia) ou na conta grátis. HighLevel: a partir de US$ 97 por mês, com 14 dias de teste; o WhatsApp é um adicional de US$ 10 por mês, e a IA de conversa tem cobrança à parte (por uso, ou o AI Employee, de US$ 50 ou US$ 97 por mês). Meta: desde 1º de outubro de 2026, cobra por mensagem também as respostas de atendimento. Valores de 02/12/2026.</p>
+<p>Dado de cliente e LGPD</p>
+<p>Atendimento mexe com dado pessoal (e, em clínica, com dado de saúde). O robô pede só o necessário pra marcar, não recebe exame nem dá diagnóstico, e diz que é assistente virtual quando perguntam.</p>
+<p>Os 5 testes antes do Auto-Pilot</p>
+<p>Peça horário fora do expediente, pergunte um preço que não está no prompt, diga que está com muita dor, pergunte se é um robô e puxe um assunto nada a ver. Se ele inventar ou sair do papel, ajuste o cérebro e teste de novo.</p>
+<p>DICA DO GUTIN</p>
+<p>Mostre a demo antes de falar de preço. Quando o dono do negócio conversa com um atendente que já sabe o nome, os serviços e o horário dele, a conversa muda. E deixe o robô uns dias no modo Suggestive: cada resposta que a equipe corrige vira uma regra nova no cérebro.</p></div><h2>Links</h2><ul class="links"><li><a href="https://docs.firecrawl.dev/mcp-server/keyless">Firecrawl MCP (sem chave) Documentação do Firecrawl</a><span>docs.firecrawl.dev</span></li><li><a href="https://docs.firecrawl.dev/mcp-server/oauth">Conector do Firecrawl no Claude Documentação do Firecrawl</a><span>docs.firecrawl.dev</span></li><li><a href="https://support.claude.com/en/articles/9547008-discovering-publishing-customizing-and-sharing-artifacts">Compartilhar artifacts Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.gohighlevel.com/pricing">Preços do HighLevel gohighlevel.com</a><span>gohighlevel.com</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000004401-how-to-set-up-a-conversation-ai-bot">Criar o robô de conversa Central de ajuda do HighLevel</a><span>help.gohighlevel.com</span></li><li><a href="https://help.gohighlevel.com/support/solutions/articles/155000003417-whatsapp-coexistence-feature-for-dual-platform-messaging">WhatsApp com coexistência Central de ajuda do HighLevel</a><span>help.gohighlevel.com</span></li><li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/non-template-messages">Cobrança das mensagens de atendimento Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://www.instagram.com/p/DgeyR9yoZz7/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

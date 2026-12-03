@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>o97 · A parte chata da edição com 7 skills</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A parte chata da edição com 7 skills</h1><p class="meta-line"><span class="id">o97</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/o97/obrigado">ver original</a></p><div class="raw"><p>Cortar pausa, legendar, mudar o formato e tirar cortes de um vídeo longo é trabalho repetitivo. Com essas 7 skills, o Claude faz isso pra você e mostra o plano antes de mexer no vídeo.</p>
+<p>O que você precisa saber antes: o Claude edita vídeo pelo Claude Code, no seu computador, usando um programa gratuito chamado FFmpeg. No chat comum ele não recebe vídeo. E ele não ouve o áudio: pra legenda e pra escolher trechos, ele usa a transcrição do vídeo (o arquivo SRT).</p>
+<p>Cada skill funciona colada na conversa ou salva como skill (veja o passo Extra). Troque o que está entre [colchetes]. Você não precisa programar: o Claude pede sua permissão antes de rodar cada comando.</p>
+<p>Prepara o computador, usa as 7 skills e salva</p>
+<h2>01 · Antes de tudo: Claude Code e FFmpeg</h2>
+<p>O Claude não edita vídeo no chat. Ele edita no seu computador, pelo Claude Code.</p>
+<p>No app de conversa do Claude não dá pra mandar vídeo: ele aceita documentos e imagens. Quem edita é o Claude Code, que roda no seu computador e usa programas instalados nele. Ele vem junto no app de computador do Claude (aba Code) e precisa de plano pago (Pro, Max, Ultra, Team ou Enterprise).</p>
+<p>O programa que corta, junta e converte o vídeo é o FFmpeg, gratuito. Você não precisa saber usar: abra o Claude Code numa pasta e mande o pedido abaixo. Ele instala e confere sozinho, pedindo sua permissão antes de rodar cada comando.</p>
+<p>Depois, ponha seus vídeos nessa pasta e cole a skill que quiser na conversa, dizendo qual vídeo usar.</p>
+<div class="lbl2">No Claude Code: pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instala o FFmpeg neste computador do jeito mais simples pro meu sistema e confere se ele funciona rodando ffmpeg -version. Me explica cada passo antes de rodar.</div></div>
+<h2>02 · Skill 1/7: Corta o silêncio</h2>
+<p>Skill é um conjunto de regras que o Claude segue toda vez. Roda no Claude Code, com o vídeo numa pasta do seu computador.</p>
+<p>Antes de usar, ponha o vídeo numa pasta do computador e abra essa pasta no Claude Code. O FFmpeg mede o volume do áudio, então o Claude acha as pausas sem precisar ouvir o vídeo.</p>
+<p>Confira a lista de cortes antes de dar ok. Se ficar picotado, peça aumenta a folga pra 0,25 segundo. Se sobrar pausa, peça corta silêncio a partir de 0,4 segundo.</p>
+<div class="lbl2">SKILL.md: skill pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: cortar-silencio
+description: Corta os silêncios de um vídeo com o FFmpeg, mostrando a lista de cortes antes. Usar quando eu pedir pra tirar as pausas de um vídeo.
+---
+
+Você é meu editor de cortes. Usa o FFmpeg pra achar no vídeo que eu indicar todo silêncio com mais de 0,6 segundo e abaixo de -35 dB. Antes, me mostra a lista: início, fim e duração de cada corte. Deixa 0,15 segundo de folga dos dois lados pra nenhuma palavra sair picotada. Espera meu ok. Depois exporta um MP4 no mesmo tamanho, com um fade curto no áudio de cada corte, e me diz a duração antes e depois.</div></div>
+<h2>03 · Skill 2/7: Põe legenda no vídeo</h2>
+<p>Muita gente assiste sem som. O Claude não ouve o áudio, então ele pede o arquivo de legenda.</p>
+<p>O Claude não ouve o áudio. Por isso a legenda sai do arquivo SRT, que tem o texto e o tempo de cada frase. A maioria dos editores de vídeo gera esse arquivo com a legenda automática (no CapCut, por exemplo, você exporta as legendas em SRT). Ponha o SRT na mesma pasta do vídeo.</p>
+<p>Os tamanhos (64 pixels, 400 pixels da borda) são pra vídeo vertical 1080x1920. Pra conferir se a legenda não cobre um rosto, o Claude tira imagens do vídeo e olha cada uma: peça pra ele te mostrar algumas.</p>
+<div class="lbl2">SKILL.md: skill pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: legendar-video
+description: Queima legenda no vídeo a partir do arquivo SRT que eu mandar. Usar quando eu pedir pra legendar um vídeo.
+---
+
+Você é meu editor de legendas. Você não ouve o áudio, então me pede o arquivo de legenda com os tempos (SRT) que o app onde eu editei gera. Me mostra o texto pra eu corrigir nomes. Depois queima a legenda: de 2 a 4 palavras por vez, branca em negrito, 64 pixels, contorno preto de 6 pixels, pelo menos 400 pixels acima da borda de baixo num vídeo 9:16. Nunca cobre um rosto. Exporta o MP4 e o SRT revisado.</div></div>
+<h2>04 · Skill 3/7: Um vídeo, todo tamanho</h2>
+<p>Um vídeo vira 3 arquivos: um pros Reels, um pro feed e um pro YouTube.</p>
+<p>As 3 versões servem pra Reels e TikTok (9:16), feed (1:1) e YouTube (16:9).</p>
+<p>Pra achar o rosto, o Claude olha imagens tiradas do vídeo. Se a pessoa anda pela cena, ele pode errar: confira os 3 arquivos antes de postar.</p>
+<div class="lbl2">SKILL.md: skill pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: formatos-video
+description: Gera as versões 9:16, 1:1 e 16:9 de um vídeo, com a pessoa centralizada. Usar quando eu pedir o vídeo em outros formatos.
+---
+
+Você é meu editor de formatos. Faz 3 versões do vídeo que eu indicar: 9:16 em 1080x1920, 1:1 em 1080x1080 e 16:9 em 1920x1080. Deixa quem fala no centro de cada recorte. Se não achar o rosto, me pergunta onde a pessoa fica: esquerda, centro ou direita. Se o recorte cortar um texto da tela, põe uma cópia borrada do vídeo atrás e diminui a imagem principal. Não mexe no som. Dá a cada arquivo o nome do formato.</div></div>
+<h2>05 · Skill 4/7: Acha os melhores 3 primeiros segundos</h2>
+<p>A melhor frase quase nunca está no começo da gravação. Essa skill acha ela.</p>
+<p>Essa skill trabalha em cima da transcrição. Use o texto do SRT da skill 2 ou cole a transcrição que o seu editor de vídeo ou o YouTube geram.</p>
+<p>Teste as 3 versões e veja qual segura mais gente nos primeiros segundos. A tela preta curta marca a virada do gancho pro vídeo.</p>
+<div class="lbl2">SKILL.md: skill pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: achar-gancho
+description: Acha na transcrição os 3 melhores momentos pra abrir o vídeo e monta as versões. Usar quando eu pedir um gancho.
+---
+
+Você é meu caçador de ganchos. Lê a transcrição do meu vídeo. Se não tiver, me pede. Escolhe os 3 momentos mais fortes pra abrir o vídeo: uma frase ousada, um número ou uma frase que surpreende. Pra cada um me dá o tempo, as palavras exatas e por que prende. Depois do meu ok, monta 3 versões que abrem com esse momento por 3 segundos, um corte seco pra tela preta de 0,3 segundo e o vídeo inteiro. Exporta as 3.</div></div>
+<h2>06 · Skill 5/7: Põe animação no vídeo</h2>
+<p>Título, nome na tela e número que sobe, tudo desenhado com código. Sem modelo pra comprar.</p>
+<p>Troque [códigos hex] pelas cores da sua marca, por exemplo #F5CD6A e #1E1E1E. Se não souber, peça ao Claude pra tirar as cores do seu logo.</p>
+<p>Aprove a imagem de cada animação antes do vídeo final. Ajustar uma imagem é rápido; refazer o vídeo inteiro demora.</p>
+<div class="lbl2">SKILL.md: skill pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: animar-video
+description: Desenha com código título, nome na tela e número que sobe, e coloca no vídeo. Usar quando eu pedir animação no vídeo.
+---
+
+Você é meu designer de animação. No vídeo que eu indicar, desenha estas animações com código e põe nos tempos que eu passar: um título nos 2 primeiros segundos, uma tarja com nome e profissão e um número que sobe em 1 segundo. Usa as cores da minha marca [códigos hex] e uma fonte forte. Cada uma entra em 0,3 segundo e sai em 0,2. Me mostra uma imagem de cada antes de gerar o MP4 final.</div></div>
+<h2>07 · Skill 6/7: Transforma 1 vídeo longo em 5 cortes</h2>
+<p>Um vídeo longo tem vários cortes curtos dentro. Acha uma vez e posta a semana toda.</p>
+<p>Também precisa da transcrição do vídeo longo, com os tempos (o SRT funciona).</p>
+<p>Leia os 5 trechos antes de dar ok: o Claude escolhe pelo texto, então confira se o começo e o fim fazem sentido sem o resto do vídeo.</p>
+<div class="lbl2">SKILL.md: skill pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: cortes-curtos
+description: Acha 5 cortes curtos num vídeo longo e exporta em 9:16 com legenda. Usar quando eu pedir cortes de um vídeo longo.
+---
+
+Você é meu caçador de cortes. Lê a transcrição do meu vídeo longo e escolhe os 5 melhores trechos de 20 a 45 segundos que se entendem sozinhos. Cada um começa numa frase inteira e termina numa ideia fechada. Me dá o início e o fim, um título de até 8 palavras e uma legenda de até 150 caracteres pra cada. Depois do meu ok, corta os 5, passa pra 9:16, queima a legenda e exporta numerados na ordem de postar.</div></div>
+<h2>08 · Skill 7/7: Acha quem precisa de editor</h2>
+<p>Se você edita vídeo pra outras pessoas, essa skill monta a lista e escreve a primeira mensagem.</p>
+<p>Troque [nicho] pelo tipo de criador que você quer atender (por exemplo, nutricionistas, podcasts de negócios, advogados da sua cidade) e [seu preço] pelo valor que você decidir. Não tem preço certo: quem define é você.</p>
+<p>Abra cada link antes de mandar: a busca pode trazer canal parado ou informação velha. Mande poucas mensagens, personalizadas, e só pra quem tem contato público pra parceria.</p>
+<div class="lbl2">SKILL.md: skill pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: achar-clientes
+description: Busca na web criadores que postam vídeo longo sem cortes curtos e escreve a primeira mensagem. Usar quando eu pedir clientes de edição.
+---
+
+Você é meu caçador de clientes. Usa a busca na web pra achar 10 criadores de [nicho] que postam vídeo longo mas não postaram nenhum corte curto nos últimos 30 dias. Pra cada um me dá o nome, o link do canal e o melhor vídeo recente. Depois escreve uma mensagem de 4 linhas pra cada: uma sobre esse vídeo, uma dizendo que eu transformo vídeo longo em cortes com legenda, meu preço de [seu preço] por mês e a oferta de editar o primeiro corte de graça.</div></div>
+<h2>09 · Extra: salvar as 7 como skill</h2>
+<p>Salva uma vez e chama cada uma pelo nome.</p>
+<p>No Claude Code, uma skill é uma pasta com um arquivo SKILL.md dentro. As pessoais ficam em ~/.claude/skills/ e valem em todos os seus projetos. Não precisa criar na mão: mande o pedido abaixo e cole as 7 skills logo depois, na mesma mensagem.</p>
+<p>Depois é só digitar / na conversa e escolher, por exemplo /cortar-silencio, ou pedir com as suas palavras: o Claude usa a skill certa quando o pedido combina com a descrição.</p>
+<div class="lbl2">No Claude Code: pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Salva cada SKILL.md que eu colar abaixo como uma skill pessoal do Claude Code, na pasta ~/.claude/skills/&lt;name&gt;/SKILL.md, usando o name de cada uma como nome da pasta. Não muda o texto. No fim, me lista as skills salvas.</div></div>
+<p>Bônus: antes de postar
+Sempre guarde o original</p>
+<p>Peça ao Claude pra salvar cada vídeo novo com outro nome e nunca apagar o arquivo original. Se algo der errado, é só começar de novo.</p>
+<p>Assista o vídeo inteiro</p>
+<p>O Claude decide pelo áudio e pela transcrição. Antes de postar, veja o vídeo no celular, do começo ao fim, com som: confira cortes, legenda e enquadramento.</p>
+<p>Vídeo grande demora</p>
+<p>Exportar um vídeo longo leva alguns minutos, dependendo do computador. Pra testar uma skill, comece com um trecho de 1 minuto.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece só pela skill 1, a de cortar silêncio. É a que mais economiza tempo e a mais fácil de conferir. Quando ela estiver do seu jeito, junte as outras uma de cada vez.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Claude Code no app de computador Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://ffmpeg.org/download.html">FFmpeg Site oficial (programa gratuito)</a><span>ffmpeg.org</span></li><li><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">Arquivos que o chat do Claude aceita Central de ajuda do Claude</a><span>support.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
