@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p42 · Claude + n8n na prática</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Claude + n8n na prática</h1><p class="meta-line"><span class="id">p42</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p42/obrigado">ver original</a></p><div class="raw"><p>O n8n é uma ferramenta de automação visual: você monta um fluxo ligando blocos, e cada bloco faz uma coisa (receber um aviso, buscar um dado, decidir um caminho, mandar uma mensagem). Com o Claude dentro do fluxo, a automação passa a ler, classificar e escrever.</p>
+<p>Aqui tem tudo do carrossel, completo: a conexão em 4 passos, os 6 blocos que mais aparecem nas automações, os 3 prompts prontos pra copiar, as 5 dicas e os 5 erros que mais quebram um fluxo.</p>
+<p>Pra ligar o Claude no n8n você usa a API da Anthropic, que cobra por uso e é separada da assinatura do app do Claude. No n8n Cloud também dá pra usar os Gateway credits do próprio n8n, sem conta na Anthropic. Tudo conferido nas documentações oficiais em 03/12/2026.</p>
+<p>Do zero à primeira automação</p>
+<h2>01 · Os 6 blocos que resolvem quase tudo</h2>
+<p>No n8n, cada bloco é um “nó” (node)</p>
+<p>Webhook: começa o fluxo quando outro app avisa. Ele te dá um endereço; o formulário, a loja ou o CRM manda os dados pra lá e o fluxo roda.</p>
+<p>Schedule Trigger: roda o fluxo sozinho no horário que você marcar (todo dia às 8h, de hora em hora…).</p>
+<p>HTTP Request: conversa com qualquer app que tenha API, mesmo os que não têm bloco pronto no n8n.</p>
+<p>Edit Fields (Set): arruma os dados no meio do caminho: cria, renomeia ou apaga campos antes do próximo bloco.</p>
+<p>If: decide o caminho. Se a condição bate, os dados vão por um lado (true); se não, pelo outro (false).</p>
+<p>Code: pra o que os outros blocos não fazem, você escreve um trecho em JavaScript ou Python. Dá pra pedir esse trecho pro próprio Claude.</p>
+<h2>02 · Passo 1: pegue a sua chave de API</h2>
+<p>No site da Anthropic</p>
+<p>Entre em platform.claude.com (o antigo console.anthropic.com leva pra lá), vá em Settings → API Keys e clique em Create Key. Dê um nome, tipo n8n, e copie a chave.</p>
+<p>Guarde a chave num lugar seguro e não mande pra ninguém: quem tem a chave gasta os seus créditos. A API cobra por uso, então coloque créditos na área de cobrança (Billing) antes de testar.</p>
+<div class="lbl2">Endereço das chaves</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://platform.claude.com/settings/keys</div></div>
+<h2>03 · Passo 2: cadastre a chave no n8n</h2>
+<p>Uma vez só, e todo fluxo usa</p>
+<p>No n8n, clique em Create (no menu da lateral) e escolha Credential. Busque Anthropic, cole a chave no campo API Key e salve. O n8n testa a chave na hora.</p>
+<p>Também dá pra criar a credencial direto de dentro do bloco Anthropic, no campo de credencial.</p>
+<h2>04 · Passo 3: coloque o bloco Anthropic</h2>
+<p>É ele que manda a mensagem pro Claude</p>
+<p>No seu fluxo, clique no +, busque Anthropic e escolha Message a Model. Selecione a credencial do passo 2.</p>
+<p>Escreva o prompt no campo Prompt (em Messages). Pra usar um dado que veio do bloco anterior, arraste o campo pra dentro do prompt: ele vira algo como {{ $json.message }}.</p>
+<p>Em Options ficam dois ajustes úteis: System Message (as regras fixas, tipo “você é meu assistente…”) e Maximum Number of Tokens (o tamanho máximo da resposta; o padrão é 1024).</p>
+<p>A resposta do Claude sai no campo content. O texto fica em content[0].text.</p>
+<h2>05 · Passo 4: escolha o modelo</h2>
+<p>Em Model, na lista que o n8n puxa da Anthropic</p>
+<p>Claude Haiku 5.5: o mais rápido e o mais barato. A Anthropic indica pra tarefas em volume, como classificar, extrair e encaminhar.</p>
+<p>Claude Sonnet 5.5: a melhor mistura de velocidade e inteligência.</p>
+<p>Claude Opus 5.5: pra trabalho longo e mais pesado. Na dúvida, é por ele que a Anthropic manda começar.</p>
+<p>Claude Fable 5.2: o mais forte, pra raciocínio difícil. O mais caro também.</p>
+<p>Preço por milhão de tokens (entrada / saída), conferido em 03/12/2026: Haiku 5.5 a partir de US$ 0,10 / US$ 0,50; Sonnet 5.5 US$ 2 / US$ 10; Opus 5.5 US$ 4 / US$ 20; Fable 5.2 US$ 8 / US$ 40.</p>
+<h2>06 · Prompt 1: classifica e dá nota pra tudo</h2>
+<p>Leads, e-mails, chamados, avaliações</p>
+<p>Cole no bloco Anthropic e troque {{ $json.message }} pelo campo que chega no seu fluxo (o texto do formulário, do e-mail, do chamado).</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você qualifica leads.
+Dê uma nota de 1 a 10 pra este lead.
+
+Lead: {{ $json.message }}
+
+Responda só em JSON:
+{&quot;nota&quot;: 0, &quot;motivo&quot;: &quot;&quot;}</div></div>
+<p>Pra separar os bons leads do resto, veja o passo “Use a resposta nos próximos blocos”, logo depois do prompt 3.</p>
+<h2>07 · Prompt 2: respostas que soam como você</h2>
+<p>E-mails, legendas, resumos, directs</p>
+<p>Troque a linha do tom pelo seu jeito: simpático, profissional ou divertido. E troque {{ $json.body }} pelo campo com o texto que chegou.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é meu assistente.
+Escreva uma resposta no meu tom:
+simpático, curto, sem enrolação.
+
+E-mail: {{ $json.body }}
+
+Regras:
+- No máximo 80 palavras
+- Termine com um próximo passo claro
+- Sem emojis</div></div>
+<p>Quer que saia ainda mais parecido com você? Cole 2 e-mails antigos seus no fim do prompt, com a frase “Copie o estilo destes exemplos”.</p>
+<h2>08 · Prompt 3: extrai dados limpos, toda vez</h2>
+<p>Pro próximo bloco nunca quebrar</p>
+<p>Funciona com mensagem de WhatsApp, formulário, e-mail: o Claude tira só os campos que você pediu, no mesmo formato sempre.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Extraia os campos abaixo da mensagem.
+Responda SÓ com JSON válido, sem texto extra.
+
+Mensagem: {{ $json.texto }}
+{
+  &quot;nome&quot;: &quot;&quot;,
+  &quot;empresa&quot;: &quot;&quot;,
+  &quot;quantidade&quot;: 0,
+  &quot;prazo&quot;: &quot;&quot;,
+  &quot;telefone&quot;: &quot;&quot;
+}</div></div>
+<p>Exemplo. Entrada: “Oi, aqui é a Carla da Lumi Café. Preciso de orçamento de 50 unidades até sexta. Meu número é (11) 4000-1234.” Saída: nome “Carla”, empresa “Lumi Café”, quantidade 50, prazo “sexta” e telefone “(11) 4000-1234”, cada um no seu campo do JSON.</p>
+<h2>09 · Use a resposta nos próximos blocos</h2>
+<p>Do texto do Claude pros campos do fluxo</p>
+<p>O Claude devolve o JSON como texto, no campo content[0].text. Pra usar cada valor, ponha um Edit Fields logo depois do bloco Anthropic, crie um campo (por exemplo nota, tipo Number) e cole a expressão abaixo no valor. Pra outro campo, troque só o nome no fim (.nome, .empresa…).</p>
+<div class="lbl2">Expressão no Edit Fields</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{{ JSON.parse($json.content[0].text).nota }}</div></div>
+<p>No prompt 1, um If com a condição nota maior ou igual a 7 separa os caminhos: os bons leads vão pra um lado (true), o resto pro outro (false).</p>
+<h2>10 · 5 dicas pra rodar sem susto</h2>
+<p>As configurações que evitam dor de cabeça</p>
+<p>1. Tenta de novo sozinho: abra o bloco, vá na aba Settings e ligue Retry On Fail. Se a chamada falhar, o bloco roda de novo.</p>
+<p>2. Recebe aviso de erro: crie um fluxo que começa com o bloco Error Trigger e manda um aviso (e-mail, Slack, Telegram). No fluxo principal, vá em Settings do fluxo e escolha esse fluxo em Error workflow. Ele só dispara em execução automática, não no teste manual.</p>
+<p>3. Gasta menos: use o Haiku 5.5 nas tarefas simples (classificar, extrair) e o Sonnet 5.5 ou o Opus 5.5 nas difíceis.</p>
+<p>4. Limita os tokens: em Options, ponha um Maximum Number of Tokens que caiba na resposta que você espera, e mantenha os prompts curtos.</p>
+<p>5. Testa antes: rode o fluxo com dados de exemplo e confira cada bloco antes de publicar. O que roda de verdade é a versão publicada.</p>
+<p>Os 5 erros que quebram sua automação
+Prompt vago</p>
+<p>Dê ao Claude um papel (“você qualifica leads”), regras (“no máximo 80 palavras”) e o formato da resposta.</p>
+<p>Não pedir JSON</p>
+<p>Se o próximo bloco precisa de um dado, escreva “Responda SÓ com JSON válido, sem texto extra” e mostre o modelo do JSON.</p>
+<p>Chave de API colada no fluxo</p>
+<p>Guarde a chave nas Credentials do n8n. Colada num bloco, ela vai junto quando você compartilha ou exporta o fluxo.</p>
+<p>Sem plano pra erro</p>
+<p>Ligue o Retry On Fail nos blocos que chamam a API e configure um fluxo de erro com o Error Trigger.</p>
+<p>Publicar sem testar</p>
+<p>Teste com dados de exemplo antes. Um erro num fluxo publicado roda a cada aviso que chega.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelo prompt 3 num fluxo de teste: um Webhook, o bloco Anthropic com o Haiku 5.5 e um Edit Fields no fim. Mande uma mensagem bagunçada e veja os campos saírem limpos. Funcionou? Aí é só trocar o Webhook pelo app que você já usa.</p></div><h2>Links</h2><ul class="links"><li><a href="https://platform.claude.com/settings/keys">Chaves de API da Anthropic Claude Platform</a><span>platform.claude.com</span></li><li><a href="https://docs.n8n.io/integrations/builtin/credentials/anthropic/">Credencial Anthropic no n8n Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-langchain.anthropic/">Bloco Anthropic Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/">Error Trigger Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/overview">Modelos do Claude Documentação da Anthropic</a><span>platform.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

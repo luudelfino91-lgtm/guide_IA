@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p38 · 7 repositórios grátis que viram serviço</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>7 repositórios grátis que viram serviço</h1><p class="meta-line"><span class="id">p38</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p38/obrigado">ver original</a></p><div class="raw"><p>Você não precisa construir nada do zero. Esses 7 projetos já estão prontos no GitHub, com o código aberto e grátis. O trabalho é instalar, ligar no Claude e ajustar pro negócio de quem vai usar.</p>
+<p>Grátis é o código. O que vem à parte: o uso do Claude pela API (cobrado pelo que você usa), o servidor onde o projeto roda e, em alguns casos, o serviço de telefone. Avise o cliente disso antes.</p>
+<p>Antes de começar, três ferramentas aparecem nos comandos: o uv (instala programas em Python), o Node.js (traz o npx) e o Docker Desktop (roda programas prontos numa caixa isolada). No Windows, o comando do uv está em docs.astral.sh/uv.</p>
+<p>Pra ligar os projetos no Claude, você vai precisar de uma chave da API, criada em platform.claude.com. Ela é diferente da assinatura do Claude e é cobrada pelo uso.</p>
+<p>Os 7, um por um</p>
+<h2>01 · pipecat: a recepcionista por voz</h2>
+<p>github.com/pipecat-ai/pipecat · +17 mil estrelas · licença BSD</p>
+<p>Monta um agente que conversa por voz e atende ligações, até fora do horário. Funciona com serviços de telefone como Twilio e Telnyx, e o Claude pode ser o cérebro: a Anthropic está na lista de modelos.</p>
+<p>Serviço: atendente de telefone pra clínica, salão, oficina ou restaurante, que tira dúvidas e anota o pedido de quem liga.</p>
+<div class="lbl2">Cole no Terminal (a 1ª linha instala o uv, que o crewAI e o browser-use também usam)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -LsSf https://astral.sh/uv/install.sh | sh
+uv tool install &quot;pipecat-ai[cli]&quot;
+pipecat init</div></div>
+<p>O pipecat init cria o projeto passo a passo e já deixa tudo pronto pra um assistente de código, como o Claude Code, terminar o trabalho. À parte: o número de telefone e os serviços de voz.</p>
+<h2>02 · cline: o site do cliente</h2>
+<p>github.com/cline/cline · +72 mil estrelas · licença Apache</p>
+<p>Um agente que escreve o código por você dentro do VS Code: cria arquivos, roda comandos e pede sua aprovação antes. Em Configurações, escolha Anthropic e um modelo do Claude.</p>
+<p>Serviço: site ou página de vendas pra quem não tem programador.</p>
+<div class="lbl2">No VS Code, aba Extensões, busque</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cline</div></div>
+<p>Prefere o Terminal? npm i -g cline. E se você já usa o Claude Code, ele faz esse mesmo papel: pode ficar só com ele.</p>
+<h2>03 · postiz: as redes no automático</h2>
+<p>github.com/gitroomhq/postiz-app · +43 mil estrelas · licença AGPL</p>
+<p>Agenda e publica posts em várias redes num calendário só, com grupos por cliente e link de aprovação. Liga no Claude como conector (MCP): você pede no chat e o post entra na agenda.</p>
+<p>Serviço: cuidar da agenda de posts de um comércio, com o cliente aprovando antes de sair.</p>
+<div class="lbl2">Cole no Terminal (com o Docker Desktop aberto)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/gitroomhq/postiz-docker-compose
+cd postiz-docker-compose
+docker compose up</div></div>
+<p>Instalando no seu servidor, você cria o seu próprio app em cada rede, e a aprovação da Meta, do YouTube e do TikTok pode levar semanas. A conexão com o Claude fica em Configurações &gt; Desenvolvedor do Postiz.</p>
+<h2>04 · anything-llm: a IA que conhece o negócio</h2>
+<p>github.com/Mintplex-Labs/anything-llm · +68 mil estrelas · licença MIT</p>
+<p>Você sobe os documentos do negócio (cardápio, tabela de preços, regras) e ele responde com base neles. Escolha a Anthropic como provedor pra usar o Claude.</p>
+<p>Serviço: um chat no site do cliente que responde as dúvidas com as informações da própria empresa. O chat pro site vem na versão em Docker.</p>
+<div class="lbl2">Cole no Terminal (com o Docker Desktop aberto)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">docker pull mintplexlabs/anythingllm</div></div>
+<p>Quer só testar no seu computador? Baixe o app em anythingllm.com/download. O comando completo pra rodar a versão Docker, guardando os dados numa pasta, está no README do projeto.</p>
+<h2>05 · crewAI: uma equipe de agentes</h2>
+<p>github.com/crewAIInc/crewAI · +61 mil estrelas · licença MIT</p>
+<p>Monta vários agentes com funções diferentes que trabalham juntos: um pesquisa, outro escreve, outro revisa. Pra usar o Claude, o modelo começa com anthropic/ e a chave vai em ANTHROPIC_API_KEY.</p>
+<p>Serviço: uma rotina que se repete toda semana, como pesquisar concorrentes e entregar um relatório pronto.</p>
+<div class="lbl2">Cole no Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uv tool install crewai
+crewai create crew minha-equipe
+cd minha-equipe
+crewai install
+crewai run</div></div>
+<p>Antes do crewai run, abra a pasta criada: a chave vai no arquivo .env, e o modelo de cada agente fica na pasta agents.</p>
+<h2>06 · browser-use: o navegador no automático</h2>
+<p>github.com/browser-use/browser-use · +122 mil estrelas · licença MIT</p>
+<p>Um agente que usa o navegador como uma pessoa: abre sites, clica, preenche formulário. O jeito mais simples é dar esse poder ao Claude Code. Cole este pedido nele:</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instale o browser-use com `uv tool install browser-use==1.0.11`, rode `browser-use skill install` para registrar a skill e conecte ao meu navegador. Se a instalação ou a conexão falhar, rode `browser-use --doctor` e siga o que ele mostrar.</div></div>
+<p>Serviço: tarefas repetidas em sites, como atualizar cadastros num painel ou conferir pedidos todo dia. O README pede pra fixar a versão exata, porque o projeto muda rápido.</p>
+<h2>07 · firecrawl: dados de sites pra IA</h2>
+<p>github.com/firecrawl/firecrawl · +216 mil estrelas · licença AGPL</p>
+<p>Lê páginas da web e entrega o texto limpo pra IA: uma página, o site inteiro ou a lista de links. Um comando liga ele no Claude Code.</p>
+<p>Serviço: juntar informações públicas de vários sites num lugar só, como preços de fornecedores ou novidades do setor.</p>
+<div class="lbl2">Cole no Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx -y firecrawl-cli@latest init --all --browser</div></div>
+<p>Depois, feche e abra o Claude Code de novo. Quer rodar tudo no seu computador? A versão local (cargo install firecrawl-local e depois firecrawl-local init) se adiciona sozinha ao Claude Code e ao Claude Desktop.</p>
+<p>Bônus: antes de entregar pra alguém
+Teste no seu negócio primeiro</p>
+<p>Instale, use uma semana e só depois ofereça. Você vai saber explicar o que funciona e o que não funciona.</p>
+<p>Conte os custos à parte</p>
+<p>API do Claude, servidor e telefone são cobrados por fora. Combine com o cliente quem paga cada um.</p>
+<p>Licença AGPL</p>
+<p>O postiz e o firecrawl usam AGPL: se você alterar o código e oferecer como serviço, tem que publicar as alterações.</p>
+<p>Use o Claude como suporte</p>
+<p>Travou numa instalação? Cole o erro inteiro no Claude e peça o próximo passo. Resolve a maior parte dos casos.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente instalar os 7. Escolha um que resolve um problema que você já viu num negócio de perto, faça funcionar de ponta a ponta e só depois parta pro próximo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/pipecat-ai/pipecat">pipecat GitHub</a><span>github.com</span></li><li><a href="https://github.com/cline/cline">cline GitHub</a><span>github.com</span></li><li><a href="https://github.com/gitroomhq/postiz-app">postiz GitHub</a><span>github.com</span></li><li><a href="https://github.com/Mintplex-Labs/anything-llm">anything-llm GitHub</a><span>github.com</span></li><li><a href="https://github.com/crewAIInc/crewAI">crewAI GitHub</a><span>github.com</span></li><li><a href="https://github.com/browser-use/browser-use">browser-use GitHub</a><span>github.com</span></li><li><a href="https://github.com/firecrawl/firecrawl">firecrawl GitHub</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DgiKBS9ieNs/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

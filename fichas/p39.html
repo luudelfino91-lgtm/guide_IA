@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p39 · Sons de editor pro nos vídeos que o Claude edita</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Sons de editor pro nos vídeos que o Claude edita</h1><p class="meta-line"><span class="id">p39</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p39/obrigado">ver original</a></p><div class="raw"><p>O Claude edita vídeo pelo Claude Code, o Claude que trabalha direto no seu computador: ele corta, junta e anima o vídeo com programas como o FFmpeg e o Remotion. No chat do site ou do app ele não edita vídeo.</p>
+<p>O ponto fraco é o som: o Claude não escuta. Os efeitos que ele cria sozinho costumam sair fracos. As 3 ferramentas abaixo resolvem isso, e as três são grátis: uma biblioteca de sons reais, uma skill que põe cada som no lugar certo e uma ferramenta que cria o som que faltar.</p>
+<p>Cada som tem a sua licença. Antes de publicar, confira a do som que você usou (o bônus explica as mais comuns).</p>
+<p>Passo a passo</p>
+<h2>01 · Antes de tudo: o Claude Code</h2>
+<p>O Claude que trabalha no seu computador</p>
+<p>As 3 ferramentas rodam com o Claude Code. Se você ainda não tem, instale pelo Terminal (no Mac ou no Linux) com o comando oficial e entre com a sua conta do Claude.</p>
+<div class="lbl2">Instalar o Claude Code (Mac ou Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>No Windows e em outros jeitos de instalar, siga a página oficial (link no fim do guia). As ferramentas abaixo também pedem o Python e o FFmpeg, o programa que mexe no áudio e no vídeo. No Mac, o Real SFX recomenda o FFmpeg completo, que se instala com o Homebrew: brew install ffmpeg-full.</p>
+<h2>02 · 1. Openverse: 5 milhões de áudios</h2>
+<p>Uma biblioteca aberta que o Claude Code busca sozinho</p>
+<p>O Openverse junta sons do Freesound, do Wikimedia e do Jamendo num lugar só: são mais de 5 milhões de áudios com licença aberta. Você pode buscar no site, ou deixar o Claude Code buscar e baixar pela API aberta, que não pede cadastro.</p>
+<p>Cole o pedido abaixo no Claude Code, dentro da pasta do seu vídeo, trocando os sons entre [colchetes]:</p>
+<div class="lbl2">Pedido pro Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Busque no Openverse, pela API aberta (https://api.openverse.org/v1/audio/?q=PALAVRA&amp;license=cc0), estes efeitos sonoros: [whoosh, click, pop, impact]. Dê preferência a sons curtos e com licença CC0. Baixe as 3 melhores opções de cada um para a pasta sons/ e crie um arquivo creditos.txt com o nome de cada som, o autor, a licença e o link.</div></div>
+<p>Trocando license=cc0 por license=by ele busca também os sons que pedem crédito ao autor. O creditos.txt já deixa pronto o texto pra colocar na legenda.</p>
+<h2>03 · 2. Real SFX: cada som no quadro exato</h2>
+<p>Uma skill grátis que estuda a sua edição</p>
+<p>A Real SFX, da Clipwing, acha os momentos do vídeo que pedem som (uma transição, um texto que entra, um clique) e coloca uma gravação real da sua biblioteca em cada um, no quadro exato. A música e a sua voz continuam.</p>
+<p>Ela vem sem biblioteca de sons: traz só 78 sons de interface (CC0). Pra whoosh, impacto e outros, aponte pra uma pasta sua, como os sons que você baixou do Openverse no passo 1. Pra instalar no Mac ou no Linux, rode no Terminal:</p>
+<div class="lbl2">Instalar a skill</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/Clipwing/skills.git clipwing-skills
+mkdir -p ~/.claude/skills
+cp -R clipwing-skills/skills/real-sfx ~/.claude/skills/</div></div>
+<p>Depois, diga à skill onde estão os seus sons. Troque o caminho pela sua pasta; o --uisfx acrescenta os 78 sons de interface:</p>
+<h2>04 · Real SFX: aponte a biblioteca e peça</h2>
+<p>Uma vez só, depois é só pedir</p>
+<p>Rode estes comandos dentro da pasta da skill. O último confere se está tudo certo:</p>
+<div class="lbl2">Configurar a biblioteca</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cd ~/.claude/skills/real-sfx
+python3 scripts/setup.py init --library main=&quot;$HOME/Sons&quot; --uisfx --index
+python3 scripts/setup.py check</div></div>
+<p>Reinicie o Claude Code, abra a pasta do vídeo e peça: coloque efeitos sonoros neste vídeo. Você recebe um MP4 novo, a faixa de efeitos separada em WAV e um relatório de qual som foi pra onde.</p>
+<p>Como o Claude não escuta, a skill termina apontando os 5 momentos que você deve ouvir antes de publicar. Ouça esses trechos.</p>
+<h2>05 · 3. Earshot: cria o som que você não acha</h2>
+<p>Código aberto, roda no seu computador</p>
+<p>O Earshot cria efeitos sonoros a partir de uma frase: você pede em palavras e ele gera o som no seu computador, sem placa de vídeo. Ele tem um catálogo de 922 sons e kits prontos: o kit film tem 17 sons de vídeo, como whoosh, pop, click, riser, impact e tick. Todo som que ele gera é seu, pode usar até em trabalho pago.</p>
+<p>Ele pede o Python 3.10 ou mais novo. Instale a ferramenta pelo Terminal (o comando usa o uv, um instalador de programas em Python; o README também mostra o jeito com pip):</p>
+<div class="lbl2">Instalar o Earshot</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uv tool install &quot;earshot[mcp] @ git+https://github.com/Leonxlnx/earshot&quot;</div></div>
+<p>Depois, dentro do Claude Code, instale o plugin. Ele traz os comandos prontos:</p>
+<h2>06 · Earshot: um som ou um kit inteiro</h2>
+<p>Dois comandos dentro do Claude Code</p>
+<p>Rode as duas linhas abaixo dentro do Claude Code, uma de cada vez:</p>
+<div class="lbl2">Instalar o plugin no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add Leonxlnx/earshot
+/plugin install earshot@earshot</div></div>
+<p>Pronto. Pra um som, descreva o que quer, de preferência em inglês, como nos exemplos do Earshot: /earshot:make a soft whoosh. Pra um kit inteiro pro vídeo: /earshot:make-set film. Os sons vão pra pasta do projeto, junto com uma lista do que foi criado.</p>
+<p>No site do Earshot (link no fim) dá pra ouvir os 922 sons antes de instalar.</p>
+<h2>07 · Juntando os três</h2>
+<p>Um pedido pro vídeo inteiro</p>
+<p>Com tudo instalado, abra o Claude Code na pasta do vídeo e mande:</p>
+<div class="lbl2">Pedido pro Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero sons de editor profissional neste vídeo. 1) Liste os momentos que pedem efeito sonoro (transições, textos que entram, cliques, a logo no final). 2) Para cada tipo de som, busque opções CC0 no Openverse e baixe para a pasta sons/. 3) O que não achar, crie com o Earshot. 4) Use a skill Real SFX, com a pasta sons/ como biblioteca, para colocar cada som no quadro exato sem mexer na minha voz e na música. 5) No fim, me diga quais trechos eu devo ouvir e liste a licença de cada som usado.</div></div>
+<p>Bônus: licença e ouvido
+CC0: use à vontade</p>
+<p>Som em domínio público. Pode usar em qualquer vídeo, até em anúncio, sem dar crédito.</p>
+<p>CC BY: dê o crédito</p>
+<p>Pode usar, inclusive em trabalho pago, desde que cite o autor e a licença, por exemplo na legenda.</p>
+<p>NC: nada comercial</p>
+<p>Licença com NC (não comercial) não serve pra anúncio nem pra vídeo de cliente. Na dúvida, fique com CC0.</p>
+<p>O Claude não escuta</p>
+<p>Ele escolhe os sons pelas medidas do áudio, não pelo ouvido. Ouça sempre o resultado, principalmente os trechos que a Real SFX indicar.</p>
+<p>Menos é mais</p>
+<p>Um som em cada mudança importante já muda o vídeo. Som em tudo cansa quem assiste.</p>
+<p>DICA DO GUTIN</p>
+<p>Monte a sua biblioteca uma vez só: baixe do Openverse e gere com o Earshot uns 20 sons que combinam com o seu estilo e guarde numa pasta fixa. Apontando a Real SFX sempre pra ela, todos os seus vídeos ficam com a mesma assinatura sonora.</p></div><h2>Links</h2><ul class="links"><li><a href="https://openverse.org/">Openverse Biblioteca aberta de áudios</a><span>openverse.org</span></li><li><a href="https://clipwing.pro/skills/real-sfx">Real SFX Página da skill na Clipwing</a><span>clipwing.pro</span></li><li><a href="https://github.com/Clipwing/skills/tree/main/skills/real-sfx">Real SFX no GitHub Código e instalação</a><span>github.com</span></li><li><a href="https://github.com/Leonxlnx/earshot">Earshot Código aberto no GitHub</a><span>github.com</span></li><li><a href="https://leonxlnx.github.io/earshot-site/">Site do Earshot Ouça os 922 sons</a><span>leonxlnx.github.io</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DgiOTduiVM_/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

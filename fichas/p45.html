@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p45 · Como ligar o Code Review do Claude e usar sem gastar à toa</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como ligar o Code Review do Claude e usar sem gastar à toa</h1><p class="meta-line"><span class="id">p45</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p45/obrigado">ver original</a></p><div class="raw"><p>Quando alguém do time muda o código de um projeto no GitHub, abre um pedido de mudança (o famoso PR, de pull request). Antes de aceitar, alguém precisa revisar. O Code Review do Claude faz essa revisão sozinho: vários agentes leem a mudança e o código em volta, procuram erros de lógica, falhas de segurança e casos que quebram, conferem cada achado e deixam comentários direto nas linhas do PR.</p>
+<p>Ele saiu da fase de teste em 15/10/2026, pros planos Team e Enterprise. Segundo a Anthropic, a maioria das revisões ficou cerca de 3x mais rápida: de uns 20 minutos pra 6 a 10 minutos. Funciona com projetos no GitHub (inclusive GitHub Enterprise Server).</p>
+<p>Quanto custa: não tem preço fixo por revisão. Ele é cobrado pelo uso, em créditos de uso, à parte do que o seu plano inclui, e a conta vai pra organização, não pra quem abriu o PR. O custo sobe com o nível escolhido, o tamanho da mudança e quantas vezes a revisão roda.</p>
+<p>Não tem Team nem Enterprise? Dá pra pedir uma revisão no seu próprio Claude Code, em qualquer plano, com o comando /code-review (veja o bônus).</p>
+<p>Do zero à primeira revisão</p>
+<h2>01 · Confere se dá pra usar</h2>
+<p>Antes de começar</p>
+<p>Você precisa de: uma organização do Claude no plano Team ou Enterprise; o papel de Owner (dono) nessa organização; e alguém que seja dono da organização no GitHub pra instalar o app do Claude.</p>
+<p>Não funciona em organizações com retenção zero de dados (Zero Data Retention), com a configuração HIPAA ou com chaves de criptografia próprias (CMEK).</p>
+<h2>02 · Liga o Code Review</h2>
+<p>Configurações da organização › Claude Ship</p>
+<p>No claude.ai, entra em Organization settings › Claude Ship (o link direto está nos links do guia) e liga a chave embaixo de Review. Na janela Turn on Code review, clica em Turn on.</p>
+<p>Se aparecer Connect GitHub, clica em Connect e autoriza o Claude no GitHub.</p>
+<h2>03 · Instala o app do Claude no GitHub</h2>
+<p>Só se os projetos não aparecerem</p>
+<p>Na janela Add a repository, se os seus projetos não estiverem na lista, clica em Install GitHub App. Escolhe a organização do GitHub, os repositórios que o app pode ver, aprova as permissões e, se aparecer, clica em Finish connecting GitHub.</p>
+<p>Na revisão, o acesso ao código é só de leitura: ela comenta, mas não muda nada no projeto.</p>
+<h2>04 · Escolhe os projetos</h2>
+<p>Add repositories</p>
+<p>Marca os repositórios que vão receber revisão e clica no botão de adicionar (ele mostra quantos, tipo Add 2 repositories). Na janela seguinte, deixa marcado Code review e clica em Turn on.</p>
+<p>Começa com 2 ou 3 projetos. Dá pra adicionar mais depois, ou cobrir uma organização inteira do GitHub (pra isso a Anthropic exige um teto de gasto mensal).</p>
+<h2>05 · Escolhe o nível</h2>
+<p>Quick, Standard ou Deep</p>
+<p>Em Review level, escolhe o nível padrão da organização e confirma em Change level. Pra mudar só um projeto, clica em Edit na linha dele.</p>
+<p>Quick: passada mais leve, a mais rápida e barata, pra código de rotina. Standard: o equilíbrio, e o padrão. Deep: a mais completa, a mais demorada e a mais cara, pra código crítico (pagamentos, login, dados de clientes).</p>
+<h2>06 · Decide quando a revisão roda</h2>
+<p>Review runs</p>
+<p>Cada projeto começa em After every push (revisa a cada atualização do PR), que é o que mais gasta. Clica em Edit e escolhe: Once after PR creation (uma vez, quando o PR abre), After every push ou Manual (só quando alguém pedir no PR).</p>
+<p>Rascunhos (drafts) e PRs vindos de cópias de fora (forks) não são revisados sozinhos. Em qualquer modo, quem pode mexer no projeto pede pelo próprio PR, num comentário novo: @claude review faz uma revisão agora, @claude review always revisa agora e a cada atualização, e @claude review stop desliga essas revisões automáticas do PR.</p>
+<div class="lbl2">Comentário no PR (no GitHub)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">@claude review</div></div>
+<h2>07 · Põe um teto de gasto</h2>
+<p>Antes de abrir pra todo mundo</p>
+<p>Em claude.ai/admin-settings/usage, define o limite mensal do serviço Claude Code Review. Quando o dinheiro do mês acaba, as revisões param e o PR avisa o motivo.</p>
+<p>Pra estimar: roda um piloto com poucos projetos em Once after PR creation ou Manual. Depois, em Edit, olha o custo médio por revisão em Cost e multiplica pelos PRs do mês. O acompanhamento fica em claude.ai/analytics/code-review.</p>
+<h2>08 · Testa com um PR de verdade</h2>
+<p>A primeira revisão</p>
+<p>Abre um PR pronto pra revisão num dos projetos. Em poucos minutos aparece uma verificação chamada Claude Code Review, com os achados comentados nas linhas.</p>
+<p>Cada achado vem com uma cor: 🔴 Important (erro pra corrigir antes de aceitar), 🟡 Nit (detalhe menor) e 🟣 Pre-existing (erro que já existia antes desse PR). A revisão não aprova nem bloqueia o PR sozinha: quem decide é o time.</p>
+<h2>09 · Ajusta o que a revisão marca</h2>
+<p>Um REVIEW.md na raiz do projeto</p>
+<p>Muito comentário pequeno ou alerta em arquivo que não importa? Cria um arquivo REVIEW.md na raiz do projeto, junta na branch principal e a revisão passa a seguir. Ele vale só pra revisão; as regras gerais do projeto continuam no CLAUDE.md, que a revisão também lê.</p>
+<p>Pode escrever em português. Troca as pastas e as regras do modelo pelas do seu projeto.</p>
+<div class="lbl2">REVIEW.md (modelo pra adaptar)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Instruções de revisão
+
+## O que é Important aqui
+Só marque como Important o que quebra o funcionamento, vaza dados
+ou impede voltar atrás: lógica errada, consulta ao banco sem filtro
+de cliente, dado pessoal em log ou mensagem de erro. Estilo, nomes e
+sugestões de reorganização são no máximo Nit.
+
+## Limite de detalhes
+No máximo 5 Nits por revisão.
+
+## Não comente
+- O que a verificação automática já pega: formatação e lint
+- Arquivos gerados em src/gen/ e qualquer arquivo *.lock
+
+## Sempre confira
+- Rota nova da API tem teste
+- Log não mostra e-mail, ID de usuário nem o corpo da requisição</div></div>
+<p>Bônus: créditos e ajuste fino
+Créditos do Enterprise</p>
+<p>Organizações Enterprise pagas (novas ou antigas) podem resgatar de US$ 10 mil a US$ 50 mil em créditos de Code Review, conforme os assentos ativos do Claude Code, até 15/01/2027 (23h59 UTC). O Owner resgata em Claude Ship › Repositories › Claim, uma vez só. Os créditos vencem em 30 dias, então liga o Code Review nos projetos antes de resgatar. Não vale pra Team, Pro, Max nem contas de revenda. Regras completas nos links.</p>
+<p>Revisão no seu computador, em qualquer plano</p>
+<p>Sem Team ou Enterprise, roda /code-review dentro do Claude Code, no seu projeto. Ele revisa a sua mudança na hora, usando o seu plano.</p>
+<p>DICA DO GUTIN</p>
+<p>Não liga tudo em Deep e a cada atualização no primeiro dia. Começa com 2 ou 3 projetos, no Standard, rodando uma vez por PR e com teto de gasto. Depois de uma semana você vê o custo real e sobe o nível só onde o código é crítico.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/blog/code-review-is-now-generally-available">Code Review is now generally available Anúncio da Anthropic</a><span>claude.com</span></li><li><a href="https://code.claude.com/docs/en/code-review">Code Review Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/code-review-setup">Set up Code Review Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/code-review-costs">Custos e limite de gasto Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/code-review-customize">Personalizar com REVIEW.md Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/17603594-free-code-review-promotional-credits-for-claude-enterprise">Regras dos créditos do Enterprise Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://claude.ai/admin-settings/claude-code#code-review">Claude Ship (admin) claude.ai</a><span>claude.ai</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

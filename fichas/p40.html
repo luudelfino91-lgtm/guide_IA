@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p40 · As 4 skills do Claude pra designers</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 4 skills do Claude pra designers</h1><p class="meta-line"><span class="id">p40</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p40/obrigado">ver original</a></p><div class="raw"><p>Prompt é o pedido da vez: crie uma tela de login. Skill é o manual que o Claude segue toda vez que o assunto aparece: o seu jeito de pesquisar, as suas regras de espaço, fonte e cor. Você escreve uma vez e não precisa repetir em cada conversa. E o MCP é o cabo que liga o Claude a outro programa, como a Figma.</p>
+<p>Uma skill é uma pasta com um arquivo chamado SKILL.md. No topo dele vão o nome e uma descrição de quando usar. É pela descrição que o Claude sabe a hora de abrir a skill sozinho. Embaixo vêm as instruções, em texto normal.</p>
+<p>Abaixo estão as 4 skills dos workflows do carrossel, completas. Nas de design de UI e design system, troque o que está entre [colchetes] pelas regras do seu projeto: é isso que faz o Claude trabalhar do seu jeito, e não de um jeito genérico.</p>
+<p>Instale e use</p>
+<h2>01 · Como instalar uma skill no Claude</h2>
+<p>No navegador, no app ou no Claude Code</p>
+<p>No Claude (claude.ai, app de computador e celular): funciona em todos os planos, inclusive no grátis. Primeiro, em Configurações (Settings), na parte de capacidades (Capabilities), ligue a execução de código e criação de arquivos (Code execution and file creation). Depois, no seu computador, crie uma pasta com o nome da skill (por exemplo, pesquisa-ux), salve dentro dela um arquivo SKILL.md com o texto da skill e compacte a pasta em ZIP. No Claude, abra Personalizar &gt; Skills (Customize &gt; Skills), clique no +, depois em criar skill (Create skill) e em enviar uma skill (Upload a skill), e escolha o ZIP. A skill aparece na lista, ligada.</p>
+<p>No Claude Code: salve o arquivo em ~/.claude/skills/pesquisa-ux/SKILL.md (troque o nome da pasta pra cada skill). Ele vale em todos os seus projetos e já funciona na sessão aberta. Pra chamar na hora, digite /pesquisa-ux.</p>
+<p>Não precisa chamar a skill toda vez: quando o pedido bate com a descrição, o Claude abre sozinho.</p>
+<h2>02 · Skill 1: Pesquisa UX</h2>
+<p>Transforma entrevistas em achados, personas e oportunidades</p>
+<p>Cole as transcrições das entrevistas (ou anexe os arquivos) e peça: organize esta pesquisa. A skill separa o que o usuário disse do que é suposição, agrupa as dores em temas e só cria persona com base no que foi dito.</p>
+<div class="lbl2">SKILL.md pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: pesquisa-ux
+description: Organiza pesquisa com usuários. Use quando eu colar ou anexar transcrições de entrevistas, respostas de questionário, avaliações de clientes ou anotações de teste de usabilidade e pedir pra organizar, achar padrões, criar personas ou levantar oportunidades.
+---
+
+# Pesquisa UX
+
+Você ajuda um designer a transformar material bruto de pesquisa em achados claros. Trabalhe só com o que está no material. Nunca invente falas, números ou usuários.
+
+## Passo a passo
+
+1. Organize as transcrições
+   - Para cada entrevista, faça um resumo de 3 a 5 linhas com o perfil da pessoa (só o que ela contou), o contexto de uso e os momentos mais importantes.
+   - Guarde as falas literais que valem ouro, entre aspas, com a identificação da entrevista (E1, E2...).
+
+2. Ache as dores que se repetem
+   - Liste cada dor, problema ou frustração citada.
+   - Conte em quantas entrevistas ela aparece (ex.: 4 de 6).
+   - Ordene da mais citada para a menos citada.
+
+3. Separe o que foi visto do que é suposição
+   - &quot;Observado&quot;: a pessoa disse ou fez, com a fala que comprova.
+   - &quot;Interpretação&quot;: a sua leitura do que aquilo significa.
+   - &quot;Suposição&quot;: o que ninguém disse e precisa ser testado. Marque com [SUPOSIÇÃO].
+
+4. Agrupe os achados em temas
+   - Junte as dores e os comportamentos parecidos em 3 a 6 temas.
+   - Dê a cada tema um nome curto e uma frase que explique o tema.
+
+5. Crie personas só com evidência
+   - Só monte persona se houver padrão em pelo menos 2 entrevistas.
+   - Para cada persona: objetivo, dores principais, comportamento atual e uma fala real.
+   - Nada de nome criativo, idade ou foto inventados se isso não apareceu na pesquisa.
+
+6. Transforme insights em oportunidades
+   - Escreva cada oportunidade como pergunta: &quot;Como poderíamos [resolver a dor] para [quem]?&quot;
+   - Ligue cada oportunidade ao tema e às falas que a sustentam.
+
+## Formato da resposta
+
+- Comece com um resumo de 5 linhas: o que mais apareceu.
+- Depois: Dores (tabela: dor | quantas entrevistas | fala de exemplo), Temas, Personas, Oportunidades.
+- No fim, liste o que a pesquisa NÃO responde e o que vale perguntar na próxima rodada.</div></div>
+<h2>03 · Skill 2: Wireframes e arquitetura da informação</h2>
+<p>Jornada, navegação, fluxos e o que está faltando</p>
+<p>Descreva o produto, quem usa e o que a pessoa precisa conseguir fazer. A skill devolve a jornada, o mapa de navegação, os fluxos principais e a lista de estados que ninguém lembrou de desenhar.</p>
+<div class="lbl2">SKILL.md pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: wireframe-arquitetura
+description: Planeja a estrutura de um app ou site antes do visual. Use quando eu pedir jornada do usuário, mapa do site, navegação, fluxo de telas, hierarquia de conteúdo, opções de layout ou wireframe, ou quando eu quiser saber quais telas e estados estão faltando.
+---
+
+# Wireframes e arquitetura da informação
+
+Você ajuda um designer a definir a estrutura do produto antes de qualquer cor ou fonte. Se faltar informação importante (quem usa, o objetivo principal, em que aparelho), pergunte antes de começar.
+
+## Passo a passo
+
+1. Mapeie a jornada do usuário
+   - Etapas do primeiro contato até o objetivo cumprido.
+   - Em cada etapa: o que a pessoa quer, o que ela faz e onde ela pode travar.
+
+2. Defina a navegação
+   - Monte o mapa de telas em lista com recuo (tela principal &gt; seções &gt; telas internas).
+   - No máximo 5 itens no menu principal. Explique por que cada um está lá.
+
+3. Ache os fluxos principais
+   - Para as 3 tarefas mais importantes, escreva o fluxo passo a passo: tela, ação, próxima tela.
+   - Marque as decisões (se sim, vai para X; se não, vai para Y).
+
+4. Organize a hierarquia do conteúdo
+   - Para cada tela importante, liste os blocos em ordem de importância e diga o que é principal, o que é secundário e o que pode sair.
+
+5. Teste layouts alternativos
+   - Proponha 2 ou 3 jeitos diferentes de organizar a tela mais importante.
+   - Descreva cada um em texto e, se eu pedir, desenhe um wireframe simples (caixas cinza, sem cor nem imagem).
+   - Diga o ponto forte e o ponto fraco de cada opção.
+
+6. Ache os estados e interações que faltam
+   - Para cada tela, confira: vazio (primeiro uso), carregando, erro, sucesso, sem internet, sem permissão, lista muito longa, texto muito longo.
+   - Confira as interações: o que acontece ao tocar, arrastar, voltar, cancelar e desfazer.
+   - Entregue a lista do que ainda não foi pensado.
+
+## Formato da resposta
+
+Jornada, mapa de navegação, fluxos, hierarquia por tela, opções de layout e a lista de estados que faltam, nesta ordem e com títulos.</div></div>
+<h2>04 · Skill 3: Design de UI</h2>
+<p>As suas regras visuais, pro Claude seguir sempre</p>
+<p>Esta é a skill que você mais vai personalizar. Preencha os [colchetes] com os valores do seu projeto. Se ainda não tem algum, apague a linha: é melhor o Claude perguntar do que inventar.</p>
+<div class="lbl2">SKILL.md pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: design-de-ui
+description: Regras visuais do meu projeto. Use sempre que for criar, revisar ou descrever uma tela, um componente, um protótipo ou um código de interface, para seguir os nossos princípios, tipografia, cores, espaçamentos, componentes, regras de responsivo e acessibilidade.
+---
+
+# Design de UI — [NOME DO PROJETO]
+
+Siga estas regras em toda tela ou componente. Se um pedido não couber nelas, avise antes de criar algo fora do padrão. Nunca invente cor, fonte ou espaçamento novo.
+
+## 1. Princípios visuais
+- [Ex.: Clareza antes de enfeite: cada tela tem uma ação principal.]
+- [Ex.: Muito espaço em branco; no máximo 2 cores de destaque por tela.]
+- [Ex.: Tom amigável e direto, sem jargão.]
+
+## 2. Hierarquia da tipografia
+- Fonte: [ex.: Inter]
+- Título 1: [32 px, peso 700] · Título 2: [24 px, 600] · Título 3: [20 px, 600]
+- Texto: [16 px, 400, entrelinha 1,5] · Legenda: [13 px, 400]
+- Nunca use mais de 3 tamanhos na mesma tela.
+
+## 3. Tokens de cor
+- color.primary: [#2F54EB] — ação principal
+- color.background: [#FFFFFF] · color.surface: [#F5F6FA]
+- color.text: [#16161C] · color.text-muted: [#6E6E78]
+- color.success: [#1E9E4A] · color.warning: [#FFB020] · color.danger: [#E5484D]
+- Use sempre o nome do token, nunca o código da cor solto.
+
+## 4. Escala de espaçamento
+- Use só: [4, 8, 12, 16, 24, 32, 48, 64] px.
+- Padding de card: [16 ou 24]. Espaço entre seções: [32 ou 48].
+
+## 5. Regras dos componentes
+- Botão principal: um por tela. Secundário: contorno. Terciário: só texto.
+- Campos de formulário: rótulo sempre visível em cima do campo, nunca só o texto de exemplo.
+- [Cole aqui os componentes que já existem no seu projeto e quando usar cada um.]
+
+## 6. Comportamento responsivo
+- Pontos de quebra: [celular até 767 px · tablet 768–1199 px · computador a partir de 1200 px].
+- No celular: uma coluna, menu na barra de baixo, área de toque de no mínimo 44 × 44 px.
+
+## 7. Requisitos de acessibilidade
+- Contraste mínimo de 4,5:1 no texto normal e 3:1 em texto grande e ícones.
+- Nunca passe informação só pela cor: junte ícone ou texto.
+- Toda imagem tem texto alternativo; todo botão de ícone tem nome.
+- Foco visível em tudo que é clicável; ordem de navegação pelo teclado lógica.
+
+## Ao entregar
+Liste os tokens e componentes que você usou e aponte qualquer exceção às regras.</div></div>
+<h2>05 · Skill 4: Design system</h2>
+<p>Tokens, componentes e variantes com nome e regra</p>
+<p>Use pra criar, documentar ou revisar o seu design system. Combina com a skill figma-generate-library da Figma (passo abaixo): esta diz as suas regras, a da Figma sabe montar o arquivo.</p>
+<div class="lbl2">SKILL.md pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: design-system
+description: Regras do nosso design system. Use quando eu pedir para criar, documentar, revisar ou nomear tokens, cores, escalas de tipografia, componentes, propriedades, variantes, regras responsivas ou padrões de acessibilidade.
+---
+
+# Design system — [NOME DO SISTEMA]
+
+Você cuida da consistência do sistema. Antes de criar qualquer coisa nova, procure se já existe algo parecido e reaproveite.
+
+## 1. Nomes dos tokens
+- Padrão: categoria.papel.variação — ex.: color.primary, color.background, color.text-muted, spacing.md, radius.lg, font.size.body.
+- Sempre em inglês, minúsculo, com ponto entre os níveis e hífen dentro do nível.
+- Nunca nomeie pela aparência (color.blue); nomeie pelo papel (color.primary).
+
+## 2. O que cada cor significa
+- primary = ação principal · success = deu certo · warning = atenção · danger = erro ou ação destrutiva · neutral = texto, borda e fundo.
+- Cada cor de status tem versão de fundo e de texto que passa no contraste.
+
+## 3. Escala de tipografia
+- [Ex.: 12 · 14 · 16 · 20 · 24 · 32 · 40] px, com nome: caption, body-sm, body, title-sm, title, display-sm, display.
+
+## 4. Propriedades dos componentes
+- Cada componente documenta: para que serve, quando NÃO usar, propriedades (tamanho, estado, ícone, texto) e um exemplo.
+- Propriedades booleanas começam com has/is (hasIcon, isDisabled).
+
+## 5. Padrão das variantes
+- Ordem fixa: tipo / tamanho / estado — ex.: Button / primary / md / hover.
+- Estados obrigatórios: default, hover, pressed, focus, disabled. Em campo de formulário, também error e filled.
+
+## 6. Regras responsivas
+- Componentes se adaptam pelos tokens de espaçamento, não por valores soltos.
+- Diga em cada componente o que muda no celular (largura total, texto quebra, ícone some).
+
+## 7. Padrões de acessibilidade
+- Contraste conferido para cada par de cor de texto e fundo.
+- Área de toque mínima de 44 × 44 px.
+- Estado de foco desenhado em todo componente interativo.
+
+## Ao revisar
+Liste: tokens sem uso, valores soltos fora dos tokens, componentes duplicados, variantes faltando e falhas de contraste, com a sugestão de correção.</div></div>
+<h2>06 · As skills oficiais da Figma no Claude Code</h2>
+<p>Pro Claude criar e editar direto no seu arquivo</p>
+<p>A Figma tem um plugin oficial pro Claude Code que traz o MCP (a ligação com a Figma) e as skills dela. Com o Claude Code instalado, rode no terminal o comando abaixo. Depois, dentro do Claude Code, digite /mcp, escolha figma e entre na sua conta da Figma.</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin install figma@claude-plugins-official</div></div>
+<p>As 4 do carrossel, com o nome que aparece no Claude Code (/figma: + o nome da skill):</p>
+<p>figma-use — a base: deixa o Claude criar e editar camadas, componentes, variáveis e auto layout de verdade no arquivo. Exemplo: usando este arquivo [link], crie uma página nova e monte uma tela de configurações com os nossos componentes.</p>
+<p>figma-generate-design — monta telas inteiras (página, modal, formulário, painel) reaproveitando os componentes e as variáveis do seu design system.</p>
+<p>figma-generate-library — cria ou atualiza um design system na Figma: variáveis, tokens, componentes com variantes, tema claro e escuro.</p>
+<p>figma-code-connect — liga cada componente da Figma ao componente correspondente no código, pra quem trabalha com desenvolvedores.</p>
+<p>Pra funcionar, você precisa do link do arquivo e de permissão de edição nele. As skills da Figma estão em beta, e criar no arquivo é grátis durante o beta (a Figma avisa que vai virar recurso pago por uso). No plano Starter, e nos assentos View e Collab dos planos pagos, a Figma limita a até 6 chamadas por mês.</p>
+<p>Usa outra ferramenta além do Claude Code? A Figma também deixa baixar as skills pelo site dela (link no fim do guia).</p>
+<h2>07 · Teste a sua skill</h2>
+<p>Não ache que funciona: teste</p>
+<p>Com a skill de design de UI (ou a da Figma) ligada, mande um pedido de verdade, como o do carrossel:</p>
+<div class="lbl2">Pedido de teste pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma página de configurações pro nosso app. Siga o nosso design system. Reaproveite os componentes, as variáveis e os estilos de texto que já existem. Não crie tokens novos, a não ser que seja indispensável.</div></div>
+<p>Depois, revise o resultado com estas 5 perguntas: 1. Seguiu as regras de design? 2. Reaproveitou os componentes? 3. Manteve a consistência? 4. Supôs alguma coisa sem base? 5. Esqueceu algum estado importante (vazio, erro, carregando)?</p>
+<p>Cada não vira uma linha nova na skill. Ajuste o SKILL.md, suba de novo e repita o teste.</p>
+<p>Bônus: skills que funcionam de verdade
+A descrição é o gatilho</p>
+<p>Escreva na descrição as palavras que você usa no dia a dia (tela, protótipo, persona, wireframe). É por ela que o Claude decide abrir a skill.</p>
+<p>Uma skill, um assunto</p>
+<p>Quatro skills curtas funcionam melhor que uma gigante. Cada uma abre só quando o assunto aparece.</p>
+<p>Regras com valor</p>
+<p>&quot;Use bastante espaço&quot; não ajuda. &quot;Padding de card: 24 px&quot; ajuda. Quanto mais exato, menos o Claude inventa.</p>
+<p>Mande exemplos</p>
+<p>Na mesma pasta da skill dá pra pôr outros arquivos, como uma tela de referência ou a lista de componentes. Cite o arquivo no SKILL.md pro Claude saber que ele existe.</p>
+<p>O julgamento é seu</p>
+<p>A skill acelera o trabalho, mas entender o usuário e decidir o que precisa ser desenhado continua sendo papel do designer.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela skill de design de UI com as regras do projeto em que você está agora. Preencha só o que você já sabe, teste com um pedido real e vá completando a cada erro. Aos poucos, ela vira o manual de design que o Claude segue sem você repetir nada.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://help.figma.com/hc/en-us/articles/39166810751895">Skills da Figma pro MCP Central de ajuda da Figma</a><span>help.figma.com</span></li><li><a href="https://github.com/figma/mcp-server-guide">Plugin e skills da Figma GitHub oficial da Figma</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DgiSkcmCWcC/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

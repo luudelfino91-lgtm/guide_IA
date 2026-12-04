@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p53 · Os 6 prompts pra o Claude criar os apps que você paga por assinatura</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 6 prompts pra o Claude criar os apps que você paga por assinatura</h1><p class="meta-line"><span class="id">p53</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p53/obrigado">ver original</a></p><div class="raw"><p>Muita assinatura que você paga todo mês faz uma coisa simples que o Claude consegue montar pra você, do seu jeito e só com o que você usa. Aqui estão os 6 prompts completos, prontos pra copiar.</p>
+<p>Onde rodar. Quatro deles (reuniões, métricas, Notion e cobranças) rodam no próprio app do Claude: ele monta o app numa artifact, a janela que abre do lado da conversa. Artifact funciona em todos os planos, inclusive no grátis, guarda os seus dados entre uma visita e outra e aceita envio de arquivo, como planilha em CSV.</p>
+<p>Os outros dois (editor de vídeo e radar de tendências) precisam mexer em arquivos do seu computador ou buscar dados na internet, então rodam no Claude Code, o Claude que trabalha direto no seu computador. Ele vem nos planos pagos (Pro, Max e acima), não no grátis.</p>
+<p>Sendo honesto: o Claude monta o programa, mas não grava reunião nem faz mágica com vídeo sozinho. Cada passo diz o que o app usa de fora. Tudo conferido nas páginas oficiais em 3 de dezembro de 2026.</p>
+<p>Os 6 prompts</p>
+<h2>01 · 1. Seu editor de vídeo</h2>
+<p>Substitui o Descript (a partir de US$ 16/mês). Roda no Claude Code</p>
+<p>Quem corta o vídeo é o ffmpeg e quem transcreve a fala é o Whisper, os dois gratuitos. O Claude Code instala os dois, escreve o programa e testa no seu vídeo.</p>
+<p>Abra o Claude Code numa pasta com um vídeo seu e cole o prompt. Na primeira vez, deixe ele instalar o que pedir.</p>
+<div class="lbl2">Prompt do editor de vídeo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero um editor de vídeo simples, só meu, que rode neste computador. Monte, instale o que faltar e teste com o vídeo que está nesta pasta.
+
+O que ele precisa fazer:
+1. Receber um vídeo bruto (MP4 ou MOV), gravado no celular, na vertical ou na horizontal.
+2. Transcrever a fala com o Whisper, palavra por palavra, com o tempo de cada palavra.
+3. Cortar os silêncios maiores que 0,4 segundo, sem cortar no meio de uma palavra, deixando uma pequena folga antes e depois de cada corte e um fade de áudio bem curto pra não estalar.
+4. Gerar legenda automática em português, de 2 a 3 palavras por vez, em letra grande, branca com contorno preto, na parte de baixo do vídeo.
+5. Opções que eu ligo e desligo: transição suave entre os trechos e um zoom leve no rosto a cada troca de trecho.
+6. Exportar em 1080x1920 (vertical) ou 1920x1080 (horizontal), mantendo a qualidade.
+
+Como eu quero usar:
+- Uma tela simples no navegador, com: botão pra escolher o vídeo, as opções acima, uma prévia e o botão Exportar.
+- Antes de exportar, me mostre a transcrição pra eu corrigir alguma palavra da legenda.
+
+Regras:
+- Use ffmpeg pra cortar e montar o vídeo e Whisper pra transcrever. Nada pago.
+- Explique em português simples cada passo que você fizer e como eu abro o editor de novo amanhã.
+- No fim, rode no vídeo desta pasta e me diga quanto tempo ele tinha e quanto ficou depois dos cortes.</div></div>
+<h2>02 · 2. Anotador de reuniões</h2>
+<p>Substitui Otter e Fireflies (a partir de US$ 8,33/mês). Roda no app do Claude, em qualquer plano</p>
+<p>O Claude não entra na sua reunião nem grava o áudio. A transcrição vem da sua ferramenta de reunião ou de qualquer app que transcreve. O app lê esse texto, faz o resumo, separa as tarefas e guarda tudo.</p>
+<p>Cole o prompt numa conversa nova. Na primeira vez que o app pedir pra usar o Claude, permita.</p>
+<div class="lbl2">Prompt do anotador de reuniões</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma artifact que seja o meu anotador de reuniões. Tudo em português.
+
+O que ela precisa fazer:
+1. Um campo pra eu colar a transcrição de uma reunião ou enviar o arquivo .txt, mais o nome da reunião e a data.
+2. Um botão &quot;Organizar&quot; que usa o Claude pra gerar, a partir da transcrição:
+   - um resumo de 3 a 5 frases;
+   - as decisões tomadas;
+   - as tarefas, cada uma com quem ficou responsável e o prazo, se alguém falou um;
+   - as dúvidas que ficaram em aberto.
+3. Uma lista de tarefas com caixinha pra marcar como feita.
+4. Guardar cada reunião, pra eu ver o histórico depois e buscar por palavra em todas elas.
+5. Um botão pra copiar o resumo e as tarefas num texto pronto pra mandar no WhatsApp ou no e-mail.
+
+Regras:
+- Use só o que está escrito na transcrição. Se não der pra saber o responsável ou o prazo, escreva &quot;não definido&quot;. Nunca invente.
+- Visual limpo, fundo branco, um vermelho de destaque, letra grande e fácil de ler no celular.</div></div>
+<h2>03 · 3. Painel de métricas</h2>
+<p>Substitui Plausible e Databox (a partir de US$ 9/mês). Roda no app do Claude, em qualquer plano</p>
+<p>O painel lê as planilhas que você exporta das suas ferramentas (site, loja, Instagram, planilha de vendas) em CSV e junta tudo numa tela só. Ele não se conecta sozinho nas suas contas: você exporta e envia, e ele guarda o histórico.</p>
+<div class="lbl2">Prompt do painel de métricas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma artifact que seja o painel de métricas do meu negócio. Tudo em português, valores em reais.
+
+O que ela precisa fazer:
+1. Deixar eu enviar planilhas em CSV de fontes diferentes (por exemplo: visitas do site, vendas da loja, seguidores do Instagram) e dar um nome pra cada fonte.
+2. Entender sozinha as colunas de data e de número de cada planilha e me perguntar quando não tiver certeza.
+3. Mostrar no topo os números principais do período: visitas, vendas, novos seguidores e taxa de conversão (vendas divididas por visitas), comparando com o período anterior.
+4. Um gráfico de linha por dia, um gráfico de pizza de onde vêm as visitas e uma tabela com os conteúdos ou produtos que mais trouxeram resultado.
+5. Filtro de período: últimos 7, 30 e 90 dias.
+6. Guardar as planilhas enviadas, pra eu só mandar a atualização no mês seguinte.
+7. Um botão &quot;O que mudou?&quot; que usa o Claude pra explicar em 3 frases o que subiu, o que caiu e o que eu deveria olhar.
+
+Regras:
+- Use só os dados das planilhas. Se faltar um dado pra uma métrica, mostre &quot;sem dados&quot;, nunca um número inventado.
+- Visual limpo, fundo branco, verde de destaque.</div></div>
+<h2>04 · 4. Radar de tendências</h2>
+<p>Substitui vidIQ e Exploding Topics (a partir de US$ 16,58/mês). Roda no Claude Code</p>
+<p>O radar busca vídeos públicos do YouTube no seu nicho pela API de dados do YouTube, que pede uma chave gratuita do Google (com limite diário de uso). O Claude Code te ensina a criar a chave no Google Cloud, passo a passo.</p>
+<p>Abra o Claude Code numa pasta vazia e cole o prompt, trocando o nicho.</p>
+<div class="lbl2">Prompt do radar de tendências</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero um radar de tendências do meu nicho, que rode neste computador. Meu nicho é: [ex.: receitas fit]. Tudo em português.
+
+Antes de começar, me ensine passo a passo a criar uma chave gratuita da YouTube Data API v3 no Google Cloud e onde colar ela. Guarde a chave num arquivo .env, fora de qualquer código.
+
+O que o radar precisa fazer:
+1. Buscar os vídeos publicados nos últimos 7 dias sobre as palavras do meu nicho (eu passo de 3 a 10 palavras), em português.
+2. Para cada vídeo: título, canal, data, visualizações e visualizações por dia desde a publicação.
+3. Agrupar os vídeos por assunto e mostrar os assuntos que mais estão crescendo, com os 3 melhores vídeos de cada.
+4. Mostrar as palavras que mais se repetem nos títulos dos vídeos que mais cresceram.
+5. Guardar cada busca, pra eu comparar com a semana anterior e ver o que subiu e o que caiu.
+6. Uma página simples no navegador com essa lista e um gráfico por assunto.
+7. No fim, leia o resultado e me dê 10 ideias de vídeo pro meu canal, cada uma com um título e o porquê, baseadas só no que apareceu na busca.
+
+Regras:
+- Use só a API oficial do YouTube. Nada de raspar páginas.
+- Respeite o limite diário da chave: mostre quanto da cota cada busca gastou.
+- Explique em português simples como eu rodo de novo na semana que vem.</div></div>
+<h2>05 · 5. Seu próprio Notion</h2>
+<p>Substitui Notion e ClickUp (a partir de US$ 9/mês). Roda no app do Claude, em qualquer plano</p>
+<p>Um espaço só seu, com o que você realmente usa. Comece simples e peça mais coisas na mesma conversa (&quot;agora põe um calendário&quot;).</p>
+<div class="lbl2">Prompt do seu próprio Notion</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma artifact que seja o meu espaço de trabalho pessoal, no estilo do Notion, só com o que eu uso. Tudo em português e guardando tudo entre as visitas.
+
+O que ela precisa ter:
+1. Menu do lado com: Início, Notas, Documentos, Tarefas e Bancos de dados, mais uma busca que procura em tudo.
+2. Notas: criar, editar e apagar notas rápidas, com título, texto e etiquetas.
+3. Documentos: páginas maiores com títulos, listas, caixas de marcar e negrito, organizadas em pastas.
+4. Tarefas: lista com prazo, prioridade (alta, média, baixa) e status (a fazer, fazendo, feito), com visão em lista e em quadro de colunas, arrastando o cartão entre as colunas.
+5. Bancos de dados: tabelas onde eu crio as colunas (texto, número, data, etiqueta, caixa de marcar), filtro e ordeno.
+6. Início: as tarefas da semana, as últimas notas e os documentos abertos por último.
+7. Um botão pra exportar tudo num arquivo, como cópia de segurança, e outro pra importar de volta.
+
+Visual limpo, fundo branco, azul de destaque, que funcione bem no celular.</div></div>
+<h2>06 · 6. Gerador de cobranças</h2>
+<p>Substitui FreshBooks e Bonsai (a partir de US$ 9/mês). Roda no app do Claude, em qualquer plano</p>
+<p>Pra orçamento e cobrança com a sua marca. Ele não emite nota fiscal: a nota continua saindo pelo sistema da sua prefeitura ou do seu contador.</p>
+<div class="lbl2">Prompt do gerador de cobranças</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma artifact que seja o meu gerador de cobranças. Tudo em português, valores em reais, guardando tudo entre as visitas.
+
+O que ela precisa fazer:
+1. Meus dados: nome do negócio, logo (eu envio a imagem), CNPJ ou CPF, chave Pix e contato, pra aparecerem em toda cobrança.
+2. Clientes: cadastrar nome, documento, e-mail e telefone, e ver tudo o que cada um já pagou e o que está em aberto.
+3. Serviços: uma lista dos meus serviços com o preço, pra eu só escolher na hora de cobrar.
+4. Nova cobrança: escolher o cliente, adicionar os itens (quantidade e valor), desconto, data de emissão e vencimento, e numerar sozinho (0001, 0002…).
+5. Uma prévia bonita da cobrança com a minha marca, pronta pra imprimir ou salvar em PDF pelo navegador.
+6. Status de cada cobrança: pendente, paga ou atrasada (passou do vencimento), com um painel de quanto eu tenho pra receber no mês.
+7. Um botão que monta a mensagem de lembrete pro cliente, educada, com o valor, o vencimento e a chave Pix, pronta pra copiar e mandar no WhatsApp.
+
+Regras:
+- Deixe claro na tela que isso é uma cobrança, não uma nota fiscal.
+- Visual limpo, fundo branco, rosa de destaque.</div></div>
+<p>Bônus: como tirar o melhor desses apps
+Peça em partes</p>
+<p>Se a primeira versão não ficou do jeito que você queria, não recomece. Peça uma coisa de cada vez na mesma conversa: “aumenta a letra”, “põe um filtro por cliente”, “troca o verde por azul”.</p>
+<p>Teste com os seus dados de verdade</p>
+<p>Mande uma transcrição real, uma planilha real, um vídeo real. É assim que aparecem os ajustes que fazem o app virar seu.</p>
+<p>Quando algo der erro</p>
+<p>Copie a mensagem de erro e cole na conversa com: “deu este erro, corrige e me explica o que era”.</p>
+<p>Compartilhe com o time</p>
+<p>A artifact pode ser compartilhada por link. Quem abre usa o próprio plano do Claude, sem custo pra você.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelo app que te custa mais por mês e que você usa pra pouca coisa. Faz a primeira versão hoje, usa por uma semana do lado da assinatura e só cancela quando o seu app fizer tudo o que você precisa. Não precisa ser perfeito: precisa ser seu.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">O que são artifacts e como usar Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/overview">Claude Code: primeiros passos Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude claude.com</a><span>claude.com</span></li><li><a href="https://github.com/openai/whisper">Whisper (transcrição gratuita) GitHub · OpenAI · MIT</a><span>github.com</span></li><li><a href="https://ffmpeg.org">ffmpeg (edição de vídeo gratuita) Site oficial</a><span>ffmpeg.org</span></li><li><a href="https://developers.google.com/youtube/v3/getting-started">YouTube Data API Google for Developers</a><span>developers.google.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

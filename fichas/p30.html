@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p30 · 10 agentes de IA pra copiar no seu negócio</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>10 agentes de IA pra copiar no seu negócio</h1><p class="meta-line"><span class="id">p30</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p30/obrigado">ver original</a></p><div class="raw"><p>Todo agente do carrossel tem a mesma forma: um gatilho (algo que acontece), o Claude (que lê, pensa e escreve) e o lugar onde o resultado cai (uma planilha, um rascunho no Gmail, uma resposta). Você monta isso de dois jeitos, sem programar.</p>
+<p>Jeito 1: tarefa agendada no Claude. Serve pros agentes que rodam num horário: toda manhã, toda hora, toda segunda. Você escreve o pedido uma vez, escolhe a frequência (de hora em hora, todo dia, toda semana ou em dias úteis) e o Claude roda sozinho na nuvem, mesmo com o computador desligado. Ele usa os conectores que você ligou, como Gmail, Google Drive e Google Agenda. Precisa de um plano pago do Claude.</p>
+<p>Jeito 2: fluxo no n8n. Serve pros agentes que precisam reagir na hora a alguma coisa: um formulário preenchido, uma mensagem no WhatsApp, uma avaliação nova. O n8n é uma ferramenta de automação em que você liga blocos, um depois do outro. O bloco do Claude se chama Anthropic (operação Message a Model) e pede uma chave da API da Anthropic, que é cobrada por uso e separada da assinatura do Claude.</p>
+<p>Em cada agente abaixo você encontra o gatilho, onde montar, os blocos e o prompt pronto. Troque o que está entre [colchetes] pelo jeito que o seu negócio funciona: é isso que faz o agente acertar.</p>
+<p>Os 10 agentes, um por um</p>
+<h2>01 · Qualificador de leads</h2>
+<p>Vendas · Lead novo → Claude → Planilha · Médio</p>
+<p>Toda vez que alguém preenche o seu formulário, o Claude lê as respostas, dá uma nota de 0 a 10 e explica o porquê. Você abre a planilha e já sabe com quem falar primeiro.</p>
+<p>Onde montar: n8n. Blocos: Form Trigger (ou o gatilho do seu formulário) → Anthropic: Message a Model com o prompt abaixo → Google Sheets: Append Row, com nome, contato, nota e motivo. No prompt, troque [RESPOSTAS DO FORMULÁRIO] pelos campos que chegam do bloco anterior (é só arrastar).</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você qualifica leads para [NOME DO NEGÓCIO], que vende [O QUE VOCÊ VENDE] para [SEU CLIENTE IDEAL]. Um bom lead tem: [CRITÉRIO 1, ex.: orçamento acima de R$ X], [CRITÉRIO 2, ex.: precisa começar em até 30 dias], [CRITÉRIO 3]. Leia as respostas do formulário abaixo e devolva só três linhas: NOTA: um número de 0 a 10. MOTIVO: uma frase curta. PRÓXIMO PASSO: ligar hoje, mandar material ou só acompanhar. Não invente nada que não esteja nas respostas.
+
+Respostas do formulário: [RESPOSTAS DO FORMULÁRIO]</div></div>
+<h2>02 · Orçamento em rascunho</h2>
+<p>Vendas · Pedido no e-mail → Claude → Rascunho · Médio</p>
+<p>Chegou um pedido de orçamento? O Claude monta a resposta com a sua tabela de preços e deixa como rascunho no Gmail. Nada é enviado sem você olhar.</p>
+<p>Onde montar: tarefa agendada no Claude, de hora em hora, com o conector do Gmail ligado. Cole a sua tabela de preços dentro do prompt. Pra montar no n8n: Gmail Trigger → Anthropic: Message a Model → Gmail: Draft &gt; Create.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Procure no meu Gmail os e-mails recebidos na última hora que pedem orçamento, preço ou proposta. Para cada um, escreva um rascunho de resposta usando só a tabela abaixo. Se faltar informação para calcular (quantidade, prazo, endereço), o rascunho faz essas perguntas em vez de chutar um valor. Tom: [cordial e direto]. Assine como [SEU NOME]. Deixe só como rascunho, não envie nada. No fim, me diga quantos rascunhos criou.
+
+Tabela de preços e condições: [COLE AQUI OS SEUS PRODUTOS, PREÇOS, PRAZOS E FORMAS DE PAGAMENTO]</div></div>
+<h2>03 · Follow-up de proposta</h2>
+<p>Vendas · Sem resposta → Claude → Rascunho · Fácil</p>
+<p>Proposta enviada e o cliente sumiu? Todo dia de manhã o Claude procura as propostas sem resposta e escreve uma mensagem curta de acompanhamento, pronta pra você revisar e enviar.</p>
+<p>Onde montar: tarefa agendada no Claude, em dias úteis, com o conector do Gmail.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Procure no meu Gmail os e-mails que eu enviei com proposta ou orçamento entre 3 e 10 dias atrás e que não tiveram resposta do cliente na mesma conversa. Para cada um, escreva um rascunho de follow-up na mesma conversa: no máximo 4 linhas, lembrando o que foi proposto, com uma pergunta simples no final (ex.: faz sentido a gente conversar essa semana?). Sem pressão e sem desconto. Não envie nada. No fim, liste os clientes que receberam rascunho.</div></div>
+<h2>04 · Atendente no WhatsApp</h2>
+<p>Vendas · Mensagem nova → Claude → WhatsApp · Avançado</p>
+<p>Responde na hora as dúvidas que se repetem (horário, preço, entrega) e passa pra você o que não souber.</p>
+<p>Onde montar: n8n. Blocos: WhatsApp Trigger (evento de mensagens) → Anthropic: Message a Model → WhatsApp Business Cloud: Send Message. Precisa de uma conta da API oficial do WhatsApp (WhatsApp Business Cloud, da Meta), por isso é o mais trabalhoso da lista. A Meta cobra algumas mensagens: confira a tabela dela antes.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é o atendente de [NOME DO NEGÓCIO] no WhatsApp. Responda em português, com frases curtas, simpático e sem enrolar. Use só as informações abaixo. Se a pergunta não estiver coberta, ou se a pessoa quiser falar com alguém, responda: Vou chamar alguém da equipe pra te ajudar, só um instante. Nunca invente preço, prazo ou promoção.
+
+Informações do negócio: [HORÁRIO, ENDEREÇO, PRODUTOS E PREÇOS, FORMAS DE PAGAMENTO, ENTREGA, PERGUNTAS FREQUENTES]
+
+Mensagem do cliente: [MENSAGEM]</div></div>
+<h2>05 · Resposta a avaliações</h2>
+<p>Atendimento · Avaliação nova → Claude → Google · Médio</p>
+<p>Cada avaliação nova no seu perfil do Google ganha uma resposta educada e personalizada. Elogio recebe agradecimento; reclamação recebe um pedido de desculpas e um caminho pra resolver.</p>
+<p>Onde montar: n8n. Blocos: Google Business Profile Trigger (evento Review Added) → Anthropic: Message a Model → Google Business Profile: Review &gt; Reply. O Google exige que você peça acesso à API do Perfil da Empresa antes de usar. Pra começar com segurança, troque o último bloco por um e-mail pra você aprovar a resposta.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva a resposta pública de [NOME DO NEGÓCIO] para a avaliação abaixo, em no máximo 3 frases. Chame a pessoa pelo primeiro nome. Se a nota for 4 ou 5, agradeça citando algo que ela elogiou. Se for 3 ou menos, peça desculpas sem discutir, não prometa reembolso e convide a pessoa a falar com a gente em [SEU CONTATO]. Não use emojis nem frases prontas de robô.
+
+Nome: [NOME] · Nota: [NOTA] · Avaliação: [TEXTO DA AVALIAÇÃO]</div></div>
+<h2>06 · Triagem do e-mail</h2>
+<p>Atendimento · Toda manhã → Claude → Etiquetas · Fácil</p>
+<p>Você abre o Gmail e o que importa já está separado: urgente, cliente, financeiro e o que pode esperar. E ainda recebe um resumo de 5 linhas.</p>
+<p>Onde montar: tarefa agendada no Claude, em dias úteis, de manhã, com o conector do Gmail. Crie as etiquetas no Gmail antes.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia os e-mails que chegaram no meu Gmail desde ontem às 18h. Coloque em cada um uma destas etiquetas: Urgente (precisa de resposta hoje), Cliente, Financeiro, Pode esperar. Não apague, não arquive e não responda nada. No fim, me mande um resumo com no máximo 5 linhas: os urgentes primeiro, com quem mandou e o que pede.</div></div>
+<h2>07 · Leitor de notas fiscais</h2>
+<p>Operação · Nota no e-mail → Claude → Planilha · Fácil</p>
+<p>Chegou nota ou boleto em PDF? O Claude lê o arquivo e lança fornecedor, valor e vencimento numa planilha. Acabou o copiar e colar no fim do mês.</p>
+<p>Onde montar: tarefa agendada no Claude, todo dia, com os conectores do Gmail e do Google Sheets. Crie antes a planilha com as colunas do prompt. Confira os valores nas primeiras semanas: leitura de PDF pode errar um número. No n8n também dá: o bloco Anthropic tem a operação Analyze Document, que lê o PDF.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Procure no meu Gmail os e-mails das últimas 24 horas com nota fiscal, boleto ou fatura em PDF. Abra cada anexo e acrescente uma linha na planilha [NOME DA PLANILHA] com: FORNECEDOR, CNPJ, NÚMERO DO DOCUMENTO, DATA DE EMISSÃO, VENCIMENTO, VALOR TOTAL (só o número, com vírgula nos centavos) e DESCRIÇÃO (até 8 palavras). Se um campo não aparecer no documento, escreva NÃO ENCONTRADO. Não calcule nem invente valores e não lance duas vezes o mesmo documento. No fim, me diga quantas linhas acrescentou e o total a pagar nos próximos 7 dias.</div></div>
+<h2>08 · Ata de reunião</h2>
+<p>Operação · Transcrição → Claude → E-mail · Fácil</p>
+<p>A reunião terminou e a transcrição caiu numa pasta do Drive? O Claude transforma em ata com decisões, tarefas e responsáveis, e manda por e-mail pro time.</p>
+<p>Onde montar: n8n. Blocos: Google Drive Trigger (arquivo novo na pasta das transcrições) → Google Drive: Download → Anthropic: Message a Model → Gmail: Send (ou Draft, pra você revisar antes). A transcrição pode vir do Meet, do Zoom ou de qualquer ferramenta que salve o texto no Drive. Sem n8n: cole a transcrição numa conversa com o Claude e use o mesmo prompt.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Transforme a transcrição abaixo numa ata curta, em português, com estas partes: 1) Assunto em uma linha. 2) Decisões tomadas. 3) Tarefas, no formato: tarefa, responsável, prazo (se o prazo não foi dito, escreva: sem prazo). 4) Pontos em aberto. Use só o que foi dito na reunião. Nada de opinião.
+
+Transcrição: [TEXTO DA TRANSCRIÇÃO]</div></div>
+<h2>09 · Máquina de conteúdo</h2>
+<p>Marketing · Toda segunda → Claude → Google Docs · Fácil</p>
+<p>Toda segunda você começa a semana com as ideias e os rascunhos dos posts prontos num documento, no seu tom de voz.</p>
+<p>Onde montar: tarefa agendada no Claude, toda semana, com os conectores do Google Drive e do Google Docs. Deixe num documento do Drive o seu tom de voz e 3 posts que deram certo: o prompt manda o Claude ler esse arquivo.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia o documento [NOME DO DOCUMENTO COM O SEU TOM DE VOZ] no meu Google Drive. Depois crie um Google Doc novo chamado Conteúdo da semana [DATA DE HOJE] com: 5 ideias de post sobre [SEU TEMA] para [SEU PÚBLICO], cada uma com um gancho de uma linha; e o rascunho completo das 2 melhores (legenda de até 120 palavras, com uma pergunta no final). Escreva no mesmo tom do documento. Não invente números, dados ou depoimentos.</div></div>
+<h2>10 · Comentário vira direct</h2>
+<p>Marketing · Comentário → Claude → Direct · Avançado</p>
+<p>Alguém comenta a palavra-chave no seu post e recebe no direct uma mensagem com o material. É o que acontece quando você comenta P30 aqui.</p>
+<p>O jeito mais fácil não precisa do Claude: uma ferramenta de automação de Instagram, como o ManyChat, manda a mesma mensagem pra todo mundo que comentar a palavra.</p>
+<p>Com o Claude, no n8n, a mensagem sai personalizada pro comentário de cada pessoa. Blocos: Facebook Trigger (objeto Instagram, campo de comentários) → Anthropic: Message a Model → HTTP Request pra API da Meta, que manda a resposta privada. Precisa de um app na Meta ligado à sua conta profissional. A Meta permite uma resposta privada por comentário, em até 7 dias.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva uma mensagem de direct para a pessoa que comentou no meu post. Comece com Oi, [NOME DE USUÁRIO]!, agradeça o comentário em uma frase que mostre que você leu o que ela escreveu, e mande o link: [SEU LINK]. No máximo 3 frases, tom de conversa, sem parecer anúncio.
+
+Comentário: [TEXTO DO COMENTÁRIO]</div></div>
+<p>Bônus: como montar qualquer um (e acertar)
+1. Escreve a tarefa como você faz hoje</p>
+<p>Antes de abrir o Claude ou o n8n, escreva em tópicos o que você faz à mão: o que olha primeiro, o que decide, o que escreve. Esse texto vira o prompt.</p>
+<p>2. Modo rascunho, umas 2 semanas</p>
+<p>No começo, o agente só cria rascunhos, etiquetas e linhas na planilha. Nada sai pro cliente sem você aprovar. Cada correção que você fizer, acrescente no prompt.</p>
+<p>3. Deixa agir</p>
+<p>Quando os rascunhos passarem a vir sem ajuste, aí sim troque o rascunho pelo envio. Comece pelos de risco baixo, como a triagem do e-mail e a ata de reunião.</p>
+<p>Exemplo vale mais que regra</p>
+<p>Cole no prompt 2 ou 3 respostas que você já mandou e deram certo. O Claude copia o jeito.</p>
+<p>Diga o que ele não pode fazer</p>
+<p>Não inventar preço, não enviar sem aprovação, não prometer reembolso. Limite escrito é limite respeitado.</p>
+<p>Peça a saída sempre no mesmo formato</p>
+<p>Campos fixos (NOTA, MOTIVO, VALOR) fazem a planilha encher sem bagunça.</p>
+<p>Comece por um só</p>
+<p>Monte um agente, deixe rodar uma semana e só depois parta pro próximo.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela triagem do e-mail ou pelo follow-up de proposta: os dois rodam numa tarefa agendada do próprio Claude, sem n8n e sem chave de API, e só criam etiquetas e rascunhos. Você vê o agente trabalhando no primeiro dia, sem risco nenhum de mandar algo errado pro cliente.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork">Tarefas agendadas no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">Gmail, Agenda e Drive no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-langchain.anthropic/">Bloco Anthropic no n8n Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.whatsapptrigger/">Bloco do WhatsApp no n8n Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.googlebusinessprofiletrigger/">Avaliações do Google no n8n Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://developers.facebook.com/docs/instagram-platform/private-replies">Resposta privada a comentários Documentação da Meta</a><span>developers.facebook.com</span></li><li><a href="https://www.instagram.com/p/Dghn9d1od6p/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

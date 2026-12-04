@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p47 · Plugin do Claude Code em partes, sem quebrar o núcleo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Plugin do Claude Code em partes, sem quebrar o núcleo</h1><p class="meta-line"><span class="id">p47</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p47/obrigado">ver original</a></p><div class="raw"><p>Plugin é um pacote de funções extras pro Claude Code: comandos, skills, agentes, automações (hooks) e conexões com outros programas (MCP). Você instala de uma vez, e quem usa o seu plugin ganha tudo junto.</p>
+<p>O problema de colocar tudo num pacote só: se uma parte opcional, como relatórios ou documentação, dá erro, ela leva o resto junto. A saída é separar em núcleo + extras. O núcleo tem o essencial e não depende de nada. Cada extra é um plugin à parte que depende do núcleo. Quem instala um extra recebe o núcleo junto, e quem não quer um extra simplesmente não instala, ou tira depois, sem mexer no núcleo.</p>
+<p>Um aviso honesto: o carrossel em que este foi inspirado falava de um campo optionalDependencies. Ele não existe na documentação oficial do Claude Code. O que existe é o campo dependencies, e é com ele que este guia monta as partes removíveis.</p>
+<p>O passo a passo</p>
+<h2>01 · Confira a sua versão</h2>
+<p>Atualizado, o Claude Code resolve as dependências sozinho</p>
+<p>Abra o terminal e veja qual versão você tem. Quando um plugin ganha um extra novo numa atualização, a instalação automática dele pede o Claude Code v2.1.319 ou mais nova. O segundo comando atualiza.</p>
+<div class="lbl2">Comandos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --version
+claude update</div></div>
+<h2>02 · Ache a ficha do plugin</h2>
+<p>O manifesto fica em .claude-plugin/plugin.json</p>
+<p>O manifesto é a ficha do plugin: nome, versão, descrição e de quais outros plugins ele depende. Ele fica numa pasta .claude-plugin, na raiz do plugin. Se não souber onde está, peça ao Claude:</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Procura o arquivo [pasta do plugin]/.claude-plugin/plugin.json e me diz se ele existe. Se existir, me mostra o que tem dentro e explica cada campo em português simples.</div></div>
+<h2>03 · Monte o núcleo</h2>
+<p>O essencial, sem depender de nada</p>
+<p>O núcleo leva só o que todo mundo usa. Repare que ele não tem dependencies: é isso que garante que ele funciona sozinho. Troque os nomes pelo do seu plugin.</p>
+<div class="lbl2">meu-nucleo/.claude-plugin/plugin.json</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;name&quot;: &quot;meu-nucleo&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;O essencial do meu plugin&quot;
+}</div></div>
+<h2>04 · Cada extra vira um plugin que depende do núcleo</h2>
+<p>Instalou o extra, o núcleo vem junto</p>
+<p>Cada parte opcional ganha a própria pasta e a própria ficha, e cita o núcleo em dependencies. Com a faixa de versão ^1.0, o extra aceita qualquer versão 1.x do núcleo e não pega uma 2.0 que você ainda não testou. Pra aceitar qualquer versão, use só o nome: &quot;dependencies&quot;: [&quot;meu-nucleo&quot;].</p>
+<div class="lbl2">extra-relatorios/.claude-plugin/plugin.json</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;name&quot;: &quot;extra-relatorios&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;description&quot;: &quot;Relatórios opcionais do meu plugin&quot;,
+  &quot;dependencies&quot;: [
+    { &quot;name&quot;: &quot;meu-nucleo&quot;, &quot;version&quot;: &quot;^1.0&quot; }
+  ]
+}</div></div>
+<p>Por que nessa direção? Se fosse o núcleo que dependesse dos extras, nenhum extra poderia ser desligado: o Claude Code não deixa desligar um plugin enquanto outro plugin ligado depende dele.</p>
+<p>A faixa de versão funciona quando o núcleo tem versões marcadas no git. O comando claude plugin tag --push, rodado na pasta do núcleo, cria essa marca pra você.</p>
+<h2>05 · Publique os dois no mesmo marketplace</h2>
+<p>Marketplace é a lista de onde as pessoas instalam</p>
+<p>O marketplace é um arquivo que lista os seus plugins e diz onde cada um está. Coloque o núcleo e os extras no mesmo marketplace, assim o extra encontra o núcleo pelo nome.</p>
+<div class="lbl2">.claude-plugin/marketplace.json (na raiz do repositório)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;name&quot;: &quot;seu-marketplace&quot;,
+  &quot;owner&quot;: { &quot;name&quot;: &quot;Seu Nome&quot; },
+  &quot;plugins&quot;: [
+    { &quot;name&quot;: &quot;meu-nucleo&quot;, &quot;source&quot;: &quot;./meu-nucleo&quot; },
+    { &quot;name&quot;: &quot;extra-relatorios&quot;, &quot;source&quot;: &quot;./extra-relatorios&quot; }
+  ]
+}</div></div>
+<h2>06 · Valide antes de recarregar</h2>
+<p>O erro aparece pra você, não pra quem usa</p>
+<p>Rode a validação na pasta do plugin ou do marketplace a cada mudança. Com --strict, até os avisos contam como erro. Depois, dentro do Claude Code, /reload-plugins aplica a mudança sem reiniciar.</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin validate . --strict</div></div>
+<h2>07 · Teste tirar um extra</h2>
+<p>O núcleo tem que seguir de pé</p>
+<p>Antes de publicar, teste no seu computador carregando as duas pastas, sem instalar nada. Depois, com tudo instalado pelo marketplace, desinstale um extra e confira se os comandos, skills e automações do núcleo continuam funcionando sem ele.</p>
+<div class="lbl2">Comandos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --plugin-dir ./meu-nucleo --plugin-dir ./extra-relatorios
+
+claude plugin uninstall extra-relatorios@seu-marketplace</div></div>
+<p>Dentro de uma sessão do Claude Code, dá pra fazer o mesmo com /plugin uninstall seguido do nome do extra.</p>
+<p>Bônus: o que ajuda a manter tudo leve
+Limpe o que sobrou</p>
+<p>Quem instalou só um extra recebeu o núcleo como dependência. Se tirar o extra e não quiser mais o núcleo, claude plugin prune --dry-run mostra o que sobrou sem uso, e claude plugin prune remove. Ele nunca remove um plugin que a pessoa instalou por conta própria.</p>
+<p>Kit pra instalar tudo de uma vez</p>
+<p>Um plugin só com name e uma lista de dependencies vira um kit: um comando instala todos. Mas, enquanto o kit estiver ligado, os plugins da lista dele não podem ser desligados. Pra extras removíveis, prefira o desenho núcleo + extras deste guia.</p>
+<p>Desligar em vez de desinstalar</p>
+<p>claude plugin disable extra-relatorios desliga o extra sem apagar nada, e claude plugin enable liga de novo.</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de separar, pergunte: o que todo mundo usa? Isso é o núcleo. O resto vira extra. E peça ao Claude Code pra fazer a divisão por você: mostre a pasta do plugin, cole este guia e peça separa em núcleo e extras seguindo este modelo. Depois é só rodar o claude plugin validate.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/plugins/dependencies">Dependências entre plugins Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/plugins/manifest-reference">Referência do plugin.json Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/plugins/marketplace-reference">Referência do marketplace.json Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/plugins/cli-reference">Comandos de plugin (validate, uninstall, prune) Documentação do Claude Code</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
