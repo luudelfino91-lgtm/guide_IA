@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p59 · 7 ferramentas pro Claude parar de entregar tudo com cara de IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>7 ferramentas pro Claude parar de entregar tudo com cara de IA</h1><p class="meta-line"><span class="id">p59</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p59/obrigado">ver original</a></p><div class="raw"><p>Texto cheio de travessão, frase de efeito vazia, site com degradê roxo, apresentação com tudo centralizado: todo mundo já bate o olho e sabe que foi IA. As ferramentas deste guia ensinam o Claude a fugir desses vícios.</p>
+<p>Quase todas são skills: pacotes de instruções que o Claude carrega quando a tarefa pede. Elas rodam no Claude Code, a versão do Claude que trabalha com os arquivos do seu computador. O Claude Code precisa de um plano pago do Claude (Pro ou acima); o plano grátis não inclui.</p>
+<p>Todas são gratuitas e de código aberto. São projetos pequenos, de pessoas independentes, e não da Anthropic: leia a página de cada uma antes de instalar.</p>
+<p>O passo a passo</p>
+<h2>01 · Antes de tudo: o que você precisa</h2>
+<p>Uma vez só</p>
+<p>1. Claude Code instalado. Siga a página oficial de instalação (link no fim do guia). Ele vem também na aba Code do app do Claude pra computador.</p>
+<p>2. Onde digitar. Tem dois tipos de comando aqui. Os que começam com /plugin você digita dentro do Claude Code, na caixa de mensagem. Os outros (npx, git clone) vão no Terminal do computador (no Mac: Cmd + Espaço, digite Terminal).</p>
+<p>3. Node.js pros comandos npx skills add. Se o Terminal disser que não conhece o npx, instale o Node.js pelo site oficial (link no fim) e tente de novo. O npx skills add pergunta em quais programas instalar: escolha o Claude Code.</p>
+<p>Atalho: você também pode colar o link do GitHub da ferramenta no Claude Code e pedir instala essa skill pra mim seguindo o README. Ele faz os passos e te explica cada um.</p>
+<h2>02 · 1. Quirón</h2>
+<p>Humaniza o texto e mede o resultado</p>
+<p>A maioria dos “humanizadores” só passa pro Claude uma lista de palavras proibidas. O Quirón também tem a lista (33 vícios de escrita de IA), mas o diferencial é outro: depois de reescrever, um programa mede 23 características do texto e compara com 167 posts que pessoas escreveram antes do ChatGPT existir. Ele avisa até quando o texto passou do ponto e ficou picotado demais.</p>
+<p>Antes de reescrever, ele pede as suas anotações: o que aconteceu, nomes reais, números. Ele só usa fatos que estão no seu texto ou nas suas notas.</p>
+<div class="lbl2">Instalar (dentro do Claude Code, uma linha de cada vez)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add illien-dev/quiron
+/plugin install quiron@quiron</div></div>
+<p>Como pedir: Humaniza este post: [cole o texto] ou Confere este e-mail atrás de vícios de IA, sem reescrever ainda. Instalado como plugin, ele também responde por /quiron:quiron.</p>
+<p>O próprio autor avisa: é pra texto seu e da sua equipe, não pra enganar ninguém. Ele não serve pra passar em detector de IA.</p>
+<h2>03 · 2. My Voice</h2>
+<p>Uma skill que aprende como VOCÊ escreve</p>
+<p>Ela guarda um arquivo chamado MYVOICE.md na pasta em que você trabalha, com trechos seus, suas regras e as palavras que você nunca usa. O Claude lê esse arquivo antes de cada rascunho e tira 23 vícios comuns de texto de IA.</p>
+<p>O melhor: quando você corrige um rascunho e diz que está pronto, ela compara a primeira versão com a sua e sugere regras novas a partir das suas correções. Ela só grava no seu guia de escrita com a sua aprovação.</p>
+<div class="lbl2">Instalar (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/TravinDSO/myvoice-skill.git
+cd myvoice-skill
+./install.sh claude</div></div>
+<p>Como pedir: abra o Claude Code na pasta onde você escreve e digite /my-voice. Na primeira vez ela pede de 2 a 4 textos que você escreveu sem IA e monta as regras com você.</p>
+<p>Também funciona no Claude.ai (site e app): no repositório tem o arquivo dist/my-voice-skill.zip. Envie nas configurações do Claude, na parte de Skills (o README indica Settings → Capabilities → Skills).</p>
+<h2>04 · 3. De-Slop</h2>
+<p>Tira a enrolação sem inventar nada</p>
+<p>Tirar o travessão não deixa o texto bom num passe de mágica. O De-Slop acha enrolação, frase vazia, transição bonita que esconde que não tem nada sendo dito e texto genérico.</p>
+<p>O que tem conserto, ele reescreve mantendo o sentido. O que não tem nada a dizer, ele marca pra você decidir, em vez de inventar uma opinião. No fim, entrega o texto, a lista do que mudou e o que ficou marcado.</p>
+<div class="lbl2">Instalar (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add isatimur/de-slop</div></div>
+<p>Como pedir: de-slop este texto: [cole o texto] ou isso aqui está com cara de ChatGPT, arruma. No site do projeto dá pra colar um texto e ver a nota de graça, sem instalar nada.</p>
+<h2>05 · 4. Check Citations</h2>
+<p>Confere se as fontes existem e dizem o que o texto diz</p>
+<p>Nem todo erro de IA está no jeito que o texto soa. Às vezes o Claude cita um link que não existe, ou um estudo que diz outra coisa. Essa skill pega todas as citações de um documento (Markdown, Word ou PDF), confere se cada fonte existe, abre e vê se ela apoia mesmo o que o texto afirma.</p>
+<p>Ela entrega um relatório com o que foi confirmado, o que falhou e o que não deu pra conferir, sugere fontes no lugar das quebradas e aponta as frases que precisam mudar.</p>
+<div class="lbl2">Instalar (no Terminal; precisa do Python 3.11 ou mais novo)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/tlarcombe/check_citations.git
+cd check_citations
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+make deploy</div></div>
+<p>Como pedir: no Claude Code, /check-citations caminho/do/relatorio.pdf. Pra só ver se os links existem (mais rápido), acrescente depth=existence.</p>
+<h2>06 · 5. Kill AI Slop</h2>
+<p>Tira a cara de IA do seu site</p>
+<p>Site feito com IA costuma ser feio do mesmo jeito: degradê roxo, cartões brilhando, emoji em toda linha, selo em tudo. O Kill AI Slop é um guia com 33 vícios de design e de texto, cada um com o antes e depois, e uma skill que varre o seu projeto atrás deles, explica por que cada um denuncia a IA e propõe (ou aplica) a correção.</p>
+<div class="lbl2">Instalar (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add yetone/kill-ai-slop</div></div>
+<p>Como pedir: abra o Claude Code na pasta do seu site e diga kill the AI slop in this project (ou tira os vícios de IA deste projeto). Vale olhar o guia em killaislop.com pra aprender a reconhecer os vícios.</p>
+<h2>07 · 6. Antislop Docs (e o pacote Anti-Slop Design)</h2>
+<p>Pra relatório não parecer resposta gigante do ChatGPT</p>
+<p>O pacote Anti-Slop Design Skills traz três skills: antislop-docs (documentos), antislop-decks (apresentações) e antislop-web (sites), mais dois agentes que montam o documento e a apresentação do começo ao fim.</p>
+<p>A antislop-docs ensina o Claude a diagramar documento de verdade: a conclusão primeiro, nada de negrito em tudo, quando usar parágrafo em vez de tópicos e como montar uma hierarquia clara de títulos.</p>
+<div class="lbl2">Instalar (dentro do Claude Code, uma linha de cada vez)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add jhuse25/anti-slop-design-skills
+/plugin install anti-slop-design-skills@anti-slop-design-skills</div></div>
+<p>Como pedir: usa a skill antislop-docs e transforma estas anotações num relatório de 2 páginas pra diretoria: [cole as anotações].</p>
+<h2>08 · 7. Presentation Design Skill</h2>
+<p>Apresentação com cara de revista, não de modelo pronto</p>
+<p>Apresentação feita por IA é sempre igual: texto centralizado, fundo degradê, fileira de ícones, cartões do mesmo tamanho. Essa skill faz o Claude trabalhar como um diretor de arte: define cores, fontes e um elemento marcante, monta cada tipo de slide de um jeito (capa, dados, citação, comparação…) e confere cada slide numa lista antes de entregar.</p>
+<div class="lbl2">Instalar (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/blisse-code/presentation-design-skill.git
+mkdir -p ~/.claude/skills/presentation-design
+cp presentation-design-skill/skill/SKILL.md ~/.claude/skills/presentation-design/</div></div>
+<p>Como pedir: /presentation-design cria uma apresentação de 10 slides sobre [tema] pra [público]. Sem o Claude Code, dá pra mandar o arquivo slides.md do repositório junto com o pedido em qualquer IA.</p>
+<h2>09 · Qual usar em cada caso</h2>
+<p>Resumo rápido</p>
+<p>Post, e-mail, legenda: Quirón ou De-Slop. Quer que o Claude escreva do seu jeito sempre: My Voice. Relatório com fontes: Check Citations. Site ou app: Kill AI Slop. Documento: antislop-docs. Apresentação: Presentation Design Skill ou antislop-decks.</p>
+<p>Não precisa instalar todas. Comece pela do que você mais faz e acrescente as outras com o tempo.</p>
+<p>Bônus: pra tirar a cara de IA sem ferramenta nenhuma
+Dê o material, não só o pedido</p>
+<p>O que mais tira a cara de IA é ter fato de verdade: o que aconteceu, nomes, números, a sua opinião. Cole as suas anotações junto com o pedido.</p>
+<p>Mostre como você escreve</p>
+<p>Cole 2 ou 3 textos que você escreveu sem IA e peça: escreve no mesmo jeito destes exemplos.</p>
+<p>Peça pra apontar antes de reescrever</p>
+<p>Marca os trechos com cara de IA e me explica por quê, sem reescrever ainda. Você aprende a ver os vícios e decide o que muda.</p>
+<p>Confira os fatos</p>
+<p>Ferramenta de estilo não confere se o que o texto diz é verdade. Número e fonte, confira sempre.</p>
+<p>DICA DO GUTIN</p>
+<p>Ferramenta nenhuma cria o que você não deu pro Claude. Antes de pedir pra humanizar, escreva em 3 linhas o que você quer dizer, com um exemplo seu. Com isso, qualquer uma dessas ferramentas entrega um texto que parece seu, porque é.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/illien-dev/quiron">Quirón GitHub (grátis)</a><span>github.com</span></li><li><a href="https://github.com/TravinDSO/myvoice-skill">My Voice GitHub (grátis)</a><span>github.com</span></li><li><a href="https://github.com/isatimur/de-slop">De-Slop GitHub (grátis)</a><span>github.com</span></li><li><a href="https://github.com/tlarcombe/check_citations">Check Citations GitHub (grátis)</a><span>github.com</span></li><li><a href="https://github.com/yetone/kill-ai-slop">Kill AI Slop GitHub (grátis)</a><span>github.com</span></li><li><a href="https://github.com/jhuse25/anti-slop-design-skills">Anti-Slop Design Skills GitHub (grátis)</a><span>github.com</span></li><li><a href="https://github.com/blisse-code/presentation-design-skill">Presentation Design Skill GitHub (grátis)</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://nodejs.org">Node.js Site oficial (grátis)</a><span>nodejs.org</span></li><li><a href="https://www.instagram.com/p/DgkImKuoap8/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

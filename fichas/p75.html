@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p75 · A skill que transforma o Claude numa máquina de conteúdo viral</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A skill que transforma o Claude numa máquina de conteúdo viral</h1><p class="meta-line"><span class="id">p75</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p75/obrigado">ver original</a></p><div class="raw"><p>Em vez de rolar o feed por horas atrás de ideia, você diz pro Claude quais canais do YouTube acompanha. Ele lê os Shorts mais recentes de cada um, descobre quantas visualizações são o normal daquele canal e separa só os vídeos que passaram de 3 vezes esse normal. Esses são os ganchos que provaram que funcionam.</p>
+<p>Depois, ele transforma cada gancho vencedor em ideias pro seu nicho, com a primeira frase pronta pra gravar.</p>
+<p>A skill roda no Claude Code, que vem no app do Claude (aba Code) e precisa de um plano pago. Ela usa o yt-dlp, um programa gratuito que lê a lista pública de vídeos do YouTube: não precisa de login no YouTube nem de chave de API. Se ele não estiver instalado, o próprio Claude instala.</p>
+<p>Passo a passo</p>
+<h2>01 · Abra o Claude Code</h2>
+<p>No app do Claude ou no terminal</p>
+<p>No app do Claude pro computador, clique na aba Code e escolha uma pasta qualquer pra trabalhar (pode ser uma pasta nova, tipo Conteúdo). Quem já usa o Claude Code no terminal pode abrir por lá.</p>
+<h2>02 · Cole a mensagem que cria a skill</h2>
+<p>Uma vez só</p>
+<p>Copie o bloco abaixo inteiro e mande no Claude Code. Ele cria o arquivo da skill na sua pasta de skills pessoais, e ela passa a valer em todos os seus projetos.</p>
+<div class="lbl2">Mensagem pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma skill pessoal do Claude Code no arquivo ~/.claude/skills/achar-virais/SKILL.md com exatamente o conteúdo abaixo, sem mudar nada. Se a pasta não existir, cria. No fim, me confirma o caminho do arquivo.
+
+---
+name: achar-virais
+description: Acha os Shorts que estouraram nos canais do YouTube que a pessoa acompanha (concorrentes ou referências), comparando cada vídeo com o normal do próprio canal, e transforma os ganchos vencedores em ideias de vídeo. Use quando a pessoa pedir ideias de conteúdo, os virais dos concorrentes ou o que está bombando em canais do YouTube.
+argument-hint: &quot;[@canal1 @canal2 ...]&quot;
+---
+
+# Achar virais
+
+Canais pedidos: $ARGUMENTS
+
+## 1. Preparar
+- Se não vier nenhum canal, pergunte quais canais do YouTube (o @ de cada um) a pessoa quer analisar e qual é o nicho dela.
+- Confira se o yt-dlp está instalado com `yt-dlp --version`. Se não estiver, explique numa frase que é um programa gratuito que lê a lista pública de vídeos do YouTube, sem login, e instale: no Mac, `brew install yt-dlp` (se tiver o Homebrew) ou `python3 -m pip install -U &#x27;yt-dlp[default]&#x27;`; no Windows, `winget install --id yt-dlp.yt-dlp`.
+
+## 2. Coletar os Shorts de cada canal
+Para cada canal, rode (trocando CANAL pelo @ sem a arroba):
+
+`yt-dlp --flat-playlist --playlist-end 30 --print &quot;%(view_count)s %(id)s %(title)s&quot; &quot;https://www.youtube.com/@CANAL/shorts&quot;`
+
+- Cada linha traz as visualizações, o código do vídeo e o título dos Shorts mais recentes (até 30). As visualizações vêm arredondadas, do jeito que o YouTube mostra.
+- Ignore as linhas sem número de visualizações. Se o canal tiver menos de 8 Shorts, avise que a amostra é pequena.
+- Se der erro, atualize o yt-dlp e tente de novo uma vez. Se continuar, siga com os outros canais e avise qual falhou.
+
+## 3. Medir o normal de cada canal
+- O normal do canal é a mediana das visualizações dos Shorts coletados (não a média: um viral puxaria a média pra cima).
+- Para cada vídeo, calcule o múltiplo: visualizações ÷ normal do canal.
+- Vencedor é o vídeo com 3x o normal ou mais. Se nenhum vídeo de um canal passar de 3x, mostre os 3 maiores dele e diga que nada fugiu muito do normal.
+- Faça as contas com um script, não de cabeça.
+
+## 4. Ranking
+Monte uma tabela única com os vencedores de todos os canais, do maior múltiplo para o menor:
+
+| # | Canal | Título | Views | Normal do canal | Múltiplo | Link |
+
+O link de cada um é https://www.youtube.com/shorts/CODIGO.
+
+## 5. Ganchos e ideias
+Para os 5 primeiros do ranking:
+- **O gancho:** a estrutura da promessa do título, escrita como molde (ex.: &quot;Conheça&quot; + o nome da novidade).
+- **Por que deve ter funcionado:** uma frase (curiosidade, novidade, medo de ficar pra trás, número concreto...). Deixe claro que é uma hipótese.
+- **3 ideias pro nicho da pessoa** com o mesmo gancho, cada uma com a primeira frase pronta pra falar no vídeo.
+
+## Regras
+- Use só os números que o yt-dlp trouxe. Nunca invente visualização, data ou título.
+- Não copie o vídeo de ninguém: aproveite a estrutura do gancho, com o assunto e o jeito da pessoa.
+- No fim, ofereça salvar o resultado num arquivo `virais-AAAA-MM-DD.md` na pasta atual.</div></div>
+<p>Se o Claude pedir permissão pra criar o arquivo, aceite. Pra conferir, digite / no Claude Code: a skill achar-virais aparece na lista.</p>
+<h2>03 · Peça o ranking</h2>
+<p>Troque pelos canais que você acompanha</p>
+<p>Digite o comando da skill seguido do @ dos canais. Cabem vários canais na mesma mensagem. Na primeira vez, o Claude pode pedir permissão pra instalar o yt-dlp e pra rodar os comandos: aceite.</p>
+<div class="lbl2">Comando</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/achar-virais @canal1 @canal2 @canal3</div></div>
+<p>Ele devolve uma tabela com os vencedores de todos os canais, do maior múltiplo pro menor, com o link de cada vídeo. No teste do carrossel, no canal @anthropic-ai, o normal era 22 mil visualizações e o primeiro do ranking tinha 152 mil, 6,9 vezes o normal.</p>
+<h2>04 · Peça as ideias do seu nicho</h2>
+<p>Ou fale do seu jeito</p>
+<p>Não precisa decorar o comando: a skill também entra quando você pede com as suas palavras. Contar o seu nicho deixa as ideias muito melhores.</p>
+<div class="lbl2">Mensagem pronta</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Meu nicho é [SEU NICHO, ex.: receitas fit, finanças pra autônomo, IA no trabalho]. Usa a skill achar-virais nos canais @canal1, @canal2 e @canal3 e me dá as ideias com o mesmo gancho dos vencedores.</div></div>
+<p>Pra cada um dos 5 primeiros do ranking, você recebe o gancho em forma de molde, uma hipótese de por que funcionou e 3 ideias com a primeira frase pronta pra falar.</p>
+<h2>05 · Grave e repita toda semana</h2>
+<p>Os virais mudam rápido</p>
+<p>Escolha as ideias que têm a sua cara, grave e rode a skill de novo na semana seguinte. No fim de cada análise, o Claude oferece salvar tudo num arquivo com a data, pra você comparar depois.</p>
+<p>Bônus: pra tirar mais da skill
+Misture concorrentes e referências</p>
+<p>Ponha 2 ou 3 canais do seu nicho e 1 ou 2 de fora dele. Gancho bom costuma funcionar em qualquer assunto.</p>
+<p>Copie a estrutura, não o vídeo</p>
+<p>O que vale é o molde do gancho. O assunto, o exemplo e o jeito de falar têm que ser seus.</p>
+<p>Ajuste a régua</p>
+<p>Achou poucos vencedores? Peça: usa 2x em vez de 3x. Achou demais? Peça 5x.</p>
+<p>Os números são do YouTube</p>
+<p>As visualizações vêm arredondadas, do jeito que aparecem no YouTube. Pra comparar ganchos, isso basta.</p>
+<p>DICA DO GUTIN</p>
+<p>Não grave a ideia do jeito que o Claude escreveu. Pegue o gancho, troque pelo seu exemplo real e fale como você fala. A skill te diz o que já funcionou; o como é o que faz o vídeo ser seu.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/overview">Como começar no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp Programa gratuito (GitHub)</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

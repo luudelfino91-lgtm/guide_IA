@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p77 · Como instalar as 5 skills do Claude que escrevem seu conteúdo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como instalar as 5 skills do Claude que escrevem seu conteúdo</h1><p class="meta-line"><span class="id">p77</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p77/obrigado">ver original</a></p><div class="raw"><p>Skill é um pacote de instruções que ensina o Claude a fazer um trabalho do jeito certo. Você instala uma vez e, quando o pedido combina com a skill, o Claude usa ela sozinho. Também dá pra chamar pelo nome: “usa a skill humanizer”.</p>
+<p>As 5 deste guia são gratuitas e abertas (licença MIT). A Humanizer vem do repositório blader/humanizer. As outras 4 (Copywriting, Social, Content Strategy e Marketing Psychology) vêm do coreyhaines31/marketingskills, que tem várias outras skills de marketing.</p>
+<p>Onde funciona. No app do Claude (site, computador e celular), em todos os planos, inclusive no grátis, e no Claude Code. As instruções das skills são em inglês, mas o Claude responde em português: é só pedir em português.</p>
+<p>Tudo conferido nos repositórios e na central de ajuda do Claude em 5 de dezembro de 2026.</p>
+<p>Passo a passo</p>
+<h2>01 · 1. Ligue as skills no app do Claude</h2>
+<p>Uma vez só, leva 10 segundos</p>
+<p>Abra Configurações &gt; Capacidades e confira se Criar e editar arquivos (em algumas versões, “Execução de código e criação de arquivos”) está ligado. Sem isso, as skills não rodam.</p>
+<p>Em plano Team ou Enterprise, quem libera é o administrador da conta.</p>
+<h2>02 · 2. Baixe e envie a Humanizer</h2>
+<p>Tira a cara de IA dos textos</p>
+<p>Abra github.com/blader/humanizer, clique no botão verde Code e depois em Download ZIP. Esse ZIP já é a skill: não precisa descompactar.</p>
+<p>No Claude, vá em Personalizar &gt; Skills, clique no +, depois em Criar skill e em Enviar uma skill. Escolha o ZIP. A Humanizer aparece na lista, ligada.</p>
+<h2>03 · 3. Baixe e envie as outras 4</h2>
+<p>Copywriting, Social, Content Strategy e Marketing Psychology</p>
+<p>Abra github.com/coreyhaines31/marketingskills, clique em Code &gt; Download ZIP e descompacte o arquivo.</p>
+<p>Aqui tem um detalhe: o ZIP traz todas as skills juntas, e o Claude aceita uma skill por ZIP. Entre na pasta skills e compacte cada pasta sozinha: copywriting, social, content-strategy e marketing-psychology. No Mac, clique com o botão direito na pasta e em Comprimir; no Windows, botão direito, Enviar para &gt; Pasta compactada.</p>
+<p>Envie os 4 ZIPs do mesmo jeito do passo 2: Personalizar &gt; Skills &gt; + &gt; Criar skill &gt; Enviar uma skill.</p>
+<h2>04 · 4. Usa o Claude Code? Instale pelo terminal</h2>
+<p>Os comandos oficiais de cada repositório</p>
+<p>Dentro do Claude Code, rode os comandos abaixo. A Humanizer como plugin pede o Claude Code 2.1.142 ou mais novo.</p>
+<div class="lbl2">Comandos (dentro do Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer
+/plugin marketplace add coreyhaines31/marketingskills
+/plugin install marketing-skills</div></div>
+<h2>05 · 5. Ou instale pelo terminal comum</h2>
+<p>Alternativa do README, com o Node instalado</p>
+<p>O plugin marketing-skills instala todas as skills de marketing do repositório. Se quiser só as 4 deste guia, rode no terminal (fora do Claude Code):</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add coreyhaines31/marketingskills --skill copywriting social content-strategy marketing-psychology -a claude-code
+npx skills add blader/humanizer --global --agent claude-code</div></div>
+<h2>06 · 6. Prompt da Humanizer</h2>
+<p>Pra legendas, roteiros e newsletters</p>
+<p>Funciona melhor quando você manda um texto seu de exemplo: ela copia o seu ritmo e o seu jeito de escrever.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa a skill humanizer neste texto. Quero que ele pareça escrito por mim, sem mudar o que ele diz. Responda em português.
+
+Um texto meu, pra você copiar o meu jeito de escrever:
+[cole aqui 2 ou 3 parágrafos que você escreveu]
+
+O texto pra ajustar:
+[cole aqui a legenda, o roteiro ou a newsletter]</div></div>
+<h2>07 · 7. Prompt da Copywriting</h2>
+<p>Pra páginas de venda, títulos e chamadas</p>
+<p>Quanto mais prova real você passar, melhor: a skill não escreve promessa sem prova e diz qual prova faltaria pra poder usar.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa a skill copywriting e escreve o texto da página de venda do meu produto, em português.
+
+O produto: [o que é, pra quem é, quanto custa]
+O que o cliente ganha: [o resultado principal]
+Provas que eu tenho: [depoimentos, números reais, tempo de mercado]
+O que eu quero que a pessoa faça: [comprar, agendar, chamar no WhatsApp]
+
+Me dê 3 opções de título, o subtítulo, as seções da página e o texto do botão. Não use nenhuma promessa que eu não consiga provar.</div></div>
+<h2>08 · 8. Prompt da Social</h2>
+<p>Uma ideia, um post pra cada rede</p>
+<p>Ela adapta a mesma ideia ao formato de cada rede, em vez de copiar o mesmo texto em todas.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa a skill social e transforma esta ideia em posts, em português:
+&quot;[a sua ideia]&quot;
+
+Quero:
+- um carrossel pro Instagram (texto de cada slide);
+- um post de texto pro LinkedIn;
+- um fio pro X;
+- um roteiro de até 40 segundos pro TikTok ou Reels.
+
+Meu público: [quem você quer atingir]. Meu tom: [ex.: direto, leve, sem jargão].</div></div>
+<h2>09 · 9. Prompt da Content Strategy</h2>
+<p>Do objetivo ao calendário do mês</p>
+<p>As perguntas reais dos seus clientes são o melhor ponto de partida pros temas.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa a skill content-strategy e monta a minha estratégia de conteúdo pro próximo mês, em português.
+
+Meu negócio: [o que você vende e pra quem]
+Meu objetivo: [ex.: mais alunos, mais pedidos, mais agendamentos]
+Onde eu posto: [redes] e quantas vezes por semana eu consigo postar: [número]
+O que meus clientes mais perguntam: [3 a 5 perguntas reais]
+
+Quero os pilares de conteúdo, os temas de cada semana e um calendário com o formato de cada post.</div></div>
+<h2>10 · 10. Prompt da Marketing Psychology</h2>
+<p>Pra ganchos, ofertas e chamadas</p>
+<p>Persuasão com ética: a skill também te ajuda a ver se uma tática é honesta.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa a skill marketing-psychology e analisa a minha oferta, em português:
+[cole aqui o texto da oferta ou descreva o que você vende, o preço e como você apresenta]
+
+Me diga quais princípios de persuasão eu posso usar com ética, onde aplicar cada um no texto e reescreva o gancho e a chamada final. Só use escassez, prazo ou números que sejam verdade.</div></div>
+<p>Bônus: as 5 juntas, na ordem certa
+1. Content Strategy</p>
+<p>Primeiro decida o que postar no mês: pilares, temas e formatos.</p>
+<p>2. Social</p>
+<p>Pegue cada tema do calendário e transforme em post do jeito de cada rede.</p>
+<p>3. Marketing Psychology e Copywriting</p>
+<p>Nos posts que vendem, melhore o gancho, a oferta e a chamada. Na página de venda, use a Copywriting.</p>
+<p>4. Humanizer por último</p>
+<p>Antes de publicar, passe o texto final pela Humanizer pra tirar a cara de IA. Ela não serve pra enganar detector de IA: serve pra quem lê.</p>
+<p>Conte do seu negócio uma vez</p>
+<p>No app, crie um Projeto e escreva nas instruções o que você vende, pra quem e o seu tom. Toda conversa ali dentro já começa sabendo disso.</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale 50 skills de uma vez. Comece pela que resolve a sua maior dor hoje (pra maioria é a Humanizer), usa uma semana e só depois põe a próxima. E skill não substitui o que só você sabe: o Claude escreve melhor quando você conta a sua história, os seus números e o seu jeito de falar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/blader/humanizer">Humanizer GitHub · blader · MIT</a><span>github.com</span></li><li><a href="https://github.com/coreyhaines31/marketingskills">Marketing Skills (Copywriting, Social, Content Strategy, Marketing Psychology) GitHub · coreyhaines31 · MIT</a><span>github.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Como usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
