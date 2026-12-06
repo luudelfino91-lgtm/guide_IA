@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p89 · Seu explorador de tecidos com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Seu explorador de tecidos com o Claude</h1><p class="meta-line"><span class="id">p89</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p89/obrigado">ver original</a></p><div class="raw"><p>A ideia: uma página da sua loja onde o cliente vê a mesma peça em tecidos diferentes, troca de tecido com um clique, aproxima a trama e compara dois tecidos lado a lado antes de escolher.</p>
+<p>São duas ferramentas, cada uma no que faz bem. O Claude não gera foto: as fotos vêm de um gerador de imagem que aceita foto de referência (as deste guia saíram do Nano Banana, pelo Higgsfield; o app do Gemini também serve). A página interativa quem monta é o Claude, como um artifact: uma página que abre do lado da conversa e que você compartilha por link.</p>
+<p>São 5 passos e 7 prompts. Os prompts 1 a 3 vão no gerador de imagem; os prompts 4 a 7 vão no Claude, na mesma conversa, um depois do outro, conferindo a página entre eles.</p>
+<p>O passo a passo</p>
+<h2>01 · Passo 1: comece pela peça</h2>
+<p>A primeira foto, no gerador de imagem</p>
+<p>Gere a foto da peça no primeiro tecido. Se você já tem a foto de produto da sua peça, pule este prompt e use a sua foto como referência no prompt 2.</p>
+<p>Troque a descrição (peça, cor, tecido) pela sua. Fundo liso e manequim invisível deixam a comparação limpa depois.</p>
+<div class="lbl2">Prompt 1 (gerador de imagem)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Foto de produto de e-commerce, formato vertical. Uma camisa-jaqueta (overshirt) unissex cor vinho, de linho, vestida num manequim invisível (efeito ghost mannequin), de frente, a peça inteira enquadrada do colarinho até a barra, com dois bolsos no peito e botões. Fundo branco liso de estúdio, luz suave e uniforme, sombra leve. Sem pessoa, sem logo, sem etiqueta, sem texto.</div></div>
+<h2>02 · Passo 1b: a mesma peça em outros tecidos</h2>
+<p>Mande a primeira foto como referência</p>
+<p>Anexe a foto do prompt 1 (ou a sua) como imagem de referência e peça a troca de tecido. Repita pra cada tecido, sempre a partir da mesma foto, pra não ir mudando a peça aos poucos.</p>
+<p>Confira se bolsos, botões, cor e enquadramento ficaram iguais. Se algo mudou, gere de novo.</p>
+<div class="lbl2">Prompt 2 (gerador de imagem, com a foto de referência)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Mesma camisa-jaqueta da imagem de referência, com o mesmo corte, a mesma cor vinho, os mesmos bolsos e botões, o mesmo enquadramento, o mesmo fundo e a mesma luz. Troque só o tecido: agora ela é de veludo cotelê, com o canelado vertical grosso bem aparente. Sem pessoa, sem logo, sem etiqueta, sem texto.</div></div>
+<h2>03 · Passo 2: crie três vistas úteis</h2>
+<p>Close do tecido e caimento, pra cada tecido</p>
+<p>Pra cada tecido, mande a foto da peça inteira daquele tecido como referência e gere duas vistas: o close (pra ver a trama) e o detalhe da manga (pra ver como o tecido cai). Com a peça inteira, são três vistas por tecido.</p>
+<p>No terceiro tecido do exemplo, o prompt 2 trocou o fim por: &quot;agora ela é de cetim, liso e com brilho suave que reflete a luz nas dobras&quot;.</p>
+<div class="lbl2">Prompt 3 (gerador de imagem, duas vezes por tecido)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Close bem de perto da camisa-jaqueta da imagem de referência: o bolso do peito com o botão, preenchendo o quadro todo, pra mostrar a textura do tecido nítida. Mesmo tecido, mesma cor vinho, mesma luz suave. Sem pessoa, sem logo, sem etiqueta, sem texto.
+
+---
+
+Detalhe da camisa-jaqueta da imagem de referência: a manga e o punho abotoado junto com a barra da peça, enquadrados de perto, pra mostrar como o tecido cai e dobra. Mesmo tecido, mesma cor vinho, mesmo fundo branco, mesma luz suave. Sem pessoa, sem logo, sem etiqueta, sem texto.</div></div>
+<h2>04 · Passo 2b: monte a página no Claude</h2>
+<p>A vitrine com os tecidos</p>
+<p>Abra uma conversa no Claude e anexe as fotos (3 tecidos × 3 vistas = 9 fotos). Dê nomes claros aos arquivos, tipo linho_inteira.jpg, linho_tecido.jpg, linho_caimento.jpg.</p>
+<p>A página do artifact não carrega imagem de fora, então o Claude embute as fotos dentro dela. Use fotos leves (até uns 1.500 px de lado): a página pronta tem limite de 16 MB.</p>
+<div class="lbl2">Prompt 4 (Claude)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Anexei 9 fotos da mesma peça da minha loja: [nome da peça] em 3 tecidos ([tecido 1], [tecido 2], [tecido 3]), cada um em 3 vistas (inteira, tecido e caimento). O nome de cada arquivo diz o tecido e a vista.
+
+Crie um artifact chamado &quot;Explorador de tecidos&quot;, numa página só, com as fotos embutidas na página:
+1. Tela inicial: o título &quot;Explorador de tecidos&quot; e um card por tecido, com a foto da peça inteira, o nome do tecido e uma descrição curta (ex.: &quot;Trama aparente&quot;, &quot;Canelado&quot;, &quot;Liso com brilho&quot;).
+2. Clicou num card, abre a página da peça: a foto grande no centro, as miniaturas das 3 vistas à esquerda e um painel à direita com o nome do tecido e a prévia da peça inteira.
+3. Um link &quot;Voltar aos tecidos&quot; no topo.
+4. Visual limpo de loja: fundo branco, uma cor de destaque [cor da sua marca], fonte sem serifa.</div></div>
+<h2>05 · Passo 3: troque o tecido sem perder a vista</h2>
+<p>Um clique e a foto muda</p>
+<p>Agora o cliente troca de tecido sem voltar pro começo. O segredo é guardar a vista escolhida: se ele está no close, continua no close no tecido novo.</p>
+<div class="lbl2">Prompt 5 (Claude)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">No painel da direita, adicione &quot;Escolha o tecido&quot; com um botão pra cada tecido. Ao trocar o tecido:
+- a vista que o cliente estava vendo continua a mesma (se ele estava no close, vê o close do tecido novo);
+- as miniaturas da esquerda passam a mostrar as vistas do tecido novo, com a vista atual marcada;
+- o nome e a descrição do tecido no painel mudam junto.
+A troca tem que ser imediata, sem recarregar a página.</div></div>
+<h2>06 · Passo 4: compare os tecidos</h2>
+<p>Dois tecidos lado a lado</p>
+<p>A comparação é o que ajuda o cliente a decidir: a mesma vista dos dois tecidos, um do lado do outro.</p>
+<div class="lbl2">Prompt 6 (Claude)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Adicione um botão &quot;Comparar&quot; no painel. Ao clicar:
+1. A foto grande vira duas, lado a lado: o tecido escolhido e um segundo tecido. Cada uma com uma etiqueta no topo, com o nome e a descrição do tecido.
+2. No painel aparece &quot;Comparar com&quot;, com os outros tecidos (o tecido que já está na tela fica apagado).
+3. As duas fotos mostram sempre a mesma vista: se o cliente clica numa miniatura, os dois lados mudam juntos.
+4. O botão vira &quot;Sair&quot; e volta pra uma foto só.</div></div>
+<h2>07 · Passo 5: refine e teste</h2>
+<p>Celular, navegação e revisão</p>
+<p>Abra a página no computador e no celular, clique em tudo e peça ao Claude pra corrigir o que ficar estranho. Depois compartilhe: o artifact começa privado, e o link sai do botão de compartilhar da página.</p>
+<div class="lbl2">Prompt 7 (Claude)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vamos refinar o explorador:
+1. No celular, o painel vai pra baixo da foto, as miniaturas viram uma fileira na horizontal e os botões têm tamanho de dedo. Na comparação, as duas fotos ficam uma em cima da outra.
+2. Clicar na foto grande abre ela em tela cheia, pra ver a trama de perto; clicar de novo fecha.
+3. Confira se todas as combinações de tecido e vista mostram a foto certa e se nenhuma foto fica cortada no lugar errado.
+4. Revise a página inteira e me diga o que você corrigiu.</div></div>
+<p>Bônus: pra ficar com cara de loja
+Comece com 1 peça e 3 tecidos</p>
+<p>Quando ela estiver redonda, peça: &quot;mesmo explorador, outra peça&quot; e mande as fotos novas. A estrutura da página é a mesma.</p>
+<p>A foto não pode prometer demais</p>
+<p>Foto gerada é ilustração. Confira cor, textura e caimento com o tecido de verdade antes de mostrar pro cliente, e use a foto real quando tiver.</p>
+<p>Sempre a partir da mesma foto</p>
+<p>Gere cada tecido a partir da primeira foto, não da última. Assim a peça não vai mudando um pouco a cada versão.</p>
+<p>Compartilhe pelo link</p>
+<p>O artifact começa privado. Pra mostrar a alguém, use o botão de compartilhar da página.</p>
+<p>DICA DO GUTIN</p>
+<p>Quando a página ficar do jeito que você quer, peça pro Claude: &quot;escreva um prompt único que recria essa página do zero com outra peça&quot;. Guarde esse prompt e cada peça nova da loja vira um explorador em minutos.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">O que são artifacts Central de ajuda do Claude (em inglês)</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/artifacts">Artifacts: o que a página pode carregar Documentação oficial (em inglês), seção Page constraints</a><span>code.claude.com</span></li><li><a href="https://higgsfield.ai">Higgsfield Onde as fotos deste guia foram geradas (Nano Banana)</a><span>higgsfield.ai</span></li><li><a href="https://gemini.google.com">Gemini Outro jeito de usar o Nano Banana</a><span>gemini.google.com</span></li><li><a href="https://www.instagram.com/p/DgmtdljI6mo/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q21 · O checklist do mod em tela cheia no Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O checklist do mod em tela cheia no Claude Code</h1><p class="meta-line"><span class="id">q21</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q21/obrigado">ver original</a></p><div class="raw"><p>Mod é um tipo de plugin que muda a tela do próprio Claude Code: ele desenha painéis, botões, campos de texto e comandos novos. Dá pra pedir um mod pro Claude descrevendo o que você quer, sem escrever o código.</p>
+<p>Desde a versão 2.1.334 (01/12/2026), o painel de um mod pode ocupar o terminal inteiro até você apertar Esc. É o jeito certo pra mod que é uma tela de usar: um formulário, um painel de controle, uma lista pra escolher.</p>
+<p>O defeito mais comum aparece tarde: o painel abre, mas a primeira tecla não vai pra lugar nenhum. Este checklist evita isso. Em cada passo tem um pedido pronto pra colar no Claude Code. Troque o que está entre colchetes pelo nome do seu mod.</p>
+<p>O checklist</p>
+<h2>01 · Confira a sua versão</h2>
+<p>A tela cheia de mod pede a v2.1.334 ou mais nova</p>
+<p>A opção de tela cheia (placement: &quot;full&quot;) e o autoFocus da área que o mod desenha chegaram na v2.1.334. Numa versão mais velha, o mod falha de um jeito confuso. Veja a sua versão e atualize no terminal:</p>
+<div class="lbl2">Comandos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --version
+claude update</div></div>
+<p>Ou peça pro Claude:</p>
+<h2>02 · Peça a conferência pro Claude</h2>
+<p>Antes de mexer no mod</p>
+<p>Cole isto numa conversa do Claude Code, aberta na pasta do mod:</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Confere a minha versão do Claude Code. Se for anterior à v2.1.334, me passa os passos pra atualizar antes de mexer no [nome do mod].</div></div>
+<h2>03 · Ligue o modo tela cheia do Claude Code</h2>
+<p>O painel só ocupa o terminal nesse modo</p>
+<p>O painel em tela cheia funciona no modo tela cheia do próprio Claude Code. Digite isto dentro de uma conversa: ele salva a escolha e reabre nesse modo. Pra voltar ao modo de antes, /tui default.</p>
+<div class="lbl2">Comando pra digitar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/tui fullscreen</div></div>
+<h2>04 · Abra o painel em tela cheia</h2>
+<p>Pra mod que é uma tela de usar</p>
+<p>Sem a tela cheia, o painel do mod divide o espaço com a conversa: fica do lado, num terminal largo, ou acima da caixa de texto, num estreito. Pra formulário, painel de controle ou lista pra escolher, peça o terminal inteiro:</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">No mod [nome do mod], abre o painel com placement: &quot;full&quot; e mantém o resto do comportamento igual. Confere nas definições de tipo da minha versão onde esse campo entra.</div></div>
+<p>As definições de tipo ficam na pasta .claude-plugin/types/ do mod: o Claude Code escreve ali o que a sua versão aceita, e o Claude consulta antes de mexer.</p>
+<h2>05 · Garanta o foco desde a primeira tecla</h2>
+<p>Espaço e foco são problemas diferentes</p>
+<p>A tela cheia resolve o espaço. O foco resolve pra onde vai o que você digita. Pra o painel pegar o teclado quando abre, ele precisa ser aberto com focus: true, e o primeiro campo (ou a área que o mod desenha, o Client) precisa de autoFocus.</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Abre o painel do [nome do mod] com focus: true e põe autoFocus no primeiro campo (ou no Client), pra ele já receber as teclas quando a tela cheia abrir.</div></div>
+<p>O Claude Code só entrega o foco quando a caixa de texto está vazia e nada mais está com o teclado. Se você estava digitando quando o painel abriu, ele não rouba as suas teclas.</p>
+<h2>06 · Deixe o Esc sempre funcionar</h2>
+<p>É a saída que a pessoa conhece</p>
+<p>A tela cheia fica até a pessoa apertar Esc. Então o Esc é a porta de saída garantida: não use ele pra outro atalho do mod. Pra atalho de botão, use uma letra ou um número, e mostre na tela qual é.</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Revisa o teclado do [nome do mod]: o Esc sempre sai da tela cheia. Se algum atalho usa Esc, troca por uma letra e mostra ela no texto de ajuda.</div></div>
+<h2>07 · Teste do zero</h2>
+<p>Chato de propósito, e é por isso que funciona</p>
+<p>Feche o Claude Code, abra de novo e siga a ordem: abrir o painel, digitar, conferir o foco, apertar Esc, fechar. Depois repita com a janela do terminal estreita. Peça pro Claude preparar e conferir junto:</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Testa o [nome do mod] do zero: abre em tela cheia, digita em [campo], confere o foco, aperta Esc e vê se sai limpo. Depois repete num terminal estreito e roda claude plugin validate na pasta do mod.</div></div>
+<p>O claude plugin validate confere a ficha do mod e o código dele sem abrir uma conversa, e diz o que o Claude Code vai encontrar quando carregar.</p>
+<p>Bônus: as teclas e os tropeços
+O que cada tecla faz no painel</p>
+<p>Tab passa pro próximo controle. Enter aperta o botão ou envia o campo. Esc devolve o foco pra caixa de texto (e fecha o painel, se o mod pediu isso). Ctrl+X e depois X fecha o painel, mesmo com um campo em foco. Ctrl+X e depois Tab leva o foco de volta pro painel.</p>
+<p>Painel que não aparece no terminal estreito</p>
+<p>Painel aberto por você (um comando, um botão) aparece em qualquer largura. Painel que o mod abre sozinho, por um timer por exemplo, só aparece com o terminal de 144 colunas ou mais, ou 110 depois que você já abriu ele uma vez. Até lá ele espera, e aparece quando você alarga a janela.</p>
+<p>No VS Code é diferente</p>
+<p>Na extensão do VS Code o autoFocus não faz nada: o controle aparece normal, sem pegar o foco. Não precisa mudar o mod por causa disso.</p>
+<p>Checklist pra salvar</p>
+<p>1) Versão v2.1.334 ou mais nova. 2) /tui fullscreen ligado. 3) Painel com placement: &quot;full&quot;. 4) focus: true e autoFocus no primeiro campo. 5) Esc livre pra sair. 6) Teste do zero, também em terminal estreito. 7) claude plugin validate sem erro.</p>
+<p>DICA DO GUTIN</p>
+<p>Não precisa saber programar pra ter um mod. Abra o Claude Code, digite /plugin-authoring e descreva a tela que você quer. Quando ele terminar, cole este checklist e peça confere o mod item por item e corrige o que faltar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/plugins/mods/overview">O que é um mod Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/plugins/mods/create">Criar um mod (e pedir um pro Claude) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/plugins/mods/interface">Painéis, foco e teclas de um mod Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/plugins/mods/troubleshoot">Quando o mod não funciona Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/fullscreen">Modo tela cheia do Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/changelog">Novidades da v2.1.334 Changelog do Claude Code</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

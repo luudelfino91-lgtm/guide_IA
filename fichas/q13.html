@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q13 · Claude Code em 5 passos, do zero</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Claude Code em 5 passos, do zero</h1><p class="meta-line"><span class="id">q13</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q13/obrigado">ver original</a></p><div class="raw"><p>O Claude Code é o Claude trabalhando direto no seu computador: ele lê e cria arquivos numa pasta e faz as tarefas que você pede, conversando em texto. Não precisa saber programar.</p>
+<p>Ele roda no terminal, aquela janela de texto onde você digita comandos. Parece assustador, mas você só vai copiar, colar e apertar Enter. Os comandos abaixo são os oficiais, da documentação do Claude Code (conferidos em 06/12/2026).</p>
+<p>Precisa de: Mac com macOS 13 ou mais novo, Windows 10 (versão 1809) ou mais novo, ou Linux (Ubuntu 20.04+, Debian 10+), com 4 GB de memória e internet.</p>
+<p>Os 5 passos</p>
+<h2>01 · Passo 1: tenha uma conta do Claude</h2>
+<p>Com um plano que inclui o Claude Code</p>
+<p>Entre em claude.ai, crie sua conta e escolha um plano Pro, Max ou Ultra (ou Team e Enterprise, de empresa). O plano grátis não inclui o Claude Code.</p>
+<p>Outra opção é uma conta do Claude Console, que funciona com créditos da API pagos antes. Pra quem está começando, o plano Pro é o caminho mais simples.</p>
+<h2>02 · Passo 2: instale com um comando</h2>
+<p>Abra o terminal e cole o comando do seu sistema</p>
+<p>No Mac: aperte Cmd + Espaço, digite Terminal e aperte Enter. No Linux: Ctrl + Alt + T. Cole o comando abaixo e aperte Enter.</p>
+<p>O instalador não mostra barra de progresso: deixe a janela aberta e espere. No fim aparece Claude Code successfully installed!</p>
+<div class="lbl2">Mac, Linux e WSL</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>03 · Passo 2 no Windows: PowerShell</h2>
+<p>O comando muda conforme a janela</p>
+<p>Aperte Win + X e escolha Windows PowerShell (ou Terminal). Você está no PowerShell quando a linha começa com PS C:\. Não precisa abrir como administrador.</p>
+<p>Se a sua janela for o CMD (a linha começa com C:\ sem o PS), use o comando do próximo bloco. O Git for Windows é opcional: sem ele, o Claude Code usa o próprio PowerShell.</p>
+<div class="lbl2">Windows (PowerShell)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">irm https://claude.ai/install.ps1 | iex</div></div>
+<h2>04 · Passo 2 no Windows: se for o CMD</h2>
+<p>Só se a linha não começar com PS</p>
+<p>No CMD, o comando do PowerShell dá o erro &#x27;irm&#x27; is not recognized. Use este no lugar, ou abra o PowerShell e use o de cima.</p>
+<div class="lbl2">Windows (CMD)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</div></div>
+<h2>05 · Confira se instalou</h2>
+<p>Feche o terminal, abra de novo e rode</p>
+<p>Se aparecer um número de versão seguido de (Claude Code), deu certo. Se aparecer command not found ou não é reconhecido, veja os dois próximos blocos.</p>
+<div class="lbl2">Conferir a instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --version</div></div>
+<h2>06 · Se aparecer &quot;command not found&quot; (Mac)</h2>
+<p>Instalou, mas o terminal ainda não acha o programa</p>
+<p>O instalador mostra no fim, em Setup notes, o comando exato pra corrigir. Se preferir, cole estas duas linhas no Mac e abra um terminal novo. No Linux, troque .zshrc por .bashrc nas duas.</p>
+<div class="lbl2">Mac: corrigir o caminho</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">echo &#x27;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#x27; &gt;&gt; ~/.zshrc
+source ~/.zshrc</div></div>
+<h2>07 · Se aparecer &quot;não é reconhecido&quot; (Windows)</h2>
+<p>Mesmo problema, no PowerShell</p>
+<p>Feche o PowerShell e abra um novo. Se continuar, cole estas duas linhas no PowerShell, feche e abra uma janela nova.</p>
+<div class="lbl2">Windows: corrigir o caminho</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">$currentPath = [Environment]::GetEnvironmentVariable(&#x27;PATH&#x27;, &#x27;User&#x27;)
+[Environment]::SetEnvironmentVariable(&#x27;PATH&#x27;, &quot;$currentPath;$env:USERPROFILE\.local\bin&quot;, &#x27;User&#x27;)</div></div>
+<h2>08 · Se der erro de SSL/TLS (Windows)</h2>
+<p>Comum no Windows 10 mais antigo</p>
+<p>Se aparecer Could not create SSL/TLS secure channel, rode estas duas linhas no PowerShell: a primeira ajusta a conexão segura e a segunda instala de novo.</p>
+<div class="lbl2">Windows: erro de SSL</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+irm https://claude.ai/install.ps1 | iex</div></div>
+<h2>09 · Passo 3: abra dentro de uma pasta</h2>
+<p>O Claude trabalha na pasta onde você abre ele</p>
+<p>Crie uma pasta vazia pra treinar, por exemplo teste-claude dentro de Documentos. No terminal, entre nela com cd e chame o claude. Cada projeto seu ganha uma pasta própria.</p>
+<p>Dica pra não errar o caminho: digite cd (com espaço) e arraste a pasta do Finder ou do Explorador pra dentro do terminal. O caminho aparece sozinho.</p>
+<div class="lbl2">Mac e Linux (troque o caminho se quiser)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">mkdir -p ~/Documents/teste-claude
+cd ~/Documents/teste-claude
+claude</div></div>
+<h2>10 · Passo 4: faça login uma vez</h2>
+<p>Pelo navegador, com a sua conta</p>
+<p>Na primeira vez que você roda claude, ele pede o login e abre o navegador pra você entrar com a conta do passo 1. Depois disso o login fica salvo.</p>
+<p>Se ele não pedir sozinho, ou pra trocar de conta depois, digite /login dentro do Claude Code. Se o navegador não abrir, aperte c pra copiar o link e cole no navegador.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/login</div></div>
+<h2>11 · Passo 5: peça a primeira tarefa</h2>
+<p>Fale com ele como fala com uma pessoa</p>
+<p>Comece com algo pequeno que dá pra conferir. Troque o que está entre [colchetes] e mande. Quando ele perguntar antes de criar ou mudar um arquivo, leia e escolha Yes pra aprovar.</p>
+<p>No terminal não dá pra clicar: use as setas do teclado. Esc interrompe o Claude, /help mostra os comandos e exit sai.</p>
+<div class="lbl2">Primeira tarefa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma página simples, de uma tela só, pra [meu negócio], com um título, três benefícios e um botão de contato. Depois me explica o que você fez.</div></div>
+<p>Bônus: os erros mais comuns (e a saída)
+&quot;irm não é reconhecido&quot; ou &quot;&amp;&amp; não é válido&quot;</p>
+<p>Você colou o comando na janela errada. &quot;irm&quot; não reconhecido: você está no CMD; use o comando do CMD lá em cima. Erro com &quot;&amp;&amp;&quot; ou com &quot;fsSL&quot;: você está no PowerShell; use o irm do passo 2.</p>
+<p>Aparece código HTML ou &quot;syntax error near unexpected token&quot;</p>
+<p>O link devolveu uma página em vez do instalador. Tente de novo. No Mac, outra saída é o Homebrew: brew install --cask claude-code. Se a página disser App unavailable in region, o Claude Code não está disponível no seu país.</p>
+<p>O login não completa</p>
+<p>Digite /logout, feche o Claude Code, abra de novo com claude e entre outra vez. Se aparecer That doesn&#x27;t look like the full code, copie o código inteiro do navegador, com o # do meio. Erro 403 depois do login: confira se o seu plano está ativo em claude.ai/settings.</p>
+<p>Prefere não usar o terminal?</p>
+<p>Tem o app do Claude pra computador (Mac, Windows e Linux), que usa o Claude Code com janela e botões, e o Claude Code na web, em claude.ai/code.</p>
+<p>DICA DO GUTIN</p>
+<p>Antes do primeiro projeto de verdade, pede pro próprio Claude Code: me explica o que você consegue fazer nesta pasta e me dá 3 ideias de tarefas pra eu treinar. Ele responde no seu ritmo, e você aprende usando, não lendo manual.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Começo rápido do Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/terminal-guide">Guia do terminal pra iniciantes Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/troubleshoot-install">Problemas na instalação e no login Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalação avançada e requisitos Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Site oficial</a><span>claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -9,11 +9,11 @@
  *   3. Aguarde a mensagem "PRONTO" no console. O navegador baixa  avora-coleta-AAAA-MM-DD.json.
  *   4. Entregue esse arquivo ao Claude (anexe no chat) ou rode: python3 -I arquivar.py --importar avora-coleta-....json
  *
- * ULTIMO_ARQUIVADO (abaixo) é atualizado sozinho pelo arquivar.py --importar (hoje: p83): a coleta parte do ID seguinte.
+ * ULTIMO_ARQUIVADO (abaixo) é atualizado sozinho pelo arquivar.py --importar (hoje: q23): a coleta parte do ID seguinte.
  * Para forçar outro ponto: window.__DESDE = 'k50' no Console, antes de colar. Vira para a letra seguinte (l10...) sozinho; para quando acabarem os IDs.
  */
 (async () => {
-  const ULTIMO_ARQUIVADO = window.__DESDE || 'p83';   // gravado automaticamente pelo arquivar.py
+  const ULTIMO_ARQUIVADO = window.__DESDE || 'q23';   // gravado automaticamente pelo arquivar.py
   const FALHAS_SEGUIDAS = 3;        // 404s seguidos para considerar o fim de uma letra
   const LOTE = 8;                   // requisições em paralelo
 

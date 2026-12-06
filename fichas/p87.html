@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p87 · Como editar vídeos com o Claude em 5 passos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como editar vídeos com o Claude em 5 passos</h1><p class="meta-line"><span class="id">p87</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p87/obrigado">ver original</a></p><div class="raw"><p>Primeiro, a verdade: o Claude não abre um programa de edição nem mexe numa linha do tempo. Ele escreve o vídeo em código, usando o Remotion, uma ferramenta gratuita que transforma esse código em vídeo. Você vê a prévia, pede os ajustes em português e, quando estiver bom, o Remotion gera o MP4.</p>
+<p>Pra isso você usa o Claude Code, que pode mexer nos arquivos de uma pasta do seu computador. O jeito mais fácil, sem terminal, é a aba Code do app do Claude pra computador. Ela precisa de um plano pago do Claude: Pro, Max, Ultra, Team ou Enterprise.</p>
+<p>O Remotion roda com o Node.js, um programa grátis que precisa estar no seu computador (nodejs.org, versão LTS). Se você não tiver, o próprio Claude te guia na instalação no passo 2.</p>
+<p>Os 5 passos, na ordem</p>
+<h2>01 · Passo 1 · Abra o Claude Code</h2>
+<p>App do Claude → aba Code → abre uma pasta</p>
+<p>Baixe o app do Claude pra computador (claude.com/download), entre com a sua conta e clique na aba Code, no topo da barra lateral. Crie no computador uma pasta vazia pro projeto, por exemplo Editor de Vídeo IA.</p>
+<p>Embaixo da caixa de mensagem, escolha o ambiente Local e, no seletor de pasta, clique em Open folder… e escolha a pasta que você criou. A partir daí, o Claude trabalha com os arquivos dessa pasta, e só dela.</p>
+<p>Dica: deixe o modo de permissão em Manual no começo. Assim o Claude pede a sua aprovação antes de rodar cada comando, e você vê tudo o que ele faz.</p>
+<div class="lbl2">Primeiro prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Esta pasta vai ser o meu editor de vídeo com o Remotion. Eu não sou programador, então fale comigo em português simples, explique cada comando antes de rodar e espere a minha aprovação. Pra começar, me diga o que tem nesta pasta agora e quais são os próximos passos pra eu editar o meu primeiro vídeo.</div></div>
+<h2>02 · Passo 2 · Instale as skills do Remotion</h2>
+<p>As instruções oficiais pro Claude fazer vídeo do jeito certo</p>
+<p>Skills são manuais que o Claude lê antes de trabalhar. As do Remotion são mantidas pela própria equipe do Remotion (repositório remotion-dev/skills) e ensinam a criar o projeto, animar, legendar, abrir a prévia e exportar. Hoje são 14.</p>
+<p>Peça pro Claude rodar o comando abaixo dentro da pasta. Ele também confere se o Node.js está instalado e cria o projeto do Remotion. Se o Remotion já estiver no projeto, o comando oficial é npx remotion skills add.</p>
+<p>Sem terminal nenhum: no app, abra Customize na barra lateral da aba Code, vá em Plugins → Discover, procure remotion e clique em Add. O plugin oficial já traz as mesmas skills.</p>
+<div class="lbl2">Comando das skills</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add remotion-dev/skills</div></div>
+<h2>03 · Prompt do passo 2 · Preparar tudo</h2>
+<p>Cole na aba Code com a pasta aberta</p>
+<p>Este prompt faz o Claude conferir o que falta, instalar as skills e criar um projeto do Remotion vazio, explicando cada passo.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero editar vídeos com o Remotion nesta pasta e não sou programador. 1) Confira se o Node.js está instalado. Se não estiver, me explique como instalar a versão LTS pelo site oficial e espere eu terminar. 2) Instale as skills oficiais do Remotion com o comando npx skills add remotion-dev/skills. 3) Crie um projeto do Remotion vazio nesta pasta. 4) Me explique em português simples, em poucas linhas, o que você fez e como eu abro a prévia.</div></div>
+<h2>04 · Passo 3 · Coloque seus arquivos</h2>
+<p>Três pastas e o Claude sabe onde está cada coisa</p>
+<p>Dentro da pasta do projeto, crie três pastas: Brutos (os vídeos que você gravou), Materiais (logo, música, fontes) e Referência (1 ou 2 Reels com a edição que você curte). Arraste os arquivos pra dentro de cada uma.</p>
+<p>O Claude não assiste vídeo como a gente: pra entender a referência, ele tira imagens dos vídeos e olha uma por uma. Por isso, além do vídeo, vale escrever num arquivo de texto o que você gosta nele: legenda grande, cortes rápidos, zoom no rosto.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie nesta pasta as pastas Brutos, Materiais e Referência. Depois que eu colocar os arquivos, liste o que tem em cada uma (nome, duração e tamanho dos vídeos). Olhe os vídeos da pasta Referência tirando algumas imagens de cada um e me descreva o estilo de edição que você enxergou: ritmo dos cortes, legendas, zooms, cores e textos na tela.</div></div>
+<h2>05 · Passo 4 · Mande um prompt simples</h2>
+<p>Roteiro primeiro, vídeo depois</p>
+<p>É o prompt do carrossel. A última frase é a mais importante: pedir o roteiro das cenas antes de gerar o vídeo. Você lê, corrige o que não gostou e só então manda montar. Corrigir um roteiro é muito mais rápido do que refazer um vídeo.</p>
+<p>Pra legenda, o Claude precisa saber o que foi falado. Peça pra ele transcrever a fala dos brutos seguindo a skill de legendas do Remotion e confira o texto antes de aprovar.</p>
+<div class="lbl2">Prompt do carrossel</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um Reels vertical de 30 segundos com os meus vídeos brutos. Usa os vídeos de referência pro estilo da edição e os meus materiais pra identidade visual. Coloca legendas, zooms e imagens de apoio.
+
+Primeiro o roteiro das cenas. Ainda não gera o vídeo.</div></div>
+<h2>06 · Passo 5 · Veja, ajuste, exporte</h2>
+<p>Prévia no Remotion Studio, um pedido por vez, MP4 no fim</p>
+<p>Depois que você aprovar o roteiro, o Claude monta o vídeo e abre a prévia no Remotion Studio, no navegador. Assista inteiro e mande um pedido claro de cada vez: Aumenta o texto do gancho. Corta as pausas. Põe um zoom no segundo 8.</p>
+<p>Repita até ficar bom. Aí peça pra exportar: o Remotion gera o MP4 na pasta do projeto.</p>
+<div class="lbl2">Prompt pra exportar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">O vídeo está aprovado. Exporte em MP4, vertical 1080x1920, e salve na pasta do projeto com o nome reels-final.mp4. Depois me diga onde o arquivo ficou e quanto ele tem de duração.</div></div>
+<p>Bônus: pra não travar no meio
+Comece curto</p>
+<p>Um vídeo de 15 a 30 segundos é o melhor primeiro teste. Depois que o fluxo funcionar, aumente.</p>
+<p>Um ajuste por mensagem</p>
+<p>&quot;Melhora tudo&quot; não diz nada. &quot;Legenda maior e amarela&quot; o Claude faz certo de primeira.</p>
+<p>Guarde o estilo</p>
+<p>Gostou do resultado? Peça pro Claude escrever num arquivo as regras dessa edição (fontes, cores, tamanho da legenda) e use nos próximos vídeos.</p>
+<p>Quanto custa o Remotion</p>
+<p>É grátis pra pessoa física e empresa de até 3 pessoas, inclusive uso comercial. Empresa maior paga licença: confira na página oficial.</p>
+<p>DICA DO GUTIN</p>
+<p>O segredo está no passo 4: roteiro antes de vídeo. Quando você aprova as cenas primeiro, o Claude acerta muito mais rápido, e você gasta seus créditos em ajuste fino, não em refazer tudo. E salve o estilo que deu certo: no segundo vídeo, você só troca os brutos.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/download">App do Claude pra computador Download oficial</a><span>claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Começar na aba Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.remotion.dev/docs/agents/skills">Skills do Remotion Documentação do Remotion</a><span>remotion.dev</span></li><li><a href="https://www.remotion.dev/docs/agents/claude-code-plugin">Plugin do Remotion pro Claude Code Documentação do Remotion</a><span>remotion.dev</span></li><li><a href="https://github.com/remotion-dev/skills">remotion-dev/skills GitHub</a><span>github.com</span></li><li><a href="https://nodejs.org">Node.js Download oficial</a><span>nodejs.org</span></li><li><a href="https://www.remotion.dev/docs/license/pricing">Licença do Remotion Preços oficiais</a><span>remotion.dev</span></li><li><a href="https://www.instagram.com/p/Dgmk_d2EU6W/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

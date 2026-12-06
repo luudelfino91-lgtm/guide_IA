@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>p96 · 10 ferramentas que viram o Claude editor de vídeo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>10 ferramentas que viram o Claude editor de vídeo</h1><p class="meta-line"><span class="id">p96</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/p96/obrigado">ver original</a></p><div class="raw"><p>O Claude sozinho não abre vídeo. Quem edita é o Claude Code, a versão do Claude que trabalha com os arquivos do seu computador: ele roda programas, lê a transcrição, corta, monta e gera o arquivo final. As 10 ferramentas abaixo são as mãos dele. Umas são programas, outras são skills (pacotes de instruções que ensinam o Claude a fazer uma tarefa bem feita).</p>
+<p>Você não precisa saber programar. Em cada ferramenta tem o comando de instalação, mas o jeito mais fácil é pedir pro próprio Claude Code: instala o yt-dlp pra mim. Ele roda o comando e te avisa se faltar alguma coisa.</p>
+<p>Custo: 8 das 10 são gratuitas e de código aberto. A Apify é paga por uso (com crédito grátis todo mês) e o Remotion é grátis pra pessoa física e empresa de até 3 pessoas. O Claude Code precisa de um plano pago do Claude (Pro ou acima) ou de uma conta do Console.</p>
+<p>Montando o seu editor, ferramenta por ferramenta</p>
+<h2>01 · Antes de tudo: instale o Claude Code</h2>
+<p>É ele que usa as 10 ferramentas</p>
+<p>No Mac ou no Linux, abra o Terminal e cole o comando abaixo. No Windows, siga a página de instalação dos links no fim do guia.</p>
+<p>Depois, crie uma pasta só pros seus vídeos, entre nela pelo Terminal e digite claude. Tudo o que você pedir vai acontecer dentro dessa pasta.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · 01. Apify Reel Scraper</h2>
+<p>Puxa a transcrição de um reel</p>
+<p>A Apify tem um robô pronto (Instagram Reel Scraper) que pega os dados de um reel público e, com a opção de transcrição ligada, o texto do áudio. A transcrição é cobrada por minuto de áudio, e a conta grátis vem com crédito todo mês.</p>
+<p>Pra ligar no Claude Code, crie a conta na Apify e rode o comando abaixo uma vez. Ele abre o navegador pra você autorizar.</p>
+<div class="lbl2">Conectar a Apify + prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add apify &quot;https://mcp.apify.com&quot; -t http
+
+PROMPT:
+Use o Instagram Reel Scraper da Apify, com a transcrição ligada, no reel [cole o link]. Me mostre as 3 primeiras frases e responda: o que eu estou esperando descobrir assistindo esse começo? Depois escreva 3 ganchos pro meu vídeo sobre [seu tema] usando a mesma pergunta, sem copiar as frases dele.</div></div>
+<h2>03 · 02. yt-dlp</h2>
+<p>Traz de volta os vídeos que você já postou</p>
+<p>Programa que baixa vídeo de um link. Use pra trazer pra pasta os seus próprios vídeos já publicados e reaproveitar um trecho. Vídeo de outra pessoa não é seu pra reusar.</p>
+<div class="lbl2">Instalar + prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">brew install yt-dlp
+
+PROMPT:
+Baixe com o yt-dlp o meu vídeo [cole o link] pra esta pasta. Depois ache os 3 segundos em que eu mostro [o resultado / a demonstração] e salve só esse trecho como trecho_demo.mp4.</div></div>
+<h2>04 · 03. Whisper</h2>
+<p>A sua fala vira texto com o tempo de cada trecho</p>
+<p>Modelo de transcrição da OpenAI, de código aberto, que roda no seu computador. Com a opção de tempo por palavra, o Claude sabe em que segundo você fala cada coisa, e é isso que permite cortar no lugar certo.</p>
+<div class="lbl2">Instalar + prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pip install -U openai-whisper
+
+PROMPT:
+Transcreva o meu_video.mov com o Whisper, em português, com o tempo de cada palavra (--word_timestamps True). Depois me responda: em que segundo eu paro de apresentar o assunto e começo a mostrar alguma coisa de verdade?</div></div>
+<h2>05 · 04. FFmpeg</h2>
+<p>Corta, junta e converte vídeo sem abrir editor</p>
+<p>O programa que está por trás de quase todo editor de vídeo. O Claude Code escreve o comando por você: é só dizer onde cortar.</p>
+<div class="lbl2">Instalar + prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">brew install ffmpeg
+
+PROMPT:
+Com o FFmpeg, faça uma versão do meu_video.mov que comece em 00:18 (o momento da demonstração) e depois volte pro começo da minha explicação. Salve como abertura_nova.mp4, sem perder qualidade, e me diga a duração final.</div></div>
+<h2>06 · 05. Anatomy</h2>
+<p>Desenha a coisa que você está explicando</p>
+<p>Skill que monta ilustrações técnicas detalhadas, peça por peça, com vista em corte e partes que se mexem. Ótima pra mostrar por dentro aquilo que você explica.</p>
+<div class="lbl2">Instalar + prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add wheresryan22/anatomy -g -a claude-code
+
+PROMPT:
+/anatomy desenhe uma câmera fotográfica em vista em corte, mostrando a lente, o obturador e o sensor, com o nome de cada peça. Fundo escuro, formato vertical.</div></div>
+<h2>07 · 06. HyperFrames</h2>
+<p>Anima e transforma em vídeo</p>
+<p>Ferramenta de código aberto da HeyGen que transforma uma página com animação em vídeo MP4. Com as skills dela, o Claude Code monta o movimento e gera o arquivo. Precisa do Node.js 22.19 ou mais novo e do FFmpeg.</p>
+<div class="lbl2">Instalar + prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add heygen-com/hyperframes
+
+PROMPT:
+Usando /hyperframes, anime a ilustração da câmera: o obturador abre em 1,2 s e fecha em 1,8 s, exatamente quando eu digo &quot;é aqui que a luz entra&quot; no meu_video.mov. Gere um MP4 vertical de 3 segundos.</div></div>
+<h2>08 · 07. rembg</h2>
+<p>Recorta você do fundo</p>
+<p>Programa gratuito que tira o fundo de uma imagem. Com você recortado, o Claude consegue te pôr do lado da demonstração, e o seu rosto e o detalhe dividem o quadro.</p>
+<div class="lbl2">Instalar + prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pip install &quot;rembg[cpu,cli]&quot;
+
+PROMPT:
+Pegue um quadro do meu_video.mov em que eu estou parado, tire o fundo com o rembg e salve como eu_recortado.png. Depois monte uma cena vertical comigo à esquerda e a ilustração da câmera à direita.</div></div>
+<h2>09 · 08. Apple Design</h2>
+<p>Letra, espaço e movimento no estilo da Apple</p>
+<p>Skill do designer Emil Kowalski (pacote emilkowalski/skills) que ensina o Claude a usar tipografia, espaçamento e animação como nas palestras de design da Apple. Use pra deixar textos e legendas limpos.</p>
+<div class="lbl2">Instalar + prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills@latest add emilkowalski/skills
+
+PROMPT:
+Use a skill apple-design pra revisar o texto e as legendas da minha cena. Regra principal: nenhuma palavra em cima do obturador. Ajuste tamanho, espaço e o jeito que cada texto entra.</div></div>
+<h2>10 · 09. Earshot</h2>
+<p>Efeito sonoro a partir de uma frase</p>
+<p>Ferramenta de código aberto que cria efeitos sonoros no seu computador a partir de uma descrição em palavras. O som que ela gera é seu pra usar.</p>
+<div class="lbl2">Instalar + prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Leonxlnx/earshot
+pip install &quot;earshot @ git+https://github.com/Leonxlnx/earshot&quot;
+
+PROMPT:
+Com o earshot, faça o som de um clique de obturador de câmera e ponha exatamente no quadro em que o obturador fecha. Depois faça uma versão com o clique meio segundo atrasado pra eu comparar.</div></div>
+<h2>11 · 10. Remotion</h2>
+<p>Junta tudo e gera o MP4 final</p>
+<p>Ferramenta que monta vídeo com código: o Claude Code coloca o vídeo, as legendas, a animação e o som na linha do tempo e gera o arquivo final. Grátis pra pessoa física e empresa de até 3 pessoas; empresa maior precisa de licença.</p>
+<div class="lbl2">Instalar + prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add remotion-dev/skills
+
+PROMPT:
+Crie um projeto Remotion vertical (1080x1920) que junte o meu_video.mov, as legendas da transcrição do Whisper, a animação da câmera e o clique do obturador. Me mostre a prévia e depois gere o MP4 final.</div></div>
+<h2>12 · Teste isso primeiro</h2>
+<p>Um corte antes de automatizar tudo</p>
+<p>Antes de montar o processo inteiro, teste com um vídeo só. Ponha o vídeo na pasta, abra o Claude Code nela e mande o pedido do slide 7. Ele usa o Whisper e o FFmpeg, e você vê na hora se a ideia funciona.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faz duas aberturas pro meu_video.mov. A primeira começa na minha explicação. A segunda começa no momento em que eu mostro o resultado. Depois me diz qual prende mais nos 3 primeiros segundos e por quê.</div></div>
+<p>Bônus: pra editar com menos retrabalho
+Uma pasta por vídeo</p>
+<p>Bruto, transcrição, cortes e versão final na mesma pasta. O Claude Code se acha melhor e você não perde nada.</p>
+<p>Peça a prévia antes do final</p>
+<p>Gerar o vídeo completo demora. Peça primeiro uma prévia em tamanho menor e só gere o final quando estiver bom.</p>
+<p>Guarde o que deu certo</p>
+<p>Achou um jeito de legendar ou cortar que você curte? Peça: transforme isso numa skill minha. Na próxima vez, é só chamar.</p>
+<p>Confira o que o vídeo afirma</p>
+<p>A IA corta e monta, mas o conteúdo é seu. Assista à versão final inteira antes de postar.</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale as 10 no primeiro dia. Comece pelo Whisper e o FFmpeg: com só os dois, o Claude Code já acha a sua melhor abertura e corta o vídeo. Quando isso virar rotina, vá somando as outras, uma por vez.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://apify.com/apify/instagram-reel-scraper">Instagram Reel Scraper Apify</a><span>apify.com</span></li><li><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp GitHub</a><span>github.com</span></li><li><a href="https://github.com/openai/whisper">Whisper GitHub (OpenAI)</a><span>github.com</span></li><li><a href="https://ffmpeg.org">FFmpeg Site oficial</a><span>ffmpeg.org</span></li><li><a href="https://github.com/wheresryan22/anatomy">Anatomy GitHub</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames GitHub (HeyGen)</a><span>github.com</span></li><li><a href="https://github.com/danielgatis/rembg">rembg GitHub</a><span>github.com</span></li><li><a href="https://github.com/emilkowalski/skills">Apple Design (emilkowalski/skills) GitHub</a><span>github.com</span></li><li><a href="https://github.com/Leonxlnx/earshot">Earshot GitHub</a><span>github.com</span></li><li><a href="https://www.remotion.dev">Remotion Site oficial</a><span>remotion.dev</span></li><li><a href="https://www.instagram.com/p/DgnLRRcievk/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

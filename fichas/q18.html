@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q18 · O kit de agentes do Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O kit de agentes do Claude Code</h1><p class="meta-line"><span class="id">q18</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q18/obrigado">ver original</a></p><div class="raw"><p>Toda sessão do Claude Code começa do zero: ele não lembra da conversa de ontem. O que passa de uma sessão pra outra é o que fica em arquivo, nas pastas certas.</p>
+<p>São 5 camadas. O CLAUDE.md é a memória que carrega sempre. As skills entram só quando o assunto aparece. Os hooks são regras que rodam sempre, sem depender da IA. Os subagentes trabalham numa janela de contexto separada. E os plugins empacotam tudo pro seu time.</p>
+<p>Abaixo está a estrutura de pastas e um exemplo de cada arquivo. Os exemplos são de um projeto de site de loja; troque pelo seu. Não precisa montar as 5 hoje: comece pela primeira.</p>
+<p>Passo a passo</p>
+<h2>01 · A estrutura de pastas</h2>
+<p>O mapa de onde fica cada coisa</p>
+<p>A pasta .claude/ fica dentro do seu projeto. A pasta ~/.claude/ é a sua pasta pessoal: o que você põe nela vale em todos os seus projetos. O meu-plugin/ é uma pasta à parte, pra quando você quiser distribuir o kit.</p>
+<div class="lbl2">Estrutura de pastas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">seu-projeto/
+├── CLAUDE.md
+└── .claude/
+    ├── settings.json
+    ├── rules/
+    │   └── textos.md
+    ├── skills/
+    │   └── relatorio-semanal/
+    │       ├── SKILL.md
+    │       └── reference.md
+    ├── hooks/
+    │   └── bloquear-rm.sh
+    └── agents/
+        └── revisor.md
+
+~/.claude/
+├── CLAUDE.md
+├── skills/
+└── agents/
+
+meu-plugin/
+├── .claude-plugin/
+│   └── plugin.json
+├── skills/
+├── agents/
+└── hooks/
+    └── hooks.json</div></div>
+<p>Camada 1: CLAUDE.md (e, se quiser, as regras de rules/). Camada 2: a pasta skills/. Camada 3: o registro no settings.json e o script em hooks/. Camada 4: a pasta agents/. Camada 5: a pasta meu-plugin/.</p>
+<p>rules/ e o reference.md da skill são opcionais: crie só se precisar.</p>
+<h2>02 · Camada 1: o CLAUDE.md</h2>
+<p>A memória que carrega em toda sessão</p>
+<p>Crie o arquivo CLAUDE.md na raiz do projeto (ou em .claude/CLAUDE.md). Ponha só o que o Claude precisa saber em toda sessão: comandos, padrões e como o projeto se organiza. A documentação recomenda menos de 200 linhas.</p>
+<p>Atalho: rode /init dentro do Claude Code e ele escreve um primeiro CLAUDE.md olhando o seu projeto. Depois é só ajustar.</p>
+<div class="lbl2">CLAUDE.md (exemplo)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Projeto: site da loja
+
+## Comandos
+- Rodar o site no computador: npm run dev
+- Rodar os testes: npm test
+- Publicar: só depois de os testes passarem
+
+## Padrões
+- Textos do site em português, tom próximo, frases curtas
+- Nomes de arquivo em minúsculas, com hífen: pagina-produto.html
+- Nunca apague arquivos da pasta fotos/ sem me perguntar
+
+## Arquitetura
+- paginas/: uma página por arquivo
+- estilos/: as cores e fontes ficam todas em estilos/marca.css
+- dados/produtos.json: a lista de produtos (preço e estoque)</div></div>
+<p>Pra ter regras suas em todos os projetos, crie também o ~/.claude/CLAUDE.md com o seu jeito de trabalhar. Pra conferir o que carregou, rode /context all e veja a lista Memory files.</p>
+<h2>03 · Regras por assunto em .claude/rules/</h2>
+<p>Pra o CLAUDE.md não virar um livro</p>
+<p>Cada arquivo .md dentro de .claude/rules/ é uma regra. Sem o campo paths, ela carrega sempre, igual ao CLAUDE.md. Com o paths, ela só entra quando o Claude mexe nos arquivos que batem com o padrão.</p>
+<div class="lbl2">.claude/rules/textos.md (exemplo)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+paths:
+  - &quot;paginas/**/*.html&quot;
+---
+
+# Regras pros textos das páginas
+
+- Título com no máximo 8 palavras
+- Todo botão diz o que acontece ao clicar (&quot;Comprar agora&quot;, não &quot;Clique aqui&quot;)
+- Preço sempre com R$ e vírgula: R$ 49,90</div></div>
+<h2>04 · Camada 2: uma skill</h2>
+<p>Conhecimento que só entra quando o assunto aparece</p>
+<p>Crie a pasta .claude/skills/relatorio-semanal/ e, dentro dela, o SKILL.md. A description é o que o Claude compara com o seu pedido pra decidir se usa a skill. O nome da pasta vira o comando: você também pode chamar com /relatorio-semanal.</p>
+<p>Na mesma pasta podem ficar arquivos de apoio, como reference.md, examples.md e uma pasta scripts/. Eles só são lidos quando a skill precisa.</p>
+<div class="lbl2">.claude/skills/relatorio-semanal/SKILL.md (exemplo)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: relatorio-semanal
+description: Monta o relatório semanal de vendas a partir da planilha da pasta dados/. Use quando eu pedir o relatório da semana, o resumo de vendas ou os números da semana.
+---
+
+# Relatório semanal
+
+1. Abra a planilha mais recente da pasta dados/.
+2. Some as vendas por produto e compare com a semana anterior.
+3. Escreva o relatório neste formato:
+   - Total da semana e a diferença pra semana passada
+   - Os 3 produtos que mais venderam
+   - Um alerta, se algum produto caiu mais de 20%
+4. Salve em relatorios/semana-AAAA-MM-DD.md.
+
+Pro modelo completo do relatório, veja reference.md.</div></div>
+<p>Pra uma skill valer em todos os projetos, salve em ~/.claude/skills/ em vez de .claude/skills/.</p>
+<h2>05 · Camada 3: um hook (parte 1, o registro)</h2>
+<p>Uma regra que roda sempre, sem depender da IA</p>
+<p>Hook é registrado no settings.json. Este exemplo vigia a ferramenta Bash (o matcher) e só dispara quando o comando começa com rm (o if). Aí ele roda o script da parte 2 antes do comando acontecer.</p>
+<p>Salve em .claude/settings.json no projeto. Se o arquivo já existe com outras coisas, acrescente só o bloco hooks.</p>
+<div class="lbl2">.claude/settings.json (exemplo)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;hooks&quot;: {
+    &quot;PreToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Bash&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;if&quot;: &quot;Bash(rm *)&quot;,
+            &quot;command&quot;: &quot;${CLAUDE_PROJECT_DIR}/.claude/hooks/bloquear-rm.sh&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<h2>06 · Camada 3: um hook (parte 2, o script)</h2>
+<p>O que acontece quando o hook dispara</p>
+<p>O script lê o comando que o Claude ia rodar. Se tiver rm -rf, ele devolve deny e o comando é barrado. Se não tiver, sai sem fazer nada e tudo segue normal.</p>
+<div class="lbl2">.claude/hooks/bloquear-rm.sh (exemplo)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">#!/bin/bash
+# .claude/hooks/bloquear-rm.sh
+COMMAND=$(jq -r &#x27;.tool_input.command&#x27;)
+
+if echo &quot;$COMMAND&quot; | grep -q &#x27;rm -rf&#x27;; then
+  jq -n &#x27;{
+    hookSpecificOutput: {
+      hookEventName: &quot;PreToolUse&quot;,
+      permissionDecision: &quot;deny&quot;,
+      permissionDecisionReason: &quot;Comando destrutivo barrado pelo hook&quot;
+    }
+  }&#x27;
+else
+  exit 0
+fi</div></div>
+<p>Deixe o script executável com chmod +x .claude/hooks/bloquear-rm.sh. Ele usa o programa jq pra ler os dados; no Mac, instale com brew install jq.</p>
+<p>Outros momentos em que um hook pode rodar: PostToolUse (depois de usar uma ferramenta), SessionStart (quando a sessão começa; o que o script escreve vira contexto pro Claude), Stop (quando o Claude termina a resposta) e SubagentStop (quando um subagente termina).</p>
+<h2>07 · Camada 4: um subagente</h2>
+<p>Trabalho separado, que devolve só o resultado</p>
+<p>Crie o arquivo em .claude/agents/revisor.md. O subagente roda na própria janela de contexto, com as instruções e as ferramentas que você definir, e devolve só o resultado pra sua conversa principal. Este aqui só pode ler (tools: Read, Glob, Grep).</p>
+<div class="lbl2">.claude/agents/revisor.md (exemplo)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: revisor
+description: Revisa as mudanças do projeto contra as regras do CLAUDE.md e aponta o que está fora do padrão. Use depois de terminar uma tarefa, antes de publicar.
+tools: Read, Glob, Grep
+model: sonnet
+---
+
+Você é o revisor deste projeto. Quando for chamado:
+
+1. Leia o CLAUDE.md e as regras de .claude/rules/.
+2. Olhe os arquivos que mudaram nesta tarefa.
+3. Liste o que está fora do padrão, com o arquivo e a linha.
+4. Diga o que está bom em uma frase.
+
+Você só lê: não altere nenhum arquivo. Devolva um resumo curto.</div></div>
+<p>O Claude chama o subagente sozinho quando a tarefa bate com a description, ou você pede: “usa o revisor pra conferir o que mudou”. O Claude Code já vem com alguns prontos, como o Explore, que busca no projeto sem alterar nada. Pra valer em todos os projetos, salve em ~/.claude/agents/.</p>
+<h2>08 · Camada 5: um plugin</h2>
+<p>O kit inteiro num pacote, pro time</p>
+<p>Plugin é uma pasta com um manifesto em .claude-plugin/plugin.json e as pastas das camadas: skills/, agents/, hooks/hooks.json e, se quiser, .mcp.json com conexões a ferramentas de fora. O nome do plugin vira prefixo: a skill vira /meu-plugin:relatorio-semanal.</p>
+<div class="lbl2">meu-plugin/.claude-plugin/plugin.json (exemplo)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;name&quot;: &quot;meu-plugin&quot;,
+  &quot;description&quot;: &quot;As skills, os agentes e os hooks do nosso time&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;author&quot;: {
+    &quot;name&quot;: &quot;Seu Nome&quot;
+  }
+}</div></div>
+<p>Pra testar sem instalar, abra o Claude Code com claude --plugin-dir ./meu-plugin. Pra instalar plugins prontos, rode /plugin e veja a aba Discover, ou use /plugin install commit-commands@claude-plugins-official. Pra distribuir o seu, publique um catálogo (.claude-plugin/marketplace.json) num repositório; o time adiciona com /plugin marketplace add dono/repositorio.</p>
+<p>Bônus: o que mais ajuda o Claude a lembrar
+Memória automática</p>
+<p>Além do CLAUDE.md, o Claude Code anota sozinho o que aprende com as suas correções e preferências (a auto memory). Ela vem ligada nas sessões locais. Pra ver ou desligar, rode /memory.</p>
+<p>Pedido x hook</p>
+<p>O CLAUDE.md é orientação: o Claude segue, mas não é trava. Se algo nunca pode acontecer (apagar uma pasta, publicar sem teste), use um hook.</p>
+<p>Ferramentas de fora (MCP)</p>
+<p>Pra o Claude Code acessar GitHub, banco de dados ou outras APIs, você conecta um servidor MCP. Ele pode ir junto no plugin, no .mcp.json.</p>
+<p>Por onde começar</p>
+<p>Hoje: rode /init e revise o CLAUDE.md. Na semana que vem: transforme o pedido que você mais repete numa skill. O resto vem quando precisar.</p>
+<p>DICA DO GUTIN</p>
+<p>Toda vez que você repetir a mesma explicação pro Claude, pare e pergunte: isso é fato do projeto (vai pro CLAUDE.md), é um passo a passo (vira skill) ou é uma regra que nunca pode falhar (vira hook)? Em poucas semanas o seu Claude Code começa cada sessão sabendo o que precisa.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/memory">Como o Claude lembra do seu projeto (CLAUDE.md) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/hooks-guide">Hooks: guia com exemplos Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/plugins">Plugins Documentação do Claude Code</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
