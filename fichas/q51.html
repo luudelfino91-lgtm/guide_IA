@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q51 · O mapa pra editar vídeo com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O mapa pra editar vídeo com o Claude</h1><p class="meta-line"><span class="id">q51</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q51/obrigado">ver original</a></p><div class="raw"><p>Editar vídeo com o Claude não é apertar um botão mágico: é deixar o Claude Code (o Claude que trabalha direto no seu computador) usar ferramentas gratuitas de edição por você. Você pede em português, ele roda as ferramentas, corta, legenda e te devolve o vídeo.</p>
+<p>Este guia segue as 10 etapas do carrossel. Em cada uma, você vê o que cada ferramenta faz, o link e, nas principais, o comando pra instalar. Os números com ★ são as estrelas no GitHub (uma espécie de curtida dos programadores), conferidas em 06/12/2026.</p>
+<p>O que é pago e o que não é: as 32 ferramentas são abertas e grátis pra uso pessoal (o Remotion cobra licença de empresa com mais de 3 funcionários, e algumas usam serviços pagos de IA, avisados abaixo). O Claude Code pede um plano pago do Claude (Pro ou acima): o plano grátis não inclui.</p>
+<p>Do bruto ao post, etapa por etapa</p>
+<h2>01 · Antes de começar</h2>
+<p>Instale o Claude Code e o FFmpeg</p>
+<p>O Claude Code é o que faz o trabalho pesado: ele instala as ferramentas, roda os comandos e confere o resultado. O FFmpeg é o canivete suíço do vídeo, e quase tudo deste guia usa ele por baixo.</p>
+<p>No Mac, abra o app Terminal e cole as linhas abaixo, uma de cada vez. A primeira instala o Claude Code (comando oficial da Anthropic), a segunda instala o FFmpeg pelo Homebrew. No Windows, o site do Claude Code mostra o comando certo.</p>
+<div class="lbl2">Comandos pra colar no Terminal (Mac)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash
+brew install ffmpeg</div></div>
+<p>Depois, crie uma pasta pro vídeo, entre nela pelo Terminal e digite claude. Daí em diante, é conversa: você pode pedir pro próprio Claude instalar qualquer ferramenta deste guia.</p>
+<h2>02 · 01 · Gravar</h2>
+<p>Grave limpo e fácil de editar</p>
+<p>OBS Studio (★ 80,6 mil): grava a tela e a câmera, de graça. Serve pra tutorial, aula e vídeo de tela.</p>
+<p>Os truques do carrossel: grave 3 tentativas de cada frase (depois o Claude escolhe a melhor); bata uma palma no começo, que vira o ponto de sincronia entre câmera e microfone; trave o foco e a exposição do celular pra imagem não ficar mudando; grave já em 1080×1920 (vertical); grave a tela em 2× a resolução, pra dar zoom sem perder nitidez; nunca mexa no arquivo bruto (trabalhe numa cópia) e faça backup antes de editar.</p>
+<h2>03 · 02 · Transcrever</h2>
+<p>Tire o texto exato do vídeo</p>
+<p>Whisper (★ 114 mil), da OpenAI: transforma a fala em texto, rodando no seu próprio computador. faster-whisper (★ 27,3 mil): a mesma coisa, bem mais rápido. WhisperX (★ 26,6 mil): dá o tempo exato de cada palavra, o que permite cortar e legendar com precisão.</p>
+<p>Com o texto e o tempo de cada palavra, você edita pelo texto: apaga a frase na transcrição e o corte acontece no vídeo. Peça pro Claude achar a melhor tentativa de cada frase e apagar cada &quot;hã&quot; e &quot;é…&quot;. Passe também uma lista de nomes certos (marcas, pessoas, termos) pra transcrição não errar.</p>
+<div class="lbl2">Instalar e transcrever com o Whisper</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pip install -U openai-whisper
+whisper video.mp4 --model turbo --language Portuguese</div></div>
+<h2>04 · 03 · Cortar</h2>
+<p>Tire o enrolado e deixe o ritmo firme</p>
+<p>FFmpeg (★ 69 mil): corta, junta e converte qualquer vídeo. LosslessCut (★ 46,8 mil): app com tela pra cortar sem perder qualidade. auto-editor (★ 6,3 mil): tira os silêncios sozinho. PySceneDetect (★ 5,8 mil): acha onde a cena muda.</p>
+<p>Os truques: corte 0,1 s antes da fala começar, pra não comer a primeira sílaba; deixe o som entrar antes da imagem na troca de cena (o tal J-cut), que dá cara de profissional; mude o quadro a cada 2–3 s; e, se o computador engasgar, edite numa cópia leve em 540p e gere o final na resolução cheia.</p>
+<div class="lbl2">Instalar e tirar os silêncios com o auto-editor (Mac)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">brew install auto-editor
+auto-editor video.mp4</div></div>
+<h2>05 · 04 · Áudio</h2>
+<p>Limpe, melhore e equilibre o som</p>
+<p>Demucs (★ 3,7 mil no repositório mantido pelo autor; o original da Meta, com 10,4 mil, foi arquivado): separa a voz da música e do barulho. resemble-enhance (★ 2,5 mil, sem atualização desde dez/2024): tira o ruído e melhora a voz. Piper (★ 6,6 mil no repositório novo; o antigo foi arquivado) e Kokoro (★ 10,6 mil, tem português do Brasil): transformam texto em voz, no seu computador.</p>
+<p>A ordem certa: tire o ruído antes de subir o volume (senão o ruído sobe junto); deixe o volume final em −14 LUFS, o padrão das redes; a música abaixa quando você fala; e corte as respirações altas.</p>
+<div class="lbl2">Separar a voz com o Demucs</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">python3 -m pip install -U demucs
+demucs --two-stems=vocals audio.mp3</div></div>
+<h2>06 · 05 · Legendas</h2>
+<p>Legenda que segura quem assiste sem som</p>
+<p>Use o WhisperX pra ter o tempo de cada palavra e mostre 2 a 3 palavras por vez, com a palavra-chave colorida. O estilo (fonte, cor, contorno) vai num arquivo .ass, e o FFmpeg grava a legenda no vídeo. Deixe 90 px de margem das bordas e nunca tampe o rosto. Confira o nome das marcas antes de gravar. Pro YouTube, mande também um arquivo .srt, que vira a legenda do próprio player.</p>
+<h2>07 · 06 · Motion</h2>
+<p>Animações e textos que se mexem</p>
+<p>HyperFrames (★ 96,7 mil), da HeyGen: editor de vídeo com IA feito pra agentes como o Claude Code. Você descreve a animação e ele gera o MP4. Remotion (★ 78 mil): faz vídeo com código; grátis pra pessoa física e empresa de até 3 funcionários. Remotion skills (★ 8,9 mil): ensina o Claude Code a usar o Remotion do jeito certo. Manim (★ 97,4 mil): o motor das animações de explicação de matemática; tem também a versão da comunidade (ManimCommunity, ★ 43,6 mil). Motion Canvas (★ 20,8 mil): animações com código e uma tela pra ver na hora.</p>
+<p>Os truques: teste em imagem antes de gerar o vídeo inteiro (é mais rápido); deixe a capa pronta no 1º quadro; e use um molde por série, pra todo vídeo sair com a mesma cara.</p>
+<div class="lbl2">Instalar o HyperFrames no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</div></div>
+<p>Pro Remotion com as skills já instaladas, o comando é npx create-video@latest --skills.</p>
+<h2>08 · 07 · Efeitos</h2>
+<p>Melhorar, recortar e dar zoom</p>
+<p>Real-ESRGAN (★ 38 mil, sem atualização desde ago/2024): aumenta a resolução de imagem e vídeo antigo. rembg (★ 26 mil): tira o fundo de imagens. Robust Video Matting (★ 9,7 mil, sem atualização desde 2024): recorta a pessoa do fundo no vídeo. MCP for Blender (★ 37,6 mil, antes chamado blender-mcp; não é oficial do Blender): liga o Claude ao Blender pra criar cenas 3D pedindo em texto.</p>
+<p>Os truques: recorte você do fundo pra pôr o texto atrás; dê zoom em cada clique nos vídeos de tela; e use uma cor só (o mesmo tratamento) no vídeo todo.</p>
+<div class="lbl2">Tirar o fundo de uma imagem com o rembg</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pip install &quot;rembg[cpu,cli]&quot;
+rembg i entrada.png saida.png</div></div>
+<h2>09 · 08 · Reaproveitar</h2>
+<p>Um vídeo longo vira vários curtos</p>
+<p>video-use (★ 32 mil), da Browser Use: edita vídeos conversando com o Claude Code. Tira &quot;hã&quot;, pausas e tentativas repetidas, ajusta a cor, põe legenda e confere cada corte. Usa a transcrição da ElevenLabs, que pede uma chave da conta deles. OpenShorts (★ 10,3 mil): transforma vídeo longo em cortes verticais com legenda e o rosto acompanhado; grátis rodando no seu computador (pede chaves de serviços de IA) ou na versão em nuvem. AI YouTube Shorts Generator (★ 6,7 mil): acha os melhores trechos e gera os cortes; grátis, mas você paga o uso das APIs de IA.</p>
+<p>Os truques: melhores momentos primeiro; rosto no centro no 9:16; legenda depois do recorte (senão ela sai cortada); o gancho é a melhor frase; e poste os 3 melhores, não todos.</p>
+<div class="lbl2">Pedido pra instalar o video-use (cole no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Set up https://github.com/browser-use/video-use for me. Read install.md first to install this repo, wire up ffmpeg, register the skill with whichever agent you&#x27;re running under, and set up the ElevenLabs API key — ask me to paste it when you need it. Then read SKILL.md for daily usage.</div></div>
+<p>Esse é o pedido oficial do README, em inglês mesmo: o Claude entende e conversa com você em português.</p>
+<h2>10 · 09 · Editores completos</h2>
+<p>Quando você quer uma linha do tempo de verdade</p>
+<p>OpenCut (★ 100 mil): o editor tipo CapCut de código aberto. Dá pra usar no navegador, em opencut.app; o repositório está sendo reescrito, e o site roda a versão clássica. OpenMontage (★ 86 mil): um sistema de produção de vídeo pra agentes, que funciona com o Claude Code. Shotcut (★ 15,9 mil) e Kdenlive (★ 6,3 mil): editores completos e grátis, pra instalar no computador. MoviePy (★ 15,3 mil): edita vídeo com Python, ótimo pro Claude automatizar. editly (★ 5,7 mil, última atualização em mai/2025): monta o vídeo a partir de um arquivo de roteiro. agent-video-toolkit (★ 3 mil, antes Claude Code Video Toolkit): o Claude Code monta o vídeo inteiro, com roteiro, voz, imagens e render. yt-dlp (★ 213 mil): baixa vídeo e áudio de sites.</p>
+<p>Duas regras: baixe só vídeo seu (ou com permissão do dono) e confira a licença de cada ferramenta antes de usar num trabalho pago.</p>
+<div class="lbl2">Instalar o OpenMontage</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/OpenMontageInc/OpenMontage.git
+cd OpenMontage
+make setup</div></div>
+<p>Depois do make setup, abra a pasta no Claude Code e peça o vídeo que você quer.</p>
+<h2>11 · 10 · Publicar</h2>
+<p>O checklist antes de postar</p>
+<p>Tenha capa em 9:16 e 16:9; o 1º quadro já é o gancho; assista no celular antes de postar; confira o volume; deixe a legenda ligada; no Instagram, teste antes com um Reel de teste (ele aparece primeiro pra quem não te segue); responda os comentários na 1ª hora; anote o resultado em 48 h; e guarde o que funcionou pra repetir no próximo.</p>
+<h2>12 · Os 5 comandos do FFmpeg</h2>
+<p>Os do carrossel, completos</p>
+<p>Troque entrada.mp4 pelo nome do seu arquivo. Cada linha é um comando separado; a linha com # explica o que vem embaixo e não precisa ser colada.</p>
+<div class="lbl2">Comandos do FFmpeg</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Cortar do segundo 10 ao 40, sem refazer o vídeo (o corte cai no quadro-chave mais perto)
+ffmpeg -ss 0:10 -to 0:40 -i entrada.mp4 -c copy corte.mp4
+
+# Volume no padrão das redes (-14 LUFS)
+ffmpeg -i entrada.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:v copy volume.mp4
+
+# Recortar o meio do vídeo deitado em vertical 9:16
+ffmpeg -i entrada.mp4 -vf &quot;crop=ih*9/16:ih&quot; -c:a copy vertical.mp4
+
+# Gravar a legenda do arquivo cap.srt no vídeo
+ffmpeg -i entrada.mp4 -vf &quot;subtitles=cap.srt&quot; -c:a copy legendado.mp4
+
+# Deixar no tamanho do Reels (1080x1920)
+ffmpeg -i entrada.mp4 -vf &quot;scale=1080:1920&quot; -c:a copy final.mp4</div></div>
+<p>Não quer decorar? Peça pro Claude: corta do segundo 10 ao 40 e ele monta o comando.</p>
+<h2>13 · Pedido 1: cortar os silêncios</h2>
+<p>Cole no Claude Code, dentro da pasta do vídeo</p>
+<p>Troque o que está entre [colchetes]. O Claude instala o que faltar, mostra o plano e só depois corta.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Nesta pasta tem o vídeo bruto [NOME DO ARQUIVO]. Transcreve com o Whisper, com o tempo de cada palavra. Acha os silêncios acima de 0,3 segundo e corta com o FFmpeg, deixando uma folga de 0,1 segundo antes e depois de cada fala, sem cortar no meio de palavra. Antes de gerar o vídeo, me mostra a lista de cortes.</div></div>
+<h2>14 · Pedido 2: ficar com a melhor tentativa</h2>
+<p>Pra quando você grava cada frase mais de uma vez</p>
+<p>É o truque das 3 tentativas da etapa 01: você grava sem medo de errar, e o Claude monta a versão limpa.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Eu gravei cada frase umas 3 vezes. Lê a transcrição, fica só com a melhor tentativa de cada frase (a completa, sem tropeço e sem &quot;hã&quot;) e monta o vídeo nessa ordem. Me mostra quais tentativas você escolheu e por quê antes de gerar.</div></div>
+<h2>15 · Pedido 3: legenda palavra por palavra</h2>
+<p>O estilo dos Reels</p>
+<p>Troque a cor e a lista de nomes. Se quiser ver antes, peça primeiro uma imagem de um quadro com a legenda.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Põe legenda no vídeo: 2 a 3 palavras por vez, sincronizadas com a fala, fonte grossa branca com contorno preto, a palavra mais importante de cada frase em [COR], na parte de baixo, com 90 px de margem e sem tampar o rosto. Usa um arquivo .ass pro estilo e grava no vídeo com o FFmpeg. Confere a grafia destes nomes: [LISTA DE NOMES].</div></div>
+<h2>16 · Pedido 4: abaixar a música quando eu falo</h2>
+<p>Trilha de fundo sem brigar com a voz</p>
+<p>Use só música que você tem direito de usar, como as trilhas liberadas das próprias redes ou de bancos sem direitos autorais.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Coloca a música [ARQUIVO DA MÚSICA] de fundo no vídeo, baixinha, e faz ela abaixar sozinha sempre que eu estiver falando. No fim, deixa o volume total em -14 LUFS e confere se não tem estalo nos cortes.</div></div>
+<h2>17 · Pedido 5: fazer 5 cortes curtos</h2>
+<p>Um vídeo longo vira vários Reels</p>
+<p>Funciona com live, aula ou podcast seu. Depois, escolha os 3 melhores pra postar.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Este vídeo é longo. Lê a transcrição e acha os 5 melhores trechos de 20 a 45 segundos: cada um começa com uma frase forte e fecha a ideia. Corta cada trecho em vertical 9:16 com o meu rosto no centro, põe legenda depois do recorte e salva como corte1.mp4 até corte5.mp4. Me mostra a lista com o começo, o fim e a primeira frase de cada um antes de gerar.</div></div>
+<h2>18 · O fluxo que se repete</h2>
+<p>Do bruto ao post, toda vez</p>
+<p>1. Instala o FFmpeg e o Whisper (uma vez só). 2. Corta pela transcrição (pedidos 1 e 2). 3. Põe legenda palavra por palavra (pedido 3). 4. Coloca as animações (HyperFrames ou Remotion). 5. Salva o molde da série. 6. Publica e revisa o resultado em 48 h.</p>
+<p>No fim de cada vídeo, peça: salva no CLAUDE.md o que eu corrigi hoje. O CLAUDE.md é o arquivo de memória do Claude Code na pasta: na próxima vez, ele já começa sabendo o seu jeito.</p>
+<p>Bônus: os truques de editor
+Edite pelo texto</p>
+<p>Ler a transcrição e apagar frases é muito mais rápido do que caçar o corte na linha do tempo. Deixe o Claude fazer o corte.</p>
+<p>Teste em imagem antes</p>
+<p>Antes de gerar o vídeo inteiro, peça uma imagem de um quadro da animação ou da legenda. Acertou? Aí gera o vídeo.</p>
+<p>Som antes da imagem</p>
+<p>Na troca de cena, deixe a fala da próxima cena começar um instante antes da imagem trocar. É o J-cut, e dá cara de profissional.</p>
+<p>Ruído primeiro, volume depois</p>
+<p>Se você sobe o volume antes de limpar, o ruído sobe junto. Limpe primeiro, depois ajuste pra -14 LUFS.</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale as 32 de uma vez. Comece com FFmpeg + Whisper + Claude Code e os pedidos 1 a 3: só isso já tira os silêncios, escolhe a melhor tentativa e legenda o seu Reels. Quando esse fluxo estiver redondo, acrescente uma ferramenta por vez.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://github.com/obsproject/obs-studio">OBS Studio 01 Gravar</a><span>github.com</span></li><li><a href="https://github.com/openai/whisper">Whisper 02 Transcrever</a><span>github.com</span></li><li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper 02 Transcrever</a><span>github.com</span></li><li><a href="https://github.com/m-bain/whisperX">WhisperX 02 Transcrever</a><span>github.com</span></li><li><a href="https://ffmpeg.org">FFmpeg 03 Cortar</a><span>ffmpeg.org</span></li><li><a href="https://github.com/mifi/lossless-cut">LosslessCut 03 Cortar</a><span>github.com</span></li><li><a href="https://github.com/WyattBlue/auto-editor">auto-editor 03 Cortar</a><span>github.com</span></li><li><a href="https://github.com/Breakthrough/PySceneDetect">PySceneDetect 03 Cortar</a><span>github.com</span></li><li><a href="https://github.com/adefossez/demucs">Demucs 04 Áudio</a><span>github.com</span></li><li><a href="https://github.com/resemble-ai/resemble-enhance">resemble-enhance 04 Áudio</a><span>github.com</span></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper 04 Áudio</a><span>github.com</span></li><li><a href="https://github.com/hexgrad/kokoro">Kokoro 04 Áudio</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames 06 Motion</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/remotion">Remotion 06 Motion</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/skills">Remotion skills 06 Motion</a><span>github.com</span></li><li><a href="https://github.com/3b1b/manim">Manim 06 Motion</a><span>github.com</span></li><li><a href="https://github.com/motion-canvas/motion-canvas">Motion Canvas 06 Motion</a><span>github.com</span></li><li><a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN 07 Efeitos</a><span>github.com</span></li><li><a href="https://github.com/danielgatis/rembg">rembg 07 Efeitos</a><span>github.com</span></li><li><a href="https://github.com/PeterL1n/RobustVideoMatting">Robust Video Matting 07 Efeitos</a><span>github.com</span></li><li><a href="https://github.com/ahujasid/mcp-for-blender">MCP for Blender 07 Efeitos</a><span>github.com</span></li><li><a href="https://github.com/browser-use/video-use">video-use 08 Reaproveitar</a><span>github.com</span></li><li><a href="https://github.com/mutonby/openshorts">OpenShorts 08 Reaproveitar</a><span>github.com</span></li><li><a href="https://github.com/Anil-matcha/AI-Youtube-Shorts-Generator">AI YouTube Shorts Generator 08 Reaproveitar</a><span>github.com</span></li><li><a href="https://github.com/OpenCut-app/OpenCut">OpenCut 09 Editores</a><span>github.com</span></li><li><a href="https://github.com/OpenMontageInc/OpenMontage">OpenMontage 09 Editores</a><span>github.com</span></li><li><a href="https://github.com/mltframework/shotcut">Shotcut 09 Editores</a><span>github.com</span></li><li><a href="https://github.com/Zulko/moviepy">MoviePy 09 Editores</a><span>github.com</span></li><li><a href="https://github.com/KDE/kdenlive">Kdenlive 09 Editores</a><span>github.com</span></li><li><a href="https://github.com/mifi/editly">editly 09 Editores</a><span>github.com</span></li><li><a href="https://github.com/digitalsamba/agent-video-toolkit">agent-video-toolkit 09 Editores</a><span>github.com</span></li><li><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp 09 Editores</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q25 · Sua agência de IA com 283 agentes no Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Sua agência de IA com 283 agentes no Claude Code</h1><p class="meta-line"><span class="id">q25</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q25/obrigado">ver original</a></p><div class="raw"><p>O The Agency é um projeto de código aberto e grátis (licença MIT) com 283 agentes prontos, separados em 18 divisões: engenharia, design, marketing, vendas, segurança, testes, finanças e mais. Em 07/12/2026 ele tinha 173.399 estrelas no GitHub.</p>
+<p>Cada agente é um arquivo de instruções: diz pra IA quem ela é naquela tarefa, como trabalha e o que precisa entregar. No Claude Code, esses arquivos viram subagentes: especialistas que o Claude chama pra fazer uma parte do trabalho.</p>
+<p>Pra usar, você precisa do Claude Code instalado e de uma conta paga do Claude (Pro, Max, Ultra, Team ou Enterprise) ou de uma conta da Claude Console. Os agentes também funcionam no Cursor, no Codex, no Gemini CLI e em outros, mas aqui o foco é o Claude Code.</p>
+<p>Do zero ao primeiro projeto</p>
+<h2>01 · Instale o Claude Code</h2>
+<p>Se ele já está no seu computador, pule pro passo 2</p>
+<p>Abra o Terminal (no Mac) ou o PowerShell (no Windows), cole o comando do seu sistema e aperte Enter. Na primeira vez que você abrir o Claude Code, ele pede pra entrar na sua conta pelo navegador.</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Mac e Linux
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Windows (PowerShell)
+irm https://claude.ai/install.ps1 | iex</div></div>
+<h2>02 · Jeito 1: o app, sem terminal</h2>
+<p>O caminho mais fácil, pra Mac, Windows e Linux</p>
+<p>O criador do projeto fez um app chamado Agency Agents. Ele mostra todos os agentes, instala no Claude Code com um clique e atualiza sozinho quando sai agente novo.</p>
+<p>Baixe a versão do seu sistema na página de downloads (link no fim do guia), abra o app, escolha o Claude Code como destino e instale o time inteiro ou só as divisões que quiser.</p>
+<div class="lbl2">Opcional: no Mac, com o Homebrew</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">brew install --cask msitarzewski/agency-agents/agency-agents</div></div>
+<h2>03 · Jeito 2: pelo terminal</h2>
+<p>Pra Mac e Linux (no Windows, use o app)</p>
+<p>Os comandos abaixo baixam o projeto e copiam os 283 agentes pra pasta ~/.claude/agents, onde o Claude Code procura os seus subagentes. Assim eles valem em todos os seus projetos.</p>
+<div class="lbl2">Comandos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/msitarzewski/agency-agents.git
+cd agency-agents
+./scripts/install.sh --tool claude-code</div></div>
+<p>Prefere escolher na hora? Rode só ./scripts/install.sh: ele abre um assistente que pergunta as ferramentas e os times. E ./scripts/install.sh --list teams mostra cada divisão com o número de agentes.</p>
+<h2>04 · Ou instale só o time que você precisa</h2>
+<p>Os agentes do carrossel, ou uma divisão inteira</p>
+<p>Não precisa instalar os 283. O comando abaixo instala só os 6 primeiros contratados do carrossel, o maestro e os 3 agentes que ele usa pra planejar e testar. Rode de dentro da pasta agency-agents do passo anterior.</p>
+<div class="lbl2">Os 10 agentes do carrossel</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">./scripts/install.sh --tool claude-code --agent frontend-developer,ui-designer,reality-checker,ai-generated-code-security-auditor,reddit-community-builder,ad-creative-strategist,agents-orchestrator,senior-project-manager,ux-architect,evidence-collector</div></div>
+<p>Pra pegar divisões inteiras, troque --agent por --division com os nomes separados por vírgula. Exemplo, só engenharia e marketing: --division engineering,marketing.</p>
+<h2>05 · Confira se o time chegou</h2>
+<p>Os agentes aparecem pelo nome</p>
+<p>Abra o Claude Code numa pasta de projeto e digite @. Os subagentes instalados aparecem na lista, junto com os arquivos. Também dá pra perguntar: quais subagentes você tem disponíveis?</p>
+<p>Pra chamar um agente, é só dizer o nome dele no pedido. O Claude entende e passa a tarefa pra ele.</p>
+<div class="lbl2">Exemplo pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o subagente UI Designer pra criar o padrão visual da minha página de vendas: cores, fontes e botões.</div></div>
+<h2>06 · Escreva a meta do projeto</h2>
+<p>O maestro trabalha a partir de um arquivo com a descrição</p>
+<p>O maestro é o Agents Orchestrator. Ele não começa do nada: lê um arquivo com o que você quer construir. Peça pro próprio Claude criar esse arquivo. Troque o que está entre [colchetes].</p>
+<div class="lbl2">Prompt 1 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo project-specs/meu-projeto-setup.md com a descrição deste projeto: [O QUE VOCÊ QUER CONSTRUIR, EX.: UMA PÁGINA DE VENDAS PARA O MEU CURSO DE CONFEITARIA]. Inclua quem vai usar, as páginas ou telas, o que cada uma precisa ter, o visual que eu quero e o que conta como pronto. Me faça até 5 perguntas antes de escrever, se faltar informação.</div></div>
+<h2>07 · Dê a meta pro maestro</h2>
+<p>Ele divide o trabalho e cobra cada parte</p>
+<p>Agora chame o maestro. Ele passa o plano pro gerente de projeto, a estrutura pro arquiteto de UX, e manda um desenvolvedor fazer tarefa por tarefa. Cada tarefa é testada antes de seguir pra próxima, e no fim o Reality Checker confere se está pronto de verdade.</p>
+<div class="lbl2">Prompt 2 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o subagente Agents Orchestrator pra executar o projeto descrito em project-specs/meu-projeto-setup.md. Siga esta ordem: Senior Project Manager cria a lista de tarefas, UX Architect monta a estrutura, um desenvolvedor faz uma tarefa por vez e o Evidence Collector testa cada uma antes de passar pra próxima. No fim, o Reality Checker faz a conferência final. Me mostre o andamento a cada tarefa concluída.</div></div>
+<p>O maestro trabalha sozinho, mas não às cegas: acompanhe o andamento e responda quando ele pedir uma decisão. Projetos grandes levam tempo e gastam mais do limite do seu plano, então comece por algo pequeno.</p>
+<p>Bônus: os 6 primeiros contratados
+Frontend Developer</p>
+<p>Monta as telas do seu site ou app. Peça: use o Frontend Developer pra criar a página inicial do meu site.</p>
+<p>UI Designer</p>
+<p>Cria o padrão visual: cores, fontes, botões e componentes que se repetem em todas as telas.</p>
+<p>Reality Checker</p>
+<p>O mais exigente do time: só aprova com prova de que funciona. Chame antes de publicar qualquer coisa.</p>
+<p>AI-Generated Code Security Auditor</p>
+<p>Procura senha exposta e brecha de segurança no código que a IA escreveu, e ajuda a corrigir.</p>
+<p>Reddit Community Builder</p>
+<p>Ajuda a participar das comunidades do Reddit onde seus clientes já conversam, sem parecer propaganda.</p>
+<p>Ad Creative Strategist</p>
+<p>Escreve e organiza testes de texto pra anúncios no Google, na Meta e em outras plataformas.</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale os 283 de cara só porque pode. Escolha a divisão que resolve o problema que você tem hoje, teste dois ou três agentes numa tarefa pequena e veja quem entrega. Agente bom é agente que você sabe quando chamar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/msitarzewski/agency-agents">The Agency (agency-agents) Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/msitarzewski/agency-agents-app/releases/latest">App Agency Agents Página de downloads</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DgpBIlBjgRI/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

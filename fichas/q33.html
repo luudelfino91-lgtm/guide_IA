@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q33 · Como conectar o Instagram ao Claude pela API oficial da Meta, passo a passo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como conectar o Instagram ao Claude pela API oficial da Meta, passo a passo</h1><p class="meta-line"><span class="id">q33</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q33/obrigado">ver original</a></p><div class="raw"><p>Primeiro, a verdade: hoje não existe um botão “conectar Instagram” no Claude. Os conectores oficiais da Meta são de anúncios, WhatsApp Business e ferramentas de desenvolvedor. Nenhum responde DM nem comentário.</p>
+<p>O que existe é a API oficial do Instagram, a porta que a Meta abre pra contas profissionais. Por ela dá pra ler as métricas, publicar, responder comentários e mandar mensagens. Quem monta a ligação é o Claude Code: você explica em português o que quer, e ele escreve e roda os programas pra você.</p>
+<p>Este guia vai do zero até os 4 agentes do carrossel. Tudo foi conferido nas páginas oficiais da Meta e da Anthropic em 7 de dezembro de 2026.</p>
+<p>Passo a passo</p>
+<h2>01 · Antes de tudo · O que você precisa</h2>
+<p>10 minutos de preparação</p>
+<p>Conta profissional no Instagram (comercial ou criador de conteúdo). Conta pessoal não entra na API. Pra trocar: Instagram › Configurações e atividade › Tipo de conta e ferramentas.</p>
+<p>Claude Pro ou acima. O Claude Code vem a partir do Pro; o plano grátis não tem.</p>
+<p>App do Claude no computador, na aba Code, e uma pasta vazia pro projeto (por exemplo, instagram-claude).</p>
+<p>Uma conta no Meta for Developers (developers.facebook.com). Entra com o mesmo Facebook que você já usa.</p>
+<h2>02 · Passo 1 · Cria o app na Meta</h2>
+<p>A porta oficial pro seu Instagram</p>
+<p>Em developers.facebook.com, clica em Criar app. No caso de uso, escolhe Outro; no tipo, Empresa (é o que libera o Instagram). Dá um nome e avança.</p>
+<p>Na lista de produtos, acha Instagram e clica em Configurar. Abre a Configuração da API com login do Instagram.</p>
+<p>Adiciona a sua conta do Instagram (ela precisa estar pública) e entra com ela quando pedir. É o login oficial: a sua senha fica só com o Instagram.</p>
+<p>Gera o token de acesso da sua conta nessa mesma tela. As permissões que os 4 agentes usam: instagram_business_basic, instagram_business_manage_insights, instagram_business_content_publish, instagram_business_manage_comments e instagram_business_manage_messages.</p>
+<p>Pra sua própria conta, isso basta. Pra mexer na conta de clientes, a Meta exige a análise do app (App Review) e a verificação da empresa.</p>
+<h2>03 · Passo 2 · Liga o token no Claude Code</h2>
+<p>Uma vez só</p>
+<p>O token é como uma chave da sua conta: nunca cola ele em site, grupo ou conversa com outra pessoa. Ele fica só num arquivo dentro da pasta do projeto.</p>
+<p>Abre a pasta no Claude Code e manda o pedido abaixo. Ele cria o arquivo da chave, testa a conexão e te mostra o nome da sua conta.</p>
+<p>O token vence de tempos em tempos. Quando parar de funcionar, gera outro na mesma tela da Meta e pede pro Claude trocar.</p>
+<div class="lbl2">Pedido 1 · Ligar o Instagram</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero conectar o Instagram do meu negócio pela API oficial do Instagram (login do Instagram, graph.instagram.com).
+1. Cria um arquivo .env nesta pasta com a variável IG_TOKEN e me diz onde eu colo o meu token. Não mostra o token na tela em nenhum momento.
+2. Garante que o .env nunca vai pra internet nem pro git.
+3. Testa a conexão lendo o nome de usuário e o tipo da minha conta.
+4. Me explica em português simples o que deu certo ou o que faltou.</div></div>
+<h2>04 · Agente 1 · Suas métricas, num painel</h2>
+<p>Métricas da própria API</p>
+<p>A API devolve as métricas dos seus posts e Reels: alcance, visualizações, curtidas, comentários, salvamentos e compartilhamentos.</p>
+<p>O Claude monta um painel que abre no navegador e responde perguntas sobre os seus números. Ele só lê: não muda nada na conta.</p>
+<div class="lbl2">Pedido 2 · Painel de métricas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usando a API do Instagram e o token do .env:
+1. Puxa os meus posts e Reels dos últimos 30 dias com alcance, visualizações, curtidas, comentários, salvamentos e compartilhamentos.
+2. Monta um painel.html simples, que eu abro no navegador, com um card por métrica e um gráfico de alcance por post.
+3. Me responde: qual Reels teve mais alcance este mês e o que ele tem de diferente dos outros (tema, formato, horário, legenda)?
+4. Fecha com 3 ideias de conteúdo que repetem o que deu certo.
+Usa só os dados reais da minha conta. Se faltar algum número, me avisa em vez de chutar.</div></div>
+<h2>05 · Agente 2 · Sua caixa de entrada</h2>
+<p>O Claude responde as DMs</p>
+<p>A API deixa ler as conversas e responder. Duas regras da Meta: você só responde até 24 horas depois da última mensagem da pessoa, e só vê as 20 mensagens mais recentes de cada conversa.</p>
+<p>O jeito mais simples: uma tarefa agendada no app do Claude (aba Code › Scheduled, ou Agendadas) que confere as DMs novas a cada tantos minutos e responde. Ela roda enquanto o app está aberto e o computador está ligado.</p>
+<p>Começa no modo rascunho: o Claude escreve as respostas num arquivo e você aprova. Quando confiar, libera o envio.</p>
+<p>Pra responder em segundos, 24 horas por dia, precisa de um servidor sempre ligado que recebe o aviso da Meta a cada mensagem (o “webhook”). O Claude Code monta isso também, mas aí você paga a hospedagem e o uso da API do Claude.</p>
+<div class="lbl2">Pedido 3 · Caixa de entrada</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero um agente que responde as DMs do meu Instagram pela API oficial (token no .env).
+Meu negócio: [o que você vende]. Meu tom: [próximo / direto / formal].
+Perguntas frequentes e respostas: [cola aqui preços, prazos, links e o que você responde sempre].
+1. Lê as conversas com mensagem nova que ainda não respondi.
+2. Escreve a resposta de cada uma no meu tom, usando só as informações acima. Se a pessoa perguntar algo fora disso, não inventa: marca a conversa como &quot;pra mim&quot;.
+3. Quando fizer sentido, termina com uma pergunta pra conversa continuar (por exemplo, o que a pessoa faz ou o que ela procura).
+4. Por enquanto, NÃO envia nada: salva as respostas em rascunhos.md pra eu aprovar.
+5. Respeita a janela de 24 horas da Meta: conversa mais velha que isso fica de fora.
+Depois cria uma tarefa agendada que roda isso a cada 15 minutos.</div></div>
+<h2>06 · Agente 3 · Publica enquanto você dorme</h2>
+<p>Legenda pronta e post no horário</p>
+<p>A API publica foto, carrossel e Reels. Um detalhe: a Meta busca a imagem ou o vídeo por um link público, não do seu computador. O Claude Code te ajuda a escolher onde deixar os arquivos.</p>
+<p>A API não tem agendamento. Quem guarda o dia e a hora é uma tarefa agendada, que publica na hora marcada.</p>
+<p>Quer só agendar e ver métricas, sem montar nada? Veja o atalho da Metricool no bônus.</p>
+<div class="lbl2">Pedido 4 · Fila de posts</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero uma fila de posts pro meu Instagram pela API oficial (token no .env).
+1. Cria uma pasta &quot;fila&quot; em que cada post tem a mídia (foto, carrossel ou vídeo) e um arquivo com dia e hora.
+2. Pra cada post sem legenda, escreve 3 opções no meu tom, com um convite pra comentar no final. Eu escolho uma.
+3. Me ajuda a deixar as mídias num link público, que é como a Meta pega o arquivo.
+4. Cria uma tarefa agendada que confere a fila e publica cada post no horário, e me avisa o link de cada um.
+Não publica nada que eu não aprovei.</div></div>
+<h2>07 · Agente 4 · Do comentário ao direct</h2>
+<p>O fluxo do ManyChat, montado por você</p>
+<p>A Meta chama isso de resposta privada: quem comenta a palavra recebe uma DM. A regra é uma mensagem por comentário, em até 7 dias depois do comentário.</p>
+<p>Se a pessoa responder a DM, abre a janela de 24 horas: aí o Claude manda o que ela pediu e faz a pergunta pra conversa seguir.</p>
+<p>Com a tarefa agendada, a DM chega no ciclo seguinte (a cada tantos minutos). Pra chegar em segundos, é o mesmo servidor com webhook do agente 2.</p>
+<p>Se você já usa uma ferramenta pronta como o ManyChat, ela continua valendo: o Claude entra escrevendo as mensagens.</p>
+<div class="lbl2">Pedido 5 · Comentário → direct</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero que, quando alguém comentar a palavra [INFORMAÇÃO] nos meus posts, a pessoa receba uma DM, pela API oficial do Instagram (resposta privada, token no .env).
+O que eu entrego: [o material e o link].
+1. Confere os comentários novos dos meus últimos posts e acha quem escreveu a palavra (maiúscula ou minúscula, com ou sem acento).
+2. Manda UMA resposta privada pra cada pessoa, no máximo 7 dias depois do comentário, pedindo pra ela responder [SISTEMA] pra receber.
+3. Quando a pessoa responder, manda o link e uma pergunta pra conversa seguir: [já vende pelo Instagram ou está começando?].
+4. Guarda num arquivo quem já recebeu, pra nunca mandar duas vezes.
+Primeiro me mostra as mensagens. Só envia depois do meu ok.</div></div>
+<h2>08 · Fundamental · Sem senha, sem gambiarra</h2>
+<p>Checklist de segurança</p>
+<p>Só pela API oficial e pelo login na tela da Meta ou do Instagram. App que pede a sua senha do Instagram usa acesso não oficial e pode travar a conta.</p>
+<p>O token fica só no arquivo .env da pasta. Se vazar, gera outro na Meta na hora.</p>
+<p>Começa sempre com o Claude mostrando antes de enviar. Resposta automática ruim espanta cliente.</p>
+<p>Nada de mensagem em massa pra quem não falou com você: a API só deixa responder quem puxou a conversa, e é assim que tem que ser.</p>
+<div class="lbl2">Pedido 6 · Revisão de segurança</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Revisa este projeto do Instagram e me diz, em português simples:
+1. Se o token aparece em algum lugar além do .env.
+2. Se algum agente envia mensagem ou publica sem passar pela minha aprovação.
+3. Se alguma rotina pode mandar a mesma mensagem duas vezes pra mesma pessoa.
+4. Se tudo respeita a janela de 24 horas e a regra de 1 resposta privada por comentário.
+Corrige o que achar e me mostra o que mudou.</div></div>
+<p>Bônus
+Atalho sem montar nada: Metricool</p>
+<p>Só quer métricas e posts agendados? No Claude, abre Conectores › Procurar conectores e liga a Metricool (verificada pela Anthropic). Ela não responde DMs, mas faz métricas e agendamento sem código.</p>
+<p>O seu tom num arquivo</p>
+<p>Pede pro Claude Code criar um CLAUDE.md na pasta com o seu nicho, o seu público, o seu tom e as respostas que você sempre dá. Todos os agentes passam a seguir.</p>
+<p>Relatório de segunda</p>
+<p>Cria uma tarefa agendada que roda o pedido 2 toda segunda de manhã. Você começa a semana sabendo o que repetir.</p>
+<p>DICA DO GUTIN</p>
+<p>Começa pelo agente 1, que só lê. Depois liga o 2 no modo rascunho e aprova as respostas por uma semana. Quando elas saírem do jeito que você responderia, aí sim libera o envio sozinho.</p></div><h2>Links</h2><ul class="links"><li><a href="https://developers.facebook.com/docs/instagram-platform/overview">API do Instagram (visão geral) Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/create-a-meta-app-with-instagram">Criar o app com o Instagram Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login/conversations-api">Conversas e mensagens (DMs) Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://developers.facebook.com/docs/instagram-platform/private-replies">Resposta privada (comentário → DM) Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://developers.facebook.com/documentation/mcp">Servidores MCP oficiais da Meta Meta for Developers</a><span>developers.facebook.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Tarefas agendadas no app do Claude Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/marketplace/connectors/metricool-social-media-management">Conector da Metricool claude.com</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DgpjOL4lfk6/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

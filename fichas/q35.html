@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q35 · A skill de Revisão Pós-Ação pro Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A skill de Revisão Pós-Ação pro Claude</h1><p class="meta-line"><span class="id">q35</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q35/obrigado">ver original</a></p><div class="raw"><p>Ninguém deixou o Claude burro de propósito. O que acontece é outra coisa: quanto mais longa fica a conversa, pior a IA usa o que está no meio dela. Pesquisadores de Stanford mediram isso no estudo Lost in the Middle: os modelos acertam mais quando a informação está no começo ou no fim do texto, e erram mais quando ela está no meio. A própria Anthropic chama esse efeito de context rot: quanto mais coisa na conversa, mais difícil lembrar de cada detalhe.</p>
+<p>A saída é simples: começar uma conversa nova de tempos em tempos. O problema é perder o que o Claude aprendeu no caminho. É aí que entra a Revisão Pós-Ação (After Action Review), o hábito que o Exército dos EUA usa depois de cada treino: quatro perguntas, respostas anotadas e ninguém repete o erro.</p>
+<p>Esta skill faz isso pra você. No fim de uma conversa, ela responde às quatro perguntas, transforma as respostas em lições, salva as lições num lugar que o Claude lê toda vez e escreve um resumo pra você continuar numa conversa nova e limpa.</p>
+<p>Do zero à skill funcionando</p>
+<h2>01 · As 4 perguntas da Revisão Pós-Ação</h2>
+<p>O coração do método</p>
+<p>1. O que era pra acontecer? O objetivo e o resultado esperado.</p>
+<p>2. O que aconteceu de verdade? O que saiu, o que deu certo e onde teve retrabalho.</p>
+<p>3. Por que deu diferente? A causa de cada diferença, sem procurar culpado.</p>
+<p>4. O que a gente muda da próxima vez? O que manter e o que mudar.</p>
+<p>A regra de ouro do Exército é escrever as respostas. Resposta que fica só na cabeça se perde; anotada, vira regra pra próxima vez. A skill faz exatamente isso com as suas conversas.</p>
+<h2>02 · Copie a skill</h2>
+<p>O arquivo SKILL.md completo</p>
+<p>Uma skill é um arquivo de texto chamado SKILL.md com instruções que o Claude segue quando precisa. A parte de cima (entre os ---) diz o nome e quando usar; o resto é o passo a passo. Copie o arquivo inteiro:</p>
+<div class="lbl2">SKILL.md pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: revisao-pos-acao
+description: Faz uma Revisão Pós-Ação (After Action Review) da conversa atual. Use quando o usuário pedir &quot;revisão pós-ação&quot;, &quot;revisa a conversa&quot;, &quot;o que a gente aprendeu&quot; ou disser que vai encerrar ou limpar a conversa. Responde às 4 perguntas do Exército dos EUA, transforma as respostas em lições e salva as lições para a próxima conversa.
+---
+
+# Revisão Pós-Ação
+
+Revise esta conversa como numa Revisão Pós-Ação do Exército: sem procurar culpado, só pra aprender. Use apenas o que aconteceu de verdade nesta conversa. Não invente nada.
+
+## 1. Responda às 4 perguntas
+
+Responda em tópicos curtos:
+
+1. **O que era pra acontecer?** O objetivo do pedido e o resultado que o usuário esperava, nas palavras dele.
+2. **O que aconteceu de verdade?** O que foi entregue, o que deu certo, onde houve retrabalho, correção ou erro.
+3. **Por que deu diferente?** A causa de cada diferença: instrução que faltou, suposição errada, informação que se perdeu no meio da conversa, ferramenta que falhou.
+4. **O que a gente muda da próxima vez?** O que vale manter e o que precisa mudar.
+
+## 2. Transforme as respostas em lições
+
+Escreva de 3 a 7 lições. Cada lição:
+- é uma regra curta e específica, escrita como ordem (exemplo: &quot;Antes de escrever o relatório, confirme com o usuário o público e o tamanho&quot;);
+- vale para as próximas conversas, não só para esta tarefa;
+- não repete uma lição que já existe.
+
+## 3. Salve as lições
+
+- **Se você consegue editar arquivos (Claude Code):** abra o arquivo CLAUDE.md da pasta do projeto (crie se não existir). Procure a seção &quot;## Lições aprendidas&quot; (crie no fim do arquivo se não existir). Acrescente as lições novas com a data de hoje, sem apagar as antigas. Se uma lição nova contradiz uma antiga, troque a antiga e avise o usuário. Mantenha no máximo 30 lições: junte as parecidas.
+- **Se você não consegue salvar arquivos (app do Claude):** mostre as lições num bloco pronto pra copiar, com o título &quot;## Lições aprendidas&quot;, e diga ao usuário para colar nas instruções do projeto.
+
+## 4. Escreva o resumo para a próxima conversa
+
+Em até 10 linhas: o objetivo, o que já está pronto, o que falta e as decisões tomadas. Depois diga ao usuário: &quot;Abra uma conversa nova e cole este resumo&quot; (no Claude Code: digite /clear e cole).
+
+## Formato da resposta
+
+1. As 4 perguntas, com as respostas.
+2. As lições e onde elas foram salvas.
+3. O resumo para a próxima conversa.</div></div>
+<p>Quer mudar alguma coisa? Pode editar à vontade: o número de lições, onde salvar, o tamanho do resumo. É só texto.</p>
+<h2>03 · Instale no app do Claude</h2>
+<p>No computador, em qualquer plano</p>
+<p>Skills funcionam nos planos Free, Pro, Max, Ultra, Team e Enterprise, e precisam da execução de código ligada.</p>
+<p>1. Em Settings &gt; Capabilities (Configurações), ligue Code execution and file creation.</p>
+<p>2. No seu computador, crie uma pasta chamada revisao-pos-acao. Dentro dela, crie um arquivo de texto chamado SKILL.md e cole o conteúdo do passo anterior.</p>
+<p>3. Compacte a pasta em ZIP (no Mac: botão direito &gt; Comprimir; no Windows: botão direito &gt; Enviar para &gt; Pasta compactada).</p>
+<p>4. No Claude, vá em Customize &gt; Skills, clique no +, depois em Create skill e em Upload a skill. Escolha o ZIP.</p>
+<p>Se a opção de skills não aparecer num plano Team ou Enterprise, o dono da conta pode ter desligado a criação de skills.</p>
+<h2>04 · Instale no Claude Code</h2>
+<p>Deixe o próprio Claude criar o arquivo</p>
+<p>No Claude Code, as suas skills pessoais ficam em ~/.claude/skills/&lt;nome&gt;/SKILL.md e valem em todos os seus projetos. Em vez de criar a pasta na mão, mande este pedido e cole a skill logo embaixo:</p>
+<div class="lbl2">Pedido pra mandar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie a pasta ~/.claude/skills/revisao-pos-acao e, dentro dela, o arquivo SKILL.md com exatamente o conteúdo abaixo, sem mudar nada. Depois confirme o caminho do arquivo.
+
+[COLE AQUI O SKILL.MD DO PASSO 2]</div></div>
+<p>Pronto: digite /revisao-pos-acao pra rodar. No Claude Code, a skill salva as lições no CLAUDE.md da pasta do projeto, o arquivo que o Claude lê no começo de toda sessão.</p>
+<h2>05 · Use no fim de cada conversa longa</h2>
+<p>Revisão, lições e conversa nova</p>
+<p>Quando a conversa ficar comprida ou a tarefa terminar, peça: faz a revisão pós-ação desta conversa. No Claude Code, também dá pra digitar /revisao-pos-acao.</p>
+<p>No Claude Code: as lições vão pro CLAUDE.md. Depois digite /clear pra limpar a conversa e cole o resumo que a skill escreveu. A próxima sessão já começa sabendo as lições.</p>
+<p>No app do Claude: a skill entrega as lições num bloco pronto. Cole esse bloco nas instruções de um projeto (Projetos &gt; o seu projeto &gt; instruções), abra uma conversa nova dentro do projeto e cole o resumo. Toda conversa do projeto passa a seguir as lições.</p>
+<p>Bônus: pra skill render mais
+Não espere a conversa ficar enorme</p>
+<p>Rode a revisão quando uma tarefa terminar, não só quando o Claude começar a errar. Conversa nova com o resumo sai melhor que conversa velha remendada.</p>
+<p>Corrigiu duas vezes? Recomece</p>
+<p>A documentação do Claude Code recomenda: se você corrigiu a mesma coisa duas vezes e continua errado, limpe a conversa e mande um pedido novo com o que aprendeu. É o momento perfeito pra revisão.</p>
+<p>Lição boa é específica</p>
+<p>&quot;Seja mais cuidadoso&quot; não ajuda ninguém. &quot;Antes de escrever o e-mail, pergunte o tom e o destinatário&quot; ajuda sempre.</p>
+<p>Faxina nas lições</p>
+<p>De vez em quando, abra a lista e apague o que não vale mais. Lista curta e certeira funciona melhor que lista gigante.</p>
+<p>DICA DO GUTIN</p>
+<p>Trate a conversa com o Claude como um treino, não como um casamento. Terminou a missão? Revisão, lições e conversa nova. Em uma semana a sua lista de lições vira o melhor manual de como trabalhar com você, e o Claude para de tropeçar nas mesmas pedras.</p></div><h2>Links</h2><ul class="links"><li><a href="https://arxiv.org/abs/2307.03172">Lost in the Middle (Stanford e outros) O estudo sobre conversa longa</a><span>arxiv.org</span></li><li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Context engineering e context rot Blog de engenharia da Anthropic</a><span>anthropic.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">Memória e CLAUDE.md Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dgpr4UViTZf/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

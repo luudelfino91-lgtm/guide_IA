@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q46 · O Claude Code bem montado: as 8 peças</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Claude Code bem montado: as 8 peças</h1><p class="meta-line"><span class="id">q46</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q46/obrigado">ver original</a></p><div class="raw"><p>O Claude Code sozinho já é bom, mas ele começa toda conversa do zero e espera você mandar. Uma boa configuração é o conjunto de peças que você monta em volta dele pra ele lembrar do seu jeito, seguir as suas regras e trabalhar mesmo quando você não está olhando.</p>
+<p>São 8 peças. As 4 primeiras já vêm no Claude Code e não custam nada a mais. As outras 4 você liga quando sentir falta do que cada uma resolve.</p>
+<p>Não precisa montar tudo hoje. Comece pelo CLAUDE.md e vá somando uma peça por semana.</p>
+<p>As 8 peças, na ordem pra montar</p>
+<h2>01 · Antes de começar</h2>
+<p>O que você precisa ter</p>
+<p>O Claude Code instalado (no terminal, no app do Claude pra computador ou no VS Code) e entrando com a sua conta do Claude.</p>
+<p>Uma pasta de projeto. É nela que ficam as peças do projeto, dentro de uma pasta escondida chamada .claude. As peças que valem pra todos os seus projetos ficam em ~/.claude, na sua pasta pessoal.</p>
+<p>Dica: quase tudo aqui dá pra pedir pro próprio Claude montar. Você descreve o que quer e ele cria o arquivo.</p>
+<h2>02 · Peça 1: CLAUDE.md, o arquivo de regras</h2>
+<p>Ele lê no começo de toda conversa</p>
+<p>É um arquivo de texto com o seu jeito de trabalhar: idioma, tom, o que nunca fazer, como o projeto é organizado. O Claude lê esse arquivo no começo de toda conversa, então você para de repetir as mesmas instruções.</p>
+<p>Como montar: dentro do Claude Code, digite /init. Ele analisa o projeto e cria um CLAUDE.md inicial. Se já existir um, ele sugere melhorias em vez de apagar. O arquivo do projeto fica em ./CLAUDE.md; o que vale pra todos os seus projetos fica em ~/.claude/CLAUDE.md.</p>
+<p>A documentação recomenda menos de 200 linhas por arquivo: quanto mais curto e específico, mais ele segue. Procedimento longo vira skill (peça 3).</p>
+<div class="lbl2">Exemplo de CLAUDE.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Como eu trabalho
+
+- Responde sempre em português do Brasil.
+- Texto sem travessão e sem jargão: o meu público não é técnico.
+- Antes de apagar ou sobrescrever qualquer arquivo, me pergunta.
+- Datas no formato DD/MM/AAAA.
+
+# Este projeto
+
+- Os textos prontos ficam na pasta /entregas.
+- Os rascunhos ficam na pasta /rascunhos e nunca vão para /entregas sem a minha revisão.</div></div>
+<h2>03 · Peça 2: Memória, ele anota sozinho</h2>
+<p>Corrige uma vez e ele lembra na próxima</p>
+<p>Enquanto trabalha, o Claude guarda notas pra ele mesmo: as suas preferências, as correções que você fez e o andamento do projeto. Na próxima conversa, ele já chega sabendo. A diferença pro CLAUDE.md: o CLAUDE.md você escreve; a memória ele escreve.</p>
+<p>Como montar: a memória automática já vem ligada nas sessões no seu computador. Pra conferir ou desligar, digite /memory e use a chave da memória automática. As notas ficam em ~/.claude/projects/&lt;projeto&gt;/memory/, num índice chamado MEMORY.md, e você pode abrir e editar.</p>
+<p>Quer que ele guarde algo agora? É só pedir, como no exemplo abaixo. No começo de cada conversa ele carrega as primeiras 200 linhas (ou 25 KB) do índice.</p>
+<div class="lbl2">Pedido pro Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Lembra disso pras próximas conversas: datas sempre no formato DD/MM/AAAA.</div></div>
+<h2>04 · Peça 3: Skills, receitas que ele reaproveita</h2>
+<p>Explica uma vez, usa pra sempre</p>
+<p>Uma skill é uma pasta com um arquivo SKILL.md que ensina o Claude a fazer uma tarefa do seu jeito, passo a passo. Ele usa sozinho quando o pedido combina com a descrição da skill, ou quando você chama digitando / e o nome dela.</p>
+<p>Vantagem sobre o CLAUDE.md: o texto da skill só entra na conversa quando ela é usada, então dá pra ter muitas sem pesar.</p>
+<p>Como montar: crie a pasta ~/.claude/skills/&lt;nome-da-skill&gt;/ (vale pra todos os projetos) ou .claude/skills/&lt;nome-da-skill&gt;/ (só neste projeto) e, dentro dela, o SKILL.md. O nome da pasta vira o comando: a pasta post-linkedin vira /post-linkedin. Ou peça pro Claude criar com o pedido abaixo.</p>
+<div class="lbl2">Pedido pro Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma skill pessoal chamada post-linkedin, em ~/.claude/skills/post-linkedin/SKILL.md.
+
+No começo do arquivo, coloca name e description. A description diz: &quot;Escreve um post de LinkedIn a partir de um texto ou ideia. Use quando eu pedir um post ou uma legenda pro LinkedIn.&quot;
+
+Nas instruções:
+1. Começa com uma frase curta que prende a atenção.
+2. Parágrafos de no máximo 2 linhas.
+3. Termina com uma pergunta pro leitor.
+4. Usa o meu tom, a partir destes exemplos: [cole 2 ou 3 posts seus]</div></div>
+<p>Depois, é só pedir &quot;faz um post de LinkedIn sobre isso&quot; ou digitar /post-linkedin com o assunto.</p>
+<h2>05 · Peça 4: Hooks, regras que ele não pula</h2>
+<p>Acontecem sempre, sem depender da IA</p>
+<p>O CLAUDE.md é uma orientação: o Claude normalmente segue, mas não é garantido. O hook é diferente: é um comando que o Claude Code roda sempre num momento certo, como antes de editar um arquivo, depois de terminar uma tarefa ou quando ele precisa de você.</p>
+<p>Uso mais simples pra quem não programa: receber um aviso no computador quando o Claude para e espera a sua resposta. Você vai fazer outra coisa e ele te chama.</p>
+<p>Como montar (Mac): abra o arquivo ~/.claude/settings.json (se não existir, crie) e cole o bloco abaixo. Se o arquivo já tiver uma parte hooks, junte o Notification dentro dela. Depois, digite /hooks no Claude Code pra conferir que ele aparece na lista.</p>
+<p>Se o aviso não aparecer, o Mac está bloqueando as notificações do Editor de Scripts: libere em Ajustes do Sistema › Notificações (o passo a passo está na página de hooks, nos links do fim). No Linux e no Windows o comando é outro, e está na mesma página.</p>
+<div class="lbl2">~/.claude/settings.json</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;hooks&quot;: {
+    &quot;Notification&quot;: [
+      {
+        &quot;matcher&quot;: &quot;&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;osascript -e &#x27;display notification \&quot;Claude Code needs your attention\&quot; with title \&quot;Claude Code\&quot;&#x27;&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<p>Outro uso comum: impedir que ele mexa em arquivos sensíveis, como o .env (onde ficam senhas e chaves). A documentação traz o script pronto em Block edits to protected files; se quiser, peça pro Claude montar a partir dela.</p>
+<h2>06 · Peça 5: Conectores, as suas ferramentas ligadas</h2>
+<p>Ele lê e mexe direto, sem copiar e colar</p>
+<p>Os conectores (o nome técnico é MCP) ligam o Claude Code a outras ferramentas: Notion, Slack, Gmail, Figma, bancos de dados e centenas de outras. Ligado, ele lê e age direto na ferramenta em vez de trabalhar só com o que você cola na conversa.</p>
+<p>Como montar: veja os conectores revisados no diretório oficial (claude.ai/directory). Pra ligar um no Claude Code, rode o comando no terminal. O exemplo abaixo liga o Notion. Depois, dentro do Claude Code, digite /mcp pra ver o conector e entrar com a sua conta.</p>
+<p>Só ligue conector de fonte em que você confia: ele passa a ver os dados daquela ferramenta.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http notion https://mcp.notion.com/mcp</div></div>
+<p>Teste com um pedido como: &quot;Lê a página Calendário de Conteúdo no meu Notion e me diz o que está atrasado&quot;.</p>
+<h2>07 · Peça 6: Claude no Chrome, ele usa o navegador</h2>
+<p>Já logado nos sites que você usa</p>
+<p>Com a extensão Claude in Chrome, o Claude Code abre abas no seu navegador, clica, preenche formulários, lê páginas e tira informação delas. Ele usa os sites em que você já está logado. Quando aparece uma tela de login ou um captcha, ele para e pede pra você resolver.</p>
+<p>O que precisa: Chrome, Edge ou outro navegador baseado no Chromium (Brave, Arc…), a extensão Claude in Chrome da Chrome Web Store e um plano pago do Claude (Pro, Max, Ultra, Team ou Enterprise), entrando com /login.</p>
+<p>Como montar: instale a extensão e abra o Claude Code com o comando abaixo. A qualquer momento, /chrome mostra a conexão e as permissões. Na primeira ação num site, ele pede autorização.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --chrome</div></div>
+<p>Teste com: &quot;Abre a planilha que está aberta no meu Chrome e copia os nomes da coluna A pra um arquivo nomes.txt&quot;.</p>
+<h2>08 · Peça 7: Barra de status, o painel da conversa</h2>
+<p>Mostra quanto da conversa já encheu</p>
+<p>A barra de status é uma linha fixa embaixo do Claude Code que mostra o que você quiser: o modelo em uso, a pasta, quanto da janela de contexto já foi usada (o &quot;tamanho&quot; da conversa) e o custo da sessão. Quando a barra está quase cheia, é hora de começar uma conversa nova.</p>
+<p>Como montar: não precisa escrever nada. Digite o comando abaixo e descreva o que quer ver. O Claude cria o script e ajusta as configurações sozinho (aprove quando ele pedir permissão).</p>
+<div class="lbl2">No Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/statusline mostra o nome do modelo e a porcentagem do contexto usada, com uma barrinha de progresso</div></div>
+<p>Pra tirar, é só pedir: /statusline delete.</p>
+<h2>09 · Peça 8: Tarefas agendadas, ele trabalha sozinho</h2>
+<p>No horário que você marcar</p>
+<p>Uma tarefa agendada roda um pedido sozinha, num horário marcado: todo dia, toda semana ou uma vez só. Tem três jeitos:</p>
+<p>Na nuvem: roda até com o computador desligado (mínimo de 1 em 1 hora). Disponível nos planos Pro, Max, Ultra, Team e Enterprise, ainda em fase de teste (research preview). Cria em claude.ai/code/routines ou no Claude Code com /schedule. Ela trabalha numa cópia nova do repositório, não nos arquivos do seu computador.</p>
+<p>No app do Claude pra computador: a página Scheduled tasks cria tarefas locais, que usam os seus arquivos, mas só rodam com o app aberto e o computador ligado.</p>
+<p>Dentro da conversa: /loop repete um pedido de tempos em tempos enquanto a sessão está aberta. Bom pra vigiar alguma coisa por algumas horas.</p>
+<div class="lbl2">Pedido pro /schedule</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/schedule Todo dia às 8h, lê o que mudou no repositório desde ontem e me escreve um resumo curto, em português, do que foi feito e do que ficou pendente.</div></div>
+<p>Bônus: qual peça usar pra quê
+Ele repete o mesmo erro</p>
+<p>Regra fixa vai no CLAUDE.md. Se é uma preferência que surgiu na conversa, ele mesmo guarda na memória.</p>
+<p>Você cola sempre o mesmo passo a passo</p>
+<p>Vira skill. Só entra na conversa quando é usada, então pode ser longa.</p>
+<p>Tem que acontecer sempre, sem exceção</p>
+<p>Use hook. O CLAUDE.md é orientação; o hook roda de qualquer jeito.</p>
+<p>Você copia dados de outra ferramenta</p>
+<p>Liga um conector. Se a ferramenta só existe no navegador, use o Claude no Chrome.</p>
+<p>É tarefa que se repete no calendário</p>
+<p>Tarefa agendada na nuvem, pra não depender do computador ligado.</p>
+<p>DICA DO GUTIN</p>
+<p>Não monte as 8 de uma vez. Comece pelo CLAUDE.md hoje, deixe a memória trabalhar uma semana e só depois ligue a próxima peça, quando sentir falta do que ela resolve. Configuração boa é a que você entende.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/memory">How Claude remembers your project CLAUDE.md e memória · documentação</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Extend Claude with skills Skills · documentação</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/hooks-guide">Automate actions with hooks Hooks · documentação</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Connect Claude Code to tools via MCP Conectores · documentação</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/chrome">Use Claude Code with Chrome Claude no Chrome · documentação</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/statusline">Customize your status line Barra de status · documentação</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/routines">Automate work with scheduled tasks Tarefas agendadas · documentação</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dgqaj10ieoJ/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

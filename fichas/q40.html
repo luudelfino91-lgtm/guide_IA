@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q40 · O Claude lendo o seu Figma: instalação e 6 prompts</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Claude lendo o seu Figma: instalação e 6 prompts</h1><p class="meta-line"><span class="id">q40</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q40/obrigado">ver original</a></p><div class="raw"><p>O Figma tem um servidor MCP oficial. MCP é uma tomada que liga o Claude a outro programa. Com ela ligada, o Claude Code consegue abrir um frame do Figma pelo link, ler o design, as variáveis e os comentários, e até criar coisas dentro do seu arquivo.</p>
+<p>Você não precisa decorar o nome das ferramentas. Cola o link do frame e diz o que quer: o Claude escolhe sozinho qual usar. Os nomes estão aqui só pra você saber o que está acontecendo.</p>
+<p>Os passos 1 a 3 são a instalação (uma vez só). Do 4 ao 9 estão os 6 prompts, prontos pra copiar. Troque o que está entre colchetes pelos seus links e pastas.</p>
+<p>Instalação e os 6 prompts</p>
+<h2>01 · Instala o plugin do Figma</h2>
+<p>O jeito que o próprio Figma recomenda</p>
+<p>Com o Claude Code instalado, rode este comando no terminal. Ele instala o servidor do Figma e as skills do Figma (instruções que ajudam o Claude a acertar mais, principalmente na hora de criar coisas no Figma).</p>
+<div class="lbl2">Comando pro terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin install figma@claude-plugins-official</div></div>
+<p>Depois, abra o Claude Code e digite /plugin. Vá na aba Installed (seta pra direita), escolha figma e aperte Enter duas vezes. Abre uma página no navegador: clique em Allow access. Pronto, ele aparece como conectado.</p>
+<p>Se o comando der erro, a sua empresa pode ter bloqueado plugins. Use o passo 2.</p>
+<h2>02 · Ou adiciona com um comando só</h2>
+<p>O comando do slide 8</p>
+<p>Esse jeito liga o servidor sem as skills. O --scope user deixa o Figma disponível em todos os seus projetos (sem ele, vale só na pasta atual).</p>
+<div class="lbl2">Comando pro terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --scope user --transport http figma https://mcp.figma.com/mcp</div></div>
+<p>Abra uma conversa nova no Claude Code, digite /mcp, escolha figma e depois Authenticate. No navegador, clique em Allow access. Volte pro Claude Code: aparece Connected to figma.</p>
+<p>Não precisa do app do Figma no computador: esse servidor roda direto no site do Figma.</p>
+<h2>03 · Copia o link do frame</h2>
+<p>É assim que o Claude sabe onde olhar</p>
+<p>No Figma, clique com o botão direito no frame (ou na camada) e escolha Copy link to selection (copiar link da seleção). Pro arquivo inteiro, copie o endereço da barra do navegador.</p>
+<p>Cole esse link em todo prompt. O Claude só abre arquivos que a sua conta do Figma já consegue abrir.</p>
+<h2>04 · Prompt 1: do frame pro código</h2>
+<p>Ferramenta: get_design_context</p>
+<p>Transforma um frame em código usando as peças que já existem no seu projeto. Por padrão sai React com Tailwind, mas dá pra pedir Vue, HTML puro ou iOS.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monta esse frame do Figma em código usando os componentes que já existem em [src/components].
+Reaproveita os componentes antes de criar qualquer um novo e, se faltar algum, me pergunta antes.
+Usa as cores e os espaços do design, sem inventar valores.
+
+Frame: [cole o link do frame]</div></div>
+<h2>05 · Prompt 2: puxa as variáveis</h2>
+<p>Ferramenta: get_variable_defs</p>
+<p>Lista as variáveis e os estilos usados no frame (cores, espaços, cantos, tipografia) e passa pro seu código com os mesmos nomes. Acaba o copia e cola de código de cor.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Pega as variáveis usadas nesse frame do Figma (cores, espaços, cantos e tipografia) e coloca no arquivo [tokens.css] como variáveis CSS, com os mesmos nomes do Figma.
+Não gera o código da tela, só as variáveis.
+
+Frame: [cole o link do frame]</div></div>
+<p>Se vier código da tela em vez das variáveis, deixe claro no prompt que você quer só as variáveis, como acima.</p>
+<h2>06 · Prompt 3: lê os comentários</h2>
+<p>Ferramenta: get_comments</p>
+<p>O Claude lê os comentários e as respostas do arquivo, resume o que pediram e aplica no código. Ler não marca nada como lido nem muda os comentários.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Lê os comentários abertos nesse frame do Figma.
+Primeiro me mostra um resumo do que cada pessoa pediu.
+Depois aplica no código os ajustes que fizerem sentido e me diz quais deixou de fora e por quê.
+
+Frame: [cole o link do frame]</div></div>
+<p>Essa ferramenta só existe no servidor remoto, o dos passos 1 e 2.</p>
+<h2>07 · Prompt 4: mapeia os componentes</h2>
+<p>Ferramenta: add_code_connect_map</p>
+<p>Liga um componente do Figma ao arquivo dele no seu código (o Code Connect). Depois disso, toda vez que esse componente aparecer num frame, o Claude usa o seu componente de verdade em vez de recriar.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Liga esse componente do Figma ao arquivo [src/components/Button.tsx] com o Code Connect.
+Confere se as variações do Figma batem com as opções do componente no código e me mostra o resultado.
+
+Componente: [cole o link do componente]</div></div>
+<p>Precisa de plano pago: Professional, Organization ou Enterprise, com assento Full ou Dev.</p>
+<h2>08 · Prompt 5: do código pro Figma</h2>
+<p>Ferramenta: generate_figma_design</p>
+<p>O caminho de volta: o Claude abre o seu app no navegador e captura as telas como camadas editáveis no Figma. Bom pra revisar um fluxo inteiro lado a lado, sem mandar print.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Sobe o meu app no computador e captura a tela de [checkout] num arquivo novo do Figma.
+Depois captura também [a tela de pedidos] e me passa o link do arquivo.</div></div>
+<p>Abre uma janela do navegador com uma barra pra capturar a tela inteira ou só um pedaço. Pra mandar pra um arquivo que já existe, troque &quot;num arquivo novo&quot; pelo link dele (você precisa poder editar o arquivo).</p>
+<p>As camadas capturadas saem soltas, sem ligação com a sua biblioteca. Pra refazer com os seus componentes, use o prompt 6 em seguida.</p>
+<h2>09 · Prompt 6: desenha no Figma</h2>
+<p>Ferramenta: use_figma</p>
+<p>O Claude cria e edita coisas de verdade no seu arquivo: frames, componentes, variantes, variáveis e auto layout, usando o design system que já está lá.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Nesse arquivo do Figma, cria um frame novo chamado &quot;Pedidos · Vazio&quot; ao lado de &quot;Pedidos&quot;, com o estado vazio da tela: um ícone, o título &quot;Nenhum pedido ainda&quot;, uma frase curta e um botão &quot;Ver a loja&quot;.
+Usa só os componentes e as variáveis que já existem no arquivo, com auto layout.
+
+Arquivo: [cole o link do arquivo]</div></div>
+<p>Precisa de plano pago (Professional, Education, Organization ou Enterprise) e de acesso de edição ao arquivo.</p>
+<p>Teste numa cópia do arquivo antes de mexer no arquivo oficial da equipe.</p>
+<p>Bônus: planos, limites e dicas
+Quantas vezes dá pra usar</p>
+<p>No plano Starter (grátis) ou com assento View/Collab: até 20 chamadas por mês. Com assento Full ou Dev: até 200 por dia no Professional e no Organization, e 600 no Enterprise. Algumas ferramentas que escrevem no Figma, como a do prompt 5, não entram nessa conta.</p>
+<p>Não sabe qual conta está ligada?</p>
+<p>Peça pro Claude rodar o whoami do Figma. Ele mostra o e-mail, os planos e o seu assento em cada um.</p>
+<p>Frame menor, resposta melhor</p>
+<p>Evite mandar uma página inteira de uma vez. Mande o link de um frame ou de um pedaço da tela: fica mais rápido e mais certo.</p>
+<p>Arrume o arquivo antes</p>
+<p>Camadas com nome, auto layout e variáveis no lugar de valores soltos fazem o código sair muito mais parecido com o design.</p>
+<p>DICA DO GUTIN</p>
+<p>Use o prompt 5 e o 6 juntos: captura a tela que já está no ar, pede pro Claude refazer com os seus componentes no Figma, ajusta com a equipe e manda o link de volta pro prompt 1. É o caminho de ida e volta entre design e código sem refazer nada na mão.</p></div><h2>Links</h2><ul class="links"><li><a href="https://developers.figma.com/docs/figma-mcp-server/tools-and-prompts/">Ferramentas e prompts do Figma MCP Documentação oficial do Figma</a><span>developers.figma.com</span></li><li><a href="https://developers.figma.com/docs/figma-mcp-server/remote-server-installation/">Instalação no Claude Code Documentação oficial do Figma</a><span>developers.figma.com</span></li><li><a href="https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/">Limites e acesso por plano Documentação oficial do Figma</a><span>developers.figma.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">MCP no Claude Code Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DgqA-rjiVti/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

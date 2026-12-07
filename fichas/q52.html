@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q52 · Monte seu funcionário de IA no Claude, em 5 camadas</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Monte seu funcionário de IA no Claude, em 5 camadas</h1><p class="meta-line"><span class="id">q52</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q52/obrigado">ver original</a></p><div class="raw"><p>A maioria das pessoas usa só a primeira camada: pergunta no chat, copia a resposta e cola em outro lugar. O Claude vira um funcionário de verdade quando você empilha mais quatro coisas: uma pasta com o seu negócio, conectores com os seus apps, skills (tarefas escritas uma vez) e tarefas agendadas que rodam sozinhas.</p>
+<p>O exemplo do guia é um estúdio de fotografia que recebe pedidos de orçamento por e-mail. Troque pelo seu negócio: a receita é a mesma. Tudo foi conferido nas páginas oficiais em 7 de dezembro de 2026, e os links estão no fim.</p>
+<p>Você precisa de uma assinatura paga do Claude (Pro, Max ou superior) para usar o Claude Code.</p>
+<p>As cinco camadas, uma por uma</p>
+<h2>01 · Camada 1: o Claude Code, a base</h2>
+<p>O Claude rodando no seu computador</p>
+<p>O Claude Code é o Claude que trabalha dentro do seu computador: ele abre, lê, cria e salva arquivos numa pasta que você escolhe. Tem dois jeitos de usar.</p>
+<p>Sem terminal (o mais fácil): baixe o app do Claude (link no fim), entre na sua conta e abra a aba Code. Ali você escolhe a pasta e conversa normalmente.</p>
+<p>Pelo Terminal: no Mac ou no Linux, cole a linha abaixo, feche e abra o Terminal de novo e digite claude --version pra conferir. No Windows (PowerShell) a linha é irm https://claude.ai/install.ps1 | iex.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>Pra abrir o Claude Code numa pasta: cd ~/meu-negocio e depois claude. Na primeira vez ele pede pra você entrar na conta pelo navegador.</p>
+<h2>02 · Camada 2: uma pasta, o cérebro</h2>
+<p>Seus preços, serviços, clientes e o seu jeito de escrever</p>
+<p>Crie uma pasta só pro negócio, por exemplo meu-negocio, e ponha nela arquivos de texto simples: preços, serviços, clientes e uns 3 a 5 e-mails que você já escreveu (é por eles que o Claude aprende o seu tom).</p>
+<p>O arquivo mais importante é o CLAUDE.md: o Claude lê ele no começo de toda conversa naquela pasta. É ali que fica quem você é e como você trabalha. Abra o Claude Code na pasta e mande:</p>
+<div class="lbl2">Prompt: montar a pasta e o CLAUDE.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero que esta pasta seja o cérebro do meu negócio. Me faz perguntas, uma de cada vez, sobre: o que eu vendo, os preços, como atendo os clientes e como eu escrevo. Com as respostas, cria estes arquivos: precos.md, servicos.md, clientes.md e um CLAUDE.md curto que resume o negócio, diz onde está cada informação e descreve o meu tom de escrita. Antes de salvar, me mostra o CLAUDE.md pra eu aprovar.</div></div>
+<p>Cole na pasta emails-meus/ alguns e-mails reais que você mandou (pode tirar nomes e telefones). No CLAUDE.md, escreva: &quot;Exemplos do meu tom em emails-meus/&quot;.</p>
+<p>Atalho: o comando /init também cria um CLAUDE.md inicial a partir do que tem na pasta. Depois é só revisar.</p>
+<h2>03 · Camada 3: conectores, os seus apps de verdade</h2>
+<p>Gmail, Google Agenda e Google Drive</p>
+<p>Conector é o que deixa o Claude ler e agir nos seus apps. Com o Gmail, a Agenda e o Drive ligados, ele lê os pedidos que chegaram, vê os horários livres e busca os seus documentos, sem você copiar nada à mão.</p>
+<p>Como ligar: no app do Claude, clique no + ao lado da caixa de mensagem, abra Conectores e conecte o Gmail, o Google Calendar (a Agenda) e o Google Drive, entrando com a sua conta Google. Os conectores que você liga na sua conta do Claude aparecem sozinhos no Claude Code quando você entra com a mesma conta. No Claude Code pelo Terminal, digite /mcp pra ver os que estão ligados.</p>
+<div class="lbl2">Prompt: testar os três conectores</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Testa os meus conectores: 1) lista os 5 e-mails mais recentes da minha caixa de entrada (só remetente e assunto); 2) me diz os meus horários livres nesta semana na agenda; 3) procura no meu Google Drive um documento com &quot;preços&quot; no nome. Não envia nada e não altera nada.</div></div>
+<p>O Gmail consegue escrever rascunhos e também enviar. Por padrão, fora do modo Auto, o Claude pede a sua aprovação antes de enviar. Mesmo assim, deixe escrito na skill (camada 4) que ele só salva rascunho.</p>
+<h2>04 · Camada 4: skills, a tarefa escrita uma vez</h2>
+<p>Um arquivo SKILL.md com o passo a passo</p>
+<p>Uma skill é a descrição de uma tarefa salva num arquivo chamado SKILL.md. O Claude faz essa tarefa do mesmo jeito, toda vez. Ela fica numa pasta com o nome da skill: dentro da pasta do negócio, em .claude/skills/responder-clientes/SKILL.md, ou em ~/.claude/skills/responder-clientes/SKILL.md pra valer em todas as pastas.</p>
+<p>O nome da pasta vira o comando: essa skill roda com /responder-clientes. O Claude também usa sozinho quando o pedido combina com a description. Esta é a skill de exemplo completa, pronta pra adaptar:</p>
+<div class="lbl2">SKILL.md de exemplo: responder-clientes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: responder-clientes
+description: Responde pedidos de orçamento que chegam no Gmail. Use quando eu pedir pra responder clientes ou orçamentos.
+---
+
+# Responder pedidos de orçamento
+
+1. Busca no Gmail os e-mails das últimas 24 horas que pedem orçamento, preço ou data e que ainda não têm resposta minha.
+2. Para cada um, lê o pedido e confere os valores em precos.md e os serviços em servicos.md.
+3. Se o cliente pediu uma data, olha na Google Agenda se estou livre e sugere até 2 horários.
+4. Escreve a resposta no meu tom, seguindo o CLAUDE.md e os exemplos de emails-meus/.
+5. Salva cada resposta como RASCUNHO no Gmail, na mesma conversa do cliente.
+6. Nunca envia nenhum e-mail. Nunca inventa preço, desconto ou data que não esteja nos arquivos.
+7. No fim, me mostra uma lista: cliente, o que pediu e o que respondeu.</div></div>
+<p>Pra criar sem digitar: cole o texto acima no Claude Code e peça &quot;cria essa skill em .claude/skills/responder-clientes/SKILL.md&quot;. Depois teste com /responder-clientes.</p>
+<h2>05 · Camada 5: tarefas agendadas, ele começa sozinho</h2>
+<p>Todo dia útil às 06:30, por exemplo</p>
+<p>Uma tarefa agendada abre uma sessão nova do Claude Code no horário que você escolher e faz o que você mandou, como rodar a sua skill. No app, ela aparece como Scheduled (em versões mais antigas, Routines).</p>
+<p>Como criar (no app do Claude, aba Code): clique em Scheduled na barra lateral e em New task. Dê um nome, escreva a instrução, ligue Only on this computer (em Advanced settings), escolha a pasta do negócio e o horário (Weekdays = dias úteis) e clique em Create. Use esta instrução:</p>
+<div class="lbl2">Instrução da tarefa agendada</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Roda a skill /responder-clientes. Só salva rascunhos no Gmail, nunca envia nada. No fim, escreve um resumo em resumo-do-dia.md com quantos pedidos chegaram e o que foi respondido.</div></div>
+<p>A tarefa &quot;só neste computador&quot; usa os seus arquivos e conectores, mas só roda com o app do Claude aberto e o computador acordado. Se o computador dormir no horário, aquela vez é pulada. Em Settings dá pra ligar Keep computer awake.</p>
+<p>Também dá pra pedir em português numa sessão do app: &quot;cria uma tarefa agendada que roda /responder-clientes todo dia útil às 6h30&quot;.</p>
+<p>Existe também a tarefa agendada na nuvem, que roda com o computador desligado. Ela não enxerga os arquivos do seu computador, então pra este exemplo a local é a certa.</p>
+<p>Bônus: empilha e ele trabalha por você
+Monte na ordem</p>
+<p>Uma camada por dia: instala, monta a pasta, liga os conectores, testa a skill na mão e só então agenda. Se algo der errado, você sabe em qual camada foi.</p>
+<p>Nada sai sem o seu sim</p>
+<p>Deixe escrito na skill que ele só salva rascunho. De manhã você abre o Gmail, revisa, ajusta e envia você mesmo.</p>
+<p>A pasta melhora com o uso</p>
+<p>Corrigiu um rascunho? Conta pro Claude o que mudou e peça pra atualizar o CLAUDE.md. Na próxima, ele já acerta.</p>
+<p>Outros funcionários, mesma receita</p>
+<p>Troque a skill: resumo dos e-mails do dia, lista de quem não pagou, lembrete de clientes pra retomar. A pasta e os conectores continuam os mesmos.</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pela automação. Roda o /responder-clientes na mão por uma semana e corrige o que ele erra no CLAUDE.md. Quando você já estiver só revisando os rascunhos, aí sim agenda pras 6h30.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/download">App do Claude Download oficial (Mac e Windows)</a><span>claude.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial (em inglês)</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Claude Code no app (aba Code) Documentação oficial (em inglês)</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md: como o Claude lembra do projeto Documentação oficial (em inglês)</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/10166901-using-the-gmail-and-google-calendar-integrations">Conectores do Gmail, Agenda e Drive Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial (em inglês)</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Tarefas agendadas no app Documentação oficial (em inglês)</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

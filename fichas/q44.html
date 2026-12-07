@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q44 · O kit de quem cria sozinho: 15 itens com o comando de cada um</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O kit de quem cria sozinho: 15 itens com o comando de cada um</h1><p class="meta-line"><span class="id">q44</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q44/obrigado">ver original</a></p><div class="raw"><p>A ideia do kit é simples: o que faz a diferença não é só o modelo de IA, é o que você liga nele. Aqui estão 15 peças, em 3 grupos de 5: os MCPs (ligações que dão à IA acesso a ferramentas de fora, como o navegador e o GitHub), as skills (manuais que ensinam a IA a trabalhar melhor) e os repositórios (projetos prontos de código aberto que você usa no seu app).</p>
+<p>Onde colar cada comando: o que começa com /plugin vai dentro do Claude Code (abra o Terminal e digite claude). O resto (npx, npm, uv, curl) vai no Terminal do Mac ou no PowerShell do Windows, fora do Claude. Se travar em algum, cole o comando no Claude Code e peça: &quot;instala isso pra mim e me explica o que você fez&quot;.</p>
+<p>A verdade antes de começar: o Claude Code pede um plano pago do Claude (Pro ou acima) ou uma conta do Console da Anthropic. Alguns itens pedem conta no serviço de fora (GitHub, Firecrawl, Supabase), e o que o serviço cobra continua valendo. Os comandos com npx e npm precisam do Node.js (nodejs.org). Estrelas e comandos conferidos nas páginas oficiais em 7 de dezembro de 2026; somados, os repositórios do kit passam de 1,4 milhão de estrelas no GitHub.</p>
+<p>Os 15, grupo por grupo</p>
+<h2>01 · 5 MCPs: olhos e mãos pra sua IA</h2>
+<p>Os 5 estão na loja oficial de plugins do Claude Code</p>
+<p>Context7 (65 mil estrelas, da Upstash): busca a documentação atual e certa de cada biblioteca e joga no Claude, pra ele não programar com instrução velha. Funciona sem cadastro; com uma chave grátis do Context7 você ganha mais consultas. Playwright (40 mil, da Microsoft): abre um navegador de verdade, clica, preenche formulário e tira print pra testar o seu app como uma pessoa faria.</p>
+<p>Chrome DevTools (61 mil, do time do Chrome): controla e inspeciona um Chrome aberto, lê os erros do console, as requisições e mede a lentidão da página. GitHub (35 mil, oficial do GitHub): cria tarefas, abre e revisa pedidos de mudança e busca nos seus repositórios. Ele pede um token do GitHub (Settings › Developer settings › Personal access tokens) salvo como GITHUB_PERSONAL_ACCESS_TOKEN. Firecrawl (o servidor MCP tem 8 mil estrelas): pesquisa na internet e lê as páginas que acha. Depois de instalar, digite /mcp pra entrar na sua conta da Firecrawl.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install context7@claude-plugins-official
+/plugin install playwright@claude-plugins-official
+/plugin install chrome-devtools-mcp@claude-plugins-official
+/plugin install github@claude-plugins-official
+/plugin install firecrawl@claude-plugins-official</div></div>
+<p>Cada comando abre a tela do plugin pra você escolher se instala só nesse projeto ou em todos. A loja oficial (claude-plugins-official) já vem ligada. Depois de instalar, rode /reload-plugins ou abra o Claude Code de novo, e confira tudo com /mcp.</p>
+<h2>02 · 5 skills: a sua IA com jeito de sênior</h2>
+<p>Planejam antes, capricham no design e acham os erros</p>
+<p>Superpowers (333 mil estrelas): ensina o Claude a fazer brainstorm, escrever o plano, testar antes e revisar o próprio código, em vez de sair programando. Frontend Design (oficial da Anthropic): dá direção de arte, tipografia e escolhas de tela que não parecem modelo pronto de IA. UI UX Pro Max (159 mil): uma skill de design com 80 estilos de tela, que ajuda a escolher estilo, cores e fontes do app.</p>
+<p>Web Design Guidelines (da Vercel, repositório com 35 mil): revisa a sua tela em mais de 100 regras de acessibilidade, desempenho e usabilidade. Peça &quot;revisa a minha tela&quot;. Webapp Testing (do repositório de skills da Anthropic, 205 mil): testa o app rodando no seu computador com o Playwright, tira print e lê os erros do navegador. Ela vem no pacote example-skills, junto com outras skills de exemplo da Anthropic.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install superpowers@claude-plugins-official
+/plugin install frontend-design@claude-plugins-official
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills</div></div>
+<p>A UI UX Pro Max e a Webapp Testing ficam em lojas de fora: por isso, antes do install, vem o marketplace add (só na primeira vez). A Web Design Guidelines instala pelo Terminal:</p>
+<h2>03 · Web Design Guidelines, pelo Terminal</h2>
+<p>A única skill do kit que entra fora do Claude Code</p>
+<p>Cole no Terminal, dentro da pasta do seu projeto. O instalador pergunta em qual agente colocar: escolha o Claude Code. Sem o --skill, ele instala todas as skills da Vercel.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add vercel-labs/agent-skills --skill web-design-guidelines</div></div>
+<h2>04 · Repo 1 e 2: o plano e as telas</h2>
+<p>Spec Kit e shadcn/ui</p>
+<p>Spec Kit (154 mil estrelas, do GitHub): antes de programar, você escreve o que o app tem que fazer, e a IA transforma isso em plano, tarefas e código, em etapas. Precisa do Python 3.11+ e do uv. Depois de criar o projeto, abra o Claude Code dentro da pasta e use os comandos /speckit-specify (o que você quer), /speckit-plan (o plano), /speckit-tasks (as tarefas) e /speckit-implement (a construção).</p>
+<p>shadcn/ui (130 mil): botões, menus, formulários e telas prontos, bonitos e acessíveis, que entram no código do seu app pra você mudar do seu jeito. O comando roda dentro de um projeto web (React); se você não tem um, peça ao Claude pra criar.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uv tool install specify-cli
+specify init meu-app --integration claude
+
+npx shadcn@latest init</div></div>
+<h2>05 · Repo 3: pôr o app no ar</h2>
+<p>Coolify</p>
+<p>Coolify (67 mil estrelas): uma alternativa de código aberto à Vercel, à Heroku e à Netlify que você instala no seu próprio servidor. Ele publica o app, o site e o banco de dados num painel só. Você precisa de um servidor Linux seu (pode ser uma VPS alugada); o comando roda nesse servidor, não no seu computador. Leia os requisitos no guia de instalação do Coolify antes.</p>
+<div class="lbl2">Terminal do servidor</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://cdn.coollabs.io/coolify/install.sh | bash</div></div>
+<h2>06 · Repo 4 e 5: banco de dados e login</h2>
+<p>Supabase e Better Auth</p>
+<p>Supabase (115 mil estrelas): banco de dados Postgres com login, arquivos e tempo real. Você cria a conta em supabase.com e começa sem instalar nada (ou hospeda no seu servidor). Pra o Claude mexer no seu projeto do Supabase, instale o plugin oficial dentro do Claude Code e entre na sua conta.</p>
+<p>Better Auth (31 mil): o sistema de login do seu app, em TypeScript, com e-mail e senha, login com Google e outras contas, e verificação em 2 etapas. Instale dentro do projeto e peça ao Claude: &quot;configura o Better Auth com login por e-mail e Google&quot;.</p>
+<div class="lbl2">Supabase: dentro do Claude Code · Better Auth: Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install supabase@claude-plugins-official
+
+npm install better-auth</div></div>
+<p>Bônus: a ordem pra montar um app sozinho
+1. Planeje</p>
+<p>Superpowers ou Spec Kit pra escrever o que o app faz antes de qualquer código.</p>
+<p>2. Construa</p>
+<p>Context7 pra documentação certa, shadcn/ui pras telas, Supabase e Better Auth pros dados e o login.</p>
+<p>3. Deixe bonito</p>
+<p>Frontend Design e UI UX Pro Max na criação, Web Design Guidelines na revisão.</p>
+<p>4. Teste e publique</p>
+<p>Playwright, Chrome DevTools e Webapp Testing pra achar os erros; GitHub pra guardar e Coolify pra pôr no ar.</p>
+<p>Os 15 links oficiais
+Context7
+MCP · upstash/context7
+Playwright MCP
+MCP · microsoft/playwright-mcp
+Chrome DevTools MCP
+MCP · ChromeDevTools/chrome-devtools-mcp
+GitHub MCP
+MCP · github/github-mcp-server
+Firecrawl
+MCP · plugin oficial
+Superpowers
+Skill · obra/superpowers
+Frontend Design
+Skill · plugin da Anthropic
+UI UX Pro Max
+Skill · nextlevelbuilder
+Web Design Guidelines
+Skill · vercel-labs/agent-skills
+Webapp Testing
+Skill · anthropics/skills
+Spec Kit
+Repo · github/spec-kit
+shadcn/ui
+Repo · shadcn-ui/ui
+Coolify
+Repo · coollabsio/coolify
+Supabase
+Repo · supabase/supabase
+Better Auth
+Repo · better-auth/better-auth
+Como instalar plugins
+Documentação oficial do Claude Code
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instala os 15 de uma vez. Cada MCP ligado ocupa espaço na memória do Claude, e ferramenta demais deixa ele mais lento e confuso. Começa pelo trio Superpowers, Context7 e Playwright, faz um app pequeno do começo ao fim e só depois puxa o resto conforme a necessidade.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/upstash/context7">Context7 MCP · upstash/context7</a><span>github.com</span></li><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP MCP · microsoft/playwright-mcp</a><span>github.com</span></li><li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">Chrome DevTools MCP MCP · ChromeDevTools/chrome-devtools-mcp</a><span>github.com</span></li><li><a href="https://github.com/github/github-mcp-server">GitHub MCP MCP · github/github-mcp-server</a><span>github.com</span></li><li><a href="https://github.com/firecrawl/firecrawl-claude-plugin">Firecrawl MCP · plugin oficial</a><span>github.com</span></li><li><a href="https://github.com/obra/superpowers">Superpowers Skill · obra/superpowers</a><span>github.com</span></li><li><a href="https://claude.com/plugins/frontend-design">Frontend Design Skill · plugin da Anthropic</a><span>claude.com</span></li><li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max Skill · nextlevelbuilder</a><span>github.com</span></li><li><a href="https://github.com/vercel-labs/agent-skills">Web Design Guidelines Skill · vercel-labs/agent-skills</a><span>github.com</span></li><li><a href="https://github.com/anthropics/skills/tree/main/skills/webapp-testing">Webapp Testing Skill · anthropics/skills</a><span>github.com</span></li><li><a href="https://github.com/github/spec-kit">Spec Kit Repo · github/spec-kit</a><span>github.com</span></li><li><a href="https://ui.shadcn.com/docs/installation">shadcn/ui Repo · shadcn-ui/ui</a><span>ui.shadcn.com</span></li><li><a href="https://coolify.io/docs/start-with-self-hosted">Coolify Repo · coollabsio/coolify</a><span>coolify.io</span></li><li><a href="https://github.com/supabase/supabase">Supabase Repo · supabase/supabase</a><span>github.com</span></li><li><a href="https://www.better-auth.com/docs/installation">Better Auth Repo · better-auth/better-auth</a><span>better-auth.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Como instalar plugins Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DgqR9Z-FYUU/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

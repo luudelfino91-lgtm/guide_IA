@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q45 · 7 ferramentas do Claude contra a cara de robô</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>7 ferramentas do Claude contra a cara de robô</h1><p class="meta-line"><span class="id">q45</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q45/obrigado">ver original</a></p><div class="raw"><p>Texto feito por IA tem cara: frase vazia, &quot;vale notar que&quot;, lista atrás de lista, negrito em tudo. Site feito por IA também: degradê roxo, card brilhando, botão em pílula. As sete ferramentas deste guia são skills, pacotes de instruções que ensinam o Claude a fazer uma tarefa de um jeito específico. Todas são grátis e de código aberto.</p>
+<p>Elas rodam no Claude Code, o Claude que trabalha nos arquivos do seu computador. As linhas de instalação vão no Terminal (o mesmo lugar onde você abre o Claude Code). Se preferir, cole a linha dentro do próprio Claude Code e peça: &quot;instala isso pra mim&quot;. Tudo foi conferido nas páginas oficiais em 7 de dezembro de 2026, e os links estão no fim.</p>
+<p>As sete, uma por uma</p>
+<h2>01 · Antes de tudo: o que ter no computador</h2>
+<p>Uma vez só</p>
+<p>Quatro das sete instalam com npx, que vem junto com o Node.js. O npx skills pede o Node.js 22.20 ou mais novo: baixe a versão atual em nodejs.org (link no fim). Pra conferir a sua versão, rode:</p>
+<div class="lbl2">Ver a versão do Node.js (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">node --version</div></div>
+<p>Duas usam o git clone, que baixa a pasta do projeto pro seu computador. No Mac, se o git não existir, o próprio Mac oferece instalar na primeira vez que você rodar.</p>
+<p>Depois de instalar, feche e abra o Claude Code pra ele enxergar a skill nova. Ele usa sozinho quando o pedido combina, ou você chama pelo nome com /, por exemplo /quiron.</p>
+<h2>02 · My Voice: aprende como você escreve</h2>
+<p>Escrita</p>
+<p>Guarda um arquivo MYVOICE.md na pasta onde você trabalha, com trechos seus, as suas regras e as palavras que você nunca usa. O Claude lê antes de cada texto. Quando você corrige o rascunho e diz que está final, ele compara as duas versões, acha as trocas que você sempre faz e sugere virar regra. Nada entra no arquivo sem você aprovar.</p>
+<p>No primeiro uso ele pede de 2 a 4 textos seus, escritos sem IA. Pra instalar, rode as duas linhas, uma de cada vez:</p>
+<div class="lbl2">Instalar o My Voice (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/TravinDSO/myvoice-skill
+cd myvoice-skill &amp;&amp; ./install.sh claude</div></div>
+<p>Pra testar: &quot;/my-voice escreve um e-mail curto avisando os clientes que a loja fecha no feriado.&quot;</p>
+<p>Usa o Claude no site, sem o Claude Code? Baixe o arquivo my-voice-skill.zip da pasta dist do projeto e suba em Configurações → Capacidades → Skills.</p>
+<h2>03 · Quirón: reescreve e mede o próprio trabalho</h2>
+<p>Escrita</p>
+<p>Acha os sinais de texto de IA no seu rascunho e reescreve. Antes, pede as suas anotações: o que aconteceu, os nomes, os números, o que você pensa. Depois, um script compara 23 medidas do texto com 167 posts escritos por gente antes do ChatGPT, e avisa até quando a reescrita passa do ponto.</p>
+<p>Importante: as faixas de comparação foram medidas em inglês e espanhol. Em português, ele usa a lista de sinais, sem a régua completa.</p>
+<div class="lbl2">Instalar o Quirón (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add illien-dev/quiron</div></div>
+<p>Pra testar: &quot;Deixa esse post menos com cara de ChatGPT. Minhas anotações: [cole aqui o que aconteceu de verdade].&quot;</p>
+<p>O próprio projeto pede: use pra texto seu, não pra esconder que algo foi escrito com IA onde a pessoa tem o direito de saber.</p>
+<h2>04 · De-Slop: o editor sem dó</h2>
+<p>Escrita</p>
+<p>Lê cada parágrafo, corta o enchimento (&quot;vale notar que&quot;, &quot;em muitos casos&quot;, &quot;uma ampla variedade de&quot;) e reescreve com a ideia que já estava ali. Quando o parágrafo não tem ideia nenhuma, ele não inventa: marca pra você decidir. Você recebe o texto novo, a lista do que mudou e os avisos.</p>
+<div class="lbl2">Instalar o De-Slop (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add isatimur/de-slop</div></div>
+<p>Pra testar: &quot;Tira a cara de IA desse texto: [cole o texto].&quot;</p>
+<p>Sem instalar nada: o projeto tem um prompt pronto (adapters/PROMPT.md) que você cola em qualquer conversa com o Claude antes do texto.</p>
+<h2>05 · Check Citations: as fontes existem?</h2>
+<p>Fatos</p>
+<p>Pega cada fonte do seu documento (link, nota de rodapé, referência), confere se ela existe e depois se sustenta mesmo o que a frase diz. Separa em verificada, falhou e não dá pra conferir, e sugere outra fonte e o ajuste no texto. Funciona com Markdown, Word e PDF.</p>
+<p>Este pede o Python 3.11 ou mais novo. São três linhas, uma de cada vez:</p>
+<div class="lbl2">Instalar o Check Citations (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/tlarcombe/check_citations
+cd check_citations &amp;&amp; python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt &amp;&amp; make deploy</div></div>
+<p>Pra testar, dentro do Claude Code: /check-citations relatorio.pdf. Ele grava o resultado em citations_report.md, ao lado do arquivo.</p>
+<p>PDF escaneado (foto de página) não funciona: precisa ter texto selecionável.</p>
+<h2>06 · Kill AI Slop: pros seus sites e apps</h2>
+<p>Design</p>
+<p>É duas coisas: um site (killaislop.com) que mostra 35 sinais de produto feito por IA, cada um com o antes e o depois, e uma skill que varre o seu projeto, explica por que cada sinal entrega a IA e propõe a correção. Degradê roxo, card brilhando, emoji em tudo, números em caixa-alta.</p>
+<div class="lbl2">Instalar o Kill AI Slop (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add yetone/kill-ai-slop</div></div>
+<p>Pra testar, abra o Claude Code na pasta do seu site e peça: &quot;Tira a cara de IA deste projeto.&quot;</p>
+<h2>07 · Antislop Docs: relatório com cara de gente</h2>
+<p>Documentos</p>
+<p>A conclusão vem primeiro, parágrafo no lugar de lista solta, negrito só onde importa e nada de &quot;no mundo acelerado de hoje&quot;. Vale pra Word, Google Docs e PDF. Faz parte de um kit com mais duas skills: antislop-decks, pra apresentações, e antislop-web, pra sites.</p>
+<p>Este entra como plugin, digitado dentro do Claude Code (não no Terminal). São duas linhas, uma de cada vez:</p>
+<div class="lbl2">Instalar o kit (dentro do Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add jhuse25/anti-slop-design-skills
+/plugin install anti-slop-design-skills@anti-slop-design-skills</div></div>
+<p>A segunda linha abre um painel pra você conferir o plugin e escolher onde ele vale. Confirme.</p>
+<p>Pra testar: &quot;Usa o antislop-docs e escreve um relatório de uma página sobre as vendas do mês, com a conclusão no começo.&quot;</p>
+<h2>08 · Presentation Design: slides com um ponto</h2>
+<p>Slides</p>
+<p>Faz o Claude montar slides como um diretor de arte editorial: uma ideia por slide, dita no título, layout sem simetria preguiçosa e sem a fileira de ícones iguais. Antes de começar, ele define a paleta, as fontes e o elemento que vai marcar a apresentação. Faz parte da coleção Kosha, que tem outras skills de design.</p>
+<div class="lbl2">Instalar o Presentation Design (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx kosha-skills add presentation-design</div></div>
+<p>Pra testar: &quot;Cria uma apresentação de 8 slides apresentando o meu negócio pra um cliente novo.&quot;</p>
+<p>Bônus: por onde começar
+Escreve muito? Comece pelo My Voice</p>
+<p>Ele fica melhor a cada correção sua. Junte o De-Slop pra limpar rascunhos que já vieram prontos.</p>
+<p>Dê material de verdade</p>
+<p>Nenhuma dessas ferramentas inventa o que você viveu. Mande as suas anotações, os números e a sua opinião: é isso que tira a cara de robô.</p>
+<p>Publica pesquisa ou relatório?</p>
+<p>Rode o Check Citations antes de mandar. Fonte quebrada ou que diz outra coisa derruba o texto inteiro.</p>
+<p>Instale só o que vai usar</p>
+<p>Cada skill fica parada até o pedido combinar com ela. Mesmo assim, quanto menos coisa instalada, mais fácil saber qual está agindo.</p>
+<p>DICA DO GUTIN</p>
+<p>A ferramenta corta o enchimento, mas quem tira a cara de robô de verdade é você. Antes de pedir o texto, conta pro Claude o que aconteceu, com nome e número. Com material real, qualquer uma dessas sete trabalha muito melhor.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/TravinDSO/myvoice-skill">My Voice Página oficial (em inglês)</a><span>github.com</span></li><li><a href="https://github.com/illien-dev/quiron">Quirón Página oficial (em inglês)</a><span>github.com</span></li><li><a href="https://github.com/isatimur/de-slop">De-Slop Página oficial (em inglês)</a><span>github.com</span></li><li><a href="https://github.com/tlarcombe/check_citations">Check Citations Página oficial (em inglês)</a><span>github.com</span></li><li><a href="https://killaislop.com">Kill AI Slop Os 35 sinais, com antes e depois</a><span>killaislop.com</span></li><li><a href="https://github.com/jhuse25/anti-slop-design-skills">Antislop Docs (kit completo) Página oficial (em inglês)</a><span>github.com</span></li><li><a href="https://github.com/blisse-code/presentation-design-skill">Presentation Design Página oficial (em inglês)</a><span>github.com</span></li><li><a href="https://nodejs.org">Node.js Pra rodar o npx</a><span>nodejs.org</span></li><li><a href="https://code.claude.com/docs/en/plugins/install">Plugins no Claude Code Documentação oficial (em inglês)</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DgqWP9aCeqM/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

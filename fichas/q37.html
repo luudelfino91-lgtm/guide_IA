@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q37 · Os 5 prompts que recriam um site inteiro no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 5 prompts que recriam um site inteiro no Claude</h1><p class="meta-line"><span class="id">q37</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q37/obrigado">ver original</a></p><div class="raw"><p>O jeito mais rápido de aprender design de site é refazer um site bonito e mexer nele. Cada prompt abaixo descreve o site inteiro: cores, fontes, tamanhos, tempos de animação e o que acontece quando você rola a página.</p>
+<p>Os 5 sites são de marcas fictícias, criadas pra este guia. Os prints do carrossel saíram exatamente destes prompts, colados no Claude. Como toda IA, o resultado muda um pouco a cada vez: se algo sair diferente, peça a correção em uma frase.</p>
+<p>Como usar: abra uma conversa nova com o Claude (no site claude.ai ou no app), cole o prompt inteiro e mande. Ele escreve o site num arquivo só, o index.html, e mostra o resultado ao lado da conversa. Pra ter o arquivo no computador, copie o código ou use a opção de exportar, salve com o nome index.html e abra com dois cliques no navegador. Se você usa o Claude Code, abra uma pasta vazia e cole o prompt: ele mesmo cria o arquivo.</p>
+<p>Os 5 prompts, um por um</p>
+<h2>01 · Órbita</h2>
+<p>Estúdio de IA: brilho violeta, estrela girando e partículas</p>
+<p>Tela escura com um brilho violeta que respira, uma estrela de 4 pontas girando no meio e partículas subindo. Ao rolar, a câmera atravessa a estrela.</p>
+<div class="lbl2">Prompt completo pra copiar (41 linhas)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um desenvolvedor front-end criativo experiente. Crie um único arquivo index.html, com o CSS e o JavaScript dentro dele, sem nenhuma biblioteca externa (só Google Fonts). O site é de um estúdio de inteligência artificial fictício chamado Órbita. Todo o texto do site é em português.
+
+IDENTIDADE
+- Fundo da página: #06050A (quase preto).
+- Cor principal: violeta. Use #7C5CFF (forte), #B9A6FF (claro) e #2A1A6B (escuro).
+- Texto: #F2EEFF; texto secundário: rgba(242,238,255,.6).
+- Fontes: &quot;Space Grotesk&quot; 500 e 700 para títulos e &quot;Inter&quot; 400 e 500 para textos.
+
+MENU (fixo no topo, 72 px de altura, por cima de tudo)
+- Esquerda: a palavra &quot;órbita&quot; em Space Grotesk 700, 22 px, minúscula, com um pontinho violeta depois.
+- Centro: &quot;Estúdio&quot;, &quot;Projetos&quot;, &quot;Laboratório&quot;, &quot;Contato&quot;, Inter 14 px, espaço de 36 px entre eles.
+- Direita: botão &quot;Falar com a gente&quot;, borda de 1 px rgba(255,255,255,.25), cantos de 999 px, 14 px.
+
+TELA DE ABERTURA (100% da altura da janela)
+- No centro exato, um brilho redondo e grande: um radial-gradient de 70vmin de diâmetro, do #B9A6FF no meio para o #7C5CFF a 35%, para o #2A1A6B a 60% e transparente a 72%.
+- O brilho &quot;respira&quot;: a escala vai de 0,96 a 1,04 em 6 s, ida e volta, com ease-in-out.
+- No meio do brilho, uma estrela preta de 4 pontas feita em SVG, de 90 px, com as pontas curvas para dentro (cada lado é uma curva côncava). Cor #06050A, com um reflexo cromado fino na borda (stroke de 1 px em gradiente do branco para o violeta).
+- A estrela gira devagar: 360 graus em 24 s, linear, sem parar.
+- Em volta, 120 partículas num &lt;canvas&gt; de tela cheia: pontinhos de 1 a 2 px, cor #B9A6FF, opacidade de 0,2 a 0,8, flutuando para cima entre 4 e 12 px por segundo e voltando por baixo quando saem da tela.
+- Quando o mouse mexe, o brilho e a estrela se deslocam até 12 px na direção do cursor, com suavização (lerp 0,06 por quadro).
+- Canto inferior esquerdo (48 px das bordas): o título &quot;Inteligência que pensa antes.&quot; em Space Grotesk 700, 64 px, altura de linha 1, no máximo 9 palavras por linha.
+- Embaixo do título, Inter 16 px secundário: &quot;Criamos produtos com IA que entendem o seu cliente antes da primeira pergunta.&quot;
+- Canto inferior direito: &quot;role para entrar&quot; com uma setinha que desce 6 px e volta, em loop de 1,6 s.
+
+ROLAGEM (entrada cinematográfica)
+- Ao rolar os primeiros 100vh, o brilho cresce de 1 para 3 de escala e a estrela vem para a frente (escala de 1 para 8) até sumir, como se a câmera atravessasse.
+- Use position: sticky numa seção de 200vh e calcule o progresso da rolagem de 0 a 1.
+
+SEÇÃO &quot;O QUE FAZEMOS&quot;
+- Três cartões lado a lado (empilhados no celular): &quot;Assistentes&quot;, &quot;Automação&quot;, &quot;Pesquisa&quot;.
+- Cada cartão: fundo rgba(124,92,255,.06), borda de 1 px rgba(185,166,255,.15), cantos de 20 px, padding de 32 px, um número &quot;01&quot;, &quot;02&quot;, &quot;03&quot; em violeta claro e duas frases curtas.
+- Eles entram de baixo (translateY de 40 px para 0 e opacidade de 0 para 1) em 0,8 s, com cubic-bezier(.2,.8,.2,1), um depois do outro com 120 ms de atraso, quando aparecem na tela (IntersectionObserver).
+
+SEÇÃO FINAL
+- Frase grande centralizada: &quot;Vamos construir o que vem depois?&quot; e o mesmo botão do menu, maior.
+- Rodapé de uma linha: &quot;© Órbita Estúdio&quot; à esquerda e os links à direita.
+
+REGRAS
+- Celular (até 760 px): título de 40 px, menu do centro some, brilho de 90vmin.
+- Respeite prefers-reduced-motion: sem giro e sem partículas se o usuário pedir.
+- Entregue só o arquivo index.html completo, pronto para abrir no navegador.</div></div>
+<p>Não precisa de imagem: tudo é desenhado no próprio arquivo.</p>
+<h2>02 · Vértice</h2>
+<p>Roupa técnica: produto flutuando sobre uma grade</p>
+<p>Fundo preto com grade fina, letras pequenas de ficha técnica nos cantos, a jaqueta flutuando no meio e inclinando com o mouse, e um cursor em forma de mira.</p>
+<div class="lbl2">Prompt completo pra copiar (43 linhas)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um desenvolvedor front-end criativo experiente. Crie um único arquivo index.html, com o CSS e o JavaScript dentro dele, sem nenhuma biblioteca externa (só Google Fonts). O site é de uma marca fictícia de roupa técnica chamada Vértice. Todo o texto do site é em português.
+
+FOTO DO PRODUTO
+- Use a imagem &quot;produto.jpg&quot;, na mesma pasta do index.html. É a foto da jaqueta sobre fundo preto. (Troque pela foto do seu produto.)
+
+IDENTIDADE
+- Fundo: #050506. Linhas e textos pequenos: #8A8F98. Texto principal: #E8EAED. Detalhe: azul #3D6BFF.
+- Fontes: &quot;JetBrains Mono&quot; 400 e 700 para tudo que é pequeno, em MAIÚSCULAS com espaçamento de letras de 0,12em; &quot;Archivo&quot; 800 para o título grande.
+
+FUNDO DE GRADE
+- A tela inteira tem uma grade fina: linhas de 1 px rgba(255,255,255,.05) a cada 48 px, na horizontal e na vertical (dois linear-gradient repetidos).
+- Nos quatro cantos da tela, marcas de mira em forma de &quot;L&quot; de 14 px, cor #8A8F98, a 24 px das bordas.
+
+MENU (topo, 56 px de altura)
+- Esquerda: &quot;VÉRTICE®&quot; em JetBrains Mono 700, 13 px.
+- Centro: &quot;LOJA&quot;, &quot;COLEÇÕES&quot;, &quot;TECNOLOGIA&quot;, &quot;SOBRE&quot;, 11 px, 40 px entre eles.
+- Direita: &quot;CARRINHO [ 0 ]&quot;, 11 px.
+
+TELA PRINCIPAL (100vh)
+- No centro, a foto produto.jpg com 62vh de altura, sem fundo visível: aplique mix-blend-mode: lighten no bloco que segura a foto (o de fora de tudo que tem transform ou z-index), para o preto da foto sumir e a grade aparecer em volta da jaqueta.
+- A jaqueta flutua: translateY de -8 px a 8 px em 5 s, ida e volta, ease-in-out. E inclina até 6 graus seguindo o mouse (perspective de 1200 px, rotateX e rotateY, suavizado).
+- Atrás da foto, um brilho azul fraco: radial-gradient de rgba(61,107,255,.18) até transparente, 50vh.
+- À esquerda, no meio da altura, um bloco de 3 linhas em mono 10 px: &quot;FEITA PARA O MOVIMENTO.&quot; / &quot;PENSADA PARA DURAR.&quot; / &quot;EDIÇÃO 01 — 2026&quot;.
+- À direita, alinhado à direita, outro bloco: &quot;PROJETADA PARA O IMPREVISTO.&quot; / &quot;PRONTA PARA QUALQUER CLIMA.&quot; / &quot;LOTE LIMITADO&quot;.
+- Embaixo, no centro, a 64 px da borda: &quot;RESISTENTE AO VENTO. ISOLAMENTO TÉRMICO.&quot; / &quot;CORTE AMPLO. QUANTIDADE LIMITADA.&quot; em mono 10 px, e logo abaixo um botão &quot;COMPRAR AGORA →&quot; com borda de 1 px #8A8F98, 10 px de padding vertical e 22 px horizontal, cantos retos. No hover, o fundo vira #E8EAED e o texto vira preto em 200 ms.
+- Rodapé da tela, nos cantos inferiores: à esquerda &quot;N 23°32&#x27;S / O 46°38&#x27;W&quot; e à direita &quot;SCROLL ↓&quot;, mono 10 px.
+
+CURSOR
+- Esconda o cursor padrão e desenhe uma mira: um círculo de 28 px com borda de 1 px #E8EAED e um ponto de 3 px no meio, seguindo o mouse com atraso suave (lerp 0,18).
+
+SEGUNDA SEÇÃO &quot;A TECNOLOGIA&quot;
+- Título grande em Archivo 800, 9vw, maiúsculas: &quot;FEITA PARA AGUENTAR.&quot;
+- As letras aparecem uma a uma ao entrar na tela: cada letra sobe 30 px e ganha opacidade em 600 ms, com 25 ms de atraso entre elas.
+- Abaixo, quatro colunas com especificações em mono: &quot;CAMADA EXTERNA / NYLON 3 CAMADAS&quot;, &quot;ENCHIMENTO / FIBRA TÉRMICA 200 G&quot;, &quot;COSTURAS / VEDADAS&quot;, &quot;PESO / 820 G&quot;.
+- Cada coluna tem uma linha de 1 px em cima que se desenha da esquerda para a direita (scaleX de 0 para 1, 900 ms).
+
+TERCEIRA SEÇÃO
+- Faixa que corre sem parar da direita para a esquerda (marquee em CSS, 30 s por volta): &quot;VÉRTICE — EDIÇÃO 01 — FEITA PARA AGUENTAR — &quot; repetido, Archivo 800, 6vw, só o contorno (color transparent e -webkit-text-stroke de 1 px #8A8F98).
+
+REGRAS
+- Celular (até 760 px): os blocos laterais vão para baixo da foto, a foto fica com 46vh e o cursor personalizado some.
+- Respeite prefers-reduced-motion.
+- Entregue só o arquivo index.html completo, pronto para abrir no navegador.</div></div>
+<p>Esse usa uma foto: salve a foto do seu produto, de preferência com fundo preto, como produto.jpg na mesma pasta do index.html. Sem foto ainda? Peça pro Claude pôr um espaço reservado no lugar.</p>
+<h2>03 · Grão Lento</h2>
+<p>Cafeteria: foto quente, título que entra palavra por palavra</p>
+<p>Foto de café em tela cheia, degradê escuro pra ler o texto, título em serifa itálica entrando palavra por palavra e um vapor subindo do copo.</p>
+<div class="lbl2">Prompt completo pra copiar (41 linhas)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um desenvolvedor front-end criativo experiente. Crie um único arquivo index.html, com o CSS e o JavaScript dentro dele, sem nenhuma biblioteca externa (só Google Fonts). O site é de uma cafeteria fictícia de cafés especiais chamada Grão Lento. Todo o texto do site é em português.
+
+FOTO DO PRODUTO
+- Use a imagem &quot;produto.jpg&quot;, na mesma pasta do index.html: o copo e o pacote de café sobre fundo marrom escuro, com o lado esquerdo vazio. (Troque pela foto do seu produto.)
+
+IDENTIDADE
+- Marrom café #1A110C (fundo), marrom médio #3B2618, creme #F3E9DC (texto), caramelo #C98B4F (detalhe).
+- Fontes: &quot;Fraunces&quot; 600 itálico para os títulos (opsz 144, SOFT 50) e &quot;Manrope&quot; 400 e 600 para os textos.
+
+MENU (topo, transparente, 80 px)
+- Esquerda: &quot;Grão Lento&quot; em Fraunces 600 itálico, 26 px.
+- Direita: &quot;Cafés&quot;, &quot;Torra&quot;, &quot;Visite&quot;, &quot;Loja&quot; em Manrope 14 px e um botão &quot;Assinar&quot; com fundo #C98B4F, texto #1A110C, cantos de 999 px, padding 10 por 20 px.
+
+TELA PRINCIPAL (100vh)
+- A foto produto.jpg ocupa a tela inteira como fundo (object-fit: cover, alinhada à direita).
+- Por cima, um degradê da esquerda para a direita: de #1A110C com 95% de opacidade até transparente em 60% da largura, para o texto ficar legível.
+- Bloco de texto à esquerda, a 8vw da borda e centralizado na altura:
+  - etiqueta pequena &quot;TORRA DA SEMANA · 12/05&quot; em Manrope 600, 12 px, espaçamento 0,2em, cor #C98B4F;
+  - título &quot;Café torrado devagar, do jeito certo.&quot; em Fraunces, 84 px, altura de linha 0,95, no máximo 3 linhas;
+  - texto de apoio em Manrope 18 px, 70% de opacidade: &quot;Grãos de pequenos produtores, torrados em lotes de 5 kg toda segunda e entregues em até 4 dias.&quot;;
+  - dois botões: &quot;Ver os cafés&quot; (cheio, caramelo) e &quot;Como torramos&quot; (só borda creme).
+- Ao carregar, o título entra palavra por palavra: cada palavra sobe 24 px e aparece em 700 ms, com 80 ms entre elas, ease cubic-bezier(.2,.7,.2,1).
+- A foto do fundo começa com escala 1,08 e volta para 1 em 2,4 s ao carregar (efeito de câmera chegando).
+- Efeito de vapor: 3 faixas de fumaça feitas com divs borradas (filter: blur(18px), fundo rgba(243,233,220,.10)) subindo de cima do copo, em loop de 7 s, com atrasos diferentes, sumindo no alto.
+- Parallax leve: ao rolar, a foto desce na metade da velocidade da página.
+
+SEÇÃO &quot;NOSSOS CAFÉS&quot;
+- Três cartões com fundo #3B2618, cantos de 24 px: &quot;Mantiqueira — chocolate e caramelo&quot;, &quot;Cerrado — castanhas e mel&quot;, &quot;Sul de Minas — frutas amarelas&quot;.
+- Cada cartão tem uma escala de torra de 5 bolinhas (cheias até o nível do café) e um botão &quot;Adicionar&quot;.
+- No hover, o cartão sobe 6 px e a sombra cresce, em 300 ms.
+
+SEÇÃO &quot;COMO TORRAMOS&quot;
+- Linha do tempo horizontal com 4 passos: &quot;Escolha&quot;, &quot;Descanso&quot;, &quot;Torra lenta&quot;, &quot;Envio&quot;. Uma linha caramelo se desenha da esquerda para a direita quando a seção aparece (1,2 s).
+
+RODAPÉ
+- Endereço fictício &quot;Rua das Torras, 120 — São Paulo&quot;, horário &quot;Seg a sáb, 8h às 18h&quot; e o nome da marca em Fraunces itálico grande, 12vw, cortado embaixo pela borda da página.
+
+REGRAS
+- Celular (até 760 px): título de 48 px, degradê de baixo para cima em vez da esquerda, texto embaixo da foto.
+- Respeite prefers-reduced-motion.
+- Entregue só o arquivo index.html completo, pronto para abrir no navegador.</div></div>
+<p>Esse usa uma foto: salve a foto do seu produto como produto.jpg na mesma pasta do index.html, com o lado esquerdo livre pro texto. Sem foto ainda? Peça pro Claude pôr um espaço reservado no lugar.</p>
+<h2>04 · Hélice</h2>
+<p>Clínica: fundo claro e uma hélice de DNA feita de pontos</p>
+<p>Página clara e calma, título em serifa que se revela de cima pra baixo e uma hélice de DNA feita de partículas verdes, girando, que foge do mouse.</p>
+<div class="lbl2">Prompt completo pra copiar (38 linhas)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um desenvolvedor front-end criativo experiente. Crie um único arquivo index.html, com o CSS e o JavaScript dentro dele, sem nenhuma biblioteca externa (só Google Fonts). O site é de uma clínica fictícia de medicina de precisão chamada Hélice. Todo o texto do site é em português.
+
+IDENTIDADE
+- Fundo claro #F3F5F1, verde escuro #1E4D3A, verde vivo #5FAE6E, verde claro #CFE6C8, texto #17231C, texto secundário #5D6B62.
+- Fontes: &quot;Instrument Serif&quot; 400 para os títulos e &quot;Inter&quot; 400 e 500 para os textos.
+
+FAIXA E MENU
+- Uma faixa de 40 px no topo, fundo #1E4D3A, com o texto &quot;Novo: exame genético completo com resultado em 10 dias →&quot; em Inter 13 px, cor #CFE6C8, centralizado.
+- Menu de 72 px abaixo dela, fundo transparente: &quot;Hélice&quot; em Instrument Serif 28 px à esquerda; &quot;Exames&quot;, &quot;Especialidades&quot;, &quot;Pesquisa&quot;, &quot;Sobre&quot; no centro, Inter 14 px; botão &quot;Agendar consulta&quot; à direita, fundo #1E4D3A, texto branco, cantos de 999 px.
+
+TELA PRINCIPAL (100vh menos a faixa)
+- Coluna da esquerda (45% da largura, 8vw de margem):
+  - etiqueta &quot;SOBRE A HÉLICE&quot; em Inter 500, 11 px, espaçamento 0,18em, cor #5D6B62;
+  - título &quot;Medicina que começa no entendimento.&quot; em Instrument Serif, 76 px, altura de linha 1,02;
+  - texto: &quot;Diagnóstico avançado, triagem genética e um plano de cuidado feito para o seu corpo.&quot; em Inter 18 px, cor #5D6B62;
+  - o título aparece com uma máscara que se revela de cima para baixo (clip-path de inset(0 0 100% 0) para inset(0), 1,1 s, cubic-bezier(.7,0,.2,1)).
+- Coluna da direita: uma dupla hélice de DNA feita de partículas num &lt;canvas&gt;.
+  - 2 fitas de 90 pontos cada, formando uma hélice em diagonal (de baixo à esquerda para cima à direita), com 3 voltas completas.
+  - Os pontos têm de 1,5 a 4 px; a cor vai de #1E4D3A (pontos &quot;no fundo&quot;) até #5FAE6E (pontos &quot;na frente&quot;), conforme a profundidade (z).
+  - Entre as fitas, a cada 6 pontos, uma ligação: uma linha de 1 px rgba(95,174,110,.35).
+  - Em volta, 300 partículas soltas e bem pequenas (1 px, #5FAE6E com opacidade de 0,15 a 0,5), espalhadas como poeira em volta da hélice.
+  - A hélice gira em torno do próprio eixo: uma volta a cada 14 s. A poeira flutua devagar.
+  - O mouse empurra as partículas soltas num raio de 90 px, e elas voltam ao lugar com mola (força 0,04, atrito 0,9).
+
+SEÇÃO DE NÚMEROS
+- Faixa clara #CFE6C8 com 3 itens: &quot;Exame genético&quot;, &quot;Check-up completo&quot;, &quot;Acompanhamento contínuo&quot;, cada um com uma frase curta. Sem números inventados.
+
+SEÇÃO DE ESPECIALIDADES
+- Grade de 6 cartões brancos (3 por linha), cantos de 18 px, borda de 1 px #E2E8E0: &quot;Cardiologia&quot;, &quot;Endocrinologia&quot;, &quot;Genética&quot;, &quot;Nutrição&quot;, &quot;Dermatologia&quot;, &quot;Medicina do sono&quot;.
+- Cada cartão tem um ícone de linha simples em SVG, traço de 1,5 px verde, e uma seta que anda 4 px para a direita no hover.
+
+SEÇÃO FINAL
+- Fundo #1E4D3A, título branco em Instrument Serif &quot;Seu próximo exame pode ser o mais completo da sua vida.&quot; e o botão &quot;Agendar consulta&quot; em verde claro.
+
+REGRAS
+- Celular (até 760 px): a hélice vai para cima do texto, com 320 px de altura, e o título fica com 46 px.
+- Respeite prefers-reduced-motion: a hélice fica parada.
+- Entregue só o arquivo index.html completo, pronto para abrir no navegador.</div></div>
+<p>Não precisa de imagem: a hélice é desenhada no próprio arquivo.</p>
+<h2>05 · Entropia</h2>
+<p>Laboratório: fios de luz que ondulam sem parar</p>
+<p>Fundo azul-noite com dezenas de fios de luz se curvando como cabelo na água, uma frase pequena que vira uma frase grande e um texto que acende palavra por palavra ao rolar.</p>
+<div class="lbl2">Prompt completo pra copiar (38 linhas)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um desenvolvedor front-end criativo experiente. Crie um único arquivo index.html, com o CSS e o JavaScript dentro dele, sem nenhuma biblioteca externa (só Google Fonts). O site é de um laboratório fictício de pesquisa sobre envelhecimento chamado Entropia. Todo o texto do site é em português.
+
+IDENTIDADE
+- Fundo azul-noite #04060E. Fios: #3B5BDB, #6C8CFF e #A9B8FF. Texto #E6EAF7; secundário rgba(230,234,247,.55).
+- Fontes: &quot;Instrument Serif&quot; 400 itálico para frases grandes e &quot;Inter&quot; 400 para o resto.
+
+TELA DE ABERTURA (100vh, sem menu visível no começo)
+- Um &lt;canvas&gt; de tela cheia desenha 70 fios longos e finos que se curvam devagar, como cabelos soltos na água.
+  - Cada fio é uma linha de 120 pontos que segue um campo de fluxo suave (use uma função de ruído simples feita por você, com seno e cosseno combinados; não use biblioteca).
+  - Largura do traço de 0,6 a 1,6 px; cor sorteada entre as três cores dos fios; opacidade de 0,15 a 0,7.
+  - A cada quadro, pinte o fundo com rgba(4,6,14,.08) em vez de limpar a tela, para os fios deixarem um rastro.
+  - O campo de fluxo muda com o tempo (0,0006 por milissegundo), então os fios ondulam sem parar.
+  - Os fios se concentram em duas grandes curvas em &quot;S&quot; que atravessam a tela na diagonal, com áreas vazias e escuras entre elas.
+  - O mouse puxa os fios num raio de 160 px, de leve.
+- No centro exato, uma frase pequena: &quot;Toda célula está se desfazendo.&quot; em Inter 13 px, cor secundária, espaçamento 0,04em.
+- 2,5 s depois de carregar, a frase troca por uma maior, com fade de 1,2 s: &quot;Nós estudamos como segurar o tempo.&quot; em Instrument Serif itálico, 56 px, cor do texto.
+- Embaixo, centralizado: uma linha vertical de 1 px e 48 px que se estica e encolhe em loop de 2 s, indicando rolagem.
+
+MENU (aparece só depois de rolar 80 px)
+- Faixa fina no topo, fundo rgba(4,6,14,.7) com backdrop-filter: blur(12px).
+- &quot;entropia&quot; em Instrument Serif itálico 24 px à esquerda; &quot;Pesquisa&quot;, &quot;Equipe&quot;, &quot;Publicações&quot;, &quot;Contato&quot; à direita, Inter 13 px.
+- Entra descendo 16 px e ganhando opacidade em 400 ms.
+
+SEÇÃO &quot;O PROBLEMA&quot;
+- Texto grande de leitura, Instrument Serif 44 px, largura máxima de 900 px, centralizado: &quot;O corpo perde ordem um pouco a cada dia. Nossa pesquisa procura os pontos onde essa perda pode ser desacelerada.&quot;
+- Cada palavra começa com 15% de opacidade e vai para 100% conforme a rolagem passa por ela (progresso da seção ligado ao índice da palavra).
+
+SEÇÃO &quot;LINHAS DE PESQUISA&quot;
+- Lista com 4 linhas grandes, separadas por uma borda de 1 px rgba(169,184,255,.15): &quot;01 Reparo celular&quot;, &quot;02 Metabolismo&quot;, &quot;03 Inflamação crônica&quot;, &quot;04 Regeneração&quot;.
+- No hover de cada linha, o texto anda 12 px para a direita e aparece uma descrição curta à direita, em 300 ms.
+
+RODAPÉ
+- &quot;Entropia — laboratório independente&quot; à esquerda e &quot;contato@entropia.exemplo&quot; à direita, Inter 13 px, cor secundária.
+
+REGRAS
+- Celular (até 760 px): 35 fios em vez de 70 e a frase grande com 34 px.
+- Respeite prefers-reduced-motion: desenhe os fios uma vez e não anime.
+- Entregue só o arquivo index.html completo, pronto para abrir no navegador.</div></div>
+<p>Não precisa de imagem: os fios são desenhados no próprio arquivo.</p>
+<p>Bônus: do seu jeito e no ar
+Muda um valor e vê o que acontece</p>
+<p>É assim que se aprende: troque o tempo de uma animação, o tamanho do título ou uma cor no prompt e gere de novo. Você começa a enxergar por que o site original parecia caro.</p>
+<p>Troca pra sua marca</p>
+<p>Depois do site pronto, mande na mesma conversa: troque o nome para [SUA MARCA], os textos para [O QUE VOCÊ VENDE] e as cores para [SUAS CORES]; mantenha o layout e as animações.</p>
+<p>Acrescenta ou tira seções</p>
+<p>Peça uma seção por vez: adicione uma seção de depoimentos depois de Nossos cafés, no mesmo estilo. Pedido pequeno sai melhor que pedido gigante.</p>
+<p>Publica com um link</p>
+<p>No Netlify Drop você arrasta a pasta do site (o index.html e a foto, se tiver) pra página e recebe um link pra compartilhar, sem precisar criar conta.</p>
+<p>Foto e texto são seus</p>
+<p>Os prompts usam marcas inventadas. Ao publicar, use as suas fotos, os seus textos e a sua marca.</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece do zero. Escolha o site dos 5 que mais parece com o seu negócio, gere ele igualzinho e só depois troque marca, texto e fotos. Você parte de uma base boa, não de uma página em branco.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.ai/">Claude Onde colar os prompts</a><span>claude.ai</span></li><li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">Artifacts no Claude Central de ajuda oficial</a><span>support.claude.com</span></li><li><a href="https://app.netlify.com/drop">Netlify Drop Publicar arrastando a pasta</a><span>app.netlify.com</span></li><li><a href="https://www.instagram.com/p/Dgp0MdOFQ_m/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
