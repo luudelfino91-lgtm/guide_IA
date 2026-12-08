@@ -72,3 +72,7 @@ Requisitos: Python 3 (somente biblioteca padrão) para importar e gerar; Chrome 
 ## O que priorizar
 
 O índice abre por **Mais relevantes** (potencial de renda + facilidade de aplicar + novidade). Filtros: 💰 Gera renda, ⚡ Prompts prontos, 🆕 Última semana. O resumo diário fica em [NOVIDADES.md](NOVIDADES.md).
+
+## Site (Netlify ou Cloudflare Pages)
+
+Sem build: *Build command* vazio e *Publish directory* `/` (raiz). O repositório continua privado; a cada atualização automática o site publica sozinho. `robots.txt`, `_headers` e a meta `noindex` pedem aos buscadores que não indexem.
