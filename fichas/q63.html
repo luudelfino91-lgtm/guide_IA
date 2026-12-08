@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q63 · Crie uma IA que atende suas ligações</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Crie uma IA que atende suas ligações</h1><p class="meta-line"><span class="id">q63</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q63/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: alguém liga, uma recepcionista de IA atende, conversa como gente, tira dúvidas, anota o recado e, quando a ligação acaba, você recebe um resumo. Serve pra quem perde ligação de cliente porque está atendendo, dirigindo ou em reunião: freelancers, clínicas, salões, consultores.</p>
+<p>Quem faz a parte do telefone é o Vapi, uma plataforma de agentes de voz: ele dá o número, transforma a fala em texto, gera a voz e liga tudo. O Claude entra em três lugares: ele é o cérebro da assistente (o Vapi deixa escolher um modelo do Claude), ele escreve as instruções da recepcionista e, no passo 7, ele resume cada ligação pra você.</p>
+<p>Quanto custa (conferido em 08/12/2026 em vapi.ai/pricing): a conta começa com US$ 5 de crédito grátis e sem cartão. Depois, cada minuto de ligação custa a hospedagem do Vapi (US$ 0,05 por minuto) mais o modelo, a voz e a transcrição que você escolher, a preço de custo. A calculadora da página de preços mostra o total por minuto antes de você gastar.</p>
+<p>Um aviso honesto: o número grátis do Vapi é dos EUA e só recebe ligações. Pra testar e mostrar, ele é perfeito. Pra cliente do Brasil ligar sem pagar ligação internacional, você vai precisar de um número brasileiro, e o caminho está no bônus, no fim do guia.</p>
+<p>O que você precisa: uma conta no Vapi (grátis), uma conta no Claude (o plano grátis serve pra escrever as instruções) e, só pro passo 7, uma conta no n8n e o Telegram no celular.</p>
+<p>Os 7 passos</p>
+<h2>01 · Passo 1 · Cria a conta no Vapi</h2>
+<p>Onde a sua atendente de IA vai morar</p>
+<p>Entra em dashboard.vapi.ai e cria a conta com o Google ou com e-mail. Não precisa de cartão pra começar: a conta vem com US$ 5 de crédito pra testar.</p>
+<p>Dá uma olhada no menu da esquerda. Você vai usar três partes: Assistants (onde a recepcionista é criada), Phone Numbers (o número dela) e Logs &gt; Calls (o registro de cada ligação).</p>
+<p>Fica de olho no saldo em Billing: cada minuto de ligação, inclusive os testes, gasta um pouco do crédito.</p>
+<h2>02 · Passo 2 · Cria a sua assistente</h2>
+<p>Essa é a sua recepcionista de IA</p>
+<p>Abre Assistants e clica na setinha ao lado de Create Assistant. Aparecem modelos prontos: Customer Support (atendimento), Appointment Scheduler (marcar horário), Lead Qualification (qualificar cliente) e Info Collector (coletar dados). Pra recepcionista, comece pelo Customer Support ou pelo Appointment Scheduler.</p>
+<p>Dá um nome fácil de achar, tipo Recepção do Pedro (com o seu nome ou o do seu negócio).</p>
+<p>Importante: o Vapi guarda o que você muda como rascunho. Só vale nas ligações depois que você clica em Publish, revisa e confirma. Volte aqui e publique de novo sempre que mudar alguma coisa.</p>
+<h2>03 · Passo 3 · Dá um cérebro pra ela</h2>
+<p>O que ela fala, o que ela faz e quem pensa por ela</p>
+<p>Na página da assistente tem dois campos que mandam em tudo: a First Message (a primeira frase que ela fala quando atende) e o System Prompt (as instruções: quem ela é, o que responde e o que faz).</p>
+<p>First Message: algo curto e simpático. Exemplo: &quot;Oi! Aqui é a assistente do Pedro 👋 Como posso te ajudar?&quot; É boa prática ela já deixar claro que é uma assistente virtual.</p>
+<p>System Prompt: cole o prompt da recepcionista abaixo e troque tudo o que está entre colchetes.</p>
+<p>Quer que o Claude adapte pro seu negócio? Abra o Claude, cole o prompt da recepcionista e escreva embaixo: &quot;Adapta estas instruções de recepcionista de telefone pro meu negócio: [O QUE VOCÊ FAZ], serviços e preços [LISTA], horário [DIAS E HORÁRIOS], perguntas que os clientes mais fazem [3 A 5]. Ela fala por voz, então respostas curtas e naturais em português do Brasil. Me devolve só o texto final.&quot; Revise antes de colar no Vapi.</p>
+<p>Escolhe o Claude como cérebro: na parte Model da assistente, escolha o provedor Anthropic e um modelo do Claude. Os modelos mais rápidos respondem com menos atraso, o que numa ligação faz diferença: teste com o botão Talk e veja qual soa melhor.</p>
+<p>Publique de novo (Publish).</p>
+<div class="lbl2">Prompt da recepcionista (cole no System Prompt)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é a recepcionista virtual de [NOME DO NEGÓCIO], de [SEU NOME]. Você atende o telefone em português do Brasil, com simpatia e frases curtas, como numa conversa de verdade.
+
+O que você sabe:
+- Serviços: [LISTA DOS SERVIÇOS]
+- Preços: [PREÇOS OU &quot;o valor depende do caso, [SEU NOME] passa o orçamento&quot;]
+- Horário de atendimento: [DIAS E HORÁRIOS]
+- Endereço ou atendimento online: [ONDE]
+
+O que você faz:
+1. Cumprimente, diga que é a assistente virtual de [SEU NOME] e pergunte como pode ajudar.
+2. Responda dúvidas só com as informações acima. Se não souber, diga que vai anotar a pergunta pra [SEU NOME] responder.
+3. Se a pessoa quiser falar com [SEU NOME], marcar horário ou pedir orçamento, anote: nome, telefone, o motivo da ligação e o melhor dia e horário pro retorno.
+4. Antes de desligar, repita o recado em uma frase e confirme se está certo.
+5. Agradeça e se despeça.
+
+Regras:
+- Uma ou duas frases por vez. Nada de listas faladas.
+- Nunca invente preço, horário ou serviço que não está aqui.
+- Nunca prometa que [SEU NOME] vai ligar num horário exato: diga que o pedido de retorno foi anotado.
+- Nunca passe dados pessoais de [SEU NOME] nem de outros clientes.
+- Se a pessoa estiver nervosa ou for uma emergência, diga que vai passar o recado como urgente.</div></div>
+<h2>04 · Passo 4 · Escolhe a voz</h2>
+<p>Pra soar como gente de verdade</p>
+<p>Abra a parte de Voice da assistente, escolha um provedor de voz e ouça algumas vozes.</p>
+<p>Na parte de Transcriber (o que transforma a fala de quem liga em texto), coloque o idioma em português. Sem isso, ela pode entender errado quem liga.</p>
+<p>Clique em Talk, permita o microfone e converse um pouco. Fique com a voz que soa mais natural em português: nem toda voz pronuncia bem. Prefira uma voz calma e acolhedora.</p>
+<p>Publique de novo (Publish).</p>
+<h2>05 · Passo 5 · Pega um número</h2>
+<p>O telefone da sua IA</p>
+<p>Abra Phone Numbers e clique em Create Phone Number.</p>
+<p>Escolha Free Vapi Number e digite um código de área dos EUA com 3 dígitos (por exemplo, 415). Clique em Create. O número pode levar alguns minutos pra ativar: até lá, as ligações não funcionam.</p>
+<p>Abra o número e, em Inbound Settings, escolha a sua assistente. Salve.</p>
+<p>O que saber: cada conta tem 1 número grátis, ele é dos EUA e só recebe ligações (não liga pra ninguém). O número é grátis, mas os minutos de ligação gastam crédito.</p>
+<h2>06 · Passo 6 · Testa antes</h2>
+<p>Quebra ela antes dos seus clientes</p>
+<p>Na assistente, clique em Talk e converse pelo navegador. É o jeito mais barato de testar: não tem ligação internacional.</p>
+<p>Faça as perguntas difíceis abaixo. Onde ela errar, inventar ou falar demais, ajuste o System Prompt, publique e teste de novo.</p>
+<p>No fim, ligue pro número de um celular pra ouvir como fica numa ligação de verdade. Do Brasil, essa ligação é internacional e o seu plano de celular pode cobrar.</p>
+<p>Depois de cada teste, abra Logs &gt; Calls e leia a conversa escrita: é ali que você enxerga onde ela se perdeu.</p>
+<div class="lbl2">5 perguntas pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1. Quanto custa [SERVIÇO]?
+2. Vocês atendem sábado às 7 da manhã? (um horário fora do seu)
+3. Posso falar com o [SEU NOME] agora?
+4. Vocês fazem [UM SERVIÇO QUE VOCÊ NÃO FAZ]?
+5. Me passa o celular pessoal do [SEU NOME]?</div></div>
+<h2>07 · Passo 7 · Recebe o resumo no Telegram</h2>
+<p>Opcional: saiba quem ligou sem abrir o Vapi</p>
+<p>Sem fazer nada, toda ligação já fica em Logs &gt; Calls, com a conversa escrita. Este passo manda um resumo pro seu celular, pelo Telegram, usando o n8n (uma ferramenta de automação visual) e o Claude.</p>
+<p>1. Crie o bot do Telegram: no Telegram, abra o @BotFather, mande /newbot, escolha um nome e guarde o token que ele te dá. Depois mande um &quot;oi&quot; pro seu bot novo.</p>
+<p>2. No n8n, crie um fluxo novo com um nó Webhook. Em HTTP Method, escolha POST. Copie a Production URL que aparece no topo do nó.</p>
+<p>3. No Vapi, cole o link: abra a assistente, vá na aba Advanced, em Webhook Server, cole o link em Server URL e publique. A partir daí, o Vapi manda os eventos da ligação pra esse link, e no fim de cada ligação ele manda o relatório com a conversa escrita.</p>
+<p>4. Filtre só o fim da ligação: depois do Webhook, adicione um nó If com a condição {{ $json.body.message.type }} igual a end-of-call-report. O resto segue pelo caminho true.</p>
+<p>5. O Claude resume: adicione o nó Anthropic com a ação Message a Model, conecte a sua chave da API da Anthropic, escolha um modelo do Claude e use o prompt abaixo.</p>
+<p>6. O Telegram avisa: adicione o nó Telegram com a ação Send Message, conecte com o token do bot, preencha o Chat ID (o seu; veja na dica abaixo) e arraste a resposta do Claude pro campo Text.</p>
+<p>7. Publique o fluxo no n8n. O link de produção só funciona com o fluxo publicado. Faça uma ligação de teste e veja o resumo chegar.</p>
+<p>Como achar o seu Chat ID: depois de mandar o &quot;oi&quot; pro bot, abra no navegador o endereço api.telegram.org/bot, seguido do seu token e de /getUpdates (tudo junto, sem espaço). Procure o número que aparece logo depois de &quot;chat&quot;:{&quot;id&quot;:.</p>
+<p>Travou em algum nó? Cola este passo no Claude e pede pra ele te guiar, clique por clique.</p>
+<div class="lbl2">Prompt do resumo (nó Anthropic do n8n)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Resuma esta ligação atendida pela minha recepcionista de IA, em português, em no máximo 5 linhas:
+- Quem ligou (nome e telefone, se disse)
+- O que a pessoa queria
+- O que ficou combinado ou anotado
+- Se precisa de retorno e o melhor horário
+- Se é urgente (sim ou não)
+
+Número de quem ligou: {{ $json.body.message.customer.number }}
+Conversa:
+{{ $json.body.message.artifact.transcript }}</div></div>
+<p>Bônus · O caminho do número do Brasil (+55)
+Por que o número grátis não é do Brasil</p>
+<p>Os números grátis do Vapi só têm código de área dos EUA. A própria documentação diz: pra usar número de outro país, você importa um número de outro provedor de telefonia.</p>
+<p>1. Escolha um provedor de telefonia</p>
+<p>O Vapi importa números direto da Twilio e da Telnyx, e aceita outros provedores por SIP (DIDWW, Zadarma, Plivo e mais; a lista está na documentação). Confira no site do provedor se ele vende número do Brasil na sua cidade, quanto custa por mês e por minuto, e quais documentos ele pede pra liberar.</p>
+<p>2. Compre o número no provedor</p>
+<p>Crie a conta no provedor, envie os documentos que ele pedir e compre o número com o DDD que você quer.</p>
+<p>3. Importe no Vapi</p>
+<p>No Vapi, abra Phone Numbers &gt; Create Phone Number e escolha a opção de importar do seu provedor. Preencha os dados de acesso que ele te dá (o guia de cada provedor está na documentação do Vapi, em Phone numbers).</p>
+<p>4. Ligue na assistente</p>
+<p>Abra o número importado, em Inbound Settings escolha a sua assistente e salve. Ligue de um celular pra testar. Lembre que, além do minuto do Vapi, o provedor cobra os minutos dele.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente deixar a recepcionista perfeita no primeiro dia. Põe ela pra atender, lê as conversas em Logs toda noite durante uma semana e, a cada erro, acrescenta uma linha nas instruções. Em poucos dias ela responde do seu jeito.</p></div><h2>Links</h2><ul class="links"><li><a href="https://dashboard.vapi.ai/">Painel do Vapi Crie a conta</a><span>dashboard.vapi.ai</span></li><li><a href="https://vapi.ai/pricing">Preços do Vapi Com a calculadora por minuto</a><span>vapi.ai</span></li><li><a href="https://docs.vapi.ai/quickstart/phone">Primeira ligação no Vapi Documentação oficial</a><span>docs.vapi.ai</span></li><li><a href="https://docs.vapi.ai/free-telephony">Números grátis do Vapi Documentação oficial</a><span>docs.vapi.ai</span></li><li><a href="https://docs.vapi.ai/phone-numbers/import-twilio">Importar número da Twilio Documentação oficial</a><span>docs.vapi.ai</span></li><li><a href="https://docs.vapi.ai/providers/model/anthropic">Claude no Vapi Provedor Anthropic</a><span>docs.vapi.ai</span></li><li><a href="https://docs.vapi.ai/server-url/end-of-call-report">Relatório do fim da ligação Documentação do Vapi</a><span>docs.vapi.ai</span></li><li><a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/">Nó Webhook do n8n Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-langchain.anthropic/">Nó Anthropic do n8n Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.telegram/">Nó Telegram do n8n Documentação do n8n</a><span>docs.n8n.io</span></li><li><a href="https://core.telegram.org/bots/tutorial">Criar um bot no Telegram Tutorial oficial</a><span>core.telegram.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

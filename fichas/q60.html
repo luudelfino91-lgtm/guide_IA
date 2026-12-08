@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q60 · Cortes de podcast com o Claude achando os ganchos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Cortes de podcast com o Claude achando os ganchos</h1><p class="meta-line"><span class="id">q60</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q60/obrigado">ver original</a></p><div class="raw"><p>Tem podcast, canal e marca que abre campanha de corte: você corta os episódios deles, posta no seu perfil e recebe a cada mil visualizações que o corte fizer. Quem paga define o valor, o teto por vídeo e as regras, e aprova cada corte antes de pagar.</p>
+<p>O sistema tem três partes: a campanha (onde está o episódio liberado), o OpenShorts (o app grátis que corta o vídeo, deixa em pé e põe legenda) e o Claude (que lê a transcrição, acha os ganchos e escreve as legendas).</p>
+<p>Tudo foi conferido nas páginas oficiais em 8 de dezembro de 2026. Ninguém garante quanto você vai ganhar: depende das campanhas abertas, do valor que cada uma paga e das views que os seus cortes fizerem.</p>
+<p>O sistema, passo a passo</p>
+<h2>01 · Ache uma campanha de corte de podcast</h2>
+<p>contentrewards.com · campanhas de corte</p>
+<p>A Content Rewards é uma plataforma onde podcasts, canais e marcas publicam campanhas. Na de corte, você recorta o conteúdo deles e posta no seu TikTok, Instagram ou YouTube. A maioria paga por mil visualizações (o chamado CPM), com um teto por vídeo que a própria campanha define.</p>
+<p>Como fazer: crie sua conta de criador em contentrewards.com/creators, abra Discover e procure campanhas de corte (Clipping) de podcasts. Antes de entrar, leia o valor por mil views, o teto, as plataformas aceitas e o que é proibido.</p>
+<p>Importante: corte só episódio de campanha aberta. Cortar podcast sem permissão dá problema de direito autoral e o vídeo pode cair. Na campanha, o próprio dono libera o conteúdo, aprova cada envio e a plataforma confere se as views são de gente de verdade.</p>
+<h2>02 · Instale o OpenShorts (grátis, no seu computador)</h2>
+<p>github.com/mutonby/openshorts · 10,3 mil estrelas · licença MIT</p>
+<p>O OpenShorts pega um vídeo longo (link do YouTube ou arquivo), acha de 3 a 15 momentos de 15 a 60 segundos, deixa em pé (9:16) com o rosto de quem fala no quadro, queima a legenda palavra por palavra e escreve uma frase de gancho pra abrir o corte. Também tem um editor pra ajustar o corte clicando nas palavras da transcrição.</p>
+<p>O que você precisa: o Docker Desktop instalado (é o programa que roda o app), um computador com 8 GB de memória ou mais e uma chave grátis do Gemini, a IA do Google que o app usa pra escolher os momentos (pegue em aistudio.google.com/app/apikey).</p>
+<p>Como instalar: abra o Terminal e rode os comandos abaixo, um por vez. Quando terminar, abra http://localhost:5175 no navegador, vá em Settings e cole a chave do Gemini. No computador comum, um vídeo de 8 minutos leva de 5 a 8 minutos pra ficar pronto.</p>
+<p>Não quer instalar? O openshorts.app é o mesmo app na nuvem: o primeiro vídeo sai grátis inteiro até 60 minutos, depois são 20 minutos por mês com marca d&#x27;água. Os planos pagos começam em US$ 12 por mês.</p>
+<div class="lbl2">Comandos (do README oficial)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/mutonby/openshorts.git
+cd openshorts
+docker compose up --build</div></div>
+<h2>03 · Peça pro Claude te guiar na instalação</h2>
+<p>Prompt 1 · se travar em qualquer passo</p>
+<p>Nunca usou Terminal nem Docker? Abra um chat no Claude, cole o prompt abaixo e vá respondendo. Se aparecer erro, cole a mensagem no chat.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero instalar o OpenShorts (github.com/mutonby/openshorts) no meu [Mac / Windows] pra cortar episódios de podcast.
+Eu não sou programador. Me guie um passo por vez e espere eu dizer &quot;feito&quot; antes do próximo.
+
+- Comece pelo Docker Desktop: como baixar, instalar e conferir se está rodando.
+- Antes de cada comando, explique em uma frase o que ele faz.
+- Se eu colar uma mensagem de erro, me diga o que significa e o que fazer.
+- No fim, me mostre onde colar a chave do Gemini e como gerar os primeiros cortes.</div></div>
+<h2>04 · Pegue a transcrição do episódio</h2>
+<p>É o que o Claude vai ler</p>
+<p>No OpenShorts: depois que o vídeo é processado, o editor mostra a transcrição completa do episódio. Copie o texto.</p>
+<p>No YouTube: abra o episódio, clique em ...mais na descrição e depois em Mostrar transcrição. Copie o texto com os tempos e salve num arquivo .txt.</p>
+<h2>05 · O Claude acha os ganchos</h2>
+<p>Prompt 2 · o coração do sistema</p>
+<p>Anexe a transcrição num chat novo do Claude e cole o prompt abaixo. Ele devolve os 7 melhores trechos, do mais forte pro mais fraco, com o tempo de início e fim pra você cortar no OpenShorts.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um editor de cortes de podcast pra TikTok, Reels e Shorts.
+Anexei a transcrição de um episódio, com os tempos.
+
+Me dê os 7 trechos com mais chance de prender alguém que está rolando o feed.
+Regras:
+- Cada trecho tem de 30 a 60 segundos e faz sentido sozinho, sem precisar do resto do episódio.
+- A primeira frase do trecho tem que prender nos 3 primeiros segundos: uma opinião forte, uma pergunta, um número, uma história que começa no meio.
+- Nada de trecho que depende de algo que apareceu antes (&quot;como eu disse&quot;, &quot;aquilo que ele falou&quot;).
+
+Responda numa tabela, do mais forte pro mais fraco, com:
+1. início e fim (hh:mm:ss)
+2. a frase de gancho, exatamente como foi falada
+3. por que prende, em uma linha
+4. uma legenda curta pra escrever na tela nos primeiros segundos (até 6 palavras)
+5. uma nota de 1 a 10</div></div>
+<h2>06 · Legendas e títulos pra cada rede</h2>
+<p>Prompt 3 · depois de escolher os cortes</p>
+<p>No mesmo chat, peça os textos de postagem. Antes, confira as regras da campanha: muitas pedem uma marcação, um link ou um texto fixo na legenda.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Pros cortes [números] da tabela, escreva:
+- um título pro YouTube Shorts (até 60 caracteres);
+- uma legenda pro TikTok e pro Instagram (até 2 linhas, termina com uma pergunta pra puxar comentário);
+- 3 opções de texto pra pôr na tela no primeiro segundo.
+
+Use as palavras de quem falou, sem exagerar nem prometer o que o trecho não entrega.
+A campanha pede: [cole aqui o que a campanha exige na legenda].</div></div>
+<h2>07 · Confira as regras antes de enviar</h2>
+<p>Prompt 4 · pra não ter corte recusado</p>
+<p>Copie o texto das regras da campanha (o que pode, o que não pode, plataformas, tamanho) e peça pro Claude virar um checklist.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Essas são as regras de uma campanha de cortes:
+[cole aqui as regras]
+
+Transforme em um checklist curto que eu confiro antes de postar cada corte.
+Depois, leia a lista dos meus cortes abaixo e me diga qual deles quebra alguma regra e por quê.
+[cole aqui os títulos e legendas dos seus cortes]</div></div>
+<h2>08 · Conecte o OpenShorts no Claude (opcional)</h2>
+<p>O Claude manda o app trabalhar</p>
+<p>O OpenShorts tem um conector (servidor MCP) que deixa o Claude processar o vídeo, listar os cortes, refazer um corte e pôr legenda, tudo pela conversa.</p>
+<p>No app ou no site do Claude: vá em Customize &gt; Connectors, clique em + Add e em Add custom connector, cole https://mcp.openshorts.app/mcp e conecte sua conta do openshorts.app. Funciona até no plano grátis do Claude (que libera um conector personalizado), mas usa a versão na nuvem do OpenShorts e gasta os minutos do seu plano lá.</p>
+<p>No Claude Code, com o app instalado no seu computador: com o OpenShorts aberto, rode o comando abaixo no Terminal. Ele só funciona enquanto o app estiver ligado.</p>
+<div class="lbl2">Conectar no Claude Code (app no seu computador)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http openshorts http://localhost:8000/mcp</div></div>
+<h2>09 · Peça os cortes em português</h2>
+<p>Prompt 5 · com o conector ligado</p>
+<p>Com o conector ligado, é só pedir. O Claude manda o vídeo pro OpenShorts, espera ficar pronto e te mostra o resultado.</p>
+<div class="lbl2">Prompt pro Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o OpenShorts pra cortar esse episódio: [link do YouTube].
+Quando os cortes ficarem prontos, me mostre a lista com o título e a frase de gancho de cada um,
+do mais forte pro mais fraco, e me diga quais 3 você postaria primeiro e por quê.</div></div>
+<h2>10 · Poste e envie na campanha</h2>
+<p>O último passo</p>
+<p>Baixe os cortes no OpenShorts e poste no seu perfil seguindo as regras da campanha. Depois, copie o link de cada vídeo publicado e envie na página da campanha. As views passam a contar a partir daí, e o pagamento sai depois que o dono aprova.</p>
+<p>Vá postando com constância e acompanhe quais cortes fazem mais views: é isso que te mostra que tipo de gancho funciona.</p>
+<p>Bônus: mais 3 prompts pra melhorar os cortes
+Prompt 6 · Refaça o gancho</p>
+<p>Esse corte começa devagar: [cole o texto do trecho]. Ache dentro dele a frase mais forte e me diga se dá pra começar o corte direto nela. Se não der, escreva 3 textos pra pôr na tela no primeiro segundo que deixem a pessoa curiosa sem mentir sobre o que vem.</p>
+<p>Prompt 7 · Aprenda com os números</p>
+<p>Esses são os meus últimos cortes, com as views de cada um: [cole a lista com título, gancho e views]. Compare os que foram bem com os que foram mal e me diga o que eles têm de diferente no gancho, no tema e no tamanho. Termine com 3 regras pra eu escolher os próximos cortes.</p>
+<p>Prompt 8 · Monte a semana</p>
+<p>Estou em [número] campanhas de corte de podcast: [cole o nome e as regras principais de cada uma]. Monte um plano de 7 dias dizendo quantos cortes de cada campanha eu posto por dia e em qual rede, respeitando as regras de cada uma. No fim, me dê uma lista do que preparar no domingo pra semana toda.</p>
+<p>DICA DO GUTIN</p>
+<p>O app corta, mas quem decide se o corte vai bem é o gancho. Deixe o Claude sugerir os 7, assista aos 3 primeiros segundos de cada um e fique só com os que você mesmo não conseguiria pular. Menos cortes, mais fortes.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/mutonby/openshorts">OpenShorts GitHub</a><span>github.com</span></li><li><a href="https://www.openshorts.app/">OpenShorts na nuvem Site oficial</a><span>openshorts.app</span></li><li><a href="https://contentrewards.com/creators">Content Rewards para criadores Site oficial</a><span>contentrewards.com</span></li><li><a href="https://contentrewards.com/c/discover">Campanhas abertas Content Rewards</a><span>contentrewards.com</span></li><li><a href="https://www.docker.com/products/docker-desktop/">Docker Desktop Site oficial</a><span>docker.com</span></li><li><a href="https://aistudio.google.com/app/apikey">Chave grátis do Gemini Google AI Studio</a><span>aistudio.google.com</span></li><li><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Conectores personalizados Suporte do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar ferramentas (MCP) Docs do Claude Code</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

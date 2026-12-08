@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q55 · Monte o seu Jarvis com o Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Monte o seu Jarvis com o Claude Code</h1><p class="meta-line"><span class="id">q55</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q55/obrigado">ver original</a></p><div class="raw"><p>O Jarvis aqui é um assistente seu, que roda no seu computador. Todo dia de manhã ele lê a sua agenda e o seu e-mail, escreve um resumo curto e fala em voz alta: as reuniões do dia, o que bate de horário e quem está esperando resposta.</p>
+<p>Quem monta tudo é o Claude Code. Você só conversa com ele em português e cola os prompts deste guia. A voz vem da ElevenLabs, que tem plano grátis.</p>
+<p>São 6 passos. Faça na ordem e teste cada um antes de passar pro próximo.</p>
+<p>O passo a passo</p>
+<h2>01 · O que você precisa</h2>
+<p>App do Claude, plano pago e uma conta na ElevenLabs</p>
+<p>Um plano pago do Claude (Pro ou Max) e o app do Claude no computador, com a aba Code. É o Claude Code dentro do app, e é nele que fica a tarefa agendada do resumo.</p>
+<p>Um computador ligado de manhã. A tarefa agendada roda no seu computador, então ela só dispara com o app aberto e o computador acordado. Um notebook antigo ou um computador que fica ligado servem.</p>
+<p>Uma conta grátis na ElevenLabs (elevenlabs.io). O plano grátis dá 10 mil créditos por mês, e a fala gasta 1 crédito por letra (meio crédito nos modelos Flash e Turbo). Um resumo curto, de uns 600 caracteres, cabe no mês com o modelo Flash.</p>
+<h2>02 · Instale o Jarvis</h2>
+<p>Um pedido só, e o Claude Code faz o resto</p>
+<p>Crie uma pasta chamada jarvis no computador. No app do Claude, abra a aba Code, escolha essa pasta e cole o pedido abaixo. O Claude escreve o programa, instala o que faltar e te mostra como usar. Quando ele pedir permissão pra rodar um comando, leia e aprove.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria nesta pasta o meu Jarvis: um programa que lê um texto em voz alta. Instala o que precisar e me avisa quando ele estiver funcionando.
+
+Detalhes:
+- A voz vem da API de texto pra fala da ElevenLabs. A chave e a voz eu te passo no próximo passo.
+- Quero um comando simples pra usar, tipo: falar &quot;Bom dia, sir&quot;. Ele manda o texto pra ElevenLabs e toca o áudio no alto-falante assim que chegar.
+- Guarda a chave e o ID da voz num arquivo .env nesta pasta e nunca mostre a chave na tela.
+- Usa o modelo Flash da ElevenLabs, que gasta menos créditos.
+- Escreve um LEIAME.md curto, em português, explicando como usar.
+- Eu não sei programar: me explica cada passo em palavras simples.</div></div>
+<h2>03 · Dê uma voz pra ele</h2>
+<p>A chave da ElevenLabs e a voz que você curtir</p>
+<p>Entre na sua conta da ElevenLabs e crie uma chave de API na área API Keys do painel. Ela é uma senha: não mande pra ninguém e não poste print dela.</p>
+<p>Escolha a voz em Voices. No plano grátis, prefira as vozes que já vêm na conta: algumas vozes da biblioteca da comunidade podem pedir plano pago pra usar pela API. Copie o nome ou o ID da voz e mande o pedido abaixo, trocando o que está entre [colchetes].</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Esta é a minha chave da ElevenLabs: [chave]. Usa a voz [nome da voz] no Jarvis e toca uma frase de teste.
+
+Guarda a chave e a voz no .env e confirma que o .env não vai pra nenhum lugar fora desta pasta. A frase de teste é: &quot;Bom dia. Os sistemas estão prontos.&quot;</div></div>
+<p>Dica: uma voz grave e calma dá o clima de filme. Se a voz soar com sotaque estranho no português, teste outra.</p>
+<h2>04 · Ligue a agenda e o e-mail</h2>
+<p>Uma vez só, no site do Claude</p>
+<p>Abra claude.ai/customize/connectors e conecte o Gmail e o Google Agenda (Google Calendar). Cada um pede pra você entrar na conta do Google e autorizar.</p>
+<p>Os conectores que você liga no site aparecem sozinhos no Claude Code, desde que você esteja logado com a sua conta do Claude. Pra conferir, digite /mcp numa conversa: a lista mostra cada conector e se ele está conectado.</p>
+<h2>05 · Faça o primeiro resumo</h2>
+<p>Teste antes de agendar</p>
+<p>Na mesma pasta jarvis, mande o pedido abaixo. Ele lê a sua agenda e o seu e-mail, escreve o resumo e fala com a voz que você escolheu. Ajuste o tamanho e o tom até ficar do seu jeito.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Me dá o resumo da manhã em voz alta com o Jarvis.
+1. Leia a minha Google Agenda de hoje e os e-mails do Gmail das últimas 24 horas.
+2. Escreva um resumo falado, em português, de no máximo 600 caracteres: quantos compromissos tenho hoje e os horários, qualquer reunião que bata com outra, e os e-mails importantes que estão esperando resposta minha (quem mandou e o assunto).
+3. Fale como um mordomo educado e direto. Sem listas, sem emoji, sem link: é pra ouvir, não pra ler.
+4. Toque o resumo com o comando do Jarvis. Não responda, não apague e não mude nenhum e-mail nem evento.
+5. Salve o texto do resumo em resumos/, com a data no nome do arquivo.</div></div>
+<h2>06 · Agende pra todo dia às 7h</h2>
+<p>A tarefa agendada do app do Claude</p>
+<p>O jeito mais fácil é pedir. Numa conversa da aba Code, dentro da pasta jarvis, mande o pedido abaixo. O app cria a tarefa agendada sozinho.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agenda uma tarefa pra todo dia às 7h: lê a minha Google Agenda e o Gmail e me dá o resumo em voz alta com o Jarvis: as reuniões de hoje, os conflitos e os e-mails sem resposta.
+
+A tarefa roda nesta pasta e segue as mesmas regras do resumo que fizemos: no máximo 600 caracteres, tom de mordomo, só ler (nunca responder, apagar ou mudar nada) e salvar o texto em resumos/.</div></div>
+<p>Prefere clicar? Na aba Code, clique em Scheduled na barra lateral e depois em New task. Dê um nome (jarvis-manha), cole o prompt, ligue Only on this computer em Advanced settings, escolha a pasta jarvis e o horário. Se o app mostrar Routines no lugar de Scheduled, é o nome antigo da mesma coisa.</p>
+<p>Depois de criar, clique em Run now pra testar. Quando ele pedir permissão pra ler a agenda e o e-mail ou pra rodar o comando do Jarvis, escolha sempre permitir. Assim as próximas manhãs não travam esperando você.</p>
+<p>Bônus: pra funcionar bem todo dia
+Deixe o computador acordado</p>
+<p>A tarefa só roda com o app aberto e o computador acordado. Se ele estava dormindo às 7h, o app roda a tarefa quando ele acordar. Deixe o app aberto e desligue o descanso automático nesse horário.</p>
+<p>Acabaram os créditos? Voz grátis</p>
+<p>Peça pro Claude: troca a voz do Jarvis pela voz do próprio computador quando a ElevenLabs der erro de crédito. No Mac ele usa o comando say, e no Windows, a voz do sistema. Não é tão natural, mas não custa nada.</p>
+<p>Pergunte quando quiser</p>
+<p>Fora do horário, abra uma conversa na pasta jarvis e pergunte o que tem na minha agenda hoje à tarde? me responde em voz alta. Ele lê e fala na hora.</p>
+<p>Por que não na nuvem</p>
+<p>O app também tem tarefas na nuvem, que rodam com o computador desligado. Só que elas rodam num computador da Anthropic, longe do seu alto-falante. Pra ouvir o resumo, a tarefa tem que ser no seu computador.</p>
+<p>Quer conversar por voz com ele?</p>
+<p>No GitHub, o projeto ethanplusai/jarvis (1.056 estrelas em 08/12/2026) é um Jarvis pra conversar por voz com o Claude Code. Ele só roda no Mac, pede o Chrome, usa a voz da Fish Audio (paga, sem alternativa grátis) e é liberado só pra uso pessoal, não comercial. É pra quem já se vira bem com o terminal.</p>
+<p>DICA DO GUTIN</p>
+<p>A tela bonita com a bola brilhando é opcional. O que muda o seu dia é o resumo da manhã. Comece só com ele, ouça por uma semana e vá ajustando o prompt: o que ele fala demais, o que faltou. Em poucos dias ele fala exatamente o que você precisa ouvir.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Tarefas agendadas no app do Claude Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectores no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/connectors">Conectores do Claude Diretório oficial</a><span>claude.com</span></li><li><a href="https://elevenlabs.io/pricing">Planos e créditos da ElevenLabs Site oficial</a><span>elevenlabs.io</span></li><li><a href="https://github.com/ethanplusai/jarvis">ethanplusai/jarvis GitHub</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
