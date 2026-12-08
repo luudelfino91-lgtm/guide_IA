@@ -1,12 +1,13 @@
-# Avora Guias Offline
+# Guide IA · guias da Avora AI
 
 Arquivo offline e pesquisável dos guias gratuitos da **Avora AI** (autor: @gut1n), mantido por Lucas Delfino.
 Cada guia fica salvo em texto integral, com os links originais, para consulta sem depender do site.
 
-**Repositório (privado):** https://github.com/luudelfino91-lgtm/avora-guias-offline
+**Repositório:** https://github.com/luudelfino91-lgtm/guide_IA  
+**Site (GitHub Pages):** https://luudelfino91-lgtm.github.io/guide_IA/
 
 **Como usar:** baixe o repositório (*Code → Download ZIP*), descompacte e abra o `index.html` no navegador. Funciona sem internet, com busca e filtros por tema.
-O repositório é privado e não há página publicada: o GitHub Pages não está disponível para repositório privado no plano atual.
+Com o repositório público, o GitHub Pages publica o site sozinho (Settings → Pages → branch `main`, pasta `/`).
 
 Créditos: Avora AI / @gut1n. Arquivo pessoal para estudo; os PDFs originais não são incluídos.
 
@@ -75,4 +76,4 @@ O índice abre por **Mais relevantes** (potencial de renda + facilidade de aplic
 
 ## Site (Netlify ou Cloudflare Pages)
 
-Sem build: *Build command* vazio e *Publish directory* `/` (raiz). O repositório continua privado; a cada atualização automática o site publica sozinho. `robots.txt`, `_headers` e a meta `noindex` pedem aos buscadores que não indexem.
+Sem build: *Build command* vazio e *Publish directory* `/` (raiz). Alternativa ao GitHub Pages (por exemplo, para manter o repositório privado); a cada atualização automática o site publica sozinho. `robots.txt`, `_headers` e a meta `noindex` pedem aos buscadores que não indexem.
