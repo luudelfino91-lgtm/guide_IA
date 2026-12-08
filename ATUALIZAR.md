@@ -78,3 +78,10 @@ Abra `index.html` no navegador e busque por um guia novo (ex.: `GTA 6`, `k44`). 
 - `python3 -I fonte/arquivar.py --codigos <coleta.json>` grava em cada raw os prompts exatos (campo `codigos`), usados pelo botão **Copiar**. Para gerar esse JSON, rode `coletar.js` no navegador com `window.__SO_CODIGOS = true`.
 - Guias novos já trazem `codigos` automaticamente (a coleta diária inclui).
 - Depois de qualquer um deles: `python3 -I fonte/arquivar.py --teste && python3 -I fonte/gerar_indice.py`.
+
+## Relevância e novidades
+
+- `fonte/relevancia.py` dá a cada guia uma nota 0-100: **dinheiro** (0-45, palavras de venda/cliente/renda), **aplicabilidade** (0-35, prompts prontos, passos, links) e **novidade** (0-20, cai pela metade a cada 10 dias). Ajuste pesos e palavras nesse arquivo.
+- `gerar_indice.py` aplica a nota no índice (ordem padrão "Mais relevantes", selos 💰 ⚡ 🆕, filtros e "Destaques da semana") e gera `NOVIDADES.md` com o top 10 de cada dia.
+- É tudo automático: a coleta diária (06:17 e 18:17 de Brasília) importa os guias novos e regenera índice e `NOVIDADES.md`.
+- A nota é uma heurística por palavras-chave, não uma análise do conteúdo: serve para priorizar a leitura.

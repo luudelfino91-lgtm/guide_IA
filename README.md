@@ -68,3 +68,7 @@ Requisitos: Python 3 (somente biblioteca padrão) para importar e gerar; Chrome 
 ## Uso
 
 Índice com busca, filtro por tema, ordenação e paginação (50 por vez). Nas fichas, cada prompt tem botão **Copiar** com o texto completo.
+
+## O que priorizar
+
+O índice abre por **Mais relevantes** (potencial de renda + facilidade de aplicar + novidade). Filtros: 💰 Gera renda, ⚡ Prompts prontos, 🆕 Última semana. O resumo diário fica em [NOVIDADES.md](NOVIDADES.md).

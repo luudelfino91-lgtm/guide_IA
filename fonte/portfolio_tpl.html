@@ -4,7 +4,9 @@
 <div class="hero"><h1>Guias de IA</h1><div class="stat"><b id="n"></b><span>guias</span></div></div>
 <div class="search"><input id="q" aria-label="Buscar guia" type="search" placeholder="Buscar: n8n, vídeo, Claude Code, prompts…" title="Atalho: /" autofocus autocomplete="off"></div>
 <div class="chips" id="chips"></div>
-<div class="meta"><span id="m"></span><select id="ord" aria-label="Ordenar"><option value="new">Mais novos</option><option value="old">Mais antigos</option><option value="az">A–Z</option></select></div>
+<div class="chips flt" id="flt"></div>
+<div id="dest" class="dest" hidden></div>
+<div class="meta"><span id="m"></span><select id="ord" aria-label="Ordenar"><option value="rel">Mais relevantes</option><option value="new">Mais novos</option><option value="old">Mais antigos</option><option value="az">A–Z</option></select></div>
 <div class="res" id="r"></div><button id="more" class="more" type="button" hidden></button>
 <p class="ft">Avora AI / @gut1n · arquivo pessoal</p></div>
 <div id="v"><div id="bar"><button id="back">← Voltar</button><span id="vt"></span><a id="vo" target="_blank" rel="noopener">Abrir ficha</a></div><iframe id="f"></iframe></div>
@@ -12,7 +14,7 @@
 const D=/*DATA*/[];
 const N=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const SYN={ia:['inteligencia artificial','ai'],video:['reels','edicao','remotion'],marca:['branding','design system','identidade'],site:['pagina','landing','hospedar'],dinheiro:['renda','vendas','financas'],prompt:['prompts'],agente:['agentes'],automacao:['n8n','automatizar','fluxo']};
-const idx=D.map(([id,t,l,b,tg])=>({id,t,l,b,tg,nt:N(t),nl:N(l),nb:N(b)}));
+const idx=D.map(([id,t,l,b,tg,sc,din,nc,dias])=>({id,t,l,b,tg,sc,din,nc,dias,nt:N(t),nl:N(l),nb:N(b)}));
 let ser='';const TM={};D.forEach(d=>d[4].forEach(x=>TM[x]=(TM[x]||0)+1));
 document.getElementById('n').textContent=D.length;
 const ch=document.getElementById('chips');
@@ -21,14 +23,20 @@ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 function snip(txt,terms){const n=N(txt);let p=-1;for(const t of terms){p=n.indexOf(t);if(p>=0)break}if(p<0)return esc(txt.slice(0,160));const a=Math.max(0,p-60);let s=txt.slice(a,a+200);s=esc(s);for(const t of terms){s=s.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>')}return (a?'…':'')+s+'…'}
 const PAGE=50;let shown=PAGE,cur=[],sel=0;
 const idn=x=>x.id.charCodeAt(0)*1000+ +x.id.slice(1);
-const ORD={new:(a,b)=>idn(b)-idn(a),old:(a,b)=>idn(a)-idn(b),az:(a,b)=>a.t.localeCompare(b.t,'pt')};
-function card(x,i,terms){return `<a class="rc${i?'':' sel'}" href="#${x.id}"><span class="id">${x.id}</span><b>${esc(x.t)}</b><div class="tags">${x.tg.slice(0,2).map(t=>'<i>'+esc(t)+'</i>').join('')}</div>${terms.length?'<div class="sn">'+snip(x.l||x.b,terms)+'</div>':''}</a>`}
+const ORD={rel:(a,b)=>b.sc-a.sc||idn(b)-idn(a),new:(a,b)=>idn(b)-idn(a),old:(a,b)=>idn(a)-idn(b),az:(a,b)=>a.t.localeCompare(b.t,'pt')};
+const bd=x=>(x.din>=18?'<u title="Potencial de renda">💰</u>':'')+(x.nc>=3?'<u title="Prompts prontos para copiar">⚡</u>':'')+(x.dias<=6?'<u title="Chegou na última semana">🆕</u>':'');
+const F={din:0,nc:0,nw:0};
+const FL=[['din','💰 Gera renda',x=>x.din>=18],['nc','⚡ Prompts prontos',x=>x.nc>=3],['nw','🆕 Última semana',x=>x.dias<=6]];
+const fl=document.getElementById('flt');FL.forEach(([k,lb])=>{const c=document.createElement('span');c.className='chip';c.textContent=lb;c.onclick=()=>{F[k]=!F[k];c.classList.toggle('on',!!F[k]);go()};fl.appendChild(c)});
+function card(x,i,terms){return `<a class="rc${i?'':' sel'}" href="#${x.id}"><span class="id">${x.id}</span><b>${esc(x.t)}</b><span class="bd">${bd(x)}</span><div class="tags">${x.tg.slice(0,2).map(t=>'<i>'+esc(t)+'</i>').join('')}</div>${terms.length?'<div class="sn">'+snip(x.l||x.b,terms)+'</div>':''}</a>`}
 function render(terms){const L=cur.slice(0,shown);document.getElementById('r').innerHTML=L.map((x,i)=>card(x,i,terms)).join('')||'<div class="empty">Nada encontrado. Tente outra palavra ou escolha um assunto.</div>';
  const mb=document.getElementById('more'),rest=cur.length-shown;mb.hidden=rest<=0;mb.textContent='Mostrar mais ('+rest+' restantes)'}
 function go(){const q=N(document.getElementById('q').value.trim());const terms=q.split(/\s+/).filter(Boolean);
- let L=idx.filter(x=>!ser||x.tg.includes(ser));
+ let L=idx.filter(x=>(!ser||x.tg.includes(ser))&&FL.every(([k,,f])=>!F[k]||f(x)));
  if(terms.length){L=L.map(x=>{let sc=0;for(const t of terms){const alts=[t,...(SYN[t]||[])];let best=0;for(const a of alts){let s=0;if(x.nt.includes(a))s+=6;if(x.nl.includes(a))s+=3;if(x.nb.includes(a))s+=1;if(x.id===a)s+=20;best=Math.max(best,a===t?s:s*.6)}if(!best){sc=0;break}sc+=best}return{x,sc}}).filter(o=>o.sc>0).sort((a,b)=>b.sc-a.sc).map(o=>o.x)}
  else L=L.slice().sort(ORD[document.getElementById('ord').value]);
+ const dv=document.getElementById('dest'),isDef=!terms.length&&!ser&&!F.din&&!F.nc&&!F.nw&&document.getElementById('ord').value==='rel';
+ if(isDef){const T=idx.filter(x=>x.dias<=6).sort(ORD.rel).slice(0,5);dv.innerHTML='<h3>Destaques da semana</h3>'+T.map(x=>card(x,1,[])).join('');dv.hidden=false;const s5=new Set(T.map(x=>x.id));L=L.filter(x=>!s5.has(x.id))}else dv.hidden=true;
  cur=L;sel=0;shown=PAGE;document.getElementById('ord').hidden=terms.length>0;
  document.getElementById('m').textContent=L.length+(terms.length?' resultado(s)':' guias');render(terms)}
 document.getElementById('ord').onchange=go;
