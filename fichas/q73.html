@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q73 · Os 7 repositórios do GitHub pra criar agentes de IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 7 repositórios do GitHub pra criar agentes de IA</h1><p class="meta-line"><span class="id">q73</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q73/obrigado">ver original</a></p><div class="raw"><p>Um agente de IA é uma IA que não só responde: ela planeja os passos e usa ferramentas sozinha (lê arquivos, pesquisa, roda comandos, manda mensagem) até terminar a tarefa. Os 7 projetos abaixo são as bases que as pessoas usam pra montar os seus.</p>
+<p>Todos têm o código no GitHub, de graça pra baixar. O que custa é o modelo de IA que o agente usa (você coloca a sua chave, do Claude ou de outro) e, se quiser, a versão hospedada que alguns oferecem. Os números de estrelas são de 08/12/2026.</p>
+<p>Não sabe programar? Comece pelo Dify, que é todo visual. Quer usar o Claude? Vá de Claude Agent SDK, ou use o Claude dentro do LangChain e do CrewAI. No fim tem um pedido pronto pra colar no Claude Code e deixar ele instalar qualquer um pra você.</p>
+<p>Os 7 repositórios, um por um</p>
+<h2>01 · 1. AutoGPT</h2>
+<p>Um time de especialistas de IA · ~188 mil estrelas</p>
+<p>Foi o projeto que popularizou os agentes autônomos, em 2023. Hoje virou uma plataforma: você descreve a tarefa com suas palavras, um coordenador (o Otto) chama os especialistas certos (conteúdo, vendas, pesquisa, assistente) e te devolve o trabalho pra revisar.</p>
+<p>Link: github.com/Significant-Gravitas/AutoGPT. A versão hospedada é paga; rodar no seu computador ou servidor é de graça, com a sua chave do modelo. Precisa do Docker instalado.</p>
+<div class="lbl2">Comando do README (rodar no seu computador)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">docker run -d --name autogpt -p 127.0.0.1:3000:3000 -e AUTOGPT_PUBLIC_URL=http://localhost:3000 -v autogpt-data:/data significantgravitas/autogpt:latest</div></div>
+<p>Espere uns minutos e abra http://localhost:3000 no navegador. O README tem a versão completa do comando e um instalador que faz tudo com um comando só.</p>
+<h2>02 · 2. LangChain</h2>
+<p>A base clássica pra montar agentes com código · ~150 mil estrelas</p>
+<p>Liga a IA aos seus dados, planilhas e ferramentas, com peças prontas. A grande vantagem: você troca de modelo (Claude, GPT, Gemini…) sem refazer o resto. É pra quem programa em Python ou JavaScript.</p>
+<p>Link: github.com/langchain-ai/langchain. Pra usar o Claude, a documentação tem o provedor da Anthropic (pacote langchain-anthropic).</p>
+<div class="lbl2">Instalação (README)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uv add langchain</div></div>
+<p>Começando agora? O próprio README indica o Deep Agents, uma camada pronta por cima do LangChain com planejamento, subagentes e arquivos.</p>
+<h2>03 · 3. Dify</h2>
+<p>Agentes arrastando blocos, sem programar · ~163 mil estrelas</p>
+<p>É o mais amigável da lista: você monta o fluxo do agente numa tela, ligando blocos, conecta documentos (PDF, PPT e outros) pra ele consultar, escolhe o modelo e publica como chat ou como etapa de uma automação.</p>
+<p>Link: github.com/langgenius/dify. Tem a versão na nuvem (com planos pagos) e a gratuita pra rodar no seu computador, que pede Docker e pelo menos 2 núcleos e 4 GB de memória.</p>
+<div class="lbl2">Instalação (README, dentro da pasta do repositório)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cd docker
+cp .env.example .env
+docker compose up -d</div></div>
+<p>Antes do último comando, o README pede pra gerar uma senha com openssl rand -hex 32 e colar no .env. Depois abra http://localhost/install.</p>
+<h2>04 · 4. OpenHands</h2>
+<p>Um time de agentes programadores · ~95 mil estrelas</p>
+<p>Uma central pra deixar agentes de programação trabalhando por você: escrever código, quebrar tarefas, gerar relatórios e mandar pro Slack. Roda no seu computador ou num servidor, e aceita outros agentes, inclusive o Claude Code.</p>
+<p>Link: github.com/OpenHands/OpenHands. Entrou no lugar do MetaGPT da referência, que está praticamente parado (sem versão nova desde março de 2025).</p>
+<div class="lbl2">Instalação (README, pede Node.js 24 e uv)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npm install -g @openhands/agent-canvas
+agent-canvas</div></div>
+<p>Abra http://localhost:8000. Atenção do próprio README: sem o Docker, o agente tem acesso total aos seus arquivos. Prefira a opção com Docker.</p>
+<h2>05 · 5. Claude Agent SDK</h2>
+<p>O kit oficial da Anthropic · ~8,7 mil estrelas</p>
+<p>Dá ao seu programa o mesmo motor do Claude Code: o agente lê e edita arquivos, roda comandos, pesquisa na web, usa subagentes e se conecta a outras ferramentas por MCP. É o caminho mais direto pra criar um agente com o Claude.</p>
+<p>Link: github.com/anthropics/claude-agent-sdk-python (tem também a versão em TypeScript). Ele usa a chave da API do Claude, criada no Claude Console (platform.claude.com) e cobrada por uso: não roda com o login do plano do claude.ai.</p>
+<p>Entrou no lugar do AutoGen da referência: o repositório da Microsoft está arquivado, em modo de manutenção.</p>
+<div class="lbl2">Instalação (Python 3.10 ou mais novo)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pip install claude-agent-sdk
+export ANTHROPIC_API_KEY=sua-chave-aqui</div></div>
+<h2>06 · 6. CrewAI</h2>
+<p>Uma equipe de agentes com papéis · ~62 mil estrelas</p>
+<p>Você cria agentes com funções diferentes (pesquisador, redator, revisor), dá uma tarefa e eles dividem o trabalho. Também tem os Flows, pra quando você quer controlar a ordem exata dos passos.</p>
+<p>Link: github.com/crewAIInc/crewAI. Funciona com o Claude: na documentação, o modelo é escrito como anthropic/claude-….</p>
+<div class="lbl2">Instalação (README)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uv tool install crewai
+crewai create crew meu-projeto</div></div>
+<p>Depois, entre na pasta, rode crewai install e crewai run.</p>
+<h2>07 · 7. LangGraph</h2>
+<p>Agentes que trabalham por horas sem se perder · ~46 mil estrelas</p>
+<p>Do mesmo time do LangChain, é pra agentes de tarefa longa: guarda memória entre as conversas, retoma de onde parou se algo falhar e pode parar pra você conferir e aprovar antes de seguir.</p>
+<p>Link: github.com/langchain-ai/langgraph. Funciona sem o LangChain, mas os dois se encaixam.</p>
+<div class="lbl2">Instalação (README)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pip install -U langgraph</div></div>
+<p>Bônus: deixe o Claude Code instalar pra você
+O pedido pronto</p>
+<p>Abra o Claude Code numa pasta vazia e cole: Quero testar o [NOME DO REPOSITÓRIO] (link: [LINK]). Leia o README, me diga o que preciso ter instalado, instale passo a passo me explicando cada comando antes de rodar e, no fim, me mostre como abrir e fazer um primeiro teste.</p>
+<p>Qual escolher</p>
+<p>Não programa: Dify. Quer um time pronto: AutoGPT. Quer usar o Claude com o mínimo de código: Claude Agent SDK. Quer papéis definidos: CrewAI. Tarefa longa e com aprovação: LangGraph.</p>
+<p>Cuidado com o acesso</p>
+<p>Agente roda comandos de verdade. Teste numa pasta separada ou dentro do Docker, e nunca dê acesso a contas e arquivos importantes no primeiro teste.</p>
+<p>Chave da IA guardada</p>
+<p>A chave da API é como uma senha com cartão de crédito: não cole em site, print nem repositório público.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente aprender os 7. Escolha um pelo seu caso, monte um agente que resolve uma tarefa chata do seu dia (responder um tipo de e-mail, resumir um relatório) e só depois troque de ferramenta. Quem não programa vai mais longe começando pelo Dify, e quem já usa o Claude Code vai se sentir em casa no Agent SDK.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Significant-Gravitas/AutoGPT">AutoGPT Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/langchain-ai/langchain">LangChain Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/langgenius/dify">Dify Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/OpenHands/OpenHands">OpenHands Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/anthropics/claude-agent-sdk-python">Claude Agent SDK (Python) Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/crewAIInc/crewAI">CrewAI Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/langchain-ai/langgraph">LangGraph Repositório no GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/agent-sdk/overview">Agent SDK: visão geral Documentação oficial do Claude</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dgsydg8CfgA/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -2,20 +2,20 @@
 
 Gerado automaticamente. Nota = dinheiro (0-45) + aplicabilidade (0-35) + novidade (0-20). 💰 = tem potencial de renda · ⚡ = tem prompts prontos para copiar.
 
-## 08/12/2026 · 12 guias novos
+## 08/12/2026 · 30 guias novos
 
 | Nota | | Guia |
 |---:|---|---|
+| 100 | 💰⚡ | [q75 · O Kit do Freelancer de IA: seu primeiro cliente, passo a passo](fichas/q75.html) |
+| 83 | 💰⚡ | [q81 · O Claude achando onde a sua loja perde vendas](fichas/q81.html) |
+| 78 | 💰⚡ | [q82 · O Claude como seu assistente de anúncios no Meta Ads](fichas/q82.html) |
+| 77 | 💰⚡ | [q76 · 7 livros de marketing, agora skills do Claude](fichas/q76.html) |
+| 75 | 💰⚡ | [q80 · Toque seu negócio com 5 pacotes de skills grátis](fichas/q80.html) |
 | 73 | 💰⚡ | [q56 · Claude pra imobiliária](fichas/q56.html) |
 | 72 | 💰⚡ | [q63 · Crie uma IA que atende suas ligações](fichas/q63.html) |
+| 70 | ⚡ | [q68 · O Claude lendo os anúncios do seu concorrente](fichas/q68.html) |
+| 68 | 💰⚡ | [q74 · Conecta o Meta Ads ao Claude em 7 passos](fichas/q74.html) |
 | 67 | ⚡ | [q62 · Seu primeiro funcionário de IA na loja virtual, em 7 passos](fichas/q62.html) |
-| 63 | ⚡ | [q58 · O curso grátis de edição de vídeo com o Claude Code](fichas/q58.html) |
-| 62 | ⚡ | [q65 · 9 sites que dão bom gosto ao Claude](fichas/q65.html) |
-| 59 | ⚡ | [q61 · O Claude desenhando produtos pra imprimir em 3D](fichas/q61.html) |
-| 57 | ⚡ | [q60 · Cortes de podcast com o Claude achando os ganchos](fichas/q60.html) |
-| 53 | ⚡ | [q64 · Como automatizar o seu Instagram com o Claude](fichas/q64.html) |
-| 51 | ⚡ | [q54 · Estúdio de animação sem aparecer com 6 agentes de IA](fichas/q54.html) |
-| 51 | ⚡ | [q55 · Monte o seu Jarvis com o Claude Code](fichas/q55.html) |
 
 ## 07/12/2026 · 30 guias novos
 

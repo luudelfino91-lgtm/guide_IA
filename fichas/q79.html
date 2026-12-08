@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q79 · Uma API pro seu agente de IA postar em todas as redes</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Uma API pro seu agente de IA postar em todas as redes</h1><p class="meta-line"><span class="id">q79</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q79/obrigado">ver original</a></p><div class="raw"><p>Pra um programa postar no Instagram, no TikTok ou no YouTube, cada rede exige um app de desenvolvedor aprovado: a revisão da Meta, a auditoria do TikTok, a verificação do Google. A Uplika é um serviço que já passou por essas aprovações. Você conecta as suas contas nela uma vez, e o seu agente de IA (o Claude) posta por ela.</p>
+<p>O Claude conversa com a Uplika por MCP, um jeito padrão de ligar o Claude a outros programas. Você só informa o endereço https://api.uplika.com/mcp e aprova o acesso no navegador. Não tem chave pra copiar.</p>
+<p>Quanto custa: durante o beta, publicar é grátis, sem cartão e sem limite de workspaces (um workspace = uma marca). Post no X usa créditos pré-pagos. A própria Uplika avisa que vai cobrar depois do lançamento e que os preços ainda podem mudar; hoje o site mostra um plano grátis com 20 posts por mês e planos pagos a partir de US$ 10 por mês. Confira em uplika.com antes de depender dela.</p>
+<p>Bom saber: a Uplika é um serviço de terceiros, não é da Meta, do Google nem da Anthropic. O Claude Code pede plano pago do Claude. O app do Claude aceita conector personalizado em todos os planos; no grátis, é 1 conector.</p>
+<p>O setup, passo a passo</p>
+<h2>01 · 1. Crie a conta na Uplika</h2>
+<p>Google, GitHub ou e-mail</p>
+<p>Entre em uplika.com e crie a conta com Google, GitHub ou e-mail. Se for por e-mail, clique no link de confirmação que chega na caixa de entrada: sem e-mail confirmado, a conta não publica.</p>
+<p>A conta já nasce com um workspace. Se você cuida de mais de uma marca (ou de clientes), crie um workspace pra cada uma e conecte as redes de cada marca no dela.</p>
+<h2>02 · 2. Conecte as suas redes</h2>
+<p>Connections → New connection</p>
+<p>No painel, abra a página Connections, clique em New connection e escolha a rede. Abre a tela de login da própria rede: entre e permita o acesso. Repita pra cada conta. A conta aparece como conectada quando estiver pronta.</p>
+<p>Instagram: precisa ser conta profissional (comercial ou criador de conteúdo). Dá pra entrar direto pelo Instagram ou pela Página do Facebook ligada a ela. Facebook: só Páginas, não perfil pessoal. LinkedIn: o post sai no seu perfil pessoal. TikTok: a cada post você escolhe quem pode ver, como o TikTok exige.</p>
+<h2>03 · 3. Ligue a Uplika no Claude</h2>
+<p>No Claude Code ou no app do Claude</p>
+<p>No Claude Code: cole o comando do bloco abaixo no terminal. O --scope user deixa a Uplika disponível em todas as suas pastas. Depois abra o Claude Code e digite /mcp pra ver a Uplika na lista e fazer o login.</p>
+<p>Prefere instalar como plugin? O plugin oficial da Uplika traz o mesmo endereço e mais umas instruções que ensinam o Claude a usar as ferramentas na ordem certa. São os dois comandos claude plugin do bloco.</p>
+<p>No app do Claude (site, Mac ou Windows): vá em Personalizar → Conectores, clique em + Adicionar → Adicionar conector personalizado, cole https://api.uplika.com/mcp, confira o nome e clique em Adicionar.</p>
+<div class="lbl2">Claude Code (terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http --scope user uplika https://api.uplika.com/mcp
+
+--- Ou como plugin:
+claude plugin marketplace add uplika/uplika-plugin
+claude plugin install uplika@uplika --scope user
+
+--- App do Claude:
+Personalizar → Conectores → + Adicionar → Adicionar conector personalizado
+Endereço: https://api.uplika.com/mcp</div></div>
+<h2>04 · 4. Aprove o acesso no primeiro uso</h2>
+<p>Entre na conta e clique em Allow</p>
+<p>Na primeira vez que o Claude usar uma ferramenta da Uplika, abre uma página no navegador. Entre na sua conta da Uplika, confira as contas que o Claude vai poder usar e clique em Allow. Pronto: daqui em diante é só pedir.</p>
+<p>A tela mostra exatamente o que você libera: ver as contas conectadas, ver o histórico e publicar. Dá pra tirar o acesso pelo painel quando quiser. Se a lista de ferramentas vier vazia, é porque nenhuma rede foi conectada antes da aprovação: volte ao passo 2.</p>
+<div class="lbl2">Prompt pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a Uplika e me mostre quais redes eu tenho conectadas. Se aparecer uma tela de aprovação no navegador, me diga o que fazer. Não publique nada ainda.</div></div>
+<h2>05 · 5. Peça o primeiro post</h2>
+<p>Ele escreve, você aprova, ele publica</p>
+<p>Agora é conversa normal: você diz o que quer postar e onde. O Claude escreve, confere o limite de cada rede (tamanho do texto, se precisa de foto ou vídeo) e só publica depois que você aprova. Peça sempre pra ele mostrar o texto antes.</p>
+<p>Dá pra agendar também: a Uplika guarda o post e solta no horário, em qualquer rede. Diga o fuso (horário de Brasília) pra ele não chutar.</p>
+<div class="lbl2">Prompts pra postar, agendar e acompanhar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva um post sobre [assunto] pro LinkedIn e pro Threads, no meu tom: [descreva em uma linha como você fala]. Me mostre o texto de cada rede antes. Só publique depois do meu ok e me avise quando estiver no ar, com o link.
+
+---
+
+Pegue a imagem deste link: [link da imagem]. Poste no Instagram e no Facebook com esta legenda: [legenda]. Confira antes se a imagem e a legenda passam nas regras de cada rede.
+
+---
+
+Monte meus posts da semana sobre [tema]: [quantos] posts, um por dia, às [hora] no horário de Brasília. Me mostre tudo numa lista e, depois do meu ok, agende na Uplika.
+
+---
+
+Como foi o post de ontem? Me mostre os números e os comentários, e escreva respostas pros que fizeram pergunta. Não responda nada sem eu aprovar.</div></div>
+<p>Bônus: pra quem programa e pra não se enrolar
+Seu próprio app (API Keys)</p>
+<p>Pra chamar do seu código, sem agente: crie uma chave na página API Keys do painel e mande com cada pedido (Authorization: Bearer sk_...), no endereço https://api.uplika.com/v1. A chave aparece uma vez só: guarde. Pro Claude, não precisa de chave.</p>
+<p>Cada rede tem limite</p>
+<p>O YouTube aceita 5 vídeos por dia por esse caminho, e o Instagram não publica texto sozinho (sempre com foto ou vídeo). Pergunte ao Claude &quot;quanto ainda posso postar hoje em cada rede?&quot; que ele consulta.</p>
+<p>Clientes sem passar senha</p>
+<p>Cuida da conta de um cliente? A Uplika gera um link de conexão: o cliente abre no celular dele, entra na rede e a conta cai no seu workspace, sem passar a senha pra você.</p>
+<p>Teste antes com uma conta só</p>
+<p>Conecte primeiro uma conta de teste ou a que você menos usa, faça o primeiro post e só depois ligue as principais.</p>
+<p>DICA DO GUTIN</p>
+<p>Não entrega a chave do carro logo de cara. Nas primeiras semanas, pede pro Claude escrever e mostrar tudo antes, e só você dá o ok pra publicar. Quando o texto já sair no seu tom, aí vale agendar a semana inteira de uma vez. E fica de olho no preço: no beta é grátis, mas a própria Uplika avisa que vai cobrar depois.</p></div><h2>Links</h2><ul class="links"><li><a href="https://uplika.com/en/docs">Uplika: setup do MCP Documentação da Uplika</a><span>uplika.com</span></li><li><a href="https://uplika.com/en/manual/start">Uplika: do cadastro ao primeiro post Manual da Uplika</a><span>uplika.com</span></li><li><a href="https://github.com/uplika/uplika-plugin">uplika-plugin GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar servidores MCP no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Conectores personalizados no app do Claude Central de ajuda do Claude</a><span>support.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

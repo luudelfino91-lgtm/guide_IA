@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q70 · 5 ferramentas pro Claude editar vídeo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>5 ferramentas pro Claude editar vídeo</h1><p class="meta-line"><span class="id">q70</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q70/obrigado">ver original</a></p><div class="raw"><p>O Claude não edita vídeo sozinho: ele não abre um programa de edição nem enxerga a sua gravação. Mas ele sabe usar ferramentas que fazem isso. Você pede em português, o Claude Code roda a ferramenta certa no seu computador e devolve o vídeo pronto. Estas 5 cobrem o caminho todo: cortar a gravação, melhorar a imagem, criar animação e converter o arquivo final.</p>
+<p>Todas são abertas no GitHub e têm uso grátis. Os números de estrelas são de 08/12/2026.</p>
+<p>O que você precisa: o Claude Code, que vem nos planos pagos do Claude (Pro, Max e acima; o plano grátis não inclui). Os comandos que começam com npx vão no terminal, a tela de digitar comandos do computador, e pedem o Node.js instalado (nodejs.org). Os que começam com /plugin você digita dentro do Claude Code. Na dúvida, cola o pedido de instalação no Claude Code e deixa ele fazer.</p>
+<p>As 5 ferramentas, uma por uma</p>
+<h2>01 · Scarlet: o editor que corta a gravação por você</h2>
+<p>Ferramenta 1 · Cortes e legenda · github.com/Forward-Future/scarlet · +1,3 mil estrelas</p>
+<p>Um programa de edição de vídeo com IA, grátis e de código aberto, pra Mac, Windows e Linux. Você joga a gravação, e ele tira os “éé”, as pausas longas e as regravações, ajusta o enquadramento e põe legenda. Quem faz o trabalho é o seu Claude Code: você conecta a sua conta na tela de entrada e não paga nada a mais.</p>
+<p>Ele refaz só os segundos que mudaram, então mesmo vídeo longo responde rápido. Tem atalhos prontos com /, como /dialogue-pass (primeiro corte), /add-captions (legendas) e /short (versão vertical pra Reels). A gravação original nunca é alterada, e você exporta em MP4 ou manda pro DaVinci, Final Cut ou Premiere.</p>
+<div class="lbl2">Instalar · baixe o instalador do seu sistema</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://github.com/Forward-Future/scarlet/releases/latest</div></div>
+<p>No Mac com chip Apple, baixe o arquivo que termina em macOS-Apple-Silicon.dmg; no Windows, o Windows-x64-Setup.exe.</p>
+<p>Pedido de teste: “Faz o primeiro corte: tira as pausas, os “éé” e as frases que eu repeti, e me mostra o que ficou na dúvida”</p>
+<h2>02 · Real-ESRGAN: imagem borrada vira imagem nítida</h2>
+<p>Ferramenta 2 · Melhorar a imagem · github.com/xinntao/Real-ESRGAN · +38 mil estrelas</p>
+<p>Aumenta imagens e vídeos em até 4 vezes e recupera a nitidez, sem aquele borrão de quando você só estica a foto. Serve pra salvar gravação antiga, print pequeno, logo em baixa e cena de vídeo de celular velho. Tem um modelo próprio pra desenho e animação.</p>
+<p>Pra vídeo, ele trabalha imagem por imagem: o Claude separa o vídeo em quadros com o FFmpeg (ferramenta 5), melhora cada um e junta de novo com o som. O projeto não recebe atualização desde 2024, mas segue funcionando e tem versão pronta pra baixar, sem precisar instalar Python.</p>
+<div class="lbl2">Pedido de instalação · cola no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Baixa a versão portátil do Real-ESRGAN (realesrgan-ncnn-vulkan) pro meu sistema, da página github.com/xinntao/Real-ESRGAN, e deixa pronta numa pasta ferramentas/real-esrgan. Depois testa com uma imagem qualquer usando o modelo realesrgan-x4plus.</div></div>
+<p>Pedido de teste: “Usa o Real-ESRGAN pra deixar o video-antigo.mp4 2x maior e mais nítido, mantendo o som original”</p>
+<h2>03 · HyperFrames: vídeo montado como uma página da web</h2>
+<p>Ferramenta 3 · Animação e vídeo do zero · github.com/heygen-com/hyperframes · +97 mil estrelas</p>
+<p>Da HeyGen. O Claude monta o vídeo do mesmo jeito que monta um site: textos, imagens, animações e música numa página. O HyperFrames transforma essa página num MP4, sempre igual a cada vez que você gera. Já vem com skills (manuais que o Claude lê antes de trabalhar) pra legenda animada, gráfico, vídeo de lançamento a partir do seu site e até refazer um vídeo que você gostou.</p>
+<p>Pede o Node.js 22.19 ou mais novo e o FFmpeg (ferramenta 5) instalados. Também existe um app próprio, o HyperFrames Studio, com plano grátis, e um conector no diretório do Claude.</p>
+<div class="lbl2">Instalar as skills · cola no terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add heygen-com/hyperframes</div></div>
+<p>Na lista que abre, escolha “Core Skills”. Prefere como plugin? No terminal, digite “claude plugin marketplace add heygen-com/hyperframes” e depois “claude plugin install hyperframes@hyperframes”.</p>
+<p>Pedido de teste: “Usa o /hyperframes pra criar uma abertura de 10 segundos com o título entrando suave, um vídeo de fundo e música baixinha”</p>
+<h2>04 · Remotion: vídeo feito com código</h2>
+<p>Ferramenta 4 · Vídeos em série e animação · github.com/remotion-dev/remotion · +78 mil estrelas</p>
+<p>Com o Remotion, cada vídeo é um pequeno programa (em React). O Claude escreve, o Remotion gera o MP4, e você confere tudo numa tela de prévia antes. É ótimo pra vídeo que se repete com dados diferentes: o mesmo modelo com outro nome, outro número, outra foto. As skills oficiais (remotion-dev/skills) ensinam o Claude a fazer do jeito certo, com legendas, mapas e animações.</p>
+<p>Licença: grátis pra pessoa física e empresa de até 3 pessoas. Empresa maior paga licença (veja remotion.dev/license).</p>
+<div class="lbl2">Criar um projeto já com as skills · cola no terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx create-video@latest --skills</div></div>
+<p>Já tem um projeto Remotion? Dentro da pasta dele, rode npx remotion skills add. Sem projeto, só as skills: npx skills add remotion-dev/skills.</p>
+<p>Pedido de teste: “/remotion-create Faz um vídeo vertical de 15 segundos anunciando a promoção da minha loja, com o preço aparecendo grande no final”</p>
+<h2>05 · FFmpeg: o motor por trás de quase tudo</h2>
+<p>Ferramenta 5 · Cortar, converter e comprimir · github.com/FFmpeg/FFmpeg · +69 mil estrelas</p>
+<p>Quase todo programa de vídeo usa o FFmpeg por baixo, inclusive o HyperFrames e o Real-ESRGAN quando o assunto é vídeo. Ele não tem tela: funciona por comando. É aí que o Claude brilha, porque ele sabe os comandos de cor. Você pede em português e ele corta um trecho, junta vídeos, converte o formato, diminui o arquivo pra mandar no WhatsApp, tira o áudio ou grava a legenda na imagem.</p>
+<p>O endereço do GitHub é uma cópia oficial; o site do projeto é ffmpeg.org.</p>
+<div class="lbl2">Instalar · cola no terminal (uma das duas)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">brew install ffmpeg    # Mac
+winget install ffmpeg  # Windows</div></div>
+<p>No Mac, o brew vem do Homebrew (brew.sh). Se não tiver, peça ao Claude Code pra instalar o FFmpeg pra você.</p>
+<p>Pedido de teste: “Corta o video.mp4 do segundo 12 ao 45, deixa vertical 9:16 e comprime pra ficar com menos de 20 MB”</p>
+<p>Bônus: qual usar em cada caso
+Gravei falando pra câmera</p>
+<p>Scarlet: ele faz o primeiro corte, a legenda e a versão pra Reels, e você só revisa.</p>
+<p>Vídeo velho ou em baixa</p>
+<p>Real-ESRGAN, com o FFmpeg separando e juntando os quadros.</p>
+<p>Vídeo do zero, sem gravar</p>
+<p>HyperFrames ou Remotion. Pra muitos vídeos no mesmo modelo, o Remotion.</p>
+<p>Ajuste rápido no arquivo</p>
+<p>FFmpeg: cortar, converter, comprimir ou tirar o áudio, num pedido só.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelo FFmpeg: ele é a base das outras e já resolve metade do dia a dia. Trabalhe sempre numa cópia do vídeo e peça uma coisa de cada vez (primeiro o corte, depois a legenda, depois a música). Se não gostou, fala o que mudar: o Claude refaz só aquela parte.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Forward-Future/scarlet">Scarlet github.com/Forward-Future/scarlet</a><span>github.com</span></li><li><a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN github.com/xinntao/Real-ESRGAN</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames github.com/heygen-com/hyperframes</a><span>github.com</span></li><li><a href="https://www.remotion.dev">Remotion remotion.dev</a><span>remotion.dev</span></li><li><a href="https://github.com/remotion-dev/skills">Skills do Remotion github.com/remotion-dev/skills</a><span>github.com</span></li><li><a href="https://ffmpeg.org/download.html">FFmpeg ffmpeg.org</a><span>ffmpeg.org</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DgsltF6jhBf/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

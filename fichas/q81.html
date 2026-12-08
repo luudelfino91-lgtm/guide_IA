@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q81 · O Claude achando onde a sua loja perde vendas</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Claude achando onde a sua loja perde vendas</h1><p class="meta-line"><span class="id">q81</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q81/obrigado">ver original</a></p><div class="raw"><p>Loja com visita e sem venda tem um vazamento em algum passo: a pessoa vê o produto e sai, põe no carrinho e some, chega no pagamento e fecha a aba. Achar esse passo na mão dá trabalho. Neste guia, quem procura é o Claude.</p>
+<p>Você vai usar duas coisas grátis: o Ecom skill, um kit de 11 skills de e-commerce pro Claude (código aberto, sem cadastro e sem chave), e o PostHog, que grava o que as visitas fazem na sua loja. O Claude lê os números e as gravações e te diz onde e por quê.</p>
+<p>O kit roda no Claude Code, que pede um plano pago do Claude, e as ferramentas dele precisam do Python 3.8 ou mais novo no computador. Tudo foi conferido nas páginas oficiais em 8 de dezembro de 2026, e os links estão no fim.</p>
+<p>Os 6 passos</p>
+<h2>01 · Passo 1: instale o kit de skills da loja</h2>
+<p>Uma vez só</p>
+<p>Skill é um pacote de instruções que ensina o Claude a fazer uma tarefa de um jeito certo. O kit traz 11: achar lojas em alta (/ecom-scout), desmontar o marketing delas (/ecom-spy), comparar fornecedores (/ecom-source), montar a loja (/ecom-build), achar onde você perde venda (/ecom-growth), fazer a conta do preço (/ecom-price), escrever a página (/ecom-copy), roteiro de anúncio (/ecom-ads), responder cliente (/ecom-support), acompanhar entrega (/ecom-ship) e fechar as contas (/ecom-books).</p>
+<p>Abra o Claude Code na pasta da sua loja e rode estes dois comandos, um de cada vez:</p>
+<div class="lbl2">No Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add Jakeschincariol/ecom-skill
+/plugin install ecom-skill@ecom-skill</div></div>
+<p>Instaladas assim, as skills aparecem com o nome do kit na frente, por exemplo /ecom-skill:ecom-growth. Outro jeito, do próprio projeto: cole no Claude Code o link do projeto (está em &quot;Links e recursos&quot;, no fim) e escreva install skill na linha de baixo.</p>
+<p>O kit guarda tudo numa pasta store/ do projeto, e os seus números (custo, frete, taxas) ficam em store/config.json. Peça: &quot;Cria o store/config.json a partir do exemplo do kit e me pergunta cada número.&quot;</p>
+<h2>02 · Passo 2: estude as lojas que vendem</h2>
+<p>O que vendem, a que preço e como</p>
+<p>Antes de mexer na sua página, veja o que funciona no seu nicho. O kit só lê o que é público: as páginas das lojas e as bibliotecas de anúncios da Meta e do TikTok.</p>
+<div class="lbl2">Prompt: as lojas do seu nicho</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o /ecom-spy nestas 3 lojas do meu nicho: [LINK 1], [LINK 2], [LINK 3]. Pra cada uma, me diz o produto que elas mais destacam, o preço, as ofertas (frete, kit, desconto) e o jeito que elas vendem. No fim, escreve em 3 linhas o que as três repetem. Só lê as páginas públicas e não copia nenhum texto delas.</div></div>
+<p>Aprenda a estratégia, nunca o que é delas: o nome, a marca, o texto, as fotos e as avaliações ficam com elas.</p>
+<h2>03 · Passo 3: monte a página com o Claude</h2>
+<p>O Claude escreve, você publica</p>
+<p>Agora transforme o que aprendeu na página do seu produto, com as suas palavras e só com fatos verdadeiros sobre ele.</p>
+<div class="lbl2">Prompt: a página do produto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o /ecom-copy pra escrever a página do meu produto. Produto: [NOME]. Preço: [PREÇO]. O que ele tem de verdade: [MATERIAL, MEDIDAS, CUIDADOS, PRAZO DE ENTREGA]. Usa o que as lojas do passo 2 repetem, mas com as minhas palavras. Depois confere a página: nada de urgência falsa, contagem regressiva, avaliação que eu não tenho ou preço &quot;de&quot; que eu nunca cobrei.</div></div>
+<p>Já tem loja (Shopify, Nuvemshop ou outra)? Cole o texto na página do produto. Não tem? O /ecom-build monta um site simples da sua marca, com página de pagamento do Stripe, e só publica depois do seu sim.</p>
+<h2>04 · Passo 4: conecte o PostHog</h2>
+<p>As gravações das visitas, no plano grátis</p>
+<p>O PostHog registra o caminho de cada visita (viu o produto, pôs no carrinho, foi pro pagamento, comprou) e grava a tela da visita. No plano grátis, todo mês: 5 mil gravações, 1 milhão de eventos e os testes A/B (cobrados junto das feature flags, com 1 milhão de requisições grátis).</p>
+<p>1. Crie a conta grátis em posthog.com e copie o código de instalação que ele mostra.</p>
+<p>2. Cole o código na loja. Na Shopify: Loja virtual &gt; Temas &gt; Editar código &gt; theme.liquid, logo antes do &lt;/head&gt;, e salve. Em outra plataforma, procure no PostHog o guia dela.</p>
+<p>3. No PostHog, ligue a Gravação de sessões (Session replay) nas configurações do projeto. Visite a sua loja e confira se a visita aparece lá.</p>
+<p>4. Conecte ao Claude. No app: Configurações &gt; Conectores &gt; PostHog &gt; Conectar. No Claude Code:</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http posthog https://mcp.posthog.com/mcp -s user</div></div>
+<p>Na primeira vez que o Claude usar o PostHog, abre a página de login do PostHog. Você entra lá, e nenhuma chave vai pro chat.</p>
+<h2>05 · Passo 5: deixe o Claude assistir</h2>
+<p>Onde as pessoas desistem, e por quê</p>
+<p>Espere juntar visita de verdade. O /ecom-growth só aponta o passo do vazamento com pelo menos 100 visitas no funil: sem dados, ele avisa que falta, em vez de inventar.</p>
+<div class="lbl2">Prompt: achar o vazamento</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o /ecom-growth na minha loja. Monta no PostHog o funil dos últimos 7 dias: viu o produto, pôs no carrinho, foi pro pagamento, comprou. Me diz em qual passo mais gente desiste. Depois olha pelo menos 10 gravações de quem desistiu nesse passo e me conta o que se repete, com a contagem (por exemplo, &quot;7 de 10 fecharam a aba quando o frete apareceu&quot;). Só lê, não muda nada no PostHog.</div></div>
+<p>O funil diz onde. As gravações dizem por quê: cliques repetidos de raiva, clique em coisa que não é botão, erro na página, gente rolando procurando o frete.</p>
+<h2>06 · Passo 6: teste uma mudança e fique com a vencedora</h2>
+<p>Uma por vez</p>
+<p>Com o porquê na mão, mude uma coisa só e deixe o PostHog dividir as visitas entre a página de agora e a nova. Assim você sabe qual vendeu mais, e não fica no achismo.</p>
+<div class="lbl2">Prompt: o teste</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Com o que você achou nas gravações, me propõe UMA mudança na página pra resolver o maior vazamento e explica por quê. Não aplica nada sem o meu sim. Depois que eu aprovar, cria no PostHog um teste A/B com a página de agora e a nova, dividindo as visitas meio a meio, e me diz quanto tempo esperar.</div></div>
+<p>Quando o teste juntar visitas, peça: &quot;Lê o resultado do teste no PostHog e me diz qual versão vendeu mais e qual a chance de ela ser a melhor.&quot; Ganhou? Deixe no ar e rode o passo 5 de novo atrás do próximo vazamento.</p>
+<p>Bônus: as regras pra não se enrolar
+Nada muda sem o seu sim</p>
+<p>O kit não publica site, não liga anúncio e não compra nada sem você digitar o sim pra aquela ação. Mantenha o PostHog no &quot;perguntar sempre&quot; no Claude, nunca no &quot;permitir sempre&quot;.</p>
+<p>Quer só leitura? Tem jeito</p>
+<p>No Claude Code, use o endereço https://mcp.posthog.com/mcp?readonly=true no comando do passo 4: o Claude lê tudo e não consegue criar, mudar nem apagar nada no PostHog. Nesse modo, o teste do passo 6 você cria no próprio PostHog (Experimentos).</p>
+<p>Uma mudança por vez</p>
+<p>Mudou o frete e a foto juntos? Aí não dá pra saber qual dos dois fez vender. Teste um, decida, e só então o próximo.</p>
+<p>Copie a estratégia, não a loja</p>
+<p>Categoria, oferta e jeito de vender são ideias. Nome, logo, texto, fotos e avaliações de outra loja têm dono e nunca entram na sua.</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece mudando a página inteira. Ache o passo onde mais gente desiste e mexa só nele. Um vazamento consertado vale mais que dez melhorias no chute.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Jakeschincariol/ecom-skill">Ecom skill (as 11 skills) Página oficial (em inglês)</a><span>github.com</span></li><li><a href="https://posthog.com/pricing">PostHog: preços e plano grátis Site oficial (em inglês)</a><span>posthog.com</span></li><li><a href="https://claude.com/connectors/posthog">Conector do PostHog no Claude Diretório de conectores do Claude</a><span>claude.com</span></li><li><a href="https://posthog.com/docs/model-context-protocol/claude-code">PostHog no Claude Code Documentação oficial (em inglês)</a><span>posthog.com</span></li><li><a href="https://posthog.com/docs/libraries/shopify">PostHog na Shopify Documentação oficial (em inglês)</a><span>posthog.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q77 · Animação de rolagem estilo Apple</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Animação de rolagem estilo Apple</h1><p class="meta-line"><span class="id">q77</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q77/obrigado">ver original</a></p><div class="raw"><p>Sabe aqueles sites em que a câmera voa pela cena enquanto você rola a página? Parece vídeo, mas não é: são dezenas de imagens desenhadas uma depois da outra, no ritmo da sua rolagem. Rolou pra baixo, a câmera anda. Rolou pra cima, ela volta.</p>
+<p>Dá pra fazer isso sem câmera e sem equipe de 3D: a IA gera a primeira e a última imagem, depois um vídeo que liga as duas, e o Claude corta esse vídeo em quadros e monta o site. As imagens e o vídeo saem do Higgsfield (o Claude não gera imagem nem vídeo); o corte e o site saem do Claude Code.</p>
+<p>Os prompts abaixo são os mesmos que geraram a casa do carrossel. Troque a cena pela sua: produto, loja, imóvel, o que quiser.</p>
+<p>O passo a passo</p>
+<h2>01 · Gere o primeiro quadro</h2>
+<p>Higgsfield · Imagem</p>
+<p>No Higgsfield, abra Imagem e escolha o Nano Banana 2.1, no formato 16:9 e em 2K. Peça 4 opções e fique com a melhor: ela vai ser a abertura do site.</p>
+<p>Pense nesse quadro como a câmera longe: a cena inteira, com espaço em volta.</p>
+<div class="lbl2">Prompt · primeiro quadro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Wide aerial photograph of a modern cabin made of dark wood and glass on the shore of a calm mountain lake at blue hour, warm light glowing in the windows, pine forest and misty mountains behind, the camera far away over the water. Ultra-realistic architectural photography, cinematic, no people, no text.</div></div>
+<h2>02 · Gere o último quadro</h2>
+<p>A mesma cena, de perto</p>
+<p>Ainda em Imagem, anexe o quadro que você escolheu como referência. Assim a IA mantém a mesma casa, a mesma luz e o mesmo lugar, só que de outro ponto de vista: é aqui que a câmera vai chegar.</p>
+<div class="lbl2">Prompt · último quadro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">The same cabin from the reference image, now seen up close from the wooden deck, at eye level, right in front of the big glass facade. The glass doors are wide open, warm lamps on inside, a cozy living room with a fireplace visible, same blue hour light, same lake and mountains reflected in the glass. Ultra-realistic architectural photography, cinematic, no people, no text.</div></div>
+<h2>03 · Transforme em vídeo</h2>
+<p>Higgsfield · Vídeo</p>
+<p>Abra Vídeo, escolha o Kling 3.0 e coloque o primeiro quadro como quadro inicial e o último como quadro final. Duração de 8 segundos, sem som (o site não usa o áudio).</p>
+<p>Escreva um movimento só, contínuo. Se gerar mais de uma versão, fique com a que anda num ritmo constante, sem acelerar nem frear no meio: na rolagem, isso vira uma câmera suave.</p>
+<p>Baixe o vídeo e salve numa pasta nova do seu computador com o nome video.mp4.</p>
+<div class="lbl2">Prompt · vídeo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">A slow, smooth drone flight from high over the lake, gliding down toward the cabin and landing on the deck in front of the open glass doors. One continuous shot, steady even pace, no cuts.</div></div>
+<h2>04 · Corte o vídeo em quadros</h2>
+<p>Claude Code</p>
+<p>Abra o app do Claude, clique na aba Code e abra a pasta onde está o video.mp4. O Claude Code vem no app e está nos planos Pro, Max, Ultra, Team e Enterprise.</p>
+<p>Cole o prompt abaixo. O Claude usa o ffmpeg, um programa grátis que corta vídeo, e te avisa se precisar instalar alguma coisa.</p>
+<p>Por que esses números: 15 quadros por segundo já dão movimento liso na rolagem, 720p basta pra tela cheia e o WebP a 40% deixa cada imagem bem leve. No vídeo do carrossel saíram 121 quadros: em JPEG de alta qualidade, no tamanho original, seriam 28,8 MB; nesse ajuste, 3,6 MB. Site pesado é site lento, então esse ajuste importa tanto quanto a imagem.</p>
+<div class="lbl2">Prompt · cortar em quadros</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Nesta pasta tem o vídeo video.mp4. Corta ele em quadros pra uma animação de rolagem de site: 15 quadros por segundo, 720 de altura, em WebP com qualidade 40. Salva tudo numa pasta chamada quadros, com os nomes quadro_0001.webp, quadro_0002.webp e assim por diante. Usa o ffmpeg. Se ele não estiver instalado, ou não salvar em WebP, me explica o que instalar ou usa outro programa grátis pra converter. No fim, me diz quantos quadros saíram e o tamanho total da pasta.</div></div>
+<h2>05 · Peça o site ao Claude</h2>
+<p>No mesmo chat</p>
+<p>Na mesma conversa, cole o prompt do site. O Claude cria o index.html na pasta e abre no navegador pra você ver. Role a página: a câmera anda com a rolagem.</p>
+<p>Depois troque o que quiser, uma coisa por vez: &quot;troca as frases por [as suas]&quot;, &quot;muda o nome pra [sua marca]&quot;, &quot;deixa a animação mais longa&quot;, &quot;mostra como fica no celular&quot;.</p>
+<div class="lbl2">Prompt · site com animação de rolagem</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Na pasta `quadros` tem uma sequência de imagens WebP (quadro_0001.webp, quadro_0002.webp e assim por diante), cortadas de um vídeo. Cria um site de uma página só, num arquivo index.html nesta pasta, com uma animação de rolagem estilo Apple:
+
+1. Abertura em tela cheia, com um canvas preso no fundo. Os quadros são desenhados no canvas conforme a pessoa rola: no topo aparece o primeiro quadro e, no fim da seção, o último. Nada de vídeo.
+2. Carrega todos os quadros antes de começar, com um contador de 0 a 100% no canto. Cada quadro cobre a tela inteira, sem distorcer, e fica nítido em tela de alta resolução.
+3. A seção da animação é alta (cinco telas de rolagem). Sobre a imagem, três frases aparecem e somem em pontos diferentes da rolagem: &quot;Uma casa no lago.&quot;, &quot;Chegue devagar.&quot; e &quot;As portas já estão abertas.&quot; Títulos grandes, em letra sem serifa branca, com sombra suave.
+4. Depois da animação, uma seção simples com o nome da casa, &quot;Casa Lago Azul&quot;, uma frase curta e um botão &quot;Reservar&quot;.
+5. Só redesenha quando o quadro muda, pra rolagem ficar lisa. Funciona bem no celular.
+
+Quando terminar, abre o site no navegador pra eu ver.</div></div>
+<h2>06 · Coloque no ar</h2>
+<p>De graça</p>
+<p>Arraste a pasta inteira (com o index.html e a pasta quadros) para o Netlify Drop (app.netlify.com/drop). Ele te devolve um link na hora. Pra o link não sumir, crie a conta grátis do Netlify quando ele pedir.</p>
+<p>Bônus: o que faz a animação ficar bonita
+Mesma cena nas duas pontas</p>
+<p>Gere o último quadro com o primeiro como referência. Sem isso, o vídeo vira uma transformação esquisita no meio.</p>
+<p>Um movimento só</p>
+<p>&quot;Voo de drone lento descendo até a porta&quot; funciona. Várias ações no mesmo prompt deixam a câmera perdida.</p>
+<p>Ritmo constante</p>
+<p>A rolagem já dá o ritmo. Vídeo que acelera e freia parece travado quando a pessoa rola.</p>
+<p>Peso sob controle</p>
+<p>Mais quadros e mais resolução pesam muito. Comece em 15 quadros por segundo e 720p e só suba se fizer falta.</p>
+<p>DICA DO GUTIN</p>
+<p>Não precisa ser casa. Funciona com qualquer coisa que fique bonita chegando perto: um tênis girando, uma cafeteria abrindo a porta, um prato sendo montado. Primeiro quadro longe, último quadro perto, um movimento só no meio. Esse é o segredo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://higgsfield.ai">Higgsfield Onde gerar as imagens e o vídeo</a><span>higgsfield.ai</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Claude Code no app do Claude Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Onde o Claude Code está incluso</a><span>claude.com</span></li><li><a href="https://ffmpeg.org">ffmpeg O programa grátis que corta o vídeo</a><span>ffmpeg.org</span></li><li><a href="https://app.netlify.com/drop">Netlify Drop Colocar o site no ar de graça</a><span>app.netlify.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

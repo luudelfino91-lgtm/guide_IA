@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q66 · O seu time de IA no Claude, em 7 departamentos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O seu time de IA no Claude, em 7 departamentos</h1><p class="meta-line"><span class="id">q66</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q66/obrigado">ver original</a></p><div class="raw"><p>Um negócio pequeno precisa de gente pra editar vídeo, criar post, cuidar do Instagram, aparecer no Google, mandar e-mail, responder cliente e olhar os números. Com os plugins certos, o Claude faz o grosso de cada uma dessas tarefas, e você só revisa e aprova.</p>
+<p>Plugin é um pacote de habilidades (skills) que ensina o Claude a fazer um tipo de trabalho do jeito de um especialista. A própria Anthropic publicou os plugins de Marketing, Vendas (sales) e Dados (data) de graça, no GitHub. Pro vídeo, a gente usa a skill video-use, que também é grátis.</p>
+<p>Nos exemplos, troque tudo o que está entre colchetes pelos dados do seu negócio. E lembre: os números que aparecem no carrossel são de exemplo. Os seus saem dos seus dados.</p>
+<p>Montando o time, departamento por departamento</p>
+<h2>01 · Passo 0. Instale os 3 plugins</h2>
+<p>Uma vez só, e eles valem no chat, no Cowork e no Claude Code</p>
+<p>No Claude do navegador ou no app do computador, vá em Personalizar (Customize) &gt; Plugins, procure Marketing, Sales e Data e clique em Adicionar (Add) em cada um. Se eles não aparecerem na lista, clique em Add &gt; Add marketplace, digite anthropics/knowledge-work-plugins e adicione de lá.</p>
+<p>Pra usar, é só pedir a tarefa em linguagem normal: o Claude puxa a skill certa sozinho. Se quiser escolher, digite / na caixa de mensagem e procure pelo nome, no formato marketing:seo-audit.</p>
+<p>Quem usa o Claude Code pode instalar pelo terminal:</p>
+<div class="lbl2">No terminal (Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install marketing@knowledge-work-plugins
+claude plugin install sales@knowledge-work-plugins
+claude plugin install data@knowledge-work-plugins</div></div>
+<h2>02 · Departamento 01. Edição de vídeo</h2>
+<p>Skill video-use, no Claude Code</p>
+<p>A video-use é uma skill grátis (do pessoal do Browser Use) que edita vídeo conversando: você joga os vídeos brutos numa pasta e recebe o final.mp4. Ela tira os &quot;éé&quot;, os começos errados e as pausas, ajusta a cor, corta sem estalo no áudio, põe legenda no estilo que você pedir e confere o vídeo pronto antes de te mostrar.</p>
+<p>Ela roda no Claude Code (no terminal ou na aba Code do app). Precisa do programa ffmpeg instalado e de uma chave da ElevenLabs, que é o serviço que transcreve a fala. Não precisa instalar nada na mão: cole o pedido abaixo no Claude Code e ele instala tudo, pedindo a chave quando precisar.</p>
+<div class="lbl2">Pra instalar (cole no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Set up https://github.com/browser-use/video-use for me.
+
+Read install.md first to install this repo, wire up ffmpeg, register the skill with whichever agent you&#x27;re running under, and set up the ElevenLabs API key — ask me to paste it when you need it. Then read SKILL.md for daily usage, and always read helpers/ because that&#x27;s where the editing scripts live. After install, don&#x27;t transcribe anything on your own — just tell me it&#x27;s ready and wait for me to drop footage into a folder.</div></div>
+<h2>03 · Prompt 1. Do bruto ao Reel</h2>
+<p>Abra o Claude Code dentro da pasta dos vídeos</p>
+<p>Ele olha o material, te conta o plano e só corta depois que você aprovar.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Edite estes vídeos num Reel vertical de até [60] segundos.
+Tire os &quot;éé&quot;, as pausas e as frases que eu repeti, ficando com a melhor versão de cada uma.
+Legenda: [2 palavras por vez, em maiúsculas, branca com contorno preto].
+Cor: deixe a pele natural, só um pouco mais de contraste.
+Antes de cortar, me mostre o plano em português simples e espere eu aprovar.</div></div>
+<h2>04 · Departamento 02. Criação de conteúdo</h2>
+<p>Plugin Marketing: skills content-creation, draft-content e brand-review</p>
+<p>O plugin de Marketing escreve post, roteiro, legenda, e-mail e página no formato de cada canal. Pra sair no seu jeito, mande junto 2 ou 3 textos seus que deram certo.</p>
+<div class="lbl2">Prompt 2. Uma semana de conteúdo a partir de um briefing</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Meu negócio: [o que você vende, pra quem, em que cidade].
+Meu jeito de falar: [ex.: simples, direto, com humor leve]. Exemplos de posts meus: [cole 2 ou 3].
+Assunto da semana: [ex.: como cuidar de um jardim pequeno no verão].
+
+Crie:
+1. Um carrossel de 7 slides (texto de cada slide + legenda).
+2. Dois roteiros de Reels de até 40 segundos, com gancho nos 3 primeiros segundos.
+3. Três ideias de capa, com o texto curto que vai nela.
+4. Um roteiro de vídeo de YouTube de 8 minutos, em tópicos.
+No fim, revise tudo com a skill brand-review e ajuste o que fugir do meu jeito.</div></div>
+<h2>05 · Departamento 03. Crescimento no Instagram</h2>
+<p>Plugin Marketing: skills performance-report e campaign-plan</p>
+<p>O Claude não entra sozinho no seu Instagram: você entrega os números. No app, abra o Painel profissional &gt; Insights e tire prints dos seus últimos posts (alcance, visualizações, salvamentos, compartilhamentos), ou mande a planilha onde você já anota isso.</p>
+<div class="lbl2">Prompt 3. O que funciona e o plano de 30 dias</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Anexei os números dos meus últimos [12] posts do Instagram.
+1. Me diga a média de visualizações e quais posts ficaram bem acima dela.
+2. Explique o que esses posts têm em comum (formato, assunto, gancho, horário).
+3. Monte um calendário dos próximos 30 dias repetindo o que funciona, com o tema, o formato e o gancho de cada post.
+4. Escreva 5 respostas prontas pros comentários que mais aparecem, terminando sempre com um convite pro direct.
+Use só os números que eu mandei. Se faltar algum, me diga.</div></div>
+<h2>06 · Departamento 04. SEO no Google</h2>
+<p>Plugin Marketing: skill seo-audit</p>
+<p>No Google Search Console do seu site, abra Desempenho, deixe os últimos 3 meses e clique em Exportar pra baixar a planilha. Ela mostra as buscas que trazem gente pro seu site e em que posição você aparece. Página na posição 11 a 20 está na 2ª página do Google, quase chegando: é a que mais compensa melhorar.</p>
+<div class="lbl2">Prompt 4. Páginas quase na 1ª página</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Anexei a exportação do Search Console do meu site ([endereço do site]).
+1. Liste as buscas e páginas que estão entre a posição 8 e 20, com muitas impressões e poucos cliques.
+2. Pra cada uma das 5 melhores, abra a página e me diga por que ela não está no topo.
+3. Reescreva o título, a descrição que aparece no Google e o primeiro parágrafo de cada uma, sem perder o meu jeito de escrever.
+4. Sugira 3 assuntos novos de página que as pessoas buscam e eu ainda não tenho.</div></div>
+<h2>07 · Departamento 05. E-mail de vendas</h2>
+<p>Plugin Marketing: skill email-sequence · Plugin Sales: skill draft-outreach</p>
+<p>O Claude pesquisa a empresa do contato, escreve o primeiro e-mail no seu jeito e já deixa os follow-ups prontos. Com o conector do Gmail ligado (em Personalizar &gt; Conectores), ele salva tudo como rascunho. Você revisa e envia.</p>
+<div class="lbl2">Prompt 5. Primeiro contato + 2 follow-ups</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Eu vendo [seu serviço] pra [tipo de cliente]. Quero falar com [nome] da [empresa], site [endereço].
+1. Pesquise a empresa e ache um motivo real e específico pra eu entrar em contato.
+2. Escreva o primeiro e-mail: no máximo 80 palavras, sem cara de propaganda, terminando com uma pergunta simples.
+3. Escreva um follow-up pro dia 3 e um último contato pro dia 7, cada um com um ângulo diferente.
+4. Salve os três como rascunho no meu Gmail. Não envie nada.</div></div>
+<h2>08 · Departamento 06. Atendimento de leads</h2>
+<p>Plugin Sales: skills lead-triage e draft-outreach</p>
+<p>Cole as mensagens que chegaram no direct, no WhatsApp ou no formulário do site. O Claude escreve a resposta de cada uma, separa quem está pronto pra comprar e te diz quem chamar primeiro. As respostas ficam prontas pra você colar ou pra virar a mensagem automática da sua ferramenta de atendimento.</p>
+<div class="lbl2">Prompt 6. Responder e qualificar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Sou [o que você faz]. Meu cliente ideal: [como ele é]. Meu próximo passo de venda: [ex.: marcar uma visita / uma ligação de 15 min].
+Abaixo estão as mensagens que chegaram hoje.
+1. Escreva uma resposta curta e simpática pra cada uma, com uma pergunta que me ajude a entender o que a pessoa precisa e pra quando.
+2. Classifique cada contato em quente, morno ou frio e explique em uma linha.
+3. Me diga em que ordem eu devo responder.
+4. Escreva as 5 respostas prontas pras perguntas que mais se repetem, pra eu usar sempre.
+
+Mensagens:
+[cole aqui]</div></div>
+<h2>09 · Departamento 07. Análise dos números</h2>
+<p>Plugin Data: skills analyze e build-dashboard</p>
+<p>Exporte a planilha de vendas, do seu CRM ou do controle que você usa (Excel, Google Planilhas, CSV) e anexe. O Claude junta tudo numa tela só, com gráficos, e diz onde está o dinheiro.</p>
+<div class="lbl2">Prompt 7. Onde investir no mês que vem</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Anexei a planilha das minhas vendas e contatos dos últimos [6] meses.
+1. Monte um painel com faturamento por mês, número de contatos novos e taxa de fechamento.
+2. Mostre de onde vieram os clientes que fecharam (indicação, Instagram, e-mail, anúncio...) e quanto cada origem trouxe.
+3. Me diga em linguagem simples onde vale colocar mais tempo e dinheiro no mês que vem e o que posso parar de fazer.
+Use só os dados da planilha. Se algo estiver faltando ou estranho, me avise antes de concluir.</div></div>
+<p>Bônus: pro time funcionar de verdade
+Deixe o time com a cara do seu negócio</p>
+<p>Os plugins são genéricos de propósito. Na primeira conversa, conte pro Claude o que você vende, pra quem, seus preços e seu jeito de falar, e peça pra ele lembrar. Quanto mais contexto, menos você corrige depois.</p>
+<p>Comece por um departamento só</p>
+<p>Escolha o que mais toma o seu tempo hoje, use por uma semana e só então passe pro próximo. Montar os 7 de uma vez é o jeito mais rápido de abandonar.</p>
+<p>DICA DO GUTIN</p>
+<p>O Claude faz o trabalho pesado, mas quem aprova é você. Deixe tudo que sai pra fora (e-mail, resposta de cliente, post) como rascunho até confiar no resultado. Em duas semanas você sabe o que pode rodar quase sozinho.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/anthropics/knowledge-work-plugins">Plugins da Anthropic (GitHub) anthropics/knowledge-work-plugins</a><span>github.com</span></li><li><a href="https://claude.com/docs/plugins/overview">Como instalar plugins no Claude Documentação oficial</a><span>claude.com</span></li><li><a href="https://github.com/browser-use/video-use">Skill video-use (GitHub) browser-use/video-use</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DgsUwTtjuml/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
