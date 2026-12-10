@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r10 · As 10 skills pro Claude fazer vídeos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 10 skills pro Claude fazer vídeos</h1><p class="meta-line"><span class="id">r10</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r10/obrigado">ver original</a></p><div class="raw"><p>Skill é um pacote de instruções que ensina o Claude a fazer uma tarefa do jeito certo, sempre igual. As 10 deste guia ensinam o Claude a fazer e editar vídeo: em vez de abrir um editor, você pede em português e ele monta, corta, legenda e exporta o MP4.</p>
+<p>Estão em ordem de estrelas no GitHub (as &quot;curtidas&quot; do GitHub), contadas em 9 de dezembro de 2026. Todas são de código aberto e nenhuma está abandonada.</p>
+<p>A verdade: quase todas rodam no Claude Code, o Claude que trabalha dentro do seu computador (vem nos planos pagos). Elas não funcionam no chat comum do site. A exceção é o HyperFrames, que tem um conector pro chat: veja no bônus.</p>
+<p>Os links estão no fim, em Links.</p>
+<p>Primeiro: o que ter no computador</p>
+<h2>01 · Prepare o computador uma vez só</h2>
+<p>Vale pras 10</p>
+<p>1. Claude Code instalado e logado na sua conta (planos pagos do Claude).</p>
+<p>2. Node.js (o programa que roda o comando npx). O HyperFrames pede a versão 22 ou mais nova.</p>
+<p>3. FFmpeg, o programa que monta e converte vídeo. Quase todas usam.</p>
+<p>4. Git, pra baixar as que se instalam com git clone.</p>
+<p>O jeito fácil: abra o Claude Code numa pasta vazia e cole o pedido abaixo. Ele confere o que falta e instala, pedindo a sua permissão antes de cada passo.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Confere se este computador tem Node.js 22 ou mais novo, FFmpeg (com ffprobe) e Git. Instala o que faltar, me explicando cada passo antes de rodar.</div></div>
+<h2>02 · #1 HyperFrames: o editor de vídeo de código aberto da HeyGen</h2>
+<p>heygen-com/hyperframes · 97,5 mil estrelas · licença Apache-2.0</p>
+<p>O que faz: você descreve o vídeo, manda a sua gravação ou um vídeo que você curte, e sai um MP4 de verdade. Depois é só pedir &quot;título maior&quot;, &quot;corte mais rápido&quot; ou &quot;legenda nova&quot;, e ele muda só aquilo.</p>
+<p>Como funciona: o Claude escreve o vídeo como uma página da internet (texto, imagens e animações) e o HyperFrames transforma isso em vídeo. Vem com uns 450 blocos prontos: transições, títulos, legendas, gráficos e mapas.</p>
+<p>Do que precisa: Node.js 22 ou mais novo e FFmpeg. Também tem um app gratuito pro computador e um conector pro chat do Claude (veja no bônus).</p>
+<div class="lbl2">No terminal (escolha &quot;Core Skills&quot; na lista)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add heygen-com/hyperframes
+
+Ou como plugin do Claude Code:
+claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes
+
+Pedido pra testar:
+Usando /hyperframes, cria um vídeo de 10 segundos apresentando o meu produto, com o título aparecendo devagar e uma música de fundo suave.</div></div>
+<h2>03 · #2 OpenMontage: um estúdio de vídeo tocado por agentes</h2>
+<p>OpenMontageInc/OpenMontage · 86,4 mil estrelas · licença AGPL-3.0</p>
+<p>O que faz: você dá um tema, um roteiro ou o link de um vídeo que você curte. Ele pesquisa, escreve o roteiro, junta imagens, voz e música e faz a edição final.</p>
+<p>Do vídeo de referência: ele analisa o ritmo, as cenas e o estilo, propõe 2 ou 3 ideias e mostra quanto vai custar antes de gerar qualquer coisa.</p>
+<p>A verdade: dá pra fazer de graça com imagens e vídeos de bancos gratuitos. Os vídeos gerados por IA dos exemplos usam serviços pagos, com as suas próprias chaves.</p>
+<p>Do que precisa: Python 3.10 ou mais novo, FFmpeg e Node.js.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/OpenMontageInc/OpenMontage.git
+cd OpenMontage
+make setup
+
+Depois, abra a pasta no Claude Code e peça:
+Faz um vídeo explicativo animado de 60 segundos sobre como funciona a energia solar.</div></div>
+<h2>04 · #3 Video Shotcraft: &quot;faz um vídeo do meu produto&quot;</h2>
+<p>Vincentwei1021/video-shotcraft · 25,8 mil estrelas · licença Apache-2.0</p>
+<p>O que faz: tira prints das suas páginas de verdade, escolhe as cenas numa biblioteca de movimentos prontos, monta o roteiro, anima, corta no ritmo da música, põe efeitos sonoros, confere cada imagem e te entrega um MP4 que dá pra continuar editando.</p>
+<p>A verdade: não é gerador de vídeo por IA. Cada imagem é desenhada em código a partir dos seus prints e textos, então fica nítida e com a cara da sua marca.</p>
+<p>Atenção: ele usa o Remotion, que é grátis pra pessoas e times pequenos; empresas maiores podem precisar de licença paga.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Vincentwei1021/video-shotcraft
+
+Ou peça direto no Claude Code:
+Instala esta skill pra mim: https://github.com/Vincentwei1021/video-shotcraft
+
+Pedido pra testar:
+Faz um vídeo de divulgação do meu produto usando as páginas do meu site: [seu site]</div></div>
+<h2>05 · #4 FFmpeg Skill: um editor de vídeo de verdade pro Claude</h2>
+<p>kajisho5/ffmpeg-skill · 15,2 mil estrelas · licença MIT</p>
+<p>O que faz: 41 ferramentas de edição que rodam no seu computador: cortar, tirar silêncios, legendar, ajustar pro vertical, nivelar o volume e exportar no formato de cada rede. Depois ele mede o arquivo final pra conferir se ficou certo.</p>
+<p>Sem nuvem e sem chave de API: o vídeo não sai do seu computador.</p>
+<p>Legenda pela fala: pede um programa de transcrição a mais (pip install faster-whisper). Sem ele, o resto funciona.</p>
+<p>Do que precisa: Node.js 16 ou mais novo e Python 3.10 ou mais novo. O comando abaixo instala a skill e, se faltar, o FFmpeg.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx ffmpeg-skill setup
+
+Pedido pra testar:
+Pega o vídeo [caminho do arquivo], tira as pausas, põe legenda e exporta na vertical pro Reels.</div></div>
+<h2>06 · #5 Remotion Skills: as skills oficiais do Remotion</h2>
+<p>remotion-dev/skills · 9 mil estrelas · do próprio time do Remotion</p>
+<p>O que faz: o Remotion é uma ferramenta de fazer vídeo com código. Estas skills ensinam o Claude a usar do jeito certo: criar o projeto (/remotion-create), legendas (/remotion-captions), mapas e rotas animadas (/remotion-maps), abrir a prévia (/remotion-studio) e gerar o vídeo final (/remotion-render).</p>
+<p>Atenção: o Remotion é grátis pra pessoas e times pequenos; empresas maiores podem precisar de licença paga.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add remotion-dev/skills
+
+Pedido pra testar:
+/remotion-create Faz um vídeo de divulgação de uma loja de discos</div></div>
+<h2>07 · #6 Claude Animated Shorts: curtas animados de 1 minuto</h2>
+<p>mromidev/claude-animated-shorts · 6,5 mil estrelas · licença MIT</p>
+<p>O que faz: histórias em vídeo vertical de 55 a 70 segundos, com personagens 2D num mundo 3D colorido, câmera em movimento, trilha e efeitos sonoros. Tudo é feito no seu computador, sem gerador de vídeo por IA.</p>
+<p>O que vem junto: o passo a passo completo, o curta de exemplo inteiro e a fórmula de roteiro e de visual medida em 20 curtas de referência.</p>
+<p>Do que precisa: Remotion, Node.js, Python 3 e FFmpeg. O autor avisa que cada geração copia ~1,3 GB pra uma pasta temporária: deixe espaço no disco.</p>
+<p>Regra do autor: a história, os personagens e a voz têm que ser seus. As referências são só pro visual.</p>
+<div class="lbl2">No terminal (baixa direto na pasta de skills)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/mromidev/claude-animated-shorts ~/.claude/skills/cartoon-3d-short
+
+Pedido pra testar (no Claude Code):
+Usa a skill de curta animado e faz um curta sobre a história da invenção do avião.</div></div>
+<h2>08 · #7 Anything2Explainer: tema entra, vídeo explicado sai</h2>
+<p>Vincentwei1021/anything2explainer · 3,9 mil estrelas · uso não comercial</p>
+<p>O que faz: você dá o tema e sai um vídeo explicativo narrado, com legendas e uma barra de capítulos. Cada imagem é desenhada em código, sem vídeo de banco e sem gerador de vídeo por IA.</p>
+<p>Idiomas: a narração é em inglês ou chinês.</p>
+<p>Licença: grátis pra uso não comercial; uso comercial pede autorização do autor. Os vídeos que você faz são seus.</p>
+<p>Do que precisa: Node.js 18 ou mais novo, FFmpeg e Python (o README lista os pacotes de voz).</p>
+<div class="lbl2">No terminal (Mac ou Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/Vincentwei1021/anything2explainer.git
+ln -s &quot;$PWD/anything2explainer&quot; ~/.claude/skills/anything2explainer
+
+Pedido pra testar:
+Faz um vídeo explicativo em inglês sobre como funciona a internet.</div></div>
+<h2>09 · #8 Bang Motion: o Claude vira motion designer</h2>
+<p>bangtutorial/bang-motion · 3,6 mil estrelas · licença MIT</p>
+<p>O que faz: aberturas, promos, demos de produto, texto animado e vídeos explicativos que se mexem como vídeo, não como slide. Antes de começar, ele define o estilo a partir da sua marca, pra nenhum projeto sair igual.</p>
+<p>O resultado: uma página que roda no navegador como um vídeo. Pra exportar em MP4 precisa do Node.js e do FFmpeg.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add bangtutorial/bang-motion
+/plugin install bang-motion@bang-motion
+
+Pedido pra testar:
+Faz uma abertura de 15 segundos pro meu canal, com as cores da minha marca.</div></div>
+<h2>10 · #9 Herk Edit Kit: edita a sua gravação</h2>
+<p>nateherkai/herk-edit-kit · 3,4 mil estrelas · do criador Nate Herk</p>
+<p>O que faz: 15 skills de edição, montadas em cima do HyperFrames: tira as pausas, acha os erros pra você aprovar o corte, planeja a história e põe legendas, cenas de apoio e animações. Vem com 406 modelos de animação prontos pra adaptar.</p>
+<p>Pra Reels e Shorts: a skill /short-form-edit transforma a sua gravação num vídeo vertical com gancho, legenda e efeitos sonoros, e te entrega um rascunho pra revisar.</p>
+<p>A verdade: a transcrição usa a ElevenLabs (paga, com a sua chave), mas você pode pedir pra usar o Whisper no lugar. A demonstração inicial não precisa de chave nenhuma.</p>
+<p>Do que precisa: Node.js 22 ou mais novo, Git, FFmpeg e o Chrome.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/nateherkai/herk-edit-kit.git
+cd herk-edit-kit
+npm ci
+npm run setup
+
+Depois, abra a pasta no Claude Code e peça:
+/short-form-edit Transforma a minha gravação em [caminho do arquivo] num Reels vertical, com legenda e um gancho forte no começo.</div></div>
+<h2>11 · #10 Video Talkcraft: tudo no ritmo da sua voz</h2>
+<p>Vincentwei1021/video-talkcraft · 2,7 mil estrelas · uso não comercial</p>
+<p>O que faz: você manda o roteiro e a sua narração gravada. Ele marca o tempo de cada palavra, planeja as cenas e gera um vídeo explicativo em que cada legenda, cartão e movimento de câmera cai no tempo da sua fala.</p>
+<p>A verdade: as instruções e os modelos de animação estão em chinês. O Claude lê sem problema, mas o projeto foi pensado pra narração em chinês (aceita misturar com inglês).</p>
+<p>Licença: grátis pra uso pessoal, educacional e de pesquisa; uso comercial pede autorização do autor.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Vincentwei1021/video-talkcraft
+
+Ou peça direto no Claude Code:
+Instala esta skill pra mim: https://github.com/Vincentwei1021/video-talkcraft</div></div>
+<p>Bônus: qual usar pra cada vídeo (e um jeito sem instalar)
+Vídeo direto no chat do Claude, sem instalar nada</p>
+<p>O HyperFrames tem um conector no diretório de conectores do Claude (&quot;HyperFrames by HeyGen&quot;, em beta segundo o README). Conecte e peça o vídeo no próprio chat. O link está no fim.</p>
+<p>Editar a sua própria gravação (Reels, Shorts, YouTube)</p>
+<p>FFmpeg Skill pra cortar, legendar e exportar rápido. Herk Edit Kit se quiser o pacote completo, com história, animações e efeitos.</p>
+<p>Vídeo de divulgação do seu produto ou site</p>
+<p>Video Shotcraft, HyperFrames ou Bang Motion.</p>
+<p>Vídeo explicativo e curta animado</p>
+<p>OpenMontage pra ir do tema ao vídeo pronto; Claude Animated Shorts pra histórias animadas; Anything2Explainer e Video Talkcraft pra uso pessoal, não comercial.</p>
+<p>Instale só do link oficial</p>
+<p>Skills rodam instruções e programas no seu computador. Use os links do fim e evite cópias de terceiros. Estrelas e licenças conferidas em 9 de dezembro de 2026.</p>
+<p>DICA DO GUTIN</p>
+<p>Começa pela FFmpeg Skill: ela edita o vídeo que você já gravou, sem nuvem e sem chave de API, e você vê o resultado no primeiro dia. Quando quiser vídeo animado do zero, parte pro HyperFrames.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames Repositório no GitHub (HeyGen)</a><span>github.com</span></li><li><a href="https://claude.com/connectors/hyperframes-heygen">HyperFrames by HeyGen Conector no Claude</a><span>claude.com</span></li><li><a href="https://github.com/OpenMontageInc/OpenMontage">OpenMontage Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/Vincentwei1021/video-shotcraft">Video Shotcraft Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/kajisho5/ffmpeg-skill">FFmpeg Skill Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/skills">Remotion Skills Repositório no GitHub (Remotion)</a><span>github.com</span></li><li><a href="https://github.com/mromidev/claude-animated-shorts">Claude Animated Shorts Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/Vincentwei1021/anything2explainer">Anything2Explainer Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/bangtutorial/bang-motion">Bang Motion Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/nateherkai/herk-edit-kit">Herk Edit Kit Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/Vincentwei1021/video-talkcraft">Video Talkcraft Repositório no GitHub</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DgvKhb-CWIp/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>q89 · O Claude dentro do Blender com o Rust Blender MCP</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Claude dentro do Blender com o Rust Blender MCP</h1><p class="meta-line"><span class="id">q89</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/q89/obrigado">ver original</a></p><div class="raw"><p>O Blender é o programa grátis de 3D. O Rust Blender MCP é uma ponte entre ele e o Claude: você escreve o que quer, em português, e o Claude monta, edita, anima e renderiza a cena direto no Blender aberto no seu computador.</p>
+<p>Já existia uma ponte assim, o MCP for Blender. Esta é uma versão nova, escrita em outra linguagem (Rust), e o autor mediu: os pedidos respondem até 30 vezes mais rápido, e ler a cena chega a ser 212 vezes mais rápido. O projeto é grátis e de código aberto (licença Apache-2.0), e não é da Blender Foundation.</p>
+<p>O que você precisa: o Blender 4.2 ou mais novo, o Node.js (pra instalar o programa) e o Claude Code ou o app do Claude no computador. O site do Claude não serve, porque a ponte roda na sua máquina. Funciona no Windows, no Mac e no Linux.</p>
+<p>Passo a passo</p>
+<h2>01 · Instala o Blender e o Node.js</h2>
+<p>Os dois são grátis</p>
+<p>Baixe o Blender no site oficial (blender.org) e instale normalmente. O projeto funciona melhor com a versão estável mais nova.</p>
+<p>Depois, instale o Node.js pelo site nodejs.org (a versão LTS). Ele traz o npm, que é o instalador usado no próximo passo.</p>
+<h2>02 · Instala o Rust Blender MCP</h2>
+<p>Um comando no Terminal</p>
+<p>Abra o Terminal (no Windows, o PowerShell), cole o comando abaixo e aperte Enter. Ele baixa o programa que faz a ponte entre o Claude e o Blender.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npm install -g @el4cteo/rust-blender-mcp</div></div>
+<h2>03 · Põe a extensão dentro do Blender</h2>
+<p>É ela que recebe os pedidos do Claude</p>
+<p>Ainda no Terminal, rode:</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">rust-blender-mcp install</div></div>
+<h2>04 · Liga no Claude Code</h2>
+<p>Se você usa o Claude pelo terminal</p>
+<p>Rode o comando abaixo. O --scope user deixa o Blender disponível em qualquer pasta em que você abrir o Claude Code. Depois, dentro do Claude Code, o comando /mcp mostra se o blender está conectado.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --scope user blender -- rust-blender-mcp</div></div>
+<h2>05 · Ou liga no app do Claude</h2>
+<p>Claude no computador (Mac ou Windows)</p>
+<p>No app, abra Configurações › Desenvolvedor (Settings › Developer) e clique em Editar configuração (Edit Config). Abre o arquivo claude_desktop_config.json. Cole o texto abaixo, salve, feche o app de vez e abra de novo.</p>
+<div class="lbl2">claude_desktop_config.json</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;mcpServers&quot;: {
+    &quot;blender&quot;: {
+      &quot;command&quot;: &quot;rust-blender-mcp&quot;
+    }
+  }
+}</div></div>
+<p>Já tem outra ponte nesse arquivo? Não apague nada: põe só o bloco do blender dentro do mcpServers que já existe, separado por vírgula.</p>
+<p>Se o app não encontrar o programa, troque rust-blender-mcp pelo caminho completo dele. Pra descobrir, rode which rust-blender-mcp no Mac ou where rust-blender-mcp no Windows.</p>
+<h2>06 · Confere se ligou</h2>
+<p>Antes do primeiro pedido</p>
+<p>Abra o Blender. No Terminal, o comando abaixo testa a ponte inteira, do programa até o Blender.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">rust-blender-mcp doctor</div></div>
+<p>Dentro do Blender, passe o mouse na área 3D, aperte N e abra a aba MCP. Ali aparece se a ponte está ligada e quem está conectado.</p>
+<h2>07 · Pedido 1: uma sala do zero</h2>
+<p>Pra ver o Claude montar uma cena</p>
+<p>Com o Blender aberto, mande no Claude:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Blender pra montar uma sala de estar simples: sofá, mesa de centro, tapete, uma estante e uma janela grande. Coloca uma luz de fim de tarde entrando pela janela e uma câmera na altura dos olhos. No final, me mostra uma imagem vista pela câmera.</div></div>
+<h2>08 · Pedido 2: foto de produto</h2>
+<p>Fundo de estúdio e render pronto pro Instagram</p>
+<p>Troque a garrafa pelo seu produto, se quiser:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">No Blender, cria uma garrafa de vidro em cima de um pedestal redondo, com fundo infinito cinza-claro, três luzes de estúdio e uma câmera de frente. Renderiza em 1080×1350 e salva a imagem na minha Área de Trabalho.</div></div>
+<h2>09 · Pedido 3: uma animação curta</h2>
+<p>Movimento, câmera e conferência</p>
+<p>O Claude cria os quadros-chave da animação pra você:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">No Blender, anima um cubo pulando três vezes em 3 segundos, a 24 quadros por segundo, achatando um pouco quando encosta no chão. Põe a câmera de lado e me mostra um quadro do começo, um do meio e um do fim.</div></div>
+<h2>10 · Pedido 4: textura de madeira</h2>
+<p>Materiais e mapa UV</p>
+<p>Selecione um objeto no Blender antes. O projeto também busca texturas grátis no Poly Haven, um acervo aberto de texturas:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Pega o objeto selecionado no Blender, abre o mapa UV dele e aplica um material de madeira clara com textura. Se precisar de uma textura, usa uma do Poly Haven. Depois me mostra o objeto de perto.</div></div>
+<h2>11 · Pedido 5: revisão da cena</h2>
+<p>Antes de mexer em qualquer coisa</p>
+<p>Ótimo pra abrir um arquivo antigo ou de outra pessoa:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Revisa a minha cena no Blender sem mudar nada: lista os objetos, aponta o que tem problema (faces viradas ao contrário, escala estranha, objetos fora do lugar) e me diz como corrigir. Só corrige depois que eu aprovar.</div></div>
+<p>Bônus: pra mexer sem medo
+Cada pedido vira um passo de desfazer</p>
+<p>Tudo o que o Claude faz num pedido entra como uma alteração só. Não gostou? Um Ctrl+Z no Blender (no Mac, Cmd+Z) volta tudo. E se der erro no meio, nada fica pela metade.</p>
+<p>Salve o arquivo antes</p>
+<p>Mesmo com o desfazer, salve o seu arquivo do Blender antes de começar. É o jeito mais simples de não perder trabalho.</p>
+<p>Modo só leitura</p>
+<p>Quer que o Claude só olhe e não mude nada? No comando do passo 4, acrescente --read-only no fim, depois de rust-blender-mcp. Assim a ponte recusa qualquer mudança na cena.</p>
+<p>Peça pra ver</p>
+<p>A ponte deixa o Claude enxergar a cena: a vista da câmera, a área 3D, a malha ou uma textura. Peça sempre me mostra como ficou antes do próximo passo.</p>
+<p>Vá em partes</p>
+<p>Cena grande sai melhor em pedidos menores: primeiro os objetos, depois a luz, depois a câmera e o render.</p>
+<p>DICA DO GUTIN</p>
+<p>Trate o Claude como um assistente de 3D: um pedido de cada vez e sempre com me mostra como ficou no fim. Ver a imagem antes de seguir evita que um erro pequeno vire uma cena inteira pra refazer. E quando ficar do jeito que você quer, salve o arquivo e só então peça o render.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/EL4CTEO/rust-blender-mcp">Rust Blender MCP Repositório no GitHub</a><span>github.com</span></li><li><a href="https://www.blender.org/download/">Blender Site oficial (grátis)</a><span>blender.org</span></li><li><a href="https://nodejs.org/">Node.js Site oficial (grátis)</a><span>nodejs.org</span></li><li><a href="https://code.claude.com/docs/en/mcp">MCP no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">Pontes locais no app do Claude Documentação do MCP</a><span>modelcontextprotocol.io</span></li><li><a href="https://www.instagram.com/p/DgubuSwjt15/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

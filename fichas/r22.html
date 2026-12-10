@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r22 · Um agente ou vários? O resumo com as fontes e a regra pra decidir</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Um agente ou vários? O resumo com as fontes e a regra pra decidir</h1><p class="meta-line"><span class="id">r22</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r22/obrigado">ver original</a></p><div class="raw"><p>Um agente de IA é a IA trabalhando sozinha numa tarefa: ela planeja, usa ferramentas, confere o resultado e segue até terminar. Um sistema com vários agentes divide esse trabalho entre várias IAs, cada uma com o seu pedaço, tipo uma equipe.</p>
+<p>Parece mais poderoso, e às vezes é. Mas quem constrói esses sistemas todo dia chegou a uma conclusão que surpreende: na maioria das vezes, um agente só faz melhor e gasta menos. Aqui está o resumo do que eles publicaram, com os números exatamente como estão na fonte, e uma regra pronta pra você decidir.</p>
+<p>O resumo, passo a passo</p>
+<h2>01 · O problema: as peças não combinam</h2>
+<p>Cognition, “Don&#x27;t Build Multi-Agents” (junho de 2025)</p>
+<p>A Cognition, a empresa que faz o Devin (um agente que programa), deu este exemplo: peça pra fazer um jogo e divida em duas partes. Um agente faz o cenário, o outro faz o personagem. O primeiro entende errado e faz um cenário no estilo de outro jogo. O segundo faz um personagem que não combina com nada. Cada um fez a sua parte, e quem junta as duas fica com um jogo que não funciona.</p>
+<p>Daí saem os dois princípios do artigo: 1. compartilhe o contexto, ou seja, cada agente precisa ver tudo o que os outros viram e fizeram, não só um recado; 2. toda ação carrega decisões escondidas (estilo, jeito de fazer, o que fazer nos casos raros), e decisões que se contradizem dão resultado ruim.</p>
+<p>A conclusão deles: o jeito mais simples de seguir os dois princípios é um agente só, trabalhando em sequência, com o contexto contínuo.</p>
+<h2>02 · O custo: até 15× mais tokens</h2>
+<p>Anthropic, “How we built our multi-agent research system” (junho de 2025)</p>
+<p>Token é a unidade que mede quanto a IA lê e escreve, e é o que consome o seu limite ou a sua conta. Nos dados da Anthropic, um agente usa cerca de 4× mais tokens que uma conversa normal, e sistemas com vários agentes usam cerca de 15× mais.</p>
+<p>Por isso eles mesmos dizem que vários agentes só compensam em tarefas valiosas o bastante pra pagar o desempenho maior. E que tarefas em que todos precisam do mesmo contexto, ou com muita dependência entre as partes, não são boas pra vários agentes hoje. A maioria das tarefas de programação, por exemplo, tem menos partes que dá pra fazer ao mesmo tempo do que uma pesquisa.</p>
+<h2>03 · Quando dividir ganha: trabalho amplo e independente</h2>
+<p>Anthropic, o mesmo artigo</p>
+<p>O caso em que vários agentes brilham é a pesquisa ampla: muitas direções independentes, que dá pra investigar ao mesmo tempo. No sistema de pesquisa da Anthropic, um agente líder cria de 3 a 5 subagentes em paralelo, cada um com a própria memória de trabalho, e junta o que cada um achou.</p>
+<p>Resultado: o sistema com o Claude Opus 4 como líder e subagentes Claude Sonnet 4 foi 90,2% melhor que o Claude Opus 4 sozinho, na avaliação interna de pesquisa deles. O exemplo do artigo: achar todos os membros dos conselhos das empresas de tecnologia do índice S&amp;P 500, uma tarefa que se divide em pedaços que não dependem uns dos outros.</p>
+<h2>04 · O que funciona hoje: um escreve, os outros opinam</h2>
+<p>Cognition, “Multi-Agents: What&#x27;s Actually Working” (abril de 2026)</p>
+<p>Dez meses depois, a Cognition voltou ao tema. Os enxames de agentes escrevendo ao mesmo tempo continuam não pegando. O que funcionou foi mais estreito: vários agentes contribuem com inteligência, mas só um escreve.</p>
+<p>Revisor que começa do zero. Um agente revisa o trabalho do outro sem ter visto nada antes: ele olha só o que mudou. Segundo eles, o revisor do Devin acha em média 2 bugs por mudança, cerca de 58% deles graves, e funciona melhor justamente quando não compartilha contexto com quem escreveu. Contexto curto e limpo deixa a IA mais atenta.</p>
+<p>Amigo mais inteligente. Um modelo menor e rápido faz o trabalho e, nas decisões difíceis, consulta um modelo maior, como quem liga pra um amigo que entende mais.</p>
+<h2>05 · A regra em 4 perguntas</h2>
+<p>Antes de dividir qualquer tarefa entre agentes</p>
+<p>Responda na ordem. Se cair em “um agente só” em qualquer pergunta, pare aí.</p>
+<div class="lbl2">Regra pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1. As partes precisam saber o que a outra decidiu? (estilo, formato, escolhas)
+   SIM → um agente só.
+2. Dá pra fazer as partes ao mesmo tempo, sem uma esperar a outra?
+   NÃO → um agente só.
+3. A tarefa vale o custo? Vários agentes gastam cerca de 15× mais tokens que uma conversa.
+   NÃO → um agente só.
+4. As outras partes só leem, pesquisam ou opinam, sem mexer no resultado final?
+   SIM → pode dividir: um agente principal escreve, os outros pesquisam ou revisam e devolvem um resumo.
+
+Se dividir: um só escreve, passe o contexto inteiro (não um resumo) e revise com um agente que começa do zero.</div></div>
+<h2>06 · O prompt pronto: o Claude decide com você</h2>
+<p>Cole no Claude e descreva a sua tarefa</p>
+<p>Troque o que está entre [colchetes] e mande. O Claude aplica a regra e te devolve a decisão, com o motivo e, se for o caso, como dividir.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero decidir se a tarefa abaixo deve ser feita por um agente de IA só ou dividida entre vários agentes.
+
+Tarefa: [DESCREVA A TAREFA, O RESULTADO QUE VOCÊ QUER E AS PARTES QUE ELA TEM]
+
+Avalie com estas 4 perguntas, na ordem, e pare na primeira que der &quot;um agente só&quot;:
+1. As partes precisam saber o que a outra decidiu (estilo, formato, escolhas)? Se sim, um agente só.
+2. Dá pra fazer as partes ao mesmo tempo, sem uma esperar a outra? Se não, um agente só.
+3. O resultado vale um custo bem maior? (vários agentes gastam cerca de 15× mais tokens que uma conversa) Se não, um agente só.
+4. As outras partes só pesquisam, leem ou opinam, sem mexer no resultado final? Se sim, pode dividir.
+
+Responda assim:
+- Decisão: um agente só ou vários.
+- Por quê: uma frase por pergunta.
+- Se for dividir: qual agente escreve o resultado final, o que cada um dos outros faz e o que cada um precisa receber de contexto.
+- Se for um agente só: o passo a passo que ele deve seguir, na ordem.
+
+Use linguagem simples, sem jargão.</div></div>
+<h2>07 · No Claude Code: subagentes pra pesquisar</h2>
+<p>O jeito certo de usar mais de um agente no dia a dia</p>
+<p>No Claude Code, o Claude pode chamar subagentes. Segundo a documentação oficial, cada um roda com a própria janela de contexto e devolve só o resumo pra conversa principal. Use quando uma tarefa paralela vai encher a conversa de resultado de busca, registro ou conteúdo de arquivo que você não vai precisar de novo.</p>
+<p>É exatamente o padrão que funciona: o subagente pesquisa e lê, e a conversa principal continua sendo a única que escreve. Lembre que os subagentes também gastam do mesmo limite de uso da sua conta.</p>
+<div class="lbl2">Pedido pra mandar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use um subagente pra pesquisar [O QUE VOCÊ PRECISA SABER] e me devolver só um resumo curto com o que encontrou. Não mude nenhum arquivo nessa pesquisa: as mudanças você faz aqui, depois do resumo.</div></div>
+<p>Bônus: 4 erros comuns
+Dividir por cargo</p>
+<p>Planejador, executor, revisor e gerente parece organizado, mas cada passagem de bastão perde contexto. Comece com um agente só e divida só quando a regra mandar.</p>
+<p>Passar resumo em vez do contexto</p>
+<p>O resumo esconde as decisões que o próximo agente precisa respeitar. Se for dividir, passe tudo o que o anterior viu e fez.</p>
+<p>Dois agentes mexendo no mesmo resultado</p>
+<p>Cada um toma decisões diferentes, e o resultado sai remendado. Deixe um só escrevendo.</p>
+<p>Esquecer o custo</p>
+<p>Vários agentes gastam muito mais. Guarde essa força pras tarefas grandes, valiosas e que dá pra fazer em paralelo.</p>
+<p>Fontes e links
+Don&#x27;t Build Multi-Agents
+Cognition, junho de 2025
+How we built our multi-agent research system
+Anthropic, junho de 2025
+Multi-Agents: What&#x27;s Actually Working
+Cognition, abril de 2026
+Subagentes no Claude Code
+Documentação oficial
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de montar uma equipe de agentes, faça a tarefa com um agente só e um pedido bem escrito. Na maioria das vezes, o que faltava era contexto, não mais agentes. Se depois disso ainda travar, rode o prompt da regra e divida só a parte de pesquisa.</p></div><h2>Links</h2><ul class="links"><li><a href="https://cognition.ai/blog/dont-build-multi-agents">Don&#x27;t Build Multi-Agents Cognition, junho de 2025</a><span>cognition.ai</span></li><li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">How we built our multi-agent research system Anthropic, junho de 2025</a><span>anthropic.com</span></li><li><a href="https://cognition.ai/blog/multi-agents-working">Multi-Agents: What&#x27;s Actually Working Cognition, abril de 2026</a><span>cognition.ai</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes no Claude Code Documentação oficial</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

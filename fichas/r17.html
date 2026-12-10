@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r17 · As 7 skills do Claude e o prompt que cria a sua</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 7 skills do Claude e o prompt que cria a sua</h1><p class="meta-line"><span class="id">r17</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r17/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um conjunto de instruções salvo pra uma tarefa só. O Claude lê e faz a tarefa do mesmo jeito, toda vez. Em vez de explicar como você escreve, edita ou decide em cada conversa, você explica uma vez.</p>
+<p>Na prática, a skill é uma pasta com um arquivo SKILL.md. No topo dele ficam o nome e a descrição (é pela descrição que o Claude sabe quando usar). Embaixo, os passos e as regras.</p>
+<p>Este guia tem o prompt que cria uma skill pra qualquer tarefa que você repete e as 7 skills do carrossel, prontas pra copiar. Elas são modelos: troque o que está entre colchetes pelo seu jeito antes de instalar.</p>
+<p>Do prompt às 7 skills</p>
+<h2>01 · Antes de tudo: ligue as skills</h2>
+<p>Funciona até no plano grátis do Claude</p>
+<p>As skills estão nos planos Free, Pro, Max, Ultra, Team e Enterprise. Elas precisam da opção de executar código: no Claude, vá em Configurações &gt; Recursos (Settings &gt; Capabilities) e ligue Executar código e criar arquivos (Code execution and file creation).</p>
+<p>Pra instalar uma skill no Claude do navegador ou do app: coloque a pasta da skill num arquivo ZIP (a pasta inteira, com o SKILL.md dentro) e vá em Personalizar &gt; Skills (Customize &gt; Skills), no +, em Criar skill e Enviar uma skill (Upload a skill). Se o seu menu lateral já mostra Plugins, o caminho é Plugins &gt; Adicionar &gt; Enviar plugin.</p>
+<p>No Claude Code (o Claude que trabalha com os arquivos do seu computador), é só salvar o SKILL.md numa pasta com o nome da skill dentro de ~/.claude/skills/ (ex.: ~/.claude/skills/voz/). Ele passa a valer em todos os seus projetos, e você também chama a skill digitando /nome-da-skill.</p>
+<h2>02 · O prompt que cria uma skill pra qualquer tarefa</h2>
+<p>Pense na tarefa que você repete toda semana</p>
+<p>Cole num chat novo do Claude e troque o colchete pela sua tarefa. Ele te entrevista, uma pergunta por vez, e no fim entrega o SKILL.md completo.</p>
+<div class="lbl2">Cole no Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero criar uma skill do Claude pra uma tarefa que eu repito toda semana: [descreve a tarefa].
+
+Antes de escrever, me faz perguntas, uma de cada vez, até entender:
+- o que entra (o material que eu te dou);
+- o que sai (o formato do resultado final);
+- os passos, na ordem;
+- as regras que eu sempre sigo e o que nunca pode acontecer;
+- um exemplo de resultado que eu considero bom.
+
+Depois escreve o arquivo SKILL.md completo:
+1. No topo, entre duas linhas com ---, os campos name (só letras minúsculas, números e hífen) e description (até 200 caracteres, dizendo o que a skill faz e quando usar).
+2. As instruções em passos numerados.
+3. As regras.
+4. Uma conferência final pra fazer antes de me entregar o resultado.
+
+Escreve tudo em português do Brasil. No fim, me dá a pasta pronta num arquivo ZIP e 3 pedidos diferentes pra eu testar se a skill funciona.</div></div>
+<p>Instale o ZIP como no passo anterior e teste com os 3 pedidos. Se o Claude não usar a skill sozinho, melhore a descrição: diga com as palavras que você usa quando pede a tarefa.</p>
+<h2>03 · 01 · Voz</h2>
+<p>Diga como você escreve uma vez</p>
+<p>A base de todas as outras. Antes de instalar, cole 3 textos seus no chat e peça pro Claude preencher os colchetes com o seu jeito de escrever.</p>
+<div class="lbl2">voz/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: voz
+description: Meu jeito de escrever. Use antes de escrever qualquer texto em meu nome: e-mail, post, legenda, roteiro ou mensagem.
+---
+
+# Minha voz
+
+## Como eu escrevo
+- Tom: [ex.: direto, informal, sem enrolação]
+- Pessoa: falo com &quot;você&quot;, em português do Brasil.
+- Frases curtas. Uma ideia por frase.
+- Palavras que eu uso: [lista]
+- Palavras que eu nunca uso: [lista]
+
+## Exemplos meus
+[cole aqui 2 ou 3 trechos que soam como você]
+
+## Passos
+1. Leia este arquivo inteiro antes de escrever.
+2. Escreva o texto pedido no meu tom.
+3. Releia como se fosse em voz alta. Se alguma frase soar como máquina, reescreva.
+
+## Teste final
+Eu falaria isso olhando pra alguém? Se não, reescreva antes de entregar.</div></div>
+<p>Pra usar: antes de escrever qualquer coisa pra mim, lê a minha skill de voz. Depois escreve o e-mail.</p>
+<h2>04 · 02 · Humanizador</h2>
+<p>Texto de IA com a sua cara</p>
+<p>Reescreve um texto com cara de IA pra soar como quem escreveu, sem mudar o que ele diz.</p>
+<div class="lbl2">humanizador/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: humanizador
+description: Reescreve texto com cara de IA pra soar natural e no meu jeito, sem mudar o sentido. Use quando eu pedir pra humanizar, revisar ou tirar a cara de IA.
+---
+
+# Humanizador
+
+## Procure e troque
+- Palavras batidas de IA: &quot;crucial&quot;, &quot;fundamental&quot;, &quot;jornada&quot;, &quot;potencializar&quot;, &quot;no cenário atual&quot;, &quot;vale ressaltar&quot;.
+- O padrão &quot;não é X, é Y&quot;.
+- Listas de três forçadas e enfeite sem conteúdo.
+- Travessão em excesso, ponto de exclamação em excesso, emoji sem motivo.
+- Abertura e fechamento genéricos (&quot;Em resumo...&quot;, &quot;Espero que ajude&quot;).
+
+## Passos
+1. Se existir a skill voz, leia antes.
+2. Reescreva com frases curtas e palavras do dia a dia.
+3. Mantenha todos os fatos, números e nomes. Não acrescente nada.
+4. Mostre o texto novo e, embaixo, o que mudou em 3 linhas.
+
+## Teste final
+Compare com o original: o sentido é o mesmo? Entrou alguma informação nova? Se entrou, tire.</div></div>
+<p>Pra usar: reescreve isso pra soar como eu. Não muda o que ele diz.</p>
+<h2>05 · 03 · Guia gratuito</h2>
+<p>Do roteiro pro PDF e pra página</p>
+<p>Transforma um roteiro em dois arquivos: um PDF com a sua marca e uma página de guia. O Claude cria os arquivos com a opção Executar código e criar arquivos ligada.</p>
+<div class="lbl2">guia-gratuito/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: guia-gratuito
+description: Monta um guia gratuito (PDF com a minha marca e uma página HTML) a partir de um roteiro, transcrição de Reels ou vídeo. Use quando eu pedir guia, material gratuito ou isca.
+---
+
+# Guia gratuito
+
+## Minha marca
+- Cores: [ex.: fundo branco, destaque #C0103C]
+- Fonte: [ex.: Inter]
+- Logo e @: [descreva ou anexe]
+
+## Passos
+1. Leia o roteiro e tire dele: a promessa, os passos e o que copiar e colar.
+2. Monte a estrutura: título, introdução curta, passos numerados, bônus, links e uma dica final.
+3. Gere o PDF com a minha marca.
+4. Gere a mesma coisa como página HTML, que abre bem no celular.
+5. Use só o que está no roteiro. Se faltar informação, pergunte.
+
+## Teste final
+O guia entrega tudo o que o roteiro promete? Os dois arquivos têm o mesmo texto e o mesmo visual?</div></div>
+<p>Pra usar: monta o guia gratuito a partir deste roteiro. e cole o roteiro.</p>
+<h2>06 · 04 · Reescrita de Reels</h2>
+<p>Um Reels que você curtiu, na sua voz</p>
+<p>O Claude não assiste a um Reels pelo link: cole a transcrição (a fala escrita). As ideias ficam, as palavras viram suas. Use como inspiração e dê o seu exemplo, sem copiar o vídeo de ninguém.</p>
+<div class="lbl2">reescrever-reels/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: reescrever-reels
+description: Reescreve a transcrição de um Reels de outro criador como roteiro meu, na minha voz, mantendo as ideias. Use quando eu colar uma transcrição e pedir pra reescrever.
+---
+
+# Reescrever Reels
+
+## Passos
+1. Leia a skill voz, se existir.
+2. Liste em tópicos as ideias da transcrição.
+3. Escreva um roteiro novo, com as minhas palavras: gancho nos 3 primeiros segundos, desenvolvimento, chamada pra ação no fim.
+4. Troque os exemplos do criador original por exemplos meus: [meu nicho, meu público].
+5. Duração: [ex.: até 60 segundos falados].
+
+## Regras
+- Nada de frase copiada do original.
+- Não invente números nem fatos. Se o original citar um número, marque [CONFERIR].
+
+## Teste final
+Leia em voz alta: soa como eu? Tem algum fato pra conferir?</div></div>
+<p>Pra usar: essa é a transcrição de um Reels que eu curti. Reescreve com a minha voz.</p>
+<h2>07 · 05 · Estilo de edição</h2>
+<p>Seu estilo de edição, salvo</p>
+<p>Essa roda no Claude Code, porque ele mexe nos arquivos de vídeo do seu computador com programas de edição gratuitos (como o ffmpeg, que ele mesmo pode instalar). Descreva o seu estilo uma vez e o próximo Reels sai com o mesmo visual.</p>
+<div class="lbl2">edicao-reels/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: edicao-reels
+description: Meu estilo de edição de Reels. Use quando eu pedir pra editar uma gravação, cortar pausas, legendar ou montar um Reels.
+---
+
+# Edição de Reels
+
+## Meu estilo
+- Formato: vertical 1080x1920.
+- Cortes: tirar pausas e frases repetidas; nunca cortar no meio de uma palavra.
+- Enquadramento: [ex.: close no rosto, alternando com tela cheia]
+- Legenda: [ex.: 2 a 4 palavras por vez, branca com contorno, no meio da tela]
+- Velocidade: [ex.: normal]
+- Música: [ex.: baixa, abaixa quando eu falo]
+
+## Passos
+1. Transcreva a gravação com o tempo de cada palavra.
+2. Me mostre o plano de cortes antes de cortar.
+3. Corte, monte e legende no meu estilo.
+4. Gere uma prévia e confira cada corte (sem estalo, sem quadro preto).
+
+## Teste final
+A legenda bate com a fala? Algum corte picotou palavra?</div></div>
+<p>Pra usar, no Claude Code, na pasta do vídeo: edita esta gravação no meu estilo de Reels.</p>
+<h2>08 · 06 · Locução com a sua voz</h2>
+<p>Grátis, no seu Mac</p>
+<p>O Claude não fala com a sua voz. Quem faz isso é o mlx-audio, um programa gratuito e aberto (licença MIT) que roda em Mac com chip Apple (M1 em diante) e clona uma voz a partir de uma gravação curta. A skill roda no Claude Code: ele escreve a fala, instala o programa e gera o áudio.</p>
+<p>Nota honesta: clone só a sua própria voz. E teste antes de usar: o mlx-audio tem vários modelos de voz, e a qualidade em português muda de um pra outro. Os modelos que aceitam português e clonagem estão na lista do README (link no fim do guia).</p>
+<div class="lbl2">locucao/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: locucao
+description: Gera a locução de um roteiro com a minha voz clonada, de graça, no meu Mac, com o mlx-audio. Use quando eu pedir locução, narração ou áudio de um roteiro.
+---
+
+# Locução com a minha voz
+
+## Configuração
+- Minha gravação de referência: [caminho do arquivo .wav, 10 a 20 segundos, sem ruído]
+- O que eu falo nessa gravação: [transcrição exata]
+- Modelo: [um modelo do mlx-audio com clonagem e português, escolhido nos testes]
+
+## Passos
+1. Confira se o mlx-audio está instalado (pip install -U mlx-audio). Se não estiver, instale.
+2. Escreva a fala em frases curtas. Marque o tom de cada linha pra mim, entre colchetes.
+3. Gere o áudio com o comando mlx_audio.tts.generate, usando --ref_audio com a minha gravação.
+4. Salve o arquivo na pasta do projeto e me diga o caminho.
+
+## Regras
+- Só a minha voz. Nunca clone a voz de outra pessoa.
+
+## Teste final
+Ouça o começo e o fim: a pronúncia em português está certa? Se não, tente outro modelo.</div></div>
+<p>Pra usar, no Claude Code: escreve a fala, marca o tom de cada linha e gera o áudio com a minha voz.</p>
+<h2>09 · 07 · O conselho</h2>
+<p>Cinco conselheiros, um veredito</p>
+<p>A que discute com você. Cinco conselheiros e um presidente, tudo num chat só do Claude. Serve pra ele parar de só concordar com você antes de uma decisão grande.</p>
+<div class="lbl2">o-conselho/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: o-conselho
+description: Reúne 5 conselheiros que discordam entre si e um presidente que decide. Use antes de uma decisão grande, quando eu pedir conselho, opiniões ou o conselho.
+---
+
+# O conselho
+
+## Os conselheiros
+1. O cético: procura o que pode dar errado.
+2. O otimista: procura o melhor cenário possível.
+3. O do dinheiro: custo, retorno e risco financeiro.
+4. O do cliente: como quem compra vai enxergar isso.
+5. O do tempo: o que isso tira da minha semana e o que eu deixo de fazer.
+
+## Passos
+1. Se faltar contexto, me faça até 3 perguntas antes.
+2. Cada conselheiro dá a opinião em até 5 linhas. Eles devem discordar entre si.
+3. O presidente lê os cinco e dá uma decisão clara: sim, não ou sim com condição.
+4. Termine com o próximo passo concreto, pra hoje.
+
+## Regras
+- Ninguém concorda comigo só pra agradar.
+- Decisão em uma frase. Nada de &quot;depende&quot; sem dizer do quê.</div></div>
+<p>Pra usar: antes de uma decisão grande, me dá cinco opiniões que discordem entre si. e conte a decisão.</p>
+<p>Bônus: pra skill funcionar de verdade
+A descrição é o gatilho</p>
+<p>O Claude decide quando usar a skill pela descrição do topo. Escreva com as palavras que você usa ao pedir a tarefa.</p>
+<p>Uma tarefa por skill</p>
+<p>Skill que tenta fazer tudo faz tudo pela metade. Se ela cresceu demais, divida em duas.</p>
+<p>Comece pela voz</p>
+<p>As skills de humanizador, reescrita e locução leem a skill voz. Instale ela primeiro e o resto já sai com a sua cara.</p>
+<p>No Claude Code, o skill-creator ajuda</p>
+<p>O plugin oficial skill-creator testa e melhora as suas skills. Instale digitando no Claude Code: /plugin install skill-creator@claude-plugins-official.</p>
+<p>DICA DO GUTIN</p>
+<p>Não cria as 7 de uma vez. Começa pela voz, usa uma semana e ajusta o que saiu estranho. Depois pega a tarefa que você mais repete e roda o prompt que cria a skill. Skill boa é a que você usa toda semana, não a que fica bonita na pasta.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Como usar skills no Claude Central de ajuda oficial</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512198-creating-custom-skills">Como criar skills personalizadas Central de ajuda oficial</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://github.com/Blaizzy/mlx-audio">mlx-audio (voz no Mac) GitHub</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DgvoNXiCWe-/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

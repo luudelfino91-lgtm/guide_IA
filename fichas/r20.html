@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r20 · A memória do Claude com o Obsidian</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A memória do Claude com o Obsidian</h1><p class="meta-line"><span class="id">r20</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r20/obrigado">ver original</a></p><div class="raw"><p>Cada conversa nova com o Claude começa do zero: ele não lembra da sua oferta, dos seus clientes, dos seus preços nem do que você decidiu semana passada. A saída é simples: uma pasta de notas no seu computador que o Claude lê antes de responder.</p>
+<p>O Obsidian é o programa que organiza essas notas (é grátis, sem limite). As notas são arquivos de texto comuns, que ficam no seu computador. O Claude Code abre essa pasta e lê um arquivo de regras, o CLAUDE.md, no começo de toda conversa. O mesmo Claude vira um assistente que conhece o seu negócio.</p>
+<p>Neste guia você monta tudo: as pastas, as regras do CLAUDE.md, as notas de trabalho e uma skill de exemplo. No fim, os dois repositórios do carrossel, pra quem quiser ir além. O Claude Code precisa de um plano pago do Claude (Pro ou acima); o Obsidian e tudo o que está aqui são grátis.</p>
+<p>Passo a passo: do zero ao Claude com memória</p>
+<h2>01 · Instale o Obsidian e crie a pasta</h2>
+<p>Grátis, no Mac, Windows ou Linux</p>
+<p>Baixe em obsidian.md e abra. Clique em Criar novo cofre (Create new vault), dê o nome cerebro e escolha onde salvar, por exemplo na sua pasta pessoal. &quot;Cofre&quot; é só o nome que o Obsidian dá pra pasta das suas notas.</p>
+<h2>02 · Monte as pastas</h2>
+<p>A estrutura do seu segundo cérebro</p>
+<p>Crie estas pastas dentro de cerebro (no Obsidian: botão direito &gt; Nova pasta). Cada uma tem uma função:</p>
+<div class="lbl2">Estrutura de pastas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cerebro/
+├── CLAUDE.md
+├── inbox/
+├── negocio/
+│   ├── oferta.md
+│   ├── clientes.md
+│   └── precos.md
+├── decisoes/
+├── notas/
+├── modelos/
+│   └── decisao.md
+└── .claude/
+    └── skills/</div></div>
+<p>O que vai em cada uma: CLAUDE.md são as regras (o Claude lê no começo de toda conversa); inbox/ é onde você solta o que quer guardar; negocio/ tem a oferta, os clientes e os preços; decisoes/ guarda uma nota por decisão, com data; notas/ recebe os resumos que o Claude escreve; modelos/ tem o modelo de decisão; e .claude/skills/ tem uma pasta por tarefa (carrossel, Reel…).</p>
+<p>A pasta .claude começa com ponto e fica escondida no Obsidian. Tudo bem: quem usa ela é o Claude Code. Se preferir, deixe ele criar tudo no passo 6.</p>
+<h2>03 · As regras do CLAUDE.md</h2>
+<p>O arquivo que o Claude lê antes de tudo</p>
+<p>Crie a nota CLAUDE.md na raiz da pasta cerebro e cole o texto abaixo. Troque o que está entre colchetes. Mantenha curto: a documentação do Claude Code recomenda menos de 200 linhas.</p>
+<div class="lbl2">CLAUDE.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Meu segundo cérebro
+
+Você é o assistente do meu negócio: [o que você vende, pra quem, em uma frase].
+Esta pasta é a sua memória. Tudo o que importa sobre o negócio está aqui, em notas.
+
+## Antes de responder
+- Pergunta sobre oferta, cliente ou preço: leia negocio/oferta.md, negocio/clientes.md e negocio/precos.md.
+- Pergunta do tipo &quot;o que a gente decidiu&quot;: procure em decisoes/ antes de responder.
+- Se a resposta veio de uma nota, diga o nome do arquivo e a data.
+- Se não achou nas notas, diga que não achou. Nunca invente.
+
+## Quando eu soltar algo em inbox/
+- Leia o arquivo e escreva um resumo curto em notas/, com a data no nome.
+- Ligue o resumo às notas que têm a ver, usando [[nome-da-nota]].
+- Me diga o que criou e onde. Não apague o original.
+
+## Decisões
+- Quando eu disser &quot;anota a decisão&quot;, crie uma nota em decisoes/ com o nome AAAA-MM-DD-assunto.md, no modelo de modelos/decisao.md.
+- Se a decisão mudar uma oferta, um preço ou um cliente, atualize a nota de negocio/ e diga o que mudou.
+
+## Tarefas com passo a passo
+- Carrossel, Reel, vídeo ou pedido: siga a skill da tarefa em .claude/skills/.
+
+## Jeito de escrever
+- Português do Brasil, direto, frases curtas.
+- [Descreva o seu tom e o que nunca falar]</div></div>
+<h2>04 · As notas de trabalho do negócio</h2>
+<p>Oferta, clientes e preços</p>
+<p>Crie as três notas da pasta negocio com estes modelos e preencha com os seus dados. É daqui que o Claude tira as respostas, então quanto mais concreto, melhor.</p>
+<div class="lbl2">negocio/oferta.md, clientes.md e precos.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Oferta (negocio/oferta.md)
+- O que eu vendo:
+- Pra quem:
+- Problema que resolve:
+- Por que comprar de mim e não do concorrente:
+- Garantia e prazo de entrega:
+
+# Clientes (negocio/clientes.md)
+## [Nome do cliente]
+- Desde: [data]
+- Comprou: 
+- Combinados: 
+- Última conversa: [data] - [resumo]
+
+# Preços (negocio/precos.md)
+| Produto | Preço | Condição | Desde |
+|---|---|---|---|
+| [produto] | [valor] | [à vista, parcelado…] | [data] |</div></div>
+<h2>05 · O modelo de decisão</h2>
+<p>Pra nunca mais perguntar &quot;o que a gente decidiu?&quot;</p>
+<p>Salve este modelo em modelos/decisao.md. Toda decisão vira uma nota com data, motivo e próximo passo. É isso que faz o Claude responder &quot;em 18/11 vocês decidiram…&quot; em vez de &quot;não tenho acesso às conversas anteriores&quot;.</p>
+<div class="lbl2">modelos/decisao.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># [Assunto]
+- Data: AAAA-MM-DD
+- Decisão: 
+- Por quê: 
+- O que ficou de fora: 
+- Próximo passo e prazo: 
+- Ligações: [[oferta]] [[precos]]</div></div>
+<h2>06 · Abra a pasta no Claude Code</h2>
+<p>É aqui que o Claude ganha memória</p>
+<p>Instale o Claude Code pelo terminal (no Mac, o app Terminal; no Windows, o PowerShell). Depois entre na pasta cerebro e abra o Claude. Na primeira vez ele pede pra você entrar com a sua conta do Claude.</p>
+<p>Instalar e abrir (Mac e Linux; no Windows, troque a 1ª linha por: irm https://claude.ai/install.ps1 | iex)</p>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash
+cd ~/cerebro
+claude</div></div>
+<p>Se a pasta ainda está vazia, peça pra ele montar: &quot;Crie nesta pasta a estrutura de pastas e as notas do guia que eu vou colar, sem apagar nada que já existe&quot; e cole os blocos dos passos 2 a 5.</p>
+<h2>07 · Teste a memória</h2>
+<p>A mesma pergunta do carrossel</p>
+<p>Diga uma decisão de verdade e peça pra anotar. Depois feche, abra uma conversa nova na mesma pasta e faça a pergunta. Ele tem que responder com a data e o nome da nota.</p>
+<div class="lbl2">Pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Anota a decisão: [o que você decidiu hoje, por quê e o próximo passo].
+
+(numa conversa nova, depois)
+O que a gente decidiu sobre [assunto]? Me diga de qual nota tirou.</div></div>
+<h2>08 · Uma frase, todo o trabalho: a skill de exemplo</h2>
+<p>O passo a passo de uma tarefa, numa pasta</p>
+<p>Uma skill é uma pasta com um arquivo SKILL.md que ensina o Claude a fazer uma tarefa do seu jeito. Crie .claude/skills/carrossel/SKILL.md dentro da pasta cerebro com o texto abaixo. Depois é só dizer &quot;faz um carrossel sobre [tema]&quot;, ou chamar direto com /carrossel. Faça uma pasta dessas pra cada tarefa que se repete.</p>
+<div class="lbl2">.claude/skills/carrossel/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: carrossel
+description: Use quando eu pedir um carrossel pro Instagram. Siga os 7 passos abaixo, na ordem, e me mostre o resultado de cada um antes de seguir.
+---
+
+# Carrossel
+1. Escolher o tema: leia negocio/oferta.md e as notas mais novas de notas/ e me proponha 3 temas.
+2. Juntar as referências: liste o que já temos em notas/ sobre o tema escolhido.
+3. Planejar slide por slide: capa, até 8 slides de conteúdo e o CTA.
+4. Escrever a palavra do CTA: uma palavra curta pra pessoa comentar.
+5. Montar os slides: o texto final de cada slide, curto e no meu jeito de escrever.
+6. Revisar antes de postar: confira números, nomes e promessas com as notas de negocio/.
+7. Escrever a legenda: 3 parágrafos curtos, terminando com o CTA.</div></div>
+<h2>09 · Você solta, ele arquiva: o claude-obsidian</h2>
+<p>Opcional: o repositório do slide 2</p>
+<p>O claude-obsidian é um plugin gratuito (licença MIT) pro Claude Code que transforma a sua pasta numa wiki que se organiza sozinha: você solta textos, artigos ou transcrições em inbox/, e o Claude lê, escreve notas ligadas umas às outras e guarda a fonte de cada informação. Precisa do Python 3.11 ou mais novo instalado. Hoje ele guarda só os dados do PDF, sem ler o texto dele: prefira texto.</p>
+<div class="lbl2">Instalar (no terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add AgriciDaniel/claude-obsidian
+claude plugin install claude-obsidian@agricidaniel-claude-obsidian</div></div>
+<p>Depois, dentro do Claude Code na sua pasta: /claude-obsidian:wiki prepara a pasta (e mostra uma prévia antes de mexer), /claude-obsidian:wiki-ingest transforma o que está em inbox/ em notas, /claude-obsidian:wiki-query responde a partir das notas e /claude-obsidian:save guarda uma boa resposta como nota. Se você já tem notas, o /claude-obsidian:wiki adota a pasta sem mover nada.</p>
+<h2>10 · As skills oficiais do Obsidian</h2>
+<p>O Claude escrevendo notas do jeito certo</p>
+<p>O próprio Obsidian publicou skills grátis que ensinam o Claude a escrever notas com ligações, tabelas (.base) e quadros (.canvas) no formato certo. O Obsidian é plugin oficial do Claude, do ChatGPT e do Grok, então a sua pasta serve pra qualquer uma dessas IAs.</p>
+<p>No app ou no site do Claude: abra claude.ai/customize/plugins, procure Obsidian e clique em Adicionar. No Claude Code, use os comandos abaixo.</p>
+<div class="lbl2">No Claude Code (no terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add obsidianmd/obsidian-skills
+claude plugin install obsidian@obsidian-skills</div></div>
+<p>Bônus: a rotina que mantém a memória viva
+No fim do dia</p>
+<p>Peça: &quot;Resume o que a gente fez e decidiu hoje e salva em decisoes/ e notas/&quot;. Um minuto por dia e nada se perde.</p>
+<p>Uma vez por semana</p>
+<p>Peça: &quot;Revisa as notas de negocio/ e me diga o que está desatualizado ou faltando&quot;. Nota velha gera resposta velha.</p>
+<p>Ao mudar algo importante</p>
+<p>Mudou preço, oferta ou regra de atendimento? Atualize a nota na hora: é dela que o Claude tira a resposta.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente escrever tudo no primeiro dia. Comece só com a oferta e o modelo de decisão, e passe a dizer &quot;anota a decisão&quot; toda vez que resolver algo. Em uma semana o Claude já responde coisas que você mesmo tinha esquecido.</p></div><h2>Links</h2><ul class="links"><li><a href="https://obsidian.md">Obsidian Site oficial (grátis)</a><span>obsidian.md</span></li><li><a href="https://github.com/AgriciDaniel/claude-obsidian">claude-obsidian Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/obsidianmd/obsidian-skills">obsidian-skills Repositório oficial do Obsidian</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/memory">Como o Claude Code lembra do projeto (CLAUDE.md) Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
