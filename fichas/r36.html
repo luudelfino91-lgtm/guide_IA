@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r36 · Uma foto sua vira todos os seus vídeos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Uma foto sua vira todos os seus vídeos</h1><p class="meta-line"><span class="id">r36</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r36/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: você dá uma foto do seu rosto e pede os vídeos em português normal. O Claude escreve os pedidos detalhados e manda pra uma ferramenta de vídeo, que te coloca em qualquer cena, roupa ou cidade.</p>
+<p>A verdade que pouca gente fala: o Claude sozinho não gera imagem nem vídeo. Quem gera é o Higgsfield, uma plataforma de imagem e vídeo com IA que você liga no Claude por um conector. O Claude é quem organiza tudo: monta o pedido, confere o custo e ajusta.</p>
+<p>São três peças, e cada uma você monta uma vez só: o conector (o Claude falando com o Higgsfield), a sua foto (o rosto que vai em todas as cenas) e as skills (uma receita por formato, pro Claude pedir sempre do mesmo jeito).</p>
+<p>Quanto custa: do lado do Claude, conectores e skills funcionam em todos os planos, até no grátis. Do lado do Higgsfield, cada imagem e vídeo gasta créditos, que são pagos. O Higgsfield é de outra empresa, não é da Anthropic.</p>
+<p>O passo a passo e as 5 skills</p>
+<h2>01 · 1. Ligue o Higgsfield no Claude</h2>
+<p>Personalizar → Conectores</p>
+<p>No app do Claude (site, Mac ou Windows): vá em Personalizar → Conectores, clique em + Adicionar → Adicionar conector personalizado, cole o endereço do bloco abaixo, dê o nome Higgsfield e clique em Adicionar. Depois clique em conectar e entre na sua conta do Higgsfield.</p>
+<p>No Claude Code: cole o comando do bloco no terminal, abra o Claude Code e digite /mcp pra fazer o login.</p>
+<p>Pra testar, peça: &quot;Use o Higgsfield e me mostre quantos créditos eu tenho.&quot;</p>
+<div class="lbl2">Setup do conector</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">App do Claude:
+Personalizar → Conectores → + Adicionar → Adicionar conector personalizado
+Nome: Higgsfield
+URL: https://mcp.higgsfield.ai/mcp
+
+--- Claude Code (terminal):
+claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp</div></div>
+<h2>02 · 2. Suba a sua foto</h2>
+<p>O rosto que vai em todas as cenas</p>
+<p>Escolha uma foto de rosto nítida, de frente, com luz boa e sem óculos escuros. Quanto melhor a foto, mais parecido fica.</p>
+<p>Atenção: a foto anexada no chat do Claude não chega até o Higgsfield. Peça pro Claude abrir o envio do Higgsfield e suba a foto por ali. Guarde o nome da foto: ela é a referência de rosto de todos os formatos.</p>
+<div class="lbl2">Prompt: subir a foto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero subir uma foto do meu rosto no Higgsfield pra usar como referência em todos os meus vídeos. Abre o envio de arquivo do Higgsfield pra mim. Depois que eu subir, me confirma que a foto ficou salva e me diz como você vai chamar ela nos próximos pedidos.</div></div>
+<h2>03 · 3. Instale as skills</h2>
+<p>Uma receita por formato, escrita uma vez</p>
+<p>Skill é um arquivo de instruções que o Claude segue quando o assunto aparece. Cada formato do carrossel vira uma skill: uma pasta com um arquivo SKILL.md dentro.</p>
+<p>No app do Claude: primeiro ligue Configurações → Capacidades → Execução de código e criação de arquivos (no layout novo, Criar e editar arquivos). Depois crie uma pasta com o nome da skill (por exemplo cena-de-cinema), salve dentro dela um arquivo SKILL.md com o texto da skill, compacte a pasta em ZIP e envie em Personalizar → Skills → + → Criar skill → Enviar uma skill (em inglês: Customize → Skills → + → Create skill → Upload a skill). Se o seu app já mostra Plugins no menu, é em Plugins → Adicionar → Enviar plugin.</p>
+<p>No Claude Code: salve cada uma em ~/.claude/skills/&lt;nome&gt;/SKILL.md. Ela aparece na hora, e você também pode chamar pelo nome, tipo /cena-de-cinema.</p>
+<p>As 5 skills estão nos próximos passos, prontas pra copiar. Todas começam com as mesmas regras (rosto fiel, imagem antes do vídeo, custo antes de gerar).</p>
+<div class="lbl2">Estrutura de cada skill</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cena-de-cinema/
+  SKILL.md   ← o texto da skill (copie do passo 4)
+
+Compacte a pasta inteira em cena-de-cinema.zip e envie.
+Repita com: grwm, influencer-de-moda, b-roll, camera-lenta.</div></div>
+<h2>04 · 4. Skill: cena de cinema</h2>
+<p>Um momento de filme de até 30 segundos</p>
+<p>Você diz o cenário e a história em uma frase. A skill monta os cortes, gera a cena parada pra você aprovar e depois anima. O Seedance 2.5 faz de 4 a 30 segundos, com som.</p>
+<p>Pra usar, peça: &quot;Faz uma cena de cinema: eu num escritório de vidro, pés na mesa, fechando um negócio.&quot;</p>
+<div class="lbl2">cena-de-cinema/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: cena-de-cinema
+description: Cria uma cena de filme vertical com o meu rosto a partir da minha foto de referência, usando o Higgsfield. Use quando eu pedir cena de cinema, cena de filme ou momento cinematográfico.
+---
+
+# Cena de cinema
+
+Regras que valem pra todo pedido:
+- Use o Higgsfield pelo conector. Quem gera a imagem e o vídeo é o Higgsfield.
+- O rosto vem SEMPRE da minha foto de referência (a que eu subi no Higgsfield). Mantenha o mesmo rosto, cabelo, barba e tom de pele em todas as cenas. Não embeleze nem mude meus traços.
+- Primeiro gere uma imagem parada da cena, com a minha foto como referência, e me mostre.
+- Depois que eu aprovar, anime com o Seedance 2.5: a imagem aprovada como primeiro quadro e a minha foto como referência de rosto. Formato vertical 9:16.
+- Antes de gerar qualquer vídeo, me diga o custo em créditos e espere o meu ok.
+- Faça primeiro um teste curto em 720p. A versão final só quando eu pedir.
+- Nada de texto, logo ou marca na imagem.
+
+Como montar a cena:
+1. Pergunte o cenário e a história em uma frase, se eu não disser.
+2. Escreva 3 a 5 cortes curtos (plano aberto, plano médio, close no rosto, detalhe de mão ou objeto) que contam essa história, e me mostre antes de gerar.
+3. Estilo: luz de cinema, cores quentes nas peles e frias no fundo, profundidade de campo rasa, câmera estável.
+4. Gere a imagem do corte principal e, aprovada, anime com o Seedance 2.5 em 9:16, 15 segundos no teste, com som ambiente.
+5. Se eu gostar, ofereça a versão longa (até 30 segundos) com todos os cortes.</div></div>
+<h2>05 · 5. Skill: vídeo GRWM</h2>
+<p>&quot;Se arruma comigo&quot; com troca de roupa</p>
+<p>Você manda as fotos das roupas (pelo envio do Higgsfield, igual à sua foto) e diz o cenário. A skill gera uma imagem por roupa e anima cada uma, pra você juntar com o corte no estalo de dedo.</p>
+<p>Pra usar: &quot;Faz um GRWM na varanda de um hotel, com essas 3 roupas que eu subi.&quot;</p>
+<div class="lbl2">grwm/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: grwm
+description: Cria um vídeo vertical de &quot;se arruma comigo&quot; (GRWM) com o meu rosto, trocando de roupa a cada corte, usando o Higgsfield. Use quando eu pedir GRWM, se arruma comigo ou troca de roupa.
+---
+
+# Vídeo GRWM
+
+Regras que valem pra todo pedido:
+- Use o Higgsfield pelo conector. Quem gera a imagem e o vídeo é o Higgsfield.
+- O rosto vem SEMPRE da minha foto de referência (a que eu subi no Higgsfield). Mantenha o mesmo rosto, cabelo, barba e tom de pele em todas as cenas. Não embeleze nem mude meus traços.
+- Primeiro gere uma imagem parada da cena, com a minha foto como referência, e me mostre.
+- Depois que eu aprovar, anime com o Seedance 2.5: a imagem aprovada como primeiro quadro e a minha foto como referência de rosto. Formato vertical 9:16.
+- Antes de gerar qualquer vídeo, me diga o custo em créditos e espere o meu ok.
+- Faça primeiro um teste curto em 720p. A versão final só quando eu pedir.
+- Nada de texto, logo ou marca na imagem.
+
+Como montar:
+1. Peça o cenário e as fotos das roupas (subidas no Higgsfield). Se eu não tiver fotos, peça a descrição de cada roupa.
+2. Cena 1: eu de roupão ou roupa de casa, falando pra câmera do celular, luz natural, jeito de vlog.
+3. Uma cena por roupa: mesmo cenário, mesmo enquadramento (dos joelhos pra cima), eu vestindo a roupa da foto, com um estalo de dedo no começo do movimento.
+4. Gere as imagens, me mostre lado a lado e só anime depois do meu ok: 5 segundos por cena, 9:16.
+5. No fim, me diga a ordem das cenas pra eu juntar com corte seco no estalo.</div></div>
+<h2>06 · 6. Skill: influencer de moda</h2>
+<p>Cenas de rua, jeito de paparazzi</p>
+<p>Você na rua, andando com a roupa que quiser, filmado de longe como se fosse foto de paparazzi. Bom pra mostrar look, marca de roupa própria ou só um dia na cidade.</p>
+<p>Pra usar: &quot;Faz uma cena de influencer de moda numa avenida de Paris, com esse casaco.&quot;</p>
+<div class="lbl2">influencer-de-moda/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: influencer-de-moda
+description: Cria cenas de rua no estilo street style e paparazzi com o meu rosto, usando o Higgsfield. Use quando eu pedir influencer de moda, street style, look do dia ou cena andando na rua.
+---
+
+# Influencer de moda
+
+Regras que valem pra todo pedido:
+- Use o Higgsfield pelo conector. Quem gera a imagem e o vídeo é o Higgsfield.
+- O rosto vem SEMPRE da minha foto de referência (a que eu subi no Higgsfield). Mantenha o mesmo rosto, cabelo, barba e tom de pele em todas as cenas. Não embeleze nem mude meus traços.
+- Primeiro gere uma imagem parada da cena, com a minha foto como referência, e me mostre.
+- Depois que eu aprovar, anime com o Seedance 2.5: a imagem aprovada como primeiro quadro e a minha foto como referência de rosto. Formato vertical 9:16.
+- Antes de gerar qualquer vídeo, me diga o custo em créditos e espere o meu ok.
+- Faça primeiro um teste curto em 720p. A versão final só quando eu pedir.
+- Nada de texto, logo ou marca na imagem.
+
+Como montar:
+1. Peça a cidade e a roupa (foto subida no Higgsfield ou descrição).
+2. Estilo: foto tirada do outro lado da rua com lente longa, eu andando natural, olhando pro lado, pessoas desfocadas passando na frente, luz do dia.
+3. Sem placas, nomes de loja ou logos na cena.
+4. Gere a imagem, e com o meu ok anime 8 segundos em 9:16: eu caminhando em direção à câmera, câmera parada, leve tremida de mão.</div></div>
+<h2>07 · 7. Skill: b-roll em sequência</h2>
+<p>Tomadas curtas pra ir embaixo da narração</p>
+<p>B-roll são as cenas que passam enquanto você narra. A skill escreve uma sequência de tomadas que contam uma pequena história (acordar, treinar, trabalhar...) e gera uma por uma.</p>
+<p>Pra usar: &quot;Faz um b-roll de manhã produtiva: corrida na orla, café, notebook.&quot;</p>
+<div class="lbl2">b-roll/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: b-roll
+description: Cria uma sequência de tomadas curtas de b-roll com o meu rosto, que contam uma pequena história, usando o Higgsfield. Use quando eu pedir b-roll, cenas pra narração ou sequência de tomadas.
+---
+
+# B-roll em sequência
+
+Regras que valem pra todo pedido:
+- Use o Higgsfield pelo conector. Quem gera a imagem e o vídeo é o Higgsfield.
+- O rosto vem SEMPRE da minha foto de referência (a que eu subi no Higgsfield). Mantenha o mesmo rosto, cabelo, barba e tom de pele em todas as cenas. Não embeleze nem mude meus traços.
+- Primeiro gere uma imagem parada da cena, com a minha foto como referência, e me mostre.
+- Depois que eu aprovar, anime com o Seedance 2.5: a imagem aprovada como primeiro quadro e a minha foto como referência de rosto. Formato vertical 9:16.
+- Antes de gerar qualquer vídeo, me diga o custo em créditos e espere o meu ok.
+- Faça primeiro um teste curto em 720p. A versão final só quando eu pedir.
+- Nada de texto, logo ou marca na imagem.
+
+Como montar:
+1. Peça o tema da história em uma frase e quantas tomadas eu quero (sugira 6 a 10).
+2. Escreva a lista de tomadas, variando o enquadramento (aberto, médio, close, detalhe) e mantendo a mesma luz e a mesma roupa, e me mostre antes de gerar.
+3. Gere as imagens de todas, me mostre juntas e só anime as que eu aprovar.
+4. Cada tomada: 4 a 5 segundos, 9:16, movimento de câmera suave, sem fala.
+5. No fim, me passe a lista na ordem, pra eu montar embaixo da narração.</div></div>
+<h2>08 · 8. Skill: entrada em câmera lenta</h2>
+<p>O momento de protagonista</p>
+<p>Você entra num salão em câmera lenta, a câmera te encontra e todo mundo se vira pra olhar. Funciona como abertura de vídeo ou anúncio.</p>
+<p>Pra usar: &quot;Faz uma entrada em câmera lenta num salão de festa, de terno preto.&quot;</p>
+<div class="lbl2">camera-lenta/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: camera-lenta
+description: Cria uma entrada em câmera lenta com o meu rosto, em que eu entro num lugar e todo mundo se vira pra olhar, usando o Higgsfield. Use quando eu pedir câmera lenta, slow motion, entrada ou momento de protagonista.
+---
+
+# Entrada em câmera lenta
+
+Regras que valem pra todo pedido:
+- Use o Higgsfield pelo conector. Quem gera a imagem e o vídeo é o Higgsfield.
+- O rosto vem SEMPRE da minha foto de referência (a que eu subi no Higgsfield). Mantenha o mesmo rosto, cabelo, barba e tom de pele em todas as cenas. Não embeleze nem mude meus traços.
+- Primeiro gere uma imagem parada da cena, com a minha foto como referência, e me mostre.
+- Depois que eu aprovar, anime com o Seedance 2.5: a imagem aprovada como primeiro quadro e a minha foto como referência de rosto. Formato vertical 9:16.
+- Antes de gerar qualquer vídeo, me diga o custo em créditos e espere o meu ok.
+- Faça primeiro um teste curto em 720p. A versão final só quando eu pedir.
+- Nada de texto, logo ou marca na imagem.
+
+Como montar:
+1. Peça o lugar e a roupa, se eu não disser.
+2. Imagem: eu passando por uma porta, andando em direção à câmera, rosto nítido, pessoas desfocadas dos dois lados olhando pra mim, luz quente.
+3. Vídeo: 8 segundos em 9:16, câmera lenta, câmera recuando devagar na minha frente, roupa e cabelo com movimento suave, som ambiente baixo.
+4. Mostre o teste e ofereça uma versão com a câmera começando nas costas das pessoas e me encontrando.</div></div>
+<p>Bônus: pra ficar parecido e não gastar à toa
+Imagem antes do vídeo</p>
+<p>Imagem parada custa bem menos que vídeo. Aprove a cena na imagem e só depois anime: as skills já fazem assim.</p>
+<p>Teste em 720p</p>
+<p>O Seedance 2.5 vai de 480p a 4K. Teste curto em 720p; 1080p ou 4K só na versão que vai pro ar.</p>
+<p>Rosto ainda mais fiel</p>
+<p>Se você for usar o personagem sempre, o Higgsfield tem um treino de personagem (Soul) que usa de 5 a 20 fotos suas. Com uma foto já funciona; com o treino, fica mais consistente.</p>
+<p>Diga que é IA</p>
+<p>Vídeo seu feito com IA é ótimo pra ganhar tempo, mas avise o seu público quando for gerado. Confiança vale mais que o atalho.</p>
+<p>DICA DO GUTIN</p>
+<p>Começa pelo b-roll: é o formato que mais aparece nos vídeos e o mais barato de testar, porque são tomadas curtas e sem fala. Quando o seu rosto estiver saindo do jeito que você quer, aí parte pra cena de cinema.</p></div><h2>Links</h2><ul class="links"><li><a href="https://higgsfield.ai/mcp">Higgsfield MCP: conectar no Claude Site do Higgsfield</a><span>higgsfield.ai</span></li><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Conectores personalizados no app do Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.instagram.com/p/DgxeS86HJFo/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

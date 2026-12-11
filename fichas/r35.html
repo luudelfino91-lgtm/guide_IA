@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r35 · As 11 skills pro Claude Code editar os seus Reels</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 11 skills pro Claude Code editar os seus Reels</h1><p class="meta-line"><span class="id">r35</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r35/obrigado">ver original</a></p><div class="raw"><p>Editar Reel de rosto falando é sempre o mesmo trabalho: tirar as pausas, escolher o melhor take, pôr legenda, gráfico, efeito sonoro, música e capa. Dá pra entregar esse trabalho pro Claude Code.</p>
+<p>O AI Video Editor, do Liam Johnston, é um pacote gratuito de 11 skills (licença aberta MIT). Uma skill é um arquivo de instruções que fica salvo no Claude Code: quando você pede a edição, ele abre a skill certa e segue o método dela. Aqui você vê o que cada uma faz e recebe o prompt que instala tudo.</p>
+<p>O que você precisa: o Claude Code (no app do Claude para computador ele fica na aba Code; precisa de uma assinatura paga do Claude) e um vídeo vertical de rosto falando, de preferência com microfone de lapela. O vídeo fica no seu computador: a edição roda toda aí.</p>
+<p>Do zero ao primeiro Reel</p>
+<h2>01 · Conhece as 11 skills</h2>
+<p>Na ordem em que o Claude edita</p>
+<p>1. cut (o corte): acha o melhor take de cada frase e tira todo o tempo morto, no quadro exato. Termina cada trecho 20 ms depois da última palavra, pra não engolir o fim da fala, e confere cada emenda.</p>
+<p>2. style (o layout): dá um de 4 layouts pra cada frase: IN BIG (tela dividida), IN SMALL (você pequeno), OUT (só o gráfico) e FULL (só você). Posiciona tudo no pixel, com zoom lento, longe da área que o celular corta.</p>
+<p>3. motion-graphics (os gráficos): monta as animações no Remotion (um programa que faz vídeo com código) usando logos e prints de verdade. Nada de neon nem de painel falso.</p>
+<p>4. cinematic-camera (a câmera): uma câmera só, que anda por uma cena contínua. Os painéis não surgem do nada.</p>
+<p>5. terminal-inserts (as telas de terminal): mostra comandos e respostas do terminal dentro do vídeo, como parte da cena.</p>
+<p>6. article-highlights (as matérias): mostra uma notícia ou artigo e marca o trecho que você está citando.</p>
+<p>7. hook-opening (o gancho): os 3 primeiros segundos. Um texto grande de 3 a 5 palavras, em no máximo 2 linhas, no lugar da legenda, com uma ou duas palavras em outra cor. Entra uma vez e a palavra-chave salta. Funciona com o som desligado.</p>
+<p>8. captions (as legendas): de 2 a 3 palavras por tela, nunca mais de 3, no lugar certo de cada layout e nunca em cima do seu rosto.</p>
+<p>9. sound-effects (os efeitos): um som em cada movimento, no quadro exato, escolhido num banco de 45 sons pelo que combina. Um único riser (aquele som que sobe) na virada depois do gancho. No fim, confere o arquivo final e troca o que estiver errado.</p>
+<p>10. music (a trilha): uma música de fundo que entra depois do gancho e abaixa em cada palavra, pra voz ficar sempre por cima. Deixa o volume final perto de -14 LUFS (o volume padrão das redes) e confere medindo. A música é sua: o pacote não traz nenhuma.</p>
+<p>11. cover (a capa): acha o quadro dos 3 primeiros segundos em que o texto do gancho aparece inteiro, usa ele como capa e confere se o texto fica dentro do recorte que a grade do perfil mostra. Entrega a capa e uma prévia da grade.</p>
+<h2>02 · Abre o Claude Code numa pasta nova</h2>
+<p>Uma pasta só pro editor</p>
+<p>Cria uma pasta chamada AI Video Editor no seu computador e abre o Claude Code nela. No app do Claude: aba Code, depois escolhe a pasta.</p>
+<h2>03 · Cola o prompt de instalação</h2>
+<p>Uma vez só</p>
+<p>Copia o prompt abaixo inteiro e manda no Claude Code. Ele baixa as 11 skills, instala os programas que faltam (ffmpeg, Node.js e Python), cria o projeto do Remotion, baixa a fonte das legendas e roda os testes. Se precisar de você (uma senha, uma permissão), ele avisa.</p>
+<p>Os endereços e comandos estão exatamente como no original, em inglês. Só as instruções foram traduzidas.</p>
+<div class="lbl2">Prompt de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Configura esta pasta como o meu editor de vídeo com IA. Faz cada passo sozinho e só me chama se precisar de mim.
+
+1. Clona https://github.com/Liamrjohnston/ai-video-editor dentro desta pasta (na própria pasta, não numa subpasta). Se a pasta já tiver arquivos, clona numa pasta temporária e copia tudo pra cá, inclusive a pasta oculta .claude, sem sobrescrever os meus arquivos.
+2. Confere se estes programas estão instalados e instala o que faltar (no Mac, usa o Homebrew; me pergunta antes de instalar o próprio Homebrew):
+   - ffmpeg e ffprobe
+   - Node.js 20 ou mais novo
+   - Python 3.10 ou mais novo
+3. Cria um ambiente virtual do Python em .venv nesta pasta e instala o requirements.txt nele. Daqui pra frente, roda todo script Python deste projeto com .venv/bin/python.
+4. Cria um projeto do Remotion para os gráficos em ./remotion com: npx create-video@latest --yes --blank --no-tailwind remotion
+   Depois instala a skill oficial do Remotion neste projeto: npx -y skills add remotion-dev/skills -a claude-code -y
+5. Baixa a fonte grátis Departure Mono (licença SIL Open Font) da versão oficial, https://github.com/rektdeckard/departure-mono/releases/latest (o zip DepartureMono), e coloca o DepartureMono-Regular.woff2 em remotion/public/fonts/. Depois copia .claude/skills/captions/references/Captions.tsx para remotion/src/.
+6. Cria as pastas footage/, edits/ e music/. Me avisa que music/ é onde eu coloco as minhas próprias músicas licenciadas (o repositório não traz música).
+7. Confere se tudo funciona:
+   - .venv/bin/python .claude/skills/sound-effects/scripts/bank.py verify  (tem que dizer que os 45 sons foram conferidos)
+   - bash tests/test_sound.sh e bash tests/test_cut_style.sh  (têm que passar)
+   - bash tests/test_new_skills.sh  (as skills music, hook-opening e cover; tem que passar)
+   - ffmpeg -version e node -v
+8. Me conta em palavras simples o que foi instalado, que as skills estão prontas (cut, style, captions, sound-effects, motion-graphics, hook-opening, music, cover) e que é só eu colocar o vídeo cru em footage/ e dizer &quot;edita este vídeo&quot;.</div></div>
+<h2>04 · Coloca o vídeo cru e pede a edição</h2>
+<p>O primeiro Reel</p>
+<p>Coloca a gravação bruta na pasta footage/ e manda o pedido abaixo. Se quiser trilha, coloca antes as suas músicas licenciadas na pasta music/.</p>
+<p>O Claude faz o corte primeiro e te mostra. Depois mostra uma tabela com o layout de cada frase: aprova ou muda a linha que quiser. Aí ele faz os gráficos e o gancho, posiciona tudo, legenda, põe os efeitos e a trilha e gera a capa.</p>
+<div class="lbl2">Pedido</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Edita este vídeo.</div></div>
+<h2>05 · Pede os ajustes numa mensagem</h2>
+<p>Sem abrir editor nenhum</p>
+<p>Não gostou de alguma coisa? Fala o que mudar, em português normal. Ele muda só aquilo, numa versão nova (v1, v2…), e diz exatamente o que mudou. As versões que você aprovou nunca são apagadas.</p>
+<div class="lbl2">Exemplo de ajuste</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">A legenda do segundo 12 ficou em cima do meu rosto e o corte do segundo 30 engoliu o fim da palavra. Arruma só isso.</div></div>
+<p>Pra sair melhor
+Grava pensando na edição</p>
+<p>Funciona melhor com vídeo vertical (ou em 4K), olhando pra câmera e com microfone de lapela. Errou uma frase? Repete a frase inteira: o corte escolhe o melhor take sozinho.</p>
+<p>Quer tudo de uma vez?</p>
+<p>Pede pra ele fazer todas as etapas sem parar. Ele anota cada decisão e o motivo num arquivo log.md e te mostra tudo junto no fim.</p>
+<p>Confere com os olhos e os ouvidos</p>
+<p>Os testes automáticos medem, mas não assistem. Antes de postar, assiste o vídeo final no celular, com som.</p>
+<p>DICA DO GUTIN</p>
+<p>Não pula a tabela de layout. É nela que o vídeo ganha ritmo: frase com dado ou print vai pra IN BIG ou OUT, frase de opinião fica em FULL. Dois minutos aprovando a tabela economizam várias versões depois.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Liamrjohnston/ai-video-editor">AI Video Editor (as 11 skills, em inglês) GitHub · Liam Johnston · licença MIT</a><span>github.com</span></li><li><a href="https://github.com/Liamrjohnston/ai-video-editor/blob/main/SETUP-PROMPT.md">Prompt de instalação original GitHub · SETUP-PROMPT.md</a><span>github.com</span></li><li><a href="https://claude.ai/download">App do Claude para computador claude.ai/download</a><span>claude.ai</span></li><li><a href="https://code.claude.com/docs/en/desktop">Claude Code no app (aba Code) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://github.com/remotion-dev/skills">Skills oficiais do Remotion GitHub · remotion-dev</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DgxaCs5IR13/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

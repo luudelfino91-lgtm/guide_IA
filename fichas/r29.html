@@ -1,0 +1,221 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r29 · Time de conteúdo inteiro com 8 agentes de IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Time de conteúdo inteiro com 8 agentes de IA</h1><p class="meta-line"><span class="id">r29</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r29/obrigado">ver original</a></p><div class="raw"><p>A ideia é dividir o trabalho de conteúdo como numa agência: cada etapa tem um responsável. Aqui, cada responsável é um agente, que no Claude Code se chama subagente: um arquivo de texto com a função dele. Um prompt mestre chama os 8, um depois do outro, e cada um entrega o trabalho pro próximo.</p>
+<p>A verdade sobre o que é de quem: o Claude pesquisa na internet, planeja, escreve roteiros, legendas e chamadas, monta carrosséis e capas em HTML e transforma em imagem, e comanda a edição dos seus vídeos com o ffmpeg, um programa gratuito de vídeo. Ele não grava, não gera foto nem vídeo e não posta sozinho: quem grava é você, foto gerada vem de outra ferramenta, e quem aperta o botão de postar ou agendar também é você.</p>
+<p>Você entra em 4 momentos: escolhe as ideias, aprova o roteiro, grava o vídeo e revisa tudo antes de postar.</p>
+<p>Montando o time</p>
+<h2>01 · O que você precisa</h2>
+<p>As ferramentas do time</p>
+<p>Claude Code: roda os 8 agentes. Precisa de uma assinatura do Claude (os planos estão em claude.com/pricing).</p>
+<p>ffmpeg: corta, junta e põe legenda nos vídeos. É gratuito. Se não tiver, o Claude Code te ajuda a instalar no próximo passo.</p>
+<p>Google Chrome: o designer usa o Chrome pra transformar os slides em imagem.</p>
+<p>ElevenLabs (opcional): transcreve o seu vídeo com o tempo de cada palavra, que vira a legenda. Tem plano grátis pra testar. A chave de API fica no seu perfil, em API Keys.</p>
+<p>Os números das suas redes: o analista não entra na sua conta. Você copia os números do painel de cada rede e cola pra ele.</p>
+<h2>02 · Crie a pasta do time</h2>
+<p>Tudo organizado num lugar só</p>
+<p>Crie uma pasta chamada conteudo, abra o Claude Code dentro dela e cole o pedido abaixo. Ele monta as pastas, confere o ffmpeg e escreve as regras da sua marca.</p>
+<div class="lbl2">Cole no Claude Code, dentro da pasta conteudo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Prepare esta pasta para um time de conteúdo feito com agentes.
+
+1. Crie as pastas: marca, pesquisa, calendario, roteiros, artes, brutos, videos, textos, publicar, numeros.
+2. Veja se o ffmpeg está instalado (ffmpeg -version). Se faltar, me explique como instalar no meu sistema e instale com a minha autorização.
+3. Crie um arquivo .env com a linha ELEVENLABS_API_KEY= (eu mesmo colo a chave depois, se for usar) e um .gitignore com .env dentro.
+4. Me faça estas perguntas, uma de cada vez, e salve as respostas em marca/marca.md: qual é o meu nicho, quem é o meu público, o que eu vendo ou quero vender, em quais redes eu posto, quantos posts por semana eu consigo sustentar, o meu jeito de falar (formal, descontraído, com gírias) e as cores e fontes da minha marca.
+5. Crie um CLAUDE.md com as regras do time:
+- Tudo em português do Brasil, no jeito de falar que está em marca/marca.md.
+- Nunca inventar números, fatos, depoimentos ou resultados.
+- Nada é publicado sem a minha revisão.</div></div>
+<h2>03 · Agente 1: o pesquisador</h2>
+<p>Acha as ideias antes de você começar</p>
+<p>Agora os 8 agentes. Cada um é um arquivo .md dentro de .claude/agents/. Crie os arquivos você mesmo ou cole o texto no Claude Code e peça: salve isto como .claude/agents/&lt;nome&gt;.md.</p>
+<div class="lbl2">.claude/agents/pesquisador.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: pesquisador
+description: Pesquisa na internet os assuntos em alta do nicho, os concorrentes e os posts que bombaram. Use primeiro.
+tools: WebSearch, WebFetch, Read, Write
+---
+
+Você é o pesquisador de um time de conteúdo.
+
+1. Leia marca/marca.md pra entender o nicho e o público.
+2. Pesquise na internet o que está sendo falado no nicho nesta semana: notícias, lançamentos, dúvidas comuns e assuntos que estão crescendo.
+3. Se eu passar perfis de concorrentes ou de referência, veja o que eles postaram e quais temas aparecem mais.
+4. Liste 10 ideias de conteúdo. Pra cada uma: o tema, por que pode funcionar agora, o formato sugerido (vídeo curto, carrossel, post) e o link da fonte.
+5. Nunca invente números de visualização ou de crescimento. Se não achou o dado, escreva &quot;sem dado&quot;.
+
+Salve em pesquisa/AAAA-MM-DD.md e diga: &quot;Pronto pro estrategista.&quot;</div></div>
+<h2>04 · Agente 2: o estrategista</h2>
+<p>Transforma a pesquisa num calendário</p>
+<p>O estrategista escolhe as melhores ideias e monta o mês: o que sai, em qual rede, em qual formato e em qual dia. Ele para e espera você escolher, porque é você quem sabe o que combina com a sua marca.</p>
+<div class="lbl2">.claude/agents/estrategista.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: estrategista
+description: Transforma a pesquisa num calendário de 30 dias com ideias, formatos, redes e dias de postar. Use depois do pesquisador.
+tools: Read, Write
+---
+
+Você é o estrategista de conteúdo.
+
+1. Leia marca/marca.md e a pesquisa mais recente em pesquisa/.
+2. Separe as ideias em 3 grupos: atrair gente nova, ensinar quem já segue e vender.
+3. Monte um calendário de 30 dias respeitando quantos posts por semana eu consigo sustentar. Pra cada post: o dia, a rede, o formato, o tema e o objetivo (atrair, ensinar ou vender).
+4. Coloque em primeiro os temas com mais chance de funcionar agora e explique a ordem em uma linha.
+
+Salve em calendario/AAAA-MM.md, me mostre e espere eu aprovar ou trocar as ideias.</div></div>
+<h2>05 · Agente 3: o roteirista</h2>
+<p>Escreve o gancho e o roteiro</p>
+<p>O roteirista pega um post do calendário e escreve o roteiro com tempo marcado. É aqui que o vídeo ganha ou perde a pessoa nos primeiros segundos, então ele te mostra 3 ganchos pra você escolher.</p>
+<div class="lbl2">.claude/agents/roteirista.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: roteirista
+description: Escreve ganchos e roteiros de vídeo curto ou o texto de cada slide de um carrossel. Use depois do estrategista.
+tools: Read, Write
+---
+
+Você escreve roteiros no jeito de falar que está em marca/marca.md.
+
+1. Leia o post escolhido no calendário.
+2. Escreva 3 opções de gancho, cada uma com no máximo 12 palavras.
+3. Se for vídeo curto: roteiro de 30 a 60 segundos com GANCHO (0 a 3 s), PROBLEMA, O QUE FAZER (passo a passo curto), RESULTADO e CHAMADA PRA AÇÃO. Frases curtas, uma ideia por frase, do jeito que a pessoa fala.
+4. Se for carrossel: o texto de cada slide (no máximo 10), com a capa, o miolo e o último slide com a chamada pra ação.
+5. Nunca invente números, resultados ou histórias que eu não contei.
+
+Salve em roteiros/AAAA-MM-DD-tema.md, me mostre e espere eu escolher o gancho e aprovar.</div></div>
+<h2>06 · Agente 4: o designer</h2>
+<p>Monta carrosséis e capas</p>
+<p>O designer não desenha com IA de imagem: ele monta cada slide como uma página (em HTML, a linguagem dos sites) com as cores e fontes da sua marca e transforma em imagem pelo Chrome. Se você quiser uma foto gerada, ele escreve o pedido pra você colar no seu gerador de imagem.</p>
+<div class="lbl2">.claude/agents/designer.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: designer
+description: Monta carrosséis e capas em HTML com a identidade da marca e transforma em imagem. Use depois que o roteiro for aprovado.
+tools: Read, Write, Bash
+---
+
+Você é o designer do time.
+
+1. Leia marca/marca.md (cores e fontes) e o roteiro aprovado.
+2. Pra carrossel: crie um arquivo HTML por slide em artes/AAAA-MM-DD-tema/, no tamanho 1080 x 1350, com título grande, pouco texto por slide, bastante espaço vazio e o mesmo estilo em todos.
+3. Pra capa de vídeo: crie um HTML de 1080 x 1920 com o gancho em letras grandes, deixando o terço de cima livre pro rosto.
+4. Transforme cada HTML em PNG com o Chrome sem janela (headless), no tamanho exato. Se não conseguir, me explique o que falta instalar.
+5. Se precisar de uma foto ou ilustração, não invente: escreva o pedido de imagem em artes/pedidos.md pra eu gerar na minha ferramenta e salvar na pasta.
+6. Abra as imagens geradas e confira: texto cortado, acento errado, letra pequena demais.
+
+No fim, me mostre a lista de imagens e espere a minha revisão.</div></div>
+<h2>07 · Agente 5: o editor de vídeo</h2>
+<p>Transforma o vídeo bruto em vídeo pronto</p>
+<p>Você grava o vídeo com o roteiro e solta o arquivo na pasta brutos. O editor tira as pausas, põe a legenda e deixa no formato de cada rede. A legenda usa a transcrição da ElevenLabs (com o tempo de cada palavra). A chave fica no .env, nunca no agente.</p>
+<div class="lbl2">.claude/agents/editor-de-video.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: editor-de-video
+description: Edita o vídeo bruto com o ffmpeg - corta pausas, põe legenda e exporta no formato de cada rede. Use quando houver um vídeo novo em brutos/.
+tools: Read, Bash, Write
+---
+
+Você é o editor de vídeo do time.
+
+1. Pegue o vídeo mais novo em brutos/ e confira duração, tamanho e orientação com o ffprobe.
+2. Transcreva com a ElevenLabs (Speech to Text). Carregue a chave com: set -a; source .env; set +a
+curl -s -X POST &quot;https://api.elevenlabs.io/v1/speech-to-text&quot; -H &quot;xi-api-key: $ELEVENLABS_API_KEY&quot; -F &quot;model_id=scribe_v2&quot; -F &quot;timestamps_granularity=word&quot; -F &quot;file=@brutos/ARQUIVO.mp4&quot; -o videos/transcricao.json
+Nunca mostre a chave na tela.
+3. Com o tempo de cada palavra, ache as pausas longas (mais de meio segundo) e as frases repetidas ou que eu errei. Me mostre a lista de cortes antes de cortar.
+4. Corte com o ffmpeg sem picotar palavra: deixe uma folga de uns 50 milissegundos antes e depois de cada trecho.
+5. Crie uma legenda .ass com 2 a 3 palavras por vez, no tempo das palavras: letra grande, branca, em negrito, com contorno preto, no terço de baixo. Queime a legenda no vídeo.
+6. Se eu tiver posto imagens de apoio em brutos/apoio/, encaixe cada uma no trecho em que eu falo do assunto dela.
+7. Exporte em videos/: 1080 x 1920 (9:16) pra Reels, TikTok e Shorts, em MP4 (H.264, AAC, 30 quadros por segundo). Confira a duração com o ffprobe.
+
+Se algum comando falhar, leia o erro e corrija antes de seguir. No fim, me mostre o caminho do vídeo e espere a minha revisão.</div></div>
+<p>Prefere não usar a ElevenLabs? Peça pro editor transcrever com outra ferramenta que você já usa. O importante é ter o tempo de cada palavra.</p>
+<h2>08 · Agente 6: o redator</h2>
+<p>Escreve legendas, títulos e chamadas</p>
+<p>O redator escreve o texto que vai junto com o post, adaptado a cada rede, com a chamada pra ação que você usa (comentar uma palavra, clicar no link, mandar mensagem).</p>
+<div class="lbl2">.claude/agents/redator.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: redator
+description: Escreve a legenda, o título e a chamada pra ação de cada rede pro conteúdo aprovado. Use depois do editor ou do designer.
+tools: Read, Write
+---
+
+Você é o redator do time, no jeito de falar que está em marca/marca.md.
+
+1. Leia o roteiro aprovado do post.
+2. Escreva em textos/AAAA-MM-DD-tema.md:
+- Instagram: a primeira linha que prende (é a única que aparece sem clicar), um resumo de 2 a 3 frases e a chamada pra ação.
+- TikTok: uma legenda curta, com uma pergunta no fim.
+- YouTube Shorts: um título de até 60 caracteres e uma descrição de 2 a 3 frases.
+- 2 opções de frase pra capa.
+3. A chamada pra ação é a que eu pedir (comentar uma palavra, link na bio, mandar mensagem). Se eu não disser, pergunte.
+4. Nada de promessa de ganho, número inventado ou depoimento que não existe.
+
+Me mostre e espere eu aprovar.</div></div>
+<h2>09 · Agente 7: o publicador</h2>
+<p>Monta a fila de posts</p>
+<p>O publicador não posta sozinho: ele junta o arquivo certo, o texto certo e o horário de cada post numa fila. Você aprova e posta ou agenda na própria rede (o Instagram e o YouTube Studio, por exemplo, têm a opção de programar o post).</p>
+<div class="lbl2">.claude/agents/publicador.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: publicador
+description: Monta a fila de posts com arquivo, texto, rede, dia e hora de cada post. Use depois que eu aprovar o conteúdo.
+tools: Read, Write
+---
+
+Você cuida da fila de publicação.
+
+1. Leia o calendário do mês e o que já está aprovado em videos/, artes/ e textos/.
+2. Monte publicar/fila.md com uma linha por post: dia, hora, rede, formato, caminho do arquivo e caminho do texto.
+3. Sugira o horário com base nos números que eu colei em numeros/. Se ainda não tiver números, use o horário que eu disser e avise que é um chute.
+4. Marque o que está faltando (arquivo, texto ou aprovação) antes de o post entrar na fila.
+
+Nunca publique nada: eu posto ou agendo.</div></div>
+<h2>10 · Agente 8: o analista</h2>
+<p>Acha o que funciona e devolve pro time</p>
+<p>Uma vez por semana, copie os números de cada post do painel das suas redes (visualizações, alcance, curtidas, comentários, salvamentos, compartilhamentos e seguidores ganhos) e cole numa conversa com o analista.</p>
+<div class="lbl2">.claude/agents/analista.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: analista
+description: Lê os números de desempenho que eu colar, compara os posts e diz o que repetir e o que mudar. Use uma vez por semana.
+tools: Read, Write
+---
+
+Você é o analista do time.
+
+1. Salve os números que eu colar em numeros/AAAA-MM-DD.md, numa tabela com uma linha por post.
+2. Compare os posts entre si: quais trouxeram mais alcance, mais salvamentos e mais seguidores, e o que eles têm em comum (tema, gancho, formato, duração, dia).
+3. Escreva no máximo 3 aprendizados e uma coisa só pra testar na próxima semana.
+4. Atualize marca/aprendizados.md, que o pesquisador, o estrategista e o roteirista vão ler da próxima vez.
+
+Use só os números que eu colei. Se faltar algum, diga qual. Nunca invente números.</div></div>
+<h2>11 · O prompt mestre</h2>
+<p>Uma ideia entra, um post pronto sai</p>
+<p>Com os 8 arquivos salvos, abra o Claude Code na pasta e cole o prompt abaixo. Ele chama um agente de cada vez e para nos momentos em que precisa de você.</p>
+<p>Pra chamar um agente sozinho, digite @ e escolha na lista, ou escreva, por exemplo, @agent-roteirista.</p>
+<div class="lbl2">Cole no Claude Code (o prompt mestre)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vamos produzir o conteúdo da semana. Tema ou ideia (opcional): [ESCREVA AQUI ou &quot;siga o calendário&quot;].
+
+Use os subagentes nesta ordem, passando o resultado de um para o outro:
+1. pesquisador: ideias da semana com as fontes.
+2. estrategista: calendário. Me mostre e espere eu escolher os posts.
+3. roteirista: gancho e roteiro de cada post escolhido. Espere eu aprovar.
+4. designer: carrosséis e capas. Espere eu revisar.
+5. editor-de-video: só quando eu avisar que o vídeo bruto está em brutos/. Me mostre o vídeo e espere eu revisar.
+6. redator: legenda e chamada de cada rede.
+7. publicador: fila de posts com dia e hora.
+8. analista: quando eu colar os números da semana.
+
+Não publique nada.</div></div>
+<p>Se algo não ficou bom, peça só aquela etapa de novo: roteirista, deixa o gancho mais curto ou designer, aumenta o título do slide 1.</p>
+<h2>12 · A rotina da semana</h2>
+<p>Um ritmo que dá pra sustentar</p>
+<p>Segunda: rode o pesquisador e o estrategista e escolha os posts da semana.</p>
+<p>Terça: aprove os roteiros e grave os vídeos de uma vez só.</p>
+<p>Quarta: rode o designer, o editor e o redator, e revise tudo.</p>
+<p>Quinta: o publicador monta a fila e você agenda os posts nas redes.</p>
+<p>Sexta ou domingo: cole os números da semana no analista. Os aprendizados entram na pesquisa da semana seguinte.</p>
+<p>Quer que a pesquisa chegue pronta? No app do Claude Code no computador (Desktop), crie uma tarefa agendada que roda o pesquisador toda segunda de manhã. Ela roda no seu computador, com o app aberto.</p>
+<p>Bônus: transformar em serviço
+Uma pasta por cliente</p>
+<p>Copie a pasta do time pra cada cliente e preencha o marca/marca.md dele. Os agentes são os mesmos; o que muda é a marca, o público e o jeito de falar.</p>
+<p>Comece pelo que você já faz bem</p>
+<p>Ofereça primeiro um pacote pequeno (por exemplo, roteiros e carrosséis da semana) e só depois inclua edição de vídeo e relatório.</p>
+<p>Você revisa tudo</p>
+<p>O cliente paga pelo resultado revisado, não pelo texto cru da IA. Leia, corrija e confira cada fato antes de entregar.</p>
+<p>Preço é com você</p>
+<p>Cobre um pacote mensal por cliente com o que está incluído por escrito. O valor depende do seu mercado e do que você entrega: não existe número garantido.</p>
+<p>DICA DO GUTIN</p>
+<p>Não ligue os 8 de uma vez. Comece só com o pesquisador, o roteirista e o redator por duas semanas, que é onde você mais ganha tempo. Quando esse trio estiver redondo, entre com o designer e o editor, e por último com o publicador e o analista.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes do Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Tarefas agendadas no app Desktop Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Página oficial</a><span>claude.com</span></li><li><a href="https://elevenlabs.io/docs/api-reference/speech-to-text/convert">Transcrição com o tempo de cada palavra (API) Documentação da ElevenLabs</a><span>elevenlabs.io</span></li><li><a href="https://ffmpeg.org/download.html">ffmpeg (download gratuito) Site oficial</a><span>ffmpeg.org</span></li><li><a href="https://www.instagram.com/p/DgxAh2Em720/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

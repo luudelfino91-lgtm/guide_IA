@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r30 · Edite seus vídeos com o Claude em 5 passos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Edite seus vídeos com o Claude em 5 passos</h1><p class="meta-line"><span class="id">r30</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r30/obrigado">ver original</a></p><div class="raw"><p>O Claude Code consegue editar vídeo no seu computador usando três programas grátis: o yt-dlp (baixa vídeos da internet), o Whisper (escreve a transcrição do que foi falado) e o FFmpeg (corta, junta, põe legenda e gera o arquivo final). Você não precisa saber usar nenhum deles: o Claude instala, testa e roda tudo.</p>
+<p>O Claude não assiste ao vídeo como a gente. Ele lê a transcrição palavra por palavra e olha imagens tiradas do vídeo. É assim que ele acha as regravações, as pausas e o estilo dos vídeos que você mostra pra ele.</p>
+<p>O que você precisa: o app do Claude pro computador (Mac, Windows ou Linux) e um plano pago, porque o Claude Code vem no Pro, Max, Ultra, Team e Enterprise. Os passos 1 a 4 você faz uma vez só. Depois, cada vídeo é só o passo 5.</p>
+<p>Os 5 passos (e o ajuste)</p>
+<h2>01 · Baixa o app do Claude no computador</h2>
+<p>E abre a aba Code</p>
+<p>Baixa o app em claude.com/download, entra com a sua conta e clica na aba Code, no topo da barra lateral. Ali é o Claude Code, sem precisar de terminal.</p>
+<p>Use o app, não o site: o Claude Code do navegador trabalha na nuvem, com projetos do GitHub, e não enxerga as pastas do seu computador. Pra editar, o Claude precisa dos seus vídeos.</p>
+<h2>02 · Monta as suas pastas</h2>
+<p>Uma pasta principal com 3 dentro</p>
+<p>Cria uma pasta, por exemplo meus-videos. Na aba Code, escolhe o ambiente Local, clica em Open folder… e abre essa pasta. Ela vira a mesa de trabalho do Claude.</p>
+<p>Dentro dela ficam 3 pastas: bruto (as gravações sem edição), b-roll (clipes extras, gravações de tela e imagens) e editados (os vídeos prontos). Pode criar à mão ou pedir pro Claude:</p>
+<div class="lbl2">Pedido 1: criar as pastas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria dentro desta pasta três pastas: bruto, b-roll e editados.</div></div>
+<h2>03 · Manda o pedido inicial</h2>
+<p>O Claude instala e testa as ferramentas</p>
+<p>Cola o pedido abaixo. O Claude confere o que já está instalado, instala o que faltar (pode pedir a sua permissão pra rodar alguns comandos), testa cada ferramenta e salva as regras das pastas num arquivo CLAUDE.md. Esse arquivo é lido no começo de toda conversa, então ele não esquece onde fica cada coisa.</p>
+<div class="lbl2">Pedido 2: configuração</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Esta pasta é a minha mesa de edição de vídeo:
+- bruto/ tem as minhas gravações sem edição
+- b-roll/ tem clipes extras, gravações de tela e imagens
+- editados/ é onde ficam os vídeos prontos
+Monta aqui um kit de edição de vídeo:
+- yt-dlp (github.com/yt-dlp/yt-dlp) pra baixar vídeos
+- Whisper (github.com/openai/whisper) pra transcrever
+- FFmpeg pra cortar e gerar o vídeo
+Instala o que faltar, faz um teste rápido em cada um e me diz se funcionou.
+Depois salva essas regras das pastas num arquivo CLAUDE.md pra você seguir sempre.</div></div>
+<h2>04 · Mostra de 3 a 5 vídeos que você ama</h2>
+<p>O Claude estuda a edição e cria a sua skill</p>
+<p>Escolhe Reels com a edição que você quer pro seu: ritmo, legenda, zoom, efeitos. Cola os links no pedido abaixo. Use os vídeos só pra estudar o estilo, não pra repostar.</p>
+<p>O Claude baixa os vídeos, transcreve, tira imagens de vários momentos e anota o padrão. Depois cria uma skill: um arquivo de instruções (SKILL.md) que fica na pasta .claude/skills e que ele segue toda vez que você pedir uma edição.</p>
+<div class="lbl2">Pedido 3: aprender o seu estilo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Baixa e estuda estes vídeos de referência:
+[COLA AQUI 3 A 5 LINKS]
+Analisa como eles são editados: ritmo dos cortes, legendas, zooms, b-roll, animações de texto, transições e efeitos sonoros.
+Depois cria uma skill de edição reutilizável chamada meu-editor-de-video, que edite nesse estilo. Ela pega o meu vídeo da bruto/, usa clipes da b-roll/ onde fizer sentido e salva o vídeo final na editados/.</div></div>
+<h2>05 · Grava, solta e pede</h2>
+<p>Daqui pra frente, cada vídeo é só isso</p>
+<p>Põe a gravação na bruto e, se tiver, as gravações de tela e clipes extras na b-roll. Troca o nome do arquivo no pedido abaixo pelo nome do seu.</p>
+<p>O Claude mostra o plano antes de gerar: o que vai cortar, onde entra cada legenda e cada clipe. Confere, ajusta o que quiser e só então manda seguir.</p>
+<div class="lbl2">Pedido 4: editar o vídeo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa a minha skill meu-editor-de-video pra editar bruto/gravacao.mov. Corta as regravações e as pausas longas, põe legendas e animações que combinem e usa clipes da b-roll/ onde ajudarem. Me mostra o plano de edição antes de gerar o vídeo e salva o final na editados/.</div></div>
+<h2>06 · Extra: ajusta e ensina a skill</h2>
+<p>Cada correção vale pras próximas edições</p>
+<p>Não curtiu algo? Diz o que mudar, do jeito que você falaria com um editor, e termina pedindo pro Claude guardar a correção na skill. Assim toda edição futura já vem desse jeito. Troca os ajustes do exemplo pelos seus.</p>
+<div class="lbl2">Pedido 5: ajustar e atualizar a skill</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">No vídeo que você acabou de editar: deixa a legenda maior e mais pra cima, corta os 2 primeiros segundos e tira o zoom do final. Gera de novo.
+Depois atualiza a minha skill de edição com isso, pra esses ajustes valerem em todas as próximas edições.</div></div>
+<p>Bônus: pra edição sair redondinha
+Grava pensando no corte</p>
+<p>Errou uma frase? Faz uma pausa e fala a frase inteira de novo. A pausa e a frase repetida ajudam o Claude a achar a melhor tomada.</p>
+<p>Testa num vídeo curto</p>
+<p>Na primeira vez, edita um vídeo de 30 segundos. Sai mais rápido e você vê logo se o estilo da skill ficou do jeito que você queria.</p>
+<p>Confere a legenda</p>
+<p>O Whisper pode errar nome de ferramenta e palavra em inglês. Pede pro Claude te mostrar a transcrição antes de gerar e corrige o que estiver errado.</p>
+<p>Vídeo de referência é pra estudar</p>
+<p>Baixa só pra o Claude entender o estilo e apaga depois. Não reposta vídeo dos outros nem usa trecho deles no seu.</p>
+<p>DICA DO GUTIN</p>
+<p>Sempre pede o plano antes de gerar. Ler o plano leva um minuto, e gerar um vídeo errado leva bem mais. E cada vez que você corrige alguma coisa, manda o Claude guardar na skill: depois de uns 5 vídeos, ela edita do seu jeito quase sem ajuste.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/download">App do Claude pro computador Download oficial</a><span>claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Como começar no app (aba Code) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md, a memória do projeto Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp GitHub, baixa vídeos</a><span>github.com</span></li><li><a href="https://github.com/openai/whisper">Whisper GitHub, transcrição</a><span>github.com</span></li><li><a href="https://ffmpeg.org">FFmpeg Site oficial, edição</a><span>ffmpeg.org</span></li><li><a href="https://claude.com/pricing">Planos do Claude Página oficial</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DgxEwbJG8yB/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

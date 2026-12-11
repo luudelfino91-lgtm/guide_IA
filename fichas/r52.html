@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r52 · Planilha sem graça vira apresentação interativa com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Planilha sem graça vira apresentação interativa com o Claude</h1><p class="meta-line"><span class="id">r52</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r52/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: em vez de colar uma tabela num slide, você entrega os dados pro Claude e pede uma apresentação que mostra o que importa, com gráficos, números calculados na hora e filtros que dá pra clicar.</p>
+<p>O Claude monta isso como um artifact: uma página que abre do lado da conversa, que você edita pedindo mudanças e compartilha com um link. Funciona no Claude pelo navegador e no app do computador, em todos os planos, inclusive no grátis.</p>
+<p>São 3 passos. Antes de começar, abra Configurações &gt; Capacidades e confira se a opção Criar e editar arquivos (Code execution and file creation) está ligada: sem ela, o Claude não abre arquivo do Excel nem usa skills.</p>
+<p>O passo a passo</p>
+<h2>01 · Passo 1: leva seus dados pro Claude</h2>
+<p>Excel, Google Sheets ou PDF</p>
+<p>Excel ou PDF: numa conversa nova, clica no + do canto de baixo da caixa de mensagem, escolhe Adicionar arquivos ou fotos e manda o arquivo. Também dá pra arrastar o arquivo pra dentro do chat. O Claude aceita XLSX, CSV e PDF, entre outros, até 20 arquivos por conversa.</p>
+<p>Google Sheets: conecta o Google Drive em Personalizar &gt; Conectores (clica no +, escolhe o Google Drive e autoriza). Depois é só pedir: usa a planilha [NOME] do meu Drive. Se preferir, baixa a planilha como .xlsx e anexa, como no Excel.</p>
+<p>Antes de seguir, peça um resumo pra conferir se o Claude leu tudo certo:</p>
+<div class="lbl2">Prompt pra conferir os dados</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Lê o arquivo que eu mandei e me diz, em tópicos: quais colunas ele tem, quantas linhas, de que período são os dados e se tem alguma célula vazia ou valor estranho. Não monta nada ainda.</div></div>
+<p>Essa informação vira a base da sua apresentação. Se o resumo vier errado, corrija agora: é mais fácil do que consertar a apresentação pronta.</p>
+<h2>02 · Passo 2: ativa as 2 skills</h2>
+<p>Frontend Design e Theme Factory</p>
+<p>Skill é um pacote de instruções que ensina o Claude a fazer um tipo de trabalho do jeito certo. As duas abaixo são skills de exemplo da própria Anthropic:</p>
+<p>Frontend Design: dá à apresentação um visual caprichado, com cores, fontes e layout pensados pro assunto, em vez daquele modelo pronto com cara de IA. Ela também orienta a usar animação com moderação, só onde chama atenção.</p>
+<p>Theme Factory: aplica um tema profissional de cores e fontes, igual em todos os slides. Tem 10 temas prontos e cria um tema novo se nenhum servir.</p>
+<p>Como ativar: vai em Personalizar &gt; Skills e liga as skills de exemplo. Se a sua conta já mostra Plugins na barra do lado, as skills ficam lá (claude.ai/plugins).</p>
+<p>Se a skill não aparecer: abre github.com/anthropics/skills, clica em Code &gt; Download ZIP e descompacta. Dentro da pasta skills, compacta só a pasta frontend-design num ZIP. Depois sobe esse ZIP em Personalizar &gt; Skills, no + e em Upload a skill (ou em Plugins &gt; Adicionar &gt; Upload plugin). Repete com a pasta theme-factory.</p>
+<h2>03 · Passo 3: fala o que você quer mostrar</h2>
+<p>O segredo está em como você dá as instruções</p>
+<p>Em vez de escrever o prompt do zero, fala. No app do Claude no celular, toca no microfone da caixa de mensagem e dita (tem português). No computador, usa o ditado do próprio sistema: no Mac, em Ajustes do Sistema &gt; Teclado &gt; Ditado; no Windows, com as teclas Windows + H.</p>
+<p>Fala sem se preocupar com a ordem. Use este roteiro pra não esquecer nada:</p>
+<div class="lbl2">Roteiro pra falar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1. Pra quem é a apresentação e qual decisão ela precisa ajudar a tomar.
+2. A mensagem principal, em uma frase.
+3. Quantos slides você quer e o que vai em cada um.
+4. Quais números destacar e quais cálculos fazer (total, média, comparação com o mês anterior).
+5. O que precisa ser interativo: filtro por pessoa, por mês, por produto.
+6. O que NÃO pode aparecer.</div></div>
+<p>Depois de falar, não mande pra montar ainda. Peça pro Claude transformar a sua fala num prompt bem escrito, usando as skills:</p>
+<h2>04 · O prompt que monta o prompt</h2>
+<p>Cola depois da sua fala</p>
+<p>Esse pedido organiza o que você falou e devolve um prompt completo pra você revisar antes de gerar:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Com base no que eu falei acima e nos dados do arquivo, escreve um prompt completo pra criar uma apresentação interativa em HTML, como artifact. O prompt tem que dizer: o público e o objetivo, a mensagem principal, a ordem dos slides com o conteúdo de cada um, quais números calcular a partir dos dados (sem inventar nenhum), quais gráficos usar, o que deve ser clicável e quais animações usar, com moderação. Diz também pra usar a skill frontend-design no visual e a skill theme-factory no tema de cores e fontes. Me mostra o prompt e espera eu aprovar antes de criar.</div></div>
+<p>Leia o prompt, corrija o que não for o que você quer e responda pode criar. O resultado é uma apresentação interativa feita a partir dos seus dados.</p>
+<h2>05 · Prompt final pronto</h2>
+<p>Se quiser pular o ditado</p>
+<p>Um exemplo completo pra planilha de acompanhamento de projeto, a do carrossel. Troque o que está entre [colchetes]:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma apresentação interativa em HTML, como artifact, a partir da planilha que eu mandei. Público: [a diretoria]. Objetivo: mostrar em 2 minutos como está o projeto [NOME] e o que precisa de atenção.
+Slides:
+1. Capa com o nome do projeto e o período dos dados.
+2. Números principais: total de tarefas, quantas foram concluídas, quantas estão em risco (bloqueadas ou de prioridade muito alta) e o orçamento total. Calcula tudo a partir da planilha.
+3. Linha do tempo das tarefas, com uma cor por status e uma linha marcando hoje.
+4. As tarefas em risco, com o responsável e o prazo de cada uma.
+5. Próximos passos.
+Interação: botões pra filtrar por responsável, que atualizam os números e os gráficos. Setas do teclado pra trocar de slide.
+Visual: usa a skill frontend-design e a skill theme-factory. Animação só na entrada dos números de cada slide.
+Regra: não inventa nenhum número. Se faltar dado, me pergunta.</div></div>
+<p>Pra ajustar, é só pedir na conversa: troca o gráfico do slide 3 por barras, aumenta a fonte dos números, tira a animação. O Claude refaz só o que você pediu.</p>
+<p>Bônus: pra apresentação sair redonda
+Confira os números</p>
+<p>Peça no fim: confere cada número da apresentação com a planilha e me mostra numa tabela de onde saiu cada um. O Claude calcula bem, mas quem apresenta é você.</p>
+<p>Precisa de PowerPoint?</p>
+<p>O artifact é uma página interativa. Se você precisa de um arquivo .pptx, peça uma apresentação em PowerPoint: a skill de PowerPoint da Anthropic já vem no Claude e é usada sozinha quando você pede. Ou comece pelo modelo Slides, na aba Artefatos, que exporta pra PowerPoint ou PDF.</p>
+<p>Compartilhe com um link</p>
+<p>Todo artifact fica salvo em claude.ai/artifacts. De lá você abre de novo, continua editando e compartilha com quem vai ver a apresentação.</p>
+<p>Dados sensíveis</p>
+<p>Antes de mandar a planilha, tire o que não precisa estar lá, como CPF, telefone e salário. A apresentação só precisa dos números que ela mostra.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela pergunta, não pela planilha. Uma apresentação boa responde uma coisa só, como o projeto vai atrasar? ou qual produto mais vende?. Fala essa pergunta primeiro no passo 3 e deixa o Claude escolher os gráficos que respondem ela.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/8241126-what-kinds-of-documents-can-i-upload-to-claude-ai">Enviar arquivos pro Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">Conectores do Google (Drive) Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://github.com/anthropics/skills">Skills de exemplo da Anthropic GitHub (anthropics/skills)</a><span>github.com</span></li><li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">O que são artifacts Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/10065434-use-dictation-on-claude-mobile">Ditado no app do Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.instagram.com/p/DgyiW1NjQcl/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

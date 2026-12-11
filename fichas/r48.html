@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r48 · O passo a passo pra o Claude editar seus vídeos no Edits</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O passo a passo pra o Claude editar seus vídeos no Edits</h1><p class="meta-line"><span class="id">r48</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r48/obrigado">ver original</a></p><div class="raw"><p>O Edits é o editor de vídeo do Instagram. Desde novembro de 2026 ele tem versão pra Mac, grátis, com linha do tempo de várias faixas, legendas automáticas e exportação em 4K sem marca d&#x27;água.</p>
+<p>A versão de Mac traz uma automação: um servidor que roda no seu próprio computador e deixa uma IA mexer no seu projeto. Ligando o Claude Code nele, você pede em português (&quot;tira as pausas&quot;, &quot;põe legenda&quot;) e o Claude faz os cortes direto na linha do tempo do Edits, onde você revisa tudo antes de publicar.</p>
+<p>A Meta ainda não publicou um manual dessa automação. O passo a passo abaixo segue o que aparece na tela do Edits e o que conferimos em 10/12/2026; o nome dos menus pode mudar numa atualização.</p>
+<p>A conexão, passo a passo, e os pedidos</p>
+<h2>01 · O que você precisa</h2>
+<p>Antes de começar</p>
+<p>Um Mac com chip Apple (M1 ou mais novo). O Edits de computador só existe pra Mac.</p>
+<p>Uma conta do Instagram, pra entrar no Edits.</p>
+<p>Um plano pago do Claude (Pro ou acima). O Claude Code vem incluído em todos os planos pagos.</p>
+<p>O Claude conversa com o Edits pelo próprio Mac, então ele precisa rodar no mesmo computador. O Claude no navegador ou no celular não alcança o Edits.</p>
+<h2>02 · Instale o Edits pra Mac</h2>
+<p>edits.instagram.com/desktop</p>
+<p>Entre no site, clique em Get Edits for Mac, abra o arquivo baixado e arraste o Edits pra pasta Aplicativos. Abra o app e entre com a sua conta do Instagram.</p>
+<h2>03 · Instale o Claude Code</h2>
+<p>O Claude que trabalha no seu computador</p>
+<p>Abra o app Terminal do Mac (aperte Command + espaço e digite Terminal), cole a linha abaixo e aperte Enter. Ela instala o Claude Code.</p>
+<div class="lbl2">Instalar o Claude Code (Mac)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>Depois digite claude, aperte Enter e entre com a sua conta do Claude.</p>
+<h2>04 · Ligue a automação no Edits</h2>
+<p>Ajustes &gt; Automação</p>
+<p>No Edits, abra os ajustes (pelo ícone do seu perfil, no canto de cima) e clique em Automation (Automação). Ligue a chave Enable Automation Server.</p>
+<p>Aparece um código de acesso (Access Token). Trate como senha: quem tiver esse código mexe nos seus projetos enquanto a automação estiver ligada. Se ele aparecer num print ou numa gravação de tela, clique em Regenerate pra trocar.</p>
+<h2>05 · Passe o comando pro Claude Code</h2>
+<p>O Edits já entrega pronto</p>
+<p>Na mesma tela, em Connect an AI client, clique em Copy ao lado de Claude Code. O comando copiado já vem com o seu código de acesso.</p>
+<p>Cole no Terminal e aperte Enter. Ele tem este formato (o seu vem com o código no lugar do texto em maiúsculas; use sempre o que o Edits copiou):</p>
+<div class="lbl2">Formato do comando (copie o seu do Edits)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http --scope user &lt;NOME&gt; http://127.0.0.1:19501/mcp --header &quot;Authorization: Bearer SEU_CODIGO_DE_ACESSO&quot;</div></div>
+<p>Em português: &quot;Claude, guarda esse endereço aqui do Mac como uma ferramenta que você pode usar, com essa senha&quot;.</p>
+<h2>06 · Confira se o Claude enxerga o Edits</h2>
+<p>Antes do primeiro pedido</p>
+<p>Feche e abra o Claude Code de novo (digite claude no Terminal). Depois digite /mcp e aperte Enter: o Edits tem que aparecer na lista como conectado.</p>
+<p>Se não aparecer, confira se o Edits está aberto e com a automação ligada. Fechou o Edits, o Claude perde a conexão.</p>
+<h2>07 · Peça a edição</h2>
+<p>Seja concreto</p>
+<p>Abra no Edits o projeto com o vídeo gravado e mande um dos pedidos abaixo no Claude Code. Quanto mais concreto o pedido (o que cortar, onde pôr o texto, em que segundo), melhor o resultado.</p>
+<p>Tudo o que o Claude faz fica na linha do tempo do Edits: você assiste, ajusta à mão o que quiser e só então exporta ou publica.</p>
+<h2>08 · Pedido 1. Limpar pausas e repetições</h2>
+<p>O pedido que mais economiza tempo</p>
+<p>Troque o nome do projeto e cole no Claude Code.</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Abre o meu projeto &quot;[NOME DO PROJETO]&quot; no Edits. Corta os silêncios maiores que meio segundo e as palavras de enchimento (tipo &quot;é…&quot;, &quot;tipo&quot;, &quot;né&quot;). Quando eu repetir uma frase, fica só com a última vez que eu falei inteira. Não corta no meio de nenhuma palavra. Antes de apagar qualquer trecho, me mostra a lista dos cortes que você vai fazer, com o segundo de cada um, e espera eu aprovar.</div></div>
+<h2>09 · Pedido 2. Legendas fáceis de ler</h2>
+<p>Pra quem assiste sem som</p>
+<p>Troque o que está entre colchetes e cole no Claude Code.</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Põe legendas automáticas em português no vídeo. Fonte grande e grossa, letra branca com contorno preto, no máximo 3 palavras por vez, na parte de baixo do vídeo, sem cobrir o meu rosto. Depois revisa o texto das legendas e corrige o que estiver escrito errado, principalmente os nomes [NOMES DE MARCAS OU FERRAMENTAS QUE EU FALO].</div></div>
+<h2>10 · Pedido 3. Textos na tela no segundo certo</h2>
+<p>Pra destacar o que importa</p>
+<p>Peça o plano primeiro e aprove antes de o Claude mexer no vídeo.</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Assiste o vídeo e me propõe de 3 a 5 textos curtos pra aparecer na tela, nos momentos mais importantes da fala. Pra cada um, me diz o texto, o segundo em que entra, quanto tempo fica e onde fica na tela. Não mexe em nada ainda: espera eu aprovar a lista. Estilo: [SUAS CORES E FONTE].</div></div>
+<h2>11 · Pedido 4. Música, filtro e cor</h2>
+<p>O acabamento</p>
+<p>Troque o clima e cole no Claude Code.</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Põe uma música de fundo com clima [EX.: ANIMADO E LEVE], baixa o suficiente pra minha voz ficar bem clara do começo ao fim. Depois ajusta a cor do vídeo pra pele ficar natural e a imagem um pouco mais viva, sem exagero. Me conta o que você mudou.</div></div>
+<h2>12 · Pedido 5. Revisar e exportar</h2>
+<p>Antes de publicar</p>
+<p>Use depois que você já revisou a linha do tempo.</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Captura algumas imagens do vídeo (começo, meio e fim) e confere se nenhum texto ou legenda está cortado ou em cima do meu rosto. Se estiver tudo certo, exporta o vídeo em MP4, vertical, na melhor qualidade, e me diz onde o arquivo ficou.</div></div>
+<p>Bônus: os cuidados que evitam dor de cabeça
+Guarde o original</p>
+<p>Antes do primeiro pedido, guarde uma cópia do vídeo bruto numa pasta à parte. Assim nenhum corte é sem volta.</p>
+<p>Revise as bordas dos cortes</p>
+<p>Às vezes um corte come a primeira letra de uma palavra. Diga ao Claude qual foi e peça pra abrir um pouco aquele corte.</p>
+<p>Publicar é com você</p>
+<p>A automação do Edits não publica nem agenda post. O Claude edita e exporta; você publica pelo próprio Edits, que posta direto no Instagram.</p>
+<p>Desligue quando acabar</p>
+<p>Terminou a edição? Desligue a chave da automação no Edits. Quando ligar de novo, confira com /mcp se o Claude ainda enxerga o Edits; se o código de acesso mudou, copie o comando novo.</p>
+<p>DICA DO GUTIN</p>
+<p>Não peça tudo de uma vez. Primeiro o Claude limpa as pausas e você revisa; depois vêm as legendas; por último, texto na tela e acabamento. Em etapas, cada erro aparece logo e é fácil de consertar, e você aprende rápido o jeito de pedir que funciona pro seu estilo de vídeo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://edits.instagram.com/desktop/">Edits pra Mac Download oficial do Instagram</a><span>edits.instagram.com</span></li><li><a href="https://code.claude.com/docs/en/overview">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar ferramentas ao Claude Code (MCP) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Preços oficiais</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DgyRVw0GjrK/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

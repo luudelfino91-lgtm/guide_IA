@@ -1,0 +1,375 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r33 · As 48 coisas pra instalar no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 48 coisas pra instalar no Claude</h1><p class="meta-line"><span class="id">r33</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r33/obrigado">ver original</a></p><div class="raw"><p>São 48 projetos que dão ao Claude habilidades novas, organizados em 8 times de 6. Tem três tipos: skill (um manual que ensina o Claude a fazer uma tarefa), plugin (um pacote de skills e comandos pro Claude Code) e conector (MCP, que liga o Claude a outro serviço, como Stripe ou Google Analytics).</p>
+<p>A maioria é feita pro Claude Code, o Claude que trabalha no seu computador. Os conectores na nuvem também entram no app do Claude, em Personalizar &gt; Conectores. Todos foram conferidos no GitHub em 10/12/2026: existem, não estão arquivados e o link é o oficial.</p>
+<p>São projetos de terceiros, de código aberto, não da Anthropic (menos os dois do perfil anthropics). Alguns pedem conta ou chave de API no serviço (Stripe, ElevenLabs, Pipeboard, Google Cloud), e o serviço pode cobrar. Antes de instalar, leia o que o item pode fazer no seu computador ou nas suas contas.</p>
+<p>O passo a passo e os 8 times</p>
+<h2>01 · Os 3 jeitos de instalar</h2>
+<p>Skill, plugin e conector</p>
+<p>Plugin do Claude Code: dentro do Claude Code, digite /plugin marketplace add com o endereço do repositório e depois /plugin install com o nome do plugin. Os que estão na loja oficial da Anthropic pulam o primeiro passo: é só o /plugin install …@claude-plugins-official.</p>
+<p>Skill: o jeito mais rápido é o npx skills add dono/repositório no terminal, que coloca a skill no Claude Code. No app do Claude (site, Mac e Windows), dá pra subir uma skill em arquivo ZIP em Plugins (ou em Personalizar &gt; Skills, se o seu menu ainda for o antigo).</p>
+<p>Conector (MCP): é o que liga o Claude a outro serviço (Stripe, Resend, ElevenLabs...). No app, vá em Personalizar &gt; Conectores, clique em + Adicionar &gt; Adicionar conector personalizado e cole o endereço. No plano grátis cabe um conector personalizado. No Claude Code, o comando é claude mcp add --transport http nome endereço.</p>
+<p>Não quer decorar nada? Abra o Claude Code e mande o prompt abaixo com o link do item. Ele lê o passo a passo do próprio projeto e faz por você, pedindo permissão antes de cada comando.</p>
+<div class="lbl2">Prompt pra instalar qualquer item da lista</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero instalar isto no Claude: [cole o link do GitHub do item]
+
+Leia o README do projeto e:
+1. me explique em 3 linhas o que ele faz e se é skill, plugin ou conector (MCP);
+2. me diga se ele pede conta, chave de API ou plano pago em algum serviço;
+3. instale do jeito que o README recomenda pro Claude Code, um comando por vez, me explicando cada um antes de rodar;
+4. no fim, me mostre como testar se funcionou.</div></div>
+<h2>02 · O time de design</h2>
+<p>Deixa tudo bonito: chega de página com cara de “feito por IA”.</p>
+<p>1. UI UX Pro Max (plugin do Claude Code): Olho de profissional pra apps e sites.</p>
+<p>2. Taste Skill (plugin do Claude Code): Tira a cara de IA genérica das páginas.</p>
+<p>3. Impeccable (plugin do Claude Code): Aponta o que tá feio e conserta.</p>
+<p>4. Archify (skill): Ideia ou plano vira diagrama clicável.</p>
+<p>5. Understand Anything (plugin do Claude Code): Qualquer código vira um mapa que ensina.</p>
+<p>6. Diagram Design (skill): Diagramas com cara de revista.</p>
+<div class="lbl2">Como instalar os 6 do time 1</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. UI UX Pro Max (github.com/nextlevelbuilder/ui-ux-pro-max-skill)
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+
+# 2. Taste Skill (github.com/Leonxlnx/taste-skill)
+/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill
+
+# 3. Impeccable (github.com/pbakaus/impeccable)
+/plugin marketplace add pbakaus/impeccable
+# depois abre /plugin e instala o Impeccable
+
+# 4. Archify (github.com/tt-a1i/archify)
+npx skills add https://archify.si --skill archify
+
+# 5. Understand Anything (github.com/Egonex-AI/Understand-Anything)
+/plugin marketplace add Egonex-AI/Understand-Anything
+/plugin install understand-anything
+
+# 6. Diagram Design (github.com/cathrynlavery/diagram-design)
+npx skills add cathrynlavery/diagram-design</div></div>
+<h2>03 · O time de pesquisa</h2>
+<p>Acha as respostas: lê a internet, os seus arquivos e as tendências por você.</p>
+<p>1. Agent Reach (skill): Lê e pesquisa X, Reddit e YouTube.</p>
+<p>2. Last 30 Days (plugin do Claude Code): O que o pessoal falou nos últimos 30 dias.</p>
+<p>3. Graphify (conector MCP): Seus arquivos viram um mapa pra perguntar.</p>
+<p>4. Firecrawl (conector MCP): Qualquer site vira texto limpo.</p>
+<p>5. Exa (plugin do Claude Code): Busca na internet feita pra IA.</p>
+<p>6. Context7 (conector MCP): Manual sempre atualizado de cada ferramenta.</p>
+<div class="lbl2">Como instalar os 6 do time 2</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Agent Reach (github.com/Panniantong/Agent-Reach)
+# cola isso no Claude Code:
+Instala o Agent Reach pra mim: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md
+
+# 2. Last 30 Days (github.com/mvanhorn/last30days-skill)
+/plugin marketplace add mvanhorn/last30days-skill
+/plugin install last30days
+
+# 3. Graphify (github.com/Graphify-Labs/graphify)
+claude mcp add --transport http graphify https://api.graphify.com/mcp
+
+# 4. Firecrawl (github.com/firecrawl/firecrawl-mcp-server)
+claude mcp add --web firecrawl https://mcp.firecrawl.dev/v2/mcp-search
+
+# 5. Exa (github.com/exa-labs/exa-mcp-server)
+claude plugin install exa@claude-plugins-official
+
+# 6. Context7 (github.com/upstash/context7)
+# endereço do conector (pede a chave de API do site, veja o README):
+https://mcp.context7.com/mcp</div></div>
+<h2>04 · O time do escritório</h2>
+<p>Deixa o Claude afiado: arquivos de verdade, memória e menos mensagens gastas.</p>
+<p>1. Superpowers (plugin do Claude Code): Planeja e testa antes de programar.</p>
+<p>2. Ponytail (plugin do Claude Code): Menos código, mesmo resultado.</p>
+<p>3. Skills da Anthropic (plugin do Claude Code): Word, Excel, PDF e slides de verdade.</p>
+<p>4. Caveman (plugin do Claude Code): Respostas curtas pro seu limite durar.</p>
+<p>5. Claude-Mem (plugin do Claude Code): Lembra da sua última sessão.</p>
+<p>6. Google Workspace (conector MCP): Gmail, Agenda, Drive e Docs.</p>
+<div class="lbl2">Como instalar os 6 do time 3</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Superpowers (github.com/obra/superpowers)
+/plugin install superpowers@claude-plugins-official
+
+# 2. Ponytail (github.com/DietrichGebert/ponytail)
+/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail
+
+# 3. Skills da Anthropic (github.com/anthropics/skills)
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+# no app do Claude, Word, Excel, PowerPoint e PDF já vêm prontos
+
+# 4. Caveman (github.com/JuliusBrussee/caveman)
+/plugin marketplace add JuliusBrussee/caveman
+/plugin install caveman@caveman
+
+# 5. Claude-Mem (github.com/thedotmack/claude-mem)
+/plugin marketplace add thedotmack/claude-mem
+/plugin install claude-mem
+
+# 6. Google Workspace (github.com/taylorwilsdon/google_workspace_mcp)
+# roda no seu computador e pede login no Google (passo a passo no README):
+uvx workspace-mcp --tool-tier core
+# mais fácil: os conectores oficiais de Gmail, Agenda e Drive em Personalizar &gt; Conectores</div></div>
+<h2>05 · O time de marketing</h2>
+<p>Vende o trabalho: textos, e-mails e funis que soam como gente.</p>
+<p>1. Marketing Skills (skill): Conversão, textos e crescimento num pacote.</p>
+<p>2. Humanizer (plugin do Claude Code): Tira o cheiro de IA do texto.</p>
+<p>3. Claude SEO (plugin do Claude Code): Auditoria completa do seu site.</p>
+<p>4. AI Marketing Skills (skill): O manual de uma agência, em skills.</p>
+<p>5. Resend (conector MCP): Manda e-mail direto do Claude.</p>
+<p>6. GEO-SEO (skill): Pra aparecer nas respostas do ChatGPT.</p>
+<div class="lbl2">Como instalar os 6 do time 4</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Marketing Skills (github.com/coreyhaines31/marketingskills)
+npx skills add coreyhaines31/marketingskills
+
+# 2. Humanizer (github.com/blader/humanizer)
+/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer
+
+# 3. Claude SEO (github.com/AgriciDaniel/claude-seo)
+/plugin marketplace add AgriciDaniel/claude-seo
+/plugin install claude-seo@agricidaniel-claude-seo
+
+# 4. AI Marketing Skills (github.com/ericosiu/ai-marketing-skills)
+npx skills add ericosiu/ai-marketing-skills
+
+# 5. Resend (github.com/resend/resend-mcp)
+claude mcp add --transport http resend https://mcp.resend.com/mcp
+
+# 6. GEO-SEO (github.com/zubair-trabzada/geo-seo-claude)
+# Mac e Linux:
+curl -fsSL https://raw.githubusercontent.com/zubair-trabzada/geo-seo-claude/main/install.sh | bash</div></div>
+<h2>06 · O time de anúncios</h2>
+<p>Compra a atenção: audita cada conta e acha o dinheiro desperdiçado.</p>
+<p>1. Claude Ads (plugin do Claude Code): Todas as contas de anúncio num comando.</p>
+<p>2. Meta Ads MCP (conector MCP): Mexe nos anúncios do Facebook e Instagram.</p>
+<p>3. Google Ads MCP (conector MCP): Conector oficial do Google Ads.</p>
+<p>4. Facebook Ads MCP (conector MCP): Lê as campanhas e acha desperdício.</p>
+<p>5. Search Console MCP (conector MCP): Seus dados reais de busca no Google.</p>
+<p>6. Google Analytics MCP (conector MCP): Dados do GA4 direto no Claude.</p>
+<div class="lbl2">Como instalar os 6 do time 5</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Claude Ads (github.com/AgriciDaniel/claude-ads)
+/plugin install paid-ads --marketplace agricidaniel/claude-ads
+
+# 2. Meta Ads MCP (github.com/pipeboard-co/meta-ads-mcp)
+# endereço do conector (login pela Pipeboard):
+https://meta-ads.mcp.pipeboard.co/
+
+# 3. Google Ads MCP (github.com/googleads/google-ads-mcp)
+# servidor oficial do Google Ads; roda no seu computador ou na nuvem do Google (passo a passo no README)
+
+# 4. Facebook Ads MCP (github.com/gomarble-ai/facebook-ads-mcp-server)
+# instalador pronto no site:
+https://gomarble.ai/mcp
+
+# 5. Search Console MCP (github.com/AminForou/mcp-gsc)
+# está no diretório de conectores do Claude:
+https://claude.ai/directory/5f1bcc22-6374-49e4-82a9-c8f770985dd2
+
+# 6. Google Analytics MCP (github.com/googleanalytics/google-analytics-mcp)
+# pede um projeto no Google Cloud (passo a passo no README):
+claude mcp add analytics-mcp --scope user -e GOOGLE_APPLICATION_CREDENTIALS=... -e GOOGLE_CLOUD_PROJECT=... -- pipx run analytics-mcp</div></div>
+<h2>07 · O time de redes sociais</h2>
+<p>Aparece todo dia: vídeos, ganchos e posts. Não só ideias.</p>
+<p>1. Social Media Skills (plugin do Claude Code): Skills pra criar conteúdo pras redes.</p>
+<p>2. HyperFrames (skill): Edita e cria vídeo conversando.</p>
+<p>3. Remotion (skill): Faz vídeo com código.</p>
+<p>4. Postiz (conector MCP): Agenda posts em todas as redes.</p>
+<p>5. Content Skills (skill): Ganchos e roteiros pra vídeo curto.</p>
+<p>6. ElevenLabs (conector MCP): Narração em qualquer voz.</p>
+<div class="lbl2">Como instalar os 6 do time 6</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Social Media Skills (github.com/charlie947/social-media-skills)
+/plugin marketplace add charlie947/social-media-skills
+/plugin install social-media-skills
+
+# 2. HyperFrames (github.com/heygen-com/hyperframes)
+npx skills add heygen-com/hyperframes
+
+# 3. Remotion (github.com/remotion-dev/remotion)
+npx skills add remotion-dev/skills
+
+# 4. Postiz (github.com/gitroomhq/postiz-app)
+# como ligar o Postiz no Claude:
+https://postiz.com/mcp
+
+# 5. Content Skills (github.com/vyralcontent/content-skills)
+npx skills add vyralcontent/content-skills
+
+# 6. ElevenLabs (elevenlabs.io/docs/eleven-agents/operate/hosted-mcp)
+# conector personalizado (login pela ElevenLabs):
+https://api.elevenlabs.io/v1/mcp</div></div>
+<h2>08 · O time de automação</h2>
+<p>Faz o trabalho chato: conecta seus apps e roda os fluxos por você.</p>
+<p>1. n8n MCP (conector MCP): O Claude monta seus fluxos no n8n.</p>
+<p>2. n8n Skills (plugin do Claude Code): Fluxos do n8n feitos do jeito certo.</p>
+<p>3. Composio (programa aberto): Mais de mil apps numa conexão só.</p>
+<p>4. Browser Use (programa aberto): A IA usa qualquer site por você.</p>
+<p>5. Activepieces (programa aberto): Automações abertas, com MCP.</p>
+<p>6. Playwright MCP (conector MCP): Abre o seu site e testa tudo.</p>
+<div class="lbl2">Como instalar os 6 do time 7</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. n8n MCP (github.com/czlonkowski/n8n-mcp)
+# passo a passo pro Claude Code no README: docs/CLAUDE_CODE_SETUP.md
+
+# 2. n8n Skills (github.com/czlonkowski/n8n-skills)
+/plugin install czlonkowski/n8n-skills
+
+# 3. Composio (github.com/ComposioHQ/composio)
+curl -fsSL https://composio.dev/install | sh
+
+# 4. Browser Use (github.com/browser-use/browser-use)
+# precisa de Python (passo a passo no README)
+
+# 5. Activepieces (github.com/activepieces/activepieces)
+# use na nuvem (activepieces.com) ou instale no seu servidor (README)
+
+# 6. Playwright MCP (github.com/microsoft/playwright-mcp)
+claude mcp add playwright npx @playwright/mcp@latest</div></div>
+<h2>09 · O time de crescimento</h2>
+<p>Vira trabalho em dinheiro: vendas, clientes, loja e pagamentos num lugar só.</p>
+<p>1. Knowledge Work (plugin do Claude Code): Plugins de vendas, finanças e atendimento.</p>
+<p>2. Stripe (conector MCP): Pagamentos, cobranças e receita.</p>
+<p>3. The Agency (programa aberto): Uma agência inteira de especialistas.</p>
+<p>4. Wondel Skills (plugin do Claude Code): Frameworks de livros de negócio.</p>
+<p>5. Twenty (programa aberto): CRM aberto, alternativa ao Salesforce.</p>
+<p>6. Shopify (plugin do Claude Code): Manuais e gestão da sua loja Shopify.</p>
+<div class="lbl2">Como instalar os 6 do time 8</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Knowledge Work (github.com/anthropics/knowledge-work-plugins)
+claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install sales@knowledge-work-plugins
+
+# 2. Stripe (github.com/stripe/ai)
+# conector oficial da Stripe (login pela Stripe):
+https://mcp.stripe.com
+
+# 3. The Agency (github.com/msitarzewski/agency-agents)
+# app pra Mac, Windows e Linux que instala os agentes no Claude Code:
+https://agencyagents.app
+
+# 4. Wondel Skills (github.com/wondelai/skills)
+/plugin marketplace add wondelai/skills
+/plugin install marketing-cro@wondelai-skills
+
+# 5. Twenty (github.com/twentyhq/twenty)
+# o CRM roda na nuvem ou no seu servidor; as skills pro Claude:
+npx skills add https://github.com/twentyhq/twenty/tree/agent-skills --list
+
+# 6. Shopify (github.com/Shopify/Shopify-AI-Toolkit)
+claude plugin install shopify-ai-toolkit@claude-plugins-official</div></div>
+<p>Bônus: pra não virar bagunça
+Comece com 3</p>
+<p>Escolha os 3 itens que resolvem o que você faz toda semana. Instalar os 48 de uma vez enche o Claude de coisa que ele não usa.</p>
+<p>Conector oficial primeiro</p>
+<p>Gmail, Google Agenda e Google Drive já têm conector oficial no Claude. Use esses antes de um servidor que roda no seu computador.</p>
+<p>Desliga o que não usa</p>
+<p>No Claude Code, o /plugin mostra o que está instalado e deixa desativar. No app, os conectores ligam e desligam no + da conversa.</p>
+<p>Cuidado com as suas contas</p>
+<p>Conector de anúncio e de pagamento pode mexer em dinheiro de verdade. Peça pro Claude só ler e te mostrar antes de mudar qualquer coisa.</p>
+<p>Os 48 links e a documentação oficial
+UI UX Pro Max
+Time de design · plugin do Claude Code
+Taste Skill
+Time de design · plugin do Claude Code
+Impeccable
+Time de design · plugin do Claude Code
+Archify
+Time de design · skill
+Understand Anything
+Time de design · plugin do Claude Code
+Diagram Design
+Time de design · skill
+Agent Reach
+Time de pesquisa · skill
+Last 30 Days
+Time de pesquisa · plugin do Claude Code
+Graphify
+Time de pesquisa · conector MCP
+Firecrawl
+Time de pesquisa · conector MCP
+Exa
+Time de pesquisa · plugin do Claude Code
+Context7
+Time de pesquisa · conector MCP
+Superpowers
+Time do escritório · plugin do Claude Code
+Ponytail
+Time do escritório · plugin do Claude Code
+Skills da Anthropic
+Time do escritório · plugin do Claude Code
+Caveman
+Time do escritório · plugin do Claude Code
+Claude-Mem
+Time do escritório · plugin do Claude Code
+Google Workspace
+Time do escritório · conector MCP
+Marketing Skills
+Time de marketing · skill
+Humanizer
+Time de marketing · plugin do Claude Code
+Claude SEO
+Time de marketing · plugin do Claude Code
+AI Marketing Skills
+Time de marketing · skill
+Resend
+Time de marketing · conector MCP
+GEO-SEO
+Time de marketing · skill
+Claude Ads
+Time de anúncios · plugin do Claude Code
+Meta Ads MCP
+Time de anúncios · conector MCP
+Google Ads MCP
+Time de anúncios · conector MCP
+Facebook Ads MCP
+Time de anúncios · conector MCP
+Search Console MCP
+Time de anúncios · conector MCP
+Google Analytics MCP
+Time de anúncios · conector MCP
+Social Media Skills
+Time de redes sociais · plugin do Claude Code
+HyperFrames
+Time de redes sociais · skill
+Remotion
+Time de redes sociais · skill
+Postiz
+Time de redes sociais · conector MCP
+Content Skills
+Time de redes sociais · skill
+ElevenLabs
+Time de redes sociais · conector MCP
+n8n MCP
+Time de automação · conector MCP
+n8n Skills
+Time de automação · plugin do Claude Code
+Composio
+Time de automação · programa aberto
+Browser Use
+Time de automação · programa aberto
+Activepieces
+Time de automação · programa aberto
+Playwright MCP
+Time de automação · conector MCP
+Knowledge Work
+Time de crescimento · plugin do Claude Code
+Stripe
+Time de crescimento · conector MCP
+The Agency
+Time de crescimento · programa aberto
+Wondel Skills
+Time de crescimento · plugin do Claude Code
+Twenty
+Time de crescimento · programa aberto
+Shopify
+Time de crescimento · plugin do Claude Code
+Instalar plugins no Claude Code
+Documentação oficial
+Conectar MCP no Claude Code
+Documentação oficial
+Usar skills no Claude
+Central de ajuda do Claude
+Conectores personalizados
+Central de ajuda do Claude
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instala pela lista, instala pelo problema. Pensa na tarefa que mais te toma tempo na semana, acha o time dela aqui e começa por um item só. Quando ele virar hábito, você puxa o próximo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max Time de design · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/Leonxlnx/taste-skill">Taste Skill Time de design · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/pbakaus/impeccable">Impeccable Time de design · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/tt-a1i/archify">Archify Time de design · skill</a><span>github.com</span></li><li><a href="https://github.com/Egonex-AI/Understand-Anything">Understand Anything Time de design · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/cathrynlavery/diagram-design">Diagram Design Time de design · skill</a><span>github.com</span></li><li><a href="https://github.com/Panniantong/Agent-Reach">Agent Reach Time de pesquisa · skill</a><span>github.com</span></li><li><a href="https://github.com/mvanhorn/last30days-skill">Last 30 Days Time de pesquisa · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/Graphify-Labs/graphify">Graphify Time de pesquisa · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/firecrawl/firecrawl-mcp-server">Firecrawl Time de pesquisa · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/exa-labs/exa-mcp-server">Exa Time de pesquisa · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/upstash/context7">Context7 Time de pesquisa · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/obra/superpowers">Superpowers Time do escritório · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/DietrichGebert/ponytail">Ponytail Time do escritório · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/anthropics/skills">Skills da Anthropic Time do escritório · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/JuliusBrussee/caveman">Caveman Time do escritório · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/thedotmack/claude-mem">Claude-Mem Time do escritório · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/taylorwilsdon/google_workspace_mcp">Google Workspace Time do escritório · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/coreyhaines31/marketingskills">Marketing Skills Time de marketing · skill</a><span>github.com</span></li><li><a href="https://github.com/blader/humanizer">Humanizer Time de marketing · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/AgriciDaniel/claude-seo">Claude SEO Time de marketing · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/ericosiu/ai-marketing-skills">AI Marketing Skills Time de marketing · skill</a><span>github.com</span></li><li><a href="https://github.com/resend/resend-mcp">Resend Time de marketing · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/zubair-trabzada/geo-seo-claude">GEO-SEO Time de marketing · skill</a><span>github.com</span></li><li><a href="https://github.com/AgriciDaniel/claude-ads">Claude Ads Time de anúncios · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/pipeboard-co/meta-ads-mcp">Meta Ads MCP Time de anúncios · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/googleads/google-ads-mcp">Google Ads MCP Time de anúncios · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/gomarble-ai/facebook-ads-mcp-server">Facebook Ads MCP Time de anúncios · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/AminForou/mcp-gsc">Search Console MCP Time de anúncios · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/googleanalytics/google-analytics-mcp">Google Analytics MCP Time de anúncios · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/charlie947/social-media-skills">Social Media Skills Time de redes sociais · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames Time de redes sociais · skill</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/remotion">Remotion Time de redes sociais · skill</a><span>github.com</span></li><li><a href="https://github.com/gitroomhq/postiz-app">Postiz Time de redes sociais · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/vyralcontent/content-skills">Content Skills Time de redes sociais · skill</a><span>github.com</span></li><li><a href="https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp">ElevenLabs Time de redes sociais · conector MCP</a><span>elevenlabs.io</span></li><li><a href="https://github.com/czlonkowski/n8n-mcp">n8n MCP Time de automação · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/czlonkowski/n8n-skills">n8n Skills Time de automação · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/ComposioHQ/composio">Composio Time de automação · programa aberto</a><span>github.com</span></li><li><a href="https://github.com/browser-use/browser-use">Browser Use Time de automação · programa aberto</a><span>github.com</span></li><li><a href="https://github.com/activepieces/activepieces">Activepieces Time de automação · programa aberto</a><span>github.com</span></li><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP Time de automação · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/anthropics/knowledge-work-plugins">Knowledge Work Time de crescimento · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/stripe/ai">Stripe Time de crescimento · conector MCP</a><span>github.com</span></li><li><a href="https://github.com/msitarzewski/agency-agents">The Agency Time de crescimento · programa aberto</a><span>github.com</span></li><li><a href="https://github.com/wondelai/skills">Wondel Skills Time de crescimento · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://github.com/twentyhq/twenty">Twenty Time de crescimento · programa aberto</a><span>github.com</span></li><li><a href="https://github.com/Shopify/Shopify-AI-Toolkit">Shopify Time de crescimento · plugin do Claude Code</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Instalar plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar MCP no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp">Conectores personalizados Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.instagram.com/p/DgxRh2jjgkq/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

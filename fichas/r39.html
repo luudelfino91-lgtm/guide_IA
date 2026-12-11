@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r39 · Seus textos com IA soando como você</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Seus textos com IA soando como você</h1><p class="meta-line"><span class="id">r39</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r39/obrigado">ver original</a></p><div class="raw"><p>Quase todo texto que sai da IA tem as mesmas manias: o “não é X, é Y”, o travessão em toda pausa, a frase que anuncia em vez de dizer, as palavras infladas, tudo de três em três, frases curtinhas em sequência, nunca tomar partido e emoji, negrito e hashtag sobrando. Quem lê bate o olho e percebe.</p>
+<p>A ideia deste guia é ensinar isso ao Claude uma vez só. Ele lê a página da Wikipédia que junta os sinais de texto gerado por IA, você confere a lista e transforma tudo numa skill: um arquivo de instruções que o Claude guarda e usa sempre que você pede um texto. A sua skill vai se chamar humano.</p>
+<p>O que você precisa ter: uma conta no Claude (as skills funcionam do plano grátis ao Enterprise) com a opção Criar e editar arquivos ligada (em inglês, Code execution and file creation), em Configurações &gt; Recursos (Settings &gt; Capabilities). Pro passo 1, a pesquisa na web precisa estar ligada: no + do campo de mensagem, em Pesquisa na web (na versão nova do Claude não tem botão, ele pesquisa sozinho quando precisa).</p>
+<p>Os 4 passos, com os prompts</p>
+<h2>01 · Passo 1: pede pro Claude ler os sinais de texto de IA</h2>
+<p>A página da Wikipédia que junta os padrões</p>
+<p>Os editores da Wikipédia mantêm uma página com os sinais que mais aparecem em texto gerado por IA, com exemplos. Tem versão em português. Abra uma conversa nova, confira se a pesquisa na web está ligada e mande o prompt.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero que você humanize meus textos pra não soarem como IA. Lê esta página da Wikipédia inteira:
+https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:Sinais_de_texto_gerado_por_intelig%C3%AAncia_artificial
+
+Depois me lista todos os padrões que ela mostra, agrupados por tipo (conteúdo, linguagem, estilo, formatação). Pra cada padrão, me dá:
+1. O nome em português simples.
+2. Um exemplo curto de como a IA escreve.
+3. Como uma pessoa diria a mesma coisa.
+
+Não inventa padrão que não está na página. Se a página não abrir, me avisa em vez de responder de memória.</div></div>
+<p>A página é longa. No plano grátis, mandar um link grande gasta uma parte maior do seu limite, então faça isso numa conversa só e siga pro passo 2 nela mesma.</p>
+<h2>02 · Passo 2: ele te devolve a lista de padrões</h2>
+<p>Você confere e acrescenta os seus</p>
+<p>O Claude vai trazer coisas como ênfase exagerada na importância (“um papel crucial”, “marca indelével”), linguagem de propaganda (“vibrante”, “inovador”), paralelismo negativo (“não apenas X, mas também Y”) e regra de três. Leia com calma e peça pra juntar com os 8 sinais do carrossel e com as manias que você já percebeu nos seus textos.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Junta essa lista com estes 8 sinais, sem repetir:
+1. O “não é X, é Y”.
+2. Travessão em toda pausa.
+3. Frase que anuncia em vez de dizer (“vale ressaltar que”, “e aqui está o segredo”).
+4. Palavras infladas (“desbloqueie todo o seu potencial”).
+5. Tudo de três em três.
+6. Frases curtinhas em sequência.
+7. Nunca se posicionar (“as duas opções têm suas vantagens”).
+8. Emoji, negrito e hashtag genéricos.
+
+Acrescenta também estas manias que eu percebo nos meus textos: [ESCREVA AS SUAS OU APAGUE ESTA LINHA].
+
+Me devolve a lista final, curta, só com o nome de cada padrão e um exemplo de antes e depois.</div></div>
+<p>Se algum item não faz sentido pro que você escreve (por exemplo, regras de formatação da própria Wikipédia), peça pra tirar. A lista boa é a que serve pros seus textos.</p>
+<h2>03 · Passo 3: transforma a lista na sua skill “humano”</h2>
+<p>O Claude escreve o arquivo e te entrega em ZIP</p>
+<p>Uma skill é uma pasta com um arquivo SKILL.md dentro. O começo do arquivo tem o nome (até 64 caracteres) e a descrição (até 200), que é o que o Claude lê pra saber quando usar a skill. O resto são as instruções. Ainda na mesma conversa, mande:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Transforma essa lista final numa skill chamada humano, pra escrever e revisar meus textos sem esses padrões.
+- Cria a pasta humano com o arquivo SKILL.md dentro.
+- No começo do arquivo, coloca name: humano e uma description de até 200 caracteres dizendo que a skill deve ser usada sempre que eu pedir pra escrever ou revisar post, legenda, roteiro, e-mail ou qualquer texto meu.
+- Nas instruções, coloca a lista de padrões com os exemplos de antes e depois e uma última etapa de revisão: antes de me entregar qualquer texto, relê e reescreve toda frase que cair num dos padrões.
+- Escreve tudo em português do Brasil, com linguagem simples.
+No fim, me entrega a pasta em ZIP, com a pasta humano na raiz do ZIP, pra eu subir no Claude.</div></div>
+<p>Baixe o ZIP e suba no Claude: Personalizar &gt; Skills (Customize &gt; Skills), no +, em Criar skill e Enviar uma skill (Upload a skill). Se o seu menu lateral já mostra Plugins, o caminho é Plugins &gt; Adicionar &gt; Enviar plugin (Add &gt; Upload plugin). Depois, confira se a skill humano está ligada na lista.</p>
+<h2>04 · Passo 4: pede cada texto com a skill humano</h2>
+<p>Pra escrever do zero ou revisar o que você já tem</p>
+<p>O Claude usa a skill sozinho quando o pedido combina com a descrição. Pra garantir, cite a skill no pedido.</p>
+<div class="lbl2">Prompts pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Pra escrever um texto novo:
+Usa a skill humano e escreve a legenda do meu próximo post sobre [ASSUNTO]. Meu negócio: [O QUE VOCÊ VENDE E PRA QUEM]. Tom: [EX.: PRÓXIMO, DIRETO, BEM-HUMORADO].
+
+Pra revisar um texto que você já tem:
+Usa a skill humano e revisa o texto abaixo. Me mostra cada frase que cai num dos padrões, o padrão que ela usa e como fica reescrita. No fim, me entrega o texto inteiro revisado.
+
+[COLE O SEU TEXTO AQUI]</div></div>
+<p>Se você usa o Claude Code, a mesma skill funciona lá: salve a pasta em ~/.claude/skills/humano/ (o arquivo fica em ~/.claude/skills/humano/SKILL.md) e digite /humano antes do pedido.</p>
+<h2>05 · Atalho: a skill “humano” pronta pra copiar</h2>
+<p>Pra quem quer pular direto pro fim</p>
+<p>Se preferir, use esta versão já pronta com os 8 sinais do carrossel. Crie uma pasta chamada humano, salve o texto abaixo num arquivo SKILL.md dentro dela, compacte a pasta em ZIP e suba como no passo 3. Dá pra pedir ao Claude: cria essa skill pra mim em ZIP e colar o texto.</p>
+<div class="lbl2">SKILL.md pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: humano
+description: Escreve e revisa textos sem cara de IA. Use sempre que eu pedir pra escrever ou revisar post, legenda, roteiro, e-mail ou qualquer texto meu.
+---
+
+# Humano
+
+Escreva como uma pessoa conversando, em português do Brasil, com palavras simples. Antes de entregar qualquer texto, releia e reescreva toda frase que cair num destes padrões.
+
+## Os padrões que você nunca usa
+
+1. **“Não é X, é Y.”** Diga direto o que é.
+   - Evite: “Minha loja não é só de velas, é um estilo de vida.”
+   - Prefira: “Faço velas de soja à mão, uma por uma.”
+2. **Travessão em toda pausa.** Use vírgula, ponto ou parênteses.
+   - Evite: “Meu método — simples e testado — funciona.”
+   - Prefira: “Meu método é simples e funciona.”
+3. **Frase que anuncia em vez de dizer.** Corte o anúncio e diga a coisa.
+   - Evite: “E aqui está o segredo: vale ressaltar que…”
+   - Prefira: “Respondo as mensagens no mesmo dia.”
+4. **Palavras infladas.** Troque a promessa vaga por algo concreto.
+   - Evite: “Desbloqueie todo o potencial da sua marca.”
+   - Prefira: “Faça as suas 10 primeiras vendas pelo Instagram.”
+5. **Tudo de três em três.** Use uma ideia só, ou duas.
+   - Evite: “Venda mais. Venda melhor. Venda sem medo.”
+   - Prefira: “Venda mais este mês.”
+6. **Frases curtinhas em sequência.** Junte numa frase normal.
+   - Evite: “Abri minha loja. Tive medo. Fiz mesmo assim.”
+   - Prefira: “Abri minha loja mesmo com medo.”
+7. **Nunca se posicionar.** Recomende uma opção e diga por quê.
+   - Evite: “As duas opções têm suas vantagens.”
+   - Prefira: “Pro seu negócio, eu recomendo o Instagram.”
+8. **Emoji, negrito e hashtag genéricos.** Só use se eu pedir.
+   - Evite: “✨ Seu momento é AGORA 🚀 #Sucesso #Empreender”
+   - Prefira: “Seu momento é agora.”
+
+## Também evite
+
+- Exagerar a importância (“um papel crucial”, “marca indelével”, “ponto de virada decisivo”).
+- Linguagem de propaganda (“vibrante”, “inovador”, “no coração de”).
+- Conclusões prontas sobre “desafios e perspectivas futuras”.
+
+## Revisão final
+
+Antes de entregar, leia o texto em voz alta na cabeça. Se uma frase soa como anúncio ou como robô, reescreva do jeito que eu falaria pra um amigo.</div></div>
+<p>Depois de alguns textos, ajuste a skill com as suas palavras: abra a skill em Personalizar &gt; Skills ou peça ao Claude acrescenta na skill humano que eu nunca uso a palavra X.</p>
+<p>Bônus: pra skill acertar de primeira
+Mostre como você escreve</p>
+<p>Cole 2 ou 3 textos seus de verdade (uma legenda que deu certo, uma mensagem pra cliente) e peça ao Claude pra acrescentar na skill uma seção “Como eu escrevo”, com o seu jeito de falar.</p>
+<p>Uma skill, uma tarefa</p>
+<p>A humano só cuida de soar como gente. Pra roteiro de Reels ou e-mail de venda, crie outras skills e deixe a humano como revisão no fim.</p>
+<p>A descrição é o gatilho</p>
+<p>Se o Claude não usa a skill sozinho, deixe a descrição mais clara sobre quando usar (até 200 caracteres) e teste com pedidos diferentes.</p>
+<p>Nenhum sinal sozinho prova nada</p>
+<p>A própria página da Wikipédia avisa que um sinal isolado, como o travessão, não prova que o texto é de IA: gente também usa. O objetivo não é enganar ninguém, é o texto soar como você.</p>
+<p>DICA DO GUTIN</p>
+<p>A skill tira as manias da IA, mas quem dá o tom é você. Antes de postar, leia o texto em voz alta: se você não falaria daquele jeito, peça pro Claude reescrever do jeito que eu falo e cole uma mensagem sua como exemplo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://pt.wikipedia.org/wiki/Wikip%C3%A9dia:Sinais_de_texto_gerado_por_intelig%C3%AAncia_artificial">Sinais de texto gerado por IA Wikipédia em português</a><span>pt.wikipedia.org</span></li><li><a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Signs of AI writing Wikipédia em inglês (versão original)</a><span>en.wikipedia.org</span></li><li><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Como usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">Como criar skills personalizadas Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/10684626-enable-and-use-web-search">Pesquisa na web no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.instagram.com/p/DgxrFE8iUk6/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

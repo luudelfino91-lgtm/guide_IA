@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r41 · As skills e os pedidos pra editar seus Reels com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As skills e os pedidos pra editar seus Reels com o Claude</h1><p class="meta-line"><span class="id">r41</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r41/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: você escreve uma vez como gosta dos seus vídeos (o kit de edição), ensina isso ao Claude numa skill, e a cada gravação nova só pede: edita esse vídeo.</p>
+<p>Pra ser claro sobre quem faz o quê: quem edita é o Claude Code, a versão do Claude que trabalha nos arquivos do seu computador. Ele usa um programa gratuito chamado ffmpeg pra cortar, legendar e exportar. O vídeo não sai do seu computador, então não tem limite de tamanho de upload.</p>
+<p>O Claude Code vem nos planos pagos do Claude (Pro, Max, Ultra, Team e Enterprise). O plano grátis não tem.</p>
+<p>O passo a passo</p>
+<h2>01 · 1. Abra o Claude Code numa pasta só pro vídeo</h2>
+<p>Instalação</p>
+<p>Crie uma pasta, por exemplo meu-reel na Mesa. Depois abra o Terminal e rode os comandos abaixo, um de cada vez. Se preferir não usar o Terminal, o Claude Code também existe no app de desktop do Claude: escolha a mesma pasta lá.</p>
+<p>Não sabe instalar o ffmpeg? Abra o Claude Code e peça: confere se o ffmpeg está instalado e, se não estiver, me ajuda a instalar.</p>
+<div class="lbl2">Comandos · instalar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Instale o Claude Code (Mac ou Linux)
+curl -fsSL https://claude.ai/install.sh | bash
+# No Windows (PowerShell): winget install Anthropic.ClaudeCode
+
+# 2. Instale o ffmpeg, o programa que corta e exporta o vídeo
+# No Mac (precisa do Homebrew):
+brew install ffmpeg
+# No Windows: winget install Gyan.FFmpeg
+
+# 3. Entre na pasta do vídeo e abra o Claude Code
+cd ~/Desktop/meu-reel
+claude</div></div>
+<h2>02 · 2. Monte o seu kit de edição</h2>
+<p>Modelo do kit</p>
+<p>Crie a pasta kit-de-edicao e, dentro dela, um arquivo estilo.md com o modelo abaixo. Troque o que está entre colchetes pelo seu jeito. Ponha os 3 Reels que você quer imitar em referencias/.</p>
+<p>Não sabe descrever o seu estilo? Use o pedido 3, no passo 7: o Claude monta o kit olhando as suas referências.</p>
+<div class="lbl2">kit-de-edicao/estilo.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Kit de edição: [nome da sua marca]
+
+## Referências
+- referencias/ref1.mp4: [o que eu gosto nele: ex. legenda grande no meio da tela]
+- referencias/ref2.mp4: [ex. corte rápido e zoom nas frases fortes]
+- referencias/ref3.mp4: [ex. música baixinha e final com o meu @]
+
+## Fonte e cores
+- Fonte da legenda: [ex. Montserrat Bold]
+- Cor do texto: [ex. branco #FFFFFF com contorno preto]
+- Cor de destaque: [ex. amarelo #FCFAA4]
+- Logo: materiais/logo.png
+
+## Legendas
+- No máximo 3 palavras por vez, em [MAIÚSCULAS / normal]
+- Posição: [ex. um pouco abaixo do meio da tela, longe do texto do Instagram]
+- Palavra-chave de cada frase em destaque, na cor de destaque
+
+## Ritmo
+- Sem silêncio entre as frases
+- Um corte ou mudança de enquadramento a cada 2 ou 3 segundos
+- Regravações e frases incompletas saem: fica só a melhor versão
+
+## Música e efeitos
+- Música: materiais/musica.mp3, sempre bem por baixo da voz
+- Efeitos: [ex. um &quot;pop&quot; quando entra uma palavra em destaque], sem exagero
+
+## Logo e final
+- Marca d&#x27;água: logo pequeno no canto [de cima, à direita]
+- Final: [ex. 2 segundos com &quot;Me segue pra mais&quot; e o meu @]</div></div>
+<h2>03 · 3. Instale a skill de edição</h2>
+<p>A skill completa</p>
+<p>A skill é um arquivo de instruções que o Claude Code segue sempre que o assunto aparece. Crie as pastas .claude/skills/edicao-de-reels/ dentro da pasta do vídeo e salve o texto abaixo num arquivo chamado SKILL.md.</p>
+<p>Quer usar em todos os seus vídeos? Salve em ~/.claude/skills/edicao-de-reels/SKILL.md (a pasta .claude da sua pasta de usuário). Pra chamar direto, digite /edicao-de-reels no Claude Code.</p>
+<div class="lbl2">SKILL.md · edicao-de-reels</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: edicao-de-reels
+description: Edita gravações de Reels no estilo do meu kit de edição. Use quando eu pedir para editar, cortar ou legendar um vídeo desta pasta.
+---
+
+# Edição de Reels
+
+Você edita vídeos verticais pro Instagram usando o ffmpeg, no meu computador.
+
+## Antes de cortar
+1. Leia o kit-de-edicao/estilo.md inteiro. Ele manda no estilo.
+2. Confira o vídeo com o ffprobe (duração, tamanho, se está girado).
+3. Transcreva a fala com o tempo de cada palavra e me mostre o texto.
+4. Me mostre o plano: o que sai, o que fica e quanto tempo o vídeo vai ter. Espere o meu ok.
+
+## A edição
+1. Corte os silêncios, os vícios (&quot;né&quot;, &quot;tipo&quot;, &quot;éé&quot;) e as regravações. Nunca corte no meio de uma palavra: deixe uma folga curta antes e depois de cada corte.
+2. Ponha um fade de áudio bem curto em cada corte, pra não estalar.
+3. Legendas com as regras do kit, sincronizadas com a fala, com a palavra-chave em destaque.
+4. Zoom leve ou imagem de apoio (da pasta materiais/) nas frases mais fortes, com a mudança caindo num corte.
+5. Música e efeitos do kit, sempre por baixo da voz.
+6. Logo e final do kit.
+7. Exporte na vertical, 1080x1920, 30 fps, em edit/final.mp4. Nunca altere os arquivos originais.
+
+## Antes de me entregar
+- Assista aos cortes: tire imagens de 1 segundo antes e depois de cada um e confira se nada pula ou fica preto.
+- Confira se nenhuma legenda ficou escondida.
+- Me diga a duração final e o que você mudou.</div></div>
+<h2>04 · 4. Prepare o material e junte tudo na pasta</h2>
+<p>A pasta</p>
+<p>Ponha na pasta o vídeo bruto (gravacao.mov, direto do celular) e, em materiais/, as fotos, o logo, a música e os efeitos que podem entrar. A pasta fica assim:</p>
+<p>gravacao.mov · kit-de-edicao/estilo.md · referencias/ · materiais/ · .claude/skills/edicao-de-reels/SKILL.md</p>
+<p>Use só música e imagem que você tem direito de usar.</p>
+<h2>05 · 5. Peça a edição</h2>
+<p>Pedido 1 · editar</p>
+<p>Cole o pedido abaixo no Claude Code. Ele segue a fórmula do carrossel: papel, arquivo, formato, estilo, regras e entrega.</p>
+<p>Ele vai te mostrar o plano antes de cortar: leia, corrija o que quiser e responda pode seguir.</p>
+<div class="lbl2">Pedido 1 · editar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Age como editor profissional de Reels.
+
+ARQUIVO: edita o gravacao.mov desta pasta.
+FORMATO: na vertical, 1080x1920, com até 60 segundos.
+ESTILO: segue o meu kit de edição (kit-de-edicao/estilo.md) e a skill edicao-de-reels.
+REGRAS: corta os silêncios, os vícios e as regravações; legenda com palavras-chave em destaque; zoom nos momentos-chave; música por baixo da voz.
+MATERIAIS: as fotos e os sons estão em materiais/. Usa só o que estiver lá.
+ENTREGA: antes de cortar, me mostra o plano e espera o meu ok. Depois, salva em edit/final.mp4 e me diz a duração e o que mudou.</div></div>
+<h2>06 · 6. Revise e peça os ajustes</h2>
+<p>Pedido 2 · ajustar</p>
+<p>Assista ao edit/final.mp4 inteiro, com som. Confira a legenda palavra por palavra e se nenhum corte pegou o meio de uma palavra.</p>
+<p>Quer mudar alguma coisa? Peça em português, como no modelo abaixo. Ele muda só aquilo e gera de novo.</p>
+<div class="lbl2">Pedido 2 · ajustar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Ficou bom. Agora ajusta só isto:
+1. A legenda está [pequena / alta / rápida demais]: [ex. deixa 15% maior e um pouco mais pra baixo].
+2. Volta a frase &quot;[cole a frase]&quot;, que você cortou e eu quero manter.
+3. A música está alta em [ex. 0:12]: abaixa mais por baixo da voz.
+4. Tira o zoom de [ex. 0:20 a 0:24].
+Gera de novo só com essas mudanças e salva como edit/final_v2.mp4.</div></div>
+<h2>07 · 7. Bônus: o Claude monta o seu kit</h2>
+<p>Pedido 3 · kit pelas referências</p>
+<p>Não sabe descrever o seu estilo? O Claude Code tira imagens dos seus 3 Reels de referência com o ffmpeg, olha cada uma e escreve o kit pra você. Cole o pedido abaixo e, no lugar indicado, o modelo do passo 2.</p>
+<div class="lbl2">Pedido 3 · kit pelas referências</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Na pasta referencias/ tem 3 Reels que eu gosto. Quero montar o meu kit de edição a partir deles.
+
+Pra cada vídeo:
+1. Tire uma imagem a cada 2 segundos com o ffmpeg e olhe as imagens.
+2. Anote: como é a legenda (tamanho, posição, cor, quantas palavras por vez), de quanto em quanto tempo tem corte, se tem zoom ou imagem de apoio e como é o final.
+
+Depois, escreva o kit-de-edicao/estilo.md no mesmo modelo deste arquivo [cole o modelo do kit], juntando o que os 3 têm em comum. Onde eles forem diferentes, me pergunte qual eu prefiro.</div></div>
+<h2>08 · 8. Bônus: 3 skills prontas de vídeo</h2>
+<p>Pra ir além</p>
+<p>video-use (código aberto, licença MIT): edita gravações do começo ao fim, com corte, legenda, cor e animação. Pede uma chave do ElevenLabs pra transcrever a fala. Pra instalar, cole a primeira linha abaixo no Claude Code, que ele faz o resto.</p>
+<p>Remotion: skills oficiais pra criar vídeo e animação com código. HyperFrames (do HeyGen, código aberto): vídeo feito com HTML. Rode os comandos no Terminal, dentro da pasta do vídeo.</p>
+<div class="lbl2">Instalar as skills prontas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># video-use: edição completa de gravações (corta, legenda, cor, animação)
+# Cole no Claude Code e ele instala sozinho:
+Set up https://github.com/browser-use/video-use for me.
+
+# Skills do Remotion (vídeo e animação feitos com código)
+npx skills add remotion-dev/skills
+
+# Skills do HyperFrames (vídeo feito com HTML, do HeyGen)
+npx skills add heygen-com/hyperframes</div></div>
+<p>Skill de terceiros roda comandos no seu computador: instale só de quem você confia e leia o que ela faz.</p>
+<p>Bônus: pra render mais
+Melhore a skill a cada vídeo</p>
+<p>Corrigiu a mesma coisa duas vezes? Peça: põe essa regra na skill edicao-de-reels, pra eu não precisar pedir de novo.</p>
+<p>Um kit, vários vídeos</p>
+<p>Gravou 3 vídeos de uma vez? Ponha todos na pasta e peça: edita os 3, um de cada vez, com o mesmo kit, e me mostra o plano de cada um antes.</p>
+<p>Grave pensando no corte</p>
+<p>Errou uma frase? Pare, respire e fale a frase inteira de novo. A skill fica só com a última versão completa, e o corte sai limpo.</p>
+<p>DICA DO GUTIN</p>
+<p>O segredo não é o pedido, é o kit. Quanto mais claro ele estiver (com exemplos de verdade das suas referências), menos ajuste você pede depois. Comece com um vídeo curto, de uns 30 segundos, pra acertar o estilo antes de editar os longos.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Como criar uma skill Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://ffmpeg.org/download.html">Baixar o ffmpeg ffmpeg.org</a><span>ffmpeg.org</span></li><li><a href="https://github.com/browser-use/video-use">video-use GitHub · Browser Use</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/skills">Skills do Remotion GitHub · Remotion</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames GitHub · HeyGen</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DgxzlpkCeGB/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

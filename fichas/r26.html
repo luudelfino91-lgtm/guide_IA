@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r26 · O mapa da empresa antes dos agentes de IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O mapa da empresa antes dos agentes de IA</h1><p class="meta-line"><span class="id">r26</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r26/obrigado">ver original</a></p><div class="raw"><p>Um estudo do MIT (The GenAI Divide, 2025) analisou mais de 300 projetos de IA de empresas e viu que 95% não tiveram retorno que desse pra medir. O motivo que o estudo aponta: as ferramentas não guardam o contexto e não aprendem com o uso, então nunca entendem como a empresa funciona.</p>
+<p>O mesmo estudo achou gente usando IA por conta própria em mais de 90% das empresas, enquanto só 40% delas pagam uma assinatura oficial. Cada um monta a sua, ninguém compartilha nada, e o que uma pessoa ensina morre no chat dela.</p>
+<p>Este guia é o caminho contrário: primeiro você escreve a empresa num lugar só, o cérebro da empresa, depois mede quanto vale cada tarefa e só então monta o agente da mais cara, lendo esse cérebro. São 5 passos, com o modelo de pastas e o prompt de auditoria prontos pra copiar.</p>
+<p>Do mapa ao primeiro agente</p>
+<h2>01 · Monte a pasta do cérebro</h2>
+<p>Uma pasta pra empresa, uma por setor, um arquivo por tarefa</p>
+<p>Crie esta estrutura no seu computador ou no seu Drive. Os arquivos terminam em .md, que é texto simples: dá pra abrir em qualquer editor e o Claude lê sem problema. Se preferir, use .txt ou documentos comuns.</p>
+<p>Na pasta empresa/ ficam 4 arquivos: oferta.md (o que você vende, pra quem, por quanto e o que entrega), clientes.md (quem compra, o que quer e as dúvidas que mais aparecem), tom-de-voz.md (como a empresa fala, com exemplos) e regras.md (troca, reembolso, prazos, horário e o que nunca prometer). Em setores/, cada tarefa vira um arquivo.</p>
+<p>Comece só com os setores que existem na sua empresa. Dá pra ter um setor só, e tudo bem.</p>
+<div class="lbl2">Modelo de pastas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cerebro-da-empresa/
+├── empresa/
+│   ├── oferta.md
+│   ├── clientes.md
+│   ├── tom-de-voz.md
+│   └── regras.md
+└── setores/
+    ├── vendas/tarefas/
+    │   ├── retornos.md
+    │   └── propostas.md
+    ├── financeiro/tarefas/
+    │   ├── emissao-de-nota.md
+    │   └── folha.md
+    └── operacoes/tarefas/
+        ├── integracao.md
+        └── agenda.md</div></div>
+<p>O regras.md é o que resolve o problema do carrossel: a política de reembolso fica escrita num lugar só, e toda IA que ler o cérebro responde a mesma coisa.</p>
+<h2>02 · Escreva a empresa</h2>
+<p>Deixe o Claude te entrevistar e escrever os arquivos</p>
+<p>Você não precisa escrever do zero. Abra uma conversa no Claude, cole o prompt abaixo e responda as perguntas. No fim, ele entrega o texto dos quatro arquivos da pasta empresa/, pronto pra salvar.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você vai me ajudar a escrever o &quot;cérebro da empresa&quot;: os arquivos que qualquer pessoa ou agente de IA vai ler antes de trabalhar aqui. Me entreviste, uma pergunta por vez, até ter o suficiente para escrever 4 arquivos:
+
+1. oferta.md: o que vendemos, para quem, o preço, o que está incluso e o que não está.
+2. clientes.md: quem compra, o que essa pessoa quer resolver, as objeções e as dúvidas mais comuns.
+3. tom-de-voz.md: como a empresa fala, palavras que usamos, palavras que evitamos e 3 exemplos de mensagem no nosso jeito.
+4. regras.md: políticas da casa (troca, reembolso, prazos, horário de atendimento, formas de pagamento) e o que nunca devemos prometer.
+
+Regras: não invente nada. Se eu não souber responder, escreva [A CONFIRMAR] no lugar. Use frases curtas e linguagem simples. Quando terminar a entrevista, me mostre os 4 arquivos completos, cada um num bloco separado.
+
+Sobre a empresa, pra começar: [DESCREVA EM 2 OU 3 FRASES O QUE A SUA EMPRESA FAZ]</div></div>
+<p>Revise tudo antes de salvar. O cérebro só é bom se estiver certo: o que estiver escrito ali, todo agente vai repetir.</p>
+<h2>03 · Pegue cada tarefa com quem faz</h2>
+<p>Não com o gerente: com quem faz toda semana</p>
+<p>Faça uma lista das tarefas que se repetem em cada setor. Depois, para cada uma, converse 15 minutos com a pessoa que faz e peça pra ela te mostrar como fez da última vez, passo a passo, abrindo as telas que usou. Grave a conversa ou anote.</p>
+<p>Perguntas que ajudam: o que faz essa tarefa começar? Quais programas você abre? Onde você confere se está certo? O que costuma dar errado? Quanto tempo leva por semana? Quem precisa aprovar?</p>
+<p>Depois, cole a transcrição ou as anotações no Claude com o prompt abaixo. Ele devolve o arquivo da tarefa no modelo do carrossel.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Transforme a conversa abaixo no arquivo de uma tarefa da empresa, exatamente neste modelo:
+
+# [Nome da tarefa]
+- Setor:
+- Quem faz:
+- Frequência:
+- Começa quando:
+- Tempo por semana (horas):
+- Programas usados:
+- Passos:
+  1.
+  2.
+  3.
+- Como saber se ficou certo:
+- O que costuma dar errado:
+- Quem aprova:
+
+Use só o que está na conversa. O que não aparecer, marque como [A CONFIRMAR] e, no fim, me liste as perguntas que faltam fazer pra pessoa.
+
+Conversa:
+[COLE AQUI A TRANSCRIÇÃO OU AS SUAS ANOTAÇÕES]</div></div>
+<p>Salve o resultado em setores/&lt;setor&gt;/tarefas/&lt;nome-da-tarefa&gt;.md. Repita para cada tarefa da lista.</p>
+<h2>04 · O prompt de auditoria</h2>
+<p>Dê um valor a cada tarefa e descubra qual agente construir primeiro</p>
+<p>Com os arquivos de tarefa prontos, abra uma conversa nova no Claude, anexe todos eles (ou cole o texto) e mande o prompt abaixo. Ele calcula quanto cada tarefa custa por semana, mostra o que dá e o que não dá pra passar pra um agente e aponta por onde começar.</p>
+<p>Se você ainda não sabe o custo da hora de cada pessoa, faça a conta simples: salário mais encargos do mês, dividido pelas horas trabalhadas no mês.</p>
+<div class="lbl2">Prompt de auditoria</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um consultor de operações. Vou te passar os arquivos de tarefa da minha empresa. Faça uma auditoria para decidir qual agente de IA construir primeiro.
+
+Para cada tarefa:
+1. Calcule o custo semanal: horas por semana x custo da hora de quem faz. Mostre a conta.
+2. Dê uma nota de 1 a 5 para o quanto ela é repetitiva (sempre os mesmos passos).
+3. Dê uma nota de 1 a 5 para o quanto ela está documentada (os passos estão claros no arquivo).
+4. Dê uma nota de 1 a 5 para o risco se der errado (dinheiro, cliente, lei). 5 é o mais arriscado.
+5. Diga o que um agente faria sozinho, o que ele só prepararia para uma pessoa conferir e o que deve continuar com uma pessoa.
+
+Depois:
+- Monte uma tabela com: tarefa, setor, horas/semana, custo da hora, custo semanal, repetitiva, documentada, risco.
+- Ordene da mais valiosa para a menos valiosa, considerando o custo semanal, as notas de repetitiva e documentada e descontando o risco.
+- Aponte a primeira tarefa para virar agente e explique o porquê em 3 frases.
+- Liste o que falta no arquivo dessa tarefa para o agente conseguir fazer o trabalho.
+- Liste as tarefas que ainda não têm arquivo ou estão com [A CONFIRMAR] e o que perguntar para quem faz.
+
+Regras: use só os dados dos arquivos. Não invente horas nem custos: se faltar, marque [A CONFIRMAR] e não ponha a tarefa no ranking.
+
+Custo da hora de cada pessoa:
+[EX.: DANI, FINANCEIRO: R$ 45 | JOÃO, VENDAS: R$ 40]
+
+Arquivos de tarefa:
+[ANEXE OU COLE AQUI]</div></div>
+<p>Os valores do carrossel (R$ 360 por semana nas notas fiscais, por exemplo) são números de exemplo. Os seus saem dessa auditoria.</p>
+<h2>05 · Monte o primeiro agente em cima do cérebro</h2>
+<p>Um projeto do Claude que lê tudo antes de trabalhar</p>
+<p>No Claude, abra Projetos (claude.ai/projects) e clique em + New Project. Dê o nome da tarefa, por exemplo Agente de notas fiscais. Projetos existem em todos os planos; no plano grátis, são até 5.</p>
+<p>No conhecimento do projeto, do lado direito, clique no + e suba os arquivos da pasta empresa/ e o arquivo da tarefa escolhida. Tudo o que está ali vira contexto em toda conversa daquele projeto.</p>
+<p>Depois, clique em Set project instructions e cole as instruções abaixo, trocando o que está entre colchetes. Pronto: cada conversa nesse projeto já começa sabendo como a empresa funciona e como a tarefa é feita.</p>
+<div class="lbl2">Instruções do projeto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é o agente de [NOME DA TAREFA] da [NOME DA EMPRESA]. Antes de responder, leia os arquivos do conhecimento do projeto: oferta.md, clientes.md, tom-de-voz.md, regras.md e [ARQUIVO DA TAREFA].md.
+
+Siga os passos do arquivo da tarefa, na ordem. Use o tom de voz da empresa. Respeite as regras.md: nunca prometa nada que não esteja lá.
+
+Quando faltar uma informação, pergunte em vez de inventar. Quando o passo envolver dinheiro, cliente ou envio de algo para fora da empresa, prepare tudo e peça a minha aprovação antes. No fim de cada entrega, mostre um checklist com o que foi feito e o que ficou pendente.</div></div>
+<p>Ensinou algo novo ao agente? Atualize o arquivo no cérebro, não só a conversa. Assim o próximo agente já nasce sabendo.</p>
+<p>Nos planos Team e Enterprise, o projeto pode ser compartilhado com a equipe: todo mundo usa o mesmo cérebro e recebe a mesma resposta.</p>
+<p>Bônus: pra o cérebro funcionar de verdade
+Um dono para cada arquivo</p>
+<p>Quem faz a tarefa é quem atualiza o arquivo dela. Mudou o processo, muda o arquivo no mesmo dia.</p>
+<p>Comece pequeno</p>
+<p>Os quatro arquivos da empresa e uma tarefa já bastam pro primeiro agente. O resto você completa aos poucos.</p>
+<p>O segundo agente sai mais rápido</p>
+<p>Ele lê o mesmo cérebro. Você só escreve o arquivo da nova tarefa e cria outro projeto com os mesmos arquivos da empresa.</p>
+<p>Nada de senha no cérebro</p>
+<p>Não ponha senha, dado de cartão nem informação pessoal de cliente nos arquivos. Escreva onde a informação fica, não a informação.</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pelo agente mais legal, comece pelo mais caro. Rode o prompt de auditoria antes de construir qualquer coisa: em uma tarde você sai com o mapa da empresa e sabe exatamente qual agente paga a conta primeiro.</p></div><h2>Links</h2><ul class="links"><li><a href="https://www.theregister.com/2025/08/18/generative_ai_zero_return_95_percent">O estudo do MIT: 95% sem retorno The Register (em inglês)</a><span>theregister.com</span></li><li><a href="https://fortune.com/2025/08/19/shadow-ai-economy-mit-study-genai-divide-llm-chatbots/">O uso de IA por conta própria (90% x 40%) Fortune (em inglês)</a><span>fortune.com</span></li><li><a href="https://support.claude.com/en/articles/9517075-what-are-projects">O que são os Projetos do Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">Como criar e organizar um projeto Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.instagram.com/p/Dgwz0tgjqJT/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

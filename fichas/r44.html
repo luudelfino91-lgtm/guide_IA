@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r44 · Seu livro vira uma skill do Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Seu livro vira uma skill do Claude</h1><p class="meta-line"><span class="id">r44</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r44/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um manual que o Claude consulta sozinho quando precisa. O book-to-skill pega um livro seu (ou uma pasta de documentos) e transforma num manual desses: um arquivo principal com as ideias e o índice, um arquivo por capítulo, um glossário dos termos-chave, uma lista das técnicas e padrões do livro e uma colinha com regras rápidas.</p>
+<p>A vantagem: em vez de colar o livro inteiro na conversa, o Claude abre só o capítulo do que você perguntou. Gasta menos e responde a partir do texto do seu livro, não da memória geral dele.</p>
+<p>O que você precisa: o Claude Code instalado, o git e o Python 3 no computador. O projeto é grátis e de código aberto (licença MIT) e não é da Anthropic. Ele aceita PDF, EPUB, Word (DOCX), Markdown, TXT, HTML, RTF e MOBI.</p>
+<p>Direitos autorais: use um livro que você tem (comprou, escreveu ou que tem licença aberta), pra uso pessoal. A skill gerada de um livro de outra pessoa não se compartilha nem se publica. O próprio projeto pede isso.</p>
+<p>Passo a passo</p>
+<h2>01 · Confere se tem git e Python</h2>
+<p>Os dois são grátis</p>
+<p>Abra o Terminal e rode os dois comandos abaixo. Se cada um mostrar um número de versão, está tudo certo. No Mac, se aparecer uma janela pedindo pra instalar as ferramentas de desenvolvedor, aceite: ela instala os dois.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git --version
+python3 --version</div></div>
+<h2>02 · Instala o book-to-skill</h2>
+<p>Uma vez só</p>
+<p>Este comando baixa o projeto direto pra pasta de skills do Claude Code. A partir daí, o comando /book-to-skill aparece dentro do Claude Code.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/virgiliojr94/book-to-skill.git ~/.claude/skills/book-to-skill</div></div>
+<h2>03 · Testa os formatos</h2>
+<p>Opcional, mas evita surpresa</p>
+<p>Quer ver se o seu computador já lê todos os formatos? Rode o teste abaixo no Terminal. Ele mostra o que já funciona e o comando pra instalar o que falta.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">python3 ~/.claude/skills/book-to-skill/scripts/extract.py --check</div></div>
+<h2>04 · Separa o seu livro</h2>
+<p>Um arquivo que você tem</p>
+<p>Crie uma pasta, por exemplo Livros dentro da sua pasta de usuário, e ponha o arquivo lá. Nomes sem espaço e sem acento evitam problema, tipo habitos.pdf.</p>
+<p>PDF escaneado (foto das páginas) não tem texto pra ler. O projeto para logo no começo e avisa. Nesse caso, passe o arquivo antes num programa de OCR, que reconhece o texto da imagem.</p>
+<h2>05 · Transforma o livro em skill</h2>
+<p>Dentro do Claude Code</p>
+<p>Abra o Claude Code (comando claude no Terminal) e mande o comando abaixo. O primeiro endereço é o seu arquivo; a última palavra é o nome que a skill vai ter.</p>
+<div class="lbl2">Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/book-to-skill ~/Livros/habitos.pdf habitos</div></div>
+<p>No caminho, o Claude pergunta se o livro é técnico (com código, tabelas, fórmulas) ou mais de texto, e pra que você quer a skill. Antes de gerar, ele mostra uma estimativa de quanto vai gastar e espera você confirmar. Livro grande leva um tempo: deixe ele trabalhar.</p>
+<p>Também dá pra juntar vários arquivos numa skill só: no lugar do arquivo, aponte pra uma pasta inteira, tipo ~/Livros/marketing/.</p>
+<h2>06 · Abre uma sessão nova e usa</h2>
+<p>A skill tem o nome que você deu</p>
+<p>Feche o Claude Code e abra de novo. Agora a skill aparece como comando. Sozinho, ele carrega as ideias principais; com uma pergunta, ele procura o capítulo certo:</p>
+<div class="lbl2">Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/habitos
+/habitos o que o capítulo 5 ensina?
+/habitos &quot;quais capítulos você tem?&quot;</div></div>
+<p>Onde ela fica: o projeto salva a skill em ~/.agents/skills/habitos e cria um atalho em ~/.claude/skills/habitos, que é onde o Claude Code procura. No fim, ele avisa se o atalho deu certo.</p>
+<h2>07 · Pedido 1: o resumo que você vai reler</h2>
+<p>Pra fixar o livro</p>
+<p>Troque habitos pelo nome da sua skill:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/habitos me explica as 5 ideias mais importantes do livro, cada uma em 3 linhas, com um exemplo do dia a dia e o capítulo de onde ela vem.</div></div>
+<h2>08 · Pedido 2: um capítulo de cada vez</h2>
+<p>Estudo sem pressa</p>
+<p>Bom pra ler junto com o livro:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/habitos me explica o capítulo 3 como se eu nunca tivesse lido: a ideia central, os passos que o autor ensina e o erro mais comum de quem tenta aplicar.</div></div>
+<h2>09 · Pedido 3: me testa</h2>
+<p>Pra ver se aprendeu mesmo</p>
+<p>O Claude vira professor do seu livro:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/habitos me faz 5 perguntas sobre o livro, uma por vez. Espera a minha resposta, me corrige e diz em que capítulo está a resposta certa.</div></div>
+<h2>10 · Pedido 4: aplica no meu caso</h2>
+<p>O livro trabalhando pra você</p>
+<p>Descreva a sua situação no lugar dos colchetes:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/habitos usando só o que o livro ensina, me ajuda com isto: [descreva sua situação]. Me diz qual técnica do livro serve, por quê, e um plano de 7 dias pra aplicar.</div></div>
+<h2>11 · Pedido 5: onde o livro fala disso?</h2>
+<p>Achar um conceito rápido</p>
+<p>Pra quando você lembra da ideia, mas não do capítulo:</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/habitos em que capítulo o autor fala de [assunto]? Me resume o que ele diz e lista os termos do glossário ligados a isso.</div></div>
+<p>Bônus: pra tirar mais do seu livro
+Não é só livro</p>
+<p>Funciona com qualquer texto que você relê muito: o manual da sua empresa, o guia da sua marca, uma pasta de artigos, as anotações de um curso. Aponta pra pasta e dá um nome.</p>
+<p>Acrescenta material depois</p>
+<p>Chegou um texto novo sobre o mesmo assunto? Rode o /book-to-skill com o arquivo novo e, no lugar do nome, o endereço da skill que já existe, tipo ~/.claude/skills/habitos. Ele junta tudo na mesma skill.</p>
+<p>Usar no app do Claude</p>
+<p>Skill também funciona no app e no site do Claude. Compacte a pasta da skill em .zip e envie em Plugins › Add › Upload plugin (ou, se ainda aparecer, Customize › Skills › + › Upload a skill). Antes, ative Code execution and file creation nas configurações.</p>
+<p>Fica só com você</p>
+<p>Na hora de terminar, o projeto oferece publicar a skill no GitHub, como privada. Skill de livro de outra pessoa não vira pública: deixe privada ou não publique.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece com um livro que você já leu e conhece bem. Assim você confere se a skill acertou as ideias antes de confiar nela pra um livro novo. E sempre peça em que capítulo está isso: se a resposta não aponta pro livro, desconfie e vá conferir.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/virgiliojr94/book-to-skill">book-to-skill Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/virgiliojr94/book-to-skill/blob/master/docs/usage.md">Como usar (em inglês) Documentação do projeto</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Skills no app do Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.instagram.com/p/DgyAU-5iQyF/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

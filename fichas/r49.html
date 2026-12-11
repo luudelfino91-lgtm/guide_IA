@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r49 · Mais 4 usos novos da IA, pra fazer com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Mais 4 usos novos da IA, pra fazer com o Claude</h1><p class="meta-line"><span class="id">r49</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r49/obrigado">ver original</a></p><div class="raw"><p>Os 4 casos do carrossel existem de verdade: um aparelhinho que pausa a TV quando o Claude Code termina, uma câmera de passarinho de US$ 30 que o Claude Code programou inteira, um quadro Primeiro/Depois feito com o Claude num hackathon de educação e um app pro Mac que dá bronca em quem mexe no rosto. Aqui está uma versão de cada um que você consegue fazer em casa, com o Claude fazendo a parte do código.</p>
+<p>Os 4 usam o Claude Code dentro do app do Claude, na aba Code. Ele trabalha numa pasta do seu computador: cria os arquivos, roda os comandos e te mostra o resultado, sem você abrir o terminal. O Claude Code é dos planos pagos (Pro, Max, Ultra, Team ou Enterprise).</p>
+<p>Em todos, o jeito é o mesmo: você copia o pedido, cola na conversa e responde às perguntas dele. Se algo não funcionar, conte o que apareceu na tela com as suas palavras, e ele conserta.</p>
+<p>Passo a passo</p>
+<h2>01 · Antes de tudo: abra o Claude Code</h2>
+<p>Uma vez só, uns 5 minutos</p>
+<p>Baixe o app do Claude pro computador (Mac ou Windows) no site oficial e entre com a sua conta. Clique na aba Code, no alto da barra lateral. Se aparecer um aviso pra assinar, é porque o Claude Code pede um plano pago.</p>
+<p>Crie uma pasta vazia pra cada projeto (por exemplo, Documentos/alarme-rosto) e escolha essa pasta ao começar a conversa. Assim tudo o que o Claude criar fica ali dentro.</p>
+<h2>02 · 1. A TV que pausa quando o Claude termina</h2>
+<p>O vídeo roda enquanto ele trabalha e para quando ele precisa de você</p>
+<p>No carrossel, um dev pôs um aparelhinho com luz infravermelha (um M5StickC Plus) do lado da TV. O Claude Code avisa a cada momento da conversa: quando você manda um pedido, o episódio toca; quando o Claude termina ou fica esperando a sua resposta, o aparelho aperta o pause no controle da Apple TV. O projeto se chama meanwhile e está aberto no GitHub.</p>
+<p>Isso funciona por causa dos hooks do Claude Code: comandos que ele roda sozinho em certos momentos, como quando você manda uma mensagem (UserPromptSubmit), quando ele termina de responder (Stop) e quando ele precisa de você (Notification). A versão daqui não precisa de aparelho: ela dá play e pause na música ou no vídeo do próprio computador.</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero que o Claude Code controle o que estou assistindo enquanto ele trabalha. Use os hooks do Claude Code nas minhas configurações de usuário (~/.claude/settings.json):
+1. quando eu mandar um pedido (UserPromptSubmit), dê play em [O QUE EU ASSISTO, ex.: app Música do Mac, Spotify, um vídeo do YouTube no Chrome];
+2. quando você terminar de responder (Stop) ou precisar de mim (Notification), dê pause;
+3. se já existirem hooks no arquivo, mantenha os que estão lá;
+4. me mostre o que vai mudar antes de salvar e me ensine a desligar depois.
+Não sei programar: me explique em passos simples e me peça pra testar no fim.</div></div>
+<p>Depois de salvar, mande qualquer pedido pro Claude e veja o vídeo tocar e parar sozinho quando ele terminar. Se nada acontecer, digite /hooks na conversa pra ver se os hooks aparecem, e conte ao Claude o que viu.</p>
+<p>Quer ao contrário, assistir só enquanto espera? Peça: inverte: pausa quando eu mandar o pedido e dá play quando você terminar. Pra controlar a TV da sala como no carrossel, mande o link do projeto github.com/shantanugoel/meanwhile e peça pra ele te guiar. Aí precisa do aparelhinho e de uma Apple TV ou TV box que aceite controle remoto infravermelho.</p>
+<h2>03 · 2. A câmera que reconhece passarinhos</h2>
+<p>Fotos do comedouro, com o nome de cada pássaro, numa página só sua</p>
+<p>No carrossel, um cara fez de presente de Natal pra mãe uma câmera de comedouro de US$ 30. Ele contou que mexia pouco com site e quis ver até onde ia com o Claude Code: o Claude fez o sistema inteiro, do programa da plaquinha da câmera (um ESP32) até o site particular, que percebe o movimento e diz qual é o pássaro.</p>
+<p>Comece pela versão simples: um notebook velho ou uma webcam na janela, apontada pro comedouro. Depois, se quiser, passe pra uma plaquinha com câmera (como a ESP32-CAM), que fica ligada sozinha do lado de fora.</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero uma câmera de passarinho pro comedouro da minha casa. Tenho [O QUE EU TENHO, ex.: uma webcam USB apontada pra janela / um notebook velho / uma placa ESP32-CAM]. Faça assim:
+1. tire uma foto só quando algo se mexer na frente da câmera, pra não lotar o computador;
+2. descubra qual é o pássaro em cada foto usando um modelo de reconhecimento de aves que rode de graça no próprio computador, e jogue fora as fotos sem pássaro;
+3. monte uma página bonita com as fotos do dia, o nome de cada pássaro em português, a hora e a contagem de visitas por espécie;
+4. me mostre como abrir a página no celular, na mesma rede Wi-Fi de casa.
+Antes de criar, me diga o que vai fazer e o que eu preciso instalar ou comprar. Não sei programar: me guie em passos simples.</div></div>
+<p>O reconhecimento é tão bom quanto a foto: deixe a câmera perto do comedouro, com luz boa, e limpe o vidro. O modelo pode errar a espécie, então trate o nome como um palpite.</p>
+<p>Pra ver a página fora de casa, como a mãe do carrossel, peça ao Claude pra publicar num site com senha. Ele vai te explicar as opções, inclusive as gratuitas, antes de fazer.</p>
+<h2>04 · 3. O quadro Primeiro/Depois</h2>
+<p>Pra rotina de crianças que precisam de mais apoio</p>
+<p>O quadro Primeiro/Depois é um apoio visual muito usado com crianças autistas: de um lado, o que vem primeiro (escovar os dentes), do outro, o que vem depois (brincar). No carrossel, um time num hackathon de educação fez com o Claude um quadro grátis pra professores, que usa os símbolos do ARASAAC, um banco público de pictogramas com quase 14 mil símbolos. As fotos que você põe ficam só no aparelho.</p>
+<p>Ele já está no ar e é grátis: abra firstthen.org no tablet ou no celular. Ele está em inglês e espanhol. Se quiser um em português, do seu jeito, peça ao Claude Code.</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero um quadro Primeiro/Depois em português pra usar no tablet com uma criança. Crie uma página simples, num arquivo só, que:
+1. tem dois quadros grandes, PRIMEIRO e DEPOIS, e um toque em cada um abre a escolha da figura;
+2. busca símbolos em português na API pública do ARASAAC (api.arasaac.org) e mostra o nome embaixo da figura, com a atribuição que a licença do ARASAAC pede;
+3. deixa usar uma foto do próprio aparelho no lugar do símbolo, guardando tudo só no aparelho, sem mandar nada pra internet;
+4. tem um botão pra marcar o PRIMEIRO como feito e uma lista de favoritos (escovar os dentes, lanche, banho, brincar, tablet);
+5. tem letras grandes, cores calmas e nada piscando.
+Não sei programar: me explique como abrir no tablet e como salvar na tela inicial.</div></div>
+<p>Os símbolos do ARASAAC são grátis só pra uso sem fins comerciais. Pra casa e pra escola, tudo certo.</p>
+<p>Mostre pro professor ou pro terapeuta da criança antes de usar: eles sabem quais palavras e figuras ela já reconhece.</p>
+<h2>05 · 4. O alarme contra mão no rosto</h2>
+<p>O computador te dá uma bronca toda vez que você mexe na espinha</p>
+<p>No carrossel, alguém que vivia mexendo nas espinhas fez um app pro Mac que vigia a câmera. Ele marca as partes do rosto (bochechas, queixo, boca e, se quiser, a testa) e, quando a ponta do dedo encosta nelas, toca uma frase engraçada gravada com voz de IA. Ele ignora a mão segurando um copo ou passando rápido, e tudo roda no próprio computador. O projeto se chama FaceTouchGuard e está aberto no GitHub.</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero um alarme pra parar de mexer no rosto enquanto trabalho no computador. Faça um app que:
+1. usa a câmera do computador e os modelos gratuitos do MediaPipe (pontos do rosto e da mão), rodando tudo no próprio computador, sem mandar imagem pra internet;
+2. marca as zonas das bochechas, do queixo e da boca, e a testa como opcional;
+3. só dispara quando a ponta do dedo encosta numa zona por alguns instantes, e ignora a mão segurando um copo ou passando rápido;
+4. a cada toque, toca uma frase engraçada de bronca, em português, sorteada de uma lista (use a voz do próprio computador ou arquivos de áudio que eu puser numa pasta);
+5. conta os toques do dia e tem um botão pra pausar.
+Não sei programar: instale o que precisar, me avise antes de cada instalação e me ensine a abrir o app.</div></div>
+<p>Na primeira vez, o computador vai pedir permissão pra usar a câmera: libere. Se ele apitar demais ou de menos, peça: deixa menos sensível ou mais sensível.</p>
+<p>Quer as broncas com uma voz diferente? Grave você mesmo os áudios no celular e ponha na pasta. Só use a voz de outra pessoa se ela deixar.</p>
+<p>Bônus: pra dar certo de primeira
+Peça o plano antes</p>
+<p>Em qualquer projeto, comece com: antes de criar, me diga o que vai fazer. Fica mais fácil corrigir o rumo cedo.</p>
+<p>Deu erro? Conte o que viu</p>
+<p>Não precisa entender a mensagem de erro. Copie o que apareceu ou descreva com as suas palavras, e peça pra ele consertar.</p>
+<p>Uma pasta por projeto</p>
+<p>Assim os arquivos de um não se misturam com os do outro, e fica fácil apagar tudo se não gostar.</p>
+<p>Melhore aos poucos</p>
+<p>Primeiro faça funcionar. Depois peça um ajuste por vez: outra cor, outra frase de bronca, outro aparelho.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela TV que pausa: em 10 minutos você vê o Claude Code mexendo em outra coisa do computador, e entende na prática o que os hooks fazem. Depois parta pro alarme contra mão no rosto, que é o mais divertido de mostrar pros amigos.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Baixar o app do Claude e abrir a aba Code Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/hooks-guide">Hooks: comandos que rodam sozinhos Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://github.com/shantanugoel/meanwhile">meanwhile, a TV que pausa Projeto no GitHub (em inglês)</a><span>github.com</span></li><li><a href="https://x.com/clayhaight/status/2005399980022898939">A câmera de passarinho de US$ 30 Relato do autor no X (em inglês)</a><span>x.com</span></li><li><a href="https://www.firstthen.org/">Quadro First / Then Site grátis (em inglês e espanhol)</a><span>firstthen.org</span></li><li><a href="https://arasaac.org/">ARASAAC Símbolos gratuitos, em português também</a><span>arasaac.org</span></li><li><a href="https://github.com/timpratim/faceguard">FaceTouchGuard, o alarme de mão no rosto Projeto no GitHub (em inglês)</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DgyVliEjZj0/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r37 · Transforme o Claude no seu personal trainer</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Transforme o Claude no seu personal trainer</h1><p class="meta-line"><span class="id">r37</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r37/obrigado">ver original</a></p><div class="raw"><p>Em dezembro, um dev chamado Jey (@0xJeyx no X) mandou pro Claude Opus 5.5, dentro do Claude Code, 15 segundos de vídeo de academia: uma câmera de lado, 3 repetições de push press com barra. O Claude escreveu sozinho um código em Python com o MediaPipe Pose Landmarker, uma ferramenta gratuita do Google que acha 33 pontos do corpo em cada imagem do vídeo. O corpo foi encontrado nos 450 quadros.</p>
+<p>Com esses pontos, o Claude mediu ângulos, velocidade da barra e tempo de cada fase, deu nota pra cada repetição (88, 86 e 86) e montou um relatório com o que estava certo e as 3 coisas pra corrigir no próximo treino. Este guia mostra como fazer o mesmo com o seu vídeo.</p>
+<p>Um aviso importante: a análise mede só a posição do corpo no vídeo. Ela não sabe quanto peso tem na barra, como está o seu corpo naquele dia nem se você tem alguma lesão, e a medida pode errar quando parte do corpo some do quadro. Use como um segundo olhar, não como regra. Não substitui um profissional de educação física: na dúvida, mostre o relatório pra ele.</p>
+<p>Passo a passo</p>
+<h2>01 · O que você precisa</h2>
+<p>Um computador e uma assinatura paga do Claude</p>
+<p>O Claude Code é a versão do Claude que trabalha direto nos arquivos do seu computador: ele cria pastas, escreve código e roda tudo sozinho, pedindo sua permissão. É por isso que ele consegue abrir um vídeo e medir quadro a quadro, coisa que o chat normal não faz.</p>
+<p>Ele vem nos planos Pro, Max e Team do Claude. O plano grátis não inclui o Claude Code.</p>
+<h2>02 · Grave o vídeo do jeito certo</h2>
+<p>É daqui que sai a qualidade da análise</p>
+<p>Celular parado, num tripé ou apoiado em algum lugar, na altura do quadril ou do peito. Nada de filmar segurando na mão.</p>
+<p>De lado pra exercícios em que o corpo sobe e desce (agachamento, levantamento terra, desenvolvimento, push press). De frente se você quer ver se os joelhos fecham ou se o corpo pende pra um lado.</p>
+<p>O corpo inteiro no quadro, da cabeça aos pés, durante todo o movimento, inclusive com a barra lá em cima. No vídeo do Jey os pés saíram do quadro e o Claude teve que estimar o meio do pé pelo tornozelo e o calcanhar.</p>
+<p>Boa luz, roupa que contraste com o fundo e ninguém passando na frente. Uma série curta, de 10 a 20 segundos, já basta.</p>
+<h2>03 · Instale o Claude Code</h2>
+<p>Pelo aplicativo ou pelo terminal</p>
+<p>O jeito mais fácil é o app do Claude para computador (Mac ou Windows): instale, entre na sua conta e clique na aba Code. O app já vem com o Claude Code.</p>
+<p>Se preferir o terminal, cole o comando do seu sistema. No Mac e no Linux:</p>
+<div class="lbl2">Mac e Linux (terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>No Windows, abra o PowerShell e cole: irm https://claude.ai/install.ps1 | iex. Depois feche e abra o terminal de novo e confira com claude --version.</p>
+<h2>04 · Abra o Claude Code na pasta do vídeo</h2>
+<p>Uma pasta só pra isso</p>
+<p>Crie uma pasta, por exemplo treino, e coloque o vídeo dentro, com um nome simples como push-press.mp4. No app, abra uma sessão nessa pasta. No terminal, entre nela e chame o Claude:</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cd treino
+claude</div></div>
+<p>Pra usar o mesmo modelo do Jey, digite /model opus dentro do Claude Code. Hoje o opus é o Claude Opus 5.5.</p>
+<h2>05 · Cole o prompt completo</h2>
+<p>Troque o que está entre [colchetes]</p>
+<p>O Claude vai instalar o que precisa, escrever o código, rodar e te mostrar o resultado. Ele pede sua permissão antes de instalar e rodar coisas: leia e aprove.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Analisa a técnica do exercício no vídeo [nome do arquivo] desta pasta. É [exercício, ex.: push press com barra], filmado [de lado / de frente], com [número] repetições.
+
+1. Escreve um código em Python que use o MediaPipe Pose Landmarker (modelo heavy) pra achar os 33 pontos do corpo em todos os quadros do vídeo. Instala o que precisar.
+2. Separa as repetições e mede, em cada uma: os ângulos das articulações que importam pra esse exercício, a velocidade e o caminho da barra (ou do peso), o tempo de subida e de descida e a postura do tronco e da lombar.
+3. Pra cada checagem, define antes a regra (certo, no limite ou erro) com base na técnica recomendada pra esse exercício e me diz qual regra usou.
+4. Dá uma nota de 0 a 100 pra cada repetição, só pela técnica (o peso não entra).
+5. Gera um vídeo com o esqueleto desenhado por cima e os números de cada repetição.
+6. Monta um relatório de 2 páginas em HTML, em português e com linguagem simples: veredito, uma tabela com cada checagem por repetição, o que está certo, como foi medido e as 3 coisas pra eu corrigir no próximo treino.
+
+Se alguma parte do corpo sair do quadro ou alguma medida não for confiável, me avisa em vez de chutar.</div></div>
+<p>Quando terminar, peça: abre o relatório e o vídeo pra mim. Os arquivos ficam na mesma pasta.</p>
+<h2>06 · Leia e ajuste o relatório</h2>
+<p>Converse com ele como com um treinador</p>
+<p>Não entendeu um termo? Pergunte: o que quer dizer cotovelo no limite? Achou uma medida estranha? Peça pra ele conferir: mostra a imagem da rep 2 no ponto mais baixo com os pontos desenhados.</p>
+<p>Algumas perguntas que ajudam:</p>
+<div class="lbl2">Perguntas pra mandar depois</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Qual desses erros pode me machucar e qual é só detalhe?
+
+Me explica cada correção com uma dica simples de sentir no corpo durante o exercício.
+
+Quais medidas você acha menos confiáveis neste vídeo, e por quê?</div></div>
+<h2>07 · Bônus: compare 2 treinos</h2>
+<p>Pra ver se a técnica melhorou</p>
+<p>Grave o mesmo exercício, do mesmo ângulo, uma ou duas semanas depois, e coloque o vídeo novo na mesma pasta. Então mande:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Coloquei um vídeo novo nesta pasta: [nome do arquivo novo]. Roda a mesma análise que você fez no [nome do arquivo antigo], com as mesmas regras, e monta uma comparação lado a lado: a nota de cada repetição, cada checagem antes e depois, o que melhorou, o que piorou e as 3 coisas pra focar no próximo treino. Se o ângulo da câmera ou a distância mudaram e isso atrapalha a comparação, me avisa.</div></div>
+<p>Dica: peça pra ele salvar o código numa pasta. Assim, na próxima vez, é só mandar roda a mesma análise no vídeo novo.</p>
+<p>Bônus: pra análise sair boa
+Um exercício por vídeo</p>
+<p>Um vídeo, um exercício, uma série. Misturar exercícios confunde a contagem das repetições.</p>
+<p>Sempre o mesmo ângulo</p>
+<p>Pra comparar treinos, deixe o celular no mesmo lugar e na mesma altura. Mudou o ângulo, mudam os números.</p>
+<p>Nota não é peso</p>
+<p>A nota mede só a técnica. Uma repetição com mais carga pode ter nota menor e mesmo assim ser um bom treino.</p>
+<p>Não substitui um profissional</p>
+<p>Use o relatório como segundo olhar. Dor, lesão ou dúvida na técnica: fale com um profissional de educação física.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece por um exercício que você já faz toda semana e grave sempre do mesmo jeito. O valor não está numa análise só, e sim em comparar: em um mês você vê no relatório se a descida ficou mais controlada e se aquele erro sumiu.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/overview">Instalar o Claude Code Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Claude Code no Pro, Max e Team</a><span>claude.com</span></li><li><a href="https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker">MediaPipe Pose Landmarker Ferramenta gratuita do Google (33 pontos do corpo)</a><span>developers.google.com</span></li><li><a href="https://www.instagram.com/p/Dgxid-PCdXL/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

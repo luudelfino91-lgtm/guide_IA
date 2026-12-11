@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r24 · A agência de IA de graça no seu Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A agência de IA de graça no seu Claude Code</h1><p class="meta-line"><span class="id">r24</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r24/obrigado">ver original</a></p><div class="raw"><p>O The Agency é um repositório de código aberto no GitHub com 283 agentes especialistas, divididos em 18 equipes: engenharia, design, marketing, vendas, mídia paga, finanças, suporte e mais. Cada agente é um arquivo de texto que diz ao Claude como trabalhar naquela função: o que ele faz, como fala, o passo a passo e o que entrega.</p>
+<p>O repositório e o app são grátis (licença MIT) e têm 174 mil estrelas no GitHub. Pra usar os agentes, você precisa do Claude Code, que vem nos planos pagos do Claude. Eles também funcionam em outras ferramentas, como Cursor, Codex e Gemini CLI, mas aqui o foco é o Claude.</p>
+<p>No Claude Code, esses agentes viram subagentes: o Claude passa uma tarefa pro especialista, ele trabalha numa conversa separada e devolve o resultado. Números conferidos no GitHub em 10/12/2026.</p>
+<p>Passo a passo</p>
+<h2>01 · Tenha o Claude Code instalado</h2>
+<p>Precisa de um plano pago do Claude</p>
+<p>Se você ainda não tem, abra o Terminal (no Mac, procure Terminal no Spotlight) e cole o comando abaixo. No Windows, use o PowerShell com o segundo comando.</p>
+<p>Depois, digite claude no Terminal e entre com a sua conta.</p>
+<div class="lbl2">No Terminal (Mac ou Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · No Windows: instale pelo PowerShell</h2>
+<p>Só se você usa Windows</p>
+<p>Abra o PowerShell (não o Prompt de Comando) e cole este comando.</p>
+<div class="lbl2">No PowerShell</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">irm https://claude.ai/install.ps1 | iex</div></div>
+<h2>03 · Baixe o app Agency Agents</h2>
+<p>Grátis · macOS, Linux e Windows</p>
+<p>É o jeito mais fácil: o app mostra todos os agentes por equipe e instala no Claude Code com um clique, sem copiar arquivo nem abrir o Terminal. Ele também avisa quando sai versão nova dos agentes.</p>
+<p>Baixe a versão do seu computador na página de downloads (link no fim do guia). No Mac, se você usa o Homebrew, dá pra instalar com o comando abaixo.</p>
+<div class="lbl2">No Terminal do Mac (opcional, com Homebrew)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">brew install --cask msitarzewski/agency-agents/agency-agents</div></div>
+<h2>04 · Escolha as equipes e instale</h2>
+<p>Não precisa instalar os 283</p>
+<p>No app, abra a lista de agentes, filtre pela equipe que você quer (por exemplo, Marketing ou Design) e instale no Claude Code. Os agentes vão pra pasta ~/.claude/agents/ e ficam disponíveis em todos os seus projetos.</p>
+<p>Comece por uma ou duas equipes. Com menos agentes, fica mais fácil pro Claude escolher o certo.</p>
+<h2>05 · Sem o app: instale pelo Terminal</h2>
+<p>Opcional, pra quem prefere linha de comando</p>
+<p>O primeiro comando baixa o repositório; o segundo entra na pasta; o terceiro instala só as equipes que você escolher no Claude Code (troque marketing,design pelas que quiser). Pra instalar tudo, tire o --division e o que vem depois.</p>
+<p>Pra ver todas as equipes e quantos agentes cada uma tem, rode ./scripts/install.sh --list teams dentro da pasta.</p>
+<div class="lbl2">No Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/msitarzewski/agency-agents.git
+cd agency-agents
+./scripts/install.sh --tool claude-code --division marketing,design</div></div>
+<h2>06 · Chame um agente</h2>
+<p>Pelo nome ou pela lista do @</p>
+<p>Abra o Claude Code e peça pelo nome do agente. O Claude passa a tarefa pra ele.</p>
+<p>Outro jeito: digite @ na conversa e escolha o agente na lista, do mesmo jeito que você marca um arquivo. Se o agente não aparecer, feche e abra o Claude Code de novo.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o agente UI Designer pra criar a identidade visual da minha página de vendas: cores, fontes e os componentes principais.</div></div>
+<h2>07 · Os 6 primeiros contratados</h2>
+<p>Os agentes do slide 3</p>
+<p>Frontend Developer (Engenharia): monta a parte que a pessoa vê e clica no site ou no app.</p>
+<p>UI Designer (Design): cria o visual, os componentes e a identidade da interface.</p>
+<p>Reality Checker (Testes): testa e só aprova com prova; o padrão dele é &quot;precisa melhorar&quot;.</p>
+<p>AI-Generated Code Security Auditor (Segurança): revisa código feito por IA atrás de senha exposta no código e outras falhas de segurança.</p>
+<p>Reddit Community Builder (Marketing): cria e cuida de uma comunidade no Reddit sem cara de propaganda.</p>
+<p>Ad Creative Strategist (Mídia paga): escreve e testa os textos e criativos dos anúncios no Google e na Meta.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o agente Ad Creative Strategist pra escrever 5 versões de anúncio pro meu produto e diga qual testar primeiro e por quê.</div></div>
+<h2>08 · Use o orquestrador</h2>
+<p>Agents Orchestrator, da equipe Especializados</p>
+<p>O orquestrador é o gerente do time: você dá um objetivo, ele divide em tarefas, passa cada uma pro especialista certo e confere cada entrega antes de seguir. Se a tarefa não passa no teste, volta pro especialista com o que corrigir.</p>
+<p>Ele foi feito pra projetos de site e app (planejar, desenhar, construir, testar e juntar tudo). Por isso, instale junto as equipes de Engenharia, Produto, Design, Testes e Gestão de projetos, que são os especialistas que ele chama.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o agente Agents Orchestrator pra tocar este projeto do começo ao fim: quero uma página de vendas pro meu curso, com formulário de inscrição. Planeje, divida as tarefas entre os especialistas e me mostre o andamento a cada etapa.</div></div>
+<p>As 18 equipes, em 4 grupos
+Construir</p>
+<p>Engenharia, Produto, Testes e Segurança.</p>
+<p>Crescer</p>
+<p>Marketing, Mídia paga, Vendas e Pesquisa.</p>
+<p>Criar</p>
+<p>Design, Desenvolvimento de jogos, Computação espacial, Mapas e geografia (GIS) e Acadêmico.</p>
+<p>Rodar</p>
+<p>Finanças, Saúde, Gestão de projetos, Suporte e Especializados (onde fica o orquestrador).</p>
+<p>DICA DO GUTIN</p>
+<p>Não contrate a agência inteira no primeiro dia. Escolha a equipe do problema que você tem hoje, instale só ela e dê uma tarefa de verdade pro especialista. Quando ele virar rotina, você chama o próximo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/msitarzewski/agency-agents">The Agency (repositório) GitHub · msitarzewski/agency-agents</a><span>github.com</span></li><li><a href="https://github.com/msitarzewski/agency-agents-app/releases/latest">App Agency Agents (downloads) GitHub · última versão</a><span>github.com</span></li><li><a href="https://agencyagents.app">Site do app agencyagents.app</a><span>agencyagents.app</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DgwrQzSHGV8/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
