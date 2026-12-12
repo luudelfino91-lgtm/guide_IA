@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r60 · O prompt sem noção em 5 passos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O prompt sem noção em 5 passos</h1><p class="meta-line"><span class="id">r60</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r60/obrigado">ver original</a></p><div class="raw"><p>A maioria das pessoas usa a IA no modo fácil: pede uma coisa pequena e recebe uma resposta pequena. Na minha opinião, assim a gente usa só uma fração do que esses modelos fazem.</p>
+<p>E não é só impressão. A própria documentação do Claude Code diz que o Claude tende a ler o pedido de forma conservadora e fazer a menor versão que atende, porque ele não tem como saber o tamanho do que você queria. A solução é você dizer.</p>
+<p>O prompt sem noção é isso: pedir grande de propósito e montar em volta do pedido o que faz o trabalho grande dar certo. São 5 passos, e cada um tem um prompt pronto aqui embaixo. Funcionam no app do Claude e no Claude Code.</p>
+<p>Os 5 passos</p>
+<h2>01 · Peça o impossível</h2>
+<p>O pedido que você nunca achou que a IA fazia</p>
+<p>Em vez de pedir umas ideias pro site, peça o site inteiro, funcionando. Em vez de um resumo da planilha, peça o painel completo com os gráficos. Comece pelo resultado final que você queria de verdade, não pelo pedacinho que parece seguro.</p>
+<p>A documentação do Claude Code recomenda uma frase simples pra isso: seja ambicioso. Ela diz ao Claude o tamanho do que você espera, coisa que ele não consegue adivinhar.</p>
+<div class="lbl2">Prompt 1: o pedido grande</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero [O RESULTADO FINAL, DO JEITO MAIS AMBICIOSO QUE VOCÊ CONSEGUIR IMAGINAR].
+
+Seja ambicioso. Não me entregue a versão mínima nem só ideias: quero a versão completa, pronta pra usar, com os detalhes que eu nem pensei em pedir.
+
+Antes de dizer que não dá, me mostre o que dá pra fazer agora e o que falta (informação, arquivo ou acesso) pra chegar no resultado inteiro.</div></div>
+<p>Se o resultado inteiro precisar de algo que o Claude não tem (um arquivo seu, um acesso, uma informação), ele vai dizer o que falta. Isso já é melhor do que receber a versão pequena sem saber.</p>
+<h2>02 · Mapeie o plano inteiro com uma entrevista</h2>
+<p>Antes de começar, ele pergunta</p>
+<p>Pedido grande tem muita decisão escondida: pra quem é, em que formato, o que fica de fora. Se você não diz, o Claude chuta. A saída é inverter: ele te entrevista primeiro e só depois escreve o plano, com todas as partes do trabalho num lugar só.</p>
+<p>É exatamente o que a documentação do Claude Code sugere quando você ainda não sabe tudo o que quer: pedir pro Claude te entrevistar até conseguir escrever a especificação.</p>
+<div class="lbl2">Prompt 2: entrevista e plano</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Antes de começar, me entrevista.
+
+Faça uma pergunta de cada vez, com opções pra eu escolher quando fizer sentido, até você ter tudo o que precisa: objetivo, público, formato, o que já existe, o que está fora do escopo e o que pode dar errado.
+
+Quando acabar, escreva o plano inteiro num documento só: todas as partes do trabalho, em ordem, com o que cada uma entrega. Não comece a fazer nada até eu aprovar o plano.</div></div>
+<p>No Claude Code: dá pra usar o modo de planejamento. Aperte Shift+Tab até aparecer plan mode on na barra de baixo: o Claude lê, pergunta e propõe o plano antes de mexer em qualquer arquivo.</p>
+<p>No app do Claude: mande o prompt dentro de um projeto e guarde o plano aprovado como arquivo do projeto, pra toda conversa nova partir dele.</p>
+<h2>03 · Defina o que é &quot;pronto&quot;</h2>
+<p>Pra ele saber a hora exata em que terminou</p>
+<p>Sem uma definição de pronto, a IA para quando acha que acabou. Com uma lista que dá pra conferir com sim ou não, ela sabe quando parar e consegue se checar sozinha.</p>
+<p>A documentação do Claude Code chama isso de dar ao Claude uma verificação que volta passou ou falhou, e recomenda pedir a prova: o que ele testou e o que viu, não só um &quot;está tudo certo&quot;.</p>
+<div class="lbl2">Prompt 3: a definição de pronto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Antes de começar, escreva a definição de &quot;pronto&quot; deste trabalho: uma lista de 5 a 10 itens que dá pra conferir com sim ou não.
+
+Exemplos do tipo de item que eu quero: &quot;todos os links abrem&quot;, &quot;o texto tem no máximo 2 páginas&quot;, &quot;cada número tem a fonte do lado&quot;.
+
+Quando achar que terminou, confira item por item, mostre a prova de cada um (o que você testou e o que viu) e só diga que está pronto se todos passarem. Se algum falhar, conserte e confira de novo.</div></div>
+<h2>04 · Ponha outro agente pra revisar</h2>
+<p>Porque a IA é boazinha demais com o próprio trabalho</p>
+<p>Quem fez o trabalho viu cada decisão sendo tomada e tende a achar tudo razoável. Um revisor que não viu o trabalho sendo feito olha com outros olhos. A documentação do Claude Code recomenda justamente isso: um revisor novo ajuda porque não viu o raciocínio de quem fez.</p>
+<p>No app do Claude: abra uma conversa nova, cole o prompt abaixo com o pedido, a definição de pronto e o resultado, e leve os problemas de volta pra conversa original.</p>
+<p>No Claude Code: peça use um subagente pra revisar este trabalho contra o plano e cole o prompt. O subagente roda separado e devolve só a lista de problemas.</p>
+<div class="lbl2">Prompt 4: o revisor</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um revisor exigente que não participou deste trabalho.
+
+Abaixo estão o pedido original, a definição de &quot;pronto&quot; e o resultado. Compare o resultado com o pedido e com cada item da definição de &quot;pronto&quot;.
+
+Liste só os problemas que mudam o resultado: o que falta, o que está errado e o que não cumpre um item. Ignore gosto pessoal e estilo. Para cada problema, diga onde está e como corrigir.
+
+[COLE AQUI O PEDIDO, A DEFINIÇÃO DE PRONTO E O RESULTADO]</div></div>
+<p>Não pule a parte de ignorar estilo. A documentação avisa: revisor que é mandado achar problema sempre acha alguma coisa. Peça só o que muda o resultado.</p>
+<h2>05 · Transforme cada erro em regra</h2>
+<p>Pra ele nunca mais repetir o mesmo erro</p>
+<p>Toda vez que algo der errado, não corrija só daquela vez: escreva uma regra e guarde num lugar que o Claude lê sempre. Em poucas semanas você tem um manual de como trabalhar com você.</p>
+<p>No Claude Code: a regra vai no CLAUDE.md, o arquivo que o Claude lê no começo de toda sessão. A documentação recomenda pôr lá justamente o que você já precisou corrigir duas vezes.</p>
+<p>No app do Claude: a regra vai nas instruções do projeto. Toda conversa dentro do projeto passa a seguir.</p>
+<div class="lbl2">Prompt 5: erro vira regra</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Isso deu errado: [O QUE ACONTECEU].
+
+Descubra a causa e escreva uma regra curta, específica e em forma de ordem, pra esse erro nunca mais se repetir (exemplo: &quot;Antes de mandar o e-mail, confirme o destinatário e o tom&quot;).
+
+Depois:
+- no Claude Code: acrescente a regra no CLAUDE.md do projeto, na seção &quot;## Regras aprendidas&quot; (crie se não existir), sem apagar as antigas;
+- no app do Claude: me devolva a regra num bloco pronto pra eu colar nas instruções do projeto.</div></div>
+<p>Mantenha a lista curta e específica. &quot;Seja mais cuidadoso&quot; não ajuda ninguém; &quot;confirme o destinatário antes de mandar o e-mail&quot; ajuda sempre.</p>
+<p>Bônus: pra tirar mais dos 5 passos
+Use os passos em sequência</p>
+<p>Pedido grande (1), entrevista e plano (2), definição de pronto (3), revisão (4) e regra quando der errado (5). Cada passo segura o próximo.</p>
+<p>Comece a execução numa conversa limpa</p>
+<p>A documentação do Claude Code sugere: com o plano escrito, abra uma conversa nova pra executar. Ela começa sem o vai e vem da entrevista e já com a definição de pronto.</p>
+<p>Corrigiu duas vezes? Recomece</p>
+<p>Se você já corrigiu a mesma coisa duas vezes e continua errado, limpe a conversa e mande um pedido novo com o que aprendeu. E vire isso uma regra (passo 5).</p>
+<p>DICA DO GUTIN</p>
+<p>O tamanho do resultado é o tamanho do pedido. Da próxima vez que você for pedir umas ideias, pare e pergunte: o que eu queria de verdade, se a IA desse conta de tudo? Peça isso. O pior que acontece é ela te dizer o que falta.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/best-practices">Boas práticas do Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/common-workflows">Modo de planejamento Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">Memória e CLAUDE.md Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dg0wVuAoWzu/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

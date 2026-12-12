@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r56 · A pasta central da sua IA, passo a passo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A pasta central da sua IA, passo a passo</h1><p class="meta-line"><span class="id">r56</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r56/obrigado">ver original</a></p><div class="raw"><p>Um agente, no fundo, é uma IA lendo um conjunto de instruções pra fazer uma tarefa. Quando você cria um agente pra cada tarefinha, cada um fica com a sua cópia das instruções: mudou o preço, o tom ou o cliente, você tem que lembrar de atualizar todos.</p>
+<p>A própria Anthropic foi por outro caminho. No blog do Claude, o time conta que, em vez de criar um agente separado pra cada área, passou a usar agentes gerais com uma biblioteca de skills, e dois engenheiros da empresa deram uma palestra com o título Don&#x27;t Build Agents, Build Skills Instead (não crie agentes, crie skills). Lá em 2024, o texto Building effective agents já recomendava procurar a solução mais simples possível, o que às vezes quer dizer não criar agente nenhum.</p>
+<p>A versão simples disso, pra qualquer pessoa, é a pasta central: a casa da sua IA. Uma pasta com um índice (o sumário de como você e o seu negócio funcionam), os guias, os links e as skills. Você manda a IA ler o índice primeiro, e ela abre só o que a tarefa precisa. Mudou alguma coisa? Você atualiza um lugar só.</p>
+<p>Do zero à pasta funcionando</p>
+<h2>01 · Crie a estrutura de pastas</h2>
+<p>Uma pasta no seu computador</p>
+<p>Crie uma pasta chamada casa-da-ia (no computador ou numa pasta sincronizada, tipo Google Drive) e monte as subpastas assim:</p>
+<div class="lbl2">Estrutura da pasta</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">casa-da-ia/
+├── INDICE.md
+├── CLAUDE.md
+├── guias/
+│   ├── sobre-mim-e-o-negocio.md
+│   ├── como-eu-escrevo.md
+│   └── clientes-e-ofertas.md
+├── links/
+│   └── ferramentas-e-acessos.md
+├── modelos/
+│   ├── proposta.md
+│   └── email-de-boas-vindas.md
+└── .claude/
+    └── skills/
+        └── post-instagram/
+            └── SKILL.md</div></div>
+<p>INDICE.md é o sumário que a IA lê primeiro (passo 2). CLAUDE.md tem uma linha só, pro Claude Code (passo 5). guias/ é o que a IA precisa saber de você. links/ diz onde fica cada coisa (nunca guarde senha aqui). modelos/ são textos que você reaproveita. .claude/skills/ guarda os passo a passos de tarefas que se repetem.</p>
+<p>Pasta que começa com ponto fica escondida. No Mac, aperte Cmd + Shift + . no Finder pra ver; no Windows, em Exibir, marque Itens ocultos.</p>
+<h2>02 · Escreva o índice</h2>
+<p>O sumário que a IA lê primeiro</p>
+<p>O INDICE.md é o coração da pasta: uma linha por arquivo, dizendo o que tem nele e quando usar. Copie, troque o que está entre [colchetes] e apague o que você não tiver ainda:</p>
+<div class="lbl2">INDICE.md pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Índice — leia isto antes de qualquer tarefa
+
+Você trabalha comigo, [SEU NOME], no [SEU NEGÓCIO, EM UMA FRASE].
+Antes de começar qualquer tarefa, olhe este índice e abra só os arquivos que a tarefa precisa.
+
+## Quem sou e como trabalho
+- guias/sobre-mim-e-o-negocio.md — o que eu vendo, pra quem, números que posso citar
+- guias/como-eu-escrevo.md — meu tom, palavras que uso e que nunca uso, exemplos
+- guias/clientes-e-ofertas.md — perfil do cliente, dúvidas comuns, preços e prazos
+
+## Ferramentas e links
+- links/ferramentas-e-acessos.md — onde fica cada coisa (planilhas, pastas, sites)
+
+## Modelos prontos
+- modelos/proposta.md — use pra qualquer proposta comercial
+- modelos/email-de-boas-vindas.md — use quando entrar cliente novo
+
+## Skills (passo a passo de tarefas que se repetem)
+- .claude/skills/post-instagram/SKILL.md — escrever post de Instagram no meu tom
+
+## Regras que valem sempre
+- Nunca invente número, preço ou depoimento: se não estiver nos guias, pergunte.
+- Se uma informação dos guias parecer velha, me avise.
+- Quando eu corrigir algo importante, sugira a linha que devo mudar no guia.</div></div>
+<p>Mantenha o índice curto. A documentação do Claude Code recomenda menos de 200 linhas no arquivo de instruções: o detalhe fica nos guias, e o índice só aponta pra eles.</p>
+<h2>03 · Deixe o Claude escrever os guias com você</h2>
+<p>Ele pergunta, você responde</p>
+<p>Não precisa escrever tudo sozinho. Mande este prompt no Claude e responda às perguntas. Ele monta os guias e o índice com as suas respostas, sem inventar nada:</p>
+<div class="lbl2">Prompt da entrevista</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero montar uma &quot;pasta central&quot; com tudo o que uma IA precisa saber pra trabalhar comigo: quem eu sou, o meu negócio, como eu escrevo, meus clientes, minhas ferramentas e as tarefas que eu repito toda semana.
+
+Me entreviste, uma pergunta por vez, até ter informação suficiente pra escrever estes arquivos:
+1. guias/sobre-mim-e-o-negocio.md
+2. guias/como-eu-escrevo.md (peça que eu cole 3 textos meus de exemplo)
+3. guias/clientes-e-ofertas.md
+4. links/ferramentas-e-acessos.md (sem senhas: só o nome e onde fica cada coisa)
+5. INDICE.md: o sumário da pasta, com uma linha por arquivo dizendo o que tem nele e quando usar
+
+Regras:
+- Use só o que eu disser. Onde faltar informação, escreva [PREENCHER] em vez de inventar.
+- Cada arquivo com no máximo 1 página, em tópicos curtos.
+- No fim, me pergunte quais tarefas eu repito toda semana e sugira as 3 primeiras skills.
+
+Se você consegue criar arquivos, crie a pasta casa-da-ia com esses arquivos. Se não consegue, me entregue o texto de cada arquivo separado, com o nome em cima, pra eu salvar.</div></div>
+<p>No app do Claude, ele te entrega o texto de cada arquivo pra você salvar na pasta. No Claude Code, aberto dentro da pasta casa-da-ia, ele cria os arquivos direto.</p>
+<h2>04 · Transforme tarefa repetida em skill</h2>
+<p>Um passo a passo que a IA segue</p>
+<p>Skill é uma pasta com um arquivo SKILL.md: em cima, o nome e quando usar; embaixo, o passo a passo. A IA só lê o passo a passo inteiro quando a tarefa aparece, então você pode ter várias sem pesar. Exemplo pronto, que usa os seus guias:</p>
+<div class="lbl2">.claude/skills/post-instagram/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: post-instagram
+description: Escreve post de Instagram (legenda e texto dos slides) no meu tom. Use quando eu pedir post, legenda, carrossel ou conteúdo pro Instagram.
+---
+
+# Post de Instagram
+
+1. Leia guias/como-eu-escrevo.md e guias/clientes-e-ofertas.md.
+2. Pergunte o tema e o objetivo do post, se eu não disser.
+3. Escreva:
+   - um gancho de uma linha que pare o dedo;
+   - de 3 a 5 parágrafos curtos, no meu tom;
+   - uma chamada final pedindo um comentário.
+4. Use só fatos e números que estão nos guias. Se faltar, pergunte.
+5. Entregue 2 versões de gancho pra eu escolher.</div></div>
+<p>Toda skill nova ganha uma linha no índice. Skills seguem um padrão aberto (Agent Skills), então o mesmo arquivo serve em outras ferramentas que adotaram o padrão.</p>
+<h2>05 · Ligue a pasta na sua IA</h2>
+<p>Claude Code, app do Claude e outras IAs</p>
+<p>No Claude Code: crie na pasta um arquivo CLAUDE.md com uma linha só: @INDICE.md. O Claude Code lê o CLAUDE.md no começo de toda sessão, e o @ puxa o índice junto. As skills de .claude/skills/ também viram comandos: /post-instagram.</p>
+<p>No app do Claude: crie um Projeto (Projects &gt; New project). Cole o índice em Set project instructions e suba os arquivos de guias/, links/ e modelos/ no conhecimento do projeto, no +. Toda conversa do projeto começa sabendo de tudo. Projetos existem em todos os planos (até 5 no grátis).</p>
+<p>Skills no app: compacte a pasta da skill em ZIP e suba em Customize &gt; Skills &gt; + &gt; Create skill &gt; Upload a skill (precisa da execução de código ligada em Settings &gt; Capabilities).</p>
+<p>Em qualquer outra IA: anexe o índice e os guias e comece com: Leia o INDICE.md antes de qualquer coisa e use só os arquivos que a tarefa precisar.</p>
+<h2>06 · Mantenha um índice só em dia</h2>
+<p>O hábito que faz tudo funcionar</p>
+<p>Mudou preço, oferta ou jeito de escrever? Atualize o guia certo e, se for arquivo novo, ponha uma linha no índice. Pronto: todas as conversas, em todas as IAs, já usam a versão nova.</p>
+<p>Peça ajuda pro próprio Claude no fim de uma conversa boa: o que desta conversa vale entrar nos meus guias? Me mostra a linha pronta e em qual arquivo.</p>
+<p>Bônus: pra pasta render mais
+Comece pequeno</p>
+<p>Índice + 2 guias já mudam o jogo. Skill nova só quando você perceber que pediu a mesma coisa pela terceira vez.</p>
+<p>Um assunto por arquivo</p>
+<p>Arquivo curto e com nome claro é mais fácil pra IA achar e pra você atualizar. Juntou tudo num documento gigante? Quebre em pedaços.</p>
+<p>Nada de senha</p>
+<p>Em links/, escreva onde fica cada coisa, nunca a senha ou o código de acesso.</p>
+<p>Exemplos valem ouro</p>
+<p>No guia de como você escreve, cole 3 textos seus de verdade. A IA copia o seu tom muito melhor com exemplo do que com descrição.</p>
+<p>DICA DO GUTIN</p>
+<p>Pensa na pasta central como o manual do funcionário novo. Se uma pessoa que começou hoje conseguiria trabalhar só lendo a sua pasta, a IA também consegue. Toda vez que você explicar a mesma coisa duas vezes, ela vira uma linha num guia.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/blog/building-agents-with-skills-equipping-agents-for-specialized-work">Building agents with Skills Blog do Claude</a><span>claude.com</span></li><li><a href="https://www.ai.engineer/talks/agent-skills">Don&#x27;t Build Agents, Build Skills Instead Palestra de engenheiros da Anthropic</a><span>ai.engineer</span></li><li><a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents Blog de engenharia da Anthropic</a><span>anthropic.com</span></li><li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md e importação com @ Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">Projetos no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.instagram.com/p/Dg0ZYJ4Dkm7/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
