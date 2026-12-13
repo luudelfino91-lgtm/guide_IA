@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r77 · O jcode com o Claude, do zero</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O jcode com o Claude, do zero</h1><p class="meta-line"><span class="id">r77</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r77/obrigado">ver original</a></p><div class="raw"><p>O jcode é um agente de código que roda no terminal, como o Claude Code: você escreve o que quer e ele lê, cria e edita os arquivos do seu projeto. É feito em Rust, grátis e de código aberto (licença MIT), e não é da Anthropic.</p>
+<p>O que ele tem de diferente é ser leve. Na medição publicada pelo próprio jcode (jcode.sh), a tela dele aparece 245 vezes mais rápido que a do Claude Code ao abrir, e cada sessão extra gasta 20 vezes menos memória. Isso importa quando você deixa vários agentes abertos ao mesmo tempo.</p>
+<p>O que ele não faz: ficar mais inteligente sozinho. Quem pensa é o modelo de IA que você liga nele, e o Claude é uma das opções. Ele também funciona com GPT, Gemini, Copilot e modelos locais.</p>
+<p>Passo a passo</p>
+<h2>01 · Instala no Mac ou no Linux</h2>
+<p>Um comando no Terminal</p>
+<p>Abra o Terminal, cole o comando abaixo e aperte Enter. Ele baixa a versão mais nova e deixa o comando jcode pronto pra usar.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://jcode.sh/install | bash</div></div>
+<p>Prefere o Homebrew no Mac? Rode brew tap 1jehuang/jcode e depois brew install jcode.</p>
+<h2>02 · Ou instala no Windows</h2>
+<p>Pelo PowerShell (não o Git Bash)</p>
+<p>Abra o PowerShell e rode:</p>
+<div class="lbl2">PowerShell</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">irm https://jcode.sh/install.ps1 | iex</div></div>
+<p>Depois, abra uma janela nova do PowerShell e rode jcode --version pra ver se instalou.</p>
+<h2>03 · Pega a sua chave de API do Claude</h2>
+<p>No Claude Console</p>
+<p>Entre em platform.claude.com, crie uma conta, coloque créditos e gere uma chave em API Keys. Copie e guarde: ela só aparece uma vez.</p>
+<p>Por que a chave e não a sua assinatura? O jcode tem um login com a assinatura do Claude, mas as regras da Anthropic dizem que o login da assinatura é pro Claude Code e os apps dela. Em programa de terceiros, o caminho certo é a chave de API, cobrada pelo que você usa.</p>
+<h2>04 · Liga o jcode no Claude</h2>
+<p>Um comando e cola a chave</p>
+<p>No Terminal, rode o comando abaixo e cole a chave quando ele pedir:</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">jcode login --provider anthropic-api</div></div>
+<p>Ele guarda a chave no seu computador, num arquivo só seu. Pra testar tudo o que está configurado, rode jcode auth-test --all-configured.</p>
+<h2>05 · Abre e escolhe o modelo</h2>
+<p>Dentro da pasta do seu projeto</p>
+<p>Entre na pasta do projeto pelo Terminal e rode jcode. Lá dentro, digite /model pra escolher qual modelo do Claude ele vai usar.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cd minha-pasta
+jcode</div></div>
+<h2>06 · Manda o primeiro pedido</h2>
+<p>Sem abrir a tela inteira</p>
+<p>Quer só um pedido rápido? Rode direto do Terminal:</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">jcode run &quot;lê esta pasta e me explica, em português simples, o que esse projeto faz&quot;</div></div>
+<h2>07 · Dá instruções fixas pro projeto</h2>
+<p>O arquivo AGENTS.md</p>
+<p>Crie um arquivo AGENTS.md na raiz do projeto e escreva ali o que ele deve seguir sempre, como responde em português ou não mexe na pasta tal. Ele lê esse arquivo em toda conversa. Um ~/AGENTS.md na sua pasta de usuário vale pra todos os projetos.</p>
+<h2>08 · Volta numa conversa antiga</h2>
+<p>Cada sessão ganha um nome fácil</p>
+<p>Toda sessão recebe um nome curto (um bicho, por exemplo). Pra continuar de onde parou, use --resume com o nome:</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">jcode --resume fox</div></div>
+<p>Bônus: os modos que chamam atenção
+Modo enxame</p>
+<p>Você pode abrir dois ou mais agentes no mesmo projeto. Quando um muda um arquivo que o outro leu, o jcode avisa o outro. Eles também mandam mensagem entre si, e o agente principal pode chamar ajudantes sozinho pra dividir uma tarefa grande.</p>
+<p>Modo self-dev</p>
+<p>Peça pro agente entrar no modo self-dev (ou use o comando /selfdev) e ele passa a editar o código do próprio jcode, testa e se recarrega. É pra quem quer personalizar a ferramenta, não pro dia a dia.</p>
+<p>Atualizar</p>
+<p>Dentro do jcode, o /update atualiza em segundo plano. Pra voltar à versão estável, rode jcode update --stable.</p>
+<p>Desinstalar</p>
+<p>O desinstalador oficial está no guia de instalação (jcode.sh/docs). Ele tira o programa e mantém suas configurações; com --purge, apaga tudo.</p>
+<p>Fique de olho no custo</p>
+<p>Com a chave de API você paga por uso. Defina um limite de gastos no Claude Console antes de deixar vários agentes rodando ao mesmo tempo.</p>
+<p>DICA DO GUTIN</p>
+<p>Velocidade pra abrir não é o mesmo que inteligência. O jcode brilha quando você quer vários agentes abertos sem o computador travar. Pra um projeto só, o Claude Code continua sendo o caminho mais simples. Teste os dois no mesmo pedido e fique com o que encaixa no seu jeito de trabalhar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/1jehuang/jcode">jcode Repositório no GitHub</a><span>github.com</span></li><li><a href="https://jcode.sh">jcode.sh Site oficial e medições</a><span>jcode.sh</span></li><li><a href="https://jcode.sh/docs">Documentação do jcode Instalação, login e configuração</a><span>jcode.sh</span></li><li><a href="https://platform.claude.com">Claude Console Onde criar a chave de API</a><span>platform.claude.com</span></li><li><a href="https://code.claude.com/docs/en/legal-and-compliance">Regras de uso do login do Claude Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dg2M1JoACMH/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

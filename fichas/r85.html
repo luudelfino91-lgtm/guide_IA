@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r85 · Crie um app Android com o Claude e publique na Play Store</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Crie um app Android com o Claude e publique na Play Store</h1><p class="meta-line"><span class="id">r85</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r85/obrigado">ver original</a></p><div class="raw"><p>Aqui estão os 8 prompts completos, na ordem. Você descreve a ideia, o Claude escreve o código, e você só copia, cola e testa. Os trechos entre [colchetes] são pra trocar pelo seu caso.</p>
+<p>O que você precisa: um computador comum (Windows, Mac ou Linux), um celular Android, o Claude (claude.ai ou o Claude Code), o Node.js instalado (grátis, em nodejs.org), uma conta grátis no Expo e, só na hora de publicar, a conta do Play Console, que custa US$ 25 uma vez só.</p>
+<p>Faça tudo na mesma conversa do Claude, ou num projeto dele: cada prompt usa o que veio antes. Se você usa o Claude Code, ele mesmo cria e edita os arquivos no seu computador, sem copiar e colar.</p>
+<p>Os 8 prompts, passo a passo</p>
+<h2>01 · Planeja o app primeiro</h2>
+<p>Um plano claro gera um código melhor</p>
+<p>Escolha um problema só que o seu app resolve. Quanto mais simples a primeira versão, mais rápido ela fica pronta.</p>
+<div class="lbl2">Prompt 1 · Plano</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero criar um app Android chamado [NOME] que ajuda [QUEM] a [O QUÊ]. Aja como um gerente de produto experiente. Me dê: as funções principais da primeira versão (no máximo 5), a lista de telas, o caminho do usuário e quais dados o app precisa guardar. Explique de um jeito simples, pra iniciante.</div></div>
+<p>Salve o plano que ele devolver: você vai colar no prompt 2. Começa pequeno: 3 a 5 funções que funcionam valem mais que 20 que quebram.</p>
+<h2>02 · Deixa o Claude construir</h2>
+<p>O código de todas as telas</p>
+<p>O app é feito com o Expo (React Native): uma base grátis que gera app de celular a partir de um código só. Cole o seu plano no fim do prompt.</p>
+<div class="lbl2">Prompt 2 · Código</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie este app com Expo (React Native) e expo-router. Me dê a estrutura do projeto e o código completo de cada arquivo, sem partes faltando. Guarde os dados no próprio celular com AsyncStorage. Depois me passe, passo a passo, os comandos pra criar e rodar o projeto. Sou iniciante.
+
+[cole aqui o seu plano]</div></div>
+<p>No terminal, crie o projeto com npx create-expo-app@latest meuapp (cria a pasta do app), entre nela com cd meuapp e rode npx expo start (liga o app pra você abrir no celular). Depois, troque os arquivos pelos que o Claude escreveu.</p>
+<h2>03 · Deixa com cara de app profissional</h2>
+<p>Um prompt pro visual</p>
+<p>Com o app funcionando, peça o capricho no visual. Dica: mande junto um print de um app que você acha bonito e diga quero o meu com essa cara.</p>
+<div class="lbl2">Prompt 3 · Visual</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Refaça o visual deste app pra ficar moderno e profissional. Use uma paleta de cores limpa, cards arredondados, espaçamento certo, animações suaves, modo escuro e telas bonitas pra quando ainda não houver dados. Quero que ele pareça um app de destaque da Play Store. Me dê o código completo dos arquivos que mudarem.</div></div>
+<h2>04 · Testa no seu celular</h2>
+<p>Acha os erros antes dos seus usuários</p>
+<p>Instale o app Expo Go no seu Android, rode npx expo start no computador e leia o QR code que aparece no terminal. O app abre no celular, e cada mudança no código aparece na hora.</p>
+<p>Aperte todos os botões. Depois, cole este prompt:</p>
+<div class="lbl2">Prompt 4 · Testes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Aja como testador de apps. Me dê uma lista de testes pra este app: cada botão, campos vazios, textos muito longos, sem internet, app reiniciado, telas pequenas e grandes. Depois escreva testes automáticos com Jest e React Native Testing Library pras funções principais.</div></div>
+<p>Teste também num celular mais simples e antigo: a maioria das pessoas não tem um aparelho top de linha.</p>
+<h2>05 · Conserta os erros em segundos</h2>
+<p>Cola o erro, recebe o conserto</p>
+<p>Apareceu uma tela vermelha ou uma mensagem de erro no terminal? Copie o erro inteiro, não um print cortado.</p>
+<div class="lbl2">Prompt 5 · Conserto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Meu app mostra este erro: [COLE O ERRO INTEIRO]. Antes de acontecer, eu fiz: [O QUE VOCÊ TOCOU]. Explique a causa em palavras simples e me dê o código corrigido exato. Não mude mais nada.</div></div>
+<h2>06 · Tranca o app</h2>
+<p>Revisão de segurança num prompt só</p>
+<p>Tudo o que vai dentro do app pode ser extraído por quem baixar. Por isso, chave de API (a senha que liga o app a um serviço) nunca vai no código do app: ela fica num servidor. Dado sensível no celular vai guardado com o expo-secure-store.</p>
+<div class="lbl2">Prompt 6 · Segurança</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Aja como especialista em segurança de apps. Revise o meu código procurando: chaves de API escritas no código, dados guardados sem proteção, campos sem validação, permissões desnecessárias e conexões inseguras. Liste cada problema por gravidade e me dê o código corrigido. Chave secreta vai pra um servidor, nunca dentro do app. Use expo-secure-store pra dados sensíveis.</div></div>
+<h2>07 · Gera o arquivo da loja</h2>
+<p>A Play Store pede um arquivo .aab</p>
+<p>O EAS Build é o serviço do Expo que monta o arquivo final na nuvem. O plano grátis do Expo inclui 15 builds de Android por mês.</p>
+<div class="lbl2">Prompt 7 · Arquivo da loja</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Prepare o meu app Expo pra publicar no Google Play. Configure no app.json o nome, o package name (com.seunome.nomedoapp), a versão, o ícone e a tela de abertura. Confirme que ele usa a versão do Android que o Google Play exige hoje e me dê os comandos do EAS Build pra gerar o arquivo .aab de produção.</div></div>
+<p>No terminal: npm install -g eas-cli instala a ferramenta do EAS, eas login entra na sua conta do Expo e eas build -p android --profile production gera o .aab. No fim, ele te dá o link pra baixar o arquivo.</p>
+<p>O package name não muda nunca mais depois que o app sai na loja. Escolha com calma.</p>
+<h2>08 · Publica na Play Store</h2>
+<p>A página da loja e a política de privacidade</p>
+<p>No Play Console: crie a conta (US$ 25, uma vez só), crie o app, envie o seu .aab, preencha a página da loja, cole o link da política de privacidade, responda o formulário de Segurança dos dados e a classificação do conteúdo. O checklist completo está no bônus.</p>
+<div class="lbl2">Prompt 8 · Página da loja e política de privacidade</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva a página do meu app na Play Store: título (até 30 caracteres), descrição curta (até 80) e descrição completa com as funções. Escreva também uma política de privacidade com base nos dados que o app coleta e me diga como responder o formulário de Segurança dos dados.</div></div>
+<p>A política de privacidade precisa de um link público. Dá pra publicar de graça no GitHub Pages e colar o link no Play Console.</p>
+<p>Bônus: checklist da Play Store e plano dos 12 testadores
+Checklist antes de publicar</p>
+<p>Conta do Play Console paga (US$ 25) e com a identidade verificada · conta pessoal: acesso a um celular Android confirmado pelo app do Play Console · app criado · arquivo .aab enviado · página da loja com título, descrições, ícone e prints · link da política de privacidade · formulário de Segurança dos dados · classificação do conteúdo · público-alvo · teste fechado rodando.</p>
+<p>A regra do teste fechado</p>
+<p>Conta pessoal criada depois de 13/11/2023 precisa rodar um teste fechado com pelo menos 12 testadores, inscritos sem parar por pelo menos 14 dias. Só depois disso dá pra pedir acesso à produção no painel do Play Console, que ainda passa por análise do Google. Planeje umas 3 semanas pro primeiro app.</p>
+<p>Plano dos 12 testadores</p>
+<p>Monte uma lista de uns 15 nomes (sobra pra quem desistir): amigos, família, colegas e seguidores. Cada um precisa de um Android e de uma conta Google. Mande o link do teste, peça pra instalar e não sair do teste por 14 dias. Comece cedo: o relógio dos 14 dias só anda com os 12 inscritos.</p>
+<p>A versão do Android</p>
+<p>Desde 31/08/2026, app novo e atualização no Google Play precisam mirar o Android 16 (API 36) ou mais. O Expo atual (SDK 56 em diante) já vem assim. Na dúvida, peça pro Claude conferir no prompt 7.</p>
+<p>DICA DO GUTIN</p>
+<p>Chame os 12 testadores antes de o app ficar pronto. Enquanto o Claude te ajuda a caprichar no visual e nos testes, o relógio dos 14 dias já pode estar rodando. E guarde tudo num projeto do Claude: quando vier a versão 2, ele já conhece o seu app inteiro.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.ai">Claude Site oficial</a><span>claude.ai</span></li><li><a href="https://code.claude.com/docs/en/overview">Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://docs.expo.dev/get-started/create-a-project/">Criar um projeto no Expo Documentação do Expo</a><span>docs.expo.dev</span></li><li><a href="https://expo.dev/go">Expo Go App pra testar no celular</a><span>expo.dev</span></li><li><a href="https://docs.expo.dev/build/setup/">EAS Build Documentação do Expo</a><span>docs.expo.dev</span></li><li><a href="https://play.google.com/console/signup">Play Console Criar a conta de desenvolvedor</a><span>play.google.com</span></li><li><a href="https://support.google.com/googleplay/android-developer/answer/14151465?hl=pt-BR">Teste fechado com 12 testadores Central de Ajuda do Play Console</a><span>support.google.com</span></li><li><a href="https://developer.android.com/google/play/requirements/target-sdk">Versão do Android exigida Android Developers</a><span>developer.android.com</span></li><li><a href="https://pages.github.com">GitHub Pages Publicar a política de privacidade</a><span>pages.github.com</span></li><li><a href="https://www.instagram.com/p/Dg26_BkIcoa/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r83 · 8 prompts de estilos de site pra criar com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>8 prompts de estilos de site pra criar com o Claude</h1><p class="meta-line"><span class="id">r83</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r83/obrigado">ver original</a></p><div class="raw"><p>Site bonito quase nunca é questão de ferramenta: é um efeito bem escolhido e decisões pequenas bem tomadas (o tamanho da letra, o tempo da animação, o espaço entre as coisas). Cada prompt deste guia descreve um estilo inteiro por escrito: layout, fontes, cores em código, o efeito de mouse ou de rolagem, os textos e como fica no celular.</p>
+<p>Você cola no Claude e recebe o site num arquivo HTML só, que já dá pra clicar e depois adaptar pra sua marca. As marcas dos prompts (Fervo, Guarda, Tambor, Ateliê Lume, Grude, Volume, Salina e Quadra) são fictícias.</p>
+<p>Os prints do carrossel são desses 8 sites, montados a partir destes mesmos prompts, com fotos geradas por IA. O Claude Design e a exportação em HTML foram conferidos na central de ajuda do Claude em 12 de dezembro de 2026.</p>
+<p>O passo a passo</p>
+<h2>01 · Prepare o Claude</h2>
+<p>Uma vez só</p>
+<p>Abra o claude.ai e comece um chat novo. Na caixa de mensagem, escolha Output → Design. O Claude Design está nos planos Free, Pro, Max, Ultra, Team e Enterprise. Se a opção não aparecer, é só pedir no chat que ele faça o site como um design.</p>
+<p>O Claude monta o site numa tela ao lado da conversa. Dá pra pedir ajustes pelo chat, comentar direto num ponto da tela ou mexer à mão.</p>
+<p>Faça um site por chat.</p>
+<h2>02 · Separe as suas fotos</h2>
+<p>Sete dos oito sites usam fotos</p>
+<p>Esses estilos brilham com foto boa: trabalhos seus, produtos, ensaios. Cada prompt diz quantas fotos usa. Renomeie os arquivos como foto-1.jpg, foto-2.jpg e assim por diante, e anexe na mesma mensagem do prompt.</p>
+<p>Sem foto à mão? Mande o prompt mesmo assim: ele já pede pro Claude usar blocos de cor no lugar, e você troca depois. Só use foto que é sua ou que você tem direito de usar.</p>
+<p>Nos prints do carrossel, as fotos foram geradas por IA. O Editorial suíço (o 8º) não usa foto nenhuma.</p>
+<h2>03 · Site 1: Cartões 3D flutuantes</h2>
+<p>Fervo · Estúdio criativo</p>
+<p>Fotos que seguem o mouse e viram cartões flutuando em 3D ao rolar. Anexe até 8 fotos (foto-1.jpg a foto-8.jpg), cole o prompt inteiro no Claude (modo Design) e mande. A marca é fictícia: troque pelo seu nome depois.</p>
+<div class="lbl2">Prompt do site · Cartões 3D flutuantes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um dev front-end criativo experiente. Crie **um único arquivo `index.html`**
+que monte o site abaixo **exatamente**: mesmo layout, textos, tipografia, animações e interações.
+Tudo num arquivo só: HTML, CSS e JavaScript juntos, sem bibliotecas de fora (só as fontes do Google Fonts).
+O texto do site é em português do Brasil.
+
+# 1. Visão geral
+Site de um estúdio criativo fictício chamado **Fervo**. Estilo: cartões 3D flutuantes.
+A primeira tela é preta, com o nome escrito à mão no meio. Quando o mouse anda, fotos aparecem atrás dele,
+formando um rastro. Ao rolar, as fotos viram cartões que flutuam em 3D.
+Fotos: use as que eu anexar (foto-1.jpg a foto-8.jpg). Sem anexo, use retângulos com degradês quentes.
+
+# 2. Tipografia
+- Nome no meio: `Yellowtail` 400, 150 px, branco, levemente inclinado (-6°).
+- Menu e rodapé: `Inter` 500, 12 px, caixa alta, `letter-spacing` 0.12em, branco com 70% de opacidade.
+
+# 3. Cores
+- Fundo `#0B0B0B`; texto `#F4F1EA`; destaque `#FF5A1F` (só no ponto do menu ativo).
+
+# 4. Primeira tela
+- Menu no topo: &quot;FERVO ESTÚDIO&quot; à esquerda; &quot;PROJETOS&quot;, &quot;SOBRE&quot;, &quot;CONTATO&quot; no meio; &quot;FALE COM A GENTE&quot; à direita.
+- Nome &quot;fervo&quot; bem no centro.
+- Embaixo, no centro: &quot;ROLE PRA VER OS PROJETOS ↓&quot;.
+
+# 5. Rastro de fotos
+- A cada 90 px que o mouse anda, nasce uma foto de 190 × 250 px centrada no ponteiro, com sombra suave.
+- Cada foto entra com escala de 0,6 pra 1 em 0,4 s (`ease-out` cúbico), fica 1 s e some em 0,5 s.
+- No máximo 8 fotos na tela; as fotos se revezam em ordem. As novas ficam por cima.
+- As fotos passam POR TRÁS do nome &quot;fervo&quot; (o nome fica sempre na frente).
+
+# 6. Rolagem
+- Seção &quot;Projetos&quot;: 6 cartões (as fotos, 320 × 420 px, cantos de 14 px) soltos no espaço com `perspective` 1200 px.
+- Conforme a rolagem, cada cartão vem de trás (translateZ -600 px → 0), girando de 25° a 0° no eixo Y,
+  um depois do outro, e flutua devagar pra cima e pra baixo (6 px, ciclo de 4 s).
+- Debaixo de cada cartão: &quot;[nome do projeto]&quot; e &quot;[ano]&quot;.
+- Contato: &quot;Bora fazer barulho?&quot; grande e o e-mail &quot;[seu e-mail]&quot;.
+
+# 7. Regras
+- Nada de cliente, prêmio ou número inventado: tudo entre [colchetes].
+- Respeite `prefers-reduced-motion` (sem rastro, cartões parados). No celular, o rastro vira um carrossel de toque.</div></div>
+<h2>04 · Site 2: Colagem caótica</h2>
+<p>Guarda · App de guardar referências</p>
+<p>Imagens que se empilham, tortas, por cima de uma frase gigante. Anexe até 10 fotos (foto-1.jpg a foto-10.jpg), cole o prompt inteiro no Claude (modo Design) e mande. A marca é fictícia: troque pelo seu nome depois.</p>
+<div class="lbl2">Prompt do site · Colagem caótica</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um dev front-end criativo experiente. Crie **um único arquivo `index.html`**
+que monte o site abaixo **exatamente**: mesmo layout, textos, tipografia, animações e interações.
+Tudo num arquivo só: HTML, CSS e JavaScript juntos, sem bibliotecas de fora (só as fontes do Google Fonts).
+O texto do site é em português do Brasil.
+
+# 1. Visão geral
+Site de um app fictício de guardar referências chamado **Guarda**. Estilo: colagem caótica.
+Fundo cinza-claro, uma frase gigante em preto e, quando o mouse anda, as imagens vão se empilhando
+na tela, tortas, como um mural de inspiração bagunçado.
+Fotos: use as que eu anexar (foto-1.jpg a foto-10.jpg). Sem anexo, use retângulos de cores sólidas variadas.
+
+# 2. Tipografia
+- Frase gigante: `Inter Tight` 700, 190 px, `letter-spacing` -0.05em, `line-height` 0.92, preta.
+- Textos pequenos: `Inter` 400, 13 px.
+
+# 3. Cores
+- Fundo `#EDEDEB`; tinta `#111111`; linhas `#C9C9C5`; botão do topo com borda preta e fundo branco.
+
+# 4. Primeira tela
+- No topo, centralizado, um botão em pílula: &quot;Guarde tudo&quot;.
+- Abaixo dele, duas linhas finas de largura total; em cada uma, à esquerda &quot;Achou algo bonito?&quot; / &quot;Salva aqui.&quot; e à
+  direita &quot;Imagens, links e cores&quot; / &quot;num lugar só&quot;. Texto de 13 px.
+- Frase gigante em 2 linhas, alinhada à esquerda, colada na parte de baixo: &quot;SALVA PRA&quot; / &quot;DEPOIS&quot;.
+- Canto de baixo à direita: um ícone de pasta azul `#3B82F6` (desenhado em SVG) e &quot;Baixar o app&quot; em 13 px.
+
+# 5. Colagem
+- A cada 70 px que o mouse anda, cai uma imagem no ponto do mouse: largura sorteada entre 150 e 260 px,
+  girada entre -12° e 12°, com sombra `0 10px 30px rgba(0,0,0,.18)`.
+- Ela entra com escala 1,15 → 1 em 0,25 s, como se fosse jogada na mesa, e **fica** (não some).
+- As imagens se empilham POR CIMA da frase gigante. Com mais de 24 na tela, a mais antiga some em 0,3 s.
+- Botão &quot;Limpar a mesa&quot; no canto de baixo à esquerda, que tira todas em 0,4 s.
+
+# 6. Rolagem
+- &quot;Como funciona&quot;: 3 colunas com &quot;Salve&quot;, &quot;Organize&quot;, &quot;Ache de novo&quot; e um texto curto de &quot;[descrição]&quot; em cada.
+- Fim: a frase &quot;Seu olho bom merece memória.&quot; e o botão &quot;Baixar o app&quot;.
+
+# 7. Regras
+- Nada de número de usuários, nota de loja ou preço inventado: tudo entre [colchetes].
+- Respeite `prefers-reduced-motion` (colagem fixa de 8 imagens). No celular, cada toque solta uma imagem.</div></div>
+<h2>05 · Site 3: Tambor 3D de painéis</h2>
+<p>Tambor · Produtora de vídeo</p>
+<p>Painéis altos de imagem formando um cilindro que gira sozinho. Anexe até 12 fotos (foto-1.jpg a foto-12.jpg), cole o prompt inteiro no Claude (modo Design) e mande. A marca é fictícia: troque pelo seu nome depois.</p>
+<div class="lbl2">Prompt do site · Tambor 3D de painéis</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um dev front-end criativo experiente. Crie **um único arquivo `index.html`**
+que monte o site abaixo **exatamente**: mesmo layout, textos, tipografia, animações e interações.
+Tudo num arquivo só: HTML, CSS e JavaScript juntos, sem bibliotecas de fora (só as fontes do Google Fonts).
+O texto do site é em português do Brasil.
+
+# 1. Visão geral
+Portfólio de uma produtora fictícia de vídeo chamada **Tambor**. Estilo: carrossel 3D de painéis.
+Painéis altos de imagem formam um cilindro em volta da tela e giram como um tambor.
+Fotos: use as que eu anexar (foto-1.jpg a foto-12.jpg). Sem anexo, use degradês escuros variados.
+
+# 2. Tipografia
+- Legendas dos painéis: `Space Mono` 400, 11 px, caixa alta, cinza `#8A8A8A`.
+- Menu: `Space Mono` 400, 12 px, caixa alta.
+- Título da seção de baixo: `Inter Tight` 600, 72 px, `letter-spacing` -0.04em.
+
+# 3. Cores
+- Fundo `#F2F2F0`; tinta `#111111`; painéis com borda de 1 px `#DADAD6`.
+
+# 4. Primeira tela
+- Menu no topo: &quot;TAMBOR&quot; à esquerda; &quot;TRABALHOS&quot;, &quot;SOBRE&quot;, &quot;CONTATO&quot; à direita.
+- No meio, um cilindro (CSS 3D, `perspective` 1400 px) com 12 painéis de 150 × 360 px, encostados lado a lado,
+  cada um girado `rotateY(30° × n)` e afastado `translateZ(290 px)`.
+- O cilindro fica inclinado 4° no eixo X, pra se ver um pouco de cima.
+- Debaixo de cada painel: o número &quot;01&quot; a &quot;12&quot; e &quot;[nome do trabalho]&quot;.
+- Os painéis de trás ficam mais escuros (opacidade 0,35); os da frente, inteiros.
+
+# 5. Animações
+- O tambor gira sozinho: uma volta em 40 s, linear, sem parar.
+- Rolar a página ou arrastar com o mouse acelera o giro no sentido do movimento e ele volta, aos poucos,
+  à velocidade normal (inércia, 1,2 s).
+- Passar o mouse num painel: ele cresce 6% e a legenda fica preta.
+
+# 6. Rolagem
+- &quot;Trabalhos&quot;: lista com &quot;[nome]&quot;, &quot;[cliente]&quot; e &quot;[ano]&quot; em linhas separadas por fio fino.
+- Contato: &quot;Vamos rodar?&quot; e o e-mail &quot;[seu e-mail]&quot;.
+
+# 7. Regras
+- Nada de cliente ou prêmio inventado: tudo entre [colchetes].
+- Respeite `prefers-reduced-motion` (tambor parado). Abaixo de 700 px, painéis de 90 × 220 px e raio 180 px.</div></div>
+<h2>06 · Site 4: Slider de letra serifada</h2>
+<p>Ateliê Lume · Fotógrafa</p>
+<p>Nome enorme em letra serifada deslizando sobre uma foto de altura inteira. Anexe até 5 fotos (foto-1.jpg a foto-5.jpg), cole o prompt inteiro no Claude (modo Design) e mande. A marca é fictícia: troque pelo seu nome depois.</p>
+<div class="lbl2">Prompt do site · Slider de letra serifada</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um dev front-end criativo experiente. Crie **um único arquivo `index.html`**
+que monte o site abaixo **exatamente**: mesmo layout, textos, tipografia, animações e interações.
+Tudo num arquivo só: HTML, CSS e JavaScript juntos, sem bibliotecas de fora (só as fontes do Google Fonts).
+O texto do site é em português do Brasil.
+
+# 1. Visão geral
+Portfólio de uma fotógrafa fictícia, **Ateliê Lume**. Estilo: slider serifado.
+Um projeto por vez: uma foto de altura inteira no meio e o nome do projeto em letras serifadas enormes
+deslizando por cima dela, de um lado pro outro.
+Fotos: use as que eu anexar (foto-1.jpg a foto-5.jpg). Sem anexo, use degradês terrosos.
+
+# 2. Tipografia
+- Nome do projeto: `Instrument Serif` 400 itálico, 260 px, `letter-spacing` -0.03em, cor `#1E1A16`.
+- Menu, contador e legendas: `Inter` 400, 13 px.
+
+# 3. Cores
+- Fundo creme `#EFE6D8`; tinta `#1E1A16`; linha fina `#CDBFA9`.
+
+# 4. Primeira tela
+- Menu no topo: &quot;Ateliê Lume&quot; à esquerda; &quot;Trabalhos&quot;, &quot;Sobre&quot;, &quot;Contato&quot; à direita.
+- Foto do projeto no meio: 420 px de largura, da altura da tela menos 160 px, sem borda.
+- O nome do projeto (&quot;Outono&quot;, &quot;Maré&quot;, &quot;Vidro&quot;, &quot;Feira&quot;, &quot;Domingo&quot;) atravessa a tela por cima da foto,
+  centralizado na altura. A parte do nome que fica sobre a foto sai em creme (`mix-blend-mode: difference`
+  ou máscara), o resto em tinta.
+- Embaixo à esquerda: o contador &quot;01 / 05&quot;; embaixo à direita: &quot;Próximo →&quot;.
+
+# 5. Animações
+- Rolar (ou clicar em &quot;Próximo&quot;) troca de projeto: o nome atual sai pela esquerda em 0,9 s
+  (`ease-in-out` cúbico) e o próximo entra pela direita; a foto troca com uma cortina de baixo pra cima.
+- Só um projeto se move por vez; trava a rolagem durante a troca.
+- Mouse sobre a foto: ela aproxima 4% devagar (1,5 s).
+
+# 6. Fim
+- Depois do último projeto: &quot;Vamos fotografar?&quot; em `Instrument Serif` 120 px e o e-mail &quot;[seu e-mail]&quot;.
+
+# 7. Regras
+- Nada de cliente, revista ou prêmio inventado: tudo entre [colchetes].
+- Respeite `prefers-reduced-motion` (troca sem deslizar). No celular, nome em 110 px e troca por deslizar o dedo.</div></div>
+<h2>07 · Site 5: Zine anos 2000</h2>
+<p>Grude · Designer de pôsteres e camisetas</p>
+<p>Colagem amarela com pôsteres, camisetas, fita adesiva e adesivo girando. Anexe até 6 fotos (foto-1.jpg a foto-6.jpg), cole o prompt inteiro no Claude (modo Design) e mande. A marca é fictícia: troque pelo seu nome depois.</p>
+<div class="lbl2">Prompt do site · Zine anos 2000</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um dev front-end criativo experiente. Crie **um único arquivo `index.html`**
+que monte o site abaixo **exatamente**: mesmo layout, textos, tipografia, animações e interações.
+Tudo num arquivo só: HTML, CSS e JavaScript juntos, sem bibliotecas de fora (só as fontes do Google Fonts).
+O texto do site é em português do Brasil.
+
+# 1. Visão geral
+Site de uma designer fictícia de pôsteres e camisetas, **Grude**. Estilo: zine Y2K de recorta-e-cola.
+Uma página amarela berrante, com pôsteres, camisetas, adesivos e fitas empilhados como um caderno de colagem.
+Fotos: use as que eu anexar (foto-1.jpg a foto-6.jpg). Sem anexo, use blocos de cor com textura de xerox.
+
+# 2. Tipografia
+- Títulos dos pôsteres e do menu: `Archivo Black` 400, caixa alta.
+- Textos de etiqueta: `Courier Prime` 700, 14 px.
+- Adesivos: `Permanent Marker` 400.
+
+# 3. Cores
+- Fundo `#FFE600`; tinta `#111111`; pink `#FF3EA5`; azul `#2F5BFF`; verde-limão `#B6FF3B`; papel `#F7F3E8`.
+
+# 4. Primeira tela (uma colagem que ocupa a tela inteira, sem rolagem na primeira dobra)
+- Um teclado de computador preto desenhado em CSS (grade de teclas arredondadas) cortado pela borda esquerda.
+- 6 &quot;pôsteres&quot; (as fotos com moldura de papel de 10 px e um título grande impresso por cima, cada um girado
+  entre -14° e 14°), espalhados e sobrepostos.
+- 2 camisetas pretas desenhadas em SVG com uma estampa (uma das fotos) no peito.
+- Pedaços de fita adesiva translúcida (`rgba(255,255,255,.55)`) prendendo as pontas dos pôsteres.
+- Adesivo redondo pink girando devagar com &quot;GRUDE&quot; em volta (texto em círculo, SVG).
+- Lista vertical no canto de cima à direita, em `Archivo Black` 13 px: &quot;PÔSTERES / CAMISETAS / ADESIVOS /
+  ZINES / SOBRE / CONTATO&quot;.
+
+# 5. Animações e interação
+- Na entrada, os itens caem um por um (0,08 s entre eles) com um quique leve, já tortos.
+- Dá pra arrastar qualquer item com o mouse; o arrastado vai pra frente de todos.
+- Passar o mouse num pôster: ele endireita pra 0° e cresce 5% em 0,25 s.
+
+# 6. Rolagem
+- &quot;Loja&quot;: grade de 6 itens com &quot;[nome]&quot; e &quot;[preço]&quot; em etiquetas de papel tortas.
+- Rodapé: &quot;Feito à mão, colado com fita.&quot; e &quot;[seu e-mail]&quot;.
+
+# 7. Regras
+- Nada de preço, cliente ou número inventado: tudo entre [colchetes].
+- Respeite `prefers-reduced-motion` (sem queda nem giro). No celular, a colagem vira uma pilha que dá pra deslizar.</div></div>
+<h2>08 · Site 6: Letras gigantes empilhadas</h2>
+<p>Volume · Agência de música e eventos</p>
+<p>Palavras de borda a borda e uma foto que pula onde o mouse passa. Anexe até 5 fotos (foto-1.jpg a foto-5.jpg), cole o prompt inteiro no Claude (modo Design) e mande. A marca é fictícia: troque pelo seu nome depois.</p>
+<div class="lbl2">Prompt do site · Letras gigantes empilhadas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um dev front-end criativo experiente. Crie **um único arquivo `index.html`**
+que monte o site abaixo **exatamente**: mesmo layout, textos, tipografia, animações e interações.
+Tudo num arquivo só: HTML, CSS e JavaScript juntos, sem bibliotecas de fora (só as fontes do Google Fonts).
+O texto do site é em português do Brasil.
+
+# 1. Visão geral
+Site de uma agência fictícia de música e eventos, **Volume**. Estilo: letras gigantes empilhadas.
+Fundo preto com palavras enormes em branco, uma em cima da outra, ocupando a largura inteira.
+Onde o mouse passa, pula uma imagem.
+Fotos: use as que eu anexar (foto-1.jpg a foto-5.jpg). Sem anexo, use degradês neon.
+
+# 2. Tipografia
+- Palavras empilhadas: `Anton` 400, caixa alta, tamanho que preenche a largura da tela
+  (cada linha ajustada sozinha com JavaScript), `line-height` 0.86, branco `#F5F5F0`.
+- Menu e rodapé: `Space Mono` 400, 12 px, caixa alta.
+
+# 3. Cores
+- Fundo `#0A0A0A`; texto `#F5F5F0`; destaque pink `#FF2E88` (só no ponto do &quot;AO VIVO&quot;).
+
+# 4. Primeira tela
+- Menu no topo: &quot;VOLUME&quot; à esquerda; &quot;● AO VIVO&quot;, &quot;AGENDA&quot;, &quot;CONTATO&quot; à direita.
+- 4 linhas empilhadas, cada uma esticada de borda a borda: &quot;SOM&quot;, &quot;ALTO&quot;, &quot;NOITE&quot;, &quot;LONGA&quot;.
+- Rodapé da tela: &quot;[CIDADE] — [ANO]&quot; à esquerda, &quot;ROLE ↓&quot; à direita.
+
+# 5. Interação
+- Passar o mouse numa palavra: essa linha vira contorno (texto vazado, `-webkit-text-stroke` 2 px branco)
+  e uma foto de 300 × 380 px pula no ponto do mouse, girada entre -6° e 6°, com escala 0,4 → 1 em 0,35 s
+  (`ease-out` com leve quique). Cada palavra tem a sua foto.
+- A foto segue o mouse com atraso suave (interpolação de 0,15 por quadro) e some em 0,2 s quando o mouse sai.
+
+# 6. Rolagem
+- &quot;Agenda&quot;: linhas grandes com &quot;[data]&quot;, &quot;[artista]&quot;, &quot;[local]&quot; e um botão &quot;INGRESSOS ↗&quot; que inverte as cores no hover.
+- Fim: &quot;SOBE O VOLUME.&quot; gigante e &quot;[seu e-mail]&quot;.
+
+# 7. Regras
+- Nada de artista, data ou preço inventado: tudo entre [colchetes].
+- Respeite `prefers-reduced-motion` (sem foto pulando). No celular, a foto aparece ao tocar na palavra.</div></div>
+<h2>09 · Site 7: Galeria flutuante</h2>
+<p>Salina · Marca de roupas de verão</p>
+<p>Fotos soltas que andam em velocidades diferentes quando você rola. Anexe até 8 fotos (foto-1.jpg a foto-8.jpg), cole o prompt inteiro no Claude (modo Design) e mande. A marca é fictícia: troque pelo seu nome depois.</p>
+<div class="lbl2">Prompt do site · Galeria flutuante</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um dev front-end criativo experiente. Crie **um único arquivo `index.html`**
+que monte o site abaixo **exatamente**: mesmo layout, textos, tipografia, animações e interações.
+Tudo num arquivo só: HTML, CSS e JavaScript juntos, sem bibliotecas de fora (só as fontes do Google Fonts).
+O texto do site é em português do Brasil.
+
+# 1. Visão geral
+Site de uma marca fictícia de roupas de verão, **Salina**. Estilo: galeria de fotos flutuante.
+Fotos soltas pela página, de tamanhos diferentes, que andam em velocidades diferentes quando você rola
+(efeito de profundidade).
+Fotos: use as que eu anexar (foto-1.jpg a foto-8.jpg). Sem anexo, use degradês de praia.
+
+# 2. Tipografia
+- Título da coleção: `Cormorant Garamond` 400, 64 px, cor `#2A2420`.
+- Menu, rótulos e legendas: `Inter` 400, 11 px, caixa alta, `letter-spacing` 0.14em.
+
+# 3. Cores
+- Fundo creme `#F6F1EA`; tinta `#2A2420`; linha fina `#D9CFC2`; destaque vermelho `#C8102E` (só no &quot;Novo&quot;).
+
+# 4. Primeira tela
+- Menu no topo: &quot;SALINA&quot; à esquerda; &quot;COLEÇÃO&quot;, &quot;LOJA&quot;, &quot;SACOLA (0)&quot; à direita.
+- Coluna da esquerda: uma foto grande vertical (35% da largura), encostada na borda esquerda.
+- No meio-direita: uma foto horizontal menor no alto e, abaixo dela, o título &quot;Verão sem pressa&quot; e
+  &quot;Coleção [ano]&quot; em 11 px; uma setinha &quot;Ver coleção →&quot;.
+- Uma linha fina vertical perto da borda direita com &quot;01 — 08&quot; escrito de lado.
+
+# 5. Rolagem com profundidade
+- As 8 fotos ficam espalhadas numa página longa, cada uma com uma velocidade: 0,6×, 0,8×, 1×, 1,2× ou 1,4×
+  da rolagem (as menores andam mais devagar, as maiores mais rápido).
+- A rolagem é suave (interpolação de 0,08 por quadro).
+- Cada foto entra com um véu creme que abre de baixo pra cima em 0,9 s quando chega a 80% da tela.
+- Debaixo de cada foto: &quot;[nome da peça]&quot; e &quot;[preço]&quot;.
+
+# 6. Fim
+- &quot;Leve o verão com você.&quot; e o botão &quot;Ver a loja&quot;.
+
+# 7. Regras
+- Nada de preço ou modelo inventado: tudo entre [colchetes].
+- Respeite `prefers-reduced-motion` (todas as fotos na mesma velocidade). No celular, uma coluna só.</div></div>
+<h2>10 · Site 8: Editorial suíço</h2>
+<p>Quadra · Escritório de design gráfico</p>
+<p>Preto e branco, letra enorme numa grade de 12 colunas que se revela ao rolar. Não precisa de foto: é só tipografia, linhas e blocos. Cole o prompt inteiro no Claude (modo Design) e mande. A marca é fictícia: troque pelo seu nome depois.</p>
+<div class="lbl2">Prompt do site · Editorial suíço</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é um dev front-end criativo experiente. Crie **um único arquivo `index.html`**
+que monte o site abaixo **exatamente**: mesmo layout, textos, tipografia, animações e interações.
+Tudo num arquivo só: HTML, CSS e JavaScript juntos, sem bibliotecas de fora (só as fontes do Google Fonts).
+O texto do site é em português do Brasil.
+
+# 1. Visão geral
+Site de um escritório fictício de design gráfico, **Quadra**. Estilo: editorial suíço.
+Preto e branco, letras grandes, tudo preso numa grade rígida de 12 colunas que vai se revelando conforme você rola.
+Não precisa de foto: só tipografia, linhas e blocos.
+
+# 2. Tipografia
+- Títulos: `Inter Tight` 700, de 96 a 220 px, `letter-spacing` -0.05em, `line-height` 0.9.
+- Textos e números da grade: `Inter` 500, 13 px; números em `font-variant-numeric: tabular-nums`.
+
+# 3. Cores
+- Só `#0A0A0A` e `#FFFFFF`. Nenhuma outra cor.
+
+# 4. Primeira tela
+- Fundo preto. No centro, a marca &quot;QUADRA®&quot; em branco, 64 px, com um símbolo de 3 barras inclinadas antes do nome.
+- Uma barrinha fina embaixo, no centro, que cresce de 0 a 120 px enquanto a página carrega.
+- Na borda direita, um índice vertical: &quot;01 SOBRE / 02 PROJETOS / 03 CONTATO&quot;.
+- Depois de 1,2 s, a tela preta sobe e revela a seção de baixo, branca.
+
+# 5. Seções brancas (grade de 12 colunas, margem de 40 px, linhas finas de 1 px marcando as colunas)
+- &quot;Sobre&quot;: título enorme &quot;FORMA / SEGUE / A IDEIA&quot; ocupando as colunas 1 a 9; à direita (colunas 10 a 12),
+  um texto curto de &quot;[quem vocês são]&quot; em 13 px.
+- &quot;Projetos&quot;: lista numerada &quot;001&quot; a &quot;006&quot; com &quot;[nome]&quot;, &quot;[tipo]&quot; e &quot;[ano]&quot; alinhados nas colunas.
+- Contato: &quot;[seu e-mail]&quot; em 120 px.
+
+# 6. Animações
+- Cada bloco entra quando chega a 85% da tela: um retângulo preto cobre o bloco e sai pra direita em 0,7 s
+  (`cubic-bezier(.77,0,.18,1)`), revelando o texto. Os blocos de uma linha entram um depois do outro (0,08 s).
+- As linhas da grade se desenham de cima pra baixo na primeira vez que a seção aparece (1 s).
+- Hover numa linha de projeto: fundo preto, texto branco, em 0,2 s.
+
+# 7. Regras
+- Nada de cliente ou prêmio inventado: tudo entre [colchetes].
+- Respeite `prefers-reduced-motion` (tudo já visível). No celular, grade de 4 colunas e título de 64 px.</div></div>
+<h2>11 · Deixe com a sua cara</h2>
+<p>Pedidos que funcionam</p>
+<p>Primeiro deixe o Claude montar o site igualzinho ao prompt. Depois troque uma coisa por vez, com pedidos curtos no mesmo chat:</p>
+<p>• &quot;Troca o nome e os textos pra falar do meu negócio: [o que você faz, pra quem, como entrar em contato].&quot;</p>
+<p>• &quot;Troca as cores pelas da minha marca: [cor principal] e [cor de destaque].&quot;</p>
+<p>• &quot;Deixa o efeito da primeira tela mais lento&quot; ou &quot;mais discreto&quot;.</p>
+<p>• &quot;Mostra como fica no celular e arruma o que estiver apertado.&quot;</p>
+<p>Tudo que estiver entre [colchetes] no site é dado que só você tem: preencha com informação verdadeira.</p>
+<h2>12 · Exporte e coloque no ar</h2>
+<p>De graça</p>
+<p>No canto de cima da tela do Design, clique em Export → Export as standalone HTML. Sai um arquivo só, com o site inteiro dentro.</p>
+<p>Pra colocar no ar de graça: crie uma pasta, coloque o arquivo dentro com o nome index.html e arraste a pasta pro Netlify Drop (app.netlify.com/drop). Ele te devolve um link na hora. Pra o link não sumir, crie a conta grátis do Netlify quando ele pedir.</p>
+<p>O mesmo menu de exportar também manda o design pra outras plataformas, como Canva, Lovable e Netlify.</p>
+<p>Bônus: como escolher o estilo certo
+Muita foto boa</p>
+<p>Cartões 3D, tambor, galeria flutuante e slider serifado vivem de imagem. Se você tem portfólio, comece por eles.</p>
+<p>Pouca foto, muita personalidade</p>
+<p>Letras gigantes e editorial suíço se sustentam só com texto. O suíço não usa foto nenhuma.</p>
+<p>Marca jovem e barulhenta</p>
+<p>Zine anos 2000 e colagem caótica passam energia e bagunça de propósito. Funcionam pra estampa, evento e moda.</p>
+<p>Efeito com moderação</p>
+<p>Um efeito forte na primeira tela basta. O resto do site pode ser simples: é o que deixa o efeito aparecer.</p>
+<p>DICA DO GUTIN</p>
+<p>Escolha o estilo pelas fotos que você tem, não pelo ramo da marca fictícia. Monte o site igualzinho ao prompt primeiro e só depois peça pro Claude trocar textos, cores e fotos, uma coisa por vez. E teste no celular antes de divulgar: é lá que a maioria das pessoas vai abrir.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/14604416-get-started-with-claude-design">Começar no Claude Design Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://fonts.google.com">Google Fonts As fontes dos 8 prompts, grátis</a><span>fonts.google.com</span></li><li><a href="https://app.netlify.com/drop">Netlify Drop Colocar o site no ar de graça</a><span>app.netlify.com</span></li><li><a href="https://www.instagram.com/p/Dg2wplLoXHj/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

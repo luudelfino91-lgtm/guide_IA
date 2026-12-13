@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r88 · A skill /prospectar: sua lista de clientes com uma frase</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A skill /prospectar: sua lista de clientes com uma frase</h1><p class="meta-line"><span class="id">r88</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r88/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um arquivo de instruções que ensina o Claude a fazer uma tarefa sempre do mesmo jeito. A prospectar faz o trabalho de uma equipe de prospecção: você escreve o nicho e a cidade (ex.: 50 academias em Curitiba) e o Claude pesquisa na internet, tira as duplicadas, procura quem saiu na imprensa, confere cada prova, acha o canal de contato da empresa e te entrega uma planilha ranqueada.</p>
+<p>Ela funciona no Claude Code (o Claude no seu computador) e no claude.ai (no navegador). A lista fica com você: no seu computador ou na sua conta.</p>
+<p>Seja realista: o Claude só acha o que está público na internet, e pesquisa leva tempo. Comece com 30 a 50 empresas, confira a planilha e depois peça mais. Lista grande gasta mais do limite de uso do seu plano.</p>
+<p>Do zero à sua primeira lista</p>
+<h2>01 · Copie a skill</h2>
+<p>O arquivo inteiro, com os 6 departamentos</p>
+<p>Esse é o arquivo SKILL.md. As linhas entre os três tracinhos do começo dão o nome (prospectar) e dizem pro Claude quando usar a skill. O resto é o passo a passo que ele segue.</p>
+<p>Pode mudar à vontade: trocar as colunas da planilha, a quantidade padrão ou o que conta como forte.</p>
+<div class="lbl2">SKILL.md (copie tudo)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: prospectar
+description: Monta uma lista de empresas (clientes em potencial) de um nicho numa cidade, só com dados públicos das próprias empresas, conferidos e ranqueados. Use quando o usuário pedir pra prospectar, achar clientes, montar lista de leads ou de empresas de um nicho numa cidade.
+---
+
+# Prospectar
+
+O pedido traz o nicho, a cidade e a quantidade (ex.: &quot;50 academias em Curitiba&quot;). Sem quantidade, use 30. Sem nicho ou sem cidade, pergunte antes de começar.
+
+## Regras (LGPD e honestidade)
+- Colete só dados públicos da EMPRESA, publicados por ela mesma: nome, site, telefone ou WhatsApp comercial, e-mail de contato (como contato@ ou comercial@), endereço comercial, formulário do site, Instagram da empresa.
+- Nunca colete dado pessoal: CPF, celular pessoal, e-mail com nome de pessoa (joao@..., nome@gmail.com), perfil pessoal em rede social, endereço de casa, foto. Se o único contato for de uma pessoa, deixe o campo vazio e anote &quot;só contato pessoal&quot;.
+- Não invente nada. Campo que você não achou fica vazio. Nunca escreva um e-mail ou telefone &quot;provável&quot;.
+- Guarde o link da fonte de cada informação.
+
+## Os 6 departamentos (nesta ordem)
+1. O Buscador: pesquise na web as empresas do nicho na cidade (perfis de empresa no Google Maps, sites, guias e associações do setor, listas por bairro). Faça várias buscas, por bairro e com sinônimos do nicho, até chegar na quantidade pedida. Colunas: empresa, bairro, site, telefone comercial, fonte.
+2. A Faxina: tire as duplicadas (mesmo site, mesmo telefone ou a mesma empresa com outro nome). Abra o site de cada uma e procure o e-mail de contato na página de contato ou no rodapé. Fica só o e-mail publicado pela empresa; descarte e-mail de exemplo, quebrado ou de outra empresa. Sem e-mail publicado, escreva &quot;sem e-mail&quot;.
+3. O Olheiro: procure se a empresa saiu na imprensa (jornal, portal, revista do setor), ganhou prêmio ou entrou em ranking. Anúncio pago, post patrocinado e guia pago não contam. Anote o que achou, com o link.
+4. O Checador: abra cada link do passo 3 e confirme se a página cita mesmo essa empresa, com o nome e a cidade. Status: &quot;confirmado&quot;, &quot;outra fonte&quot; (confirmado numa página diferente) ou &quot;sem certeza&quot;. &quot;Sem certeza&quot; nunca entra como fato no relatório.
+5. Canal Direto: ache o canal que a própria empresa divulga pra novos clientes: WhatsApp comercial, e-mail de contato, formulário do site, Instagram da empresa. Só canais da empresa.
+6. O Relatório: dê um nível pra cada empresa (forte, médio ou fraco), pelo reconhecimento confirmado e pelos canais de contato. Ordene da melhor pra pior e escreva em uma linha &quot;por que ela está aqui&quot;, com a prova. Entregue numa planilha (Excel se você puder criar arquivo; senão, CSV) com as colunas: posição, empresa, bairro, site, telefone comercial, WhatsApp comercial, e-mail de contato, formulário, reconhecimento, status da checagem, nível, por que ela está aqui, fontes.
+
+## No fim
+Mostre um resumo: quantas empresas achou, quantas têm e-mail publicado, quantas têm reconhecimento confirmado, e as 10 primeiras da lista. Diga com franqueza onde a busca ficou fraca (por exemplo, um nicho com pouca coisa na internet) e sugira a próxima busca.
+Lembre o usuário: na primeira mensagem pra empresa, diga quem é, por que está entrando em contato e ofereça um jeito fácil de ela pedir pra não receber mais mensagens.</div></div>
+<h2>02 · Instale no Claude Code</h2>
+<p>Se você usa o Claude no computador</p>
+<p>As skills pessoais ficam na pasta ~/.claude/skills/, uma pasta por skill, com o arquivo SKILL.md dentro. O jeito mais fácil é pedir pro próprio Claude Code criar: abra o Claude Code, mande a mensagem abaixo e cole a skill no lugar indicado.</p>
+<div class="lbl2">Mensagem pro Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo ~/.claude/skills/prospectar/SKILL.md com exatamente este conteúdo:
+
+[cole aqui a skill do passo 1]</div></div>
+<p>Pronto: digite / no Claude Code e a prospectar aparece na lista. Se não aparecer, feche e abra o Claude Code de novo.</p>
+<h2>03 · Ou instale no claude.ai</h2>
+<p>Se você usa o Claude no navegador</p>
+<p>Em Configurações &gt; Capacidades, ligue Execução de código e criação de arquivos (sem isso as skills não rodam). As skills funcionam em todos os planos, inclusive o grátis.</p>
+<p>No computador, crie uma pasta chamada prospectar, salve dentro dela um arquivo de texto chamado SKILL.md com a skill do passo 1 e compacte a pasta em ZIP.</p>
+<p>No claude.ai, clique em Plugins na barra lateral (ou abra claude.ai/plugins), depois em Add e em Upload plugin, e envie o ZIP. Se ainda aparecer Customize na sua barra lateral, o caminho é Customize &gt; Skills, botão +, Create skill e Upload a skill.</p>
+<h2>04 · Rode com uma frase</h2>
+<p>Nicho, cidade e quantos você quer</p>
+<p>No Claude Code, digite a frase depois do comando. No claude.ai, peça em português e deixe a pesquisa na web ligada (botão + da conversa, Web search).</p>
+<div class="lbl2">No Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/prospectar 50 academias em Curitiba</div></div>
+<p>No claude.ai: Use a skill prospectar: 50 academias em Curitiba. Troque pelo seu nicho e sua cidade: dentistas em Recife, salões em Manaus, oficinas em Porto Alegre.</p>
+<p>Quando ele terminar, peça o que faltou: procure mais 30 nos bairros que ficaram de fora ou refaça o relatório só com as fortes.</p>
+<h2>05 · Confira antes de chamar</h2>
+<p>A planilha é um ponto de partida</p>
+<p>Abra a planilha e clique nas fontes das primeiras da lista. Empresa fecha, muda de telefone e troca de site, e a internet nem sempre está atualizada.</p>
+<p>A coluna status da checagem mostra o que foi confirmado. O que está como sem certeza não é fato: não use isso na sua mensagem.</p>
+<h2>06 · Mande a primeira mensagem</h2>
+<p>Uma por empresa, sem cara de spam</p>
+<p>Escreva pra cada empresa, dizendo quem você é e por que escolheu ela. E sempre ofereça um jeito fácil de dizer não, obrigado: quem pede pra sair não recebe mais nada.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva a primeira mensagem de WhatsApp pra esta empresa da minha lista: [cole a linha da planilha].
+
+Eu sou: [seu nome, sua empresa e o que você vende]
+
+Regras: no máximo 4 linhas, tom educado e direto, cite o motivo de eu ter escolhido ela (use só o que está confirmado na planilha), faça uma pergunta simples no fim e inclua uma frase dizendo que, se não tiver interesse, é só responder &quot;não&quot; que eu não mando mais mensagens.</div></div>
+<p>Bônus: prospecção do jeito certo
+O que pode entrar na lista (LGPD)</p>
+<p>A LGPD protege dado de pessoa: nome, CPF, celular pessoal, e-mail com o nome de alguém. Por isso a skill só junta o que a empresa publica pra ser achada: site, telefone e WhatsApp comercial, e-mail de contato, formulário. Se você mudar a skill, mantenha essa regra.</p>
+<p>Sem instalar nada</p>
+<p>Quer só testar? Cole a skill do passo 1 numa conversa nova do claude.ai, com a pesquisa na web ligada, e escreva no fim: faça isso pra 20 academias em Curitiba. Funciona igual, só que você cola o texto toda vez.</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pelo número, comece pelo nicho certo: 30 empresas que têm o problema que você resolve valem mais que 500 aleatórias. Rode a skill, chame as 10 primeiras da lista nesta semana e, com o que elas responderem, ajuste a skill (o que conta como forte, que coluna faltou). Em um mês, ela fica com a cara do seu negócio.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Primeiros passos no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Usar skills no claude.ai Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/10684626-enabling-and-using-web-search">Pesquisa na web no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">LGPD (Lei 13.709/2018) Texto da lei no Planalto</a><span>planalto.gov.br</span></li><li><a href="https://www.instagram.com/p/Dg3Khw-o__J/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

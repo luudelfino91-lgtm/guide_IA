@@ -6,7 +6,7 @@ Os guias novos da Avora AI saem em sequência (…, j99, **k10**, k11, …). O a
 e o `index.html` é o portfólio com busca. Atualizar = coletar o que saiu depois do último ID e regerar. São 4 passos.
 
 <!--ESTADO-->
-> **Estado em 12/12/2026:** o arquivo tem **1584 guias; o maior ID é `r63`**. A próxima coleta parte de `r63` (já gravado em `coletar.js`).
+> **Estado em 13/12/2026:** o arquivo tem **1614 guias; o maior ID é `r93`**. A próxima coleta parte de `r93` (já gravado em `coletar.js`).
 <!--/ESTADO-->
 
 ## O que você precisa

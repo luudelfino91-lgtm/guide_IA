@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r76 · O seu bairro em 3D feito com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O seu bairro em 3D feito com o Claude</h1><p class="meta-line"><span class="id">r76</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r76/obrigado">ver original</a></p><div class="raw"><p>Em dezembro, um criador no X contou que deu ao Claude o mapa do centro de Tóquio, o pedaço dentro do anel da linha Yamanote, e saiu uma cidade 3D com 341.535 prédios, cada um no lugar de verdade. Dá pra fazer o mesmo, em tamanho de bairro, com o mapa grátis do OpenStreetMap.</p>
+<p>Você não precisa saber programar. O Claude escreve uma página que roda no navegador, você abre no Chrome, testa e pede os ajustes em português.</p>
+<p>Faça na ordem, na mesma conversa. Troque o que está entre [colchetes].</p>
+<p>Os 7 prompts, na ordem</p>
+<h2>01 · Prompt 1/7: Pega o mapa do seu bairro</h2>
+<p>O mapa é grátis e aberto. O Claude te diz onde clicar.</p>
+<p>Abra uma conversa nova no Claude (site ou app de computador) e troque [bairro, cidade] pelo pedaço que você quer, por exemplo Pinheiros, São Paulo. Funciona em qualquer lugar do mundo que esteja mapeado no OpenStreetMap, o mapa aberto e gratuito feito por voluntários.</p>
+<p>O caminho mais comum que o Claude vai te mostrar é o site overpass turbo (overpass-turbo.eu): você vai até a área no mapa, pede só os prédios, clica em Executar (Run) e depois em Exportar (Export) → GeoJSON. O arquivo baixa no seu computador.</p>
+<p>Comece pequeno. Uma área de uns 2 por 2 km já tem milhares de prédios e roda liso. Se o arquivo vier vazio ou gigante, conte pro Claude o que apareceu.</p>
+<div class="lbl2">Prompt 1: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero montar um modelo 3D de [bairro, cidade] a partir de dados de mapa reais. Me ensina a baixar de graça os prédios desse pedaço no OpenStreetMap, passo a passo, como se eu nunca tivesse feito: qual site abrir, como escolher a área, onde clicar e em que formato salvar. Mantém a área pequena pro navegador aguentar, uns 2 por 2 km. Me diz o que o arquivo precisa ter pra eu conferir. Depois espera eu te mandar.</div></div>
+<h2>02 · Prompt 2/7: Transforma cada prédio em 3D</h2>
+<p>Manda o arquivo. Cada prédio sobe no lugar de verdade.</p>
+<p>Continue na mesma conversa. Anexe o arquivo do mapa no chat, pelo + embaixo da caixa de mensagem. Se ele for grande demais pra anexar, mande o prompt assim mesmo e diga que é um GeoJSON exportado do overpass turbo: a página que o Claude escreve abre o arquivo direto do seu computador pelo botão.</p>
+<p>O Claude te entrega um arquivo .html. Baixe e abra no Chrome com dois cliques, ligado na internet: o three.js é uma biblioteca 3D grátis e aberta, e carregada de um link público quer dizer que a página busca ela na internet. Clique no botão, escolha o arquivo do mapa e a cidade aparece.</p>
+<p>Peça também: põe no canto o crédito © colaboradores do OpenStreetMap. A licença do mapa (ODbL) deixa usar e mostrar os dados, desde que você dê esse crédito.</p>
+<p>A altura vem das marcações height (altura) e building:levels (andares) do OpenStreetMap. Onde ninguém marcou, vale o chute do prompt.</p>
+<div class="lbl2">Prompt 2: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Esse é o meu arquivo do mapa. Monta um arquivo HTML só, com a biblioteca 3D grátis three.js carregada de um link público e um botão pra eu abrir o mapa do meu computador. Lê o contorno de cada prédio e levanta um bloco 3D no lugar exato. Usa a altura real quando o arquivo tiver. Quando não tiver, chuta pelo tipo: casa 2 andares, escritório 10, torre 30. Põe as ruas, parques em verde e água em azul. Luz de dia, prédios cinza-claro, céu claro. Quero girar e dar zoom com o mouse. Me diz quantos prédios você montou.</div></div>
+<h2>03 · Prompt 3/7: Faz a cidade crescer na tela</h2>
+<p>É o vídeo que a galera compartilha: a cidade nascendo de um mapa vazio.</p>
+<p>A cada prompt novo, o Claude devolve o arquivo atualizado. Baixe de novo e abra no lugar do antigo.</p>
+<p>Grave a tela enquanto a cidade sobe: é esse trecho que chama atenção num post ou numa conversa com cliente.</p>
+<div class="lbl2">Prompt 3: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Põe um botão Play que mostra a cidade sendo construída. Começa do mapa plano e vazio. Desenha primeiro as ruas principais, depois faz os prédios subirem do chão numa onda que sai do centro pras bordas em 10 segundos. Os prédios baixos vêm primeiro e as torres mais altas por último. Mostra num canto um contador com quantos prédios já subiram. Cada prédio sobe rápido e assenta devagar. Põe um botão pra repetir.</div></div>
+<h2>04 · Prompt 4/7: Acende as luzes da cidade</h2>
+<p>É de noite que ela parece de verdade. Um botão faz tudo.</p>
+<p>Se o computador esquentar ou travar na noite, peça menos janelas acesas ou sem o brilho do centro até ficar liso.</p>
+<p>Teste o botão várias vezes: a troca de dia pra noite em 3 segundos é o momento que mais impressiona.</p>
+<div class="lbl2">Prompt 4: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Põe um botão Noite. Quando eu apertar, o céu vai de azul-claro pra rosa e depois pra azul-escuro em 3 segundos. Os prédios escurecem e acendem luzes amarelas em janelas aleatórias, umas centenas no começo e depois milhares. Põe postes de luz nas ruas principais, luz vermelha no alto das torres mais altas e um brilho suave sobre o centro. Põe 5 telões acesos nos maiores prédios do centro. Mantém tudo liso. Se ficar lento, acende menos janelas.</div></div>
+<h2>05 · Prompt 5/7: Voa com a câmera pelas ruas</h2>
+<p>Um voo lento do céu até uma rua vende o projeto inteiro.</p>
+<p>Troque [rua ou ponto famoso] por um lugar que o seu público reconhece, como a praça principal do bairro ou uma avenida conhecida.</p>
+<p>O botão Gravar salva o passeio como vídeo pelo próprio Chrome. Se ele não funcionar no seu computador, grave a tela enquanto o passeio roda.</p>
+<div class="lbl2">Prompt 5: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Põe um botão Passeio que leva a câmera num caminho fixo por 20 segundos. Começa lá no alto, desliza até o centro e desce entre as torres até o nível da rua em [rua ou ponto famoso]. Segue a rua por algumas quadras e sobe de novo pra uma última vista aberta. Movimento lento e suave, sem curva brusca. Mostra embaixo uma legenda pequena com o nome de cada lugar por onde a câmera passa. Põe um botão Gravar que salva o passeio num arquivo de vídeo.</div></div>
+<h2>06 · Prompt 6/7: Marca os imóveis à venda no mapa</h2>
+<p>Isso transforma um modelo bonito numa ferramenta pra imobiliária.</p>
+<p>Troque [cola os endereços e preços] por imóveis reais, com autorização de quem anuncia. Comece com 5 pra testar.</p>
+<p>Se algum endereço cair no prédio errado, mande o endereço e diga esse ficou no lugar errado, é o prédio da esquina. O Claude corrige.</p>
+<div class="lbl2">Prompt 6: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora deixa útil pra uma imobiliária. Quero colar uma lista curta de imóveis: endereço, preço, quartos e uma linha de texto. Acha cada endereço no mapa e pinta esse prédio de amarelo forte, com uma etiqueta de preço flutuando em cima. Quando eu clicar numa etiqueta, a câmera voa até o prédio e abre um cartão com os detalhes e um botão Agendar visita. Põe um filtro por preço. Começa com estes 5 imóveis: [cola os endereços e preços].</div></div>
+<h2>07 · Prompt 7/7: Monta a proposta pra vender o mapa</h2>
+<p>Começa pelo bairro da própria imobiliária. A demonstração fala sozinha.</p>
+<p>Mande com a busca na web ligada: clique no + embaixo do chat e escolha Busca na web. No Team e no Enterprise, o dono da conta precisa liberar antes.</p>
+<p>Troque [cidade] pela sua cidade. Confira cada imobiliária da lista no site dela antes de mandar mensagem: a busca na web pode trazer dado velho.</p>
+<p>Preço é com você. O Claude vai marcar o que é chute: use os números pra decidir, não como promessa de quanto vai ganhar.</p>
+<div class="lbl2">Prompt 7: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero oferecer mapas 3D de bairro como esse pra imobiliárias. Usa a busca na web e acha 15 imobiliárias, corretores ou construtoras com lançamentos em [cidade] que mostram os imóveis num mapa comum. Põe numa tabela com o site, o bairro onde vendem e quem procurar. Depois escreve uma mensagem curta oferecendo um vídeo grátis de 15 segundos do bairro deles em 3D, com um imóvel marcado, e uma proposta com 3 pacotes. Sugere preços pesquisando o mercado e marca o que é chute.</div></div>
+<p>Bônus: antes de mostrar pra alguém
+Dê o crédito do mapa</p>
+<p>Todo vídeo, print ou página com a sua cidade leva © colaboradores do OpenStreetMap. É a condição da licença pra usar os dados, inclusive em trabalho pago.</p>
+<p>Teste num computador mais fraco</p>
+<p>Abra o arquivo num notebook mais simples. Se travar, peça pro Claude menos janelas acesas ou uma área menor.</p>
+<p>Comece pelo bairro do cliente</p>
+<p>Um vídeo de 15 segundos do bairro que a pessoa já conhece, com um imóvel dela marcado, explica a ideia melhor que qualquer texto.</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de cada prompt novo, guarde uma cópia do arquivo que está funcionando (cidade_v1.html, cidade_v2.html…). Se algo quebrar, você abre a última que funcionava, manda ela de volta pro Claude e pede de novo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://overpass-turbo.eu/">overpass turbo Onde baixar os prédios do OpenStreetMap</a><span>overpass-turbo.eu</span></li><li><a href="https://www.openstreetmap.org/copyright">Licença e crédito do OpenStreetMap Página oficial do OpenStreetMap</a><span>openstreetmap.org</span></li><li><a href="https://threejs.org/">three.js Biblioteca 3D grátis pro navegador</a><span>threejs.org</span></li><li><a href="https://support.claude.com/en/articles/10684626-enable-and-use-web-search">Busca na web no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://x.com/Promptmethus/status/2129900018136191313">O post da Tóquio em 3D @Promptmethus no X</a><span>x.com</span></li><li><a href="https://www.instagram.com/p/Dg2EY9sAKV2/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
