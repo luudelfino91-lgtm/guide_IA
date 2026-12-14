@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r94 · O Claude cuidando do seu LinkedIn</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Claude cuidando do seu LinkedIn</h1><p class="meta-line"><span class="id">r94</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r94/obrigado">ver original</a></p><div class="raw"><p>A LinkedIn Agent Skill é um pacote grátis (licença MIT), feito pelo Jake Schincariol, com 11 skills pro Claude que escrevem tudo o que uma conta do LinkedIn precisa: posts, comentários, respostas, o perfil e o plano da semana. Não pede cadastro, nem chave, nem conexão com nada.</p>
+<p>A estrela é a skill humanizadora: ela tira do texto os travessões, as palavras com cara de IA e os caracteres invisíveis que o texto gerado carrega, e dá uma nota ao rascunho em cinco verificações antes de você ver.</p>
+<p>Aviso honesto: as skills escrevem, quem posta é você. Elas não entram no seu LinkedIn, porque automatizar o site viola o contrato do LinkedIn e pode restringir a conta. Cada skill termina num texto pronto pra você copiar e colar. E as cinco verificações rodam no seu computador: elas olham o que os detectores olham, mas não são os detectores, e ninguém pode garantir um texto indetectável.</p>
+<p>Passo a passo</p>
+<h2>01 · 1 · Instale no Claude</h2>
+<p>O jeito mais fácil</p>
+<p>Abra o Claude, escolha a aba Code, cole o link do repositório e peça pra instalar, na mesma mensagem:</p>
+<div class="lbl2">Cole no Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://github.com/Jakeschincariol/linkedin-agent-skill
+
+Install this skill, then confirm /li-post works.</div></div>
+<p>Pode escrever o pedido em português (&quot;instala essa skill e confere se o /li-post funciona&quot;).</p>
+<p>Sem o Claude Code? Dá pra colar o arquivo SKILL.md de uma skill no começo de um chat: ela funciona como um modo. Só o humanizador perde as duas ferramentas que fazem a limpeza e a nota.</p>
+<h2>02 · 2 · Ou instale pelo Claude Code</h2>
+<p>Os comandos do repositório oficial</p>
+<p>Copiando as pastas das skills:</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/Jakeschincariol/linkedin-agent-skill.git
+cp -r linkedin-agent-skill/skills/li-* ~/.claude/skills/</div></div>
+<p>Ou como plugin, dentro do Claude Code: /plugin marketplace add Jakeschincariol/linkedin-agent-skill e depois /plugin install linkedin-agent.</p>
+<p>Quer as skills só num projeto? Copie as mesmas pastas pra .claude/skills/ do projeto.</p>
+<h2>03 · 3 · Ensine o seu jeito de escrever</h2>
+<p>O passo que faz o post soar como você</p>
+<p>Todas as skills leem um arquivo chamado voice.md com quem você é, pra quem escreve e como fala. Sem ele, tudo sai com a cara de todo mundo.</p>
+<p>O jeito mais rápido: cole três posts seus no Claude e peça:</p>
+<div class="lbl2">Cole no Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">write my voice.md from these</div></div>
+<p>Ou preencha à mão o modelo templates/voice.md do repositório e salve em ~/.claude/linkedin/voice.md. São uns dez minutos.</p>
+<h2>04 · 4 · As 11 skills</h2>
+<p>Fale normal: o Claude escolhe a skill</p>
+<p>/li-post: transforma uma ideia num post, com três opções de gancho tiradas de 21 fórmulas e o rascunho já humanizado.</p>
+<p>/li-comment: escreve o seu comentário nos posts dos outros, do tipo certo pra cada post. Nunca um &quot;Ótimo post!&quot;.</p>
+<p>/li-reply: separa os comentários do seu post (possível cliente, comentário com conteúdo, colega, apoio, ruído) e responde nessa ordem.</p>
+<p>/li-profile: dá uma nota de 0 a 100 ao seu perfil em 12 critérios e reescreve o que perdeu ponto.</p>
+<p>/li-plan: o plano da semana: o que postar, quando e as 10 pessoas pra interagir.</p>
+<p>/li-human: o humanizador (abaixo).</p>
+<p>/li-carousel: o texto de cada slide de um carrossel, a capa e o PDF pra subir.</p>
+<p>/li-repurpose: um vídeo, uma newsletter ou uma transcrição vira uma semana de posts.</p>
+<p>/li-dm: o convite de conexão, a primeira mensagem e os dois lembretes.</p>
+<p>/li-inbox: organiza a caixa de mensagens (cliente, recrutador, colega, pedido, spam).</p>
+<p>/li-audit: analisa o que você já postou e mostra o que funcionou.</p>
+<h2>05 · 5 · O humanizador</h2>
+<p>Tira a cara de IA antes de você ver o texto</p>
+<p>Tira sozinho: os caracteres invisíveis que o texto de IA carrega e que passam no copiar e colar, os travessões (viram vírgula), as aspas curvas e 113 palavras e expressões típicas de IA, trocadas por palavras simples.</p>
+<p>Aponta pra você reescrever: frases no molde &quot;não é só X, é Y&quot;, listas de três, perguntas de uma palavra, paredes de hashtag e frases todas do mesmo tamanho.</p>
+<p>Depois dá a nota em cinco verificações: variação no tamanho das frases, detalhes concretos, palavras de IA, marcas invisíveis e jeito de falar. Tudo roda no seu computador e nada é enviado.</p>
+<p>Bônus: pedidos prontos pra copiar
+Post</p>
+<p>&quot;Escreve um post sobre [sua ideia] pro meu LinkedIn.&quot;</p>
+<p>Comentário</p>
+<p>&quot;Escreve um comentário pra este post: [cole o post].&quot;</p>
+<p>Respostas</p>
+<p>&quot;Responde os comentários do meu último post: [cole os comentários].&quot;</p>
+<p>Perfil</p>
+<p>&quot;Dá uma nota pro meu perfil e reescreve o título: [cole o seu perfil].&quot;</p>
+<p>DICA DO GUTIN</p>
+<p>Não pule o voice.md. É ele que faz o Claude escrever do seu jeito: cola três posts seus que você gosta e pronto. E leia sempre antes de postar: quem aperta o botão é você.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Jakeschincariol/linkedin-agent-skill">LinkedIn Agent Skill no GitHub Repositório oficial (grátis, MIT)</a><span>github.com</span></li><li><a href="https://claude.ai">Claude Site oficial</a><span>claude.ai</span></li><li><a href="https://www.instagram.com/reel/Dg4Zk4Gxony/">Reel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

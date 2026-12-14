@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s24 · As 19 skills oficiais do Claude e como usar cada uma</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 19 skills oficiais do Claude e como usar cada uma</h1><p class="meta-line"><span class="id">s24</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s24/obrigado">ver original</a></p><div class="raw"><p>Skill é uma pasta com instruções (e às vezes arquivos de apoio) que ensina o Claude a fazer uma tarefa sempre do mesmo jeito, do jeito certo. Pense num manual de procedimento que o Claude só abre quando precisa.</p>
+<p>Funciona assim: o Claude conhece o nome e a descrição curta de cada skill ligada. Quando o seu pedido combina com uma delas, ele carrega o manual inteiro e segue. Por isso dá pra ter várias ligadas sem pesar a conversa. Na maioria das vezes, você não precisa chamar a skill: é só pedir a tarefa.</p>
+<p>As skills funcionam no claude.ai (planos Free, Pro, Max, Ultra, Team e Enterprise, com a opção de criar e editar arquivos ligada), no Claude Code e na API. As 19 deste guia são as do repositório oficial da Anthropic no GitHub. A própria Anthropic avisa que elas são exemplos pra demonstrar o que dá pra fazer: teste antes de usar em algo importante.</p>
+<p>Passo a passo</p>
+<h2>01 · Ligue as skills no claude.ai</h2>
+<p>No navegador ou no app, sem instalar nada</p>
+<p>1. Vá em Settings &gt; Capabilities (Configurações &gt; Recursos) e ligue Code execution and file creation. No layout novo, o nome é Create and edit files (Criar e editar arquivos).</p>
+<p>2. Vá em Customize &gt; Skills e ligue as skills que quiser. As de Word, Excel, PowerPoint e PDF o Claude já usa sozinho quando você pede um arquivo desses.</p>
+<p>No plano Team, quem administra a conta já deixa ligado. No Enterprise, o dono da conta precisa liberar em Organization settings &gt; Plugins &amp; skills, na aba Policy.</p>
+<h2>02 · Instale as 19 no Claude Code</h2>
+<p>Pra quem usa o Claude no computador</p>
+<p>O Claude Code é o Claude que trabalha direto nos arquivos do seu computador. Ele precisa de um plano pago (Pro, Max, Ultra, Team ou Enterprise) ou de uma conta do Console. Pra instalar, abra o Terminal (Mac ou Linux), cole o comando abaixo, entre na pasta do seu projeto e digite claude.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>Dentro do Claude Code, cadastre a loja oficial de skills da Anthropic e instale os pacotes. Digite um comando por vez e aperte Enter. O document-skills traz as 4 de documentos, o example-skills traz 12, e os outros três trazem uma cada: 19 no total.</p>
+<h2>03 · Os comandos de instalação</h2>
+<p>Cole no Claude Code, um por vez</p>
+<p>O primeiro comando cadastra a loja oficial (o repositório anthropics/skills). Os outros instalam os pacotes. Se aparecer uma pergunta de confirmação, confirme a instalação.</p>
+<div class="lbl2">Instalar as 19 skills oficiais</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+/plugin install example-skills@anthropic-agent-skills
+/plugin install claude-api@anthropic-agent-skills
+/plugin install academy-guide@anthropic-agent-skills
+/plugin install discernment-nudge@anthropic-agent-skills</div></div>
+<p>Depois, abra uma conversa nova e é só pedir. Se quiser chamar uma skill pelo nome, diga, por exemplo: “usa a skill de PDF pra juntar esses arquivos”. Pra ver ou desligar o que instalou, digite /plugin.</p>
+<h2>04 · Categoria 01: documentos e planilhas</h2>
+<p>docx, xlsx, pptx e pdf</p>
+<p>docx: cria e edita documentos do Word, com sumário, títulos e numeração de página.</p>
+<p>xlsx: monta e arruma planilhas do Excel: fórmulas, gráficos e limpeza de dados.</p>
+<p>pptx: cria e edita apresentações do PowerPoint, do zero ou a partir de um modelo.</p>
+<p>pdf: lê, junta, separa, gira e preenche PDFs, e até deixa um PDF escaneado pesquisável.</p>
+<div class="lbl2">Pedidos pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Transforma essas anotações num relatório em Word, com sumário.
+Limpa essa planilha, tira as linhas repetidas e faz um gráfico das vendas por mês.
+Faz uma apresentação de 8 slides com os resultados do mês.
+Junta esses 3 PDFs num só, na ordem que eu mandei.</div></div>
+<h2>05 · Categoria 02: design e visual</h2>
+<p>canvas-design, algorithmic-art, theme-factory e slack-gif-creator</p>
+<p>canvas-design: cria pôsteres e peças visuais em PNG e PDF, partindo de um conceito de design.</p>
+<p>algorithmic-art: arte gerada por código, com padrões, partículas e aleatoriedade controlada, que você ajusta.</p>
+<p>theme-factory: aplica um tema pronto (10 combinações de cor e fonte) em slides, documentos e páginas, ou cria um tema novo.</p>
+<p>slack-gif-creator: faz GIFs animados no tamanho e no peso certos pro Slack.</p>
+<div class="lbl2">Pedidos pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um pôster pro meu workshop de sábado, estilo minimalista.
+Cria uma arte generativa em tons de azul, com partículas em movimento.
+Aplica um tema elegante nessa apresentação.
+Faz um GIF pro Slack de um foguete decolando.</div></div>
+<h2>06 · Categoria 03: sites e apps</h2>
+<p>frontend-design, web-artifacts-builder e webapp-testing</p>
+<p>frontend-design: orienta o Claude a criar telas com direção visual de verdade, tipografia caprichada e sem cara de modelo pronto.</p>
+<p>web-artifacts-builder: monta apps mais completos dentro do claude.ai (os artifacts), com várias partes e telas.</p>
+<p>webapp-testing: abre o seu site num navegador controlado pelo Claude, clica, testa, tira prints e lê os erros. Feito pra testar o site no seu computador, pelo Claude Code.</p>
+<div class="lbl2">Pedidos pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria a página de vendas do meu curso, com um visual marcante.
+Cria um app pra eu controlar meus gastos do mês, com categorias e gráfico.
+Testa se o formulário de contato do meu site funciona e me mostra os prints.</div></div>
+<h2>07 · Categoria 04: texto e empresa</h2>
+<p>doc-coauthoring, internal-comms e brand-guidelines</p>
+<p>doc-coauthoring: escreve com você, em etapas, propostas, especificações e documentos de decisão: primeiro pega o contexto, depois refina e no fim confere se o texto funciona pra quem vai ler.</p>
+<p>internal-comms: comunicados internos no formato da empresa: status de projeto, recado pra liderança, newsletter, FAQ e relatório de incidente.</p>
+<p>brand-guidelines: aplica as cores e as fontes da marca da Anthropic. Ela é da marca deles, então use como molde: peça pro Claude criar uma igual com as cores e fontes da sua marca.</p>
+<div class="lbl2">Pedidos pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Me ajuda a escrever a proposta pro meu cliente. Começa me fazendo perguntas.
+Escreve a atualização semanal do time com estes pontos: …
+Usa a skill brand-guidelines como modelo e cria uma skill com as cores e fontes da minha marca: …</div></div>
+<h2>08 · Categoria 05: pensar e aprender</h2>
+<p>discernment-nudge e academy-guide</p>
+<p>discernment-nudge: depois de uma resposta importante (um plano, uma análise, um e-mail que você vai mandar), o Claude acrescenta 2 ou 3 perguntas curtas pra você conferir os fatos, as premissas e o que ficou de fora. No máximo uma vez por conversa.</p>
+<p>academy-guide: quando você pergunta como usar o Claude ou um recurso dele, indica os cursos e tutoriais certos da Claude Academy.</p>
+<div class="lbl2">Pedidos pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monta o plano de lançamento do meu produto pro mês que vem.
+Como eu começo a usar os projetos do Claude?</div></div>
+<h2>09 · Categoria 06: crie as suas</h2>
+<p>skill-creator, mcp-builder e claude-api</p>
+<p>skill-creator: cria, melhora e testa skills novas com você. É o jeito mais fácil de fazer a sua primeira.</p>
+<p>mcp-builder: guia o Claude pra criar conectores (servidores MCP) que ligam o Claude a outros serviços.</p>
+<p>claude-api: referência pra construir o seu próprio app com o Claude por trás, pela API.</p>
+<div class="lbl2">Pedidos pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma skill que escreve meus e-mails do meu jeito. Me faz as perguntas que precisar.
+Cria um conector do Claude com a API do meu sistema de agenda.
+Cria um robô de atendimento simples usando a API do Claude.</div></div>
+<h2>10 · Monte a sua skill do zero</h2>
+<p>Uma pasta e um arquivo de texto</p>
+<p>Toda skill é uma pasta com um arquivo SKILL.md. No topo vão o nome (minúsculo, com hífen no lugar do espaço) e a descrição, que é o que o Claude lê pra decidir quando usar. Embaixo, as instruções em texto comum. Não precisa programar.</p>
+<div class="lbl2">Modelo do SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: meus-emails
+description: Escreve e-mails no meu tom. Use quando eu pedir pra escrever ou responder um e-mail.
+---
+
+# Meus e-mails
+
+- Comece pelo assunto, sem enrolar.
+- Frases curtas, tom próximo, sem formalidade.
+- Termine com uma pergunta ou um próximo passo.
+- Assine como: …</div></div>
+<p>No claude.ai: compacte a pasta em ZIP, vá em Plugins no menu lateral (ou claude.ai/plugins), clique em Add e depois em Upload plugin. Se no seu menu ainda aparecer Customize, vá em Customize &gt; Skills, clique no +, em Create skill e em Upload a skill.</p>
+<p>No Claude Code: salve o arquivo em ~/.claude/skills/meus-emails/SKILL.md pra usar em todos os projetos. Ele aparece como /meus-emails, e o Claude também chama sozinho quando o pedido combina com a descrição.</p>
+<p>Bônus: pra tirar o máximo
+Capriche na descrição</p>
+<p>É ela que faz o Claude lembrar da skill na hora certa. Diga o que a skill faz e quando usar, com as palavras que você costuma usar nos pedidos.</p>
+<p>Skills de parceiros</p>
+<p>No diretório de skills do Claude tem skills feitas por empresas como Notion, Figma e Atlassian, que trabalham junto com os conectores delas.</p>
+<p>Só instale de fonte confiável</p>
+<p>Uma skill pode trazer instruções e programas que o Claude executa. Use as oficiais e as de quem você confia, e leia o SKILL.md antes de instalar uma de fora.</p>
+<p>DICA DO GUTIN</p>
+<p>Não liga tudo de uma vez. Escolhe as 2 ou 3 skills que resolvem o que você faz toda semana, usa por uns dias e depois cria a sua com o skill-creator. A skill que mais vai te ajudar é a que ensina o Claude o seu jeito de trabalhar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/anthropics/skills">As 19 skills oficiais Repositório da Anthropic</a><span>github.com</span></li><li><a href="https://support.claude.com/en/articles/12512176-what-are-skills">O que são skills Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Como usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512198-creating-custom-skills">Como criar a sua skill Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dg5hqN1Ifu_/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

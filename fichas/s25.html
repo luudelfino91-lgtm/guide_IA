@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s25 · Kit inicial do Archify: ideia vira mapa clicável</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Kit inicial do Archify: ideia vira mapa clicável</h1><p class="meta-line"><span class="id">s25</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s25/obrigado">ver original</a></p><div class="raw"><p>O Archify é uma skill (um pacote de instruções e ferramentas) que ensina o Claude Code a transformar o que você descreve num mapa interativo: você clica nas partes, dá zoom, segue os caminhos e compartilha num arquivo só. Serve pra projeto de código, mas também pra roteiro de viagem, plano de estudos, processo da empresa e resposta explicada em uma página.</p>
+<p>Os números, conferidos em 13/12/2026: 109 mil estrelas no GitHub (repositório tt-a1i/archify, criado em abril de 2026), mais de 200 mil instalações no skills.sh e licença Apache-2.0: grátis pra usar e modificar, sem conta nem plano pago do Archify.</p>
+<p>Como usar os prompts: troque o que está entre colchetes, como [sua cidade], pelos seus dados. O resultado é um arquivo que abre no navegador. Confira o que o Claude desenhou antes de mandar pra alguém: ele erra às vezes.</p>
+<p>Do zero ao primeiro mapa</p>
+<h2>01 · O que você precisa ter</h2>
+<p>Claude Code + Node.js</p>
+<p>Claude Code: é o Claude que trabalha direto nos arquivos do seu computador. Ele pede o plano Pro ou acima (Max, Team, Enterprise ou Console); o plano grátis do Claude não inclui o Claude Code. Pra instalar no Mac ou no Linux, cole a linha abaixo no Terminal. No Windows, use o PowerShell com irm https://claude.ai/install.ps1 | iex.</p>
+<p>Node.js: o Archify usa o Node.js pra montar e conferir os mapas. Baixe a versão LTS em nodejs.org e instale como qualquer programa. Pra só abrir um mapa pronto, basta o navegador.</p>
+<div class="lbl2">Terminal (Mac ou Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>Depois de instalar, digite claude no Terminal e faça login com a sua conta.</p>
+<h2>02 · Instale o Archify (prompt 1)</h2>
+<p>O Claude Code instala sozinho</p>
+<p>Com o Claude Code aberto, cole a linha abaixo. Ele lê as instruções oficiais do Archify, te pergunta se a instalação vale pra todos os seus projetos ou só pra pasta atual e espera você confirmar. Responda &quot;pra todos os projetos&quot; se quiser usar em qualquer lugar.</p>
+<div class="lbl2">Prompt (dentro do Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instala o Archify pra mim lendo https://raw.githubusercontent.com/tt-a1i/archify/main/llms.txt</div></div>
+<p>Prefere fazer na mão? O comando oficial do README está no próximo passo.</p>
+<h2>03 · Instalação manual (opcional)</h2>
+<p>Mesmo resultado do prompt 1</p>
+<p>Cole no Terminal. Ele instala só no Claude Code, valendo pra todos os seus projetos, as duas skills do pacote: a archify (os mapas) e a archify-pr (que oferece um desenho quando você prepara uma mudança grande no código). Depois, feche e abra o Claude Code de novo.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes</div></div>
+<h2>04 · Seu primeiro mapa: uma ideia (prompt 2)</h2>
+<p>Não precisa de código nenhum</p>
+<p>Comece descrevendo um processo que você conhece bem. O Claude escolhe o tipo de diagrama (fluxo, linha do tempo, árvore e outros, são 10 tipos) e entrega o arquivo pronto.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Archify pra desenhar como funciona um pedido na minha [loja / empresa]: o cliente chama no [WhatsApp / site], [quem] confirma o pagamento, [quem] separa o produto e [quem] faz a entrega. Mostra também o que acontece quando o pagamento não cai. Escreve tudo em português.</div></div>
+<h2>05 · Roteiro de viagem (prompt 3)</h2>
+<p>Um dia por aba, um clique em cada parada</p>
+<p>Foi assim que um usuário montou o roteiro de 4 dias por Xangai que aparece no carrossel.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Archify pra transformar esta viagem num mapa interativo: [cidade], [número] dias, saindo de [hotel ou bairro]. Quero ver cada dia separado, as paradas na ordem, quanto tempo leva de uma pra outra e como ir (a pé, metrô, carro). Em cada parada, põe uma nota curta do que fazer lá. Escreve tudo em português.
+
+Meu rascunho do roteiro: [cole aqui]</div></div>
+<h2>06 · Plano de estudos (prompt 4)</h2>
+<p>O caminho todo numa tela</p>
+<p>Bom pra concurso, faculdade, idioma ou uma habilidade nova.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Archify pra montar um mapa do meu plano de estudos de [assunto], em [número] semanas, estudando [horas] por dia. Mostra os temas na ordem em que um depende do outro, o que estudar em cada semana e onde ficam as revisões e os simulados. Escreve tudo em português.</div></div>
+<h2>07 · Resposta em uma página (prompt 5)</h2>
+<p>A conclusão primeiro, depois a explicação</p>
+<p>Pra quando a resposta não cabe num diagrama só: o Archify monta uma página com a resposta no topo e um bloco pra cada pergunta, com tabelas, passos e desenhos. Dá pra salvar como imagem ou PDF.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Archify pra responder em uma página: [sua pergunta, por exemplo &quot;vale mais a pena alugar ou financiar um apartamento de R$ 400 mil?&quot;]. Põe a conclusão no começo, depois um bloco pra cada ponto que pesa na decisão. Se faltar algum dado meu, pergunta antes. Escreve tudo em português.</div></div>
+<h2>08 · O mapa do seu projeto (prompt 6)</h2>
+<p>Abra o Claude Code na pasta do projeto</p>
+<p>Tem um site, um app ou uma automação e ninguém lembra como funciona? Entre na pasta dele no Terminal, abra o Claude Code (claude) e peça o mapa. Ele lê os arquivos antes de desenhar.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Lê este projeto e usa o Archify pra criar um mapa da arquitetura em alto nível: de 8 a 12 partes principais, o caminho principal de um pedido do usuário, os serviços de fora que ele usa. Põe os detalhes nos cartões, não em mais setas. Escreve os textos em português.</div></div>
+<h2>09 · Diagnóstico do projeto (prompt 7)</h2>
+<p>O mapa estelar e o modelo em 3D</p>
+<p>É o mapa que você gira em 3D no carrossel. Ele mostra as partes do código que dependem demais umas das outras, os pontos mais complicados e as dependências em círculo, cada um com o link pro arquivo e uma tarefa de correção que você pode devolver ao Claude.</p>
+<p>Funciona com JavaScript/TypeScript, Python, Java, Go, Rust, C e C++. É uma análise do código parado, não do programa rodando.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use archify Code Analysis on this repository: show module coupling, dependency cycles and hotspots. Depois me explica em português os 3 problemas mais importantes.</div></div>
+<h2>10 · Vídeo guiado (prompt 8)</h2>
+<p>O mapa se apresenta sozinho</p>
+<p>O Archify acrescenta um modo história ao mapa, com linha do tempo e legendas, e grava um vídeo em 1080p (WebM ou MP4). Bom pra mandar pra cliente, sócio ou time.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Archify pra acrescentar uma história guiada a este mapa, com legendas em português, e exporta como vídeo.</div></div>
+<h2>11 · Abrir, ajustar e compartilhar</h2>
+<p>Um arquivo que abre em qualquer navegador</p>
+<p>O resultado é um arquivo HTML: dê dois cliques e ele abre no navegador, com os cliques, o zoom e os caminhos funcionando. Mande o arquivo pra quem quiser: a pessoa não precisa instalar nada.</p>
+<p>Pra mudar, peça na mesma conversa: &quot;acrescenta o setor financeiro&quot;, &quot;destaca o caminho quando o pagamento falha&quot;, &quot;troca pro tema claro&quot;. No mapa aberto, a tecla E abre o menu de exportar (PNG e vídeo, entre outros), T troca o tema e F entra no modo apresentação. A página de resposta também sai em PDF pela impressão do navegador.</p>
+<p>Bônus: o que é bom saber
+Português</p>
+<p>O conteúdo sai na língua que você pedir. Alguns rótulos do próprio visualizador podem ficar em inglês.</p>
+<p>No Claude.ai</p>
+<p>O README também permite subir o archify.zip em Configurações → Capacidades → Skills, mas lá depende de o ambiente rodar Node.js. No Claude Code é onde tudo funciona.</p>
+<p>Atualizações</p>
+<p>O Archify pode te avisar que saiu versão nova, mas nunca se atualiza sozinho. Pra atualizar, rode o prompt 1 de novo.</p>
+<p>DICA DO GUTIN</p>
+<p>Começa por uma coisa da sua vida, não pelo código: o roteiro da próxima viagem ou o processo de venda da sua empresa. Em 5 minutos você vê o que o Archify faz. Depois, quando alguém te pedir pra explicar um projeto, em vez de escrever 20 páginas, manda o mapa.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/tt-a1i/archify">Archify no GitHub Repositório oficial (tt-a1i/archify)</a><span>github.com</span></li><li><a href="https://archify.si">Site do Archify archify.si</a><span>archify.si</span></li><li><a href="https://archify.si/gallery">Galeria de exemplos archify.si/gallery</a><span>archify.si</span></li><li><a href="https://archify.si/guide">Guia de cenários (qual diagrama usar) archify.si/guide</a><span>archify.si</span></li><li><a href="https://archify.si/cases/community/shanghai-citywalk.html">Roteiro de Xangai feito com o Archify Exemplo da comunidade</a><span>archify.si</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://nodejs.org">Baixar o Node.js nodejs.org</a><span>nodejs.org</span></li><li><a href="https://www.instagram.com/p/Dg5qF8FIbVK/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

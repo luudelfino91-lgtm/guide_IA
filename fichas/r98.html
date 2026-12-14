@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r98 · De um rascunho a um jogo 3D com o Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>De um rascunho a um jogo 3D com o Claude Code</h1><p class="meta-line"><span class="id">r98</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r98/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: o Claude Code controla o Blender (o programa grátis de modelagem 3D) pra montar o personagem e a fase a partir dos seus desenhos. Depois, com o Higgsfield ligado, ele finaliza a cena em vídeo com o HappyWan.</p>
+<p>O HappyWan chegou em dezembro de 2026 e está em 1º lugar no ranking de vídeo da Higgsfield Arena, à frente do Seedance 2.5. Ele faz vídeos de 2 a 45 segundos, em até 1080p, com o som gerado junto, e aceita muitas referências: até 50 imagens, 10 vídeos e 10 áudios.</p>
+<p>Aviso honesto: o resultado final é um trailer em vídeo do seu jogo, não um jogo jogável. O Blender é grátis, mas o vídeo do HappyWan gasta créditos pagos do Higgsfield, e ligar o Higgsfield ao Claude exige um plano pago.</p>
+<p>Passo a passo</p>
+<h2>01 · 1 · Ligue o Blender ao Claude Code</h2>
+<p>Pelo Blender MCP (repositório oficial)</p>
+<p>Você precisa do Blender 3.0 ou mais novo, do Python 3.10 ou mais novo e do uv. No Mac, instale o uv com brew install uv. Depois rode no terminal:</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add blender uvx mcp-for-blender
+uvx mcp-for-blender install-addon</div></div>
+<p>No Blender, vá em Edit → Preferences → Add-ons e ative Interface: MCP for Blender (se não aparecer, reinicie o Blender).</p>
+<p>Na janela 3D, aperte N, abra a aba MCP for Blender e clique em Start MCP Server. Pronto: o Claude Code já enxerga o Blender.</p>
+<p>Salve seu projeto antes: o Claude roda código dentro do Blender. E use só um programa ligado ao Blender por vez.</p>
+<h2>02 · 2 · Ligue o Higgsfield ao Claude Code</h2>
+<p>Os comandos da central de ajuda do Higgsfield</p>
+<p>Precisa de uma assinatura paga do Higgsfield. No Claude Code, peça pra ele rodar:</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npm i -g @higgsfield/cli
+higgsfield auth login
+npx skills add higgsfield-ai/skills</div></div>
+<p>O auth login abre o navegador: entre na sua conta do Higgsfield e autorize.</p>
+<p>Usa o Claude no site ou no app? Vá em Configurações → Conectores → Adicionar conector personalizado, dê o nome Higgsfield e cole https://mcp.higgsfield.ai/mcp. Só confie nesse endereço.</p>
+<h2>03 · 3 · O personagem</h2>
+<p>Mande a ficha do personagem junto</p>
+<p>Anexe o desenho do personagem (de frente, de lado e de costas, se tiver) e mande:</p>
+<div class="lbl2">Prompt do personagem</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Blender pra montar esse personagem em 3D a partir da ficha em anexo. Monta peça por peça (corpo, armadura, capacete, escudo, espada), respeitando as proporções do desenho. Deixa tudo cinza, sem textura, com cada peça num objeto separado e com nome. Salva como knight.glb.</div></div>
+<h2>04 · 4 · A fase</h2>
+<p>Teste o caminho com tudo ainda cinza</p>
+<p>Anexe o mapa da fase visto de cima e mande:</p>
+<div class="lbl2">Prompt da fase</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monta essa fase no Blender seguindo o mapa em anexo: paredes, portas, pilares e o caminho que o personagem faz. Tudo cinza, sem acabamento. Coloca o personagem na entrada e anima ele andando pelo caminho, pra eu conferir se a rota funciona. Salva como level.glb.</div></div>
+<p>Ajuste o caminho agora, enquanto está tudo cinza: depois do visual, mudar sai mais caro.</p>
+<h2>05 · 5 · O visual</h2>
+<p>Trave a paleta, a luz e os detalhes</p>
+<p>Descreva o visual uma vez só, pra ele valer em todas as cenas:</p>
+<div class="lbl2">Prompt do visual</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria o visual do jogo e salva uma imagem de referência como look.png: sombras azul-escuras, luz quente vindo das janelas e vitrais coloridos (azul, vermelho e amarelo) em todas as cenas. Usa esse mesmo visual em tudo daqui pra frente.</div></div>
+<h2>06 · 6 · O vídeo final com o HappyWan</h2>
+<p>Onde tudo se junta</p>
+<p>Com o Higgsfield ligado, junte o rascunho cinza e os materiais do jogo (personagem, fase, visual e a música, se tiver) e mande:</p>
+<div class="lbl2">Prompt do vídeo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Renderiza uma imagem da cena cinza do Blender e usa ela, junto com knight.glb, level.glb, look.png e a música theme.mp3, como referência. Pelo Higgsfield, finaliza a cena com o modelo HappyWan: um trailer de jogo, com o cavaleiro andando pela catedral com o visual do look.png. Me mostra o preço em créditos antes de gerar.</div></div>
+<p>Comece com um vídeo curto em 720p pra testar. Gostou? Aí gere a versão longa em 1080p.</p>
+<h2>07 · 7 · Quanto custa</h2>
+<p>Créditos do HappyWan (blog do Higgsfield, 07/12/2026)</p>
+<p>Vídeo 16:9 com som e sem referências: 3,5 créditos por segundo em 720p e 6,75 créditos por segundo em 1080p.</p>
+<p>5 segundos: 8,75 créditos em 480p, 17,5 em 720p e 33,75 em 1080p. 45 segundos: 157,5 em 720p e 303,75 em 1080p.</p>
+<p>Referências em vídeo deixam mais caro. O preço que vale é o que o Higgsfield mostra antes de gerar.</p>
+<p>Bônus: pedidos de ajuste prontos
+Detalhe</p>
+<p>&quot;Deixa o capacete mais alto e a espada mais longa, sem mexer no resto.&quot;</p>
+<p>Caminho</p>
+<p>&quot;Abre uma passagem na parede da direita e refaz o teste do caminho.&quot;</p>
+<p>Câmera</p>
+<p>&quot;Faz a câmera seguir o cavaleiro por trás, bem devagar.&quot;</p>
+<p>Teste barato</p>
+<p>&quot;Gera só 5 segundos em 720p primeiro.&quot;</p>
+<p>DICA DO GUTIN</p>
+<p>Gaste o tempo nas etapas cinzas: personagem e fase certos no Blender custam zero crédito. O HappyWan só entra no fim, quando você já sabe exatamente o que quer.</p></div><h2>Links</h2><ul class="links"><li><a href="https://www.blender.org/download/">Blender Programa grátis de modelagem 3D</a><span>blender.org</span></li><li><a href="https://github.com/ahujasid/blender-mcp">Blender MCP no GitHub Liga o Blender ao Claude</a><span>github.com</span></li><li><a href="https://higgsfield.ai/arena">Higgsfield Arena O ranking dos modelos de vídeo</a><span>higgsfield.ai</span></li><li><a href="https://higgsfield.ai/happy-wan">HappyWan no Higgsfield O modelo de vídeo</a><span>higgsfield.ai</span></li><li><a href="https://www.instagram.com/reel/Dg5MZNJhiKb/">Reel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

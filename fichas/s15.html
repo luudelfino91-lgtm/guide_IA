@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s15 · Como montar o cérebro da empresa com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como montar o cérebro da empresa com o Claude</h1><p class="meta-line"><span class="id">s15</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s15/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: tudo o que a sua empresa sabe fica em notas de texto num lugar só, e o Claude consulta essas notas sempre que você pede um roteiro, um anúncio ou uma pesquisa. Você clica num botão dentro do Obsidian e o Claude faz o trabalho no seu computador, sem abrir outra janela.</p>
+<p>Você vai precisar de três coisas: o Obsidian (grátis, em obsidian.md), o Claude Code instalado no computador e um plano pago do Claude (Pro, Max, Ultra, Team ou Enterprise). O botão do Obsidian funciona só no computador, não no celular, e o computador precisa estar ligado.</p>
+<p>Não precisa saber programar: quem escreve o plugin é o próprio Claude Code. Você só copia os prompts deste guia, troca o que está entre [colchetes] e manda.</p>
+<p>A montagem, passo a passo</p>
+<h2>01 · Antes de tudo: instale o Claude Code</h2>
+<p>Um comando no terminal e um login</p>
+<p>Abra o Terminal (no Mac) ou o PowerShell (no Windows), cole o comando do seu sistema e aperte Enter. Depois digite claude, faça o login com a sua conta do Claude e pronto.</p>
+<div class="lbl2">Mac ou Linux</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>No Windows, pelo PowerShell: irm https://claude.ai/install.ps1 | iex. Pra conferir se deu certo, rode claude --version.</p>
+<h2>02 · Passo 1: monte seu cofre no Obsidian</h2>
+<p>Sua empresa inteira em texto simples</p>
+<p>No Obsidian, crie um cofre novo (Create new vault) chamado, por exemplo, Empresa. Um cofre é só uma pasta de notas no seu computador. Depois abra o terminal nessa pasta, rode claude e mande o prompt abaixo: ele monta as pastas e te entrevista pra escrever as primeiras notas.</p>
+<div class="lbl2">Prompt 1: organiza o cofre (no Claude Code, dentro da pasta do cofre)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Esta pasta é o cofre do Obsidian da minha empresa, [NOME DA EMPRESA], que [O QUE ELA FAZ, EM UMA FRASE]. Cria as pastas: referencias, conteudo, anuncios e pesquisa. Depois me entrevista, uma pergunta por vez, pra escrever estas notas em referencias: voz-da-marca.md (como a gente fala e o que nunca fala), oferta.md (o que a gente vende, preço e garantia), publico-alvo.md (quem compra e por quê), objecoes.md (o que o cliente fala antes de comprar e como a gente responde) e perguntas-frequentes.md. Escreve em português, em texto simples, e liga as notas entre si com [[links]] do Obsidian. Não invente nada: o que eu não souber responder, deixa marcado como PREENCHER.</div></div>
+<p>Abra a visão de Grafo no Obsidian: cada nota vira um ponto, e os links viram as linhas, como no carrossel.</p>
+<h2>03 · Passo 1b: o manual do cofre</h2>
+<p>Um arquivo que o Claude lê toda vez</p>
+<p>O Claude Code lê sozinho um arquivo chamado CLAUDE.md na pasta onde ele roda. É ali que você diz como o cofre funciona.</p>
+<div class="lbl2">Prompt 2: escreve o CLAUDE.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um CLAUDE.md na raiz deste cofre explicando: 1) o que tem em cada pasta; 2) que antes de escrever qualquer coisa você deve ler referencias/voz-da-marca.md e as notas que tiverem a ver com o pedido; 3) que todo texto novo vai pra pasta certa (roteiros em conteudo, anúncios em anuncios, pesquisas em pesquisa), com um nome de arquivo curto e com links pras notas que você usou; 4) que você nunca apaga nem reescreve uma nota que já existe sem eu pedir. Escreve em português e em no máximo 30 linhas.</div></div>
+<h2>04 · Passo 2: peça pro Claude Code criar o plugin</h2>
+<p>Um painel com Conteúdo, Anúncios e Pesquisa dentro do Obsidian</p>
+<p>Plugin é um complemento do Obsidian. Este vai ser só seu: o Claude Code escreve, e você só ativa. Ele abre um painel na lateral com três abas, uma caixa pra escrever o pedido e um botão Gerar. Quando você clica, o plugin chama o Claude no seu computador e mostra o resultado.</p>
+<p>Cuidado: a própria documentação do Obsidian recomenda testar plugin novo num cofre separado. Faça uma cópia da pasta do cofre, monte o plugin nela e só leve pro cofre de verdade quando estiver funcionando.</p>
+<div class="lbl2">Prompt 3: cria o plugin (no Claude Code, dentro da pasta do cofre de teste)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um plugin do Obsidian só pra uso meu, na pasta .obsidian/plugins/painel-claude deste cofre, com manifest.json (id &quot;painel-claude&quot;, isDesktopOnly: true) e main.js já pronto pra usar, sem eu precisar compilar nada. O plugin abre um painel na barra lateral direita com: três abas (Conteúdo, Anúncios e Pesquisa), uma caixa de texto pro pedido, uma lista pra escolher o modelo (opus, sonnet ou haiku), um botão Gerar e uma área de Resultado. Ao clicar em Gerar, o plugin roda no computador, com a pasta do cofre como pasta de trabalho, o comando: claude -p &quot;&lt;pedido&gt;&quot; --model &lt;modelo&gt; --permission-mode acceptEdits. Antes do pedido, ele acrescenta uma linha dizendo a aba: na de Conteúdo, que o texto vai pra pasta conteudo; na de Anúncios, pra anuncios; na de Pesquisa, pra pesquisa. Enquanto roda, mostra &quot;Trabalhando…&quot; e não trava o Obsidian. No fim, mostra a resposta na área de Resultado e abre a nota que o Claude criou. Se der erro (por exemplo, o comando claude não foi encontrado), mostra a mensagem de erro inteira no painel. Depois me explica, em passos simples, como ativar o plugin no Obsidian.</div></div>
+<p>Pra ativar: no Obsidian, vá em Configurações → Plugins da comunidade, ligue os plugins da comunidade (desligue o modo restrito), aperte o botão de recarregar a lista e ative o painel-claude.</p>
+<p>Se o painel disser que não achou o comando claude, cole a mensagem de erro no Claude Code e peça pra ele corrigir o plugin com o caminho completo do programa.</p>
+<h2>05 · Passo 3: rode o Claude por trás</h2>
+<p>O que acontece quando você clica em Gerar</p>
+<p>O plugin usa o modo -p do Claude Code: ele recebe o pedido, faz o trabalho e fecha, sem abrir a tela de conversa. Nesse modo ele continua lendo o CLAUDE.md e as skills do cofre.</p>
+<p>O --permission-mode acceptEdits deixa o Claude criar e editar notas sem perguntar. Sem ele, o modo -p recusa tudo o que precisaria da sua aprovação. Comandos de fora (como acessar a internet) continuam bloqueados, o que é bom pra segurança.</p>
+<p>Antes de ligar o botão, teste o mesmo comando no terminal, dentro da pasta do cofre:</p>
+<div class="lbl2">Teste no terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude -p &quot;Cria um roteiro de reel de 60 segundos sobre [TEMA] e salva na pasta conteudo&quot; --model sonnet --permission-mode acceptEdits</div></div>
+<p>Se a nota apareceu em conteudo no Obsidian, o motor está funcionando e o plugin vai funcionar também.</p>
+<h2>06 · Passo 4: dê suas skills pra ele</h2>
+<p>O jeito do seu negócio, escrito uma vez só</p>
+<p>Skill é um arquivo de instruções que o Claude usa sozinho quando o pedido combina com ela. No Claude Code, as skills de um projeto ficam em .claude/skills/&lt;nome-da-skill&gt;/SKILL.md, dentro da pasta do cofre.</p>
+<p>O Obsidian não mostra pastas que começam com ponto, então crie as skills pelo Claude Code (prompt abaixo) ou pelo Finder/Explorador de Arquivos. Pra usar skills prontas, o repositório oficial da Anthropic é o github.com/anthropics/skills. Baixe só de fonte que você confia e leia o arquivo antes de usar.</p>
+<div class="lbl2">Prompt 4: cria a skill de roteiro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma skill de projeto em .claude/skills/roteiro-de-reel/SKILL.md, com uma description dizendo pra usar quando eu pedir roteiro de reel ou de vídeo curto. As instruções: ler referencias/voz-da-marca.md e publico-alvo.md antes de escrever; abrir com um gancho de até 2 frases; depois contexto, passo a passo e benefício; terminar com a chamada [SUA CHAMADA, EX.: comenta X que eu te mando]; no máximo 150 palavras; linguagem de conversa, sem jargão. Põe 2 exemplos curtos no fim. Depois faz o mesmo pra uma skill anuncio (pra anúncios) e uma relatorio (pra pesquisas e relatórios), seguindo as notas de referencias.</div></div>
+<p>Exemplo do começo de um SKILL.md, pra você entender o formato:</p>
+<h2>07 · Exemplo: a skill de roteiro</h2>
+<p>Copie e ajuste ao seu negócio</p>
+<p>Salve como .claude/skills/roteiro-de-reel/SKILL.md dentro do cofre. A parte entre os --- diz ao Claude quando usar a skill; o resto é a receita.</p>
+<div class="lbl2">SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: roteiro-de-reel
+description: Escreve roteiros de reel e vídeo curto no jeito da marca. Use quando eu pedir roteiro, reel ou vídeo curto.
+---
+
+Antes de escrever, leia referencias/voz-da-marca.md e referencias/publico-alvo.md.
+
+Estrutura:
+1. Gancho: até 2 frases que prendem nos primeiros 3 segundos.
+2. Contexto: por que isso importa pra quem assiste.
+3. Passo a passo: 3 a 5 passos curtos.
+4. Benefício: o que a pessoa ganha.
+5. Chamada: [SUA CHAMADA].
+
+Regras:
+- No máximo 150 palavras.
+- Linguagem de conversa, sem jargão.
+- Nunca invente número, preço ou depoimento: use só o que está nas notas.
+- Salve em conteudo/ com um nome curto e links pras notas usadas.</div></div>
+<h2>08 · Passo 5: troque o modelo</h2>
+<p>O modelo certo pra cada tarefa</p>
+<p>A lista de modelos do painel passa o --model pro Claude Code. Os três apelidos sempre apontam pra versão mais nova de cada família:</p>
+<p>opus: o mais capaz, pro trabalho difícil, de vários passos (um relatório de pesquisa, por exemplo). sonnet: pra tarefas mais leves e bem definidas. haiku: o rápido, pra coisas simples (um título, uma legenda).</p>
+<p>Tudo conta no limite de uso do seu plano do Claude, o mesmo do chat. Evite deixar o painel no modelo Fable: dependendo do plano, ele cobra créditos extras, e no modo -p o Claude Code não pergunta antes.</p>
+<div class="lbl2">Prompt 5: modelo padrão por aba (no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Muda o plugin painel-claude: a aba Conteúdo começa com o modelo sonnet, a de Anúncios com haiku e a de Pesquisa com opus. Eu ainda posso trocar na lista antes de clicar em Gerar. Mostra no topo do Resultado qual modelo foi usado.</div></div>
+<h2>09 · Como tudo se encaixa</h2>
+<p>O caminho de um clique</p>
+<p>Você escreve o pedido no painel do plugin → o plugin chama o Claude Code por trás → o Claude lê o CLAUDE.md, as notas do cofre e a skill certa → escreve a nota .md pronta na pasta certa → a nota aparece no Obsidian, já ligada às outras no grafo.</p>
+<div class="lbl2">Prompt 6: confere se está tudo certo (no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Revisa a montagem deste cofre: confere se o CLAUDE.md, as skills em .claude/skills e o plugin em .obsidian/plugins/painel-claude estão coerentes entre si, se as pastas citadas existem e se tem alguma nota marcada como PREENCHER. Me devolve uma lista curta do que falta, sem mudar nada.</div></div>
+<p>Bônus: pra o cérebro ficar bom de verdade
+Notas curtas e específicas</p>
+<p>Uma nota por assunto (preço, garantia, objeção). O Claude acha mais fácil, e você atualiza sem medo.</p>
+<p>Comece pela voz da marca</p>
+<p>É a nota que mais muda o resultado. Cole exemplos reais de textos seus que deram certo.</p>
+<p>Teste no cofre de cópia</p>
+<p>Plugin e skill novos vão primeiro na cópia. Só leve pro cofre de verdade quando funcionar.</p>
+<p>Guarde uma cópia de segurança</p>
+<p>O cofre é uma pasta comum: copie de vez em quando pra um HD ou pra nuvem.</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pelo plugin. Comece pelas notas e pela skill de roteiro, testando com o comando do passo 3 no terminal. Quando o Claude já estiver escrevendo do seu jeito, aí sim vale pôr o botão no Obsidian. O plugin só deixa mais rápido o que já funciona.</p></div><h2>Links</h2><ul class="links"><li><a href="https://obsidian.md">Obsidian (grátis) Site oficial</a><span>obsidian.md</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/headless">Rodar o Claude Code sem janela (claude -p) Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/model-config">Escolher o modelo Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://github.com/anthropics/skills">Skills da Anthropic GitHub</a><span>github.com</span></li><li><a href="https://obsidian.md/help/community-plugins">Plugins da comunidade do Obsidian Ajuda do Obsidian</a><span>obsidian.md</span></li><li><a href="https://www.instagram.com/p/Dg4qkvWjtfO/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

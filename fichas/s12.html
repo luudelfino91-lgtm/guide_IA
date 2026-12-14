@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s12 · O Spec Kit faz a IA planejar antes de programar</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Spec Kit faz a IA planejar antes de programar</h1><p class="meta-line"><span class="id">s12</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s12/obrigado">ver original</a></p><div class="raw"><p>O Spec Kit é uma ferramenta grátis e de código aberto do próprio GitHub (licença MIT), com mais de 150 mil estrelas. Ele faz a IA que programa pra você escrever primeiro um documento organizado do que vai ser feito (a spec) e só depois escrever o código.</p>
+<p>Funciona com o Claude Code, o Codex, o GitHub Copilot, o Gemini e dezenas de outros programas. Este guia usa o Claude Code.</p>
+<p>Aviso honesto: a instalação é feita uma vez pelo terminal, com dois comandos. Depois disso, tudo acontece no chat do Claude Code.</p>
+<p>Passo a passo</p>
+<h2>01 · 1 · Prepare o computador</h2>
+<p>O que precisa estar instalado</p>
+<p>Você precisa do Python 3.11 ou mais novo, do uv (o instalador que o próprio Spec Kit recomenda) e do Claude Code. Funciona no Linux, no macOS e no Windows (no Windows, com o PowerShell 7 ou mais novo).</p>
+<h2>02 · 2 · Instale o Spec Kit e crie o projeto</h2>
+<p>Os comandos do repositório oficial</p>
+<p>No terminal, rode um comando de cada vez (troque meu-projeto pelo nome que quiser):</p>
+<div class="lbl2">Cole no terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uv tool install specify-cli
+specify init meu-projeto --integration claude
+cd meu-projeto</div></div>
+<p>O --integration claude prepara o projeto pro Claude Code: os comandos viram skills do Claude, com o nome /speckit-….</p>
+<p>Já tem um projeto com o Spec Kit? Rode specify integration install claude dentro dele.</p>
+<p>Agora abra o Claude Code dentro da pasta do projeto. Daqui pra frente, os comandos são digitados no chat do Claude, não no terminal.</p>
+<h2>03 · 3 · Descreva o que você quer construir</h2>
+<p>/speckit-specify</p>
+<p>Diga o que você quer e pra quê, sem se preocupar com a tecnologia. O exemplo do próprio README, em português:</p>
+<div class="lbl2">No chat do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/speckit-specify Um organizador de fotos com álbuns agrupados por data e uma prévia em miniatura de cada álbum.</div></div>
+<p>O Claude escreve a especificação: o objetivo, o que entra e o que fica de fora. Leia antes de seguir.</p>
+<h2>04 · 4 · Deixe ele perguntar o que faltou</h2>
+<p>/speckit-clarify</p>
+<p>O /speckit-clarify faz o Claude te perguntar tudo o que ficou vago no pedido. É opcional, mas vale sempre que a ideia ainda não está bem definida: é aqui que você conserta uma ideia ruim antes de gastar horas e o seu limite de uso.</p>
+<h2>05 · 5 · Plano, tarefas e construção</h2>
+<p>Um comando de cada vez, conferindo o resultado</p>
+<p>/speckit-plan: escolhe as ferramentas e monta o plano técnico. Se quiser, diga quais usar (o README dá o exemplo &quot;Use Vite with vanilla JavaScript&quot;).</p>
+<p>/speckit-tasks: divide o plano em tarefas, na ordem do trabalho.</p>
+<p>/speckit-implement: constrói tudo, seguindo as tarefas.</p>
+<p>/speckit-converge: confere o que foi construído contra o documento e aponta o que falta. Repita implement e converge até ele responder Converged.</p>
+<p>Uma vez por projeto, dá pra rodar antes o /speckit-constitution com as regras do projeto (por exemplo, qualidade do código e testes).</p>
+<p>Em outros programas, os nomes usam ponto: /speckit.specify, /speckit.plan e assim por diante.</p>
+<p>Bônus: pedidos prontos pra copiar
+Specify</p>
+<p>&quot;/speckit-specify Um app de lista de compras compartilhada com a família, que avisa quando alguém adiciona um item.&quot;</p>
+<p>Clarify</p>
+<p>&quot;/speckit-clarify&quot; e responda às perguntas com calma.</p>
+<p>Plan</p>
+<p>&quot;/speckit-plan Use as ferramentas mais simples possíveis, sem servidor.&quot;</p>
+<p>Construir</p>
+<p>&quot;/speckit-tasks&quot; e depois &quot;/speckit-implement&quot;.</p>
+<p>DICA DO GUTIN</p>
+<p>Não pule a leitura do documento: é ali, antes de qualquer código, que você percebe se a ideia está grande demais e corta pra uma versão simples que funciona.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/github/spec-kit">Spec Kit no GitHub Repositório oficial (grátis, MIT)</a><span>github.com</span></li><li><a href="https://github.github.com/spec-kit/">Documentação do Spec Kit Site oficial</a><span>github.github.com</span></li><li><a href="https://docs.astral.sh/uv/">uv O instalador que o Spec Kit usa</a><span>docs.astral.sh</span></li><li><a href="https://www.instagram.com/reel/Dg5_N8eTY3x/">Reel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

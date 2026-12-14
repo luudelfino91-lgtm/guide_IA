@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>r96 · O Claude vai atrás de investidor pra você</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Claude vai atrás de investidor pra você</h1><p class="meta-line"><span class="id">r96</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/r96/obrigado">ver original</a></p><div class="raw"><p>A Seed Skill é um pacote grátis (licença MIT) com 11 skills pro Claude. Não pede cadastro nem chave: as ferramentas leem dados públicos, como as avaliações da App Store e os registros de investimento da SEC, a comissão de valores dos EUA.</p>
+<p>Tudo o que elas escrevem vai pra uma pasta seed/ no seu projeto, e cada skill continua de onde a outra parou: concorrentes, mercado, contas, plano, apresentação, investidores e, por fim, a Closer, que escreve pros investidores e cobra a resposta até marcar a reunião.</p>
+<p>Aviso honesto: a ferramenta organiza e acelera o trabalho, mas não garante investimento. A busca de investidores usa fontes dos EUA, então tende a trazer fundos americanos. E nenhum e-mail sai sem você aprovar.</p>
+<p>Passo a passo</p>
+<h2>01 · 1 · Instale no Claude</h2>
+<p>O jeito mais fácil</p>
+<p>Abra o Claude, cole o link do repositório e escreva install skill (ou &quot;instala a skill&quot;) na mesma mensagem:</p>
+<div class="lbl2">Cole no Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://github.com/Jakeschincariol/seed-skill
+
+install skill</div></div>
+<p>As ferramentas precisam do Python 3.8 ou mais novo. Não tem nada pra instalar além disso.</p>
+<p>Sem o Claude Code? Dá pra colar o arquivo SKILL.md de uma skill no começo de um chat: ela funciona como um modo, só sem as ferramentas em Python.</p>
+<h2>02 · 2 · Ou instale como plugin no Claude Code</h2>
+<p>Os comandos do repositório oficial</p>
+<p>No Claude Code, rode:</p>
+<div class="lbl2">Plugin no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add Jakeschincariol/seed-skill
+/plugin install seed-skill@seed-skill</div></div>
+<p>Instaladas como plugin, as skills aparecem como /seed-skill:seed-scout e assim por diante.</p>
+<p>Quer o nome curto (/seed-scout)? Copie as pastas: git clone https://github.com/Jakeschincariol/seed-skill.git e depois cp -r seed-skill/seed-* ~/.claude/skills/.</p>
+<h2>03 · 3 · Configure a busca de investidores</h2>
+<p>A SEC pede que você se identifique</p>
+<p>A skill de investidores consulta os registros públicos da SEC (os formulários de captação das startups americanas), e a SEC pede nome e e-mail de quem consulta. Coloque os seus no arquivo seed/config.json do projeto:</p>
+<div class="lbl2">seed/config.json</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{ &quot;sec_user_agent&quot;: &quot;Seu Nome seu@email.com&quot; }</div></div>
+<p>Também dá pra usar a variável de ambiente SEC_USER_AGENT com o mesmo texto.</p>
+<h2>04 · 4 · Ligue o Gmail e a Agenda com aprovação</h2>
+<p>Pra Closer escrever e marcar reuniões</p>
+<p>No Claude, vá em Personalizar → Conectores, ligue o Gmail e o Google Calendar e deixe as ferramentas de envio em Needs approval (precisa de aprovação).</p>
+<p>A Closer só rascunha. O envio sai pelo seu Gmail depois que você aprova o lote, com limite por dia, uma linha pra pessoa pedir pra não receber mais e a conversa encerrada pra sempre quando o investidor diz &quot;não&quot;.</p>
+<h2>05 · 5 · As 11 skills e a ordem de usar</h2>
+<p>Fale normal: o Claude escolhe a skill</p>
+<p>/seed-scout: acha os pontos fracos dos concorrentes nas avaliações de 1 e 2 estrelas da App Store.</p>
+<p>/seed-market: calcula o tamanho do mercado, com a fonte de cada número.</p>
+<p>/seed-model: monta as contas de 36 meses (receita, gasto, quanto tempo o dinheiro dura).</p>
+<p>/seed-plan: o plano de negócio em 9 seções. /seed-deck: a apresentação de 10 slides.</p>
+<p>/seed-investors: pesquisa os investidores que combinam com a sua ideia, com o motivo e o link.</p>
+<p>/seed-closer: escreve pra cada investidor, acompanha as conversas, cobra a resposta e marca a reunião.</p>
+<p>/seed-coach: treina você com as perguntas difíceis que o investidor vai fazer.</p>
+<p>/seed-terms: explica o contrato de investimento em linguagem simples e aponta o que levar pra um advogado (os contratos seguem o modelo americano).</p>
+<p>/seed-dataroom: monta a pasta de documentos que o investidor pede. /seed-updates: escreve a atualização do mês pros investidores.</p>
+<p>Bônus: pedidos prontos pra copiar
+Concorrentes</p>
+<p>&quot;Acha os pontos fracos dos meus concorrentes: [nome dos apps].&quot;</p>
+<p>Investidores</p>
+<p>&quot;Pra quem eu devo apresentar a minha startup? A ideia é [sua ideia].&quot;</p>
+<p>Apresentação</p>
+<p>&quot;Escreve a apresentação pro investidor.&quot;</p>
+<p>Cobrança</p>
+<p>&quot;Cobra todo mundo que ainda não respondeu.&quot;</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela skill de concorrentes: em poucos minutos você vê o que os clientes deles mais reclamam, e isso já vira o argumento da sua apresentação.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Jakeschincariol/seed-skill">Seed Skill no GitHub Repositório oficial (grátis, MIT)</a><span>github.com</span></li><li><a href="https://claude.ai">Claude Site oficial</a><span>claude.ai</span></li><li><a href="https://www.instagram.com/reel/Dg4zAwkOm7_/">Reel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

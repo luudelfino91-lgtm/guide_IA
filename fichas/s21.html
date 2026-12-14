@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s21 · Monte o seu concierge de saúde no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Monte o seu concierge de saúde no Claude</h1><p class="meta-line"><span class="id">s21</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s21/obrigado">ver original</a></p><div class="raw"><p>Um concierge de saúde faz, no fundo, uma coisa: lê os seus exames, o seu histórico, os dados do seu relógio e o que você come, cruza tudo e te diz o que olhar com mais atenção. Dá pra montar essa leitura no Claude, com os arquivos que você já tem.</p>
+<p>Não é conselho médico. O Claude organiza e cruza os dados, mas quem interpreta e decide é o seu médico. Todo o guia foi feito pra você chegar na consulta com tudo na mão, não pra substituir a consulta.</p>
+<p>Nos EUA, o Claude tem conectores de saúde que puxam exames e prontuário sozinhos. Eles ainda não funcionam no Brasil: aqui, quem leva os dados até o Claude é você, subindo os arquivos num Projeto. Pra montar o plano, basta o Claude ter os arquivos.</p>
+<p>O passo a passo</p>
+<h2>01 · Junte os seus exames de sangue</h2>
+<p>Os PDFs do laboratório</p>
+<p>Baixe o resultado em PDF no site ou no app do laboratório onde você fez o exame. Se tiver exames de anos anteriores, junte também: a comparação ao longo do tempo é a parte mais útil.</p>
+<p>Prefira o PDF original ao print: ele traz a faixa de referência de cada marcador, que é o que o Claude vai usar pra dizer o que está fora.</p>
+<h2>02 · Junte o seu histórico médico</h2>
+<p>Laudos, receitas e uma nota sua</p>
+<p>Reúna laudos de imagem, receitas e a carteira de vacinação, em PDF ou foto. Depois escreva uma nota curta, no bloco de notas, com o que nenhum papel mostra. Use o modelo abaixo.</p>
+<div class="lbl2">Modelo da nota de histórico</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Idade: 
+Sexo: 
+Altura e peso: 
+Doenças que eu tenho ou já tive: 
+Remédios que uso (nome e dose): 
+Suplementos: 
+Alergias: 
+Cirurgias e internações (ano): 
+Doenças na família (pai, mãe, irmãos): 
+Objetivo com a minha saúde:</div></div>
+<h2>03 · Tire os dados do relógio ou da pulseira</h2>
+<p>Os últimos 90 dias</p>
+<p>No app do seu relógio, abra os resumos dos últimos 90 dias e tire print de cada um: sono, variabilidade da frequência cardíaca (VFC), frequência cardíaca em repouso e treinos. O Claude lê os gráficos dos prints.</p>
+<p>Se o seu app exporta os dados numa planilha (CSV), melhor ainda: suba a planilha no lugar dos prints.</p>
+<h2>04 · Anote o que você come por 7 dias</h2>
+<p>Um diário simples resolve</p>
+<p>Por uma semana, anote cada refeição no bloco de notas, do jeito que você falaria: almoço: arroz, feijão, frango grelhado, salada, um copo de suco. Pode tirar foto do prato também.</p>
+<p>No fim da semana, salve o diário como arquivo de texto. As fotos você manda na conversa (até 20 arquivos por mensagem).</p>
+<h2>05 · Crie o Projeto e suba tudo</h2>
+<p>Uma pasta com memória pro Claude</p>
+<p>No claude.ai, clique em Projetos (Projects) no menu da esquerda e depois em + Novo projeto (New project). Dê um nome, tipo Concierge de saúde.</p>
+<p>Do lado direito do Projeto, nos arquivos, clique em + e suba os PDFs dos exames, o histórico, a nota, os prints do relógio e o diário. Cada arquivo pode ter até 30 MB.</p>
+<p>Em Instruções do projeto (Set project instructions), cole o texto abaixo. Ele vale pra todas as conversas desse Projeto.</p>
+<div class="lbl2">Instruções do projeto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você me ajuda a organizar a minha saúde a partir dos arquivos deste Projeto. Você não é meu médico e não dá diagnóstico. Use só números que estão nos arquivos e diga de qual arquivo e de qual data cada um saiu. Separe sempre o que é fato do que é hipótese. Não sugira remédio, dose de suplemento nem mudança de tratamento: isso vai pra lista de perguntas pro meu médico. Se algum dado indicar risco, me diga pra procurar atendimento médico.</div></div>
+<p>Os Projetos existem também no plano grátis (até 5). Com muitos arquivos, o plano Pro aguenta mais: quando os arquivos passam do limite da conversa, ele busca só o trecho que precisa.</p>
+<h2>06 · Cole o prompt mestre</h2>
+<p>A primeira conversa do Projeto</p>
+<p>Abra uma conversa nova dentro do Projeto e cole o prompt abaixo. Ele vai etapa por etapa e espera você responder antes de seguir.</p>
+<div class="lbl2">Prompt mestre pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero que você organize a minha saúde a partir dos meus dados reais, das 4 fontes que estão neste Projeto, como faria um concierge de saúde. Você não é meu médico: o seu trabalho é ler, organizar, cruzar os dados e me preparar pra conversa com o meu médico.
+
+As 4 fontes:
+- Exames de sangue: os PDFs do laboratório.
+- Histórico médico: laudos, receitas e a minha nota de histórico.
+- Relógio ou pulseira: prints ou planilha dos últimos 90 dias.
+- Alimentação: o diário (e as fotos) de 7 dias.
+
+Siga esta ordem, uma etapa por vez, e me espere antes de passar pra próxima:
+
+1. Confira os arquivos. Liste o que encontrou de cada fonte, com as datas, e diga o que está faltando ou ilegível. Não use dado que você não conseguiu ler.
+2. Leia tudo antes de concluir. Faça um resumo por fonte: os marcadores fora da faixa de referência do próprio laudo (valor, faixa e data), os padrões de sono, frequência cardíaca e treino, e o que aparece na alimentação. Use só números que estão nos arquivos; se algo não estiver lá, escreva &quot;sem dado&quot;.
+3. Me entreviste, uma pergunta por vez, no máximo 10: objetivo, rotina, sono, treino, alimentação, sintomas, remédios e suplementos, e o que eu já tentei.
+4. Monte o meu plano numa página:
+   - um painel com 9 áreas (coração, metabolismo, inflamação, hormônios, fígado e rins, nutrientes, sono, condicionamento, composição corporal), cada uma em verde, amarelo, vermelho ou &quot;sem dado&quot;, com o motivo em uma linha e o arquivo de onde ele saiu;
+   - as 3 mudanças de hábito que mais pesam, com o número de hoje e como eu vou saber se funcionou;
+   - o que acompanhar no próximo exame, pra eu combinar com o meu médico;
+   - as perguntas pro meu médico.
+5. Crie um painel visual (artefato) com esse plano, só com os dados reais, em cores claras e fácil de ler no celular.
+6. Separe numa lista à parte tudo o que precisa de avaliação médica: marcador fora da faixa, sintoma, possível interação entre remédios. Não sugira remédio, dose de suplemento nem mudança de tratamento.
+7. Combine comigo a rotina: o que eu te mando toda semana, todo mês e antes do próximo exame.
+
+Regras: não invente valor, diga quando a conclusão for incerta e, se algum dado indicar risco (um valor muito fora da faixa ou um sintoma como dor no peito ou desmaio), pare e me diga pra procurar atendimento médico.</div></div>
+<p>O painel aparece ao lado da conversa (o artefato). Quando o plano estiver pronto, peça me dá o plano em texto pra eu salvar e suba esse texto nos arquivos do Projeto: assim as próximas conversas já partem dele.</p>
+<h2>07 · Use os 6 prompts de rotina</h2>
+<p>Cada um numa conversa nova do Projeto</p>
+<p>Com o plano salvo, a rotina é simples: uma conversa por assunto, dentro do mesmo Projeto. Troque o que está entre [colchetes].</p>
+<div class="lbl2">Os 6 prompts de rotina</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1. CHECK-IN DA SEMANA
+Aqui estão os prints do meu relógio e o meu diário de comida desta semana. Compare com o meu plano: o que melhorou, o que piorou e qual das 3 mudanças eu segui menos? Me dê um foco pra próxima semana. Use só os dados que eu mandei.
+
+2. REVISÃO DO MÊS
+Faça a revisão do mês: compare as últimas 4 semanas com o meu plano, atualize o painel (verde, amarelo, vermelho) e diga se alguma das 3 mudanças deve ser trocada, sempre explicando com os números.
+
+3. ANTES DO EXAME
+Tenho exame de sangue em [data]. Liste os marcadores que eu quero acompanhar, por quê, e o valor de cada um no último exame, pra eu levar ao meu médico e ele decidir o que pedir. Lembre o que costuma alterar o resultado (jejum, treino forte na véspera, álcool) e me diga pra confirmar o preparo com o laboratório.
+
+4. O CRUZAMENTO
+Cruze meus exames com a minha alimentação e o meu sono. Algum marcador no limite pode ter relação com o que eu como, como eu durmo ou como eu treino?
+
+5. ANTES DA CONSULTA
+Tenho consulta com [especialidade] em [data]. Monte uma folha de uma página pra eu levar: resumo do meu histórico, os resultados fora da faixa com a data, o que mudou nos últimos meses, os remédios e suplementos que eu uso e as 5 perguntas mais importantes pra fazer.
+
+6. DEPOIS DO EXAME NOVO
+Subi o exame novo. Compare cada marcador com os exames anteriores numa tabela (valor, data e faixa de referência do laudo), destaque o que mudou e atualize o painel. O que estiver fora da faixa vai pra lista de levar ao médico.</div></div>
+<p>No cruzamento (prompt 4), peça também separe o que é fato do que é hipótese. Uma ferritina baixa junto com pouco ferro nos pratos é uma pista pra levar ao médico, não um diagnóstico.</p>
+<p>Bônus: pra usar com segurança
+O Claude organiza, o médico decide</p>
+<p>Leve o plano e a lista de perguntas pra consulta. Não comece, pare nem mude remédio ou suplemento por conta de uma resposta do Claude. Sintoma forte ou de repente (dor no peito, falta de ar, desmaio) é caso de atendimento na hora, não de conversa com IA.</p>
+<p>Cuide dos seus dados</p>
+<p>Exame e prontuário são dados sensíveis. Suba só no Claude da sua conta, num Projeto seu, e não compartilhe o Projeto. Se quiser, apague CPF, endereço e número da carteirinha dos PDFs antes de subir: o Claude não precisa deles.</p>
+<p>Mora nos EUA?</p>
+<p>Lá, quem assina o Pro ou o Max pode ligar no Claude os conectores de saúde (HealthEx, para o prontuário, e Function, para exames do Function Health), além do Apple Saúde no iPhone. Eles estão em beta. O prompt mestre funciona igual com eles.</p>
+<p>Comece pequeno</p>
+<p>Não tem as 4 fontes? Comece só com o último exame de sangue e a nota de histórico. O prompt mestre avisa o que está faltando, e você completa depois.</p>
+<p>DICA DO GUTIN</p>
+<p>O que faz diferença é o histórico: um exame sozinho diz pouco, três exames em sequência mostram pra onde você está indo. Toda vez que fizer exame novo, suba no mesmo Projeto e rode o prompt 6. Em um ano, você chega na consulta com a sua saúde inteira numa página.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.ai">Claude Site oficial</a><span>claude.ai</span></li><li><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">Como criar e usar Projetos Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/8241126-uploading-files-to-claude">Arquivos que dá pra subir no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://claude.com/pricing">Planos e preços Site oficial do Claude</a><span>claude.com</span></li><li><a href="https://www.anthropic.com/news/healthcare-life-sciences">Claude para a saúde (conectores nos EUA) Anúncio da Anthropic</a><span>anthropic.com</span></li><li><a href="https://www.instagram.com/p/Dg5QuzbIT-x/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
