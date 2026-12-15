@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s87 · Ponytail no Claude Code: menos código, mesmo resultado</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Ponytail no Claude Code: menos código, mesmo resultado</h1><p class="meta-line"><span class="id">s87</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s87/obrigado">ver original</a></p><div class="raw"><p>O Ponytail é uma skill (um pacote de instruções) que faz o seu agente de IA pensar como aquele programador sênior experiente que olha 50 linhas e troca por uma. Antes de escrever, ele confere se aquilo precisa existir, se o projeto já tem algo pronto, se o próprio navegador ou a linguagem já resolvem e se um pacote já instalado dá conta. Só depois escreve o mínimo que funciona.</p>
+<p>O que ele nunca corta: validação do que vem de fora, tratamento de erro que evita perder dados, segurança e acessibilidade. E toda lógica que tem decisão, laço, dinheiro ou segurança sai com um teste pequeno.</p>
+<p>Os números, conferidos em 15/12/2026: 213 mil estrelas no GitHub (repositório DietrichGebert/ponytail, criado em junho de 2026), licença MIT (grátis pra usar e modificar). No teste publicado pelo próprio projeto (outubro de 2026, Claude Code com Opus 5.5, 39 tarefas, 5 rodadas cada), comparado ao mesmo agente sem a skill: 53% menos código, 45% menos tokens de resposta, 41% menos tempo e 26% menos custo. Lógica arriscada que saiu com teste: 98% com o Ponytail, 68% sem. É o teste do autor, não um estudo independente: no seu projeto o resultado pode variar.</p>
+<p>Como usar os prompts: troque o que está entre colchetes pelos seus dados. Os que começam com /ponytail… são comandos da skill: mande o comando e o texto juntos, na mesma mensagem.</p>
+<p>Instalação e os 10 prompts</p>
+<h2>01 · O que você precisa ter</h2>
+<p>Claude Code + Node.js</p>
+<p>Claude Code: é o Claude que trabalha direto nos arquivos do seu computador. Ele pede o plano Pro ou acima; o plano grátis do Claude não inclui o Claude Code. Pra instalar no Mac ou no Linux, cole a linha abaixo no Terminal. No Windows, use o PowerShell com irm https://claude.ai/install.ps1 | iex.</p>
+<p>Node.js: o plugin do Ponytail roda dois pequenos ganchos com o Node.js. Sem ele a skill funciona, mas aparece um aviso de erro. Baixe a versão LTS em nodejs.org e instale como qualquer programa.</p>
+<div class="lbl2">Terminal (Mac ou Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>Depois de instalar, entre na pasta do seu projeto no Terminal, digite claude e faça login com a sua conta.</p>
+<h2>02 · Instale o Ponytail</h2>
+<p>Dois comandos, um de cada vez</p>
+<p>Dentro do Claude Code, mande o primeiro comando, espere terminar e mande o segundo. Têm que ser duas mensagens separadas: o primeiro adiciona o catálogo do Ponytail, o segundo instala a skill. No app do Claude (aba Code), dá pra digitar os mesmos comandos na caixa de mensagem.</p>
+<div class="lbl2">Mensagem 1 (dentro do Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add DietrichGebert/ponytail</div></div>
+<p>Depois, a mensagem 2: /plugin install ponytail@ponytail.</p>
+<p>Pronto: ele fica ligado em toda sessão. Só instale do repositório DietrichGebert/ponytail (ou do pacote @dietrichgebert/ponytail no npm), como pede o autor.</p>
+<h2>03 · Prompt 1: liga e escolhe o nível</h2>
+<p>lite, full (o padrão) ou ultra</p>
+<p>lite faz o que você pediu e só sugere a opção menor. full segue todas as regras. ultra questiona o próprio pedido antes de construir. /ponytail off desliga.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/ponytail full
+A partir de agora, antes de cada mudança, me diz em uma linha qual foi a opção mais simples que você encontrou e por quê.</div></div>
+<h2>04 · Prompt 2: confere antes de construir</h2>
+<p>O que já existe no projeto vem primeiro</p>
+<p>É o que transformou as 335 linhas do seletor de data em 10: o projeto já tinha o campo, e o navegador já tinha o calendário.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Antes de escrever qualquer código pra isso, confere o que este projeto já tem que resolve: componentes, funções prontas, pacotes instalados e recursos do próprio navegador. Me lista o que achou e usa a opção menor que funcione.
+
+O que eu quero: [descreva a tarefa]</div></div>
+<h2>05 · Prompt 3: enxuga o que já foi feito</h2>
+<p>Revisão da branch atual</p>
+<p>O /ponytail-review revisa a mudança como o sênior que é chamado de madrugada quando algo quebra: erros, segurança, carga real, falta de teste, lentidão e o que dá pra cortar. Com branch, ele olha tudo o que mudou nesta branch.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/ponytail-review branch
+Depois corta tudo nesta branch que a tarefa não precisa. Mantém validação, tratamento de erro, segurança e acessibilidade.</div></div>
+<h2>06 · Prompt 4: raio-x do projeto no primeiro dia</h2>
+<p>O projeto inteiro, do mais urgente pro menos</p>
+<p>O /ponytail-audit faz a mesma checagem no projeto todo e diz o que corrigir primeiro. Ótimo quando você pega um projeto que não conhece.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/ponytail-audit
+Corrige só o item 1, adiciona um teste pequeno e me mostra a mudança antes de salvar.</div></div>
+<h2>07 · Prompt 5: pedido vago, versão mínima</h2>
+<p>O modo ultra questiona antes de construir</p>
+<p>Bom pra ideia de app ou ferramenta nova: você vê o que dá pra deixar de fora antes de gastar tempo e dinheiro.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/ponytail ultra
+Quero [descreva o app ou a funcionalidade]. Antes de construir, me diz o que dá pra cortar desse pedido e por quê. Depois faz a menor versão que resolve o principal.</div></div>
+<h2>08 · Prompt 6: conserta o bug na raiz</h2>
+<p>Uma correção só, no lugar certo</p>
+<p>Segue a regra da própria skill: procurar todo lugar que usa a função antes de mexer e corrigir a causa uma vez, em vez de remendar cada sintoma.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Tem um bug: [descreva o que acontece e o que deveria acontecer]. Antes de mexer, procura todo lugar que usa a função envolvida e corrige a causa uma vez só, no código compartilhado. Deixa um teste pequeno que pegaria esse bug.</div></div>
+<h2>09 · Prompt 7: nada de pacote novo</h2>
+<p>Sem instalar biblioteca por causa de poucas linhas</p>
+<p>Cada pacote novo é mais uma coisa pra atualizar e mais um risco. O Ponytail já evita, e este prompt deixa a regra explícita.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Resolve isso sem instalar nenhum pacote novo: [descreva a tarefa]. Se der com o que já está instalado ou com o próprio navegador, usa isso. Se não der, me explica por que antes de instalar qualquer coisa.</div></div>
+<h2>10 · Prompt 8: os atalhos que ficaram pra depois</h2>
+<p>Pra &quot;depois&quot; não virar &quot;nunca&quot;</p>
+<p>Quando o Ponytail pega um atalho consciente, ele deixa um comentário shortcut: no código dizendo o limite e quando melhorar. O /ponytail-debt junta todos numa lista.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/ponytail-debt
+Me explica em português simples cada atalho da lista e me diz quais valem resolver agora.</div></div>
+<h2>11 · Prompt 9: da tarefa ao PR revisado</h2>
+<p>Ele planeja, faz, revisa e nunca aprova sozinho</p>
+<p>O /ponytail-task-to-pr repete o plano e espera o seu ok, trabalha numa cópia separada do projeto, escreve o código e os testes e abre o PR (o pedido de mudança no GitHub). Um revisor novo lê o PR a cada rodada, até não achar mais nada; depois da 10ª rodada ele te pergunta. A aprovação final é sempre sua. Precisa do projeto no GitHub.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/ponytail-task-to-pr
+Tarefa: [cole aqui o pedido, o chamado ou a issue]. Me explica o plano antes de começar.</div></div>
+<h2>12 · Prompt 10: o placar em português</h2>
+<p>Os números do teste, explicados</p>
+<p>O /ponytail-gain mostra o placar do teste do Ponytail: quanto menos código, menos custo e mais rapidez.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/ponytail-gain
+Me explica esses números em português simples e me diz o que eles significam pro meu projeto.</div></div>
+<p>Bônus: o que é bom saber
+A faixa de custo</p>
+<p>No Claude Code 2.1.290 ou mais novo, o Ponytail mostra acima da caixa de mensagem quanto a tarefa já custou, os tokens, o tempo e se os testes passaram. /ponytail band esconde ou mostra.</p>
+<p>Toda resposta termina igual</p>
+<p>Com uma ou duas linhas dizendo o que ele pulou ou não conferiu e qual risco você precisa saber. Leia sempre.</p>
+<p>Outros agentes</p>
+<p>Funciona em 20 agentes. No Codex, Cursor, Copilot, Gemini e outros, o passo a passo está no INSTALL.md do repositório; nos que leem um arquivo de regras, basta copiar o AGENTS.md pro projeto.</p>
+<p>DICA DO GUTIN</p>
+<p>Faz o teste no seu próprio projeto: pede a mesma tarefa com o Ponytail ligado e depois com /ponytail off, e compara o tamanho da mudança e o custo. Código menor é menos coisa pra quebrar e mais barato de manter. Só não deixa de ler as duas linhas finais de cada resposta: é ali que ele conta o que pulou.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/DietrichGebert/ponytail">Ponytail no GitHub Repositório oficial (DietrichGebert/ponytail)</a><span>github.com</span></li><li><a href="https://ponytail.dev">Site do Ponytail ponytail.dev</a><span>ponytail.dev</span></li><li><a href="https://github.com/DietrichGebert/ponytail/blob/main/INSTALL.md">Instalação em outros agentes INSTALL.md</a><span>github.com</span></li><li><a href="https://github.com/DietrichGebert/ponytail/blob/main/benchmarks/results/2026-10-07-agentic.md">O teste completo (em inglês) Método e tabelas</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://nodejs.org">Baixar o Node.js nodejs.org</a><span>nodejs.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

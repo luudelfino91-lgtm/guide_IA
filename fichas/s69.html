@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s69 · Dá pro Claude um WhatsApp próprio</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Dá pro Claude um WhatsApp próprio</h1><p class="meta-line"><span class="id">s69</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s69/obrigado">ver original</a></p><div class="raw"><p>O Claude sozinho não manda mensagem no WhatsApp. Quem liga as duas pontas é o Kapso, uma plataforma que conecta o número do seu negócio à API oficial do WhatsApp, da Meta, e que tem um conector pro Claude. Com ele ligado, você conversa com o Claude e ele monta, testa e acompanha o agente que atende no seu número.</p>
+<p>Sendo bem honesto sobre o que é de quem: o agente que responde os clientes roda dentro do Kapso, com um modelo de IA que você escolhe (dá pra usar um modelo do Claude). O Claude, no chat, é quem monta esse agente e te ajuda a acompanhar as conversas. O Kapso é um serviço de terceiro, em inglês.</p>
+<p>O que você precisa: uma conta no Claude (o conector personalizado funciona em todos os planos; no grátis, só um), uma conta no Kapso (o plano grátis tem 2.000 mensagens por mês, contando as que chegam, 1 número e US$ 2 de crédito de boas-vindas) e uma conta no Facebook pra fazer o cadastro da Meta. A Meta cobra à parte pelas mensagens, e o uso de IA do agente sai dos créditos do Kapso.</p>
+<p>O passo a passo</p>
+<h2>01 · Crie a conta e o projeto no Kapso</h2>
+<p>É o único passo que precisa ser feito por você no site</p>
+<p>Entre em kapso.com, clique em Start free e crie a conta. Na primeira tela, crie um projeto com o nome do seu negócio. É dentro dele que ficam o número, as conversas e o agente.</p>
+<h2>02 · Conecte o WhatsApp do seu negócio</h2>
+<p>Pela API oficial da Meta, em uns 5 minutos</p>
+<p>No projeto, vá em Connected numbers → Connect new number e escolha uma das 3 formas:</p>
+<p>WhatsApp Business App: usa o número que você já tem no app WhatsApp Business, e o app continua funcionando junto. Bring your own SIM: um chip só pra isso. Instant setup: um número dos EUA já verificado, sem SMS (bom pra testar, mas é +1, não +55).</p>
+<p>O cadastro abre uma janela da Meta: entre com o Facebook, escolha (ou crie) o portfólio da empresa e siga as telas. Conectar o número não pula as regras da Meta: nome de exibição, verificação da empresa e revisão de modelos de mensagem ainda podem ser pedidos.</p>
+<h2>03 · Ligue o conector do Kapso no Claude</h2>
+<p>No app ou no Claude Code, você escolhe</p>
+<p>No app do Claude (claude.ai ou o app do computador): vá em Configurações → Conectores, clique em Adicionar → Adicionar conector personalizado, cole o endereço abaixo e clique em Conectar. O Kapso abre no navegador: entre, escolha o projeto e aprove as permissões.</p>
+<div class="lbl2">Endereço do conector</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://api.kapso.ai/mcp</div></div>
+<p>No Claude Code (o do terminal): rode o comando abaixo, abra o Claude Code e digite /mcp pra entrar na sua conta do Kapso.</p>
+<p>Permissões: o Kapso começa em só leitura. Pra o Claude montar o agente e responder mensagens, escolha Full access ou marque, em Custom, as permissões de workflows, mensagens e conversas. Dá pra mudar depois, conectando de novo.</p>
+<h2>04 · Comando do Claude Code</h2>
+<p>Só se você usa o Claude no terminal</p>
+<p>Copie e cole no terminal:</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http kapso https://api.kapso.ai/mcp</div></div>
+<p>Depois, dentro do Claude Code, digite /mcp, escolha o kapso e faça o login. Pra conferir, peça: &quot;usa o kapso e me mostra o status do meu projeto&quot;.</p>
+<h2>05 · Monte o agente conversando</h2>
+<p>Você conta como atende; o Claude monta no Kapso</p>
+<p>Abra um chat novo, confira que o conector do Kapso está ligado e cole o prompt abaixo, trocando o que está entre [colchetes]. O Claude vai te fazer perguntas antes de montar: responda com calma, é isso que deixa o agente com a cara do seu negócio.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o conector do Kapso pra montar um agente de atendimento no WhatsApp do meu negócio. Antes de criar qualquer coisa, me pergunta o que faltar.
+
+Meu negócio: [O QUE VOCÊ FAZ E ONDE].
+Horário de atendimento: [DIAS E HORÁRIOS].
+Serviços e preços que ele pode falar: [LISTA, OU &quot;nenhum preço&quot;].
+Dados que ele pede pra cada pessoa: [EX.: NOME, SERVIÇO, MELHOR DIA].
+Quando passar pra minha equipe: [EX.: RECLAMAÇÃO, ORÇAMENTO, PEDIDO PRA FALAR COM ALGUÉM].
+Tom: [EX.: SIMPÁTICO, DIRETO, SEM GÍRIA].
+
+Regras: ele fala só do meu negócio, nunca inventa preço, horário ou informação que não está aqui, e quando não souber, passa a conversa pra equipe. Use um modelo do Claude no agente. Monte primeiro no número de teste (Sandbox) e não publique nada no número de verdade sem eu pedir.</div></div>
+<p>Por baixo, o Claude cria no Kapso um workflow com um agente de IA e uma etapa de handoff, que passa a conversa pra uma pessoa. Se ele travar, peça: &quot;usa a ação help das ferramentas do Kapso e tenta de novo&quot;. No painel do Kapso, em Workflows, dá pra ver e ajustar tudo o que ele criou.</p>
+<h2>06 · Teste antes de chegar em cliente</h2>
+<p>Primeiro no chat, depois no número de teste</p>
+<p>No chat: peça respostas de teste. O Claude mostra o que o agente diria, sem mandar nada pra ninguém.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Testa o agente sem enviar nada: me mostra o que ele responderia pra cada uma destas mensagens, e me avisa onde ele inventaria algo ou deveria passar pra equipe.
+
+1. &quot;Quanto custa [SERVIÇO]?&quot;
+2. &quot;Vocês abrem sábado?&quot;
+3. &quot;Quero falar com uma pessoa.&quot;
+4. &quot;Fiquei insatisfeito com o atendimento.&quot;
+5. &quot;Me conta uma piada.&quot;</div></div>
+<p>No número de teste: no Kapso, vá em WhatsApp → Sandbox → Add Test Number, coloque o seu número e mande pelo seu WhatsApp o código de ativação que aparece (ele vence em 15 minutos). Converse com o agente como se fosse um cliente. Só você recebe.</p>
+<p>Não gostou de uma resposta? Diga pro Claude o que mudar (&quot;quando perguntarem preço, manda a tabela e oferece horário&quot;) e teste de novo.</p>
+<h2>07 · Publique e acompanhe pelo Claude</h2>
+<p>Você decide quando vai pro ar</p>
+<p>Quando estiver bom, peça: &quot;agora liga o agente no meu número de verdade e publica&quot;. A partir daí ele atende no número do negócio. Quem pediu uma pessoa fica esperando a sua equipe, e você responde pelo Claude ou pela caixa de entrada do Kapso.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Kapso e me lista as conversas que estão esperando uma pessoa, com o nome, o que a pessoa quer e há quanto tempo. Pra cada uma, escreve uma sugestão de resposta e me mostra antes de enviar. Só envia depois do meu ok.</div></div>
+<p>Pelo WhatsApp, uma resposta livre (sem modelo aprovado) só pode ser enviada até 24 horas depois da última mensagem do cliente. Depois disso, só com modelo de mensagem aprovado pela Meta.</p>
+<p>Bônus: o que saber antes de ligar
+Quanto custa</p>
+<p>Kapso: plano grátis com 2.000 mensagens por mês (as recebidas contam) e US$ 2 de crédito; o Pro custa US$ 25 por mês. Meta: cobra por mensagem entregue; desde 1º/10/2026 as respostas também são cobradas, com 1.000 grátis por mês por número. IA do agente: sai dos créditos do Kapso. Confira os valores do dia nos links abaixo.</p>
+<p>Só do seu negócio</p>
+<p>As regras da Meta restringem usar o WhatsApp Business como assistente de IA de uso geral. Por isso o prompt manda o agente falar só do seu negócio e passar pra equipe o resto.</p>
+<p>Atende a qualquer hora, mas com revisão</p>
+<p>O agente responde fora do horário, mas pode errar. Nas primeiras semanas, leia as conversas todo dia e ajuste as instruções. Reclamação e assunto delicado: sempre pra uma pessoa.</p>
+<p>DICA DO GUTIN</p>
+<p>O que faz o agente bom não é a ferramenta, é o material que você dá pra ele. Antes de montar, escreva numa página as 10 perguntas que mais te fazem no WhatsApp e a resposta de cada uma. Cole isso no prompt do passo 5 e o agente já nasce sabendo o que o seu cliente quer.</p></div><h2>Links</h2><ul class="links"><li><a href="https://kapso.com/">Kapso Site oficial</a><span>kapso.com</span></li><li><a href="https://kapso.com/pricing">Planos e preços do Kapso Site oficial</a><span>kapso.com</span></li><li><a href="https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp">Conectar o WhatsApp no Kapso Documentação do Kapso</a><span>docs.kapso.ai</span></li><li><a href="https://docs.kapso.ai/docs/whatsapp/mcp">Conector (MCP) do Kapso Documentação do Kapso</a><span>docs.kapso.ai</span></li><li><a href="https://docs.kapso.ai/docs/how-to/whatsapp/use-sandbox-for-testing">Número de teste (Sandbox) Documentação do Kapso</a><span>docs.kapso.ai</span></li><li><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Conectores personalizados no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectores no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">Preços da plataforma do WhatsApp Business Documentação da Meta</a><span>developers.facebook.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

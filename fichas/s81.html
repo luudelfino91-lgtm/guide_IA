@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s81 · O Claude Code conferindo o próprio trabalho</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Claude Code conferindo o próprio trabalho</h1><p class="meta-line"><span class="id">s81</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s81/obrigado">ver original</a></p><div class="raw"><p>Dá pra fazer o Claude Code testar, revisar e arrumar o que ele mesmo fez, sem você ficar de olho em cada passo. São duas peças: as skills, comandos que você digita com uma barra (tipo /verify), e os hooks, comandos seus que o Claude Code roda sozinho em momentos certos.</p>
+<p>As 8 skills deste guia já vêm no Claude Code: é só digitar. Os hooks ficam num arquivo de configuração, e a documentação oficial lista 35 momentos (eventos) em que eles podem rodar. Aqui estão os 8 mais úteis, com o código pronto. Tudo conferido na documentação em 15/12/2026.</p>
+<p>Os exemplos de aviso com osascript são do Mac. Os outros hooks usam o jq, um programinha que lê o texto que o Claude Code manda pro hook (no Mac: brew install jq).</p>
+<p>Passo a passo</p>
+<h2>01 · As 4 skills de antes de entregar</h2>
+<p>Já vêm no Claude Code: é só digitar a barra e o nome</p>
+<p>Skill é um conjunto de instruções que o Claude segue quando você chama pelo nome. Estas quatro já vêm prontas no Claude Code. Use quando o Claude terminar uma mudança e antes de você dar como pronta:</p>
+<p>/run: abre e usa o seu app pra você ver a mudança funcionando de verdade, não só os testes passando.</p>
+<p>/verify: monta o app, roda e observa o resultado pra provar que a mudança faz o que devia, em vez de confiar só em testes.</p>
+<p>/code-review: revisa o que mudou atrás de erros. Com --fix, o Claude já aplica as correções.</p>
+<p>/simplify: procura o que dá pra limpar no código que mudou (repetição, excesso, lentidão) e aplica. Ele não caça erro: pra isso é o /code-review.</p>
+<div class="lbl2">Comandos pra digitar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/run
+
+/verify
+
+/code-review
+
+/code-review --fix
+
+/simplify</div></div>
+<p>Pode digitar um de cada vez, na ordem que fizer sentido. Um bom roteiro: /verify, depois /code-review e por fim /simplify.</p>
+<h2>02 · As 4 skills pra arrumar a casa</h2>
+<p>Pra quando a instalação ou as permissões te atrapalham</p>
+<p>/doctor: faz um checkup da instalação, das configurações, das extensões e do CLAUDE.md, e propõe as correções. O Claude só aplica depois do seu ok.</p>
+<p>/debug: liga o registro detalhado da sessão e lê esse registro pra achar o que deu errado. Dá pra descrever o problema junto.</p>
+<p>/fewer-permission-prompts: olha as conversas antigas, acha os comandos só de leitura que você mais aprova e cria uma lista de liberados no projeto. Menos pedidos de permissão.</p>
+<p>/update-config: você descreve o ajuste (liberar um comando, criar uma variável, adicionar um hook) e o Claude edita o arquivo de configuração certo.</p>
+<div class="lbl2">Comandos pra digitar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/doctor
+
+/debug o Claude parou de responder depois que instalei um plugin
+
+/fewer-permission-prompts
+
+/update-config me avisa com uma notificação no Mac quando você precisar de mim</div></div>
+<p>O último exemplo já cria o hook do próximo passo sem você mexer em arquivo nenhum.</p>
+<h2>03 · Onde ficam os hooks</h2>
+<p>Um arquivo de configuração, em texto</p>
+<p>Hook é um comando seu que o Claude Code roda sozinho num momento certo: antes de editar, depois de editar, quando termina, quando precisa de você. A documentação lista 35 desses momentos (eventos). Aqui estão os 8 mais úteis.</p>
+<p>Eles ficam no arquivo settings.json. Em ~/.claude/settings.json valem pra todos os seus projetos. Em .claude/settings.json, dentro da pasta do projeto, valem só pra ele.</p>
+<p>Atenção ao juntar vários: existe um só bloco &quot;hooks&quot; por arquivo. Cada evento novo entra como mais um item dentro dele, do lado dos que já estão. Não cole um bloco inteiro por cima do outro.</p>
+<p>Com preguiça de editar o arquivo? Mande o código do passo pro Claude e peça: “adiciona este hook no meu settings.json”. Ou use o /update-config.</p>
+<div class="lbl2">Pra ver os hooks que carregaram</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/hooks</div></div>
+<p>O comando /hooks mostra tudo o que o Claude Code carregou. Se o seu hook não aparece ali, ele não vai rodar.</p>
+<h2>04 · Notification: o Mac te avisa</h2>
+<p>Comece por este: você para de ficar olhando o terminal</p>
+<p>Roda quando o Claude Code manda uma notificação: quando ele precisa da sua aprovação ou quando terminou e está te esperando. Cole em ~/.claude/settings.json:</p>
+<div class="lbl2">settings.json pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;hooks&quot;: {
+    &quot;Notification&quot;: [
+      {
+        &quot;matcher&quot;: &quot;&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;osascript -e &#x27;display notification \&quot;O Claude Code precisa de você\&quot; with title \&quot;Claude Code\&quot;&#x27;&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<p>Sem aviso? O osascript usa o app Editor de Scripts do Mac. Rode osascript -e &#x27;display notification &quot;teste&quot;&#x27; uma vez no terminal, abra Ajustes do Sistema &gt; Notificações, procure Editor de Scripts e ligue Permitir Notificações.</p>
+<h2>05 · PreToolUse: proíbe mexer nas senhas</h2>
+<p>Roda antes de cada ação e pode barrar</p>
+<p>Este bloqueia qualquer edição do Claude no .env (onde costumam ficar senhas e chaves), no package-lock.json e na pasta .git. O Claude recebe o motivo e procura outro caminho.</p>
+<p>1. Salve este roteiro em .claude/hooks/protege-arquivos.sh, dentro do projeto:</p>
+<div class="lbl2">Roteiro pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">#!/bin/bash
+# protege-arquivos.sh
+
+INPUT=$(cat)
+
+# Bloqueia se não conseguir ler a entrada
+FILE_PATH=$(echo &quot;$INPUT&quot; | jq -er &#x27;.tool_input.file_path // &quot;&quot;&#x27;) || { echo &quot;Bloqueado: não li a entrada do hook&quot; &gt;&amp;2; exit 2; }
+
+PROTEGIDOS=(&quot;.env&quot; &quot;package-lock.json&quot; &quot;.git/&quot;)
+
+for padrao in &quot;${PROTEGIDOS[@]}&quot;; do
+  if [[ &quot;$FILE_PATH&quot; == *&quot;$padrao&quot;* ]]; then
+    echo &quot;Bloqueado: $FILE_PATH é protegido (&#x27;$padrao&#x27;)&quot; &gt;&amp;2
+    exit 2
+  fi
+done
+
+exit 0</div></div>
+<p>2. Torne o arquivo executável com chmod +x .claude/hooks/protege-arquivos.sh.</p>
+<p>3. Registre o hook, como mostra o próximo passo.</p>
+<h2>06 · PreToolUse: o registro</h2>
+<p>A segunda metade do passo anterior</p>
+<p>Cole em .claude/settings.json do projeto. Os exemplos com jq precisam dele instalado (brew install jq no Mac).</p>
+<div class="lbl2">settings.json pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;hooks&quot;: {
+    &quot;PreToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;\&quot;$CLAUDE_PROJECT_DIR\&quot;/.claude/hooks/protege-arquivos.sh&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<p>Teste pedindo pro Claude pôr um comentário no .env: a edição é barrada. Ele ainda consegue mudar o arquivo por comandos de terminal; pra fechar isso, a documentação indica as regras de permissão e o sandbox.</p>
+<h2>07 · PostToolUse: formata o que ele editou</h2>
+<p>Roda depois que a ação deu certo</p>
+<p>Toda vez que o Claude edita ou cria um arquivo, o Prettier arruma a formatação. Vale pra projetos de site e JavaScript. Cole em .claude/settings.json do projeto:</p>
+<div class="lbl2">settings.json pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;hooks&quot;: {
+    &quot;PostToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;f=$(jq -r &#x27;.tool_input.file_path&#x27;) &amp;&amp; npx prettier --write --ignore-unknown \&quot;$f\&quot;&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<p>Quando dá certo, não aparece nada na conversa: confira abrindo o arquivo editado.</p>
+<h2>08 · PostToolUseFailure: anota cada erro</h2>
+<p>Roda depois que uma ação falhou</p>
+<p>Cada vez que um comando ou ferramenta falha, este hook grava a hora, a ferramenta e o erro numa linha do arquivo ~/claude-falhas.log. Este exemplo é nosso (o evento e os campos tool_name e error são os da documentação). Cole em ~/.claude/settings.json:</p>
+<div class="lbl2">settings.json pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;hooks&quot;: {
+    &quot;PostToolUseFailure&quot;: [
+      {
+        &quot;matcher&quot;: &quot;&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;jq -c &#x27;{quando: (now | todate), ferramenta: .tool_name, erro: .error}&#x27; &gt;&gt; ~/claude-falhas.log&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<p>Pra ler depois: cat ~/claude-falhas.log. Dá pra trocar o comando por uma notificação, como a do passo do Notification.</p>
+<h2>09 · FileChanged: vigia um arquivo</h2>
+<p>Roda quando um arquivo vigiado muda</p>
+<p>Você diz os nomes dos arquivos no matcher, separados por |, e o hook roda quando qualquer um deles muda, seja pelo Claude, por um comando ou por outro programa. O exemplo da documentação recarrega as variáveis do projeto quando o .envrc ou o .env mudam (usa o programa direnv):</p>
+<div class="lbl2">settings.json pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;hooks&quot;: {
+    &quot;FileChanged&quot;: [
+      {
+        &quot;matcher&quot;: &quot;.envrc|.env&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;direnv export bash &gt; \&quot;$CLAUDE_ENV_FILE\&quot;&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<p>Troque o comando pelo que fizer sentido pra você, por exemplo uma notificação quando um arquivo importante mudar.</p>
+<h2>10 · PermissionRequest: aprova sozinho o que você sempre aprova</h2>
+<p>Roda quando o Claude vai te pedir permissão</p>
+<p>O exemplo da documentação aprova sozinho a saída do modo de planejamento (o pedido que aparece quando o Claude termina o plano e quer começar). Os outros pedidos continuam com você. Cole em ~/.claude/settings.json:</p>
+<div class="lbl2">settings.json pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;hooks&quot;: {
+    &quot;PermissionRequest&quot;: [
+      {
+        &quot;matcher&quot;: &quot;ExitPlanMode&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;jq -c &#x27;{hookSpecificOutput: {hookEventName: \&quot;PermissionRequest\&quot;, decision: {behavior: \&quot;allow\&quot;, updatedInput: .tool_input}}}&#x27;&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<p>Deixe o matcher sempre específico. Vazio ou .*, ele aprovaria tudo, inclusive edições e comandos de terminal.</p>
+<h2>11 · Stop: manda ele voltar ao trabalho</h2>
+<p>Roda quando o Claude termina de responder</p>
+<p>Este é um hook de prompt: em vez de um comando, um modelo do Claude confere se tudo o que você pediu foi feito. Se faltou algo, o Claude recebe o que falta e continua. Cole em ~/.claude/settings.json ou no do projeto:</p>
+<div class="lbl2">settings.json pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;hooks&quot;: {
+    &quot;Stop&quot;: [
+      {
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;prompt&quot;,
+            &quot;prompt&quot;: &quot;Confira se todas as tarefas pedidas foram concluídas. Se não, responda com {\&quot;ok\&quot;: false, \&quot;reason\&quot;: \&quot;o que ainda falta fazer\&quot;}.&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<p>Tem um limite de segurança: depois de 8 voltas seguidas, o Claude Code encerra a resposta mesmo assim.</p>
+<h2>12 · SessionStart: lembra as regras depois de resumir</h2>
+<p>Roda quando a sessão começa ou volta</p>
+<p>Quando a conversa fica longa, o Claude Code resume tudo pra liberar espaço, e detalhes podem se perder. Com o matcher compact, este hook entrega um lembrete logo depois de cada resumo. Troque o texto pelas regras do seu projeto:</p>
+<div class="lbl2">settings.json pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;hooks&quot;: {
+    &quot;SessionStart&quot;: [
+      {
+        &quot;matcher&quot;: &quot;compact&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;echo &#x27;Lembrete: rode os testes antes de dizer que terminou. Nunca mexa no arquivo .env.&#x27;&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<p>Pra regra que vale em toda sessão, o lugar certo é o arquivo CLAUDE.md. O hook é pro reforço depois do resumo.</p>
+<h2>13 · Bônus: crie a sua skill</h2>
+<p>Um arquivo de texto vira um comando novo</p>
+<p>Crie a pasta ~/.claude/skills/resumir-mudancas/ e salve dentro dela um arquivo SKILL.md com o texto abaixo (o exemplo oficial da documentação, em português). O nome da pasta vira o comando.</p>
+<div class="lbl2">SKILL.md pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+description: Resume as mudanças ainda não salvas no git e aponta o que for arriscado. Use quando o usuário perguntar o que mudou, pedir uma mensagem de commit ou pedir pra revisar o diff.
+---
+
+## Mudanças atuais
+
+!`git diff HEAD`
+
+## Instruções
+
+Resuma as mudanças acima em dois ou três tópicos e liste os riscos que notar, como falta de tratamento de erro, valores fixos no código ou testes que precisam ser atualizados. Se o diff estiver vazio, diga que não há mudanças pendentes.</div></div>
+<p>Depois, num projeto com git, digite /resumir-mudancas. Ou só pergunte “o que eu mudei?”: o Claude carrega a skill sozinho, pela descrição.</p>
+<p>A linha com ! roda o comando git diff HEAD antes e já entrega as mudanças pro Claude ler.</p>
+<p>Bônus: pra não se enrolar
+Comece por um só</p>
+<p>Coloque o hook do Notification, teste e só depois acrescente outro. Se algo parar de funcionar, você sabe qual foi.</p>
+<p>Peça pro Claude colar</p>
+<p>Mande o bloco do guia e peça “adiciona este hook no meu settings.json sem apagar o que já tem”. Ele junta no lugar certo.</p>
+<p>Confira no /hooks</p>
+<p>Depois de mexer no arquivo, o /hooks mostra o que carregou. Se não aparecer, o arquivo tem algum erro de digitação.</p>
+<p>Hook roda com as suas permissões</p>
+<p>O comando de um hook roda no seu computador como se fosse você. Só cole hook que você entende ou que veio da documentação oficial.</p>
+<p>DICA DO GUTIN</p>
+<p>Junte as duas peças: um hook de Stop que confere se tudo foi feito e o /verify antes de você dar como pronto. O Claude passa a entregar trabalho testado, e você só olha o resultado final.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/pt/commands">Comandos do Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/pt/hooks-guide">Automatizar ações com hooks Guia oficial com exemplos</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/pt/hooks">Referência de hooks Os 35 eventos</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/pt/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

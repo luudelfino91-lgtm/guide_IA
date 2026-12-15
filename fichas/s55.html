@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s55 · 30 plugins e skills pro Claude que trabalham como um time inteiro</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>30 plugins e skills pro Claude que trabalham como um time inteiro</h1><p class="meta-line"><span class="id">s55</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s55/obrigado">ver original</a></p><div class="raw"><p>Skill é um pacote de instruções que ensina o Claude a fazer um tipo de trabalho do jeito certo. Plugin é uma caixa que junta skills, comandos e outras peças: você instala uma vez e ganha tudo o que vem dentro.</p>
+<p>Os 30 deste guia são gratuitos e públicos no GitHub, e foram conferidos um por um em 14/12/2026. Das 30, 26 instalam como plugin direto no Claude Code; as outras 4 instalam por um comando no terminal. As estrelas do carrossel são as do GitHub nesse dia.</p>
+<p>Onde usar: tudo aqui é pro Claude Code, o Claude que trabalha nos arquivos do seu computador (no terminal ou no app). Algumas também funcionam no Claude.ai, e isso está avisado em cada uma.</p>
+<p>Os 5 times, um por um</p>
+<h2>01 · Antes: como instalar</h2>
+<p>Dois jeitos, e os dois levam um minuto</p>
+<p>Comando que começa com /: digite dentro do Claude Code. O primeiro adiciona a loja (o repositório) e o segundo instala o plugin.</p>
+<p>Comando que começa com npx, pip, uv ou git: vai no terminal, fora do Claude. Alguns pedem programas que talvez você não tenha (Node.js, Python); o guia avisa quando.</p>
+<p>Instale só o que você vai usar: cada plugin ocupa um pouco da memória de cada conversa. E plugin pode rodar programas no seu computador, então instale só de fonte que você conhece.</p>
+<div class="lbl2">Exemplo: o plugin de documentos da Anthropic</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills</div></div>
+<h2>02 · Time 1: design</h2>
+<p>Deixa tudo bonito, sem cara de feito por IA</p>
+<p>UI UX Pro Max: um banco de estilos, paletas, fontes e regras de interface pra telas de site e app.</p>
+<p>Taste Skill: dá bom gosto ao Claude: direção de arte, imagens de referência e uma conferida no navegador, em vez da página genérica.</p>
+<p>Archify: transforma qualquer ideia, plano ou projeto num diagrama interativo. Instala pelo terminal.</p>
+<p>Impeccable: um vocabulário de design pro Claude (comandos como polish e critique) e uma checagem que pega a cara de IA antes de você publicar.</p>
+<p>PPT Master: transforma um documento ou um tema numa apresentação de PowerPoint de verdade, editável. Precisa de Python.</p>
+<p>Diagram Design: diagramas limpos, em 54 tipos, que puxam as cores e fontes da sua marca.</p>
+<div class="lbl2">Pra instalar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Links do time:
+# github.com/nextlevelbuilder/ui-ux-pro-max-skill
+# github.com/Leonxlnx/taste-skill
+# github.com/tt-a1i/archify
+# github.com/pbakaus/impeccable
+# github.com/hugohe3/ppt-master
+# github.com/cathrynlavery/diagram-design
+
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+
+/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill
+
+/plugin marketplace add pbakaus/impeccable
+/plugin install impeccable@impeccable
+
+/plugin marketplace add hugohe3/ppt-master
+/plugin install ppt-master@ppt-master
+
+/plugin marketplace add cathrynlavery/diagram-design
+/plugin install diagram-design@diagram-design
+
+# Archify (no terminal):
+npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent claude-code --global --copy --yes</div></div>
+<p>PPT Master: depois de instalar, rode pip install -r requirements.txt na pasta dele (o README explica).</p>
+<h2>03 · Time 2: planejamento</h2>
+<p>Planeja antes e gasta menos do seu limite</p>
+<p>GStack: revisão, testes e uma trava contra comandos perigosos antes de publicar o que o Claude fez. Precisa do Git e do Bun.</p>
+<p>Caveman: faz o Claude responder curto, como homem das cavernas, e gastar menos do limite.</p>
+<p>Claude-Mem: guarda o que aconteceu numa sessão e traz de volta na próxima, pra você não explicar tudo de novo.</p>
+<p>Headroom: enxuga o que chega no modelo (resultados, arquivos, registros) antes de mandar, pra caber mais no mesmo limite. Precisa de Python.</p>
+<p>GSD Core: um método em 5 passos (conversar, planejar, executar, conferir e entregar) que divide o trabalho em partes menores. É a continuação do antigo Get Shit Done, que foi arquivado.</p>
+<p>BMAD Method: um método ágil em que cada etapa (produto, arquitetura, desenvolvimento) fica com um agente diferente.</p>
+<div class="lbl2">Pra instalar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Links do time:
+# github.com/garrytan/gstack
+# github.com/JuliusBrussee/caveman
+# github.com/thedotmack/claude-mem
+# github.com/headroomlabs-ai/headroom
+# github.com/open-gsd/gsd-core
+# github.com/bmad-code-org/BMAD-METHOD
+
+/plugin marketplace add garrytan/gstack
+/plugin install gstack@gstack
+/gstack:gstack-setup
+
+/plugin marketplace add JuliusBrussee/caveman
+/plugin install caveman@caveman
+
+/plugin marketplace add thedotmack/claude-mem
+/plugin install claude-mem
+
+# No terminal:
+pip install &quot;headroom-ai[all]&quot;
+headroom wrap claude
+
+npx @opengsd/gsd-core@latest
+
+npx bmad-method install -m method -t claude-code -y</div></div>
+<h2>04 · Time 3: código</h2>
+<p>Escreve como um programador sênior</p>
+<p>Superpowers: faz o Claude planejar antes de sair escrevendo, testar antes de dar como pronto e investigar o erro com método.</p>
+<p>Everything Claude Code: um pacotão com centenas de skills, memória e regras de segurança pro Claude Code.</p>
+<p>Karpathy Skills: um arquivo de regras inspirado nas observações do Andrej Karpathy sobre os erros comuns de IA programando. Não é do Karpathy, é baseado no que ele escreveu.</p>
+<p>Matt Pocock Skills: as skills que o Matt Pocock usa no dia a dia, pra engenharia de verdade em vez de código no chute.</p>
+<p>Ponytail: faz o Claude pensar como o sênior preguiçoso: entende o problema e resolve com o mínimo de código possível.</p>
+<p>Agent Skills: 26 skills com os fluxos de um engenheiro sênior, como revisão de código e testes antes de entregar.</p>
+<div class="lbl2">Pra instalar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Links do time:
+# github.com/obra/superpowers
+# github.com/affaan-m/ECC
+# github.com/multica-ai/andrej-karpathy-skills
+# github.com/mattpocock/skills
+# github.com/DietrichGebert/ponytail
+# github.com/addyosmani/agent-skills
+
+/plugin install superpowers@claude-plugins-official
+
+/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin install ecc@ecc
+
+/plugin marketplace add forrestchang/andrej-karpathy-skills
+/plugin install andrej-karpathy-skills@karpathy-skills
+
+/plugin install mattpocock-skills@claude-plugins-official
+
+/plugin marketplace add DietrichGebert/ponytail
+/plugin install ponytail@ponytail
+
+/plugin marketplace add addyosmani/agent-skills
+/plugin install agent-skills@addy-agent-skills</div></div>
+<p>Superpowers e Matt Pocock Skills estão na loja oficial da Anthropic, que já vem no Claude Code: é só o comando de instalar.</p>
+<h2>05 · Time 4: conteúdo</h2>
+<p>Vídeos, slides e textos de verdade, não só conversa</p>
+<p>Anthropic Skills: as skills oficiais da Anthropic pra criar e editar Word, Excel, PowerPoint e PDF. No Claude.ai elas já vêm prontas nos planos pagos.</p>
+<p>OpenMontage: um estúdio de vídeo que roda pelo Claude: pesquisa, roteiro, narração, legenda e o vídeo pronto. Precisa de Python, FFmpeg e Node.js.</p>
+<p>HyperFrames: da HeyGen, faz e edita vídeos com o Claude a partir de páginas da web e entrega em MP4.</p>
+<p>Humanizer: tira do texto os sinais de que foi escrito por IA.</p>
+<p>I Have ADHD: faz o Claude ir direto ao ponto: próxima ação primeiro, passos numerados, sem enrolação.</p>
+<p>Marketing Skills: dezenas de skills de marketing: copy, SEO, conversão e crescimento.</p>
+<div class="lbl2">Pra instalar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Links do time:
+# github.com/anthropics/skills
+# github.com/calesthio/OpenMontage
+# github.com/heygen-com/hyperframes
+# github.com/blader/humanizer
+# github.com/ayghri/i-have-adhd
+# github.com/coreyhaines31/marketingskills
+
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+
+/plugin marketplace add heygen-com/hyperframes
+/plugin install hyperframes@hyperframes
+
+/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer
+
+/plugin marketplace add ayghri/i-have-adhd
+/plugin install i-have-adhd@i-have-adhd
+
+/plugin marketplace add coreyhaines31/marketingskills
+/plugin install marketing-skills@marketingskills
+
+# OpenMontage (no terminal):
+git clone https://github.com/calesthio/OpenMontage.git
+cd OpenMontage
+make setup</div></div>
+<p>OpenMontage: depois do make setup, abra a pasta no Claude Code e peça o vídeo que você quer.</p>
+<h2>06 · Time 5: pesquisa</h2>
+<p>Lê a web, seus arquivos e seu código</p>
+<p>Graphify: transforma uma pasta de arquivos (código, documentos, PDFs) num mapa que você consulta com o comando /graphify. Precisa de Python.</p>
+<p>Agent Reach: dá ao Claude acesso a YouTube (com legenda), GitHub e sites; Reddit e X funcionam com login. A página dele é em chinês, mas a instalação é um pedido só. Use uma conta secundária nos sites com login.</p>
+<p>Understand Anything: transforma qualquer código num mapa interativo pra você explorar e fazer perguntas.</p>
+<p>Last 30 Days: pesquisa o que as pessoas falaram de um tema nos últimos 30 dias no Reddit, X, YouTube e outros, e resume num relatório.</p>
+<p>Career-Ops: varre sites de vagas, dá nota de 1 a 5 pra cada uma em relação ao seu currículo e ajuda a montar a candidatura. Quem envia é você.</p>
+<p>Context7: busca a documentação atual de cada ferramenta, em vez de o Claude responder com o que lembra de uma versão velha.</p>
+<div class="lbl2">Pra instalar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Links do time:
+# github.com/Graphify-Labs/graphify
+# github.com/Panniantong/Agent-Reach
+# github.com/Egonex-AI/Understand-Anything
+# github.com/mvanhorn/last30days-skill
+# github.com/career-ops-hq/career-ops
+# github.com/upstash/context7
+
+/plugin marketplace add Egonex-AI/Understand-Anything
+/plugin install understand-anything@understand-anything
+
+/plugin marketplace add mvanhorn/last30days-skill
+/plugin install last30days
+
+# No terminal:
+uv tool install graphifyy
+graphify install
+
+npx @santifer/career-ops init
+
+npx ctx7 setup --claude
+
+# Agent Reach (cole no Claude Code):
+Instala o Agent Reach seguindo este guia: https://raw.githubusercontent.com/Panniantong/Agent-Reach/main/docs/install.md</div></div>
+<p>Agent Reach: cole no Claude Code o pedido que está no fim do bloco acima, e ele instala sozinho.</p>
+<p>Pra montar o seu time sem bagunça
+Comece por um time</p>
+<p>Escolha o time da sua dor de hoje (design, conteúdo, pesquisa) e instale 2 ou 3 ferramentas dele, não as 30.</p>
+<p>Peça o resultado, não o plugin</p>
+<p>Depois de instalado, você não precisa decorar nomes: peça o que quer (faz um diagrama disso, revisa esse texto) e o Claude usa a ferramenta certa.</p>
+<p>Veja o que está instalado</p>
+<p>Digite /plugin no Claude Code pra ver, ligar, desligar ou remover qualquer plugin.</p>
+<p>Estrela não é garantia</p>
+<p>Muita estrela mostra que muita gente gostou, não que serve pra você. Teste numa tarefa pequena antes de confiar num trabalho importante.</p>
+<p>DICA DO GUTIN</p>
+<p>Time grande parado não entrega nada. Monte um time pequeno com o que resolve a tarefa que mais te toma tempo, use por uma semana e só depois contrate o próximo. É assim que o Claude vira um time de verdade, e não uma pasta cheia de plugin esquecido.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/plugins/install">Como instalar plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://github.com/anthropics/skills">anthropics/skills Skills oficiais da Anthropic</a><span>github.com</span></li><li><a href="https://github.com/obra/superpowers">obra/superpowers O mais estrelado do time de código</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/Dg8XW0godcB/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

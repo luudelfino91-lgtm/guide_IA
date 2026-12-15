@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s85 · 30 coisas pra instalar no Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>30 coisas pra instalar no Claude Code</h1><p class="meta-line"><span class="id">s85</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s85/obrigado">ver original</a></p><div class="raw"><p>Tem gente instalando 30 plugins de uma vez, tirados de qualquer lista, sem saber o que cada um faz. Não funciona: o Claude fica confuso e mais lento. O jeito que funciona é pensar em times: escolha o time que combina com o trabalho desta semana, instale 2 ou 3 dele e ignore o resto até precisar.</p>
+<p>Os 30 deste guia estão em 5 times, 6 em cada, em ordem de estrelas no GitHub (as &quot;curtidas&quot; do GitHub), contadas em 15 de dezembro de 2026. Todos são gratuitos pra instalar e nenhum está abandonado. Onde há conta, chave ou plano pago no meio, está avisado.</p>
+<p>A verdade: quase todos rodam no Claude Code, o Claude que trabalha dentro do seu computador (vem nos planos pagos do Claude). As exceções que também funcionam no app do Claude estão marcadas.</p>
+<p>Os links estão no fim, em Links.</p>
+<p>O passo a passo</p>
+<h2>01 · Antes: como se instala cada coisa</h2>
+<p>Leia uma vez, vale pros 30</p>
+<p>Plugin é um pacote que você instala dentro do Claude Code e que pode trazer skills, comandos e conexões. Skill é um manual que ensina o Claude a fazer uma tarefa sempre do mesmo jeito. MCP é uma tomada que liga o Claude a outro programa ou site (o navegador, o Figma, uma busca).</p>
+<p>Onde vai cada comando: o que começa com /plugin você digita dentro do Claude Code, na caixa de mensagem. O que começa com npx, claude, uv ou git vai no terminal, fora do Claude Code. Depois de instalar, feche e abra o Claude Code de novo (ou use /reload-plugins).</p>
+<p>O que ter no computador: Claude Code instalado e logado; Node.js (é ele que roda o npx; alguns pedem a versão 22 ou mais nova); e, pra 3 deles, o uv ou o Python.</p>
+<p>O jeito fácil: abra o Claude Code e cole o pedido abaixo. Ele confere o que falta e instala, pedindo a sua permissão antes de cada passo.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Confere se este computador tem Node.js 22 ou mais novo, Git, Python 3.11 ou mais novo e o uv. Instala o que faltar, me explicando cada passo antes de rodar.</div></div>
+<h2>02 · Time 1: construção (planeja, depois entrega)</h2>
+<p>Pra quem cria site, app ou automação com o Claude</p>
+<p>1. Superpowers (337,9 mil ★): faz o Claude perguntar o que você quer, escrever um plano em tarefas pequenas, testar e revisar antes de entregar. Está no diretório oficial de plugins da Anthropic.</p>
+<p>2. Spec Kit, do GitHub (155,5 mil ★): transforma a sua ideia numa especificação, depois num plano e numa lista de tarefas, com comandos como /speckit-specify e /speckit-plan. Pede o uv.</p>
+<p>3. Context7 (66,4 mil ★): busca a documentação atual de cada ferramenta, pro Claude não inventar comando velho. O setup faz login pelo navegador (conta grátis).</p>
+<p>4. Chrome DevTools MCP, do time do Chrome (63,6 mil ★): deixa o Claude abrir o Chrome, navegar no seu site e achar o erro ou a lentidão.</p>
+<p>5. BMAD Method (56,7 mil ★): agentes especialistas (um &quot;chefe de gabinete&quot; e um time de especialistas) que levam a ideia até o software pronto.</p>
+<p>6. Agents, de wshobson (43,5 mil ★): uma coleção de plugins, agentes e skills de programação. Instale só o plugin da área que você usa.</p>
+<div class="lbl2">Comandos (onde rodar está em cada linha)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Superpowers (dentro do Claude Code)
+/plugin install superpowers@claude-plugins-official
+
+# 2. Spec Kit (no terminal)
+uv tool install specify-cli
+specify init meu-projeto --integration claude
+
+# 3. Context7 (no terminal)
+npx ctx7 setup --claude
+
+# 4. Chrome DevTools MCP (dentro do Claude Code)
+/plugin marketplace add ChromeDevTools/chrome-devtools-mcp
+/plugin install chrome-devtools-mcp@chrome-devtools-plugins
+
+# 5. BMAD Method (no terminal, dentro da pasta do projeto)
+npx bmad-method
+
+# 6. Agents (dentro do Claude Code; depois escolha os plugins em /plugin)
+/plugin marketplace add wshobson/agents</div></div>
+<h2>03 · Time 2: design (deixa tudo bonito)</h2>
+<p>Pra página não ficar com cara de &quot;foi a IA que fez&quot;</p>
+<p>1. UI UX Pro Max (163,8 mil ★): dá ao Claude um repertório de design, com dezenas de estilos de interface, paletas de cores e pares de fontes, e ele escolhe o que combina com o seu negócio.</p>
+<p>2. shadcn/ui MCP (130,6 mil ★): liga o Claude à biblioteca de componentes shadcn/ui (botões, formulários, janelas), pra ele montar telas com peças prontas e bonitas.</p>
+<p>3. Taste Skill (129,3 mil ★): dá &quot;bom gosto&quot; ao Claude: direção de arte, imagens de referência e conferência no navegador, pra sair um site de empresa e não uma página genérica.</p>
+<p>4. Impeccable (126,6 mil ★): tira o visual genérico de IA, melhora o que já existe e critica o resultado (com critique e audit) antes de você ver.</p>
+<p>5. Framelink MCP pro Figma (16,4 mil ★): lê o seu layout do Figma e passa pro Claude só o que importa, pra ele copiar o design certinho. Pede uma chave de acesso do Figma.</p>
+<p>6. Visual Explainer (11,7 mil ★): em vez de responder com texto e tabelinha, o Claude gera uma página visual (ou slides) com diagramas, que abre no navegador.</p>
+<div class="lbl2">Comandos (onde rodar está em cada linha)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. UI UX Pro Max (dentro do Claude Code)
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+
+# 2. shadcn/ui MCP (no terminal, dentro da pasta do projeto)
+npx shadcn@latest mcp init --client claude
+
+# 3. Taste Skill (dentro do Claude Code)
+/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill
+
+# 4. Impeccable (no terminal, na pasta do projeto; depois /impeccable init no Claude Code)
+npx impeccable install
+
+# 5. Framelink MCP pro Figma (no terminal; troque SUA_CHAVE pela chave do Figma)
+claude mcp add figma -- npx -y figma-developer-mcp --figma-api-key=SUA_CHAVE --stdio
+
+# 6. Visual Explainer (dentro do Claude Code)
+/plugin marketplace add nicobailon/visual-explainer
+/plugin install visual-explainer@visual-explainer-marketplace</div></div>
+<h2>04 · Time 3: pesquisa (acha as respostas)</h2>
+<p>Pra ler a internet, as suas notas e os sites por você</p>
+<p>1. Scientific Agent Skills (60,5 mil ★): 177 skills de ciência, com acesso a mais de 100 bases de dados, pra buscar artigos e analisar dados de pesquisa.</p>
+<p>2. Obsidian Skills, oficial do Obsidian (58,8 mil ★): ensina o Claude a ler, escrever e organizar as suas notas do Obsidian. Também está no diretório de plugins do app do Claude.</p>
+<p>3. agent-browser, da Vercel (56,2 mil ★): dá ao Claude um navegador que ele controla, um comando por vez: abre o site, lê, clica e preenche.</p>
+<p>4. Playwright MCP, da Microsoft (41,0 mil ★): outro jeito de o Claude controlar o navegador, pra preencher formulário, clicar e conferir páginas.</p>
+<p>5. Firecrawl MCP (8,0 mil ★): busca na internet e devolve o texto limpo das páginas. O comando abaixo adiciona o conector do Firecrawl à sua conta do Claude (pede plano pago do Claude e vale também no app).</p>
+<p>6. Exa (5,3 mil ★): busca na internet feita pra IA, com os resultados direto no Claude. Está no diretório oficial de plugins.</p>
+<div class="lbl2">Comandos (onde rodar está em cada linha)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Scientific Agent Skills (no terminal)
+npx skills add K-Dense-AI/scientific-agent-skills
+
+# 2. Obsidian Skills (dentro do Claude Code)
+/plugin marketplace add obsidianmd/obsidian-skills
+/plugin install obsidian@obsidian-skills
+
+# 3. agent-browser (no terminal)
+npm install -g agent-browser
+agent-browser install
+npx skills add vercel-labs/agent-browser
+
+# 4. Playwright MCP (no terminal)
+claude mcp add playwright npx @playwright/mcp@latest
+
+# 5. Firecrawl (no terminal)
+claude mcp add --web firecrawl https://mcp.firecrawl.dev/v2/mcp-search
+
+# 6. Exa (no terminal)
+claude plugin install exa@claude-plugins-official</div></div>
+<h2>05 · Time 4: conteúdo (vídeos, slides e textos)</h2>
+<p>Pra sair arquivo de verdade, não só conversa</p>
+<p>1. Document Skills, da Anthropic (208,1 mil ★, estrelas do repositório de skills da Anthropic): as skills de Word, PowerPoint, Excel e PDF, as mesmas que fazem o Claude criar arquivos no app. No app do Claude elas já vêm prontas; o comando é pro Claude Code.</p>
+<p>2. HyperFrames, da HeyGen (104,6 mil ★): você descreve o vídeo ou manda a sua gravação, e sai um MP4. Depois é só pedir &quot;título maior&quot; ou &quot;corte mais rápido&quot;.</p>
+<p>3. OpenMontage (87,7 mil ★): um estúdio de vídeo tocado por agentes: pesquisa, roteiro, imagens, voz, música e edição. Dá pra usar de graça com bancos de imagem gratuitos; vídeo gerado por IA usa serviços pagos.</p>
+<p>4. Marketing Skills (66,3 mil ★): skills de marketing com método: copy, SEO, página de vendas, conversão e análise.</p>
+<p>5. FFmpeg Skill (16,7 mil ★): edita o vídeo que você já gravou, no seu computador, sem chave de API, e confere o resultado sozinho.</p>
+<p>6. Remotion Skills, oficiais (9,3 mil ★): as regras do time do Remotion pra o Claude fazer vídeo com código do jeito certo. O Remotion é grátis pra pessoas e times pequenos; empresa maior pode precisar de licença.</p>
+<div class="lbl2">Comandos (onde rodar está em cada linha)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Document Skills (dentro do Claude Code)
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+
+# 2. HyperFrames (no terminal; escolha &quot;Core Skills&quot; na lista)
+npx skills add heygen-com/hyperframes
+
+# 3. OpenMontage (no terminal; pede Python, FFmpeg e Node.js)
+git clone https://github.com/OpenMontageInc/OpenMontage.git
+cd OpenMontage
+make setup
+
+# 4. Marketing Skills (no terminal)
+npx skills add coreyhaines31/marketingskills
+
+# 5. FFmpeg Skill (no terminal)
+npx ffmpeg-skill setup
+
+# 6. Remotion Skills (no terminal)
+npx skills add remotion-dev/skills</div></div>
+<h2>06 · Time 5: escritório (deixa o Claude afiado)</h2>
+<p>Pra o Claude lembrar mais e gastar menos</p>
+<p>1. Claude-Mem (122,9 mil ★): guarda o que o Claude fez em cada conversa e traz de volta na próxima, pra ele lembrar do seu projeto. A memória fica no seu computador. A sincronização na nuvem é opcional e paga, e as estatísticas de uso anônimas vêm ligadas: desligue com npx claude-mem telemetry disable.</p>
+<p>2. Context Mode (40,4 mil ★): guarda os resultados longos fora da conversa, pra não encher a memória de trabalho do Claude. Pede Node.js 24.15 ou mais novo.</p>
+<p>3. Knowledge Work Plugins, da Anthropic (38,0 mil ★): plugins oficiais por área: vendas, finanças, jurídico, marketing, RH, atendimento, produto e mais. Feitos pro Claude Cowork, no app do Claude (instale em claude.com/plugins); também funcionam no Claude Code.</p>
+<p>4. Claude HUD (29,3 mil ★): mostra embaixo da caixa de mensagem quanto do contexto e do limite você já usou, e o que o Claude está fazendo.</p>
+<p>5. ccusage (19,8 mil ★): lê o uso salvo no seu computador e mostra quanto você gastou, por dia, semana, mês e conversa.</p>
+<p>6. Claude Code Usage Monitor (8,8 mil ★): acompanha o uso em tempo real e avisa antes do seu limite acabar.</p>
+<div class="lbl2">Comandos (onde rodar está em cada linha)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1. Claude-Mem (no terminal)
+npx claude-mem install
+
+# 2. Context Mode (no terminal)
+claude plugin marketplace add mksglu/context-mode
+claude plugin install context-mode@context-mode
+
+# 3. Knowledge Work Plugins (no terminal; troque sales pela área)
+claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install sales@knowledge-work-plugins
+
+# 4. Claude HUD (dentro do Claude Code)
+/plugin marketplace add jarrodwatts/claude-hud
+/plugin install claude-hud
+/reload-plugins
+/hud
+
+# 5. ccusage (no terminal)
+npx ccusage@latest
+
+# 6. Claude Code Usage Monitor (no terminal)
+uv tool install claude-monitor
+claude-monitor</div></div>
+<p>Bônus: por onde começar (e o que pede conta)
+Escolha um time, instale 2 ou 3</p>
+<p>Programa ou cria site? Time 1. Quer site bonito? Time 2. Vive pesquisando? Time 3. Faz vídeo e post? Time 4. Usa o Claude o dia todo? Time 5. Instale 2 ou 3 do time e só volte aqui quando um trabalho pedir outro.</p>
+<p>O primeiro pra instalar</p>
+<p>Se for um só, o Superpowers: serve pra quase todo mundo que cria com o Claude Code e está no diretório oficial da Anthropic.</p>
+<p>O que pede conta, chave ou plano pago</p>
+<p>Framelink pede uma chave do Figma. O Firecrawl, pelo comando do guia, pede plano pago do Claude. O Context7 faz login pelo navegador (conta grátis). O Claude-Mem tem sincronização na nuvem opcional e paga. O OpenMontage usa serviços pagos só se você quiser vídeo gerado por IA. O resto instala sem conta.</p>
+<p>Instale só do link oficial</p>
+<p>Plugins e skills rodam instruções e programas no seu computador. Use os links do fim, evite cópias de terceiros e leia o que o instalador pede antes de aceitar. Estrelas conferidas em 15 de dezembro de 2026.</p>
+<p>DICA DO GUTIN</p>
+<p>Não instala os 30. Escolhe o time do trabalho que você vai fazer esta semana, coloca 2 ou 3 dele e usa de verdade. Se ficar na dúvida, começa pelo Superpowers e pelo Claude HUD: um melhora o que o Claude entrega, o outro te mostra quanto ele está gastando.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/obra/superpowers">Superpowers Time 1 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/github/spec-kit">Spec Kit Time 1 · GitHub (GitHub)</a><span>github.com</span></li><li><a href="https://github.com/upstash/context7">Context7 Time 1 · GitHub (Upstash)</a><span>github.com</span></li><li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">Chrome DevTools MCP Time 1 · GitHub (Chrome)</a><span>github.com</span></li><li><a href="https://github.com/bmad-code-org/BMAD-METHOD">BMAD Method Time 1 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/wshobson/agents">Agents Time 1 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill">UI UX Pro Max Time 2 · GitHub</a><span>github.com</span></li><li><a href="https://ui.shadcn.com/docs/mcp">shadcn/ui MCP Time 2 · documentação oficial</a><span>ui.shadcn.com</span></li><li><a href="https://github.com/Leonxlnx/taste-skill">Taste Skill Time 2 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/pbakaus/impeccable">Impeccable Time 2 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/GLips/Figma-Context-MCP">Framelink MCP pro Figma Time 2 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/nicobailon/visual-explainer">Visual Explainer Time 2 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/K-Dense-AI/scientific-agent-skills">Scientific Agent Skills Time 3 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/obsidianmd/obsidian-skills">Obsidian Skills Time 3 · GitHub (Obsidian)</a><span>github.com</span></li><li><a href="https://github.com/vercel-labs/agent-browser">agent-browser Time 3 · GitHub (Vercel)</a><span>github.com</span></li><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP Time 3 · GitHub (Microsoft)</a><span>github.com</span></li><li><a href="https://github.com/firecrawl/firecrawl-mcp-server">Firecrawl MCP Time 3 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/exa-labs/exa-mcp-server">Exa Time 3 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/anthropics/skills">Document Skills Time 4 · GitHub (Anthropic)</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames Time 4 · GitHub (HeyGen)</a><span>github.com</span></li><li><a href="https://github.com/OpenMontageInc/OpenMontage">OpenMontage Time 4 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/coreyhaines31/marketingskills">Marketing Skills Time 4 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/kajisho5/ffmpeg-skill">FFmpeg Skill Time 4 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/skills">Remotion Skills Time 4 · GitHub (Remotion)</a><span>github.com</span></li><li><a href="https://github.com/thedotmack/claude-mem">Claude-Mem Time 5 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/mksglu/context-mode">Context Mode Time 5 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/anthropics/knowledge-work-plugins">Knowledge Work Plugins Time 5 · GitHub (Anthropic)</a><span>github.com</span></li><li><a href="https://github.com/jarrodwatts/claude-hud">Claude HUD Time 5 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/ccusage/ccusage">ccusage Time 5 · GitHub</a><span>github.com</span></li><li><a href="https://github.com/Maciek-roboblog/Claude-Code-Usage-Monitor">Claude Code Usage Monitor Time 5 · GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/plugins/overview">Plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

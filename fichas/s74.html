@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s74 · Faça vídeos com o Claude, sem editor</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Faça vídeos com o Claude, sem editor</h1><p class="meta-line"><span class="id">s74</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s74/obrigado">ver original</a></p><div class="raw"><p>A ideia: em vez de passar horas num editor de vídeo, você conversa com o Claude Code (o Claude que trabalha direto no seu computador) e ele faz o trabalho pesado. O vídeo é montado como uma página da web e depois vira MP4.</p>
+<p>O que você precisa: Claude Code, que pede um plano pago do Claude (Pro, Max ou de empresa; o plano grátis não inclui); Node.js 22.19 ou mais novo; FFmpeg, o programa que codifica e edita vídeo; Python 3.9 ou mais novo com o faster-whisper, que transforma fala em legenda com o tempo de cada palavra; o HyperFrames, da HeyGen, código aberto, que transforma HTML em vídeo; e o microfone do seu celular. Tirando o plano do Claude, tudo é grátis.</p>
+<p>Os passos 1 a 3 são feitos uma vez só. Do 4 ao 7 é o que você repete em cada vídeo. Os trechos entre [colchetes] são pra trocar pelo seu caso.</p>
+<p>O passo a passo</p>
+<h2>01 · Instala o Claude Code e o Node.js</h2>
+<p>Preparação 1 de 3 · uma vez só</p>
+<p>Baixe e instale o Node.js na versão LTS em nodejs.org (o HyperFrames precisa do Node 22.19 ou mais novo). Depois abra o Terminal (no Windows, o PowerShell) e rode:</p>
+<div class="lbl2">Terminal · Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">node --version
+# tem que mostrar v22.19 ou mais
+
+# Mac e Linux:
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Windows (PowerShell):
+irm https://claude.ai/install.ps1 | iex
+
+# crie a pasta dos seus vídeos e abra o Claude Code nela:
+mkdir meus-reels
+cd meus-reels
+claude</div></div>
+<p>Na primeira vez, o claude pede pra você entrar com a sua conta do Claude. Depois disso, é só digitar claude dentro da pasta sempre que for fazer um vídeo.</p>
+<h2>02 · Instala o FFmpeg e o Whisper</h2>
+<p>Preparação 2 de 3 · o motor do vídeo e as legendas</p>
+<p>O FFmpeg é o programa grátis que codifica, junta e comprime vídeo. O faster-whisper é uma versão mais rápida do Whisper que roda no seu computador e transcreve a fala com o tempo de cada palavra. Ele precisa do Python 3.9 ou mais novo (python.org).</p>
+<div class="lbl2">Terminal · FFmpeg e faster-whisper</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># FFmpeg no Mac (precisa do Homebrew, de brew.sh):
+brew install ffmpeg
+
+# FFmpeg no Windows:
+winget install Gyan.FFmpeg
+
+# FFmpeg no Linux (Ubuntu/Debian):
+sudo apt install ffmpeg
+
+# confere:
+ffmpeg -version
+
+# faster-whisper (no Mac pode ser pip3):
+pip install faster-whisper</div></div>
+<p>Os modelos do Whisper, do mais leve pro mais pesado: tiny (rápido, erra mais), small (bom pra começar), medium (mais preciso) e large-v3 (o melhor, mas lento sem placa de vídeo). O modelo é baixado sozinho na primeira vez que você usa.</p>
+<p>No Windows, feche e abra o Terminal de novo depois de instalar o FFmpeg, pra ele achar o programa.</p>
+<h2>03 · Adiciona o HyperFrames no Claude Code</h2>
+<p>Preparação 3 de 3 · página da web vira vídeo</p>
+<p>O HyperFrames é um projeto de código aberto da HeyGen (licença Apache 2.0, mais de 104 mil estrelas no GitHub desde março de 2026). Ele ensina o Claude Code a montar o vídeo em HTML e a gerar o MP4. Instale como plugin:</p>
+<div class="lbl2">Terminal · HyperFrames</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes
+
+# ou, sem o plugin (escolha &quot;Core Skills&quot; na lista):
+npx skills add heygen-com/hyperframes
+
+# confere se o Chrome, o FFmpeg e o Node estão ok:
+npx hyperframes doctor</div></div>
+<p>A partir daqui, o Claude faz o ciclo por você: planeja o vídeo, monta o HTML, confere se tem erro, abre a prévia e gera o MP4. Você só conversa com ele em português.</p>
+<h2>04 · Escreve um roteiro que prende</h2>
+<p>Os 2 primeiros segundos decidem tudo</p>
+<p>Abra o claude na pasta e peça o roteiro. Use as 10 fórmulas de gancho do passo 9 como inspiração.</p>
+<div class="lbl2">Prompt 1 · Roteiro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreve um roteiro de Reels de 30 segundos sobre [TEMA]. Gancho nos 2 primeiros segundos que desperte curiosidade. Uma ideia só. Frases curtas e diretas, em português simples. Termina com “comenta [PALAVRA]”. Me dá 3 opções de gancho.</div></div>
+<p>Mostre o resultado primeiro e depois explique como. A curiosidade segura quem está assistindo.</p>
+<h2>05 · Grava a voz e faz as legendas</h2>
+<p>Sua voz, sincronizada palavra por palavra</p>
+<p>Grave o roteiro num lugar quieto, com o celular a uns 10 cm da boca, e salve como voz.mp3 dentro da pasta meus-reels. Depois peça pro Claude o script das legendas:</p>
+<div class="lbl2">Prompt 2 · Script de legendas (Whisper)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreve o transcrever.py com o faster-whisper. Ele lê o voz.mp3, usa o modelo small no processador (CPU) e salva o tempo de cada palavra num legendas.json e num .srt. Me diz como instalar e rodar.</div></div>
+<p>Rode com python transcrever.py (no Mac, python3 transcrever.py). O legendas.json sai com uma linha por palavra: a palavra, o segundo em que ela começa e o segundo em que termina.</p>
+<p>Abra o arquivo e corrija as palavras erradas (nomes, marcas, termos em inglês) antes de montar o vídeo. Se preferir, peça pro Claude: “corrige no legendas.json: [palavra errada] → [palavra certa]”.</p>
+<h2>06 · O Claude monta o vídeo</h2>
+<p>Um prompt no Claude Code</p>
+<p>Com o voz.mp3 e o legendas.json na pasta, mande o pedido do vídeo:</p>
+<div class="lbl2">Prompt 3 · Montagem no HyperFrames</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o HyperFrames pra fazer um Reels vertical 1080x1920 com o voz.mp3 e o legendas.json. Legendas grandes, palavra por palavra, sincronizadas com a minha voz, com as palavras-chave em amarelo. Texto animado no gancho, zoom a cada 2–3 segundos, barra de progresso no topo e um ícone pra cada ponto. Fundo escuro, alto contraste.</div></div>
+<p>Pra ver ao vivo no navegador: npx hyperframes preview. Se instalou como plugin, você também pode chamar a habilidade direto com /hyperframes:hyperframes no começo do pedido.</p>
+<p>Não gostou de algo? É só falar, um ajuste por vez: “aumenta a legenda”, “zoom mais devagar”, “troca o amarelo por verde”, “tira a barra de progresso”.</p>
+<h2>07 · Gera o MP4 e finaliza com o FFmpeg</h2>
+<p>Pronto pra postar</p>
+<p>Quando a prévia estiver do jeito que você quer, gere o MP4 com npx hyperframes render -o video.mp4. Depois, peça pro Claude os comandos do acabamento:</p>
+<div class="lbl2">Prompt 4 · Comandos do FFmpeg</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Me passa os comandos do FFmpeg pra: 1) pôr a musica.mp3 a 12% do volume por baixo do meu vídeo; 2) comprimir pro Instagram (H.264, 1080x1920, arquivo leve); 3) fazer uma prévia em GIF de 3 segundos. Explica cada comando de um jeito simples.</div></div>
+<p>Prefere rodar direto? Os mesmos três comandos estão prontos no passo 8. O comando de compressão do carrossel (-crf 23 -preset veryfast) é a versão curta do comando 2 de lá.</p>
+<p>Use só música que você tem direito de usar, ou a biblioteca de áudio da própria rede social na hora de postar.</p>
+<h2>08 · Os comandos do FFmpeg prontos</h2>
+<p>Música, compressão pro Instagram e prévia em GIF</p>
+<p>Rode dentro da pasta, um de cada vez, na ordem (troque os nomes dos arquivos se forem outros). Cada um gera um arquivo novo e não mexe no original.</p>
+<div class="lbl2">Terminal · FFmpeg</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1) música por baixo da voz, a 12% do volume
+ffmpeg -i video.mp4 -i musica.mp3 -filter_complex &quot;[1:a]volume=0.12[m];[0:a][m]amix=inputs=2:duration=first:normalize=0[a]&quot; -map 0:v -map &quot;[a]&quot; -c:v copy -c:a aac com_musica.mp4
+
+# 2) comprimir pro Instagram (H.264, 1080x1920)
+ffmpeg -i com_musica.mp4 -vf &quot;scale=1080:1920&quot; -c:v libx264 -crf 23 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart final.mp4
+
+# 3) prévia em GIF de 3 segundos
+ffmpeg -t 3 -i final.mp4 -vf &quot;fps=12,scale=360:-1:flags=lanczos&quot; previa.gif</div></div>
+<p>No 1: o volume=0.12 é o volume da música (0.2 = 20%); o duration=first corta a música quando o vídeo acaba; o normalize=0 não deixa a sua voz baixar.</p>
+<p>No 2: o crf controla a qualidade. Quanto menor, melhor e mais pesado; entre 20 e 26 é o normal. O faststart faz o vídeo começar a tocar mais rápido.</p>
+<p>No 3: um GIF leve, bom pra mandar pra alguém aprovar antes de postar.</p>
+<h2>09 · 10 fórmulas de gancho</h2>
+<p>Pra copiar no começo do roteiro</p>
+<p>Troque o que está entre colchetes. Prometa só o que o vídeo entrega: gancho que engana faz a pessoa sair e desconfiar do próximo vídeo.</p>
+<div class="lbl2">As 10 fórmulas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1. Testei [X] pra você não precisar.
+2. Para de fazer [X]. Faz isso.
+3. Essa IA faz [tarefa] em [tempo real que você mediu].
+4. Ninguém te conta isso sobre [X].
+5. Olha o que eu fiz com [X] em [tempo].
+6. Se você [faz X], precisa ver isso.
+7. O erro que quase todo mundo comete com [X].
+8. [N] coisas que [X] faz e você não sabia.
+9. Antes e depois de usar [X].
+10. Como eu faria [resultado] se começasse hoje.</div></div>
+<p>Peça pro Claude: “usa a fórmula 4 no meu roteiro sobre [TEMA] e me dá 3 versões”.</p>
+<p>Bônus: views e os erros mais comuns
+A real sobre views</p>
+<p>Ferramenta nenhuma garante view. Ela deixa o vídeo rápido de fazer. O que faz assistirem: gancho nos 2 primeiros segundos com o resultado primeiro · legenda sempre (muita gente assiste sem som) · vídeo curto, com algo novo na tela a cada 2–3 segundos · uma ideia por vídeo · olhar a retenção pra ver onde as pessoas saem · postar com constância, porque um vídeo só não decide nada.</p>
+<p>“command not found” ou “não é reconhecido”</p>
+<p>O Terminal não achou o programa. Feche e abra o Terminal de novo. No Mac, confira se o Homebrew foi instalado (brew.sh). No Windows, reinstale marcando a opção de pôr no PATH (no Python, “Add python.exe to PATH”).</p>
+<p>Erro no HyperFrames logo no começo</p>
+<p>Quase sempre é o Node velho. Rode node --version: tem que ser 22.19 ou mais. Depois rode npx hyperframes doctor, que diz se falta o Chrome, o FFmpeg ou o Node.</p>
+<p>pip não funciona</p>
+<p>No Mac, use pip3 install faster-whisper. No Windows, py -m pip install faster-whisper. Confira se o Python é 3.9 ou mais novo com python --version.</p>
+<p>A legenda demora ou sai errada</p>
+<p>No computador sem placa de vídeo, use o modelo small ou o tiny (mais rápido). Errou muito? Troque pro medium e grave num lugar mais quieto. Diga ao Claude que o áudio é em português (language=&quot;pt&quot;) pra ele não tentar adivinhar o idioma.</p>
+<p>O vídeo ficou pesado demais</p>
+<p>Aumente o crf do comando de compressão (de 23 pra 26) e rode de novo. Quanto maior o número, menor o arquivo.</p>
+<p>DICA DO GUTIN</p>
+<p>Depois que o primeiro vídeo ficar do jeito que você gosta, peça pro Claude: “salva esse estilo num arquivo ESTILO.md (cores, fonte, tamanho da legenda, ritmo do zoom)”. Nos próximos vídeos, é só dizer “segue o ESTILO.md”. Assim todos os seus vídeos saem com a mesma cara, e cada um leva minutos, não horas.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://nodejs.org/pt">Node.js Baixar a versão LTS</a><span>nodejs.org</span></li><li><a href="https://ffmpeg.org/download.html">FFmpeg Site oficial</a><span>ffmpeg.org</span></li><li><a href="https://brew.sh/pt-br/">Homebrew Pra instalar o FFmpeg no Mac</a><span>brew.sh</span></li><li><a href="https://www.python.org/downloads/">Python Site oficial</a><span>python.org</span></li><li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper GitHub</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames GitHub da HeyGen</a><span>github.com</span></li><li><a href="https://hyperframes.heygen.com/quickstart">HyperFrames: primeiros passos Documentação oficial</a><span>hyperframes.heygen.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

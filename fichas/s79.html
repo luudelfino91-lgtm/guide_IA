@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s79 · Pack de prompts do Amplify: o seu app no ar</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Pack de prompts do Amplify: o seu app no ar</h1><p class="meta-line"><span class="id">s79</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s79/obrigado">ver original</a></p><div class="raw"><p>O AWS Amplify é o serviço da Amazon que põe o seu app na internet. A versão nova, lançada em 30/11/2026 no re:Invent, junta num lugar só o que antes ficava espalhado: hospedagem (o link do site), banco de dados PostgreSQL, cadastro e login das pessoas (Better Auth) e a API dos dados. Cada app já nasce com uma versão de teste (preview) e uma oficial (production), e dá pra voltar pra versão anterior num passo só.</p>
+<p>Quanto custa (conferido em 15/12/2026): o plano Basic é US$ 0 por mês, sem prazo pra acabar: até 25 apps e 2 backends. Quando uma cota acaba, aquele recurso pausa até o mês seguinte, e o Basic nunca gera cobrança. O Pro custa US$ 20 por mês e o Pro Plus, US$ 45. Outros serviços da AWS que o app usar são cobrados à parte.</p>
+<p>Como usar os prompts: abra o Claude Code na pasta do seu app e cole um prompt por vez. Troque o que está entre colchetes, como [nome], pelos seus dados. Antes de publicar na versão oficial ou de apagar qualquer coisa, a skill do Amplify faz o Claude te perguntar e esperar o seu sim.</p>
+<p>Do zero ao app no ar</p>
+<h2>01 · O que você precisa ter</h2>
+<p>Claude Code, conta da AWS, AWS CLI e Node.js</p>
+<p>Claude Code: é o Claude que trabalha direto nos arquivos do seu computador. Ele pede o plano Pro ou acima do Claude; o plano grátis não inclui o Claude Code. A instalação está nos links oficiais, no fim do guia.</p>
+<p>Conta da AWS: crie em aws.amazon.com se ainda não tiver. Se a conta for nova, ligue a verificação em duas etapas no usuário principal.</p>
+<p>AWS CLI v2: é o programa de terminal da AWS. É ele que traz os comandos do Amplify (aws amplifygen3). Instale pelo link oficial no fim do guia e confira com o comando abaixo: tem que aparecer uma lista com create e deploy.</p>
+<p>Node.js 24 ou mais novo: baixe a versão LTS em nodejs.org.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">aws amplifygen3 help</div></div>
+<h2>02 · Entre na sua conta da AWS</h2>
+<p>Comando 1 de 2</p>
+<p>O comando abre o navegador pra você entrar com o login da sua conta da AWS. O Claude Code passa a usar essa entrada pra trabalhar. Se a sua empresa usa o IAM Identity Center, rode aws sso login no lugar.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">aws login</div></div>
+<p>Pra conferir se deu certo, rode aws sts get-caller-identity: tem que aparecer o número da sua conta.</p>
+<h2>03 · Ensine o Amplify ao Claude Code</h2>
+<p>Comando 2 de 2: a skill oficial</p>
+<p>A skill é um pacote de instruções que ensina o Claude Code a criar, publicar e cuidar do app no Amplify. Este comando instala a skill oficial da AWS só no Claude Code. Depois, feche e abra o Claude Code de novo.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">aws agent-toolkit add-skill --skill-name aws-amplify --agent claude-code</div></div>
+<p>Prefere que o Claude faça os dois comandos por você? Use o prompt 1, logo abaixo.</p>
+<h2>04 · Prompt 1: prepara tudo pra mim</h2>
+<p>Se você pulou os comandos acima</p>
+<p>O Claude lê a página oficial e segue os passos com você: confere o AWS CLI, pede pra você entrar na conta e instala a skill.</p>
+<div class="lbl2">Prompt (no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Configura o Amplify pra mim seguindo as instruções: https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.md
+
+Me explica em português simples cada passo antes de rodar.</div></div>
+<h2>05 · Prompt 2: confere tudo antes de publicar</h2>
+<p>Senha e chave fora do arquivo que vai pro GitHub</p>
+<p>O amplify.jsonc é o arquivo de configuração que o Amplify cria na pasta do app. Ele pode ir pro GitHub, então senha e chave nunca ficam nele.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Antes de publicar, roda este app no meu computador, lista toda variável de ambiente que ele precisa e configura cada uma com aws amplifygen3 var set. Nunca coloca senha nem chave no amplify.jsonc.</div></div>
+<h2>06 · Prompt 3: põe cadastro e login</h2>
+<p>Cada pessoa vê só o que é dela</p>
+<p>Pra rodar o banco no seu computador, o Amplify usa o Docker: instale e deixe aberto antes deste prompt (o Claude avisa se faltar).</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Adiciona um backend no meu app pra que as pessoas possam se cadastrar e entrar com e-mail e senha. Cada pessoa vê só os próprios dados. Roda no meu computador e me mostra que funciona.</div></div>
+<h2>07 · Prompt 4: cria uma tabela do jeito seguro</h2>
+<p>Uma tabela é onde o app guarda um tipo de informação</p>
+<p>Exemplo: uma tabela tarefas com as colunas titulo, feita e prazo. A segurança por linha (RLS) é a regra que impede uma pessoa de ler o que é de outra.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma migração pra uma tabela [nome] com as colunas [colunas]. Liga a segurança por linha (RLS) pra cada pessoa ler só as próprias linhas. Testa no meu computador e depois publica no link de teste.</div></div>
+<h2>08 · Prompt 5: publica no link de teste</h2>
+<p>O pedido do passo 2 do carrossel</p>
+<p>O Claude cria o app no Amplify (se ainda não existir) e publica na versão de teste. O link sai na linha Visit: da resposta, num endereço como preview-…--seu-app.amplify.app.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Põe meu app no Amplify e me passa o link de teste (preview).</div></div>
+<h2>09 · Prompt 6: muda uma tabela sem perder nada</h2>
+<p>Testa antes no seu computador</p>
+<p>Sempre que o app precisar guardar uma informação nova, peça uma migração nova, em vez de mexer na tabela na mão.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Adiciona uma coluna [nome da coluna] na tabela [nome da tabela] com uma migração nova, testa no meu computador e publica no link de teste.</div></div>
+<h2>10 · Prompt 7: publica na versão oficial</h2>
+<p>Só depois de testar no link de teste</p>
+<p>A versão oficial (production) é a que o público usa. A skill faz o Claude pedir o seu sim antes de publicar nela.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Testei o link de teste e está tudo certo. Agora publica na versão oficial (production). Antes, me mostra em português o que vai mudar e espera o meu ok.</div></div>
+<h2>11 · Prompt 8: liga o seu domínio</h2>
+<p>Trocar o link .amplify.app pelo seu endereço</p>
+<p>Você precisa ter o domínio comprado (no Registro.br, por exemplo). O Claude adiciona o domínio no Amplify e te diz o que configurar no site onde você comprou.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Liga o domínio [www.seusite.com.br] na versão oficial do meu app no Amplify e me diz, passo a passo e em português, o que eu preciso configurar no site onde comprei o domínio.</div></div>
+<h2>12 · Prompt 9: deu ruim, volta atrás</h2>
+<p>O Amplify volta pra versão anterior num passo</p>
+<p>Quando uma atualização quebrar o site, não tente consertar no susto: volte pra versão que funcionava e descubra o erro com calma.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">A última publicação quebrou o meu app: [o que aconteceu]. Olha os registros (aws amplifygen3 logs get), me explica em português simples o que deu errado e volta o site pra última versão que funcionava. Me pergunta antes de mexer na versão oficial.</div></div>
+<h2>13 · Prompt 10: quanto o app usou</h2>
+<p>Pra não estourar a cota do plano</p>
+<p>No plano Basic, o recurso que passa da cota pausa até o mês seguinte. Este prompt mostra o consumo antes disso acontecer.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Me mostra quanto de computação do banco de dados o meu app usou este mês, lista as versões de teste que existem e me explica em português se eu estou perto do limite do meu plano.</div></div>
+<p>Bônus: o que é bom saber
+Frameworks</p>
+<p>O Amplify aceita 18 frameworks populares, como React, Next.js, Nuxt, Astro, SvelteKit e Vue, e descobre sozinho qual o seu app usa.</p>
+<p>O que vai pro GitHub</p>
+<p>O amplify.jsonc e a pasta migrations/ vão. A pasta .amplify/, a .secrets/ e o amplify.local.json não: o Amplify já põe as três no .gitignore.</p>
+<p>Apagar o app de teste</p>
+<p>Terminou de testar? Peça &quot;apaga o app [nome] e me mostra antes o que vai ser apagado&quot;. Apagar o app leva junto as versões, o banco e os usuários, e não tem volta.</p>
+<p>DICA DO GUTIN</p>
+<p>Publica primeiro no link de teste e manda pra 2 ou 3 amigos usarem. Só passa pra versão oficial quando ninguém achar erro. E se o app ainda é um projetinho, fica no Basic: ele não cobra nada, só pausa quando a cota acaba.</p></div><h2>Links</h2><ul class="links"><li><a href="https://aws.amazon.com/amplify/">AWS Amplify Página oficial</a><span>aws.amazon.com</span></li><li><a href="https://aws.amazon.com/amplify/pricing/">Planos e preços do Amplify aws.amazon.com/amplify/pricing</a><span>aws.amazon.com</span></li><li><a href="https://docs.aws.amazon.com/amplify/latest/userguide/deploy-with-ai-agents.html">Publicar com agentes de IA Documentação oficial do Amplify</a><span>docs.aws.amazon.com</span></li><li><a href="https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/">Post de lançamento (30/11/2026) AWS News Blog</a><span>aws.amazon.com</span></li><li><a href="https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html">Instalar o AWS CLI Documentação oficial da AWS</a><span>docs.aws.amazon.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://nodejs.org">Baixar o Node.js nodejs.org</a><span>nodejs.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

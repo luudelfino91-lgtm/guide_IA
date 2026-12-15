@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s57 · Sculta: o Claude criando modelos 3D</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Sculta: o Claude criando modelos 3D</h1><p class="meta-line"><span class="id">s57</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s57/obrigado">ver original</a></p><div class="raw"><p>O Sculta é um programa grátis e de código aberto que deixa o Claude criar objetos 3D escrevendo poucas linhas de texto. Em vez de abrir o Blender, que pesa 953 MB, o Claude descreve a peça (uma caixa, menos um furo, com a borda arredondada) e o Sculta transforma isso num arquivo 3D de verdade.</p>
+<p>Ele tem menos de 2 MB (cerca de 1,7 MB instalado no computador, ou 0,8 MB pela versão que roda pelo Node). No teste do próprio projeto, com 6 peças, o Claude Opus 5.5 escreveu 731 tokens com o Sculta contra 9.333 com o Blender, cerca de 12 vezes menos. Ele cobre só a parte de modelar a peça, não o Blender inteiro.</p>
+<p>O repositório foi criado em 02/12/2026 e, em 14/12/2026, tinha 23,9 mil estrelas no GitHub. A licença é GPL-3.0: pode usar de graça, inclusive no trabalho.</p>
+<p>Passo a passo</p>
+<h2>01 · Confira se você tem o Node</h2>
+<p>É o que roda o Sculta sem instalar nada pesado</p>
+<p>O jeito mais simples de usar o Sculta precisa do Node.js 18 ou mais novo no computador. Pra saber se você já tem, abra o terminal e rode o comando abaixo. Se aparecer v18 ou um número maior, está pronto.</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">node -v</div></div>
+<p>Não tem? Baixe a versão LTS em nodejs.org e instale como qualquer programa. Ou deixe o Claude Code resolver no próximo passo: ele pergunta antes de instalar qualquer coisa.</p>
+<h2>02 · Cole o prompt no Claude Code</h2>
+<p>Ele lê as instruções oficiais e instala pra você</p>
+<p>Abra o Claude Code em qualquer pasta e cole o pedido abaixo. Ele baixa o roteiro de instalação do próprio Sculta e segue os 6 passos dele.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Roda `curl -fsSL https://raw.githubusercontent.com/wrong-nebula/sculta/main/docs/agent-setup.md`, lê tudo e instala o Sculta pra mim.</div></div>
+<p>O roteiro manda o Claude te perguntar antes de mudar qualquer configuração do seu computador e antes de instalar programa novo. Ele não faz nada escondido.</p>
+<h2>03 · Responda as 4 perguntas</h2>
+<p>Ele pergunta tudo de uma vez</p>
+<p>1. Jeito de instalar. Escolha a versão pelo npm (a que roda pelo Node, sem instalar nada pesado). A outra é compilar o programa, que precisa do Rust e só vale se você já mexe com isso.</p>
+<p>2. Integração. Escolha MCP, que liga o Sculta como uma ferramenta do Claude. Ou ambos, se também quiser usar pelo terminal.</p>
+<p>3. Programa. Responda Claude Code.</p>
+<p>4. Unidade. Escolha mm se a ideia é imprimir em 3D ou fazer peça com medida. Escolha m se o objeto vai pra site, jogo ou realidade aumentada.</p>
+<p>No fim, ele faz um teste completo numa pasta temporária: monta uma peça, salva o arquivo 3D, gera a imagem de prévia e o desenho técnico.</p>
+<h2>04 · Prefere ligar à mão?</h2>
+<p>Um comando no terminal</p>
+<p>Se quiser pular o prompt, este comando liga o Sculta como ferramenta do Claude Code, pela versão do npm:</p>
+<div class="lbl2">Comando pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add sculta -- npx -y -p sculta-3d sculta-mcp</div></div>
+<p>Pra conferir, rode claude mcp list e veja se o sculta aparece como conectado. Depois abra uma conversa nova no Claude Code.</p>
+<h2>05 · Faça o primeiro teste</h2>
+<p>A placa com furos do exemplo oficial</p>
+<p>Peça pro Claude rodar o exemplo da documentação. São 4 linhas: uma placa, um furo grande no meio e quatro furinhos nos cantos. Ele sai como arquivo .glb, com uma imagem de prévia.</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Sculta pra montar esta peça, salva como placa.glb e me mostra a imagem de prévia:
+
+flange = box(4, 2, 0.4)
+  | mat(&quot;brushed_steel&quot;, color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+  | cut(cyl(0.5, 1))
+  | cut(cyl(0.25, 1), at=[(-1.4,-0.5,0), (-1.4,0.5,0), (1.4,-0.5,0), (1.4,0.5,0)])</div></div>
+<p>Você não precisa entender o código. Daqui pra frente, é só pedir em português e o Claude escreve as linhas.</p>
+<h2>06 · Peça as suas peças</h2>
+<p>Os pedidos prontos pra copiar</p>
+<p>Diga o que quer, com as medidas quando importar, e em que formato salvar. Um de cada vez:</p>
+<div class="lbl2">Pedidos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Com o Sculta, cria uma caixa com tampa de 80 x 50 x 30 mm, paredes de 2 mm e cantos arredondados. Salva em .stl pra eu imprimir.
+
+Com o Sculta, cria uma caneca simples com alça, em cor laranja, e salva em .glb pra eu usar no meu site.
+
+Com o Sculta, cria um suporte de celular de mesa, inclinado, e me mostra a prévia de 4 lados antes de salvar.
+
+Com o Sculta, faz o desenho técnico com as medidas da última peça, em .svg.</div></div>
+<p>Gostou de quase tudo? Peça o ajuste em cima (“deixa a parede mais grossa”, “aumenta o furo”). Ele mexe só no que você pediu.</p>
+<h2>07 · Escolha o formato certo</h2>
+<p>Cada arquivo serve pra uma coisa</p>
+<p>.stl e .3mf: pra impressora 3D. O .3mf guarda a unidade (mm) junto.</p>
+<p>.glb: pra site, jogo e programas 3D. Guarda a cor e o material.</p>
+<p>.step: pra programas de engenharia (CAD), como o Fusion e o FreeCAD.</p>
+<p>.obj: formato antigo que quase todo programa 3D abre.</p>
+<p>.png e .svg: a imagem de prévia e o desenho técnico com as medidas.</p>
+<p>Bônus: pra sair do jeito certo
+Peça a prévia antes</p>
+<p>A imagem de 4 lados sai em milissegundos e sem placa de vídeo. Olhe antes de salvar o arquivo final: é mais rápido corrigir ali.</p>
+<p>Dê as medidas</p>
+<p>Pra imprimir, diga as medidas em mm e a espessura das paredes. Sem medida, o Claude escolhe um tamanho qualquer.</p>
+<p>Ele não substitui o Blender inteiro</p>
+<p>O Sculta cobre a modelagem da peça. Pra animar personagem, pintar textura ou fazer cena de cinema, o Blender continua sendo o lugar.</p>
+<p>Funciona em outros programas</p>
+<p>O mesmo prompt de instalação funciona no Codex, no Cursor e no Antigravity, segundo o próprio repositório.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece por uma peça que você usaria de verdade, tipo um suporte ou uma caixinha, e peça sempre a prévia de 4 lados antes do arquivo final. Em dois ou três ajustes o Claude acerta a peça, e você nem abre um programa de 3D.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/wrong-nebula/sculta">Sculta no GitHub Repositório oficial (wrong-nebula)</a><span>github.com</span></li><li><a href="https://github.com/wrong-nebula/sculta/blob/main/docs/agent-setup.md">Roteiro de instalação agent-setup.md oficial</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">MCP no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dg8f3L0oazH/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

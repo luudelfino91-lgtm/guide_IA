@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s46 · As 7 skills do Claude que valem por um time (e como instalar cada uma)</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 7 skills do Claude que valem por um time (e como instalar cada uma)</h1><p class="meta-line"><span class="id">s46</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s46/obrigado">ver original</a></p><div class="raw"><p>Skill é um pacote de instruções que ensina o Claude a fazer um trabalho específico do jeito certo: desenhar telas, montar um vídeo, cuidar do seu e-mail, escrever um anúncio. Você instala uma vez e o Claude usa sozinho quando o pedido combina.</p>
+<p>As 7 deste guia são gratuitas e abertas no GitHub. Quase todas rodam no Claude Code, o Claude que trabalha no seu computador. Pra instalar, você abre o Terminal, digita claude e cola o comando de cada uma. As que têm versão pro app do Claude (o Cowork e o próprio site) estão marcadas.</p>
+<p>O jeito mais fácil, que funciona com quase todas: mande o pedido abaixo no Claude Code, trocando o link. Ele lê as instruções do repositório e instala pra você.</p>
+<p>As 7 skills, uma por uma</p>
+<h2>01 · O pedido que instala qualquer uma</h2>
+<p>Cole no Claude Code e troque o link</p>
+<p>Funciona com as skills que seguem o padrão aberto de skills, como todas deste guia. O Claude vai mostrar o que pretende fazer e pedir sua permissão antes de rodar os comandos.</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instale esta skill pra mim, pra valer em todos os meus projetos: [LINK DO REPOSITÓRIO]. Leia o README do repositório, use o método de instalação recomendado pro Claude Code e me diga se falta configurar alguma coisa (chave, login ou programa) pra ela funcionar.</div></div>
+<h2>02 · 1. Stitch Skills — o seu designer</h2>
+<p>Telas de app e de site a partir de um pedido</p>
+<p>São 16 skills do Google Labs pro Stitch, a ferramenta de design com IA do Google. Com elas, o Claude cria telas de app e de site a partir de uma descrição, aplica a identidade visual da sua marca e transforma o desenho em código.</p>
+<p>Precisa de uma chave do Stitch: entre em stitch.withgoogle.com, vá em Settings → API Keys e crie a sua. Depois, conecte o Stitch ao Claude Code (troque SUA_CHAVE pela chave) e instale as skills.</p>
+<div class="lbl2">Comandos (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http stitch https://stitch.googleapis.com/mcp --header &quot;X-Goog-Api-Key: SUA_CHAVE&quot; --scope user
+
+npx skills add google-labs-code/stitch-skills --skill &#x27;*&#x27;</div></div>
+<p>Repositório: github.com/google-labs-code/stitch-skills</p>
+<h2>03 · 2. Shotcraft — o seu editor de vídeo</h2>
+<p>Vídeo de divulgação feito a partir do seu próprio site</p>
+<p>Você pede faz um vídeo de divulgação do meu produto e o Claude tira prints das suas páginas, escolhe as cenas numa biblioteca de 124 receitas de movimento, monta o roteiro, anima, sincroniza com a música e entrega um MP4.</p>
+<p>Não é um gerador de vídeo com IA: cada quadro é desenhado a partir dos seus prints e textos, então o vídeo sai nítido e com a cara da sua marca. Precisa do Node.js e do ffmpeg instalados no computador (o pedido do começo do guia confere isso pra você).</p>
+<div class="lbl2">Comando (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Vincentwei1021/video-shotcraft</div></div>
+<p>Repositório: github.com/Vincentwei1021/video-shotcraft</p>
+<h2>04 · 3. Google Workspace — a sua assistente</h2>
+<p>Gmail, Agenda e Drive pelo Claude</p>
+<p>O gws é um programa que dá ao Claude acesso ao Gmail, à Agenda, ao Drive, às Planilhas e ao resto do Google Workspace, com mais de 100 skills prontas (uma por serviço, mais receitas pra tarefas comuns).</p>
+<p>Atenção: o gws é um projeto da comunidade, não um produto oficial do Google, e o próprio README avisa que o Google lançou uma versão oficial, o gwscli. Pra configurar, você precisa de um projeto no Google Cloud (o gws auth setup te guia).</p>
+<div class="lbl2">Comandos (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npm install -g @googleworkspace/cli
+gws auth setup
+gws auth login
+
+npx skills add https://github.com/googleworkspace/cli</div></div>
+<p>Sem terminal: no app do Claude, os conectores do Gmail, do Google Agenda e do Google Drive deixam o Claude ler seus e-mails, sua agenda e seus arquivos direto na conversa.</p>
+<p>Repositório: github.com/googleworkspace/cli</p>
+<h2>05 · 4. Knowledge Work — o seu time de vendas, jurídico e finanças</h2>
+<p>Os plugins da própria Anthropic pra cada área</p>
+<p>Plugins feitos pela Anthropic que transformam o Claude num especialista da sua área: vendas (pesquisa de clientes, preparo de reunião, mensagens de prospecção), jurídico (revisão de contratos e NDAs), finanças (fechamento, conciliação, relatórios), marketing, atendimento, produtividade, dados e outros.</p>
+<p>Foram feitos pro Cowork, o Claude que faz tarefas no app: lá, é só instalar pela página claude.com/plugins. No Claude Code, adicione a loja e instale o plugin da sua área (troque sales por legal, finance, marketing, productivity…).</p>
+<div class="lbl2">Comandos (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add anthropics/knowledge-work-plugins
+claude plugin install sales@knowledge-work-plugins</div></div>
+<p>Repositório: github.com/anthropics/knowledge-work-plugins</p>
+<h2>06 · 5. Obsidian Skills — as suas anotações</h2>
+<p>O Claude escreve direto no seu Obsidian</p>
+<p>O Obsidian é um app grátis de anotações que guarda tudo em arquivos no seu computador. Estas skills, hoje mantidas pelo próprio Obsidian, ensinam o Claude a escrever notas no formato dele, com links entre notas, tabelas (Bases) e quadros (Canvas).</p>
+<p>No app do Claude, adicione o plugin Obsidian pelo diretório oficial de plugins. No Claude Code:</p>
+<div class="lbl2">Comandos (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add obsidianmd/obsidian-skills
+claude plugin install obsidian@obsidian-skills</div></div>
+<p>Repositório: github.com/obsidianmd/obsidian-skills</p>
+<h2>07 · 6. Marketing Skills — o seu marketing</h2>
+<p>Textos, SEO, anúncios e e-mails</p>
+<p>São 53 skills de marketing: textos de página, SEO, anúncios no Google e na Meta, sequências de e-mail, preço, lançamento, redes sociais e mais. Comece pela product-marketing: as outras leem ela primeiro pra entender o seu produto e o seu público.</p>
+<p>Dá pra instalar todas ou só as que você quer:</p>
+<div class="lbl2">Comandos (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add coreyhaines31/marketingskills
+
+# ou só algumas:
+npx skills add coreyhaines31/marketingskills --skill product-marketing copywriting</div></div>
+<p>Repositório: github.com/coreyhaines31/marketingskills</p>
+<h2>08 · 7. Karpathy Skills — o seu dev sênior</h2>
+<p>Os conselhos do Andrej Karpathy dentro do Claude Code</p>
+<p>Um arquivo de regras baseado nas observações do Andrej Karpathy sobre os erros mais comuns da IA quando programa. São 4 princípios: pensar antes de programar, fazer o mais simples, mexer só no que foi pedido e trabalhar com um objetivo que dá pra conferir.</p>
+<p>O efeito: o Claude pergunta antes de supor, não complica o que é simples e não sai mudando o que você não pediu. Instale dentro do Claude Code:</p>
+<div class="lbl2">Comandos (dentro do Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add multica-ai/andrej-karpathy-skills
+/plugin install andrej-karpathy-skills@karpathy-skills</div></div>
+<p>Repositório: github.com/multica-ai/andrej-karpathy-skills</p>
+<p>Bônus: pra tirar o máximo das skills
+Instale só o que você vai usar</p>
+<p>Cada skill ocupa um pouco da atenção do Claude. Comece pelas 2 ou 3 do seu trabalho e acrescente o resto quando precisar.</p>
+<p>Peça pelo resultado</p>
+<p>Você não precisa chamar a skill pelo nome. Peça o que quer (uma tela, um vídeo, um texto de anúncio) e o Claude usa a skill certa.</p>
+<p>Confira antes de mandar</p>
+<p>E-mail, contrato e número de finanças passam pelos seus olhos antes de sair. A skill acelera; a decisão é sua.</p>
+<p>Veja o que está instalado</p>
+<p>Dentro do Claude Code, digite /plugin pra ver, ligar e desligar os plugins instalados.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente instalar as 7 hoje. Escolha a que resolve o trabalho que mais te toma tempo, instale com o pedido do começo do guia e use por uma semana. Quando ela virar rotina, você vai saber qual é a próxima.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/google-labs-code/stitch-skills">Stitch Skills GitHub (Google Labs)</a><span>github.com</span></li><li><a href="https://github.com/Vincentwei1021/video-shotcraft">Video Shotcraft GitHub</a><span>github.com</span></li><li><a href="https://github.com/googleworkspace/cli">Google Workspace CLI (gws) GitHub</a><span>github.com</span></li><li><a href="https://github.com/anthropics/knowledge-work-plugins">Knowledge Work Plugins GitHub (Anthropic)</a><span>github.com</span></li><li><a href="https://github.com/obsidianmd/obsidian-skills">Obsidian Skills GitHub (Obsidian)</a><span>github.com</span></li><li><a href="https://github.com/coreyhaines31/marketingskills">Marketing Skills GitHub</a><span>github.com</span></li><li><a href="https://github.com/multica-ai/andrej-karpathy-skills">Karpathy Skills GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Como instalar plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dg7xRo5ISpV/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s34 · O fluxo da líder de design do Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O fluxo da líder de design do Claude Code</h1><p class="meta-line"><span class="id">s34</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s34/obrigado">ver original</a></p><div class="raw"><p>Num evento de design em Nova York, o Dive Club Live, a Meaghan Choi, que lidera o design do Claude Code na Anthropic, mostrou em 12 minutos como ela trabalha com o Claude todo dia. A palestra está no YouTube, de graça, em inglês (o YouTube tem legenda automática).</p>
+<p>No exemplo da palestra, ela pede ao Claude uma função nova num programa de desenho de código aberto, o Excalidraw, sem nenhum desenho pronto: só quero autocompletar, quero ver como fica. Abaixo estão os 6 pontos do fluxo dela, explicados em palavras do dia a dia, com o comando e o pedido pra você repetir.</p>
+<p>Ela usa o Claude Code no terminal, mas avisa que dá pra fazer tudo no app de computador do Claude, na aba Code. Onde o caminho é diferente, o guia mostra os dois.</p>
+<p>Os 6 pontos, um por um</p>
+<h2>01 · 1. Uma cópia do projeto pra cada tarefa</h2>
+<p>Worktree: vários Claudes ao mesmo tempo sem um atropelar o outro</p>
+<p>Se você abre dois ou três Claudes na mesma pasta, um mexe no arquivo que o outro está mexendo e o trabalho se atropela. O worktree resolve isso: cria uma cópia isolada do projeto pra cada tarefa, com o próprio ramo, e todas continuam ligadas ao mesmo histórico.</p>
+<p>No terminal, abra cada Claude com um nome de tarefa. A cópia fica em .claude/worktrees/&lt;nome&gt; e o ramo se chama worktree-&lt;nome&gt;. Precisa ser um projeto com Git.</p>
+<div class="lbl2">No terminal (um por janela)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --worktree menu
+claude --worktree busca
+claude --worktree login</div></div>
+<p>No app de computador: ligue a opção Worktree na linha embaixo da caixa de texto antes de começar a sessão. Também dá pra pedir no meio da conversa: trabalha num worktree.</p>
+<h2>02 · 2. Modo automático sempre ligado</h2>
+<p>Auto mode: você para de aprovar cada passo</p>
+<p>Ela conta que vive no auto mode, e que todo mundo na Anthropic também. Nesse modo, um segundo modelo (o classificador) confere cada ação no seu lugar e barra o que for arriscado. Você não fica clicando em sim, sim, sim a cada arquivo editado.</p>
+<p>Nas versões novas do Claude Code, o auto mode já é o modo inicial no terminal. Pra trocar durante a sessão, aperte Shift+Tab: a barra embaixo mostra auto mode on. No app de computador, escolha Auto no seletor de modo. Se não aparecer, o modelo escolhido ou a sua empresa podem ter desligado.</p>
+<div class="lbl2">Começar já no modo automático</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --permission-mode auto</div></div>
+<h2>03 · 3. 5 versões lado a lado</h2>
+<p>A skill /prototype: o Claude faz as opções e escolhe uma</p>
+<p>A skill dela faz o Claude criar 5 versões diferentes da mesma função, cada uma numa página HTML pra ver no navegador, e depois melhorar algumas vezes. O pulo do gato: ela pede pro Claude escolher uma e explicar o porquê, e só então olha as opções e decide.</p>
+<p>A skill original é interna da Anthropic. Esta é a nossa versão, com o mesmo funcionamento. Salve o texto abaixo num arquivo chamado SKILL.md dentro da pasta ~/.claude/skills/prototype/ (vale pra todos os seus projetos) ou .claude/skills/prototype/ dentro do projeto. Depois é só digitar /prototype e a função.</p>
+<div class="lbl2">SKILL.md pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: prototype
+description: Cria várias versões diferentes de uma função ou tela, cada uma num HTML pra visualizar, escolhe a melhor e explica o porquê. Use quando eu pedir protótipos, opções ou versões de uma função.
+---
+
+Quero ver opções de: $ARGUMENTS
+
+1. Entenda o projeto e o pedido. Se o pedido começar com um número (por exemplo &quot;3 busca com filtro&quot;), esse é o número de versões; se não, faça 5.
+2. Pesquise referências: o próprio projeto e, se fizer sentido, a internet.
+3. Crie as versões em arquivos HTML separados (prototipos/opcao-1.html, opcao-2.html...). Cada versão precisa ser diferente de verdade no jeito de resolver, não só na cor.
+4. Abra cada HTML no navegador, confira se funciona e melhore cada uma pelo menos uma vez.
+5. Escolha a melhor versão e explique em poucas linhas por que ela ganhou e o que as outras têm de bom.
+6. Mostre a lista das versões com uma frase sobre cada uma e espere eu decidir antes de mexer no projeto de verdade.</div></div>
+<p>Pra testar: /prototype autocompletar na busca. Quer 3 em vez de 5? /prototype 3 autocompletar na busca.</p>
+<h2>04 · 4. O Claude escreve as próprias skills</h2>
+<p>Ninguém mais escreve skill na mão</p>
+<p>Skill é um arquivo de instruções que o Claude segue sempre que você chama, tipo uma receita salva. A Meaghan conta que não escreveu a /prototype: pediu pro Claude criar. Nas palavras dela, ninguém mais escreve skill na mão.</p>
+<p>Explique em português o que a skill faz, quando usar e o que entregar no fim. O Claude cria a pasta e o SKILL.md, e o Claude Code já reconhece a skill nova na mesma sessão. Se ela não aparecer, rode /reload-skills.</p>
+<div class="lbl2">Pedido pra mandar ao Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma skill pessoal chamada prototype, em ~/.claude/skills/prototype/SKILL.md. Ela recebe uma função que eu quero, faz 5 versões diferentes, cada uma num HTML pra eu ver no navegador, testa e melhora cada uma, escolhe a melhor explicando o porquê e espera eu decidir. Escreve a descrição de um jeito que você saiba quando usar sozinho.</div></div>
+<p>Quer medir se a skill está boa? O plugin oficial skill-creator testa a skill com e sem ela e mostra a diferença. O comando pra instalar está na página Como criar skills, nos links do fim do guia.</p>
+<h2>05 · 5. Revise pelo vídeo, não pela conversa</h2>
+<p>O Claude testa no navegador e entrega a gravação</p>
+<p>Ela não lê mais a conversa inteira do Claude. No fim do pedido, ela manda o Claude conferir o resultado no navegador e abrir o pedido de mudança (o PR, de pull request) com uma gravação da função funcionando. A revisão é assistir a gravação.</p>
+<p>Pra isso, o Claude Code usa a extensão Claude in Chrome: ele abre o navegador, testa, tira print e grava a tela em GIF. No terminal, ligue com /chrome. No app de computador, o Claude confere as mudanças sozinho no painel de navegador do próprio app.</p>
+<div class="lbl2">Final do pedido (como ela faz)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Implementa a melhor opção, confere no navegador se funciona e se o visual combina com o resto do app. Grava um GIF mostrando a função funcionando e abre o PR com a gravação.</div></div>
+<h2>06 · 6. Ajustes em lote e PR que anda sozinho</h2>
+<p>Os detalhes vão pro Claude na nuvem; os PRs vão até o fim</p>
+<p>Achou um detalhe torto, tipo uma cor ou um espaço errado? Em vez de parar o que está fazendo, ela manda cada ajuste pro Claude na nuvem (claude.ai/code), uma sessão por ajuste. Quando junta muito, pede pro Claude juntar tudo num PR só.</p>
+<p>Ela também deixa outro Claude levando os PRs até o fim, sem ela ficar respondendo revisão. Fora da Anthropic, o recurso parecido é o auto-fix: com o app do Claude instalado no GitHub, o Claude acompanha o PR e corrige o que o revisor pediu e o que falhou nos testes. No terminal, no ramo do PR, rode /autofix-pr.</p>
+<p>O Claude na nuvem é dos planos Pro, Max, Ultra e Team, e de quem tem Claude Code no Enterprise.</p>
+<div class="lbl2">Pedido pra juntar os ajustes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Junta todos os PRs de ajustes de visual que eu abri hoje num PR só, com uma lista do que mudou em cada um.</div></div>
+<p>Bônus: a lição mais importante
+O Claude ainda não tem gosto de design</p>
+<p>Ela mesma diz: o Claude e a maioria das IAs ainda não são bons em design. Ele te dá as opções; quem decide o que entra no produto é você.</p>
+<p>O teste que ela desligou</p>
+<p>Ela criou uma tarefa agendada que procurava telas lançadas sem designer e mandava uma sugestão de design pra quem lançou. Teve que desligar o envio, porque as sugestões não estavam boas. Hoje ela mesma lê, e testa de novo a cada modelo novo.</p>
+<p>Nem tudo que dá pra lançar deve ser lançado</p>
+<p>Com todo mundo conseguindo mexer no código, ela defende um filtro: a velocidade aumentou, mas a decisão do que vai pro ar continua sendo de gente.</p>
+<p>Pense além do código</p>
+<p>Ela passa pro Claude muito trabalho que não é programar. Se você só usa pra código, está deixando boa parte de fora.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela /prototype: é a que mais muda o jeito de trabalhar. Pede 5 versões de qualquer coisa (uma tela, uma página de vendas, um formulário), deixa o Claude escolher e explicar, e aí você decide. O Claude acelera as opções; o gosto continua sendo seu.</p></div><h2>Links</h2><ul class="links"><li><a href="https://www.youtube.com/watch?v=hKeDfupbA4U">A palestra: How Claude Code’s lead designer builds with AI Dive Club no YouTube (12 min, em inglês)</a><span>youtube.com</span></li><li><a href="https://code.claude.com/docs/en/worktrees">Cópias do projeto com worktree Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permission-modes">Modos de permissão e auto mode Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Como criar skills Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/chrome">Claude Code com o Chrome Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/claude-code-on-the-web">Claude na nuvem e auto-fix de PR Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dg6-fqRIbFS/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

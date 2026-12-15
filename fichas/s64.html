@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s64 · O Conselho: 6 modelos de IA num sistema só</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Conselho: 6 modelos de IA num sistema só</h1><p class="meta-line"><span class="id">s64</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s64/obrigado">ver original</a></p><div class="raw"><p>Cada IA tem um jeito de pensar e erra em lugares diferentes. A ideia do Conselho é mandar a mesma pergunta pra seis modelos (Claude, GPT, Grok, Gemini, DeepSeek e Kimi), pedir pra cada um olhar por um ângulo, fazer um revisar o outro e só então juntar tudo numa resposta.</p>
+<p>Como funciona por dentro: os seis ficam ligados pela OpenRouter, um site que dá acesso a centenas de modelos com uma conta e uma chave só. Quem organiza tudo é o Claude Code, o maestro: ele manda o pedido, guarda as respostas e escreve a resposta final.</p>
+<p>A verdade antes de começar: não é uma superinteligência. São seis modelos comuns trabalhando juntos, e isso costuma pegar mais erros e mais pontos de vista do que um sozinho. Cada pergunta chama os modelos várias vezes, então ela custa mais que uma conversa normal: por isso o guia começa pelo limite de gasto.</p>
+<p>Montando o Conselho</p>
+<h2>01 · O que você precisa</h2>
+<p>Antes de começar</p>
+<p>Claude Code: é o maestro. Precisa de uma assinatura do Claude (os planos estão em claude.com/pricing). No Mac ou no Linux, instale colando no Terminal o comando abaixo; no Windows, o comando está na página de instalação, nos links do fim do guia.</p>
+<p>Uma conta na OpenRouter (openrouter.ai) com créditos. Lá você paga pelo uso de cada modelo, com o preço de cada um na lista de modelos. Comece com pouco: dá pra testar bastante com um valor pequeno.</p>
+<p>Uma pasta vazia chamada conselho, onde o sistema vai morar.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · Crie a chave com limite de gasto</h2>
+<p>Pra não levar susto</p>
+<p>Na OpenRouter, abra Settings &gt; Keys (openrouter.ai/settings/keys) e crie uma chave nova. No campo Credit limit, ponha o máximo que você topa gastar e escolha o reset mensal. Quando a chave chega no limite, ela para de funcionar até o mês virar ou você aumentar o valor.</p>
+<p>Copie a chave e crie, dentro da pasta conselho, um arquivo chamado .env com a linha abaixo, trocando o final pela sua chave. Nunca cole a chave na conversa com nenhuma IA: ela fica só nesse arquivo.</p>
+<div class="lbl2">Conteúdo do arquivo .env</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">OPENROUTER_API_KEY=cole-a-sua-chave-aqui</div></div>
+<h2>03 · A função de cada modelo</h2>
+<p>Quem olha pelo quê</p>
+<p>Claude: código, sistemas e automações.</p>
+<p>GPT: raciocínio, plano e problemas difíceis.</p>
+<p>Grok: pesquisa na internet, com a busca ligada e os links das fontes.</p>
+<p>Gemini: imagens, vídeos e documentos.</p>
+<p>DeepSeek: contas e análise de números.</p>
+<p>Kimi: documentos longos e contexto.</p>
+<p>Os seis conseguem fazer quase tudo. A função é o ângulo que você pede pra cada um olhar primeiro. Quer trocar? É só mudar o texto da função no prompt mestre.</p>
+<h2>04 · Cole o prompt mestre</h2>
+<p>O Claude Code monta o Conselho</p>
+<p>Abra o Claude Code dentro da pasta conselho (no Terminal: cd conselho e depois claude) e cole a mensagem abaixo. Ele cria o programa, o arquivo de regras e faz um teste.</p>
+<p>Os nomes com ~ e -latest são apelidos da OpenRouter: apontam sempre pra versão mais nova de cada família. Em 15/12/2026, por exemplo, o do Claude apontava pro Claude Opus 5.5 e o do Grok, pro Grok 4.7.</p>
+<div class="lbl2">Cole no Claude Code, dentro da pasta conselho</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monte nesta pasta um sistema chamado Conselho, que junta 6 modelos de IA pela OpenRouter. Eu não programo: explique cada passo em português simples.
+
+1. A chave da OpenRouter está no arquivo .env, na linha OPENROUTER_API_KEY. Nunca mostre a chave na tela nem copie ela pra outro arquivo.
+
+2. Crie o programa conselho.py, em Python, que usa a Responses API da OpenRouter (https://openrouter.ai/api/v1/responses) com estes 6 modelos e funções:
+- Claude (~anthropic/claude-opus-latest): código, sistemas e automações.
+- GPT (~openai/gpt-sol-latest): raciocínio, plano e problemas difíceis.
+- Grok (~x-ai/grok-latest): pesquisa na internet. Ligue pra ele a ferramenta {&quot;type&quot;: &quot;openrouter:web_search&quot;} e peça os links das fontes.
+- Gemini (~google/gemini-pro-latest): imagens, vídeos e documentos.
+- DeepSeek (~deepseek/deepseek-pro-latest): contas e análise de números.
+- Kimi (~moonshotai/kimi-pro-latest): documentos longos e contexto.
+
+3. Rodada 1: mande o meu pedido pros 6 ao mesmo tempo. Cada um recebe esta instrução: &quot;Responda olhando principalmente pela sua função. Diga o que você não sabe e nunca invente números, fatos ou fontes.&quot;
+
+4. Rodada 2 (revisão cruzada): mande pra cada modelo as respostas dos outros 5 e peça: &quot;Aponte os erros, o que ficou faltando e onde você discorda, em até 10 itens curtos.&quot;
+
+5. Salve tudo em respostas/AAAA-MM-DD-HHMM/, com um arquivo por modelo e por rodada, e mostre quanto a rodada custou se a resposta da API trouxer o custo. Se não trouxer, me diga pra conferir em openrouter.ai/activity.
+
+6. Se um modelo falhar, siga com os outros e avise qual falhou. Se a API recusar um apelido com ~, use o modelo que aparece em alias_target na lista https://openrouter.ai/api/v1/models.
+
+7. Crie as opções: --rapido (só a rodada 1) e --arquivo &lt;caminho&gt; (imagem ou PDF vai só pro Gemini; arquivo de texto, como .txt, .md ou .csv, entra no pedido de todos).
+
+8. Crie um CLAUDE.md com esta regra: quando eu escrever &quot;pergunte ao conselho: &lt;pedido&gt;&quot;, rode o conselho.py com o pedido, leia as respostas e as revisões e escreva a resposta final como maestro. Comece pelo que a maioria concorda, mostre onde eles discordam e quem tem razão, aponte o que ninguém cobriu e termine com uma recomendação clara. Salve como final.md na mesma pasta da rodada.
+
+9. Faça um teste com o pedido &quot;Quais são 3 jeitos de usar IA pra atender melhor os clientes de uma padaria?&quot; e me mostre a resposta final e o custo.</div></div>
+<h2>05 · Use o Conselho</h2>
+<p>No dia a dia</p>
+<p>Com o Claude Code aberto na pasta conselho, escreva o pedido começando com pergunte ao conselho:, como no exemplo.</p>
+<p>Pra uma pergunta simples, peça a versão rápida (pergunte ao conselho, só a rodada 1: …), que custa menos. Guarde o Conselho completo pro que vale a pena: decisão importante, plano de negócio, revisão de um texto ou de um código, pesquisa de mercado.</p>
+<div class="lbl2">Exemplo de pedido</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pergunte ao conselho: quero abrir uma loja online de roupas infantis. Quais são os 5 maiores riscos nos primeiros 6 meses e como eu evito cada um?</div></div>
+<h2>06 · Como funciona a revisão cruzada</h2>
+<p>Um revisa o outro</p>
+<p>Rodada 1: os seis respondem sozinhos, cada um pelo seu ângulo. Como nenhum vê a resposta do outro, eles não se copiam.</p>
+<p>Rodada 2: cada modelo lê as outras cinco respostas e aponta erros, lacunas e discordâncias. É aqui que aparece o número errado, a fonte que não existe ou o risco que ninguém citou.</p>
+<p>Resposta final: o Claude Code, como maestro, cruza tudo. O que todos concordam ganha mais confiança, a discordância aparece explicada e o que ninguém cobriu vira alerta. Não é voto da maioria: é uma análise.</p>
+<h2>07 · O atalho pronto: Fusion</h2>
+<p>Pra testar sem montar nada</p>
+<p>A própria OpenRouter tem uma versão pronta dessa ideia, o Fusion (em teste). Um painel de 1 a 8 modelos responde ao mesmo tempo, com busca na internet, e um modelo analista compara as respostas: o que eles concordam, onde se contradizem, o que só um viu e os pontos cegos.</p>
+<p>Pra ver funcionando, abra a página de testes em openrouter.ai/fusion. Pra usar no seu Conselho, peça ao Claude Code a mensagem abaixo.</p>
+<div class="lbl2">Cole no Claude Code (opcional)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie também o fusion.py: ele manda o meu pedido pra Responses API da OpenRouter com o modelo ~anthropic/claude-opus-latest e a ferramenta {&quot;type&quot;: &quot;openrouter:fusion&quot;} com tool_choice &quot;required&quot;. Nos parâmetros da ferramenta, ponha em analysis_models os 6 modelos do Conselho e em model o ~anthropic/claude-opus-latest. Salve a resposta em respostas/ e me mostre.</div></div>
+<p>Bônus: deixando o Conselho mais barato e mais forte
+Comece com 3</p>
+<p>Se 6 parecer muito, comece com Claude, GPT e Gemini. Depois entre com os outros, conforme a pergunta pedir.</p>
+<p>Versões mais baratas pra testar</p>
+<p>As famílias têm versões rápidas e baratas (no DeepSeek, por exemplo, o apelido ~deepseek/deepseek-flash-latest). Use nelas os testes e deixe as grandes pro que importa.</p>
+<p>Saiba quem respondeu</p>
+<p>Como os apelidos mudam sozinhos quando sai versão nova, o campo model da resposta mostra a versão exata que respondeu. Peça pro programa salvar isso junto.</p>
+<p>Você decide</p>
+<p>O Conselho pesquisa, compara e recomenda. A decisão, o envio e o dinheiro continuam com você.</p>
+<p>DICA DO GUTIN</p>
+<p>Não use o Conselho pra tudo. Pergunta do dia a dia o Claude resolve sozinho, mais rápido e mais barato. Chame os seis quando errar custa caro: uma decisão de negócio, um contrato, um plano de lançamento. E leia sempre a parte das discordâncias: é ali que está o que você não tinha pensado.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Página oficial</a><span>claude.com</span></li><li><a href="https://openrouter.ai/settings/keys">Chaves da OpenRouter Página oficial</a><span>openrouter.ai</span></li><li><a href="https://openrouter.ai/models">Lista de modelos e preços OpenRouter</a><span>openrouter.ai</span></li><li><a href="https://openrouter.ai/docs/guides/features/latest-resolution">Apelidos ~latest Documentação da OpenRouter</a><span>openrouter.ai</span></li><li><a href="https://openrouter.ai/docs/guides/features/server-tools/web-search">Busca na internet (web search) Documentação da OpenRouter</a><span>openrouter.ai</span></li><li><a href="https://openrouter.ai/docs/guides/routing/routers/fusion-router">Fusion Documentação da OpenRouter</a><span>openrouter.ai</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

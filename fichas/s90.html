@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s90 · Como instalar o ECC no Claude Code com segurança</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como instalar o ECC no Claude Code com segurança</h1><p class="meta-line"><span class="id">s90</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s90/obrigado">ver original</a></p><div class="raw"><p>O ECC (affaan-m/ECC no GitHub) é um pacote gratuito e de código aberto (licença MIT) que adiciona ao Claude Code um jeito organizado de trabalhar: planejar antes de construir, testar, revisar o próprio trabalho e lembrar do que importa. Em 15/12/2026 ele tinha 323 mil estrelas e tinha sido atualizado no mesmo dia.</p>
+<p>Segundo o próprio projeto, vêm 328 skills (receitas de trabalho que o Claude segue quando a tarefa pede), 72 agentes (ajudantes com uma função só, como revisar ou planejar), hooks (comandos que rodam sozinhos em certos momentos), memória e instintos (padrões que ele aprende com o uso) e o AgentShield, que confere a segurança da configuração do agente. Funciona melhor no Claude Code e tem versões pro Codex, o Cursor e outros.</p>
+<p>A real antes de instalar: o ECC é de terceiros, não da Anthropic. A documentação do Claude Code avisa que um plugin instalado pode rodar código no seu computador com as suas permissões. Por isso este guia vai devagar: testa num projeto só, começa sem hooks e só liga o resto depois de entender o que ele faz.</p>
+<p>Do zero ao primeiro teste</p>
+<h2>01 · Lê o README antes</h2>
+<p>E só baixa de fonte oficial</p>
+<p>A página inicial do projeto tem versão em português do Brasil (link nos links do guia). Lê pelo menos a parte de instalação e a tabela do que vem dentro.</p>
+<p>O próprio projeto avisa: só instala pelos canais oficiais (o repositório affaan-m/ECC, o pacote ecc-universal, o plugin ecc@ecc e o site ecc.tools). Cópias de terceiros não são revisadas e podem ter vírus.</p>
+<h2>02 · Confere os pré-requisitos</h2>
+<p>Node.js 18+, Git e Claude Code 2.1+</p>
+<p>O instalador precisa do Node.js 18 ou mais novo, do Git e do Claude Code 2.1 ou mais novo. Abre o terminal e roda os três comandos abaixo. Cada um tem que responder com um número de versão. Se algum disser que não encontrou o comando, instala o que falta antes de seguir.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">node --version
+git --version
+claude --version</div></div>
+<h2>03 · Escolhe um projeto de teste</h2>
+<p>Nada de instalar pra tudo de uma vez</p>
+<p>Separa uma pasta de projeto que não seja crítica, de preferência guardada no Git (assim dá pra ver e desfazer qualquer mudança). No terminal, entra nela com o cd e o caminho da pasta.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">cd caminho/da/pasta/do/projeto</div></div>
+<h2>04 · Simula antes de instalar</h2>
+<p>Não muda nada no seu computador</p>
+<p>O instalador tem um modo de simulação: ele mostra o que faria e onde, sem mudar nada. Lê o relatório com calma.</p>
+<p>O comando fixa a versão 2.2.3, a mesma do README em 15/12/2026. Pra saber se já saiu uma mais nova, roda npm view ecc-universal version e troca o número nos comandos.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx ecc-universal@2.2.3 setup --mode claude-plugin --scope local --hooks off --dry-run</div></div>
+<h2>05 · Instala só neste projeto, sem hooks</h2>
+<p>O teste de menor risco</p>
+<p>Agora o mesmo comando, sem a simulação. --scope local liga o ECC só nesta pasta, pra você, sem afetar os outros projetos. --hooks off deixa as skills e os comandos, mas desliga os comandos automáticos. O instalador pede uma confirmação antes de aplicar.</p>
+<p>Prefere responder às perguntas? Roda só npx ecc-universal@2.2.3 setup e escolhe Private project (onde instalar) e Off (os hooks).</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx ecc-universal@2.2.3 setup --mode claude-plugin --scope local --hooks off</div></div>
+<h2>06 · Confere o que entrou</h2>
+<p>Antes de usar</p>
+<p>Abre o Claude Code nessa pasta e digita /plugin. Na aba Installed, o ecc@ecc tem que aparecer com o escopo local. No terminal, o comando abaixo lista tudo o que o plugin trouxe: skills, comandos, agentes e hooks.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin details ecc</div></div>
+<h2>07 · Uma semana só com as skills</h2>
+<p>Usa, anota, decide</p>
+<p>Começa pelas skills, que são só instruções: elas mudam o jeito do Claude trabalhar, mas não rodam nada sozinhas. Um bom primeiro teste, pelo próprio README, é pedir um plano antes de construir: /ecc:plan seguido do que você quer fazer.</p>
+<p>Não sabe quais skills servem pra você? Pede pro Claude escolher com você. No fim da semana, decide: fica ou tira.</p>
+<div class="lbl2">Prompt · no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Estou testando o plugin ECC neste projeto. Olhe o projeto e as skills do ECC que estão disponíveis e me indique as 3 mais úteis pra mim agora. Para cada uma, explique em português simples o que ela faz e me dê um exemplo de pedido pra eu testar. Não instale nem mude nada.</div></div>
+<h2>08 · Antes de ligar a memória, revisa os hooks</h2>
+<p>Eles rodam comandos</p>
+<p>A memória e os instintos do ECC funcionam por hooks, comandos que rodam sozinhos em certos momentos (antes de um comando, no fim da sessão). Como eles rodam com o seu acesso, lê o que fazem antes de ligar. A lista está no arquivo hooks/hooks.json do repositório (link nos links do guia), e o Claude pode te explicar.</p>
+<p>Gostou do que leu? Roda o instalador de novo trocando --hooks off por --hooks minimal, o nível mais leve. Rodar de novo atualiza a instalação que já existe.</p>
+<div class="lbl2">Prompt · no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia o arquivo hooks/hooks.json do plugin ECC instalado neste projeto. Para cada hook, me explique em português simples: quando ele roda, o que ele executa, se ele mexe em arquivos, se acessa a internet e se pode apagar alguma coisa. No fim, me diga quais você deixaria desligados e por quê. Não altere nada.</div></div>
+<h2>09 · Não gostou? Desfaz</h2>
+<p>Pela documentação do Claude Code</p>
+<p>Dentro do Claude Code, /plugin → aba Installed → ecc@ecc → Uninstall. Ou, no terminal, o comando abaixo, com o mesmo escopo da instalação. Depois, fecha e abre de novo as sessões do Claude Code que estavam abertas.</p>
+<p>Segundo a documentação, os arquivos do plugin ficam em ~/.claude/plugins/cache/ por 14 dias antes de sumirem sozinhos. Quer apagar na hora? Apaga a pasta do ECC dentro dela.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin uninstall ecc@ecc --scope local</div></div>
+<p>Bônus: o que o próprio projeto recomenda
+Um jeito de instalar só</p>
+<p>O README pede pra não empilhar instalações: escolhe um caminho (o instalador guiado ou os comandos de plugin do Claude Code) e fica nele. Instalar duas vezes no mesmo lugar duplica skills, comandos e hooks.</p>
+<p>AgentShield e o guia de segurança</p>
+<p>O ECC traz o AgentShield, que confere prompts, hooks, conexões (MCP), permissões e senhas expostas na configuração do agente. O projeto também tem um guia de segurança (em inglês) sobre esses riscos. Os dois estão nos links.</p>
+<p>DICA DO GUTIN</p>
+<p>Repositório com muita estrela não é garantia de nada, é só popularidade. Antes de deixar qualquer pacote mexer no seu Claude Code, lê o que ele faz, testa num projeto que você pode estragar e liga uma coisa de cada vez. Se não fez diferença em uma semana, tira.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/affaan-m/ECC">ECC Repositório no GitHub</a><span>github.com</span></li><li><a href="https://github.com/affaan-m/ECC/blob/main/docs/pt-BR/README.md">README em português do Brasil GitHub</a><span>github.com</span></li><li><a href="https://github.com/affaan-m/ECC/blob/main/hooks/hooks.json">Lista dos hooks (hooks.json) GitHub</a><span>github.com</span></li><li><a href="https://github.com/affaan-m/ECC/blob/main/the-security-guide.md">Guia de segurança do ECC GitHub (em inglês)</a><span>github.com</span></li><li><a href="https://ecc.tools">Site do ECC ecc.tools</a><span>ecc.tools</span></li><li><a href="https://code.claude.com/docs/en/plugins/security">Segurança de plugins Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Instalar e gerenciar plugins Documentação do Claude Code</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

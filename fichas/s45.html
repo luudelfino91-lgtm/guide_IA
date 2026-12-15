@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s45 · As 4 skills grátis que fazem o Claude criar documentários</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 4 skills grátis que fazem o Claude criar documentários</h1><p class="meta-line"><span class="id">s45</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s45/obrigado">ver original</a></p><div class="raw"><p>Uma skill é uma pastinha de instruções que ensina o Claude a fazer um trabalho específico. Estas 4 ensinam o Claude Code a pegar um tema, pesquisar, escrever o roteiro, gerar a narração e montar o vídeo inteiro no seu computador.</p>
+<p>Somando, são 29 estilos: 1 de argila (clay-doc), 1 de papel rasgado (papercut), 3 da vox-style-suite (mapa antigo, mural de jornal e mesa de época) e 24 da docuframe. As 4 são grátis e abertas (licença MIT).</p>
+<p>O que você precisa saber antes: elas rodam no Claude Code, que pede um plano pago do Claude, e cada uma precisa de alguns programas grátis no computador (listados em cada passo). Os projetos são novos e feitos por pessoas independentes, não pela Anthropic. As instruções delas são em inglês, mas você pode pedir em português.</p>
+<p>Instale e faça o seu primeiro documentário</p>
+<h2>01 · clay-doc: um filme inteiro de argila</h2>
+<p>github.com/joshpocock/clay-doc</p>
+<p>Você dá uma história real e recebe um minidocumentário de mais ou menos 1 minuto, em formato deitado (16:9), com bonecos e cenários de massinha. O Claude pesquisa, mostra a fonte de cada fato, escreve a narração e monta cada cenário em código dentro do Blender (programa grátis de 3D). Não usa gerador de imagem nem de vídeo.</p>
+<p>Precisa ter: Blender 4.2 ou mais novo, ffmpeg, Pillow e Node.js (pra voz grátis). No Mac, os comandos estão no bloco abaixo. O autor avisa que testou no Windows e que o caminho do Mac ainda não foi testado. Com placa de vídeo é rápido; sem ela, a versão final leva horas.</p>
+<p>Pra instalar, cole este pedido no Claude Code. Ele instala, roda a checagem (READY) e o teste (SELFTEST PASS). Depois, abra uma sessão nova do Claude Code.</p>
+<div class="lbl2">Instalar e primeiro filme</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 0. No Mac, instale os programas no Terminal:
+brew install --cask blender
+brew install ffmpeg
+pip install pillow
+
+# 1. Cole no Claude Code pra instalar:
+https://github.com/joshpocock/clay-doc
+Install this skill, run its doctor and its selftest, then show me the selftest frame.
+
+# 2. Numa sessão nova, o primeiro filme:
+/clay-doc a enchente de melaço de Boston em 1919</div></div>
+<h2>02 · papercut: papel rasgado que se mexe</h2>
+<p>github.com/basharmokdad/papercut</p>
+<p>Um tema entra e sai um vídeo vertical de 30 a 60 segundos, no visual de colagem: fotos reais de arquivo recortadas (só domínio público, do Wikimedia Commons, com crédito automático), manchetes que aparecem palavra por palavra, carimbos, mapas, documentos datilografados e som de papel. Sem gerador de imagem ou vídeo e sem créditos.</p>
+<p>Precisa ter: Python 3.10 ou mais novo, Node 18 ou mais novo, FFmpeg e git. O instalador baixa a voz grátis (uns 330 MB). A voz pronta soa um pouco robótica: pra um vídeo que vai pro ar, o autor recomenda gravar a narração você mesmo.</p>
+<p>Rode os comandos abaixo no Terminal (Mac). Depois é só pedir ao Claude Code.</p>
+<div class="lbl2">Instalar e primeiro vídeo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># No Terminal:
+git clone https://github.com/basharmokdad/papercut
+cd papercut
+./setup.sh
+ln -s &quot;$(pwd)&quot; ~/.claude/skills/papercut
+
+# Depois, no Claude Code:
+Faz um vídeo papercut sobre o primeiro bug de computador.</div></div>
+<h2>03 · vox-style-suite: mapa antigo, mural de jornal e mesa de época</h2>
+<p>github.com/mrgoraya/vox-style-suite</p>
+<p>Três visuais num kit só, que dá pra misturar por capítulo: atlas map (mapa antigo gravado, rotas tracejadas que se desenham no ritmo da voz, números recortados), paper wall (parede de papel com datas marcadas, recortes de jornal e barbante vermelho ligando pistas) e warm desk (vertical, com fotos de cinema, cortes rápidos, palavras grandes e legenda palavra por palavra). Tem 6 temas de cor, 8 vozes de IA grátis e vai de um vídeo curto de 15 segundos a documentários de mais de 30 minutos.</p>
+<p>Precisa ter: Node 20 ou mais novo com um projeto do Remotion (npx create-video@latest), Python 3 com numpy e Pillow, e ffmpeg. As imagens realistas saem do Nano Banana, do Google: com uma chave paga da API do Gemini o plugin gera sozinho; sem ela, o Claude gera grátis no app do Gemini pelo seu Chrome, com a extensão Claude in Chrome.</p>
+<p>Os dois comandos abaixo você digita dentro do Claude Code. Antes de começar, ele te pergunta tema, duração, estilo, cor, formato e voz.</p>
+<div class="lbl2">Instalar e primeiro vídeo (dentro do Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add mrgoraya/vox-style-suite
+/plugin install vox-style-suite@think-with-mr-vox
+
+# Depois:
+Faz um vídeo de 3 minutos no estilo Vox sobre o Canal de Suez, misturando o atlas map e o paper wall.</div></div>
+<h2>04 · docuframe: escolha entre 24 estilos</h2>
+<p>github.com/moiensaboohi/docuframe</p>
+<p>Dá um tema ou um roteiro e recebe o documentário pronto no estilo que escolher: o filme (deitado, até 30 minutos, com cortes vertical e quadrado), legendas que batem com a narração e um pacote pro YouTube com títulos, descrição com capítulos e fontes, e 3 capas. Cada fato vem com fonte.</p>
+<p>Os 24 estilos se dividem em dois grupos. Modernos: studio-light, studio-dark, liquid-glass, liquid-glass-night, slides-classic, slides-color, swiss-grid, soft-minimal e midnight-minimal. Clássicos: evidence-board, editorial-collage, flat-explainer, minimal-mono, archive-documentary, briefing-room, vintage-atlas, newsroom, case-file, lab-notebook, tech-graphite, pastel-pop, bold-poster, cinematic-dark e riso-print.</p>
+<p>Precisa ter: Node.js (pro comando de instalar), Python e ffmpeg. Na primeira vez, o Claude instala o motor e roda o docuframe doctor, que confere tudo e mostra o que falta. A voz grátis fala português. É uma versão de prévia (0.1).</p>
+<div class="lbl2">Instalar e primeiro documentário</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># No Terminal:
+npx skills add moiensaboohi/docuframe
+
+# Ou dentro do Claude Code:
+/plugin marketplace add moiensaboohi/docuframe
+/plugin install docuframe@docuframe
+
+# Depois, no Claude Code:
+Faz um documentário de 2 minutos sobre a enchente de melaço de Boston em 1919, no estilo vintage-atlas. Me mostra as imagens de aprovação antes de gerar o vídeo.</div></div>
+<p>Bônus: como sair com um vídeo bom
+Comece por uma só</p>
+<p>Quer o mais simples de instalar? Comece pela docuframe (um comando) ou pela vox-style-suite (dois). A clay-doc é a mais bonita, mas é a que mais pesa no computador.</p>
+<p>Escolha uma história com virada</p>
+<p>A clay-doc recomenda história real com um relógio (algo acontecendo agora), um número e uma virada. A enchente de melaço de Boston, em 1919, é o exemplo que aparece em mais de uma delas.</p>
+<p>Aprove antes de gerar</p>
+<p>Peça pra ver o roteiro e uma imagem por cena antes do vídeo final (a clay-doc e a docuframe já fazem isso sozinhas). Corrija ali: gerar de novo depois leva bem mais tempo.</p>
+<p>Confira os fatos</p>
+<p>As skills pedem fonte pra cada fato, mas o vídeo é seu: leia as fontes antes de publicar.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente usar as 4 no primeiro dia. Escolha um estilo que combina com o seu perfil, faça um vídeo de 1 minuto sobre um assunto que o seu público já ama e grave a narração com a sua voz. O estilo chama atenção; a sua voz é o que faz a pessoa te seguir.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/joshpocock/clay-doc">clay-doc Skill no GitHub (MIT)</a><span>github.com</span></li><li><a href="https://github.com/basharmokdad/papercut">papercut Skill no GitHub (MIT)</a><span>github.com</span></li><li><a href="https://github.com/mrgoraya/vox-style-suite">vox-style-suite Plugin no GitHub (MIT)</a><span>github.com</span></li><li><a href="https://github.com/moiensaboohi/docuframe">docuframe Skill no GitHub (MIT)</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/Dg7tCeuoR54/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
