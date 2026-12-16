@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s96 · O sistema de YouTube inteiro com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O sistema de YouTube inteiro com o Claude</h1><p class="meta-line"><span class="id">s96</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s96/obrigado">ver original</a></p><div class="raw"><p>A ideia é um canal de desenhos sem rosto: um personagem fixo, uma história curta por episódio, e o Claude cuidando da parte que mais cansa, que é escrever, planejar e organizar. Os vídeos saem de um app grátis que roda no seu próprio PC, o WanGP.</p>
+<p>Divisão de tarefas, pra ficar claro: o Claude escreve (roteiro, prompts das cenas, títulos, descrição, calendário) e lê os seus números. Quem gera o vídeo e a imagem é o WanGP. O Claude não gera vídeo nem imagem sozinho.</p>
+<p>Sem promessa de views nem de dinheiro: o resultado depende do nicho, da constância e das regras do YouTube, que estão no passo 6.</p>
+<p>O sistema, passo a passo</p>
+<h2>01 · 1. Instale o app de vídeo</h2>
+<p>WanGP: grátis, de código aberto, no seu PC</p>
+<p>O WanGP é um estúdio de IA que gera vídeo, imagem, voz e música no seu computador, sem pagar por crédito. Tem mais de 13 mil estrelas no GitHub (conferido em 16/12/2026) e o próprio projeto avisa que é grátis pra usar em casa ou no trabalho.</p>
+<p>O que o PC precisa: placa de vídeo NVIDIA (da GTX 10 pra cima) ou AMD (RDNA 2 pra cima). Alguns modelos rodam com só 4 GB de memória de vídeo e 8 GB de RAM, mas quanto mais, mais rápido. Mac não está na lista de placas suportadas.</p>
+<p>Jeito mais fácil: no Windows, o WanGP Manager (app oficial, ainda experimental) instala tudo sozinho e escolhe o perfil certo pra sua placa. Outra opção é o Pinokio (pinokio.computer), procurando o script wan2gp. Quem prefere fazer à mão usa os scripts que vêm no projeto: scripts\install.bat pra instalar e scripts\run.bat pra abrir (no Linux, os .sh).</p>
+<div class="lbl2">Instalação à mão no Windows (terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/deepbeepmeep/Wan2GP.git
+cd Wan2GP
+scripts\install.bat</div></div>
+<p>O app abre no navegador. Na primeira vez ele baixa os modelos que você escolher, então reserve espaço no disco.</p>
+<h2>02 · 2. Crie o personagem e a bíblia do canal</h2>
+<p>Prompt 1 · no Claude (site, app ou celular)</p>
+<p>Antes de qualquer vídeo, o Claude monta a bíblia do canal: quem é o personagem, como ele é por fora, o tom das histórias e pra quem é. É isso que faz todos os episódios parecerem do mesmo canal.</p>
+<div class="lbl2">Prompt 1 · bíblia do canal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero criar um canal de YouTube de desenhos curtos, sem rosto, com um personagem fixo.
+Nicho: [ex.: histórias de bichos para crianças de 4 a 8 anos]
+Idioma: português do Brasil
+
+Monte a bíblia do canal:
+1. 3 opções de personagem principal (nome, espécie, personalidade, o que ele quer)
+2. A aparência dele em uma frase fixa em inglês, pra eu repetir em todo prompt de vídeo (cores, roupa, detalhes)
+3. O cenário principal e 2 secundários
+4. O tom das histórias e a lição de cada uma
+5. Duração ideal de cada episódio e quantos por semana
+6. 10 ideias de episódio
+
+Me faça perguntas antes, se faltar alguma informação.</div></div>
+<p>Guarde a frase de aparência do personagem: ela entra em todo prompt de cena e evita que ele mude de cara entre os episódios.</p>
+<h2>03 · 3. Escreva a semana inteira</h2>
+<p>Prompts 2 e 3 · roteiros e cenas</p>
+<p>Com a bíblia pronta, peça os 7 episódios de uma vez. O Claude devolve a história de cada um e o prompt de cada cena, já em inglês, que é como os modelos de vídeo entendem melhor.</p>
+<div class="lbl2">Prompt 2 · roteiros da semana</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a bíblia do canal acima.
+Escreva 7 episódios para esta semana. Para cada um:
+- Título provisório
+- A história em 4 a 6 frases, com começo, problema e final com lição
+- O texto da narração em português (até 120 palavras)
+- 3 a 5 cenas, cada uma com:
+  - o que acontece
+  - o prompt da cena em inglês para um gerador de vídeo: comece com a frase de aparência do personagem, depois ação, cenário, luz, ângulo da câmera e estilo
+  - duração (5 a 8 segundos)
+
+Nada de clipes soltos: cada episódio é uma história completa.</div></div>
+<p>Prompt 3 · revisão das cenas: “Revise os prompts das cenas: o personagem está igual em todas? Alguma cena pede algo difícil de gerar (muitas pessoas, texto escrito, mãos)? Reescreva só as que tiverem problema.”</p>
+<h2>04 · 4. Título, descrição, tags e thumbnail</h2>
+<p>Prompt 4 · o pacote de cada episódio</p>
+<p>O Claude escreve o pacote e você escolhe. A thumbnail é uma imagem: o Claude escreve o prompt e a imagem sai do WanGP, que também tem modelos de imagem (Flux, Qwen Image e outros).</p>
+<div class="lbl2">Prompt 4 · pacote do episódio</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Para cada um dos 7 episódios, escreva:
+1. 3 opções de título com até 60 caracteres, sem mentir sobre o que acontece no vídeo
+2. A descrição (3 a 4 frases) com o número do episódio
+3. 5 tags
+4. O prompt da thumbnail em inglês: um close do personagem com uma emoção forte, fundo simples, sem nenhum texto na imagem
+5. Um texto curto de até 3 palavras pra eu escrever por cima da thumbnail, se fizer sentido</div></div>
+<p>Thumbnail com texto escrito pela IA costuma errar letra. Gere a imagem sem texto e escreva por cima num editor como o Canva.</p>
+<h2>05 · 5. A fila da noite</h2>
+<p>Prompt 5 · o Claude Code manda tudo pro WanGP</p>
+<p>Sem nada técnico: copie cada prompt de cena no WanGP e use o botão de pôr na fila. A fila gera um vídeo atrás do outro, e você pode ir dormir.</p>
+<p>Com o Claude mandando sozinho: o WanGP tem uma porta de conexão pra agentes de IA (MCP). Ligue em Configuration &gt; Agents &gt; Enable MCP with Web UI e reinicie o app. Depois, no Claude Code (vem nos planos pagos do Claude), conecte o WanGP com o comando abaixo. O endereço padrão aparece na tela quando o WanGP abre.</p>
+<div class="lbl2">No terminal, com o WanGP aberto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http wangp http://127.0.0.1:8000/mcp</div></div>
+<p>Prompt 5 · fila da noite (no Claude Code): “Pegue os 7 episódios do arquivo roteiros.md e mande cada cena pra fila do WanGP, na ordem, com 6 segundos cada. No fim, me diga em que pasta ficou cada vídeo, separado por episódio.”</p>
+<p>Antes, salve os roteiros do prompt 2 num arquivo roteiros.md, na pasta onde você abriu o Claude Code.</p>
+<p>A fila do WanGP é a mesma pra você e pro Claude: o que ele manda aparece na tela, e você pode cancelar qualquer item.</p>
+<h2>06 · 6. Deixe o canal com a sua cara</h2>
+<p>O que o YouTube pede pra monetizar</p>
+<p>O YouTube não monetiza o que ele chama de conteúdo inautêntico: vídeo repetitivo, feito em série a partir de um molde, sem valor pra quem assiste. Também não monetiza vídeo reaproveitado de outros canais sem mudança de verdade. Por isso:</p>
+<p>O mesmo personagem em todo episódio, porque é ele que faz a pessoa voltar. Uma história de verdade, com lição, nada de clipes soltos. A sua voz ou uma narração, com o texto que o Claude escreveu. Uma agenda de postagem clara, que o Claude monta no prompt 6.</p>
+<p>Conteúdo para crianças: em todo vídeo o YouTube pergunta se ele é feito pra crianças. Se for, marque que é. Conteúdo realista feito com IA: cena realista que nunca aconteceu precisa do aviso de conteúdo alterado ou sintético na hora de subir. Desenho claramente animado não precisa.</p>
+<div class="lbl2">Prompt 6 · calendário do mês</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monte o calendário de postagem do próximo mês para o canal: dias e horários fixos, qual episódio sai em cada dia, e um lembrete do que revisar antes de publicar (personagem igual, narração, título, thumbnail, marcação de conteúdo para crianças). Entregue em tabela.</div></div>
+<h2>07 · 7. O Claude lê os números</h2>
+<p>Prompts 7 e 8 · relatório e próxima semana</p>
+<p>No YouTube Studio, abra Análises e entre no Modo avançado. Escolha o período (por exemplo, os últimos 28 dias) e use o botão de exportar pra baixar o relatório. Depois é só anexar o arquivo numa conversa com o Claude.</p>
+<div class="lbl2">Prompt 7 · leitura do relatório</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Anexei o relatório do meu canal dos últimos 28 dias.
+1. Compare cada vídeo em retenção, cliques na thumbnail e inscritos ganhos
+2. Mostre os 3 que foram melhor e os 3 que foram pior, com o motivo provável
+3. Diga o que eu devo repetir e o que devo parar de fazer
+Use só os números do arquivo. Se faltar alguma coluna, me avise em vez de inventar.</div></div>
+<p>Prompt 8 · próxima semana: “Com base nessa análise e na bíblia do canal, escreva os próximos 7 episódios seguindo o mesmo formato do prompt 2, puxando pro que funcionou.”</p>
+<p>Bônus: pra não travar no começo
+Comece pequeno</p>
+<p>Faça 3 episódios inteiros antes de pensar em 7 por semana. Você aprende mais com 3 prontos do que com 20 pela metade.</p>
+<p>Um projeto no Claude</p>
+<p>Crie um projeto no Claude e cole a bíblia do canal nas instruções. Assim todo chat novo já conhece o personagem.</p>
+<p>PC fraco?</p>
+<p>Gere em resolução menor e cenas de 5 segundos. Deixe a fila rodando à noite, que é quando o PC está livre.</p>
+<p>Personagem mudando de cara</p>
+<p>Use sempre a mesma frase de aparência no começo do prompt e, se o modelo aceitar, uma imagem de referência do personagem.</p>
+<p>DICA DO GUTIN</p>
+<p>O que segura um canal desses não é o vídeo bonito, é o personagem. Gaste a primeira semana só na bíblia do canal e em 3 episódios bem feitos. Depois peça pro Claude: o que faria uma criança pedir pra ver o próximo episódio do Tito? A resposta vira a sua pauta.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/deepbeepmeep/WanGP">WanGP no GitHub O app de vídeo grátis</a><span>github.com</span></li><li><a href="https://github.com/deepbeepmeep/WanGP/blob/main/docs/API.md">WanGP: conexão com agentes (MCP) Documentação do WanGP</a><span>github.com</span></li><li><a href="https://pinokio.computer/">Pinokio Instalador de apps de IA</a><span>pinokio.computer</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar MCP no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://support.google.com/youtube/answer/1311392">Regras de monetização do YouTube Ajuda do YouTube</a><span>support.google.com</span></li><li><a href="https://support.google.com/youtube/answer/14328491">Aviso de conteúdo alterado ou sintético Ajuda do YouTube</a><span>support.google.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

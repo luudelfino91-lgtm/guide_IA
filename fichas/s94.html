@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s94 · Como editar seus vídeos com o Claude, passo a passo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como editar seus vídeos com o Claude, passo a passo</h1><p class="meta-line"><span class="id">s94</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s94/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: você grava, solta o vídeo bruto numa pasta e pede. O Claude tira as pausas e as regravações, põe legenda e animação, e devolve o vídeo pronto, no estilo dos vídeos que você mostrou pra ele.</p>
+<p>Isso roda no Claude Code, que fica dentro do app de desktop do Claude, na aba Code. É ele que consegue abrir uma pasta do seu computador, instalar programas e gerar o vídeo final. Não precisa saber programar: você conversa, ele faz.</p>
+<p>Um detalhe importante: o Claude não assiste o vídeo como a gente. Ele lê a transcrição da fala e olha algumas imagens tiradas do vídeo. É por isso que o passo 3 instala as ferramentas que fazem essa parte.</p>
+<p>O passo a passo</p>
+<h2>01 · Passo 1: baixe o app de desktop</h2>
+<p>Não a versão do navegador</p>
+<p>Baixe o app do Claude pra Mac ou Windows em claude.com/download, abra e entre com a sua conta. Depois clique na aba Code, no topo da barra lateral.</p>
+<p>Por que o app? No navegador, o Claude não mexe nos arquivos do seu computador. No app, a aba Code trabalha numa pasta sua: lê o vídeo bruto, roda os programas de edição e salva o vídeo pronto ali mesmo.</p>
+<p>A aba Code pede um plano pago do Claude: Pro, Max, Ultra, Team ou Enterprise. No plano grátis aparece o pedido pra assinar.</p>
+<h2>02 · Passo 2: crie 2 pastas</h2>
+<p>Uma dentro da outra</p>
+<p>Crie uma pasta chamada videos (em Documentos, por exemplo) e, dentro dela, uma pasta chamada projetos. É na pasta projetos que vão os seus vídeos brutos.</p>
+<p>No app, na aba Code, escolha o ambiente Local (o primeiro controle embaixo da caixa de mensagem), clique no controle da pasta ao lado, em Open folder…, e escolha a pasta videos. A partir daí, ela é a área de trabalho do Claude.</p>
+<h2>03 · Passo 3: mande o prompt de instalação</h2>
+<p>O Claude instala as próprias ferramentas de edição</p>
+<p>Copie e mande o prompt abaixo. Ele instala três ferramentas grátis: o yt-dlp, que baixa vídeos da internet; o Whisper, que transcreve a fala; e o FFmpeg, que corta, junta e gera o vídeo.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instala e configura estas ferramentas pra eu baixar, transcrever e analisar vídeos de referência:
+
+yt-dlp: https://github.com/yt-dlp/yt-dlp
+Whisper: https://github.com/openai/whisper
+
+Instala também o FFmpeg, se precisar. Antes, me explica o que vai fazer. No fim, testa tudo.</div></div>
+<p>O Claude pede a sua permissão antes de rodar os comandos. Leia o que ele vai fazer e aprove. Se algo falhar, mande o erro pra ele e peça pra resolver.</p>
+<h2>04 · Passo 4: mostre de 3 a 5 vídeos que você ama</h2>
+<p>Ele estuda o estilo e cria a sua skill de edição</p>
+<p>Escolha de 3 a 5 vídeos com o estilo de edição que você quer: o ritmo dos cortes, o tipo de legenda, os zooms, as animações. Cole os links no lugar indicado e mande o prompt.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Estuda estes vídeos de referência:
+[COLA OS LINKS AQUI]
+
+Analisa os cortes, o ritmo, as legendas, os zooms, as animações e as transições. Usa estes materiais pra escolher e instalar as ferramentas de edição certas:
+
+https://github.com/browser-use/video-use
+https://github.com/heygen-com/hyperframes
+https://github.com/remotion-dev/skills
+https://github.com/CloudAI-X/threejs-skills
+https://github.com/zhuyansen/awesome-claude-video-skills
+
+Cria uma skill de edição de vídeo reutilizável, que siga esse estilo, e salva em .claude/skills/meu-editor-de-video/SKILL.md, dentro desta pasta. Antes de instalar qualquer coisa, me mostra o que escolheu e por quê.</div></div>
+<p>Use os vídeos só pra estudar o estilo. Não reposte vídeo de outra pessoa.</p>
+<h2>05 · O que acontece depois: o Claude aprende o seu estilo</h2>
+<p>E salva como uma skill de edição sua</p>
+<p>Uma skill é um arquivo de instruções (o SKILL.md) que o Claude guarda e usa sempre que você pede aquele tipo de tarefa. Aqui ela fica em videos/.claude/skills/meu-editor-de-video/.</p>
+<p>Dentro dela, o Claude anota o que percebeu nos seus vídeos de referência. Por exemplo: corte nas pausas e nos erros, legenda curta de poucas palavras, zoom nas frases importantes, som nas transições, imagem de apoio nas explicações longas, final com gancho em vez de tchau. Abra o arquivo e corrija o que quiser: é só texto.</p>
+<p>Pra chamar a skill direto, digite /meu-editor-de-video na caixa de mensagem.</p>
+<h2>06 · Passo 5: grava, solta e pede</h2>
+<p>Ponha o vídeo bruto na pasta projetos</p>
+<p>Grave o seu vídeo, arraste o arquivo pra pasta projetos e mande o prompt abaixo.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Edita o meu vídeo bruto que está na pasta projetos usando a minha nova skill de edição. Tira as regravações e as pausas, põe legenda e animações que façam sentido. Me mostra o plano de edição antes de gerar o vídeo.</div></div>
+<p>O Claude mostra o plano: o que vai cortar, onde entra legenda e animação. Aprove ou peça mudanças na conversa (&quot;deixa a legenda maior&quot;, &quot;tira o zoom do começo&quot;). Depois ele gera o vídeo final e salva na pasta, junto do bruto.</p>
+<p>Bônus: pra edição sair melhor
+Peça sempre o plano antes</p>
+<p>Gerar o vídeo demora. Aprovar o plano antes evita refazer tudo por causa de um detalhe.</p>
+<p>Grave já pensando no corte</p>
+<p>Errou? Faça uma pausa e repita a frase inteira. O Claude acha a melhor versão de cada frase pela transcrição e tira o resto.</p>
+<p>Algumas ferramentas pedem conta própria</p>
+<p>O video-use, por exemplo, transcreve com a ElevenLabs e pede uma chave de API de lá. Se não quiser criar conta, peça ao Claude pra usar o Whisper, que roda no seu computador.</p>
+<p>Melhore a skill a cada vídeo</p>
+<p>Não gostou de algo? Diga o que mudar e peça: atualiza a minha skill de edição com isso. O próximo vídeo já sai do jeito novo.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece com um vídeo curto, de um minuto, e escolha referências bem parecidas entre si. Quanto mais claro o estilo, melhor a skill. Depois de dois ou três vídeos corrigindo a skill, a edição sai quase pronta de primeira.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/download">Baixar o app do Claude Mac e Windows</a><span>claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Primeiros passos no app (aba Code) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">O que são skills Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp Baixa vídeos · 216 mil estrelas</a><span>github.com</span></li><li><a href="https://github.com/openai/whisper">Whisper Transcreve a fala · 115 mil estrelas</a><span>github.com</span></li><li><a href="https://ffmpeg.org/download.html">FFmpeg Corta e gera o vídeo</a><span>ffmpeg.org</span></li><li><a href="https://github.com/browser-use/video-use">video-use Edita o vídeo bruto com o Claude Code · 32 mil estrelas</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames Animações e vídeo em HTML · 107 mil estrelas</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/skills">Remotion skills Skills oficiais do Remotion · 9,5 mil estrelas</a><span>github.com</span></li><li><a href="https://github.com/CloudAI-X/threejs-skills">Three.js skills Animações em 3D · 5,3 mil estrelas</a><span>github.com</span></li><li><a href="https://github.com/zhuyansen/awesome-claude-video-skills">Awesome Claude Video Skills Lista de skills de vídeo · 3,9 mil estrelas</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

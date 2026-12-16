@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>s99 · Globo de neve interativo com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Globo de neve interativo com o Claude</h1><p class="meta-line"><span class="id">s99</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/s99/obrigado">ver original</a></p><div class="raw"><p>A ideia: o cliente entra no site da sua loja, arrasta o globo de um lado pro outro, a neve sobe e, quando ela assenta, a casinha some e aparece o cupom de Natal. Sacudiu de novo, a casa volta.</p>
+<p>São duas ferramentas. Um gerador de imagem faz as duas fotos do globo (com a casa e vazio), porque o Claude não gera imagem. Aqui foi o Nano Banana, que você usa no app do Gemini ou no Higgsfield. O Claude monta a página interativa (o que ele chama de artifact): a neve, a sacudida e o cupom. Funciona até no plano grátis.</p>
+<p>Antes de tudo: crie o cupom de verdade na plataforma da sua loja. O globo só mostra o código; quem dá o desconto é a loja. O NATAL15 do carrossel é só um exemplo.</p>
+<p>O passo a passo</p>
+<h2>01 · Prompt 1: o globo com a casa</h2>
+<p>No gerador de imagem (Nano Banana)</p>
+<p>É o prompt exato da imagem do carrossel. Troque a casa pelo que combina com a sua marca (a vitrine da loja, o seu produto em miniatura, um chalé), mas mantenha o resto: fundo liso, globo no centro e nada de texto.</p>
+<div class="lbl2">Prompt 1 (gerador de imagem)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Foto de produto ultrarrealista, formato vertical 4:5. Um globo de neve de vidro transparente no centro da imagem, sobre uma base de vidro grosso com ondas esculpidas, contra um fundo azul-marinho bem escuro e liso. Dentro do globo: uma casa clássica de três andares, de pedra clara, com telhado de ardósia azul-acinzentado, janelas acesas com luz amarela quente e uma porta iluminada, cercada por pinheiros pequenos cobertos de neve, sobre um chão de neve fofa com ondulações. Reflexos suaves de estúdio no vidro, no alto à esquerda. Iluminação de estúdio, sombras suaves, muito detalhe. Sem texto, sem letras, sem números e sem logotipos em lugar nenhum, inclusive na base.</div></div>
+<h2>02 · Prompt 2: o mesmo globo, vazio</h2>
+<p>No gerador de imagem, com a imagem 1 anexada</p>
+<p>Anexe a imagem do prompt 1 e mande este. O segredo do efeito está aqui: vidro, reflexos, base e fundo no mesmo lugar. Assim, quando a casa some na página, parece que ela sumiu dentro do globo.</p>
+<p>Confira pondo uma imagem em cima da outra (no celular, passe de uma pra outra na galeria): se o globo &quot;pular&quot;, gere de novo.</p>
+<div class="lbl2">Prompt 2 (gerador de imagem)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a imagem anexada. Gere exatamente a mesma foto, com o mesmo globo, o mesmo vidro, os mesmos reflexos, a mesma base, o mesmo chão de neve e o mesmo fundo azul-marinho, no mesmo lugar, no mesmo tamanho e com o mesmo enquadramento. A única diferença: tire a casa, os pinheiros e os flocos soltos no ar de dentro do globo. O interior fica vazio, só com o chão de neve. Sem texto, sem letras, sem números e sem logotipos.</div></div>
+<h2>03 · Antes do Claude: ligue a criação de arquivos</h2>
+<p>Uma vez só, nas configurações</p>
+<p>Pra montar a página, o Claude precisa da opção de criar e editar arquivos ligada. Fica nas Configurações, na parte de recursos (em inglês: Settings › Capabilities › Create and edit files). Em conta de empresa, quem liga é o dono da conta.</p>
+<p>Mande os prompts 3 a 7 na mesma conversa, um de cada vez, e só passe pro próximo quando o anterior estiver bom. Anexe as duas imagens no prompt 3.</p>
+<h2>04 · Prompt 3: o globo e a máscara da neve</h2>
+<p>No Claude, com as duas imagens anexadas</p>
+<p>A máscara é o contorno da parte de dentro do vidro: é ela que segura a neve dentro do globo. Como o Claude não acerta o círculo no olho, o prompt pede uns controles pra você ajustar e depois fixar os números.</p>
+<div class="lbl2">Prompt 3 (Claude)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vou montar um globo de neve interativo pro site da minha loja, [nome da loja], numa página só (um arquivo HTML), com as imagens embutidas no próprio arquivo.
+
+Anexei duas imagens do mesmo globo, no mesmo tamanho e no mesmo enquadramento:
+- Imagem 1: o globo com a casa dentro.
+- Imagem 2: o mesmo globo vazio.
+
+Nesta primeira etapa:
+1. Mostre a Imagem 1 centralizada, ocupando a altura da tela, com o fundo da página na mesma cor do fundo da imagem.
+2. Deixe a Imagem 2 exatamente em cima da Imagem 1, invisível por enquanto (vamos usar depois).
+3. Crie a máscara da neve: um círculo que cobre só a parte de dentro do vidro, do topo até o chão de neve. Embaixo, ela é cortada numa linha reta, logo acima da base.
+4. Mostre a máscara em verde meio transparente e coloque três controles deslizantes (centro na horizontal, centro na vertical e tamanho do círculo) mais um controle pra altura do corte de baixo, pra eu ajustar até a área verde ficar certinha dentro do vidro.
+5. Mostre os números atuais na tela, pra eu te mandar quando estiver bom.
+
+Não faça a neve ainda. Me mostre funcionando aqui.</div></div>
+<h2>05 · Prompt 4: a neve animada</h2>
+<p>Flocos que surgem, flutuam e assentam</p>
+<p>Antes de mandar, copie os números da máscara que ficaram certos e cole no lugar indicado.</p>
+<div class="lbl2">Prompt 4 (Claude)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">A máscara ficou certa com estes números: [cole aqui os números que aparecem na tela]. Fixe esses valores, esconda a área verde e tire os controles.
+
+Agora a neve, que só aparece dentro da máscara:
+1. Uns 150 flocos brancos, de tamanhos diferentes (de bem pequenos a médios), alguns levemente desfocados pra dar profundidade.
+2. Cada floco com a própria velocidade, direção e giro, caindo devagar e balançando de leve pros lados.
+3. Eles aparecem aos poucos, sem surgir todos de uma vez.
+4. Quando chegam ao chão de neve, assentam e somem devagar, cada um no seu tempo, pra nevada parecer natural.
+5. Nenhum floco pode aparecer fora do vidro.
+
+Animação leve, que não trave no celular. Me mostre funcionando.</div></div>
+<h2>06 · Prompt 5: sacudir o globo</h2>
+<p>O movimento mexe na neve</p>
+<p>Aqui o globo vira brinquedo: o cliente arrasta com o dedo (ou o mouse) e a neve responde.</p>
+<div class="lbl2">Prompt 5 (Claude)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora ligue o movimento à neve:
+1. O globo pode ser arrastado de um lado pro outro com o mouse ou com o dedo, e volta pro centro com um balanço suave quando a pessoa solta.
+2. Os flocos reagem à direção do movimento: se o globo vai pra direita, a neve corre pro outro lado, como dentro de um globo de verdade.
+3. Quanto mais forte a sacudida, mais neve sobe do chão e mais cheia fica a nevada.
+4. Quando o globo para, a neve volta a cair devagar e assenta.
+5. A neve continua sempre dentro da máscara, mesmo com o globo se mexendo (a máscara acompanha o globo).
+6. Uma frase curta embaixo do globo: &quot;[Sacuda o globo]&quot;.
+
+No celular, arrastar o globo não pode rolar a página. Me mostre funcionando.</div></div>
+<h2>07 · Prompt 6: a surpresa (o cupom)</h2>
+<p>A casa some e o cupom aparece</p>
+<p>É aqui que entram as duas imagens: a vazia aparece por cima da com casa, e o cupom surge no centro do vidro.</p>
+<div class="lbl2">Prompt 6 (Claude)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora a surpresa:
+1. Depois de uma sacudida, quando a neve assenta quase toda, a Imagem 2 (o globo vazio) aparece aos poucos por cima da Imagem 1, em uns 2 segundos, como se a casa sumisse dentro do globo.
+2. No mesmo tempo, surge no centro do vidro o cupom: a linha pequena &quot;SEU CUPOM&quot;, o código &quot;[NATAL15]&quot; bem grande e, embaixo, uma etiqueta &quot;[15% OFF]&quot;. Letras brancas com uma sombra leve, pra ler bem sobre o vidro.
+3. Ao tocar no código, ele é copiado e aparece &quot;Copiado!&quot; por um instante. Embaixo do globo, um botão &quot;[Usar na loja]&quot; que leva pra [link da sua loja].
+4. Se a pessoa sacudir de novo, o cupom some, a casa volta e a neve sobe outra vez.
+5. Na primeira vez que a página abre, a casa aparece e a neve já está caindo; o cupom só vem depois da primeira sacudida.
+
+Use exatamente os meus textos. Me mostre funcionando.</div></div>
+<h2>08 · Prompt 7: celular e arquivo final</h2>
+<p>Pra pôr no ar</p>
+<p>Por último, o acabamento. O arquivo que sai daqui você coloca no site da loja ou manda pra quem cuida dele.</p>
+<div class="lbl2">Prompt 7 (Claude)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Deixe pronta pra publicar:
+1. Mostre como fica numa tela de celular e corrija o que estiver cortado, pequeno demais ou difícil de arrastar com o dedo.
+2. Pra quem pediu menos movimento no aparelho, a neve fica mais calma e o cupom aparece com um toque no globo.
+3. Coloque no topo o nome da loja, &quot;[nome da loja]&quot;, e a frase &quot;[Sacuda o globo e descubra o seu presente de Natal]&quot;.
+4. Confira se as duas imagens estão embutidas no arquivo e se a página funciona sozinha, sem internet pra carregar imagem.
+5. Me entregue tudo num arquivo HTML só, pra eu baixar, e me explique em poucas linhas como colocar no meu site.</div></div>
+<p>Bônus: ajustes que resolvem quase tudo
+A neve sai do vidro</p>
+<p>Mande: &quot;mostre a máscara em verde de novo com os controles&quot;, ajuste o círculo e mande os números novos.</p>
+<p>O globo &quot;pula&quot; quando a casa some</p>
+<p>As duas imagens não estão iguais. Gere a vazia de novo (prompt 2) e confira uma em cima da outra antes de mandar pro Claude.</p>
+<p>Ficou pesado no celular</p>
+<p>Mande: &quot;use menos flocos no celular e deixe a animação mais leve, sem perder o efeito&quot;.</p>
+<p>A imagem não aparece na prévia</p>
+<p>Peça: &quot;me entregue o arquivo HTML pra baixar&quot;, salve e abra no navegador do computador ou do celular.</p>
+<p>DICA DO GUTIN</p>
+<p>Faça uma etapa por vez e teste no celular a cada prompt. Quem vai sacudir o globo é o seu cliente, com o dedo, na tela pequena: se ficar bom ali, fica bom em qualquer lugar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.ai">Claude Onde você manda os prompts 3 a 7</a><span>claude.ai</span></li><li><a href="https://gemini.google.com">Gemini (Nano Banana) Onde você gera as duas imagens</a><span>gemini.google.com</span></li><li><a href="https://higgsfield.ai">Higgsfield Outra opção pra gerar as imagens</a><span>higgsfield.ai</span></li><li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">O que são artifacts Central de ajuda do Claude (em inglês)</a><span>support.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
