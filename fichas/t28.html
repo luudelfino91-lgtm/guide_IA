@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t28 · Ensine ao Claude o seu gosto visual</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Ensine ao Claude o seu gosto visual</h1><p class="meta-line"><span class="id">t28</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t28/obrigado">ver original</a></p><div class="raw"><p>Quando você pede um site pro Claude sem referência, ele faz o que acha bonito: o layout padrão que todo mundo já viu. Pra sair do genérico, ele precisa saber o que você acha bonito. Estas 5 ferramentas resolvem isso de jeitos diferentes: copiar o estilo de um site que você admira, guardar as suas correções como regras, dar referências e checar o resultado, começar de um design pronto de marca conhecida e desenhar a página antes de programar.</p>
+<p>Quatro são skills: manuais que o Claude lê antes de trabalhar. A quinta é uma coleção de arquivos DESIGN.md, um texto simples que descreve as cores, as letras e as regras visuais de um site. Todas são grátis e abertas no GitHub. Os números de estrelas são de 16/12/2026.</p>
+<p>O que você precisa: o Claude Code, que vem nos planos pagos do Claude (Pro, Max e acima; o plano grátis não inclui). Os comandos abaixo vão no terminal, a tela de digitar comandos do computador, dentro da pasta do seu projeto. Os que começam com npx pedem o Node.js instalado (nodejs.org). Depois de instalar, abra uma conversa nova no Claude Code.</p>
+<p>Os 5 links, um por um</p>
+<h2>01 · extract-taste: copia o estilo de qualquer site</h2>
+<p>Link 1 · ibelick.com/skills/extract-taste · repositório ibelick/skills, +3 mil estrelas</p>
+<p>Você mostra uma referência (o link de um site, uma imagem, um vídeo, até a foto de um objeto) e ele mede tudo: a paleta de cores, as fontes, o tamanho dos textos, o detalhe que marca aquele visual e as peças principais. Depois remonta isso num quadro editável, em código de verdade, numa pasta taste/ do seu projeto. O Claude usa esse quadro como base pra construir.</p>
+<p>Pra medir sites ele usa o Node.js e um navegador Chrome (ou Edge, Brave). Sem eles, ainda funciona, mas lê os valores no olho e avisa. Fonte paga do site original vira a fonte gratuita mais parecida.</p>
+<div class="lbl2">Instalar · cola no terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add https://github.com/ibelick/skills --skill extract-taste</div></div>
+<p>Pedido pronto: “Extrai o estilo do site https://exemplo.com e depois faz a minha página inicial nesse estilo”</p>
+<h2>02 · learn-taste: transforma as suas correções em regras</h2>
+<p>Link 2 · ui-skills.com/skills/emilkowalski/learn-taste · repositório emilkowalski/skills, +65 mil estrelas</p>
+<p>Toda vez que você corrige o Claude (“não, sombra suave, sem borda”, “menor”, “desfaz isso”), é um gosto seu que ele não tinha. Se isso não fica escrito, a próxima conversa repete o erro. Rode esta skill no fim de uma sessão: ela relê a conversa, acha as correções, inclusive o que você mudou no arquivo com a própria mão, e propõe uma regra pra cada uma, com o motivo.</p>
+<p>Ela só escreve o que você aprovar, nunca inventa regra que você não pediu e não mexe no código. As regras vão pro seu DESIGN.md (ou outro lugar que você escolher), onde o próximo agente vai ler. Ela não roda sozinha: você chama pelo nome.</p>
+<div class="lbl2">Instalar · cola no terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add https://github.com/emilkowalski/skills --skill learn-taste</div></div>
+<p>Pedido pronto: no fim da conversa, digite “/learn-taste”</p>
+<h2>03 · taste-skill: referências, regras e conferência no navegador</h2>
+<p>Link 3 · tasteskill.dev · repositório Leonxlnx/taste-skill, +129 mil estrelas</p>
+<p>Feita pra sites de empresa. Antes de escrever, o Claude classifica o negócio, sorteia uma paleta e um par de fontes pensados pro ramo, escolhe o formato do topo da página e planeja tela por tela. Usa fotos reais (de acervos abertos, com crédito) e ícones de verdade, no lugar das ilustrações genéricas.</p>
+<p>No fim, abre o site num navegador de verdade e confere as regras, até o espaçamento no celular, antes de te entregar. Pede o Node.js 22 ou mais novo e o Chrome (ou Edge) instalados.</p>
+<div class="lbl2">Instalar · cola no terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add https://github.com/Leonxlnx/taste-skill --skill &quot;design-taste-frontend&quot;</div></div>
+<p>Prefere pelo próprio Claude Code? Dentro dele, digite “/plugin marketplace add Leonxlnx/taste-skill” e depois “/plugin install taste-skill@taste-skill”.</p>
+<p>Pedido pronto: “Faz o site da minha padaria, com cardápio, fotos e horário de funcionamento”</p>
+<h2>04 · awesome-design-md: 135 designs de marca prontos</h2>
+<p>Link 4 · getdesign.md · repositório VoltAgent/awesome-design-md, +141 mil estrelas</p>
+<p>Uma coleção de arquivos DESIGN.md grátis, cada um com a análise do visual de um site conhecido: Claude, Apple, Airbnb, Vercel e por aí vai. No site, cada um tem uma prévia ao vivo, como a do Claude no carrossel (creme, coral e azul-marinho, títulos com serifa).</p>
+<p>Você coloca o arquivo na pasta do projeto e pede pro Claude seguir. Não é cópia do site: é o ponto de partida da linguagem visual, que você adapta pra sua marca. O próprio site avisa que as análises são independentes, sem ligação com as marcas.</p>
+<div class="lbl2">Baixar o DESIGN.md do Claude · cola no terminal, na pasta do projeto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx getdesign@latest add claude</div></div>
+<p>Troque claude pelo nome de outra marca da lista do getdesign.md.</p>
+<p>Pedido pronto: “Usa o DESIGN.md desta pasta e refaz a minha página de preços nesse visual”</p>
+<h2>05 · image-to-code: desenha antes de programar</h2>
+<p>Link 5 · github.com/MengTo/Skills · skill image-to-code, +10 mil estrelas</p>
+<p>Em vez de sair escrevendo código, o agente primeiro gera imagens do design de cada parte da página, estuda essas imagens e só depois constrói o site igual a elas. A skill também proíbe os vícios de página de IA: cartão dentro de cartão, texto miúdo, o mesmo layout repetido.</p>
+<p>Atenção: o Claude não gera imagem. Pra usar esta skill no Claude Code, você precisa conectar um gerador de imagem por MCP (um conector), por exemplo o do Higgsfield. Sem gerador, a skill não faz a parte principal.</p>
+<div class="lbl2">Instalar · cola no terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add https://github.com/mengto/skills --skill image-to-code</div></div>
+<p>Pedido pronto: “Usa a skill image-to-code: primeiro gera as imagens do topo e da seção de preços, depois constrói a página igual”</p>
+<p>Bônus: a ordem pra usar juntas
+1. Escolha a referência</p>
+<p>Achou um site lindo? Rode o extract-taste nele. Quer partir de uma marca conhecida? Baixe o DESIGN.md dela no getdesign.md.</p>
+<p>2. Construa com a referência</p>
+<p>Peça a página pro Claude citando o quadro do extract-taste ou o DESIGN.md. Pra site de empresa, a taste-skill cuida do resto e confere no navegador.</p>
+<p>3. Corrija e guarde</p>
+<p>Corrija o que não gostou e, no fim, rode /learn-taste. A próxima conversa já começa sabendo o seu gosto.</p>
+<p>4. Quer ir além?</p>
+<p>Com um gerador de imagem conectado, o image-to-code desenha a página antes, pra você aprovar o visual antes de qualquer código.</p>
+<p>DICA DO GUTIN</p>
+<p>Gosto não se explica com adjetivo. “Deixa mais moderno” não diz nada pro Claude; um site de referência, um DESIGN.md ou uma regra escrita dizem. Junte as suas referências e as suas correções num lugar só, e cada projeto novo já começa com a sua cara.</p></div><h2>Links</h2><ul class="links"><li><a href="https://ibelick.com/skills/extract-taste">extract-taste ibelick.com/skills/extract-taste</a><span>ibelick.com</span></li><li><a href="https://www.ui-skills.com/skills/emilkowalski/learn-taste">learn-taste ui-skills.com/skills/emilkowalski/learn-taste</a><span>ui-skills.com</span></li><li><a href="https://tasteskill.dev">taste-skill tasteskill.dev</a><span>tasteskill.dev</span></li><li><a href="https://getdesign.md">awesome-design-md getdesign.md</a><span>getdesign.md</span></li><li><a href="https://github.com/MengTo/Skills/blob/main/agent-skills/web-design/image-to-code/SKILL.md">image-to-code github.com/MengTo/Skills</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -2,20 +2,20 @@
 
 Gerado automaticamente. Nota = dinheiro (0-45) + aplicabilidade (0-35) + novidade (0-20). 💰 = tem potencial de renda · ⚡ = tem prompts prontos para copiar.
 
-## 16/12/2026 · 12 guias novos
+## 16/12/2026 · 29 guias novos
 
 | Nota | | Guia |
 |---:|---|---|
+| 80 | 💰⚡ | [t26 · 30 coisas pra instalar no Claude e cuidar da sua loja no Mercado Livre](fichas/t26.html) |
+| 73 | 💰⚡ | [t19 · Os 5 prompts de sites prontos pra clientes](fichas/t19.html) |
+| 73 | 💰⚡ | [t27 · As 20 skills do Claude pro seu negócio, em 4 grupos](fichas/t27.html) |
+| 70 | ⚡ | [t30 · O sistema de conteúdo com 4 skills do Claude](fichas/t30.html) |
 | 66 | ⚡ | [t14 · As 8 skills do Claude, do zero ao apelão](fichas/t14.html) |
 | 63 | ⚡ | [s96 · O sistema de YouTube inteiro com o Claude](fichas/s96.html) |
 | 62 | ⚡ | [s98 · Vídeo de lançamento no Claude, do zero ao MP4](fichas/s98.html) |
 | 61 | ⚡ | [s99 · Globo de neve interativo com o Claude](fichas/s99.html) |
-| 58 | ⚡ | [t12 · Os 25 prompts de Claude pra planejar 1 semana de Reels](fichas/t12.html) |
-| 55 | ⚡ | [s95 · Os 3 projetos do Claude pra criar carrosséis virais](fichas/s95.html) |
-| 54 | ⚡ | [t16 · Os 7 prompts pra criar motion graphics com o Claude e exportar em vídeo](fichas/t16.html) |
-| 52 | ⚡ | [t10 · O Claude como o seu social media: os 8 passos com todos os prompts](fichas/t10.html) |
-| 51 | ⚡ | [s97 · As 6 skills do Claude pra designers](fichas/s97.html) |
-| 51 | ⚡ | [t11 · 30 coisas pra instalar no Claude, em 5 times](fichas/t11.html) |
+| 60 | ⚡ | [t20 · Faça o seu teste às cegas entre Claude, GPT e Gemini](fichas/t20.html) |
+| 60 | ⚡ | [t32 · ChatGPT, Claude ou Gemini? O teste pra escolher uma IA só](fichas/t32.html) |
 
 ## 15/12/2026 · 60 guias novos
 

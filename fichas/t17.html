@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t17 · Navegador com IA seguro: as 4 regras e as 9 ferramentas</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Navegador com IA seguro: as 4 regras e as 9 ferramentas</h1><p class="meta-line"><span class="id">t17</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t17/obrigado">ver original</a></p><div class="raw"><p>A busca da IA para na web aberta. Reddit, X e o conteúdo dos vídeos do YouTube quase sempre ficam de fora. Existem ferramentas que levam a sua IA até lá, mas algumas fazem isso usando os seus logins. E aí o problema não é a ferramenta: é quem consegue mandar nela.</p>
+<p>O nome do risco é injeção de prompt: uma página, um e-mail ou um documento esconde uma ordem pra IA (às vezes em texto invisível), e a IA obedece achando que foi você. A própria Anthropic dá esse exemplo na página de segurança do Claude no Chrome: uma lista de tarefas com um texto escondido pedindo pra pegar seus extratos do banco.</p>
+<p>Então a regra de ouro é simples: quanto mais a ferramenta entra como você, mais longe ela fica do seu dinheiro e das suas contas. Primeiro as 4 regras, depois as 9 ferramentas, uma por uma.</p>
+<p>Os comandos deste guia são do Claude Code. Não precisa saber programar: dá pra colar o comando no terminal ou pedir pro próprio Claude Code instalar pra você.</p>
+<p>As 4 regras e as 9 ferramentas, uma por uma</p>
+<h2>01 · Regra 1: um navegador separado pra IA</h2>
+<p>Sem banco, sem clientes, sem e-mail principal</p>
+<p>Tudo que a IA usa dentro do navegador (extensão, agente, robô) fica num navegador ou perfil separado. Nele você não entra no banco, no painel dos clientes nem no seu e-mail principal. É o que a Anthropic recomenda pro Claude no Chrome: um perfil separado, sem acesso a contas sensíveis.</p>
+<p>Como fazer no Chrome: clique na sua foto no canto de cima, escolha Adicionar e crie um perfil novo, tipo IA. Instale as extensões de IA só nele. Se preferir, use outro navegador inteiro só pra isso.</p>
+<h2>02 · Regra 2: extensões no mínimo</h2>
+<p>Só o que você usa, e o resto desligado</p>
+<p>Cada extensão enxerga as páginas que você abre. No perfil da IA, deixe só a extensão de IA que você usa de verdade. No seu perfil principal, abra chrome://extensions e desligue (ou remova) tudo que você não usou no último mês.</p>
+<h2>03 · Regra 3: tudo atualizado</h2>
+<p>Navegador, extensões e ferramentas</p>
+<p>Falha de segurança é corrigida em atualização. Reinicie o Chrome quando ele avisar que tem versão nova, deixe as extensões se atualizarem e, de tempos em tempos, peça pro Claude Code atualizar as ferramentas que você instalou por ele.</p>
+<h2>04 · Regra 4: conta reserva pra IA</h2>
+<p>Nunca a principal</p>
+<p>Se uma ferramenta precisa entrar numa rede social, ela entra com uma conta reserva, criada só pra isso. A rede pode limitar ou bloquear conta que tem acesso automático, e o próprio Agent Reach avisa isso na página dele. Se der ruim, você perde a conta reserva, não a sua.</p>
+<h2>05 · Seguro: Playwright MCP (Microsoft)</h2>
+<p>Sua IA abre páginas, clica e preenche formulários</p>
+<p>Por padrão, ele abre um navegador só dele, com um perfil separado do seu Chrome. É o jeito mais tranquilo de deixar a IA navegar. Ele também tem um modo com extensão que se liga ao seu Chrome: não use esse modo no Chrome onde você entra no banco.</p>
+<div class="lbl2">Comando pra ligar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add playwright npx @playwright/mcp@latest</div></div>
+<h2>06 · Seguro se escolher certo: Apify</h2>
+<p>Robôs prontos pra YouTube, Instagram, Google Maps e muito mais</p>
+<p>A Apify tem uma loja com milhares de robôs prontos (eles chamam de Actors) que puxam dados de vídeos, posts e lugares. Ligada no Claude, você pede em português e ela escolhe o robô, roda e entrega o resultado.</p>
+<p>O cuidado: pule qualquer robô que peça os cookies da sua conta do Instagram (ou de outra rede). Cookie é o seu login salvo: quem tem, entra como você.</p>
+<div class="lbl2">Comando pra ligar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add apify &quot;https://mcp.apify.com&quot; -t http</div></div>
+<p>Na primeira vez, o Claude Code abre a página de login da Apify. Dá pra criar uma conta grátis ali mesmo.</p>
+<h2>07 · Cuidado: Agent Reach</h2>
+<p>Faz sua IA ler X, Reddit, YouTube e outros</p>
+<p>É um projeto aberto e bem popular. Ele só lê (não posta nem curte), mas, pra entrar nos sites que pedem login, copia o login daquele site do seu Chrome pra um navegador próprio dele. O próprio projeto avisa: o que vem copiado normalmente é a sua conta principal, e o recomendado é trocar por uma conta reserva.</p>
+<p>Se for usar: só com conta reserva (regra 4). E instale só pelo endereço oficial do GitHub. O próprio projeto avisa que o pacote com o mesmo nome no PyPI não é dele.</p>
+<h2>08 · Seguro num navegador separado: o Claude no Chrome</h2>
+<p>A extensão oficial do Claude, nos planos pagos</p>
+<p>O Claude no Chrome navega por você: clica, digita, lê páginas. Ele usa os logins que já estão abertos no navegador, e por isso a regra 1 vale em dobro aqui.</p>
+<p>A Anthropic tem classificadores que procuram ordens escondidas e pedem a sua aprovação quando veem risco, mas ela mesma avisa que o risco não é zero. A recomendação oficial: não usar em site sensível e usar um perfil separado, sem acesso a contas sensíveis. Ele está nos planos pagos (Pro, Max, Ultra, Team e Enterprise).</p>
+<h2>09 · Evite: OpenCLI</h2>
+<p>Transforma sites em comandos pra IA, dentro do seu Chrome logado</p>
+<p>Ele roda dentro do seu Chrome, onde você já está logado, e tem comandos prontos pra postar, curtir e responder no X, comentar no Reddit e muito mais. Ou seja: a IA age como você. Uma ordem escondida numa página e ela pode falar em seu nome.</p>
+<p>Se você não precisa que a IA poste por você, fique nas opções seguras abaixo. Se precisar, só num perfil separado e com conta reserva.</p>
+<h2>10 · Seguro: Firecrawl</h2>
+<p>Transforma qualquer página em texto limpo pra IA</p>
+<p>Não pede o login das suas contas. Tem um endereço que funciona sem cadastro, com limite de uso; com conta grátis no site deles, libera mais recursos.</p>
+<div class="lbl2">Comando pra ligar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http firecrawl https://mcp.firecrawl.dev/v2/mcp</div></div>
+<h2>11 · Seguro: Exa</h2>
+<p>Um buscador feito pra IA, que lê as páginas por você</p>
+<p>Não pede o login das suas contas. Você pede uma pesquisa e ele traz as páginas já lidas, prontas pra IA usar.</p>
+<div class="lbl2">Comando pra ligar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http exa https://mcp.exa.ai/mcp</div></div>
+<h2>12 · Seguro: Crawl4AI</h2>
+<p>Grátis, de código aberto e roda no seu computador</p>
+<p>Não pede o login das suas contas e não depende de serviço pago: lê as páginas direto do seu computador. O jeito mais fácil é mandar o pedido abaixo pro Claude Code.</p>
+<div class="lbl2">Pedido pro Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instala o Crawl4AI pra mim: roda pip install -U crawl4ai e depois crawl4ai-setup. Quando terminar, usa o comando crwl pra ler a página https://site.com em markdown e me mostra o resultado.</div></div>
+<h2>13 · Seguro: yt-dlp</h2>
+<p>Puxa a legenda do YouTube, e sua IA &quot;assiste&quot; o vídeo</p>
+<p>Não pede o login das suas contas. Ele baixa só a legenda (sem baixar o vídeo), e com ela o Claude resume, tira os pontos principais ou transforma em post. Troque o link pelo do vídeo.</p>
+<div class="lbl2">Comando pra puxar a legenda</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">yt-dlp --write-auto-subs --sub-langs &quot;pt.*,en.*&quot; --skip-download &quot;LINK_DO_VIDEO&quot;</div></div>
+<p>Não tem o yt-dlp instalado? Peça pro Claude Code: instala o yt-dlp e puxa a legenda deste vídeo, e cole o link.</p>
+<p>Bônus: o teste dos 3 segundos
+Ela pede o seu login ou cookie?</p>
+<p>Se sim, só com conta reserva e num perfil separado. Se não, o risco é bem menor.</p>
+<p>Ela consegue agir como você?</p>
+<p>Ler é uma coisa. Postar, curtir, mandar mensagem ou comprar é outra. Ferramenta que age em seu nome fica longe das contas importantes.</p>
+<p>De onde você está instalando?</p>
+<p>Só do site oficial ou do GitHub oficial do projeto. Nome parecido em outro lugar pode ser cópia.</p>
+<p>Use o que for público</p>
+<p>Ferramenta nenhuma libera o que a plataforma não deixa ver. Respeite as regras de cada site e use os dados com bom senso.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pelo yt-dlp e pelo Firecrawl: são os dois que mais ajudam no dia a dia e nenhum pede login. Pega um vídeo grande do seu nicho, puxa a legenda e pede pro Claude transformar em post. E antes de instalar qualquer coisa que entra como você, cria o perfil separado. Leva 1 minuto e é o que separa uma ferramenta útil de um susto.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely">Use o Claude no Chrome com segurança Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar ferramentas no Claude Code (MCP) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP GitHub da Microsoft</a><span>github.com</span></li><li><a href="https://github.com/apify/apify-mcp-server">Apify MCP GitHub oficial</a><span>github.com</span></li><li><a href="https://github.com/Panniantong/Agent-Reach">Agent Reach GitHub oficial</a><span>github.com</span></li><li><a href="https://github.com/jackwener/OpenCLI">OpenCLI GitHub oficial</a><span>github.com</span></li><li><a href="https://github.com/firecrawl/firecrawl-mcp-server">Firecrawl MCP GitHub oficial</a><span>github.com</span></li><li><a href="https://github.com/exa-labs/exa-mcp-server">Exa MCP GitHub oficial</a><span>github.com</span></li><li><a href="https://github.com/unclecode/crawl4ai">Crawl4AI GitHub oficial</a><span>github.com</span></li><li><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp GitHub oficial</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DhA_SVpDjw4/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
