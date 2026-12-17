@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t45 · Claude no máximo: o guia completo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Claude no máximo: o guia completo</h1><p class="meta-line"><span class="id">t45</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t45/obrigado">ver original</a></p><div class="raw"><p>A maioria das pessoas usa o Claude como um chat: pergunta, recebe, fecha. Dá pra ir muito além. Neste guia você monta o Claude em cinco camadas: contexto (ele te conhecer), skills (tarefa repetida vira comando), agentes (ele trabalhar sozinho), ferramentas (ele mexer nos seus apps) e bom gosto (o resultado sair com a sua cara).</p>
+<p>Tudo aqui foi conferido na central de ajuda e na documentação oficial do Claude em 17/12/2026. Os recursos de Claude Code (terminal, app Claude Desktop na aba Code ou VS Code) estão marcados. O resto funciona direto no claude.ai e no app.</p>
+<p>O passo a passo</p>
+<h2>01 · 1. Ensina o Claude quem você é</h2>
+<p>Contexto · modelo de instruções e de CLAUDE.md</p>
+<p>No claude.ai, abra Configurações &gt; Seu Claude e cole o modelo abaixo em Instruções. Vale pra todas as conversas.</p>
+<p>No Claude Code, o mesmo texto vai num arquivo CLAUDE.md: na pasta do projeto (vale só pra ele) ou em ~/.claude/CLAUDE.md (vale pra todos os projetos). O comando /init cria um ponto de partida analisando a pasta.</p>
+<div class="lbl2">Modelo pra copiar e preencher</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Sobre mim
+- Eu sou [SUA PROFISSÃO], trabalho com [O QUE VOCÊ FAZ] para [SEU PÚBLICO].
+- Hoje meu foco é [OBJETIVO DO MOMENTO].
+
+# Como eu escrevo
+- Frases curtas e claras, como gente de verdade fala.
+- Sem jargão e sem enrolação. Uma ideia por parágrafo.
+- Nunca use travessão.
+- Tom: [EX.: DIRETO E BEM-HUMORADO].
+
+# Regras
+- Pergunte antes de mudar muita coisa de uma vez.
+- Se faltar informação, pergunte em vez de inventar.
+- Quando eu pedir texto, me dê 3 opções diferentes.
+- Antes de escrever sobre a minha marca, leia os arquivos do projeto.</div></div>
+<p>Troque o que está entre [colchetes]. Quanto mais específico, melhor o resultado.</p>
+<h2>02 · 2. Liga a memória e cria um projeto</h2>
+<p>Contexto · o Claude lembrando de você</p>
+<p>Memória: em Configurações &gt; Seu Claude, ligue Gerar memória a partir das conversas e Pesquisar e consultar conversas. A memória vem ligada por padrão nos planos Free, Pro, Max e Ultra. A pesquisa em conversas antigas é dos planos pagos.</p>
+<p>Projeto: crie um projeto pra cada frente (ex.: Conteúdo). Na lateral do projeto, em Conhecimento do projeto, clique no + e suba os arquivos que o Claude deve consultar sempre: o guia da sua marca, as suas ofertas, os seus melhores posts. Em Instruções do projeto, diga como ele deve agir ali dentro. No plano grátis, são até 5 projetos.</p>
+<p>Exemplos e prints: em vez de explicar em três parágrafos, mostre. Mande o print do que você quer ou um texto seu que deu certo e peça: deixa com essa cara.</p>
+<p>Ditado: no app do Claude, toque no microfone e fale o seu briefing. O ditado transforma a fala em texto, e você despeja tudo sem digitar.</p>
+<h2>03 · 3. Transforma tarefa repetida em skill</h2>
+<p>Skills · uma skill pronta pra copiar</p>
+<p>Skill é uma pasta com um arquivo SKILL.md: um manual que o Claude segue sempre que a tarefa aparece. Você pode chamar pelo nome, com uma barra (ex.: /relatorio-semanal), ou deixar o Claude usar sozinho quando for o caso.</p>
+<p>Crie uma pasta relatorio-semanal e, dentro dela, o arquivo SKILL.md com o conteúdo abaixo. Se quiser, ponha junto uma pasta references com um modelo do relatório.</p>
+<div class="lbl2">SKILL.md pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: relatorio-semanal
+description: Transforma as minhas anotações da semana no resumo de sexta pro cliente, no meu tom de voz. Use quando eu pedir o relatório semanal.
+---
+
+# Relatório semanal
+
+1. Se existir, leia references/modelo.md e siga a estrutura.
+2. Separe as vitórias da semana, o que ficou pendente e o próximo passo.
+3. Escreva em até 200 palavras, frases curtas, sem jargão e sem travessão.
+4. Termine com uma pergunta simples pro cliente responder.</div></div>
+<p>No claude.ai: ligue Execução de código e criação de arquivos em Configurações &gt; Capacidades. Compacte a pasta em ZIP, abra Plugins na barra lateral (ou claude.ai/plugins), clique em Adicionar e depois em Enviar plugin. Se a sua conta ainda mostra Personalizar, vá em Personalizar &gt; Skills, clique em + e depois em Enviar uma skill.</p>
+<p>No Claude Code: salve a pasta em ~/.claude/skills/relatorio-semanal/ (todos os projetos) ou em .claude/skills/relatorio-semanal/ dentro do projeto. Depois é só digitar /relatorio-semanal.</p>
+<p>Seu tom de voz: faça o mesmo com uma skill meu-tom-de-voz, colando 3 textos seus e pedindo pro Claude descrever o seu jeito de escrever. Os antigos estilos de escrita do Claude viraram skills.</p>
+<h2>04 · 4. Pega skills e plugins prontos</h2>
+<p>Skills · o que já existe de graça</p>
+<p>O repositório oficial anthropics/skills no GitHub (mais de 209 mil estrelas hoje) tem skills prontas, como brand-guidelines, frontend-design, pdf e skill-creator, a skill que ajuda a criar outras skills.</p>
+<p>No Claude Code, plugins juntam skills, comandos e automações num pacote só. Os do marketplace oficial da Anthropic instalam com um comando:</p>
+<div class="lbl2">Comandos pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install superpowers@claude-plugins-official
+/plugin install frontend-design@claude-plugins-official
+/plugin install code-review@claude-plugins-official</div></div>
+<p>superpowers dá ao Claude um método de trabalho (planejar, testar e revisar), frontend-design caprica no visual de páginas e code-review revisa o código com um time de agentes. Antes de instalar plugin de fora do marketplace oficial, confira quem fez: ele roda no seu computador.</p>
+<h2>05 · 5. Põe os agentes pra trabalhar</h2>
+<p>Agentes · passo a passo</p>
+<p>Modo plano: no Claude Code, aperte Shift+Tab até aparecer plan mode on. O Claude lê tudo e propõe um plano antes de mexer em qualquer arquivo. Você aprova ou ajusta.</p>
+<p>Subagentes: são ajudantes especializados, cada um com a própria conversa, pra pesquisar, revisar ou testar sem lotar o chat principal. Peça: crie um subagente revisor em ~/.claude/agents/ que confere os textos antes de eu publicar.</p>
+<p>Hooks: checagens automáticas que rodam sozinhas, por exemplo um aviso quando o Claude termina ou precisa de você. Digite /hooks pra ver os que estão ligados, ou peça ao Claude pra criar um.</p>
+<p>Várias sessões ao mesmo tempo: no app Claude Desktop, aba Code, cada sessão tem a própria conversa. Abra uma pra caixa de entrada, outra pro site e outra pra pesquisa.</p>
+<p>Tarefas agendadas: no app, aba Code, clique em Agendado e em Nova tarefa, ou digite /schedule no Claude Code seguido do pedido, por exemplo: todo dia às 7h, resumir meus e-mails. As tarefas na nuvem rodam até com o notebook fechado; as locais só rodam com o computador ligado e o app aberto.</p>
+<p>Claude Duet: o app de agente que trabalha sem você pedir: manda um resumo toda manhã, acompanha os apps conectados e avisa quando algo precisa de você. Pede aprovação antes de mandar e-mail ou comprar algo. Está nos planos Pro, Max, Ultra e Team, sem lista de espera, e chegou ao Brasil.</p>
+<h2>06 · 6. Liga as suas ferramentas</h2>
+<p>Ferramentas · conectores pra ligar</p>
+<p>Conectores: em Configurações &gt; Conectores, ligue os apps que você usa. Os que mais rendem no dia a dia: Gmail, Google Agenda, Google Drive, Notion, Slack, Canva e Figma. Conectores usam o padrão MCP, então dá pra ligar também conectores de outros serviços.</p>
+<p>Claude no Chrome: a extensão deixa o Claude navegar, preencher formulários e ler páginas no seu navegador.</p>
+<p>Claude Desktop e computer use: no app do computador, o Claude pode abrir programas e mexer na tela pra você, em tarefas que não têm outro jeito de automatizar.</p>
+<div class="lbl2">Primeiro pedido depois de ligar os conectores</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Olhe meus e-mails e minha agenda de hoje. Me dê um resumo em 5 tópicos: o que precisa de resposta, o que tem prazo e o que pode esperar. Depois rascunhe as respostas dos 3 e-mails mais urgentes, no meu tom, sem enviar.</div></div>
+<h2>07 · 7. Checklist de bom gosto</h2>
+<p>Bom gosto · pra tirar a cara de IA</p>
+<p>Cole estes pedidos quando o texto sair genérico. Eles funcionam em qualquer conversa.</p>
+<div class="lbl2">Pedidos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1. Me dê 3 opções bem diferentes entre si, não variações da mesma ideia.
+2. Revise o meu rascunho: aponte o que está fraco e reescreva só essas partes.
+3. Corte a introdução, abra com o ponto principal. Máximo 3 linhas.
+4. Tire tudo que soa genérico, robótico ou prolixo. Nada de &quot;no mundo de hoje&quot; nem de listas com três adjetivos.
+5. Escreva como eu falo: frases curtas, palavras simples, sem travessão.
+6. Use estes textos como referência de estilo: [COLE 2 OU 3 TEXTOS SEUS].</div></div>
+<p>Em vez de melhora isso, diga exatamente o que mudar. E guarde numa pasta os posts e textos que você admira: na hora de pedir, mande dois de exemplo.</p>
+<p>A última leitura é sua. O Claude acelera, mas a revisão final, com o seu olho, é o que deixa o resultado com a sua cara.</p>
+<p>Bônus: por onde começar hoje
+Dia 1: instruções e memória</p>
+<p>Cole o modelo do passo 1 e ligue a memória. Leva 10 minutos e muda todas as conversas.</p>
+<p>Dia 2: um projeto</p>
+<p>Crie um projeto pra sua frente principal e suba 3 arquivos: marca, ofertas e melhores posts.</p>
+<p>Dia 3: a primeira skill</p>
+<p>Pegue a tarefa que você mais repete e transforme numa skill com o modelo do passo 3.</p>
+<p>Dia 4: um conector</p>
+<p>Ligue o Gmail ou a Agenda e teste o pedido do passo 6.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente montar tudo num dia. Comece pelo contexto: com as instruções e a memória ligadas, cada conversa já sai melhor. Depois, toda vez que você pedir a mesma coisa pela terceira vez, transforme numa skill. É assim que o Claude deixa de ser um chat e vira o seu sistema de trabalho.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features">Recursos de personalização Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/11817273">Memória e pesquisa em conversas Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">Criar e gerenciar projetos Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://github.com/anthropics/skills">anthropics/skills GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md e memória do Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/routines">Tarefas agendadas Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/blog/claude-duet">Claude Duet Blog do Claude</a><span>claude.com</span></li><li><a href="https://claude.com/connectors">Conectores Diretório oficial</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DhDbm0Wmzq7/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

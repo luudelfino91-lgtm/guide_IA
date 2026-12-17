@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t39 · As 6 skills do Claude pra automatizar o seu Instagram</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 6 skills do Claude pra automatizar o seu Instagram</h1><p class="meta-line"><span class="id">t39</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t39/obrigado">ver original</a></p><div class="raw"><p>Skill é um pacote de instruções que ensina o Claude a fazer um trabalho do seu jeito. Você instala uma vez e chama quando quiser. As 6 deste guia funcionam em sequência: a primeira planeja o mês olhando o que deu certo, as do meio escrevem o conteúdo, a quinta agenda e a última lê os números e cria regras pro mês seguinte.</p>
+<p>Elas precisam dos seus números. O jeito mais fácil é ligar o conector do Metricool no Claude (passo 2): ele lê as métricas do seu Instagram e agenda os posts. Sem o conector, tudo funciona igual, menos o agendamento: é só mandar prints do Insights do Instagram ou uma planilha com os seus posts.</p>
+<p>Uma verdade antes de começar: o Claude não posta sozinho no Instagram. Quem publica é o Metricool, depois que o Claude agenda e você aprova.</p>
+<p>Passo a passo</p>
+<h2>01 · 1. Instale as skills</h2>
+<p>No app do Claude ou no Claude Code</p>
+<p>No app do Claude (site ou computador): em Configurações → Recursos, ligue a criação de arquivos (Criar e editar arquivos). Depois, pra cada skill, mande o pedido abaixo no chat junto com o texto da skill. O Claude devolve um .zip.</p>
+<p>Pra subir: clique em Plugins na barra lateral (ou abra claude.ai/plugins), depois em Adicionar → Enviar plugin, e escolha o .zip. Se a sua tela ainda mostra Personalizar, o caminho é Personalizar → Skills → + → Criar skill → Enviar uma skill.</p>
+<p>No Claude Code: cada skill é uma pasta em ~/.claude/skills/ com um arquivo SKILL.md. Mande o segundo pedido e o Claude cria pra você. Depois, é só digitar /plano-do-mes (ou o nome de outra) pra chamar.</p>
+<div class="lbl2">Pedido pro app do Claude (cole o texto da skill no lugar indicado)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma skill pra eu enviar no Claude. Monte uma pasta com o nome que está no campo name do texto abaixo, com um arquivo SKILL.md dentro, com exatamente este conteúdo. Compacte a pasta em .zip e me devolva o arquivo.
+
+[COLE AQUI O TEXTO DA SKILL]</div></div>
+<p>Pedido pro Claude Code: Crie uma skill pessoal na pasta de skills (~/.claude/skills/), com o nome que está no campo name, e um SKILL.md com exatamente o conteúdo abaixo, sem mudar nada. Embaixo do pedido, cole o texto da skill.</p>
+<h2>02 · 2. Ligue o Metricool (pro agendamento e pros números)</h2>
+<p>Conector oficial, com selo de verificado da Anthropic</p>
+<p>Crie uma conta no metricool.com e ligue o seu Instagram nela. A conta do Instagram precisa ser profissional (Criador de conteúdo ou Empresa). O Metricool tem plano grátis e diz que o conector funciona nele. Confira no site os limites do seu plano.</p>
+<p>No Claude, abra Configurações → Conectores → Procurar conectores (no app de computador, Personalizar → Conectores), procure Metricool, clique em conectar, entre na sua conta e escolha a marca. Não dá pra procurar conector pelo app de celular.</p>
+<p>Pra testar, peça: mostra as minhas contas do Metricool e os números dos meus últimos posts do Instagram.</p>
+<p>Sem Metricool: abra o Instagram, vá em Painel profissional → Insights e tire prints dos seus posts com alcance e interações. Mande os prints quando a skill pedir. Só a skill 5 (agendamento) precisa do conector.</p>
+<h2>03 · Skill 1 — /plano-do-mes</h2>
+<p>Planeja o mês a partir dos seus melhores posts</p>
+<p>Lê os seus últimos posts, separa o que funcionou e monta um calendário do mês com tema, formato e gancho de cada dia. Se já existir um relatório do mês anterior (skill 6), segue as regras dele.</p>
+<div class="lbl2">SKILL.md — plano-do-mes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: plano-do-mes
+description: Planeja o calendário de posts do Instagram do próximo mês a partir dos posts que mais deram certo. Use quando o usuário pedir plano do mês, calendário de conteúdo ou o que postar.
+---
+
+# Plano do mês
+
+1. Junte os dados dos últimos 30 a 60 dias de posts: se o conector do Metricool estiver ligado, puxe de lá (alcance, curtidas, comentários, salvamentos, compartilhamentos, formato, data e hora). Se não estiver, peça prints do Insights do Instagram ou uma planilha.
+2. Pergunte, se ainda não souber: nicho, público, objetivo do mês (seguidores, vendas, leads) e quantos posts por semana a pessoa consegue fazer.
+3. Procure as regras do relatório do mês anterior (skill relatorio-mes). Se existirem, siga todas. Se tiver acesso a arquivos, leia instagram/regras.md.
+4. Monte o ranking dos 5 melhores e dos 5 piores posts e diga em uma frase o que os melhores têm em comum (tema, formato, gancho, horário).
+5. Faça o calendário do mês numa tabela: data, dia da semana, formato (Reel ou carrossel), tema, gancho e por que esse post deve funcionar (qual post vencedor ele repete).
+6. Regras do calendário: no máximo 2 posts por dia, nenhum tema repetido em dias seguidos e pelo menos 1 post por semana que repete o formato do melhor post.
+7. Termine perguntando se a pessoa quer ajustar algo antes de escrever os ganchos.
+
+Nunca invente números. Se faltar dado, diga o que falta.</div></div>
+<h2>04 · Skill 2 — /banco-de-ganchos</h2>
+<p>Ganchos no formato do seu melhor post</p>
+<p>Pega o gancho (a primeira frase) do seu melhor post, descobre o molde dele e escreve 10 ganchos novos nesse molde, um pra cada tema que você quiser.</p>
+<div class="lbl2">SKILL.md — banco-de-ganchos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: banco-de-ganchos
+description: Escreve ganchos para Reels e carrosséis do Instagram no mesmo formato do gancho que mais deu certo no perfil. Use quando o usuário pedir ganchos, primeiras frases ou títulos.
+---
+
+# Banco de ganchos
+
+1. Descubra o melhor post do perfil (pelo Metricool, pelos prints ou perguntando) e copie o gancho dele: a primeira frase falada do Reel ou o título da capa do carrossel.
+2. Explique o molde desse gancho em uma linha, por exemplo: &quot;verdade incômoda + promessa&quot;, &quot;você está fazendo X errado&quot;, &quot;número + resultado&quot;.
+3. Escreva 10 ganchos novos nesse molde, sobre os temas do plano do mês (ou os temas que a pessoa der).
+4. Cada gancho tem no máximo 12 palavras, fala direto com quem assiste e não promete o que o post não entrega.
+5. Entregue numa lista numerada, com o melhor em primeiro e uma linha dizendo por que ele é o melhor.
+6. Ofereça mais 10 em outro molde que também funcionou no perfil, se houver.</div></div>
+<h2>05 · Skill 3 — /roteiro-reel</h2>
+<p>Do gancho ao roteiro de 40 segundos</p>
+<p>Transforma um gancho num roteiro de Reel de uns 40 segundos, falado do jeito que você fala, com o pedido pra comentar no final.</p>
+<div class="lbl2">SKILL.md — roteiro-reel</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: roteiro-reel
+description: Transforma um gancho em roteiro de Reel de cerca de 40 segundos, pronto para gravar. Use quando o usuário pedir roteiro, script ou texto para Reel.
+---
+
+# Roteiro de Reel
+
+1. Use o gancho que o usuário der (ou peça um, ou use o primeiro do banco de ganchos).
+2. Se ainda não souber, pergunte como a pessoa fala (formal, descontraída, com gírias) e qual é a chamada final (seguir, comentar uma palavra, link na bio).
+3. Escreva o roteiro com cerca de 100 a 110 palavras (uns 40 segundos falados), nesta ordem:
+   - gancho (primeiros 3 segundos);
+   - por que isso importa (1 ou 2 frases);
+   - o conteúdo em 3 passos curtos;
+   - resultado ou prova;
+   - chamada final.
+4. Frases curtas, uma ideia por linha, do jeito que se fala, sem palavras difíceis.
+5. Embaixo, sugira o texto que aparece na tela em cada parte e uma legenda curta para o post.
+6. Diga quantos segundos o roteiro deve durar, contando umas 2,5 palavras por segundo.</div></div>
+<h2>06 · Skill 4 — /plano-carrossel</h2>
+<p>O carrossel planejado slide por slide</p>
+<p>Planeja um carrossel inteiro: o texto de cada slide, o que aparece na imagem e a legenda. Você só monta no Canva (ou onde preferir).</p>
+<div class="lbl2">SKILL.md — plano-carrossel</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: plano-carrossel
+description: Planeja um carrossel do Instagram slide por slide, com texto, visual e legenda. Use quando o usuário pedir carrossel, post em slides ou sequência de imagens.
+---
+
+# Plano de carrossel
+
+1. Pegue o tema e o gancho (do plano do mês, do banco de ganchos ou do usuário).
+2. Se os dados existirem, veja quantos slides tinham os carrosséis que mais deram certo no perfil e use um número parecido (entre 6 e 10).
+3. Monte uma tabela com uma linha por slide: número, título (no máximo 8 palavras), texto de apoio (no máximo 25 palavras) e o que aparece na imagem.
+4. Estrutura:
+   - slide 1: a capa, com o gancho e uma promessa clara;
+   - slide 2: o problema ou o contexto;
+   - do 3 ao penúltimo: um passo, uma dica ou um item por slide;
+   - último: a chamada (comentar uma palavra, salvar, seguir).
+5. Cada slide precisa fazer a pessoa querer ver o próximo.
+6. Escreva a legenda do post: primeira linha com a chamada, 2 ou 3 frases de resumo e a chamada de novo no fim. Sem hashtags, a não ser que a pessoa peça.</div></div>
+<h2>07 · Skill 5 — /auto-post</h2>
+<p>Agenda o mês no Metricool (precisa do conector)</p>
+<p>Pega o calendário aprovado e agenda cada post no Metricool, com legenda e horário. O Claude mostra a lista e só agenda depois que você aprova.</p>
+<p>O vídeo e as imagens são seus: deixe os arquivos na biblioteca do Metricool ou mande o link de cada um. Post sem arquivo vira rascunho pra você completar.</p>
+<div class="lbl2">SKILL.md — auto-post</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: auto-post
+description: Agenda no Metricool os posts do Instagram do calendário aprovado, com legenda, data e hora. Use quando o usuário pedir para agendar, programar ou deixar os posts no automático.
+---
+
+# Auto-post
+
+1. Confira se o conector do Metricool está ligado. Se não estiver, explique como ligar (Configurações &gt; Conectores &gt; Procurar conectores &gt; Metricool) e pare.
+2. Pegue o calendário aprovado (do plano do mês ou o que o usuário mandar) e as legendas.
+3. Para cada post, defina a hora: use o melhor horário que o Metricool indicar para o perfil; se não houver, pergunte.
+4. Respeite as regras do relatório do mês anterior (por exemplo, no máximo 2 posts por dia).
+5. Antes de agendar, mostre uma tabela com data, hora, formato, primeira linha da legenda e o arquivo de cada post. Espere o usuário aprovar.
+6. Agende no Metricool, na conta do Instagram que o usuário escolher. Post sem foto ou vídeo vai como rascunho para revisão, nunca publicado sem arquivo.
+7. No fim, liste o que foi agendado e o que ficou como rascunho.
+
+Nunca publique nada na hora sem o usuário pedir.</div></div>
+<h2>08 · Skill 6 — /relatorio-mes</h2>
+<p>Lê os seus flops e cria regras pro próximo mês</p>
+<p>No fim do mês, lê os números, acha o que os piores posts têm em comum e transforma isso em regra. A skill 1 segue essas regras no plano seguinte, então o mesmo erro não se repete.</p>
+<div class="lbl2">SKILL.md — relatorio-mes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: relatorio-mes
+description: Faz o relatório do mês do Instagram, acha o padrão dos posts que foram mal e cria regras para o próximo plano. Use quando o usuário pedir relatório, balanço do mês ou análise dos posts.
+---
+
+# Relatório do mês
+
+1. Junte os números do mês: pelo Metricool, se estiver ligado, ou pelos prints do Insights e pela planilha do usuário.
+2. Mostre um resumo curto: quantos posts, alcance mediano, o melhor e o pior post, e quantos seguidores entraram (se houver o dado).
+3. Separe os 3 a 5 piores posts e procure o que eles têm em comum: dia, horário, quantidade de posts no mesmo dia, formato, tema, tamanho, gancho.
+4. Faça o mesmo com os 3 a 5 melhores.
+5. Transforme cada padrão em uma regra simples e que dá para conferir, por exemplo: &quot;no máximo 2 Reels por dia&quot;, &quot;carrossel de ferramenta sai na terça&quot;, &quot;gancho com número funciona melhor&quot;.
+6. Só crie regra com pelo menos 2 posts de exemplo. Diga quais posts sustentam cada regra.
+7. Entregue o bloco &quot;Regras do perfil&quot; pronto para copiar. Se tiver acesso a arquivos, salve em instagram/regras.md. Se não tiver, peça para o usuário colar o bloco nas instruções do projeto do Claude, para a skill plano-do-mes usar no próximo mês.
+
+Nunca invente números.</div></div>
+<p>Bônus: pra tirar o máximo das 6
+Crie um projeto só do Instagram</p>
+<p>No Claude, crie um projeto (Projetos → Novo projeto) chamado Meu Instagram e cole as regras do relatório nas instruções dele. Toda conversa ali já começa sabendo o que funciona no seu perfil.</p>
+<p>Use na ordem</p>
+<p>Plano do mês → ganchos → roteiros e carrosséis → agendamento. No fim do mês, o relatório. O relatório alimenta o próximo plano.</p>
+<p>Ajuste as skills ao seu jeito</p>
+<p>Os números das skills (40 segundos, 2 posts por dia, 6 a 10 slides) são um começo. Mude no texto da skill e envie de novo.</p>
+<p>Revise antes de aprovar</p>
+<p>O Claude agenda só o que você aprovar. Leia legenda e horário de cada post antes de dizer que pode.</p>
+<p>DICA DO GUTIN</p>
+<p>Não espere o mês perfeito pra começar. Rode a skill 1 hoje com os prints dos seus últimos posts, poste o que ela planejar e, no fim do mês, rode o relatório. É no segundo mês, com as regras do primeiro, que o plano fica com a cara do seu perfil.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Como usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://claude.com/connectors/metricool-social-media-management">Conector do Metricool Diretório de conectores do Claude</a><span>claude.com</span></li><li><a href="https://metricool.com">Metricool Site oficial</a><span>metricool.com</span></li><li><a href="https://www.instagram.com/p/DhDCEOMm6J4/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

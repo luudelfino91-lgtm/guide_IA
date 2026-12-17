@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t40 · A skill que faz o Claude criar Reels em série sem gastar crédito de vídeo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A skill que faz o Claude criar Reels em série sem gastar crédito de vídeo</h1><p class="meta-line"><span class="id">t40</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t40/obrigado">ver original</a></p><div class="raw"><p>Essa skill não usa nenhuma IA de vídeo. O Claude escreve o Reel em código, como se fosse uma página de internet animada, e um programa grátis chamado HyperFrames (de código aberto, feito pela HeyGen) transforma essa página em vídeo, imagem por imagem, no seu computador. Por isso não existe crédito de vídeo pra gastar.</p>
+<p>O que você usa é o seu plano do Claude: cada Reel consome um pouco do limite de uso do plano, como qualquer conversa. O resultado é um Reel de texto animado: frases grandes, cores, contadores e ícones se mexendo. Ele sai sem voz e sem música: a música você escolhe no próprio app do Instagram na hora de postar.</p>
+<p>O que você precisa: um computador (Mac, Windows ou Linux) e um plano pago do Claude (o Pro já serve: US$ 17/mês no anual ou US$ 20 no mensal), que é o que libera o Claude Code, a versão do Claude que trabalha com os arquivos do seu computador. A skill deste guia é um modelo nosso, escrito do zero: fica à vontade pra mudar o que quiser.</p>
+<p>Do zero ao primeiro Reel</p>
+<h2>01 · Instala o Claude Code</h2>
+<p>O Claude que mexe nos arquivos do seu computador</p>
+<p>Abre o Terminal (no Mac, procura por Terminal no Spotlight) e cola o comando abaixo. No Windows, abre o PowerShell e usa irm https://claude.ai/install.ps1 | iex.</p>
+<div class="lbl2">Mac e Linux</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>Fecha e abre o Terminal de novo e digita claude. Na primeira vez, ele pede pra entrar com a sua conta do Claude no navegador.</p>
+<h2>02 · Pede pro Claude instalar o resto</h2>
+<p>O Node.js e o FFmpeg, os dois programas que o HyperFrames usa</p>
+<p>O HyperFrames precisa do Node.js (versão 22.19 ou mais nova), que roda os comandos que começam com npx, e do FFmpeg, que junta as imagens num arquivo de vídeo. Em vez de instalar na mão, cola isto no Claude Code:</p>
+<div class="lbl2">Cola no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Confere se o meu computador tem o Node.js 22.19 ou mais novo e o FFmpeg. O que faltar, instala pra mim, me explicando cada passo em linguagem simples. No fim, me mostra a versão dos dois.</div></div>
+<p>Ele vai pedir permissão pra rodar os comandos. Lê o que ele vai fazer e libera.</p>
+<h2>03 · Cria a pasta dos seus Reels</h2>
+<p>Um projeto do HyperFrames com as skills oficiais dele</p>
+<p>Sai do Claude Code com /exit e, no Terminal, cola os 3 comandos, um de cada vez. O primeiro cria a pasta meus-reels com um projeto do HyperFrames. O segundo entra nela. O terceiro instala as skills oficiais do HyperFrames, que ensinam o Claude a escrever vídeo em código do jeito certo.</p>
+<div class="lbl2">Comandos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx hyperframes init meus-reels
+cd meus-reels
+npx hyperframes skills update</div></div>
+<h2>04 · Salva a skill dos Reels</h2>
+<p>O arquivo que diz ao Claude como fazer cada Reel</p>
+<p>Ainda dentro da pasta meus-reels, digita claude e aperta Enter. Depois copia o bloco abaixo inteiro e cola na conversa. O Claude cria o arquivo .claude/skills/reels-em-serie/SKILL.md, e o nome da pasta vira o comando /reels-em-serie.</p>
+<div class="lbl2">Cola no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria o arquivo .claude/skills/reels-em-serie/SKILL.md com exatamente este conteúdo, sem mudar nada:
+
+---
+name: reels-em-serie
+description: Cria um Reel vertical (1080x1920) a partir de uma ideia, todo em código com o HyperFrames, sem IA de vídeo e sem gastar crédito de vídeo. Escreve o roteiro com gancho, monta as cenas em HTML animado, gera o vídeo no computador, a capa e a legenda. Use quando eu pedir um Reel, um vídeo curto ou um post em vídeo.
+---
+
+# Reels em série
+
+Você recebe UMA ideia ($ARGUMENTS) e entrega um Reel pronto pra postar, dentro desta pasta (um projeto HyperFrames). Siga a skill oficial hyperframes, que já está instalada.
+
+Regra de ouro: zero crédito. Nunca gere vídeo, imagem, voz ou música com IA, nunca use banco de vídeos pago e nunca use o render na nuvem (cloud render). Tudo é feito com HTML, CSS e animação, e o vídeo é gerado no meu computador.
+
+## 1. Roteiro (antes de qualquer código)
+- De 6 a 9 cenas, de 20 a 40 segundos no total.
+- Cena 1 é o gancho: uma frase de até 8 palavras que faça a pessoa parar de rolar (uma promessa, um erro comum, uma pergunta ou uma informação que a ideia trouxe). Nada de &quot;Oi, gente&quot;.
+- Uma ideia por cena, frases curtas (até 12 palavras), em português falado.
+- A última cena é a chamada pra ação (exemplo: &quot;Salva pra não esquecer&quot; ou &quot;Me segue pra ver mais&quot;).
+- Nunca invente número, dado, preço ou depoimento. Se a ideia não trouxer o dado, escreva sem número.
+- Mostre o roteiro em lista e siga direto. Só pare pra eu revisar se eu pedir.
+
+## 2. Cenas em código
+- A composição principal tem data-width=&quot;1080&quot; e data-height=&quot;1920&quot; (vertical, o tamanho do Reels), e a duração é a soma das cenas.
+- Uma cena por bloco, cada uma com o seu data-start e data-duration. Tempo de tela: uns 0,4 segundo por palavra, no mínimo 2 segundos por cena.
+- Texto grande (no mínimo 70 px), centralizado e longe das bordas: deixe livres 150 px no topo, 350 px embaixo e 60 px dos lados, porque os botões do Instagram cobrem essas áreas.
+- Movimento em toda cena: entrada animada, palavra-chave em outra cor, contador, barra ou ícone desenhado em SVG. Nada parado por mais de 1 segundo.
+- Cores e fonte: use as do arquivo marca.md, se ele existir nesta pasta. Se não existir, fundo escuro, texto branco e uma cor de destaque.
+- Rode npx hyperframes lint e depois npx hyperframes check --json, e corrija todos os erros.
+
+## 3. Conferir e gerar o vídeo
+- Rode npx hyperframes snapshot e olhe as imagens de cada cena: texto cortado, sobreposto ou fora da área livre volta pro passo 2.
+- Gere o vídeo: npx hyperframes render --quality delivery -o out/reel.mp4
+- Confira se o arquivo existe, tem 1080x1920 e a duração planejada. Se der erro, corrija e gere de novo.
+
+## 4. Capa e legenda
+- Capa: npx hyperframes snapshot --at &lt;um segundo da cena 1 com o gancho inteiro na tela&gt;, e copie a imagem gerada para out/capa.png.
+- Legenda em out/legenda.txt: uma linha de gancho, de 2 a 3 frases com o resumo do vídeo e uma chamada pra ação. Só o que o vídeo diz, sem inventar nada.
+
+## 5. Entrega
+Responda com o roteiro final, o caminho dos 3 arquivos (out/reel.mp4, out/capa.png e out/legenda.txt) e duas sugestões de estilo de música pra escolher no app do Instagram, porque o vídeo sai sem áudio.</div></div>
+<p>A skill já fica disponível na mesma conversa. Se o comando não aparecer quando você digitar /, feche o Claude Code com /exit e abra de novo com claude.</p>
+<h2>05 · Pede o seu primeiro Reel</h2>
+<p>Uma ideia, e o Claude faz o resto</p>
+<p>Digita o comando com a sua ideia. Quanto mais você contar (pra quem é, o que a pessoa ganha, um dado real que você tem), melhor o gancho.</p>
+<div class="lbl2">Pedido</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/reels-em-serie Um Reel sobre [SUA IDEIA]. É pra [QUEM VAI ASSISTIR]. No fim, quero que a pessoa [SALVE / ME SIGA / COMENTE UMA PALAVRA].</div></div>
+<p>Exemplo: /reels-em-serie Um Reel sobre o meu curso de confeitaria. É pra quem quer vender doce em casa. No fim, quero que a pessoa me siga.</p>
+<p>Na primeira vez, o Claude pede permissão pra criar arquivos e rodar comandos. Pode liberar: ele trabalha dentro da pasta meus-reels. A skill do HyperFrames pode perguntar se pode mandar uma nota de uso pra eles: você decide, e dizer não funciona igual.</p>
+<h2>06 · Confere e posta</h2>
+<p>O vídeo, a capa e a legenda ficam na pasta out</p>
+<p>Abre a pasta meus-reels/out: lá estão o reel.mp4, a capa.png e a legenda.txt. Quer ver e mexer antes? Pede pro Claude abre a prévia do vídeo no navegador (é o npx hyperframes preview).</p>
+<p>Manda o vídeo pro celular, posta no Instagram, escolhe a capa e a música no app e cola a legenda.</p>
+<p>Bônus: ajustes que fazem diferença
+Gancho mais forte</p>
+<p>Peça: me dá 5 ganchos diferentes pra esse Reel, escolhe o melhor e refaz a cena 1. O gancho é o que decide se a pessoa fica.</p>
+<p>Com as cores da sua marca</p>
+<p>Crie um arquivo marca.md na pasta com as suas cores (o código, tipo #FF7A1A), a fonte e o seu @. A skill usa ele em todo Reel.</p>
+<p>Ritmo certo</p>
+<p>Ficou lento? Peça deixa cada cena 30% mais curta e gera de novo. Ficou corrido? Peça o contrário.</p>
+<p>Em série de verdade</p>
+<p>Mande 3 ideias numa mensagem e peça um Reel pra cada, com nomes diferentes na pasta out (reel-1.mp4, reel-2.mp4…). É aqui que o crédito zerado faz diferença: testar 5 versões do mesmo tema não custa crédito de vídeo.</p>
+<p>Prefere o Remotion?</p>
+<p>O Remotion faz a mesma coisa com outra tecnologia e também tem skills oficiais pro Claude (npx skills add remotion-dev/skills). É grátis pra pessoa física e pra empresa de até 3 funcionários; acima disso, a licença é paga. O HyperFrames é grátis pra todo mundo.</p>
+<p>DICA DO GUTIN</p>
+<p>O código não salva Reel sem ideia boa. Antes de pedir, escreva em uma frase o que a pessoa ganha assistindo até o fim. Se essa frase não te prende, o Reel também não vai prender ninguém. E faça vários: sem crédito de vídeo, testar 5 ganchos pro mesmo tema custa só um pouco do seu plano.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Como funcionam as skills Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.anthropic.com/pricing">Planos do Claude Site oficial da Anthropic</a><span>anthropic.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames no GitHub Código aberto, licença Apache 2.0</a><span>github.com</span></li><li><a href="https://hyperframes.heygen.com/quickstart">HyperFrames: primeiros passos Documentação oficial</a><span>hyperframes.heygen.com</span></li><li><a href="https://github.com/remotion-dev/skills">Skills oficiais do Remotion GitHub do Remotion</a><span>github.com</span></li><li><a href="https://nodejs.org/">Node.js Site oficial</a><span>nodejs.org</span></li><li><a href="https://www.instagram.com/p/DhDGWBFGxJ-/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

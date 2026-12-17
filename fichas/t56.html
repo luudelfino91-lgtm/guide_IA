@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t56 · O guia completo do Council: Claude, Codex e Gemini revisando um ao outro</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O guia completo do Council: Claude, Codex e Gemini revisando um ao outro</h1><p class="meta-line"><span class="id">t56</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t56/obrigado">ver original</a></p><div class="raw"><p>Uma IA revisando o próprio trabalho tende a concordar com ela mesma: ela tem os mesmos pontos cegos de quem fez. O Council é uma skill grátis e open-source (licença MIT) do criador Chase AI que chama uma IA de outra família pra dar uma segunda opinião, debater o plano, construir uma parte ou inspecionar o código no fim.</p>
+<p>Funciona dentro do Claude Code, do Codex (da OpenAI) e do Antigravity (do Google, que dá acesso ao Gemini). Uma ferramenta já basta pra começar. Com duas, você tem uma visão de fora de verdade. Com três, dá pra chamar uma terceira pra desempatar.</p>
+<p>Por que vale: num estudo publicado em outubro de 2026 (arXiv 2610.01471), com 30 trabalhos e 150 erros plantados, duas revisões do mesmo modelo, cada uma numa conversa nova, acharam 42,7% dos erros. Uma revisão do mesmo modelo mais uma de um modelo de ponta de outra empresa: 56,7%.</p>
+<p>Você não precisa decorar comando. Depois de instalado, é só falar normal com a sua IA, em português mesmo. As frases abaixo são exemplos do que funciona.</p>
+<p>Do zero ao primeiro conselho</p>
+<h2>01 · O que você precisa antes</h2>
+<p>Python e pelo menos uma das ferramentas, já logada</p>
+<p>1. Python 3.10 ou mais novo. O Council roda pequenos programas em Python, mas não precisa instalar nenhum pacote extra. Pra conferir a versão, abra o Terminal e rode o comando abaixo.</p>
+<p>2. Pelo menos uma das ferramentas instalada e com login feito: o Claude Code (comando claude), o Codex (comando codex) ou o Antigravity (comando agy). Cada uma usa a sua própria conta e a sua própria assinatura: o Council não cria conta nova nem cobra nada à parte.</p>
+<div class="lbl2">Conferir o Python</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">python3 --version</div></div>
+<h2>02 · Instale no Claude Code (o caminho mais fácil)</h2>
+<p>Dois comandos, dentro de uma conversa do Claude Code</p>
+<p>Abra o Claude Code e digite os dois comandos, um de cada vez. O primeiro adiciona o catálogo do Council; o segundo instala o plugin.</p>
+<p>O nome do plugin ainda é claudex-loop, o nome antigo do projeto: é assim mesmo, pra quem já tinha instalado continuar recebendo atualização. Não troque.</p>
+<div class="lbl2">Comandos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add chaseai-yt/council
+/plugin install claudex-loop@claudex-loop</div></div>
+<p>Depois, abra uma conversa nova. Você pode só pedir em palavras (passos 4 a 8) ou chamar direto pelo comando /claudex-loop:council.</p>
+<h2>03 · Ou instale pelo ZIP (Codex, Antigravity ou manual)</h2>
+<p>Pra quem usa outra ferramenta ou prefere copiar a pasta</p>
+<p>Baixe o ZIP da skill no link Council: ZIP da skill lá embaixo, em Links. Descompacte e copie a pasta council inteira pra um destes lugares:</p>
+<p>Codex ou Antigravity: ~/.agents/skills/</p>
+<p>Claude Code: ~/.claude/skills/</p>
+<p>O ~ é a sua pasta de usuário. Depois, abra uma sessão nova e peça uma segunda opinião. No Claude Code, a skill também atende por /council; no Codex, por $council.</p>
+<h2>04 · O primeiro uso</h2>
+<p>Ele descobre sozinho quais IAs você tem</p>
+<p>Na primeira vez que precisa escolher um revisor, o Council confere quais ferramentas estão instaladas e logadas e manda pra cada uma um teste de conexão bem pequeno. Esse teste não leva nada do seu projeto, mas pode gastar um pouquinho do limite do seu plano.</p>
+<p>O resultado fica salvo em ~/.council/config.json. A ordem automática de escolha do revisor é Gemini, depois Codex, depois Claude, sempre de uma família diferente da IA com quem você está falando. Se você disser o nome de uma IA no pedido, ele chama exatamente essa.</p>
+<p>Conectores e servidores MCP ficam desligados pros convidados, a não ser que você ligue de propósito.</p>
+<h2>05 · Nível 1: Pergunta (segunda opinião às cegas)</h2>
+<p>Uma convidada, uma rodada, sem ver a resposta da sua IA</p>
+<p>A convidada recebe o mesmo pedido sem ver a resposta da sua IA, pra não ser empurrada a concordar. A sua IA termina a própria análise antes de ler a dela. No fim, compara as duas e confere cada afirmação nos arquivos de verdade.</p>
+<p>Nesse nível a convidada só lê: não escreve nada no seu projeto. Ninguém te pergunta nada no meio.</p>
+<div class="lbl2">Frases pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Pede uma segunda opinião pro Codex sobre esse plano.
+Pede pro Gemini dar uma olhada nesse plano de migração.
+Pergunta pro Codex por que esse teste falha às vezes, só leitura.
+Pede pro Gemini fazer a versão dele do topo da página e depois compara.</div></div>
+<h2>06 · Nível 2: Vai e volta</h2>
+<p>Mais rodadas na mesma conversa, com limite</p>
+<p>Quando uma rodada não basta, a sua IA responde ao que a convidada disse, diz o que mudou de ideia e o que ainda contesta, e manda de novo. O limite padrão é 3 rodadas no debate livre (e 5 na revisão de um plano, no Loop). Dá pra mudar escrevendo, por exemplo, rounds=4.</p>
+<p>Se elas não chegarem num acordo, a sua IA mostra as duas posições, uma do lado da outra. Ela nunca finge que concordaram. Se a discordância for de gosto ou de escopo, ela para na hora e te pergunta: mais rodadas entre duas IAs não resolvem preferência.</p>
+<div class="lbl2">Frases pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Rebate o segundo ponto do Codex.
+Vai e volta com o Codex até vocês concordarem.
+Debate esse plano com o Gemini, no máximo 3 rodadas, e me traz o que ficou em aberto.</div></div>
+<h2>07 · Assistir ao vivo: /council live</h2>
+<p>Uma sala de chat no seu navegador, só no seu computador</p>
+<p>Peça pra assistir e a sua IA abre uma sala local (endereço 127.0.0.1, ou seja, só na sua máquina) e te passa o link. O anfitrião fala à esquerda, a convidada responde à direita. Clique numa mensagem pra ver o pedido completo, os achados e o que a IA fez.</p>
+<p>Recado: aperte J e deixe uma nota pro anfitrião. Ele lê na próxima rodada; o recado não interrompe uma resposta no meio.</p>
+<p>Challenge this: em qualquer mensagem já terminada, chama uma IA que não participou da conversa pra avaliar aquela conclusão, só lendo. Você confirma antes, e vê exatamente o que vai ser enviado.</p>
+<p>Atalhos da sala: F modo câmera, Espaço pausa ou continua, ← / → anda pelas mensagens, B troca o fundo, + e − mudam o tamanho do texto, 0 volta ao normal.</p>
+<div class="lbl2">Frases pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/council live
+Vai e volta com o Codex sobre esse plano e me deixa assistir.</div></div>
+<h2>08 · Nível 3: Passa a tarefa</h2>
+<p>A outra IA constrói numa pasta só dela</p>
+<p>A convidada faz uma parte (o visual, a documentação, os testes) numa pasta separada. A sua IA lê tudo o que ela fez e roda as checagens antes de qualquer coisa entrar no seu projeto, e te pergunta antes.</p>
+<p>Convidada nunca faz commit, nunca faz push e nunca publica nada. Conectores e MCP ficam desligados. O Codex é o que tem a barreira mais forte: tudo o que ele roda fica preso na pasta dele.</p>
+<div class="lbl2">Frases pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Pede pro Codex construir isso enquanto você faz a documentação.
+Pede pro Gemini montar a cena enquanto você faz o app.</div></div>
+<h2>09 · Nível 4: o Loop completo</h2>
+<p>Plano, ataque ao plano, construção e inspeção a frio</p>
+<p>1. Pesquisa. A sua IA lê o código e a documentação (ou pesquisa o projeto novo) e mostra as suposições com as fontes.</p>
+<p>2. Perguntas. Ela te pergunta só o que muda o resultado, já com a recomendação, e grava o plano no PLAN.md.</p>
+<p>3. Revisão do plano. Uma IA de outra família lê o plano e devolve um veredito (aprovado, revisar ou bloqueado) com os problemas e a correção de cada um. Até 5 rodadas. Se o plano mudar depois de aprovado, a aprovação cai.</p>
+<p>4. Construção e inspeção. Com o seu ok, o plano é construído, a sua IA roda os testes, e uma família que não construiu inspeciona cada arquivo alterado numa sessão nova, sem nada do debate. Tudo fica registrado no PLAN-REVIEW-LOG.md.</p>
+<p>Quem fica em cada papel, com o Claude Code como anfitrião: Claude + Codex: o Codex revisa o plano, o Claude constrói e um Codex novo inspeciona. As 3 IAs: o Gemini revisa o plano, o Claude constrói e um Codex novo inspeciona. Dá pra trocar: reviewer=, builder= e inspector=.</p>
+<div class="lbl2">Frases pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Council nessa funcionalidade: planeja e implementa.
+Council nesse plano, mode=review, plan=docs/migracao.md, rounds=3</div></div>
+<h2>10 · Só tem uma assinatura? Funciona também</h2>
+<p>Uma cópia nova da mesma IA faz o papel de convidada</p>
+<p>Se só o Claude Code responde, o Council usa uma cópia nova dele: outro processo, sem nada da conversa, com os mesmos limites de qualquer convidada.</p>
+<p>Seja honesto com você mesmo: isso é uma segunda olhada, não uma visão de fora. A cópia tem os mesmos pontos cegos da primeira, e o próprio Council avisa no relatório quando foi assim. Ainda ajuda, porque a cópia não carrega as suposições da conversa. Mas, se o projeto é importante, vale ter uma segunda ferramenta.</p>
+<p>Bônus: as 3 regras do Council e o que o estudo diz
+Sem ponto cego em comum</p>
+<p>A visão de fora vem de uma família diferente da IA com quem você está falando.</p>
+<p>Quem constrói nunca se avalia</p>
+<p>A inspeção depois da construção vai pra uma família que não escreveu o código e, com três, que também não fez o plano.</p>
+<p>O conselho opina. Você decide.</p>
+<p>Nada é decidido por votação. A sua IA confere o que as convidadas dizem nos arquivos de verdade e traz pra você o que é decisão sua.</p>
+<p>O estudo, com as ressalvas</p>
+<p>No arXiv 2610.01471, os dois revisores acharam erros em parte diferentes (só 41,2% de sobreposição), e a combinação mesmo modelo + modelo de ponta de outra empresa achou 56,7% contra 42,7%. O próprio autor avisa: um revisor mais fraco de outra empresa não foi melhor que o mesmo modelo, e o estudo não separa o efeito de ser outra empresa do efeito de ser um modelo forte.</p>
+<p>DICA DO GUTIN</p>
+<p>Não use o Council pra tudo: pra mudança pequena, ele só gasta tempo e limite. Guarde pro que custa caro errar, tipo pagamento, login e migração de dados. E comece pelo nível 1: uma segunda opinião às cegas já pega muita coisa.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/chaseai-yt/council">Council no GitHub Repositório oficial (MIT)</a><span>github.com</span></li><li><a href="https://github.com/chaseai-yt/council/releases/latest/download/council.zip">Council: ZIP da skill Última versão</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/plugins/install">Instalar plugins no Claude Code Documentação oficial da Anthropic</a><span>code.claude.com</span></li><li><a href="https://arxiv.org/abs/2610.01471">When Does a Second Model Help? Estudo no arXiv (out/2026)</a><span>arxiv.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

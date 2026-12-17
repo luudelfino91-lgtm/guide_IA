@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t41 · A máquina de cortes de live com 6 agentes de IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A máquina de cortes de live com 6 agentes de IA</h1><p class="meta-line"><span class="id">t41</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t41/obrigado">ver original</a></p><div class="raw"><p>A ideia: você faz a live e a máquina faz o resto. Seis agentes de IA trabalham em linha, cada um com uma tarefa só: o Olheiro acha a live nova, o Detector marca os melhores momentos, o Cortador corta, o Editor deixa em pé e com legenda, o Redator escreve os ganchos e o Publicador monta a fila de posts.</p>
+<p>Como funciona por dentro: a máquina roda no seu computador, dentro do Claude Code. Cada agente é um subagente: um arquivo de texto com as instruções dele, que o Claude Code chama na hora certa. As ferramentas que mexem no vídeo são gratuitas: o yt-dlp baixa a live, o faster-whisper transcreve a fala e o ffmpeg corta e edita.</p>
+<p>A verdade antes de começar: use só lives suas ou que você tem permissão pra recortar. A IA não assiste ao vídeo: ela lê a transcrição da fala com os tempos, então acha o que foi dito, não o que só apareceu na imagem. E ninguém garante viral nem views: a máquina te entrega os cortes prontos, e a escolha final continua sua.</p>
+<p>Montando a máquina</p>
+<h2>01 · O que você precisa</h2>
+<p>Antes de começar</p>
+<p>Claude Code: é ele que monta e toca a máquina. Precisa de uma assinatura do Claude (os planos estão em claude.com/pricing). No Mac ou no Linux, instale colando no Terminal o comando abaixo; no Windows, o comando está na página de instalação, nos links do fim do guia.</p>
+<p>Homebrew (no Mac), o instalador de programas que o Claude Code vai usar pra baixar o yt-dlp e o ffmpeg. Se você não tem, o Claude Code te mostra como instalar no passo de montagem.</p>
+<p>O link da aba de lives do seu canal, por exemplo youtube.com/@seucanal/streams. Se preferir, dá pra pular o download e soltar o arquivo da live numa pasta.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · Monte a pasta da máquina</h2>
+<p>Uma mensagem só</p>
+<p>Crie uma pasta vazia chamada maquina-de-cortes, abra o Claude Code dentro dela (no Terminal: cd maquina-de-cortes e depois claude) e cole a mensagem abaixo, trocando o link pelo do seu canal.</p>
+<p>Ele cria as pastas, instala as ferramentas e escreve o programa que transcreve a live. Detalhe importante: o ffmpeg comum do Homebrew vem sem o filtro de legenda, por isso a mensagem já pede o ffmpeg-full.</p>
+<div class="lbl2">Cole no Claude Code, dentro da pasta maquina-de-cortes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vamos montar nesta pasta uma máquina que transforma as lives do meu canal em vídeos curtos. Eu não programo: explique cada passo em português simples e peça minha confirmação antes de instalar qualquer coisa.
+
+1. Crie as pastas: entrada, lives, transcricoes, momentos, cortes, prontos, copy, fila, ferramentas.
+
+2. Crie o arquivo config.txt com a linha:
+CANAL=https://www.youtube.com/@seucanal/streams
+
+3. Instale o yt-dlp e o ffmpeg-full pelo Homebrew (brew install yt-dlp ffmpeg-full). O ffmpeg-full não entra no caminho do sistema sozinho: descubra o caminho dele com brew --prefix ffmpeg-full e anote no CLAUDE.md que os agentes devem usar esse ffmpeg e esse ffprobe.
+
+4. Crie um ambiente Python na pasta (.venv), instale o faster-whisper nele e escreva ferramentas/transcrever.py: ele recebe o caminho de um vídeo, transcreve em português com o WhisperModel(&quot;small&quot;, device=&quot;cpu&quot;, compute_type=&quot;int8&quot;) e word_timestamps=True, e salva em transcricoes/&lt;nome do vídeo&gt;.json uma lista de frases com inicio, fim (em segundos), texto e as palavras com os tempos.
+
+5. Crie o CLAUDE.md com esta regra: quando eu escrever &quot;roda a máquina&quot;, chame os subagentes nesta ordem, um por vez, passando o resultado de um pro próximo: olheiro, detector, cortador, editor, redator, publicador. Se um falhar, pare, me explique o erro em português simples e diga como resolver. No fim, me mostre um resumo: quantos cortes, onde estão e o que falta eu aprovar.
+
+6. Faça um teste rápido do transcrever.py com 1 minuto de qualquer vídeo meu que eu soltar na pasta entrada, e me mostre as 5 primeiras frases.</div></div>
+<h2>03 · Agente 01: Olheiro</h2>
+<p>Acha as lives novas</p>
+<p>Ele olha a aba de lives do seu canal e baixa só as lives encerradas que ainda não passaram pela máquina. A lista do que já foi baixado fica no arquivo lives/baixadas.txt, então nada é processado duas vezes.</p>
+<p>Cole no Claude Code a mensagem abaixo, inteira. Ela cria o arquivo do agente na pasta .claude/agents/. Faça o mesmo com os próximos cinco.</p>
+<div class="lbl2">Cole no Claude Code: cria o Olheiro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/olheiro.md com exatamente este conteúdo:
+
+---
+name: olheiro
+description: Procura lives novas no canal do usuário e baixa as que ainda não passaram pela máquina de cortes. É o primeiro passo da máquina.
+tools: Bash, Read, Write
+---
+Você é o Olheiro da máquina de cortes.
+
+1. Leia o link do canal no config.txt (linha CANAL=). Nunca baixe vídeo de outro canal.
+2. Baixe só as lives já encerradas que ainda não estão em lives/baixadas.txt, no máximo as 3 mais recentes:
+yt-dlp --download-archive lives/baixadas.txt --match-filters &quot;live_status=was_live&quot; -I :3 -f &quot;bv*[height&lt;=1080]+ba/b&quot; --merge-output-format mp4 -o &quot;lives/%(upload_date)s_%(id)s.%(ext)s&quot; &quot;&lt;CANAL&gt;&quot;
+3. Se houver vídeos (.mp4 ou .mov) na pasta entrada, mova pra pasta lives. São lives que o usuário soltou ali.
+4. Responda com a lista das lives novas: caminho do arquivo e duração (use o ffprobe anotado no CLAUDE.md). Se não houver nada novo, diga isso e pare a máquina.</div></div>
+<h2>04 · Agente 02: Detector</h2>
+<p>Marca os melhores momentos</p>
+<p>Ele transcreve a live com os tempos de cada frase e lê tudo procurando o que se sustenta sozinho fora da live: reação engraçada, momento inesperado, debate, frase marcante ou uma dica útil.</p>
+<p>Cada momento ganha início, fim, tipo, o motivo e uma nota. Ele não vê a imagem, só lê a fala, e isso vem escrito na nota.</p>
+<div class="lbl2">Cole no Claude Code: cria o Detector</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/detector.md com exatamente este conteúdo:
+
+---
+name: detector
+description: Transcreve as lives novas e marca os momentos com mais chance de prender a atenção num vídeo curto. Vem depois do olheiro.
+tools: Bash, Read, Write
+---
+Você é o Detector da máquina de cortes.
+
+1. Para cada live nova, rode .venv/bin/python ferramentas/transcrever.py &lt;arquivo da live&gt;. Isso cria transcricoes/&lt;nome&gt;.json com cada frase e os tempos.
+2. Leia a transcrição inteira e escolha de 5 a 10 momentos de 20 a 60 segundos que façam sentido pra quem não viu a live: reação engraçada, momento inesperado, debate acalorado, frase marcante ou dica útil.
+3. Cada momento começa no início de uma frase e termina no fim de outra. Nunca corte no meio de uma palavra.
+4. Salve em momentos/&lt;nome&gt;.json uma lista com: inicio, fim (em segundos), tipo, a primeira frase do trecho, por que ele pode prender a atenção e uma nota de 1 a 10.
+5. Nunca invente fala que não está na transcrição. Você não vê o vídeo, só lê a fala: avise isso quando o momento depender da imagem.</div></div>
+<h2>05 · Agente 03: Cortador</h2>
+<p>Corta os trechos</p>
+<p>Ele pega cada momento marcado e corta o trecho da live, já no tempo exato, e confere se cada arquivo saiu com a duração certa.</p>
+<div class="lbl2">Cole no Claude Code: cria o Cortador</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/cortador.md com exatamente este conteúdo:
+
+---
+name: cortador
+description: Corta da live os trechos marcados pelo detector. Vem depois do detector.
+tools: Bash, Read
+---
+Você é o Cortador da máquina de cortes.
+
+1. Para cada momento de momentos/&lt;nome&gt;.json, corte o trecho da live com o ffmpeg anotado no CLAUDE.md, refazendo o vídeo pra o corte sair no tempo exato:
+ffmpeg -ss &lt;inicio&gt; -i &lt;live&gt; -t &lt;fim menos inicio&gt; -c:v libx264 -crf 20 -c:a aac -b:a 160k cortes/&lt;nome&gt;_&lt;número do momento com 2 dígitos&gt;.mp4
+2. Confira com o ffprobe se cada corte existe e tem a duração esperada (diferença de até 1 segundo).
+3. Responda com a lista dos cortes: arquivo, duração e tipo do momento.</div></div>
+<h2>06 · Agente 04: Editor</h2>
+<p>Deixa em pé, com legenda</p>
+<p>Ele transforma cada corte no formato dos vídeos curtos: em pé (9:16), com legenda na tela escrita a partir da transcrição e sem silêncio sobrando no começo e no fim.</p>
+<p>Se a pessoa não aparece no meio da imagem, ele te pergunta de que lado ela fica antes de recortar.</p>
+<div class="lbl2">Cole no Claude Code: cria o Editor</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/editor.md com exatamente este conteúdo:
+
+---
+name: editor
+description: Deixa cada corte em pé (1080x1920) e queima a legenda a partir da transcrição. Vem depois do cortador.
+tools: Bash, Read, Write
+---
+Você é o Editor da máquina de cortes. Use sempre o ffmpeg e o ffprobe anotados no CLAUDE.md.
+
+1. Formato em pé: recorte o centro da imagem e ajuste pra 1080x1920 com o filtro crop=ih*9/16:ih,scale=1080:1920. Se o usuário disser que a pessoa fica à esquerda ou à direita, mude o ponto do recorte pra esse lado.
+2. Legenda: monte um arquivo .srt de cada corte a partir de transcricoes/&lt;nome&gt;.json, com os tempos contados a partir do começo do corte e no máximo 5 palavras por linha. Queime no vídeo com o filtro subtitles: letra grande, branca, com contorno preto, no terço de baixo da tela.
+3. Corte limpo: se sobrar mais de meio segundo de silêncio no começo ou no fim, tire.
+4. Salve em prontos/&lt;mesmo nome do corte&gt;.mp4 e confira com o ffprobe se saiu em 1080x1920.
+5. Responda com a lista dos vídeos prontos.</div></div>
+<h2>07 · Agente 05: Redator</h2>
+<p>Escreve os ganchos</p>
+<p>Ele escreve, pra cada vídeo pronto, o gancho dos primeiros segundos, o título e a legenda do post, tudo a partir do que foi dito de verdade no trecho.</p>
+<div class="lbl2">Cole no Claude Code: cria o Redator</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/redator.md com exatamente este conteúdo:
+
+---
+name: redator
+description: Escreve gancho, título e legenda de cada vídeo pronto. Vem depois do editor.
+tools: Read, Write
+---
+Você é o Redator da máquina de cortes.
+
+Para cada vídeo em prontos/, leia o trecho da transcrição dele e escreva em copy/&lt;mesmo nome&gt;.md:
+1. Três opções de gancho com até 7 palavras, pra aparecer nos 2 primeiros segundos.
+2. Um título curto (até 60 caracteres) pro YouTube Shorts.
+3. Uma legenda pro Reels e pro TikTok: 2 frases sobre o trecho e uma pergunta pra puxar comentário.
+
+Regras: use só o que foi dito no trecho. Nada de prometer o que o vídeo não mostra, nada de número inventado e nada de palavras como &quot;chocante&quot; se o trecho não for.</div></div>
+<h2>08 · Agente 06: Publicador</h2>
+<p>Monta a fila de posts</p>
+<p>Ele junta tudo numa fila organizada por dia, com um checklist pra cada vídeo. Ele não posta sozinho: você confere, aprova e posta, ou agenda na ferramenta que já usa.</p>
+<div class="lbl2">Cole no Claude Code: cria o Publicador</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/publicador.md com exatamente este conteúdo:
+
+---
+name: publicador
+description: Monta a fila de posts com os vídeos prontos e os textos, esperando a aprovação do usuário. É o último passo da máquina.
+tools: Bash, Read, Write
+---
+Você é o Publicador da máquina de cortes.
+
+1. Crie a pasta fila/&lt;data de hoje no formato AAAA-MM-DD&gt;/ e, dentro dela, uma pasta por vídeo com: o vídeo de prontos/, o texto de copy/ e um checklist.md com os itens: a live é minha ou tenho permissão; a legenda está certa; o gancho combina com o vídeo; o corte faz sentido sozinho.
+2. Crie fila/&lt;data&gt;/fila.csv com as colunas: arquivo, titulo, legenda, plataformas (YouTube Shorts, Reels, TikTok), nota do detector e status, com o status &quot;aguardando aprovação&quot;. Ordene pela nota, da maior pra menor.
+3. Nunca publique nada sozinho e nunca peça senha de rede social. Termine dizendo quantos vídeos estão na fila e onde abrir.</div></div>
+<h2>09 · Rode a máquina</h2>
+<p>Depois de cada live</p>
+<p>Terminou a live? Abra o Claude Code na pasta maquina-de-cortes e escreva a frase abaixo. Os seis agentes trabalham em sequência e, no fim, você recebe o resumo com a fila pronta.</p>
+<p>Abra a pasta do dia em fila/, assista aos cortes, confira o checklist e poste os que você aprovar. Os outros você descarta ou pede pra refazer: refaz o corte 03 começando 5 segundos antes.</p>
+<div class="lbl2">Escreva no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">roda a máquina</div></div>
+<p>Bônus: deixando a máquina melhor
+Comece com uma live curta</p>
+<p>Teste a primeira vez com uma live de 20 a 30 minutos. A transcrição roda no seu computador e, numa live de horas, pode demorar.</p>
+<p>Ensine o seu gosto</p>
+<p>Depois de uns dias, conte pro Claude Code quais cortes você aprovou e quais descartou, e peça pra ele ajustar as regras do Detector com isso.</p>
+<p>Gancho na tela</p>
+<p>Quer o gancho escrito em cima do vídeo? Peça pro Editor rodar de novo depois do Redator, pondo a primeira opção de gancho nos 2 primeiros segundos.</p>
+<p>Você aprova</p>
+<p>A máquina corta, edita e escreve. O que vai pro ar, quando e em qual rede continua sendo decisão sua.</p>
+<p>DICA DO GUTIN</p>
+<p>Não poste tudo o que a máquina cortar. Separe os 2 ou 3 cortes com a nota mais alta, assista do começo ao fim e só publique o que você mesmo pararia pra ver. A máquina te poupa as horas de procurar o momento; o olho final é o que faz o corte ser bom.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes do Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Página oficial</a><span>claude.com</span></li><li><a href="https://brew.sh">Homebrew Página oficial</a><span>brew.sh</span></li><li><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp GitHub</a><span>github.com</span></li><li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper GitHub</a><span>github.com</span></li><li><a href="https://ffmpeg.org">ffmpeg Página oficial</a><span>ffmpeg.org</span></li><li><a href="https://www.instagram.com/p/DhDKnN4m22q/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

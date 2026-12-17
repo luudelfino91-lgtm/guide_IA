@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t62 · Um time de redes sociais no Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Um time de redes sociais no Claude Code</h1><p class="meta-line"><span class="id">t62</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t62/obrigado">ver original</a></p><div class="raw"><p>O Uplika é um serviço que conecta as suas redes (Instagram, TikTok, YouTube, LinkedIn, Threads, Facebook, X, Pinterest, WordPress, Ghost e outras) e deixa o Claude Code pesquisar, escrever, agendar, responder e ler os números por você. Ele entra no Claude Code como um plugin: um pacote que instala de uma vez o acesso ao Uplika e 51 skills, que são receitas prontas que ensinam o Claude a fazer cada tarefa na ordem certa.</p>
+<p>Os 8 departamentos do carrossel são um jeito de organizar 40 dessas funções, como se fosse uma agência: pesquisa, estúdio, publicação, comunidade, direct, anúncios, site e análise.</p>
+<p>As travas: as skills mostram o texto, as redes e o horário e só publicam, respondem, enviam direct ou ligam uma automação depois do seu sim. Campanha de anúncio criada pelo Uplika nasce pausada, e o teto de orçamento por dia só você muda, no painel do Uplika.</p>
+<p>Quanto custa: o plugin é grátis e de código aberto. No Uplika, publicar é grátis durante a fase beta; os preços previstos pra depois do lançamento (plano grátis de 20 posts por mês, Pro a US$ 10/mês, Max a US$ 20/mês) ainda podem mudar. O dinheiro dos anúncios é cobrado pelo Google ou pela Meta, na sua conta de anúncios.</p>
+<p>Bom saber: o Uplika é de outra empresa, não é da Anthropic. O que você pede pra publicar (texto, imagens, respostas) passa pelo servidor dele.</p>
+<p>O setup e o mapa dos 8 departamentos</p>
+<h2>01 · 1. Crie a conta e conecte as suas redes</h2>
+<p>uplika.com → Connections</p>
+<p>Entre em uplika.com, crie a conta (não pede cartão) e confirme o e-mail. Cada workspace é uma marca: dentro dele você conecta as redes dessa marca.</p>
+<p>Abra a tela Connections e conecte cada rede: você entra na conta da rede e libera o acesso. Pra anúncios, conecte também a conta do Google Ads ou da Meta, e confira o teto de orçamento por dia no card da conta.</p>
+<h2>02 · 2. Instale o plugin no Claude Code</h2>
+<p>Duas linhas</p>
+<p>Abra o Claude Code e digite as duas linhas do bloco, uma de cada vez. A primeira adiciona a loja de plugins do Uplika; a segunda instala o plugin.</p>
+<p>Depois digite /reload-plugins (ou feche e abra o Claude Code de novo) pras ferramentas aparecerem. Prefere o terminal? As linhas de baixo fazem o mesmo sem abrir o Claude Code.</p>
+<div class="lbl2">Instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Dentro do Claude Code:
+/plugin marketplace add uplika/uplika-plugin
+/plugin install uplika@uplika
+/reload-plugins
+
+--- Ou no terminal:
+claude plugin marketplace add uplika/uplika-plugin
+claude plugin install uplika@uplika --scope user</div></div>
+<h2>03 · 3. Libere o acesso e teste</h2>
+<p>Um clique no navegador</p>
+<p>Peça pro Claude listar as suas contas. Na primeira vez, ele te passa um link de aprovação (ou digite /mcp, escolha o uplika e clique em Authenticate). Aprove no navegador e escolha quais redes o Claude pode usar.</p>
+<p>Se ele responder com as suas redes conectadas, está tudo ligado.</p>
+<div class="lbl2">Teste</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Uplika e lista as minhas contas conectadas.</div></div>
+<h2>04 · 4. Cole o prompt que monta o time</h2>
+<p>O Claude para no seu sim a cada departamento</p>
+<p>Esse é o prompt do carrossel, completo. Ele faz o Claude passar pelos 8 departamentos em ordem, mostrando o que fez e esperando você responder antes de seguir.</p>
+<p>Prefere ir aos poucos? Use os prompts dos passos 5 a 12, um departamento por vez.</p>
+<div class="lbl2">Prompt: o time inteiro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você é o meu time de redes sociais, feito com o plugin Uplika. Monte os oito departamentos em ordem: 1. Pesquisa, 2. Estúdio, 3. Publicação, 4. Comunidade, 5. Direct, 6. Anúncios, 7. Site e SEO, 8. Análise. Pare depois de cada um, me mostre o que fez e espere a minha resposta.
+
+Regras: nada é publicado, respondido, enviado ou ligado sem o meu sim. Anúncio sempre criado pausado. Meu tema é [seu tema] e o meu público é [quem você quer atingir].</div></div>
+<h2>05 · 5. Departamento 1: Pesquisa</h2>
+<p>Busca no YouTube · Fora da curva · Volume no Google · Anúncios da Meta · Transcrição</p>
+<p>Busca no YouTube traz os vídeos do seu tema com visualizações, inscritos e a conta &quot;views ÷ inscritos&quot;. Fora da curva acha os vídeos que bateram muito o tamanho do próprio canal (3 vezes ou mais, por padrão) e diz a fórmula de cada um.</p>
+<p>Volume no Google mede quantas pessoas buscam cada palavra por mês. Anúncios da Meta lê a Biblioteca de Anúncios pública (o que outras marcas estão rodando) e Transcrição traz a fala dos anúncios em vídeo. A análise de anúncios tem um limite de consultas por dia.</p>
+<div class="lbl2">Prompt: pesquisa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o Uplika pra pesquisar o meu tema: [tema].
+1. Busca no YouTube os vídeos que mais passaram do tamanho do canal e me diz a fórmula do gancho de cada um.
+2. Mede no Google, no Brasil, o volume de busca destas palavras: [até 10 palavras].
+3. Procura na Biblioteca de Anúncios da Meta os anúncios de [concorrente] e transcreve os que são vídeo.
+No fim, me dá 5 ideias de conteúdo com base nisso.</div></div>
+<h2>06 · 6. Departamento 2: Estúdio</h2>
+<p>Gancho + roteiro · Perfil de voz · Legendas · Carrosséis · Títulos</p>
+<p>Comece pelo Perfil de voz: o Claude lê os seus posts e guarda num arquivo o seu tom, as palavras que você usa e as que você evita. Todas as outras funções de escrita leem esse arquivo.</p>
+<p>Depois ele escreve gancho + roteiro (com ganchos avaliados), legendas, carrosséis e títulos de vídeo. Você grava; ele não inventa a sua cara nem a sua voz.</p>
+<div class="lbl2">Prompt: estúdio</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria o meu perfil de voz a partir dos meus posts recentes. Depois escreve um reel sobre [ideia]: 5 ganchos com nota, o roteiro falado e o texto que aparece na tela. Escreve também a legenda. Me mostra tudo antes de qualquer outra coisa.</div></div>
+<h2>07 · 7. Departamento 3: Publicação</h2>
+<p>Plano da semana · TikTok · Reels · YouTube · LinkedIn</p>
+<p>O Plano da semana monta uma tabela com o que sai em cada dia e em cada rede, escreve todos os posts, mostra a semana inteira e só agenda depois do seu ok. O próprio Uplika solta cada post na hora marcada, com o computador desligado.</p>
+<p>Os horários saem dos seus resultados anteriores. Se ainda não houver resultado, o Claude avisa e você escolhe.</p>
+<div class="lbl2">Prompt: publicação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Planeja a próxima semana no Uplika: [quantos posts] no Instagram, [quantos] no TikTok, [quantos] no YouTube e [quantos] no LinkedIn. Meu fuso é o de Brasília. Sugere os horários pelos meus melhores posts e me mostra a semana inteira antes de agendar.</div></div>
+<h2>08 · 8. Departamento 4: Comunidade</h2>
+<p>Respostas · Caixa de DMs · Esconde spam · Fila do Threads · Auto-resposta</p>
+<p>Respostas lê os comentários e separa em quatro montes: responder, esconder, virar ideia e ignorar. Depois escreve as respostas no seu jeito e só envia depois do seu ok. A Caixa de DMs faz o mesmo com o direct, respeitando a janela de 24 horas do Instagram.</p>
+<p>Esconde spam oculta comentários sem apagar. A Fila do Threads segura respostas pra você aprovar. Auto-resposta responde comentários em público, com texto fixo ou escrito pela IA, depois que você liga.</p>
+<div class="lbl2">Prompt: comunidade</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Lê os comentários do meu último post e separa em: responder, esconder, virar ideia e ignorar. Escreve as respostas no meu jeito de falar e me mostra tudo antes de enviar ou esconder qualquer coisa.</div></div>
+<h2>09 · 9. Departamento 5: Direct</h2>
+<p>Comentário → DM · DM por palavra · Envio do guia · Quem já comentou · Contatos</p>
+<p>É a automação deste carrossel: a pessoa comenta uma palavra e recebe no direct o link do seu guia (Comentário → DM), ou manda a palavra direto no direct (DM por palavra). No Instagram dá pra exigir que a pessoa siga antes de receber.</p>
+<p>Quem já comentou manda a mensagem pra quem comentou antes de a automação existir (até 7 dias atrás). Contatos guarda quem falou com você. A automação nasce como rascunho e só começa a mandar mensagem quando você liga.</p>
+<div class="lbl2">Prompt: direct</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria no Uplika uma automação de comentário para direct no meu último post do Instagram: quem comentar [PALAVRA] recebe no direct uma mensagem curta no meu jeito, com um botão para [link do seu guia]. Me mostra o gatilho, as mensagens e o botão. Só liga depois do meu sim.</div></div>
+<h2>10 · 10. Departamento 6: Anúncios</h2>
+<p>Impulsionar post · Google Ads · Ajuste de imagem · Liga e desliga · Teto diário</p>
+<p>Com a conta de anúncios conectada, o Claude impulsiona um post na Meta ou monta campanha no Google Ads (Pesquisa, Demand Gen, Display e Performance Max). Ajuste de imagem recorta as suas imagens nos formatos que o Google pede.</p>
+<p>Tudo o que ele cria nasce pausado. Liga e desliga obedece ao teto diário que você define no painel, e uma mudança nunca mais que dobra um orçamento. O gasto é cobrado pelo Google ou pela Meta.</p>
+<div class="lbl2">Prompt: anúncios</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Lê os números dos meus posts dos últimos 30 dias e me diz qual foi o melhor. Monta um anúncio na Meta impulsionando esse post, com orçamento de [valor] por dia, e deixa pausado. Me mostra público, orçamento e texto. Não liga nada.</div></div>
+<h2>11 · 11. Departamento 7: Site e SEO</h2>
+<p>SEO no YouTube · Reaproveitar · WordPress · Ghost · Capítulos</p>
+<p>SEO no YouTube escreve descrição e tags pensando no que as pessoas digitam. Capítulos cria as marcações de tempo do vídeo a partir da transcrição.</p>
+<p>Reaproveitar pega um conteúdo longo e vira outros (roteiro de Shorts, carrossel, sequência no Threads). Com WordPress ou Ghost conectado, o roteiro vira post de blog, e dá pra mandar como rascunho.</p>
+<div class="lbl2">Prompt: site e SEO</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Pega este roteiro e transforma num post de blog de [número] palavras, com título que as pessoas buscariam no Google: [cola o roteiro]. Me mostra o texto e, quando eu aprovar, publica como rascunho no meu WordPress.</div></div>
+<h2>12 · 12. Departamento 8: Análise</h2>
+<p>Onde largam · Métricas · Tráfego do site · Resultado de ads · Revisão semanal</p>
+<p>A Revisão semanal é o comando do slide 7: /uplika:performance-review. Ela lê os seus posts, compara cada um com a média da própria rede (nunca uma rede com a outra), diz o que funcionou e propõe a próxima semana.</p>
+<p>Onde largam lê o arquivo de retenção que você baixa do YouTube Studio e mostra onde o público sai do vídeo. Tráfego do site lê o Google Analytics (GA4) e Resultado de ads, os números dos anúncios. Tempo assistido e taxa de clique não vêm pelo Uplika.</p>
+<div class="lbl2">Prompt: análise</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/uplika:performance-review
+
+Faz a revisão desta semana: o que funcionou em cada rede, comparado com a minha média, e o que eu devo repetir. Depois usa isso pra propor o plano da semana que vem e espera o meu ok antes de agendar.</div></div>
+<p>Bônus: pra o time não sair do controle
+Comece por um departamento</p>
+<p>Ligue primeiro Pesquisa e Estúdio, que só escrevem. Quando confiar no jeito do Claude, passe pra Publicação e Comunidade.</p>
+<p>Teto de anúncio antes de tudo</p>
+<p>Conta de anúncios recém-conectada começa sem limite. Coloque um teto diário no card da conta, em Connections, antes de pedir qualquer anúncio.</p>
+<p>Automação responde sozinha</p>
+<p>Depois que você liga uma automação de direct, ela manda mensagem pra cada pessoa que comentar, sem perguntar de novo. Revise as mensagens com calma antes do sim.</p>
+<p>Cada rede tem as suas regras</p>
+<p>O Uplika confere limite de caracteres e formato de mídia antes de publicar. A conexão do LinkedIn, por exemplo, vence a cada 60 dias e precisa ser refeita.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente ligar os oito no primeiro dia. Faz o perfil de voz primeiro: é ele que deixa tudo com a sua cara, e sem ele o resto sai com jeito de robô. Depois usa a revisão da semana toda segunda, que é onde o time realmente aprende.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/uplika/uplika-plugin">Plugin do Uplika (código e instalação) GitHub</a><span>github.com</span></li><li><a href="https://uplika.com/en/docs">Documentação do Uplika Site do Uplika</a><span>uplika.com</span></li><li><a href="https://uplika.com/en">Planos e preços do Uplika Site do Uplika</a><span>uplika.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Instalar plugins no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

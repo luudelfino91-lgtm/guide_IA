@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t37 · As 34 cenas de cinema pro seu vídeo, com o código de todas</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 34 cenas de cinema pro seu vídeo, com o código de todas</h1><p class="meta-line"><span class="id">t37</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t37/obrigado">ver original</a></p><div class="raw"><p>O Shotlist é uma biblioteca grátis e de código aberto (licença MIT) com 34 cenas animadas pra vídeo vertical: apps filmados por dentro, logos que entram como no cinema, seus vídeos cortados como trailer, antes e depois e números que pesam.</p>
+<p>Cada cena é um arquivo do Remotion, uma ferramenta que monta vídeo a partir de código, no formato dos Reels (1080×1920, 30 quadros por segundo). Você troca os logos, vídeos, prints e textos pelos seus. Já vem com materiais de exemplo, então as 34 funcionam assim que você instala.</p>
+<p>O pulo do gato é o arquivo SKILL.md: é a skill que ensina o Claude Code a escolher a cena que combina com cada frase do seu vídeo e a criar variações de qualquer cena.</p>
+<p>O que você precisa: o Claude Code, o Node 20 ou mais novo e o git. Você não precisa saber programar: o Claude faz a parte do código.</p>
+<p>Do zero ao vídeo pronto</p>
+<h2>01 · Instala o Claude Code</h2>
+<p>Se você ainda não tem</p>
+<p>No Mac ou no Linux, abre o Terminal e cola o comando abaixo. No Windows, abre o PowerShell e cola irm https://claude.ai/install.ps1 | iex. Depois digita claude e entra com a sua conta do Claude.</p>
+<p>Se preferir sem terminal, o app do Claude para computador também tem o Claude Code, na aba Code.</p>
+<div class="lbl2">Mac e Linux</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · Baixa a biblioteca com um prompt</h2>
+<p>O Claude instala tudo pra você</p>
+<p>Cria uma pasta nova, abre o Claude Code nela e cola o prompt abaixo. Ele confere o que falta no seu computador, baixa a biblioteca, instala e abre a galeria.</p>
+<div class="lbl2">Prompt pra instalar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero usar a biblioteca Shotlist (https://github.com/Liamrjohnston/shotlist), com 34 cenas de vídeo feitas em Remotion. Me guia em português simples e faz você mesmo tudo o que der pra fazer daqui:
+
+1. Confere se eu tenho o Node 20 ou mais novo e o git. Se faltar, me explica como instalar no meu sistema.
+2. Baixa a biblioteca nesta pasta e instala as dependências com npm install.
+3. Abre a galeria (npx remotion studio src/index.ts) e me explica, em uma linha por família, o que cada grupo de cenas faz.
+4. Lê o SKILL.md da biblioteca, porque é ele que diz qual cena combina com cada frase do vídeo.</div></div>
+<h2>03 · Ou instala você mesmo</h2>
+<p>Os comandos do README, em ordem</p>
+<p>Se preferir fazer na mão, são três comandos. O último abre o Remotion Studio no navegador, uma galeria onde você assiste às 34 cenas e mexe nos textos de cada uma.</p>
+<div class="lbl2">Instalar e abrir a galeria</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 1) baixa a biblioteca e entra na pasta
+git clone https://github.com/Liamrjohnston/shotlist
+cd shotlist
+
+# 2) instala o que ela usa (precisa do Node 20 ou mais novo)
+npm install
+
+# 3) abre a galeria com as 34 cenas no navegador
+npx remotion studio src/index.ts</div></div>
+<h2>04 · Pede a cena certa pra uma frase</h2>
+<p>O exemplo da capa do carrossel</p>
+<p>Com o Claude Code aberto na pasta shotlist, descreve a frase do vídeo e pede a cena. Ele lê o SKILL.md, compara as 34 e explica a escolha. No exemplo abaixo, a frase fala de dinheiro economizado, e a cena que combina é a Cost Drop: uma conta que sobe e depois desce, com a câmera seguindo o número.</p>
+<div class="lbl2">Prompt: uma frase</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Meu vídeo diz &quot;cortamos pela metade o custo dos anúncios&quot;. Procura nas 34 cenas a mais cinematográfica pra essa frase e cria uma variação com a cara da minha marca. Usa a skill do Shotlist e me explica a escolha em no máximo 3 linhas curtas.</div></div>
+<h2>05 · Pede as cenas do roteiro inteiro</h2>
+<p>Uma cena por frase</p>
+<p>Cola o roteiro do seu próximo vídeo no lugar indicado. O Claude devolve a lista de cenas, frase por frase, e o que cada uma precisa. A regra da skill é só usar uma cena quando você tem o material de verdade: logo real, vídeo real e print novo.</p>
+<div class="lbl2">Prompt: o roteiro todo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Aqui está o roteiro do meu próximo vídeo, uma frase por linha:
+
+[cola o roteiro aqui]
+
+Usa a skill do Shotlist. Pra cada frase, escolhe a cena que mais combina e me diz o que ela precisa (logo, vídeo, print ou texto). Segue as regras do SKILL.md: nunca a mesma cena duas vezes seguidas, alterna as famílias e só escolhe a cena quando eu tiver o material de verdade.</div></div>
+<h2>06 · Cria a sua própria variação</h2>
+<p>O prompt do slide 9</p>
+<p>Põe os seus logos (ou vídeos e prints) dentro da pasta public e pede a variação. O Claude copia a cena, troca os materiais pelos seus e registra a cena nova na galeria, sem mexer na original.</p>
+<p>Este é o prompt do próprio README, com os logos do Claude e do Remotion. Troca pelos nomes dos seus.</p>
+<div class="lbl2">Prompt da variação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma variação do Logo Orbit com os logos do Claude e do Remotion que estão na pasta public. Usa a skill do Shotlist.</div></div>
+<h2>07 · Gera o vídeo da cena</h2>
+<p>Sai o arquivo .mp4 pronto pra editar</p>
+<p>Pra transformar a cena em vídeo, usa o comando abaixo (troca LogoOrbit pelo nome da cena). O arquivo sai na pasta out, em 1080×1920, pronto pra entrar na sua edição. Se preferir, pede pro Claude: &quot;gera o vídeo da cena LogoOrbit&quot;.</p>
+<p>Várias cenas têm um painel pra você aparecer falando: é só passar o seu vídeo no campo presenter. Sem ele, o painel mostra só o fundo animado.</p>
+<div class="lbl2">Gerar o vídeo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># gera o vídeo de uma cena (sai em out/LogoOrbit.mp4)
+npx remotion render src/index.ts LogoOrbit out/LogoOrbit.mp4
+
+# a mesma cena com os seus logos (arquivos dentro da pasta public/)
+npx remotion render src/index.ts LogoOrbit out/LogoOrbit.mp4 --props=&#x27;{&quot;logos&quot;:[{&quot;src&quot;:&quot;logos/meu.svg&quot;,&quot;name&quot;:&quot;Meu&quot;},{&quot;src&quot;:&quot;logos/outro.svg&quot;,&quot;name&quot;:&quot;Outro&quot;}]}&#x27;</div></div>
+<p>As 34 cenas, por família
+Telas (7)</p>
+<p>Inside the Screen e Inside the Screen B, cada uma também na versão angled: a caixa do chat de perto e a resposta chegando. Phone Turn: o celular gira e mostra o site. Exploded View: as partes da página se soltam em 3D. Fragment Snap: de um botão ao site inteiro.</p>
+<p>Logos (5)</p>
+<p>Logo Wall: um logo no meio de vários. Brand Meet: dois logos se juntam, pra anunciar parceria. Logo Orbit: dois logos chegam do fundo. Giant Logo Behind e a versão full: um logo gigante atrás de você.</p>
+<p>Vídeos (3)</p>
+<p>Film Strip: vídeos numa faixa inclinada. Clip Wall Dive: uma parede de vídeos e a câmera mergulha em um. Panel Portal: de você falando pro vídeo em tela cheia.</p>
+<p>Resultados de IA (12)</p>
+<p>Versus Split e Wipe Compare (antes e depois), Prompt to Render (do pedido ao vídeo), Card Stack Flick (um teste atrás do outro), Stills to Motion (a imagem ganha vida), Arena Climb (sobe no ranking), Output Grid (um prompt, 9 resultados), Shutter Flash (vídeos no ritmo da batida), Logo Constellation, Format Triptych, Clip Ring e Timeline Scrub.</p>
+<p>Apps e ferramentas (7)</p>
+<p>Connection Map (como os apps se ligam), Hand Off (um app passa o trabalho pro outro), Model Shelf (modelos novos), Cost Drop (dinheiro economizado), Usage Bar A e B (planos e limites) e Result Stack (os resultados dentro do app).</p>
+<p>DICA DO GUTIN</p>
+<p>Não usa as 34 num vídeo só. Escolhe duas ou três cenas que combinam com a sua marca, cria uma variação de cada uma com as suas cores e os seus logos e repete elas nos seus vídeos. É isso que faz o público reconhecer o seu conteúdo de longe. E se a sua empresa tem mais de 3 pessoas, confere a licença do Remotion antes de usar no trabalho.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Liamrjohnston/shotlist">Shotlist: as 34 cenas com o código GitHub (licença MIT)</a><span>github.com</span></li><li><a href="https://github.com/Liamrjohnston/shotlist/blob/main/SKILL.md">A skill que escolhe a cena (SKILL.md) GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.remotion.dev">Remotion remotion.dev</a><span>remotion.dev</span></li><li><a href="https://www.remotion.dev/license">Licença do Remotion Grátis pra pessoa física e empresa de até 3 pessoas</a><span>remotion.dev</span></li><li><a href="https://nodejs.org">Node.js (versão 20 ou mais nova) nodejs.org</a><span>nodejs.org</span></li><li><a href="https://www.instagram.com/p/DhC5npxDmU8/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

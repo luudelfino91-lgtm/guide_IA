@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t52 · Os 7 apps open source que trocam ferramentas pagas</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 7 apps open source que trocam ferramentas pagas</h1><p class="meta-line"><span class="id">t52</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t52/obrigado">ver original</a></p><div class="raw"><p>Open source quer dizer que o código do app é público: qualquer um pode baixar, usar e conferir o que ele faz. Os 7 deste guia são grátis e ficam no GitHub, o site onde os programadores guardam esses projetos. As estrelas são as curtidas do GitHub: quanto mais, mais gente usando e cuidando do projeto.</p>
+<p>Grátis não quer dizer sem trabalho. Alguns você abre no navegador e pronto (OpenCut, Lumit); outros você baixa e instala como qualquer programa (Voicebox, Meetily); e três pedem mais configuração, com servidor seu ou chave de IA (OpenReply, Plane e OpenClaw). Em cada passo eu digo qual é o caso.</p>
+<p>Dica pra quem não programa: quando aparecer um comando, você pode abrir o Claude Code na pasta do projeto e pedir me ajuda a instalar isso, passo a passo, explicando cada comando. Ele lê o README do projeto e te guia.</p>
+<p>Os 7, com o guia rápido de cada um</p>
+<h2>01 · 01 · Voicebox, no lugar do ElevenLabs</h2>
+<p>Clone de voz e ditado, tudo no seu computador</p>
+<p>O que faz: você grava uns segundos de uma voz e ele lê seus textos com ela, em 23 idiomas, com 9 motores de voz pra escolher. Também faz ditado: segura um atalho, fala, e o texto aparece em qualquer app. Nada sai do seu computador. Licença MIT, 63 mil estrelas.</p>
+<p>Instalar: entre em voicebox.sh, clique em Download e escolha Mac (Apple Silicon ou Intel), Windows ou Linux. Abra o app, vá em Create Voice, grave ou importe um áudio curto e digite o texto pra ele ler.</p>
+<p>Com o Claude: o Voicebox tem um servidor MCP (a ligação que deixa o Claude usar outros apps). Com o app aberto, cole no terminal o comando abaixo e o Claude Code passa a falar com você na voz que você escolher.</p>
+<div class="lbl2">Cole no terminal (com o Voicebox aberto)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http voicebox http://127.0.0.1:17493/mcp --header &quot;X-Voicebox-Client-Id: claude-code&quot;</div></div>
+<p>Atenção: um dos motores (OmniVoice) tem pesos de uso não comercial. Pra vídeo de cliente ou anúncio, use outro motor e clone só a sua própria voz ou uma voz com autorização.</p>
+<h2>02 · 02 · OpenReply, o &quot;comenta e recebe&quot; open source</h2>
+<p>Palavra no comentário, link no direct</p>
+<p>O que faz: quando alguém comenta a palavra-chave no seu post ou Reels, ele manda o link no direct pela API oficial do Instagram. Pode responder o comentário em público, pedir pra seguir antes de mandar o link e contar os cliques. A tela tem português. Licença MIT, 3,8 mil estrelas.</p>
+<p>O que fica por sua conta: ele não é um serviço pronto, é um programa que você hospeda. Precisa de conta Business ou Criador no Instagram, um app da Meta (ou o Zernio, um serviço pago que pula essa parte), banco de dados, um servidor ligado o tempo todo e um serviço de e-mail pro login. O guia oficial usa Vercel e Railway, e a hospedagem pode ter custo.</p>
+<p>Instalar com o Claude: o próprio projeto traz um prompt pra fazer a instalação com um assistente de IA. Baixe o projeto, abra o Claude Code na pasta e mande:</p>
+<div class="lbl2">No terminal, depois cole o pedido no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/diwennee/openreply.git
+cd openreply
+claude
+
+Me ajuda a hospedar o OpenReply. Leia README.md, docs/setup.md e docs/zernio.md e siga a seção &quot;Set it up with an AI assistant&quot; do docs/setup.md, passo a passo, me explicando cada etapa.</div></div>
+<p>Se você já usa outra ferramenta de direct automático na mesma conta, leia antes a parte Migrating from ManyChat do docs/setup.md: só uma ferramenta pode controlar as conversas por vez.</p>
+<h2>03 · 03 · Lumit, no lugar do After Effects</h2>
+<p>Efeitos, animação e composição de vídeo</p>
+<p>O que faz: editor de efeitos e composição com mais de 200 efeitos, câmera passando por camadas 3D, área de cor, recorte de pessoa (Roto brush) e edição pelo texto da fala. Importa projetos do After Effects. Até 16 pessoas editam o mesmo projeto juntas, de graça, na sua rede ou servidor. Licença GPL-3.0.</p>
+<p>Instalar: entre em lumitlab.com/download e baixe pra Windows, Mac ou Linux, ou teste direto no navegador em web.lumitlab.com. Não precisa de conta pra usar os efeitos e exportar.</p>
+<p>Bom saber: está em beta pública, então pode ter bug. Existe um plano pago (Lumit Pro) só pra projeto hospedado por eles, backup online e exportação remota. O editor é grátis.</p>
+<h2>04 · 04 · OpenCut, no lugar do CapCut</h2>
+<p>Editor de vídeo no navegador</p>
+<p>O que faz: editor de vídeo simples que roda no navegador: abre o site e começa a cortar, sem instalar nada. Seus vídeos ficam no seu aparelho. Licença MIT, 100 mil estrelas.</p>
+<p>Usar: entre em opencut.app e crie um projeto. É o jeito mais rápido de testar.</p>
+<p>Bom saber: o projeto está sendo reescrito do zero (versão pra computador, celular e navegador, com servidor MCP pra agentes de IA). O site opencut.app ainda roda a versão clássica, e a nova fica em new.opencut.app enquanto não fica pronta.</p>
+<h2>05 · 05 · Meetily, no lugar do Otter</h2>
+<p>Anotações de reunião sem robô na call</p>
+<p>O que faz: grava a reunião pelo seu notebook, transcreve ao vivo e faz o resumo no seu computador. Nenhum robô entra na chamada. Funciona offline. Licença MIT, 33 mil estrelas.</p>
+<p>Instalar: baixe na página de releases do GitHub (link no fim do guia): .dmg pro Mac com chip Apple ou .exe pro Windows. No Linux tem instalação por comando.</p>
+<p>Com o Claude: o resumo sai de um modelo local (Ollama, o padrão recomendado) ou de um provedor que você escolhe, e o Claude está na lista. Nas configurações do resumo, escolha Claude e cole a sua chave da API da Anthropic. Aí só o texto da transcrição vai pro Claude; o áudio fica no seu computador.</p>
+<p>Bom saber: identificar quem falou o quê, exportar em PDF/Word e integrações ficam no Meetily PRO, que é pago. Avise os participantes antes de gravar uma reunião.</p>
+<h2>06 · 06 · Plane, no lugar do ClickUp</h2>
+<p>Tarefas, ciclos, documentos e roadmap</p>
+<p>O que faz: gestão de projetos com tarefas, ciclos (os sprints), módulos, páginas de documento e relatórios. É a alternativa open source a ClickUp, Jira, Linear e Monday. Licença AGPL-3.0, 64 mil estrelas.</p>
+<p>Jeito fácil: crie uma conta grátis na nuvem deles em app.plane.so. Tem plano gratuito, e os pagos cobram por pessoa.</p>
+<p>Jeito R$ 0 por pessoa: hospede no seu servidor. Com o Docker instalado, rode o instalador oficial e siga as perguntas dele:</p>
+<div class="lbl2">No terminal do servidor (com Docker)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL -o setup.sh https://github.com/makeplane/plane/releases/latest/download/setup.sh
+chmod +x setup.sh
+./setup.sh</div></div>
+<p>Nunca mexeu com servidor? Abra o Claude Code e peça: me explica o que preciso pra hospedar o Plane com o setup.sh oficial e me guia passo a passo.</p>
+<h2>07 · 07 · OpenClaw, um funcionário de IA no seu WhatsApp</h2>
+<p>Assistente que roda no seu computador</p>
+<p>O que faz: um assistente de IA que roda no seu computador e conversa com você pelos apps que você já usa: WhatsApp, Telegram, Slack, Discord, iMessage e mais. Dá pra criar automações agendadas (tarefas que ele faz sozinho no horário). Licença MIT, 396 mil estrelas.</p>
+<p>Com o Claude: o modelo de IA é você quem escolhe, e o Claude é uma das opções. O OpenClaw é grátis, mas o modelo não: você usa a sua assinatura ou chave de API do provedor.</p>
+<p>Instalar (Mac, Linux ou WSL): rode o instalador oficial. Ele abre um assistente de configuração que pede o modelo e cria tudo. No Windows, use o comando do PowerShell que está no site openclaw.ai.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://openclaw.ai/install.sh | bash
+openclaw dashboard</div></div>
+<p>Segurança: ele executa coisas no seu computador. Trate mensagem de estranho como suspeita, aprove só os contatos que você conhece e leia o guia de segurança (link no fim) antes de ligar em grupo ou deixar outras pessoas falarem com ele.</p>
+<p>Bônus: antes de trocar o app pago
+Comece pelo mais fácil</p>
+<p>OpenCut e Lumit você testa no navegador em 2 minutos. Voicebox e Meetily são instalar e usar. OpenReply, Plane e OpenClaw pedem mais configuração.</p>
+<p>Grátis tem custo escondido</p>
+<p>Servidor, chave de API de IA e o seu tempo pra manter. Faça a conta antes de cancelar a assinatura que já funciona.</p>
+<p>Baixe só do lugar oficial</p>
+<p>Use os links do fim do guia. App com nome parecido em outro site pode ser golpe.</p>
+<p>Voz de outra pessoa, só com autorização</p>
+<p>Clonar voz é ótimo pra narrar os seus vídeos. Usar a voz de alguém sem permissão pode dar problema sério.</p>
+<p>DICA DO GUTIN</p>
+<p>Não troca tudo de uma vez. Escolhe o app pago que mais pesa no seu mês, testa a versão open source dele por uma semana num trabalho de verdade e só cancela quando tiver certeza. E quando travar numa instalação, abre o Claude Code na pasta do projeto e pede pra ele te guiar: é pra isso que ele serve.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/jamiepine/voicebox">Voicebox No lugar do ElevenLabs · GitHub</a><span>github.com</span></li><li><a href="https://voicebox.sh">Voicebox (download) Site oficial</a><span>voicebox.sh</span></li><li><a href="https://github.com/diwennee/openreply">OpenReply Comenta e recebe open source · GitHub</a><span>github.com</span></li><li><a href="https://github.com/diwennee/openreply/blob/main/docs/setup.md">OpenReply (guia de instalação) docs/setup.md</a><span>github.com</span></li><li><a href="https://github.com/luminalmvm/Lumit">Lumit No lugar do After Effects · GitHub</a><span>github.com</span></li><li><a href="https://lumitlab.com/download">Lumit (download) Site oficial</a><span>lumitlab.com</span></li><li><a href="https://github.com/OpenCut-app/OpenCut">OpenCut No lugar do CapCut · GitHub</a><span>github.com</span></li><li><a href="https://opencut.app">OpenCut (editor) Site oficial</a><span>opencut.app</span></li><li><a href="https://github.com/Zackriya-Solutions/meetily">Meetily No lugar do Otter · GitHub</a><span>github.com</span></li><li><a href="https://github.com/Zackriya-Solutions/meetily/releases">Meetily (download) Releases no GitHub</a><span>github.com</span></li><li><a href="https://github.com/makeplane/plane">Plane No lugar do ClickUp · GitHub</a><span>github.com</span></li><li><a href="https://developers.plane.so/self-hosting/methods/docker-compose">Plane (hospedar com Docker) Documentação oficial</a><span>developers.plane.so</span></li><li><a href="https://github.com/openclaw/openclaw">OpenClaw Assistente de IA · GitHub</a><span>github.com</span></li><li><a href="https://docs.openclaw.ai/gateway/security">OpenClaw (segurança) Documentação oficial</a><span>docs.openclaw.ai</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar apps ao Claude Code (MCP) Documentação do Claude Code</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

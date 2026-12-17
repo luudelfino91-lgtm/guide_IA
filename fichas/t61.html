@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t61 · O sistema dos reels de teste com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O sistema dos reels de teste com o Claude</h1><p class="meta-line"><span class="id">t61</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t61/obrigado">ver original</a></p><div class="raw"><p>O reel de teste é um recurso do Instagram que mostra o seu vídeo primeiro pra quem não te segue. Os seus seguidores não veem ele no Feed nem na aba Reels. Depois de umas 24 horas você vê as métricas e decide: compartilha com os seguidores quem foi bem, ou deixa o Instagram compartilhar sozinho se ele tiver boas visualizações nas primeiras 72 horas.</p>
+<p>O jeito antigo era repostar o mesmo vídeo que viralizou. Isso não funciona mais: quando o Instagram acha dois conteúdos idênticos, ele só recomenda o original. O jeito novo é testar versões diferentes de verdade: você grava 5 ganchos (o começo do vídeo) e 1 corpo (o resto), e o Claude monta 25 versões, cada uma com um gancho e um texto na tela diferentes (5 ganchos × 5 textos).</p>
+<p>Quem monta os vídeos é o Claude Code, a versão do Claude que trabalha com os arquivos do seu computador. Ele usa um programa gratuito de vídeo, o ffmpeg, pra juntar os trechos e escrever o texto na tela. O Claude Code precisa de um plano pago do Claude (Pro, Max, Ultra, Team ou Enterprise): o plano grátis não inclui. Os prompts dos passos 2 e 4 funcionam em qualquer plano.</p>
+<p>Passo a passo: da gravação aos 25 reels de teste</p>
+<h2>01 · Instale o Claude Code e o ffmpeg</h2>
+<p>Uma vez só</p>
+<p>Jeito mais fácil: baixe o app do Claude pra computador (Mac ou Windows), entre na sua conta e abra a aba Code. Ele usa o Claude Code sem precisar de terminal. Se preferir o terminal, cole o comando do seu sistema (é o da página oficial):</p>
+<div class="lbl2">Instalar o Claude Code pelo terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Mac ou Linux (Terminal)
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Windows (PowerShell)
+irm https://claude.ai/install.ps1 | iex</div></div>
+<p>Depois, abra o Claude Code e peça pra ele instalar o ffmpeg: &quot;instala o ffmpeg neste computador e confere se ele está funcionando&quot;. Ele mostra cada comando antes de rodar; é só aprovar.</p>
+<h2>02 · Peça os 5 ganchos pro Claude</h2>
+<p>O começo do vídeo é o que muda o resultado</p>
+<p>O gancho são os primeiros 2 ou 3 segundos: é ele que decide se a pessoa para ou passa. Escreva primeiro o corpo do vídeo (ou peça ajuda pro Claude) e use este prompt em qualquer conversa do Claude:</p>
+<div class="lbl2">Prompt: os 5 ganchos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vou gravar um Reels. Este é o texto do vídeo, sem o começo:
+[cole aqui o corpo do vídeo]
+
+Meu público: [quem assiste, em uma frase]
+
+Escreva 5 ganchos diferentes pra abrir esse vídeo. Regras:
+- cada gancho com no máximo 15 palavras, pra falar em até 3 segundos;
+- os 5 com estratégias diferentes: uma pergunta, um erro comum, um resultado, uma frase polêmica (sem mentir) e uma promessa do que a pessoa vai aprender;
+- todos têm que combinar com a primeira frase do corpo, sem repetir o que ele diz;
+- nada de número, resultado ou fato que não esteja no texto.
+
+No fim, diga qual você testaria primeiro e por quê.</div></div>
+<h2>03 · Grave tudo de uma vez</h2>
+<p>5 ganchos e 1 corpo, no mesmo lugar e com a mesma roupa</p>
+<p>Grave o corpo uma vez só. Depois grave cada gancho como um vídeo separado, sem mexer no celular, na luz nem na roupa: assim a emenda entre o gancho e o corpo fica natural. Grave na vertical.</p>
+<p>Passe os vídeos pro computador, numa pasta chamada gravacoes, com estes nomes: gancho_1, gancho_2, gancho_3, gancho_4, gancho_5 e corpo (a extensão, como .mov ou .mp4, pode ser a que veio do celular).</p>
+<h2>04 · Peça os 5 textos na tela</h2>
+<p>A frase que aparece escrita no começo do vídeo</p>
+<p>É a segunda coisa que muda entre as versões. Na mesma conversa dos ganchos, mande:</p>
+<div class="lbl2">Prompt: os 5 textos na tela</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora escreva 5 textos curtos pra aparecer escritos na tela durante o gancho.
+- No máximo 6 palavras cada.
+- Cada um com um ângulo diferente (curiosidade, erro, resultado, pergunta, lista).
+- Têm que funcionar com qualquer um dos 5 ganchos.
+- Sem emoji e sem número inventado.
+
+Entregue numa lista numerada de 1 a 5, só os textos.</div></div>
+<p>Copie a lista. Ela entra no pedido do próximo passo.</p>
+<h2>05 · O Claude Code monta as 25 versões</h2>
+<p>Você cola um pedido e ele faz o resto</p>
+<p>Abra o Claude Code na pasta onde está a gravacoes (no app de computador, escolha essa pasta ao abrir a aba Code; no terminal, entre nela e digite claude). Cole o pedido abaixo com os seus 5 textos no lugar dos colchetes:</p>
+<div class="lbl2">Pedido pro Claude Code: montar as 25 versões</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Na pasta gravacoes/ tem 5 ganchos (gancho_1 a gancho_5) e 1 corpo (corpo) do mesmo Reels, gravados no celular.
+
+Quero 25 vídeos: cada um dos 5 ganchos seguido do corpo, com cada um destes 5 textos na tela:
+A) [texto 1]
+B) [texto 2]
+C) [texto 3]
+D) [texto 4]
+E) [texto 5]
+
+Como montar (use o ffmpeg):
+1. Confira os 6 vídeos antes de tudo (duração, tamanho, se estão na vertical, se têm som) e me avise se algum estiver diferente.
+2. Deixe todos em 1080x1920, 30 quadros por segundo, com o som no mesmo volume.
+3. Corte o silêncio do começo e do fim de cada trecho, sem cortar palavra.
+4. Junte gancho + corpo, sem tela preta e sem estalo na emenda.
+5. Escreva o texto na tela durante o gancho, centralizado no terço de cima, em 5 estilos (um pra cada texto): A barra branca com letra preta, B barra preta com letra branca, C barra laranja com letra branca, D barra amarela com letra preta, E letra branca com contorno preto. Fonte grossa e grande, que dê pra ler no celular.
+6. Salve em versoes/ como versao_01.mp4 a versao_25.mp4 (01 a 05 = gancho 1 com os textos A a E, 06 a 10 = gancho 2, e assim por diante), em MP4 H.264 com som AAC, de até 50 MB cada.
+7. Crie versoes/lista.csv com: arquivo, gancho, texto e duração.
+
+Antes de fazer as 25, monte só a versao_01.mp4 e me mostre um quadro do começo pra eu aprovar o estilo.</div></div>
+<p>Abra a versao_01.mp4, confira a emenda e o texto. Se quiser mudar algo, é só falar: &quot;aumenta a letra&quot;, &quot;tira a barra do estilo E&quot;. Depois diga &quot;pode fazer as 25&quot;.</p>
+<h2>06 · Poste como reel de teste pelo app</h2>
+<p>O jeito simples, um por um</p>
+<p>Passe os vídeos da pasta versoes pro celular. No Instagram, crie um Reels normal e, na tela final antes de compartilhar, ligue a opção de reel de teste (Trial). Se a opção não aparecer, a sua conta ainda não tem o recurso. Ele é para contas que o Instagram liberou, e a central de ajuda do Instagram diz quem pode usar.</p>
+<p>Escolha como ele vai pros seus seguidores: manual (você decide depois de ver o resultado) ou automático (o Instagram compartilha se ele for bem nas primeiras 72 horas). Comece com uns 5 por dia: a mesma linha de gancho, com os 5 textos.</p>
+<h2>07 · Opcional: envio automático pela API da Meta</h2>
+<p>Um a cada 20 minutos, sem abrir o app</p>
+<p>A API oficial do Instagram publica reel de teste: é o campo trial_params, com graduation_strategy em MANUAL (você compartilha com os seguidores pelo app) ou SS_PERFORMANCE (o Instagram compartilha sozinho se for bem). Pra usar, você precisa de conta profissional no Instagram, de um app na Meta com permissão de publicar conteúdo e de um token de acesso. A Meta baixa o vídeo de um link público, então cada versão precisa estar num endereço aberto na internet. O limite é de 100 posts pela API a cada 24 horas.</p>
+<p>Isso é a parte mais técnica do sistema. Se você já tem o app e o token, peça pro Claude Code montar o envio:</p>
+<div class="lbl2">Pedido pro Claude Code: fila de envio</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero postar os vídeos de versoes/ como reels de teste na minha conta do Instagram, pela API oficial (Instagram Graph API, Content Publishing).
+
+- O token e o ID da conta ficam num arquivo .env que eu mesmo preencho (IG_TOKEN e IG_USER_ID). Nunca mostre o token na tela.
+- Os vídeos vão estar neste link público: [endereço da pasta pública, ex.: https://meusite.com/versoes/]
+- Para cada vídeo: crie o container com media_type=REELS, video_url, a legenda de legenda.txt e trial_params={&quot;graduation_strategy&quot;:&quot;MANUAL&quot;}; espere o status_code ficar FINISHED e publique com media_publish.
+- Poste um a cada 20 minutos, na ordem de lista.csv, no máximo [5] por dia.
+- Anote em envios.csv: arquivo, horário, id do post e link.
+- Se der erro, pare e me mostre a mensagem, sem tentar de novo sozinho.
+
+Antes de rodar, me explique em 5 linhas o que o script vai fazer e espere eu aprovar.</div></div>
+<p>Confira na documentação de publicação da Meta (link no fim) se a sua conta e o seu app atendem aos requisitos antes de rodar.</p>
+<h2>08 · Leia o resultado e escolha o vencedor</h2>
+<p>Depois de umas 24 horas</p>
+<p>Abra cada reel de teste e olhe as métricas: visualizações, curtidas, comentários e compartilhamentos. Cole os números numa conversa com o Claude junto com a lista.csv e peça: &quot;monta uma tabela por gancho e por texto e me diz qual combinação foi melhor&quot;.</p>
+<p>O vencedor você compartilha com os seguidores (se escolheu o modo manual). E o gancho que ganhou vira a base da próxima rodada.</p>
+<p>Bônus: a próxima rodada
+Fique com o gancho vencedor</p>
+<p>Na rodada 2, use o gancho que ganhou e peça 5 textos na tela novos. Você descobre se foi o gancho ou o texto que fez a diferença.</p>
+<p>Teste uma coisa por vez</p>
+<p>Mudou o gancho, mantenha o resto. Se tudo muda junto, você não sabe o que funcionou.</p>
+<p>Guarde a lista.csv</p>
+<p>Com algumas rodadas, você tem o histórico de quais tipos de gancho funcionam no seu público. É ouro pra pedir os próximos pro Claude.</p>
+<p>DICA DO GUTIN</p>
+<p>O que mais muda o resultado é o gancho, não a edição. Gaste mais tempo escrevendo e gravando os 5 começos do que caprichando no corpo. E não poste as 25 no mesmo dia: vá de 5 em 5, olhando o que funcionou antes da próxima leva.</p></div><h2>Links</h2><ul class="links"><li><a href="https://creators.instagram.com/blog/instagram-trial-reels">Reels de teste (anúncio oficial) Blog de criadores do Instagram</a><span>creators.instagram.com</span></li><li><a href="https://developers.facebook.com/docs/instagram-platform/content-publishing">Publicação de conteúdo pela API Documentação da Meta (reels de teste no fim)</a><span>developers.facebook.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://ffmpeg.org/download.html">ffmpeg Programa gratuito de vídeo</a><span>ffmpeg.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
