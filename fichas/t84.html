@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t84 · O Claude responde o WhatsApp do seu negócio e salva no CRM</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Claude responde o WhatsApp do seu negócio e salva no CRM</h1><p class="meta-line"><span class="id">t84</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t84/obrigado">ver original</a></p><div class="raw"><p>Primeiro, a verdade: o Claude, sozinho, não lê nem manda mensagem no WhatsApp. Ele é o cérebro: entende a pergunta, decide o que fazer e escreve a resposta. Quem recebe as mensagens do seu número e entrega pra ele é uma ponte ligada à API oficial do WhatsApp, da Meta. Neste guia a ponte é o Kapso, que tem plano grátis, roda o agente com um modelo do Claude e tem um conector pro Claude montar tudo conversando.</p>
+<p>Os passos 1, 2, 3, 5 e 6 acontecem no Claude: é onde você monta o cérebro do agente (as informações do negócio, as regras e as instruções). O passo 4 liga o WhatsApp, e o passo 7 coloca tudo no ar e confere o resultado.</p>
+<p>O que você precisa: uma conta no Claude (skills e projetos funcionam em todos os planos; no grátis, até 5 projetos e 1 conector personalizado), uma conta no Kapso (o plano grátis tem 2.000 mensagens por mês, 1 número e US$ 2 de crédito) e uma conta no Facebook pro cadastro da Meta. A Meta cobra à parte pelas mensagens, e o uso de IA do agente sai dos créditos do Kapso. O Kapso é um serviço de terceiro, em inglês.</p>
+<p>Os 7 passos</p>
+<h2>01 · Abra o Claude e peça o agente</h2>
+<p>Com as suas palavras, sem termo técnico</p>
+<p>Abra o Claude (claude.ai ou o app) e comece com um pedido simples. Ele vai te fazer perguntas sobre o negócio: responda com calma, porque é isso que deixa o agente com a sua cara.</p>
+<div class="lbl2">Pedido pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero um agente que responda o WhatsApp do meu negócio, separe o que é importante e salve tudo no CRM. Antes de montar qualquer coisa, me faz as perguntas que você precisa sobre o meu negócio, uma de cada vez.</div></div>
+<h2>02 · Junte a informação do negócio</h2>
+<p>Só o que o agente pode confirmar</p>
+<p>O agente só pode afirmar o que estiver escrito. Junte num lugar só: preços (a tabela atual de cada produto), horários (de atendimento e de entrega), estoque (o que tem e o que não tem), condições (entrega, pagamento e trocas) e as perguntas frequentes (as que chegam todo dia). E escreva também o que ele não responde: reclamações e exceções vão pra uma pessoa.</p>
+<p>Não precisa estar bonito. Cole o que você tem no Claude e peça pra ele organizar:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Organiza as informações abaixo em arquivos curtos pro meu agente de WhatsApp: precos.md, horarios.md, estoque.md, condicoes.md e faq.md (com as perguntas que mais chegam e a resposta de cada uma). Não inventa nada: o que estiver faltando, me pergunta. No fim, lista o que o agente NÃO pode responder e deve passar pra equipe.
+
+[COLE AQUI SUA TABELA DE PREÇOS, HORÁRIOS, REGRAS DE ENTREGA, PAGAMENTO E TROCA, E AS PERGUNTAS QUE MAIS TE FAZEM]</div></div>
+<h2>03 · Escreva as regras numa skill</h2>
+<p>Você escreve seu critério uma vez só</p>
+<p>Uma skill é um arquivo de instruções que o Claude segue sempre que a tarefa aparece. Crie uma pasta chamada agente-whatsapp e, dentro dela, um arquivo SKILL.md com o conteúdo abaixo (é o mesmo do slide 3, completo):</p>
+<div class="lbl2">agente-whatsapp/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: agente-whatsapp
+description: Responde as mensagens do WhatsApp do negócio e registra cada conversa no CRM. Use ao montar, revisar ou testar o atendimento do WhatsApp.
+---
+
+1. Lê a base do negócio (preços, horários, estoque, condições e perguntas frequentes).
+2. Responde só o que pode confirmar na base. Se não estiver lá, não responde: passa pra equipe.
+3. Pede o nome e do que a pessoa precisa.
+4. Reclamação ou exceção: passa pra equipe, com um resumo do caso.
+5. Nunca inventa preço nem prazo.
+6. Registra cada conversa no CRM: nome, a mensagem como veio, a hora e o que ficou pendente.
+
+Fala só do negócio. Tom: simpático e direto, frases curtas, sem gíria.</div></div>
+<p>Pra instalar: em Configurações → Capacidades, ligue Execução de código e criação de arquivos. Depois compacte a pasta agente-whatsapp num arquivo ZIP e envie: no menu lateral, em Plugins → Adicionar → Enviar plugin (na versão antiga do menu, Personalizar → Skills → +). Os nomes dos menus podem mudar: o caminho atualizado está no link da central de ajuda, no fim do guia.</p>
+<h2>04 · Conecte a API oficial do WhatsApp</h2>
+<p>É aqui que entra a ponte (Kapso)</p>
+<p>Entre em kapso.com, clique em Start free, crie a conta e um projeto com o nome do seu negócio. Depois vá em Connected numbers → Connect new number e escolha uma das 3 formas:</p>
+<p>WhatsApp Business App: usa o número que você já tem no app WhatsApp Business, e o app continua funcionando junto. Bring your own SIM: um chip só pra isso. Instant setup: um número dos EUA já verificado (bom pra testar, mas é +1, não +55).</p>
+<p>Abre uma janela da Meta: entre com o Facebook, escolha (ou crie) o portfólio da empresa e siga as telas. Leva uns 5 minutos, mas não pula as regras da Meta: nome de exibição, verificação da empresa e revisão de modelos de mensagem ainda podem ser pedidos.</p>
+<p>A regra das 24 horas: cada mensagem do cliente abre uma janela de 24 h em que o agente pode responder livremente. Passou disso sem o cliente escrever de novo, a Meta só deixa enviar modelos de mensagem aprovados.</p>
+<h2>05 · Suba tudo num projeto do Claude</h2>
+<p>Um projeto com todo o contexto</p>
+<p>No Claude, clique em Projetos → Novo projeto e dê o nome Agente WhatsApp. Na área de arquivos do projeto, envie:</p>
+<p>base-do-negocio (os arquivos do passo 2) · agente-whatsapp/SKILL.md (o do passo 3) · campos-crm.txt (os campos que você quer no CRM, por exemplo: nome, pedido, status) · conversas-reais (umas 10 conversas boas do seu WhatsApp, sem dados pessoais, pra ele copiar o tom) · modelos (os modelos de mensagem aprovados pela Meta, se você já tiver).</p>
+<p>Assim, todo chat aberto dentro do projeto já começa sabendo tudo isso.</p>
+<h2>06 · Peça pra ele montar: a fórmula</h2>
+<p>A fórmula do slide 6, completa</p>
+<p>Primeiro, ligue o conector do Kapso no Claude: abra a página de Conectores do Claude (em Configurações), clique em + Adicionar → Adicionar conector personalizado, cole o endereço https://api.kapso.ai/mcp e clique em Continuar. O Kapso abre no navegador: entre, escolha o projeto e, nas permissões, marque Full access (ou, em Custom, as de agentes, caixa de entrada e mensagens). Ele começa em só leitura.</p>
+<p>Agora, dentro do projeto Agente WhatsApp, abra um chat novo, confira que o conector do Kapso está ligado e cole a fórmula, trocando o que está entre [colchetes]. Cada linha é uma parte do slide 6: papel, canal, o que responde, o que encaminha, o que vai pro CRM e o formato da saída.</p>
+<div class="lbl2">A fórmula do passo 6</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">PAPEL: Você é o agente de WhatsApp do meu negócio, [NOME DO NEGÓCIO], que [O QUE VOCÊ FAZ E ONDE].
+CANAL: Mensagens que chegam pela API oficial do WhatsApp, pelo Kapso.
+RESPONDE: Só o que está na base do negócio deste projeto. Se não estiver lá, não responde.
+ENCAMINHA: Reclamações, exceções e casos fora do comum vão pra minha equipe, com um resumo do caso.
+CRM: Registra nome, a mensagem como veio, a hora e o que ficou pendente.
+SAÍDA: Sempre no mesmo formato: responder ou passar pra equipe.
+
+Segue a skill agente-whatsapp. Usa o conector do Kapso pra criar esse agente com um modelo do Claude e me mostra as instruções antes de salvar. Monta primeiro no número de teste e não liga nada no número de verdade sem eu pedir.</div></div>
+<p>O Claude cria o agente no Kapso com essas instruções. No painel do Kapso, em Agents, dá pra ver e ajustar tudo o que ele criou.</p>
+<h2>07 · Olhe o resultado</h2>
+<p>Teste, ligue no número e confira o CRM</p>
+<p>Teste no chat: peça respostas de teste. O Claude mostra o que o agente diria, sem mandar nada pra ninguém.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Testa o agente sem enviar nada: me mostra o que ele responderia pra cada mensagem abaixo e se ele responde ou passa pra equipe. Me avisa onde ele inventaria algo.
+
+1. &quot;Vocês abrem no sábado?&quot;
+2. &quot;Quanto custa [PRODUTO]?&quot;
+3. &quot;Meu pedido chegou errado.&quot;
+4. &quot;Quero falar com uma pessoa.&quot;
+5. &quot;Me ajuda com a minha lição de casa?&quot;</div></div>
+<p>Ligue no número: no Kapso, em Inbox → Settings → General, na linha do seu número, escolha Answer with an agent… e o agente criado (ou peça pro Claude fazer isso pelo conector, mostrando o plano antes). Teste primeiro com o seu próprio WhatsApp.</p>
+<p>Responde ou passa pra equipe: dúvida que está na base (horário, preço, entrega), ele responde. Reclamação, exceção ou pedido pra falar com alguém, ele passa pra uma pessoa, que responde pela caixa de entrada do Kapso.</p>
+<p>O CRM: o agente só grava no seu CRM se o CRM estiver ligado a ele. No Kapso, isso é feito no agente, em Advanced → MCP servers, com o endereço do conector (MCP) do seu CRM e a chave de acesso dele. Se o seu CRM não tem conector, as conversas ficam registradas na caixa de entrada do Kapso. Peça ajuda ao Claude pra configurar, com o nome do seu CRM.</p>
+<p>Bônus: o que saber antes de ligar
+Quanto custa</p>
+<p>Kapso: plano grátis com 2.000 mensagens por mês (as que chegam também contam) e US$ 2 de crédito; o Pro custa US$ 25 por mês. Meta: cobra por mensagem entregue; desde 1º/10/2026 as respostas também são cobradas, depois de 1.000 grátis por mês por número. IA do agente: sai dos créditos do Kapso. Confira os valores do dia nos links abaixo.</p>
+<p>A janela de 24 h</p>
+<p>Respondeu dentro de 24 h da última mensagem do cliente, vale resposta livre. Depois disso, só modelo de mensagem aprovado pela Meta. Por isso o agente responde na hora e passa pra equipe o que não pode esperar.</p>
+<p>Só do seu negócio, com revisão</p>
+<p>As regras da Meta restringem usar o WhatsApp Business como assistente de IA de uso geral: o agente fala só do seu negócio. E ele pode errar: nas primeiras semanas, leia as conversas todo dia e ajuste a skill e a base.</p>
+<p>DICA DO GUTIN</p>
+<p>O agente é tão bom quanto o que você escreve pra ele. Antes de ligar no número, separe as 10 perguntas que mais te fazem no WhatsApp, escreva a resposta de cada uma no faq.md e teste o agente com elas. Se ele errar uma, o problema quase sempre está na base, não na IA.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">Criar skills personalizadas Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9517075-what-are-projects">O que são os projetos Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp">Conectores personalizados no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://kapso.com/">Kapso Site oficial</a><span>kapso.com</span></li><li><a href="https://kapso.com/pricing">Planos e preços do Kapso Site oficial</a><span>kapso.com</span></li><li><a href="https://docs.kapso.ai/docs/how-to/whatsapp/connect-whatsapp">Conectar o WhatsApp no Kapso Documentação do Kapso</a><span>docs.kapso.ai</span></li><li><a href="https://docs.kapso.ai/docs/whatsapp/mcp">Conector (MCP) do Kapso Documentação do Kapso</a><span>docs.kapso.ai</span></li><li><a href="https://docs.kapso.ai/docs/inboxes/whatsapp-agent-quickstart">Agente respondendo o WhatsApp Documentação do Kapso</a><span>docs.kapso.ai</span></li><li><a href="https://docs.kapso.ai/docs/agents/mcp-servers">Ligar o CRM ao agente (MCP) Documentação do Kapso</a><span>docs.kapso.ai</span></li><li><a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">Preços e janela de 24 h do WhatsApp Documentação da Meta</a><span>developers.facebook.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

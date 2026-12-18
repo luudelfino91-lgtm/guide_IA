@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t66 · O seu Harness Kit: as 10 partes e o prompt que monta tudo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O seu Harness Kit: as 10 partes e o prompt que monta tudo</h1><p class="meta-line"><span class="id">t66</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t66/obrigado">ver original</a></p><div class="raw"><p>O Claude Code é muito bom, mas, do jeito que vem, cada sessão começa do zero: ele esquece as suas regras, se perde nos seus arquivos e gasta o seu limite em tarefa simples.</p>
+<p>Um harness é a estrutura que você monta em volta dele pra ele ficar com a sua cara: memória que fica, um mapa de tudo, outras IAs pra fazer o braçal, checagens que ele não pode pular, tarefas que rodam enquanto você dorme e um celular pra você responder de onde estiver.</p>
+<p>O Harness Kit é uma pasta grátis e de código aberto (licença MIT) que monta as 10 partes de uma vez. Ele não é um app: é uma pasta que você abre no Claude Code, e cada parte carrega sozinha. Por baixo, ele usa recursos oficiais do Claude Code: o arquivo CLAUDE.md, skills, hooks, permissões e o Remote Control.</p>
+<p>O que você precisa: o Claude Code com a sua conta do Claude (plano pago pra usar pelo celular), o python3 e o git, num Mac ou Linux pras tarefas agendadas. No Windows, as tarefas agendadas são montadas pelo Agendador de Tarefas.</p>
+<p>Do zero ao seu harness</p>
+<h2>01 · Instala o Claude Code</h2>
+<p>Se você ainda não tem</p>
+<p>No Mac ou no Linux, abre o Terminal e cola o comando abaixo. No Windows, abre o PowerShell e cola irm https://claude.ai/install.ps1 | iex. Depois digita claude e entra com a sua conta do Claude.</p>
+<div class="lbl2">Mac e Linux</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · Cola o prompt que monta tudo</h2>
+<p>O prompt de instalação do kit, em português</p>
+<p>Cria uma pasta nova e vazia pro seu harness, abre o Claude Code dentro dela e cola o prompt abaixo. O Claude baixa o kit, te faz cinco perguntas (uma de cada vez), deixa tudo com a sua cara e testa as 10 partes.</p>
+<p>Ele só liga as tarefas agendadas depois de te mostrar o horário exato e ouvir o seu sim. Os arquivos do kit são em inglês, mas o prompt pede pra ele falar com você em português.</p>
+<div class="lbl2">Prompt de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monta o meu harness de IA nesta pasta usando o Harness Kit (https://github.com/Liamrjohnston/harness-kit). Fala comigo sempre em português simples. Segue estes passos em ordem. Antes de cada passo, explica numa frase o que vai fazer. Só me faz as perguntas do passo 3, uma de cada vez. Se algo der errado, para e me avisa.
+
+1. Confere o básico. Vê se o git e o python3 estão instalados e me diz as versões. Se faltar algum, me explica exatamente como instalar no meu computador e espera.
+
+2. Baixa o kit. Se esta pasta estiver vazia, roda: git clone --depth 1 https://github.com/Liamrjohnston/harness-kit.git .
+Se não estiver vazia, baixa numa pasta chamada harness-kit-download, copia tudo pra esta pasta sem sobrescrever nenhum arquivo que eu já tenho e manda a harness-kit-download pra Lixeira. Depois lê o README.md, o AGENTS.md e todos os SKILL.md de .claude/skills pra entender como o harness funciona.
+
+3. Me faz cinco perguntas, uma de cada vez, e espera cada resposta:
+   1. Como eu te chamo e com o que você trabalha?
+   2. Você prefere respostas curtas e diretas ou detalhadas?
+   3. Que outras IAs você tem: Codex (ChatGPT), Gemini (Google), as duas ou nenhuma? Pra cada uma que eu tiver, confere se está instalada (codex --version, gemini --version). Se não estiver, me mostra o comando de instalação e espera.
+   4. Você quer um resumo da manhã? Se sim, a que horas? E o Jardineiro (toda noite), a Revisão (Dreaming, toda semana) e a Faxina (toda semana) devem rodar sozinhos?
+   5. Você quer falar com o harness pelo celular: pelo app do Claude, pelo Telegram ou agora não?
+
+4. Deixa com a minha cara. Escreve as respostas 1 e 2 na seção &quot;About me&quot; do AGENTS.md. Acrescenta uma linha em memory/rules.md sobre como eu gosto das respostas, com a data de hoje e as minhas palavras. Pra cada tarefa que eu aceitei, muda para enabled: true no arquivo dela em jobs/ e troca o horário da linha schedule: pelo horário que eu dei.
+
+5. Liga a agenda. Roda bash tools/install_jobs.sh e me mostra as linhas que ele imprimir, explicando em palavras simples. Só depois do meu sim, roda bash tools/install_jobs.sh --yes. Se eu recusei todas as tarefas, pula este passo.
+
+6. Atualiza o mapa e testa tudo. Roda python3 tools/build_map.py e depois bash tests/test_harness.sh. Me mostra a linha PASS ou FAIL de cada uma das 10 partes. Se alguma falhar, corrige e roda o teste de novo.
+
+7. Testa de verdade. Roda bash tools/run_job.sh morning-brief (ou o gardener-nightly, se eu recusei o resumo) e me mostra o que voltou. Se eu tiver o Codex, passa pra ele uma tarefa pequena, só de leitura: bash .claude/skills/hand-off/scripts/hand_off.sh codex &quot;List the files in this folder and say what each one is for&quot; --read-only e me mostra a resposta salva.
+
+8. Celular. Se eu escolhi o app do Claude ou o Telegram, me guia por essa parte do PHONE.md, um passo de cada vez.
+
+9. Finaliza. Me diz em cinco linhas o que o meu harness faz agora, onde cada coisa fica e três coisas que eu posso pedir pra ele amanhã. Me lembra que ele pergunta antes de apagar, publicar ou agendar qualquer coisa.</div></div>
+<h2>03 · Parte 1: Memória</h2>
+<p>Corrigiu uma vez, nunca mais esquece</p>
+<p>Toda vez que você corrige o Claude, a skill remember escreve a regra em memory/rules.md, com a data e as suas palavras. O CLAUDE.md do kit puxa esse arquivo, e o Claude Code lê o CLAUDE.md no começo de toda sessão. Por isso a regra vale amanhã, semana que vem e mês que vem.</p>
+<p>Recurso oficial por trás: a memória do Claude Code (CLAUDE.md e auto memory). Dica da documentação: mantenha o CLAUDE.md curto, com menos de 200 linhas, e regras específicas.</p>
+<div class="lbl2">Pra ensinar uma regra</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Lembra disso: para de colocar ponto de exclamação nos rascunhos da newsletter. Usa a skill remember e salva essa regra em memory/rules.md, com a data de hoje e as minhas palavras.</div></div>
+<h2>04 · Parte 2: Mapa</h2>
+<p>Ele sabe onde tudo está</p>
+<p>O MAP.md tem uma linha pra cada arquivo do harness, e é a primeira coisa que o Claude lê. Quem atualiza é o tools/build_map.py, e uma checagem avisa quando o mapa fica velho.</p>
+<p>Cada coisa tem uma casa: inbox/ pro que acabou de chegar, projects/ pro trabalho (cada projeto diz o status e o próximo passo), notes/ pro que vale guardar e reports/ pros relatórios das tarefas.</p>
+<h2>05 · Parte 3: Time de IAs</h2>
+<p>Outras IAs fazem o braçal</p>
+<p>A skill hand-off passa tarefas pra outras IAs que você já assina: edição de código e testes pro Codex, pesquisa e rascunhos pro Gemini, Antigravity ou Grok Build, e tarefas privadas pra um modelo rodando no seu computador (LM Studio ou Ollama). O Claude confere o que volta antes de usar. Tudo opcional, cada uma com a sua conta.</p>
+<p>Não tem outra IA? Dá pra fazer o mesmo só com o Claude: um subagente que roda no Haiku, o modelo mais barato, faz as leituras e listas e devolve um resumo. Salva o arquivo abaixo em .claude/agents/bracal.md.</p>
+<div class="lbl2">Subagente no Haiku</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: bracal
+description: Faz o trabalho braçal (ler pastas, listar arquivos, resumir notas) e devolve um resumo curto.
+model: haiku
+tools: Read, Grep, Glob
+---
+Você faz leituras e listas pro Claude principal. Não muda nenhum arquivo.
+Devolve no máximo 10 linhas, com o caminho de cada arquivo que citar.</div></div>
+<h2>06 · Parte 4: Checagens</h2>
+<p>Ele não diz pronto antes de conferir</p>
+<p>Um hook é um comando que o Claude Code roda sozinho num momento certo. O kit usa o hook Stop: toda vez que o Claude vai parar, ele roda as checagens da pasta checks/ (o mapa está em dia? tem senha escrita em algum arquivo?). Se uma falhar, o Claude não pode parar até corrigir.</p>
+<p>O trecho abaixo é o coração do .claude/settings.json do kit: as permissões da parte 10 e o hook das checagens. O kit já vem com ele pronto.</p>
+<div class="lbl2">.claude/settings.json (resumido)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;permissions&quot;: {
+    &quot;allow&quot;: [&quot;Bash(python3 tools/build_map.py)&quot;],
+    &quot;ask&quot;:   [&quot;Bash(rm:*)&quot;, &quot;Bash(git push:*)&quot;, &quot;Bash(crontab:*)&quot;],
+    &quot;deny&quot;:  [&quot;Read(./.env)&quot;, &quot;Read(./.env.*)&quot;]
+  },
+  &quot;hooks&quot;: {
+    &quot;Stop&quot;: [
+      { &quot;hooks&quot;: [ { &quot;type&quot;: &quot;command&quot;, &quot;command&quot;: &quot;\&quot;$CLAUDE_PROJECT_DIR\&quot;/tools/run_checks.sh&quot; } ] }
+    ]
+  }
+}</div></div>
+<h2>07 · Partes 5, 6 e 7: Revisão, Jardineiro e Faxina</h2>
+<p>Ele arruma a casa e pergunta antes</p>
+<p>Revisão semanal (Dreaming): lê as suas sessões dos últimos 7 dias, acha os erros que voltaram em 3 sessões ou mais (a mesma correção, a mesma pergunta) e propõe a linha que resolve. Nunca muda nada sozinho: espera o seu sim pra cada mudança.</p>
+<p>Jardineiro (Gardener): toda noite procura links quebrados, arquivos vazios, notas duplicadas e itens velhos na caixa de entrada. Só conserta o link que ele consegue provar que mudou de lugar, faz cópia antes e nunca apaga nada.</p>
+<p>Faxina (Cleanup): acha cópias, pastas vazias e arquivos enormes, te mostra a lista e só move pra Lixeira o que você aprovar. Dá pra recuperar tudo.</p>
+<h2>08 · Parte 8: Tarefas agendadas</h2>
+<p>O resumo te espera quando você acorda</p>
+<p>Na pasta jobs/ ficam o resumo da manhã, o Jardineiro, a Revisão e a Faxina, cada um com o seu horário. O tools/install_jobs.sh mostra as linhas da agenda e só liga depois do seu sim. O computador precisa estar ligado e acordado nesses horários.</p>
+<p>Prefere sem terminal? O app do Claude para computador tem tarefas agendadas na aba Code: você pede &quot;todo dia às 7h, escreve o meu resumo da manhã&quot; e ele cria a tarefa. Elas só rodam com o app aberto e o computador acordado.</p>
+<h2>09 · Parte 9: Celular</h2>
+<p>Fala com o harness de onde estiver</p>
+<p>Com o Remote Control, o harness continua rodando no seu computador e o celular vira o controle. Na pasta do harness, roda o comando abaixo, aperta a barra de espaço pra mostrar o QR code e lê com o celular. No app do Claude, abre Code: a sua sessão está lá, com todas as regras. Funciona nos planos Pro, Max, Ultra, Team e Enterprise (não funciona com chave de API).</p>
+<p>Com o Remote Control ligado, o Claude também pode mandar notificação pro seu celular quando precisa de você. O kit ensina ainda a opção pelo Telegram, no PHONE.md.</p>
+<div class="lbl2">Ligar o Remote Control</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude remote-control</div></div>
+<h2>10 · Parte 10: Aprovações</h2>
+<p>Nada sai sem o seu sim</p>
+<p>As permissões do Claude Code têm três listas: allow (faz sozinho, como refazer o mapa e rodar as checagens), ask (pergunta antes, como apagar arquivos, publicar código e agendar tarefas) e deny (bloqueado, como ler as senhas do arquivo .env). A ordem é: primeiro o que está bloqueado, depois o que pergunta, depois o que pode.</p>
+<p>E o AGENTS.md do kit manda o Claude nunca enviar, publicar, pagar, agendar ou apagar nada sem o seu sim naquele item exato.</p>
+<p>O que pedir pro seu harness no dia a dia
+De manhã</p>
+<p>Pelo celular, manda: &quot;Qual é o resumo de hoje? Lê o relatório mais novo da pasta reports e me diz em 5 linhas o que mudou, o próximo passo de cada projeto e o que está esperando o meu sim.&quot;</p>
+<p>Quando ele errar</p>
+<p>Corrige uma vez e diz &quot;lembra disso&quot;. A regra vai pro memory/rules.md com a data e as suas palavras.</p>
+<p>Pra testar tudo</p>
+<p>Pede &quot;roda o bash tests/test_harness.sh&quot;. Cada parte imprime PASS. O teste roda sem chamar nenhuma IA, então não gasta o seu limite.</p>
+<p>Instale com segurança</p>
+<p>Baixe o kit só do repositório oficial, nunca de cópia mandada em comentário ou direct. Ele usa o seu login do Claude Code e não pede senha nem chave.</p>
+<p>DICA DO GUTIN</p>
+<p>Não liga as 10 partes no primeiro dia. Começa pela memória e pelo mapa, usa uma semana e só depois liga as tarefas da noite. E toda vez que o Claude errar, corrige uma vez com &quot;lembra disso&quot;: em poucas semanas o seu memory/rules.md vira o manual de como você trabalha, e o Claude para de repetir os mesmos erros.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Liamrjohnston/harness-kit">Harness Kit: as 10 partes GitHub (licença MIT)</a><span>github.com</span></li><li><a href="https://github.com/Liamrjohnston/harness-kit/blob/main/SETUP-PROMPT.md">O prompt de instalação original (inglês) GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">Memória: CLAUDE.md e auto memory Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/hooks-guide">Hooks Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permissions">Permissões Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Tarefas agendadas no app Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/remote-control">Remote Control Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DhFaML3mw7T/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t65 · Uma câmera que segue quem fala, feita com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Uma câmera que segue quem fala, feita com o Claude</h1><p class="meta-line"><span class="id">t65</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t65/obrigado">ver original</a></p><div class="raw"><p>A história. Em 16/12/2026, o Jake Gosselin, que monta som e vídeo e dá treinamento pra igrejas nos EUA, contou no X que usou o Claude Code pra criar um app que faz a câmera seguir quem fala no palco da igreja dele. Segundo ele, levou cerca de 1 hora e alguns dólares de uso. A licença de rastreamento da Canon custa US$ 800 por câmera nas lojas dos EUA, e cada câmera precisa da sua.</p>
+<p>O que esses prompts fazem. Eles começam a mesma ideia no chat comum do Claude: uma ferramenta que abre no navegador, acha a pessoa na imagem da webcam, segue ela com uma caixa e calcula pra onde a câmera deveria virar e quanto dar de zoom. É o protótipo: pra mover uma câmera robótica de verdade, ainda falta ligar esses números à câmera (o prompt 4 te mostra o caminho).</p>
+<p>Quer pular direto pro pronto? O app dele virou o Churchfront Video, grátis e de código aberto (links no fim). Ele roda no Mac e segue quem fala com câmeras de verdade. Detalhes no bônus.</p>
+<p>Faça na ordem, na mesma conversa. Troque o que está entre [colchetes].</p>
+<p>Os 7 prompts, na ordem</p>
+<h2>01 · Prompt 1/7: Define o trabalho antes</h2>
+<p>Uma descrição clara deixa todo o resto mais fácil.</p>
+<p>Cole no chat comum do Claude e responda as 6 perguntas. Quanto mais você contar sobre o lugar (tamanho do palco, distância da câmera, luz), melhor sai o plano.</p>
+<p>Guarde o plano: os próximos prompts vão na mesma conversa e o Claude usa ele como guia.</p>
+<div class="lbl2">Prompt 1: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero criar uma ferramenta que segue uma pessoa num palco com a câmera, tipo quem fala numa igreja, numa escola ou num auditório. Me faz 6 perguntas curtas sobre o lugar, a câmera, a luz e o que quem opera precisa. Depois escreve um plano de uma página com o objetivo, o que entra, o que sai, o que pode dar errado e como eu vou saber que funcionou. Ainda não escreve nenhum código.</div></div>
+<h2>02 · Prompt 2/7: Cria o rastreador num arquivo só</h2>
+<p>Dá pra testar hoje, só com a webcam.</p>
+<p>O Claude cria o arquivo HTML. Baixe o arquivo (ou copie o código e salve como rastreador.html) e abra no Chrome, no computador com webcam.</p>
+<p>A prévia dentro do próprio Claude pode bloquear a webcam. Se isso acontecer, é só abrir o arquivo baixado no navegador e clicar em Permitir quando ele pedir a câmera.</p>
+<p>A biblioteca de detecção de pessoas roda no próprio navegador, de graça. Uma das mais conhecidas é a do MediaPipe, do Google (link no fim).</p>
+<div class="lbl2">Prompt 2: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um arquivo HTML único que abre a minha webcam e acha uma pessoa na imagem. Carrega a biblioteca de detecção de pessoas por um link de CDN. Desenha uma caixa verde em volta da pessoa com uma etiqueta pequena escrito Seguindo. Mostra o centro da caixa em números na tela. Tem que funcionar num navegador comum, sem instalar nada. Me diz exatamente como abrir o arquivo e o que fazer se a câmera estiver bloqueada.</div></div>
+<h2>03 · Prompt 3/7: Deixa o movimento suave</h2>
+<p>Caixa pulando parece amador. Caixa suave parece profissional.</p>
+<p>Teste andando devagar na frente da webcam. Se a caixa ainda tremer, peça: aumenta a zona morta e deixa a aceleração mais lenta.</p>
+<p>Se o Claude mandar só um pedaço do código e você não souber onde colar, peça: me manda o arquivo inteiro atualizado.</p>
+<div class="lbl2">Prompt 3: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora deixa o rastreamento suave. Põe uma aceleração gradual pra caixa seguir a pessoa sem tremer. Cria uma zona morta no meio da imagem, pra movimento pequeno não contar. Põe um controle de velocidade, do lento ao rápido. Se a pessoa sumir, segura a última posição por 2 segundos e depois volta devagar pro plano aberto. Me mostra só o código novo e explica cada ajuste em uma linha.</div></div>
+<h2>04 · Prompt 4/7: Transforma a caixa em comandos</h2>
+<p>É esse passo que uma câmera de verdade precisa.</p>
+<p>Até aqui, tudo acontece na tela: a ferramenta calcula pra onde a câmera deveria virar, mas ainda não mexe numa câmera de verdade.</p>
+<p>Pra mover uma câmera robótica (as câmeras PTZ, que viram e dão zoom por controle remoto), o programa precisa falar a língua dela. As mais comuns recebem comandos pela rede, em padrões como o VISCA over IP. Leve as perguntas que o Claude listar pro manual ou pro suporte do fabricante da sua câmera.</p>
+<div class="lbl2">Prompt 4: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Põe um painel que transforma a posição da caixa em comandos de câmera: virar pra esquerda ou pra direita, inclinar pra cima ou pra baixo e zoom, em números de -100 a 100. Guarda os últimos 20 comandos com o horário. Põe um botão que copia os comandos como texto. Depois lista 3 jeitos de uma câmera de rede de verdade receber esses números e as perguntas que eu devo fazer pro fabricante da minha câmera primeiro.</div></div>
+<h2>05 · Prompt 5/7: Põe as regras de enquadramento</h2>
+<p>As regras fazem parecer um operador de verdade.</p>
+<p>Teste os três modos (Fechado, Médio e Aberto) e chame alguém pra entrar na imagem: com duas pessoas, o plano tem que abrir.</p>
+<p>Se o zoom ficar indo e voltando, peça: só muda o zoom depois que a pessoa ficar 3 segundos no mesmo estado.</p>
+<div class="lbl2">Prompt 5: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Põe regras de enquadramento. Deixa quem fala no terço de cima da imagem, com espaço acima da cabeça. Dá zoom quando a pessoa fica parada por 10 segundos e abre o plano quando ela anda. Se aparecerem duas pessoas, muda pro plano aberto. Põe um botão pra cada modo: Fechado, Médio e Aberto. Põe uma luz grande na tela, verde quando tá seguindo e vermelha quando perdeu a pessoa.</div></div>
+<h2>06 · Prompt 6/7: Testa com um vídeo gravado</h2>
+<p>Assim você testa sem precisar de um evento ao vivo.</p>
+<p>Grave um vídeo de 1 ou 2 minutos no celular, de alguém andando num palco ou numa sala, e use no modo de teste. Assim você ajusta tudo sem precisar de um evento ao vivo.</p>
+<p>Rode o checklist inteiro antes de usar num evento de verdade. Luz ruim e roupa escura são os casos que mais confundem a detecção.</p>
+<div class="lbl2">Prompt 6: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Põe um modo de teste. Me deixa escolher um vídeo do meu computador e rodar o rastreador nele, no lugar da webcam. Mostra quantas vezes ele perdeu a pessoa, o tamanho dos pulos da caixa e o atraso médio. Põe um botão que mostra a caixa em câmera lenta. Depois me escreve um checklist de teste pra um evento de verdade, com 10 itens, incluindo luz ruim, uma pessoa de roupa escura e uma pessoa passando atrás do púlpito.</div></div>
+<h2>07 · Prompt 7/7: Oferece pra igrejas e auditórios</h2>
+<p>Igreja, escola e auditório transmitem ao vivo toda semana.</p>
+<p>Troque [cidade ou estado] pela sua região. Esse prompt usa a busca na web: na experiência nova do Claude ele busca sozinho quando ajuda; no chat antigo, ligue Web search no + embaixo da caixa de mensagem.</p>
+<p>Confira cada lugar da lista no site dele antes de mandar mensagem. A busca pode trazer dado velho.</p>
+<p>Só ofereça o que você já testou: a demonstração mostra a ferramenta funcionando de verdade, com a câmera de verdade.</p>
+<div class="lbl2">Prompt 7: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero oferecer esse rastreador de câmera pra quem transmite ao vivo. Usa a busca na web e acha 15 igrejas, escolas, auditórios e pequenos estúdios em [cidade ou estado] que transmitem com mais de uma câmera. Põe numa tabela com o nome, o site, quantas câmeras eles parecem ter e um motivo pra eles se interessarem. Depois escreve uma mensagem curta oferecendo uma demonstração grátis de 10 minutos e um lembrete pra mandar 3 dias depois.</div></div>
+<p>Bônus: o app grátis que já faz isso
+O que é o Churchfront Video</p>
+<p>Um app de código aberto (licença Apache 2.0) pra mesa de transmissão de igreja: troca as câmeras no switcher ATEM, controla câmeras PTZ com joystick e segue quem fala no palco, com enquadramento de operador (espaço acima da cabeça, zona morta, zoom suave).</p>
+<p>O que ele precisa</p>
+<p>Um Mac com macOS 14 ou mais novo. O rastreamento automático funciona com câmeras PTZ da Canon, e o app avisa que ele serve pra quem anda pelo palco, não pra quem corre. Ele vem como código no GitHub: o README explica como montar o app (./build.sh), e o Claude Code pode fazer isso pra você.</p>
+<p>Ele conversa com o Claude</p>
+<p>O app traz um servidor MCP: com ele, o Claude consegue configurar o sistema, trocar de câmera e ligar ou desligar o rastreamento a pedido seu. Teste sempre com o seu equipamento antes de usar num culto ou evento.</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pela câmera cara. Faça os prompts 1 a 6 com a webcam e um vídeo gravado no celular. Quando a caixa seguir a pessoa sem tremer, aí sim vale ligar numa câmera de verdade, ou testar o Churchfront Video, que já faz essa parte.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Churchfront/churchfront-video">Churchfront Video (código e instruções) GitHub</a><span>github.com</span></li><li><a href="https://x.com/JakeGosselin/status/2133000927854383544">O post do Jake Gosselin X (antigo Twitter)</a><span>x.com</span></li><li><a href="https://code.claude.com/docs/en/overview">Claude Code: como começar Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://claude.com/download">Baixar o app do Claude Site oficial do Claude</a><span>claude.com</span></li><li><a href="https://support.claude.com/en/articles/10684626-enable-and-use-web-search">Busca na web no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector">MediaPipe: detecção de objetos e pessoas Google AI for Developers</a><span>ai.google.dev</span></li><li><a href="https://www.instagram.com/p/DhFV8Anm6bC/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

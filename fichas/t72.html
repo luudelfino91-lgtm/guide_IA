@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t72 · Monte o seu segundo cérebro com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Monte o seu segundo cérebro com o Claude</h1><p class="meta-line"><span class="id">t72</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t72/obrigado">ver original</a></p><div class="raw"><p>O segundo cérebro do carrossel não é um aplicativo pronto: é o Claude Code rodando num computador que nunca desliga, com uma pasta que guarda a memória, o Telegram como chat e a Twilio pra fazer a ligação. Cada peça é de verdade e está na documentação oficial, e você monta tudo pedindo ao próprio Claude.</p>
+<p>O que você precisa: um plano pago do Claude (o Claude Code começa no Pro), uma conta no Telegram, uma conta na Twilio (a de teste só liga pro número que você verificou; pra usar sempre, a conta paga, que cobra por ligação) e um computador que fique ligado, em casa ou na nuvem.</p>
+<p>Duas coisas pra saber antes: a conversa pelo Telegram usa os canais do Claude Code, que ainda estão em prévia de pesquisa e podem mudar. E as telas do carrossel são exemplos: o seu fica com a cara que você der a ele.</p>
+<p>O passo a passo</p>
+<h2>01 · 1. As peças e como se conectam</h2>
+<p>O mapa antes de montar</p>
+<p>Você manda mensagem no Telegram. O bot entrega a mensagem pro Claude Code, que está aberto num computador sempre ligado. Ele lê a pasta da assistente (as regras no CLAUDE.md, a memória e os scripts), faz o que você pediu e responde no mesmo chat.</p>
+<p>As rotinas são tarefas com horário que o Claude agenda dentro dessa mesma sessão. Quando uma delas precisa te chamar, o Claude roda um script que pede pra Twilio ligar no seu celular e ler a mensagem em voz alta.</p>
+<div class="lbl2">O mapa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você (Telegram ou ligação)
+  ↓
+Bot do Telegram (plugin oficial de canais)
+  ↓
+Claude Code, aberto 24h no computador ou servidor
+  ↓ lê e escreve
+Pasta da assistente: CLAUDE.md + memória + scripts
+  ↓ quando precisa te chamar
+ligar.py → Twilio → seu celular</div></div>
+<h2>02 · 2. Onde hospedar</h2>
+<p>O computador que nunca desliga</p>
+<p>Duas opções: um computador que fica em casa, na tomada e sem entrar em repouso (um Mac mini ou um PC velho servem), ou um servidor na nuvem com Linux, alugado por mês. O Claude Code só trabalha enquanto a sessão está aberta, então o computador tem que ficar ligado.</p>
+<p>Instale o Claude Code com o comando oficial (Mac e Linux) e entre com a sua conta do Claude. No servidor, o terminal mostra um link pra você abrir no navegador e fazer o login.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>Pra sessão não fechar quando você desconectar do servidor, abra o Claude dentro do tmux, um programa que mantém o terminal vivo em segundo plano: tmux new -s assistente. Pra voltar depois: tmux attach -t assistente. Se não souber instalar, peça ao Claude: instala o tmux neste computador e me explica como usar.</p>
+<h2>03 · 3. A pasta e a memória</h2>
+<p>Quem você é e as regras da casa</p>
+<p>Crie uma pasta só pra assistente (por exemplo, assistente) e abra o Claude Code dentro dela. Tudo o que ela sabe fica ali: o CLAUDE.md, que o Claude lê no começo de toda sessão, e a memória automática, em que ele anota sozinho o que aprende com as suas correções.</p>
+<p>Mande o pedido abaixo pra ele montar o CLAUDE.md. Troque o que está entre [colchetes].</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo CLAUDE.md desta pasta. Você é a minha assistente pessoal e roda 24h neste computador. Sobre mim: [SEU NOME], trabalho com [O QUE VOCÊ FAZ], meu fuso é [EX.: America/Sao_Paulo]. Regras:
+1. Fale sempre em português, curto e direto.
+2. Nada sai sem o meu OK: nunca envie e-mail, mensagem pra outra pessoa, post ou pagamento sem eu confirmar no Telegram.
+3. Todo resultado de rotina vem pro Telegram, começando com o nome da rotina em maiúsculas (ex.: RESUMO DO DIA).
+4. Só me ligue nos casos combinados: lembrete de reunião, lembrete que eu pedir e falha numa rotina.
+5. Guarde em anotacoes/ o que eu pedir pra lembrar e consulte antes de responder.
+Monte também as pastas anotacoes/, rascunhos/ e scripts/.</div></div>
+<h2>04 · 4. O chat no Telegram</h2>
+<p>O plugin oficial de canais</p>
+<p>No Telegram, abra o @BotFather, mande /newbot, escolha um nome e um usuário terminado em bot e copie o token que ele devolver.</p>
+<p>O plugin precisa do Bun instalado (bun --version confere). Se não tiver, instale pelo site oficial (bun.sh) ou peça ao Claude. Depois, dentro do Claude Code, instale o plugin e salve o token:</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install telegram@claude-plugins-official
+/telegram:configure SEU_TOKEN_DO_BOTFATHER
+
+# Se a instalação disser que não achou o catálogo,
+# rode esta linha antes e tente de novo:
+/plugin marketplace add anthropics/claude-plugins-official</div></div>
+<p>Na instalação, escolha o escopo de usuário, pra o plugin valer em todas as pastas.</p>
+<h2>05 · 5. Ligue o canal e pareie</h2>
+<p>Só você fala com o bot</p>
+<p>Saia do Claude Code (/exit) e abra de novo, dentro do tmux e da pasta da assistente, já com o canal ligado:</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --channels plugin:telegram@claude-plugins-official</div></div>
+<p>Mande qualquer mensagem pro seu bot: ele responde com um código. No Claude Code, rode /telegram:access pair CÓDIGO e depois /telegram:access policy allowlist, que fecha o bot pra só você conseguir falar com ele.</p>
+<p>Pronto: a partir daqui, tudo o que você escrever pro bot chega no Claude, e ele responde no chat.</p>
+<h2>06 · 6. A ligação pela Twilio</h2>
+<p>Ele liga e lê a mensagem em voz alta</p>
+<p>Crie a conta na Twilio, pegue um número de telefone dela e anote o Account SID e o Auth Token do painel. Na conta de teste, verifique o seu celular: ela só liga pra números verificados.</p>
+<p>Depois mande o pedido abaixo pro Claude. Ele escreve o script, guarda as chaves fora do código e testa com você.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie scripts/ligar.py, que me liga pela Twilio e lê em voz alta o texto que receber. Use a biblioteca oficial twilio do Python e o parâmetro twiml do calls.create, com &lt;Say language=&quot;pt-BR&quot; voice=&quot;Polly.Camila-Neural&quot;&gt;. Leia TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_NUMERO (o número da Twilio) e MEU_CELULAR de um arquivo .env nesta pasta, que nunca deve ir pra lugar nenhum. Escape o texto antes de pôr no TwiML. Uso: python3 scripts/ligar.py &quot;texto&quot;. Depois anote no CLAUDE.md: pra me ligar, rode esse script e, quando terminar, mande no Telegram o resumo do que foi dito. Me peça as chaves, instale o que faltar e faça uma ligação de teste.</div></div>
+<h2>07 · 7. As 12 rotinas: os prompts</h2>
+<p>Mande cada um pro bot, no Telegram</p>
+<p>Cada rotina é um pedido com horário. O Claude agenda a tarefa dentro da sessão aberta. Duas regras da documentação: a sessão precisa continuar aberta, e uma tarefa que se repete vence em 30 dias (peça pra ele recriar antes disso). Pra ler agenda e e-mail, conecte o Google Agenda e o Gmail em claude.ai (Configurações → Conectores): o Claude Code logado com a mesma conta já enxerga os dois.</p>
+<p>01 Resumo da manhã: Todo dia às 7h, leia a minha agenda e os e-mails das últimas 24h e me mande no Telegram o RESUMO DO DIA em até 6 linhas: reuniões, o que é urgente e o que pode esperar.</p>
+<p>02 Linha direta: é você falando com ele pelo Telegram, a qualquer hora (passos 4 e 5). A versão por voz, em que você liga e conversa, está no passo 9.</p>
+<p>03 Lembretes: Todo dia às 7h05, veja as reuniões de hoje e agende uma ligação 5 minutos antes de cada uma, dizendo o nome e o horário da reunião. E, quando quiser um lembrete avulso: Me liga hoje às 18h pra lembrar de ligar pra minha mãe.</p>
+<p>04 E-mail: De segunda a sexta, às 9h e às 15h, veja no Gmail quem me escreveu e ainda não teve resposta há mais de 1 dia e me mande a lista no Telegram, com uma sugestão de resposta curta pra cada. Não envie nada.</p>
+<p>05 Radar: Toda segunda às 8h, pesquise na internet as principais novidades de IA da última semana e me mande as 5 mais úteis pro meu trabalho, com o link da fonte de cada uma.</p>
+<p>06 Escritor: Todo dia às 8h, ache o assunto mais comentado da semana sobre [SEU TEMA], escreva um post no meu jeito de falar (veja os exemplos em anotacoes/meu-estilo.md), com as fontes no fim, salve em rascunhos/ e me mande o arquivo no Telegram com uma sugestão de imagem pra capa. Não publique.</p>
+<p>07 Salvos: Quando eu te mandar links de posts, vídeos ou sites, guarde em anotacoes/salvos.md. Todo domingo às 20h, separe o que vale pro meu conteúdo, descarte o resto e me sugira 3 ideias pra gravar, cada uma com um gancho.</p>
+<p>08 Clientes: De segunda a sexta às 9h, veja no Gmail os clientes que estão sem resposta minha há mais de 2 dias e me diga quem eu preciso chamar hoje.</p>
+<p>09 Memória: é o CLAUDE.md e a pasta anotacoes/ (passo 3). Quando quiser que ele guarde algo, diga: anota isso na memória.</p>
+<p>10 Vigia: Todo dia às 7h, confira se as rotinas da noite rodaram. Se alguma falhou, me ligue na hora explicando qual e mande os detalhes no Telegram.</p>
+<p>11 Backup: Toda noite às 3h, faça uma cópia compactada desta pasta em ~/backups com a data no nome, sem o arquivo .env, e apague as cópias com mais de 14 dias.</p>
+<p>12 Trava: é a regra 2 do CLAUDE.md mais o passo 8. Nada sai sem o seu OK.</p>
+<h2>08 · 8. A trava: nada sai sem o seu OK</h2>
+<p>Você aprova pelo celular</p>
+<p>Quando o Claude Code precisa de permissão pra uma ação (rodar um comando novo, mexer num arquivo fora da pasta), ele pergunta. O plugin do Telegram repassa essa pergunta pro chat, e você responde de lá mesmo, com o yes ou o no seguido do código que ele mostrar.</p>
+<p>A documentação cita o --dangerously-skip-permissions, que pula quase todas as perguntas. Não use numa assistente que mexe no seu e-mail e na sua agenda: a trava é o que impede um erro de virar uma mensagem enviada.</p>
+<h2>09 · 9. Nível 2: você liga e conversa</h2>
+<p>A linha direta por voz</p>
+<p>Até aqui, ele liga e fala. Pra você ligar pro número e conversar por voz, a Twilio tem o Conversation Relay: ela transforma a sua fala em texto, manda pra um servidor seu e lê a resposta em voz alta. O servidor chama o Claude pela API, que é cobrada por uso no Console da Anthropic, separado do plano.</p>
+<p>É a parte mais técnica do projeto. Peça ao Claude Code pra montar com você:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero ligar pro meu número da Twilio e conversar por voz com você. Monte comigo um servidor pequeno usando o Conversation Relay da Twilio (leia a documentação oficial em twilio.com/docs/voice/conversationrelay), que recebe o que eu falo, responde usando a API do Claude com as regras do CLAUDE.md e devolve o texto pra Twilio ler em português. Explique cada passo antes de fazer, guarde as chaves no .env e me mostre como testar.</div></div>
+<p>Bônus: pra ele não te deixar na mão
+Comece por 3 rotinas</p>
+<p>Resumo da manhã, lembretes de reunião e vigia. Quando estiverem redondas, ligue as outras.</p>
+<p>Ligação só quando importa</p>
+<p>Se ele ligar pra tudo, você para de atender. Deixe a ligação pros casos da regra 4 do CLAUDE.md.</p>
+<p>Rotinas vencem em 30 dias</p>
+<p>Anote no calendário ou peça: todo dia 1º, recrie as rotinas que estão perto de vencer.</p>
+<p>Suas chaves no .env</p>
+<p>Token do Telegram e chaves da Twilio ficam fora do código e fora do backup. Nunca cole chave no chat.</p>
+<p>Fale com ele de qualquer tela</p>
+<p>No Claude Code, rode /remote-control e abra a mesma sessão no app do Claude no celular ou em claude.ai/code. Funciona nos planos Pro, Max, Ultra, Team e Enterprise.</p>
+<p>Dado de cliente é sensível</p>
+<p>Se a assistente lê e-mails de clientes, trate esses dados com cuidado e siga a LGPD.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente montar as 12 rotinas no primeiro dia. Deixe o Claude rodando com o Telegram e o resumo da manhã por uma semana, corrija o que ele erra (ele anota na memória) e só então ligue as ligações. Assistente boa é a que você confia, e confiança vem de ver ela acertar.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/channels">Canais (Telegram, Discord, iMessage) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/scheduled-tasks">Tarefas agendadas na sessão Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">Memória e CLAUDE.md Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/remote-control">Remote Control Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/telegram">Plugin do Telegram Código no GitHub da Anthropic</a><span>github.com</span></li><li><a href="https://www.twilio.com/docs/voice/make-calls">Fazer uma ligação Documentação da Twilio</a><span>twilio.com</span></li><li><a href="https://www.twilio.com/docs/voice/twiml/say/text-speech">Vozes em português Documentação da Twilio</a><span>twilio.com</span></li><li><a href="https://www.twilio.com/docs/voice/conversationrelay">Conversation Relay Documentação da Twilio</a><span>twilio.com</span></li><li><a href="https://bun.sh/docs/installation">Instalar o Bun Site oficial</a><span>bun.sh</span></li><li><a href="https://www.instagram.com/p/DhFzs_ym-DT/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

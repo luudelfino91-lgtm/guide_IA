@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t69 · 8 dicas pro seu limite do Claude durar mais</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>8 dicas pro seu limite do Claude durar mais</h1><p class="meta-line"><span class="id">t69</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t69/obrigado">ver original</a></p><div class="raw"><p>Nos planos pagos, o Claude tem dois limites: um de sessão, que zera 5 horas depois da sua primeira mensagem, e um semanal, que zera sempre no mesmo dia e horário da sua conta. Você vê os dois em Configurações › Uso (claude.ai/settings/usage).</p>
+<p>O ponto que quase ninguém sabe: o chat do claude.ai, o Claude Code e o app do computador gastam do mesmo limite. Economizar num lado sobra pro outro.</p>
+<p>E o que mais gasta não é a quantidade de mensagens, é o tamanho da conversa. A cada mensagem nova, o Claude relê tudo o que veio antes. Uma pergunta de uma linha numa conversa que está aberta o dia inteiro custa como a conversa inteira. Quase todas as dicas abaixo atacam isso.</p>
+<p>Promessas de &quot;bilhões de tokens grátis&quot; com algum repositório mágico não existem: o limite é do seu plano. O que dá pra fazer é cada mensagem valer mais, e é isso que este guia mostra, com base na documentação oficial da Anthropic (conferida em 18/12/2026).</p>
+<p>As 8 dicas, uma por uma</p>
+<h2>01 · 1. /clear quando mudar de assunto</h2>
+<p>Claude Code · recomeçar não gasta nada</p>
+<p>Terminou uma tarefa e vai fazer outra que não tem nada a ver? Limpe a conversa. O contexto velho é relido (e cobrado) em toda mensagem seguinte, mesmo sem servir pra nada. Segundo a própria documentação, começar do zero com o /clear não custa nada.</p>
+<p>Dá pra dar um nome à conversa que você está deixando e voltar nela depois com o /resume:</p>
+<div class="lbl2">No Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/clear site-da-loja</div></div>
+<p>No chat do claude.ai, o equivalente é abrir uma conversa nova pra cada assunto.</p>
+<h2>02 · 2. /compact na conversa que ficou longa</h2>
+<p>Claude Code · resume sem perder o fio</p>
+<p>Quando você precisa continuar o mesmo trabalho, mas a conversa já está enorme, o /compact troca o histórico por um resumo. Você pode dizer o que ele deve guardar:</p>
+<div class="lbl2">No Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/compact Guarde as decisões que tomamos e os arquivos que mudamos</div></div>
+<p>Atenção: o resumo lê a conversa inteira, então compactar uma conversa gigante é uma mensagem grande. Se você não precisa da continuidade, o /clear sai mais barato.</p>
+<h2>03 · 3. /usage pra ver o que mais gasta</h2>
+<p>Claude Code · o seu raio-x</p>
+<p>Mostra quanto do limite da sessão e da semana você já usou e, nos planos pagos, quais coisas mais pesaram: skills, plugins, conectores (MCP) e ajudantes (subagentes), em porcentagem. Embaixo vêm recomendações prontas, como encurtar o CLAUDE.md ou trocar o nível de esforço.</p>
+<div class="lbl2">No Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/usage</div></div>
+<p>Quando aparecer a dica f to fix no rodapé, aperte f e o Claude Code aplica sozinho as recomendações que conseguir (versão 2.1.305 ou mais nova). Pra ver o que está ocupando a conversa agora, use o /context.</p>
+<h2>04 · 4. /model: Sonnet pro que é leve</h2>
+<p>Claude Code · o modelo certo pra cada tarefa</p>
+<p>A recomendação oficial: comece com o Opus pro trabalho complexo e de muitas etapas, e troque pro Sonnet, que custa menos, nas tarefas leves e bem definidas. O /model abre a lista; aperte s em cima de um modelo pra trocar só nesta sessão.</p>
+<div class="lbl2">No Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/model sonnet</div></div>
+<p>No chat do claude.ai também dá pra escolher o modelo, e ele também pesa no limite. Um detalhe: se aparecer &quot;You&#x27;ve hit your session limit&quot; ou &quot;weekly limit&quot;, trocar de modelo não resolve, porque esse limite vale pra todos.</p>
+<h2>05 · 5. CLAUDE.md curto</h2>
+<p>Claude Code · menos de 200 linhas</p>
+<p>O CLAUDE.md é o arquivo de instruções que o Claude lê no começo de toda conversa. Tudo o que está nele pesa em cada sessão, mesmo quando não tem nada a ver com a tarefa. A documentação recomenda menos de 200 linhas, só com o essencial.</p>
+<p>As instruções de um trabalho específico (montar relatório, revisar contrato, publicar post) vão pra uma skill: ela só entra na conversa quando é usada. Peça a ajuda do próprio Claude:</p>
+<div class="lbl2">Prompt pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia o meu CLAUDE.md. Deixe nele só o que vale pra toda conversa, com menos de 200 linhas. O que for instrução de uma tarefa específica, mova pra uma skill em .claude/skills/, uma skill por tarefa. Me mostre o plano antes de mudar qualquer arquivo.</div></div>
+<h2>06 · 6. Várias perguntas numa mensagem só</h2>
+<p>Chat do claude.ai · menos idas e vindas</p>
+<p>Tem três dúvidas sobre o mesmo assunto? Mande as três juntas, numeradas. Cada mensagem nova faz o Claude reler a conversa inteira, então juntar perguntas economiza.</p>
+<div class="lbl2">Exemplo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Sobre a planilha de vendas que eu mandei:
+1. Qual foi o produto que mais vendeu?
+2. Em que mês as vendas caíram?
+3. Escreva um resumo de 5 linhas pra eu mandar pro meu sócio.</div></div>
+<h2>07 · 7. Projetos pros arquivos que você reusa</h2>
+<p>Chat do claude.ai · o arquivo fica guardado</p>
+<p>Se você sempre manda os mesmos arquivos (catálogo, contrato padrão, apostila), crie um Projeto e suba lá uma vez. O conteúdo do Projeto fica em cache: quando você volta a usar enquanto ele ainda está guardado, essa parte pesa menos no limite do que mandar o arquivo de novo.</p>
+<p>O cache vence depois de um tempo parado. Se você voltar ao Projeto depois de uma pausa longa, a primeira mensagem conta o conteúdo inteiro de novo.</p>
+<h2>08 · 8. Pedido específico logo de cara</h2>
+<p>Chat e Claude Code · menos vai e volta</p>
+<p>Pedido vago (&quot;melhora isso&quot;) faz o Claude perguntar, chutar ou vasculhar tudo, e você gasta mensagens corrigindo. Diga o que quer, pra quem é e como deve ficar. Releia antes de mandar.</p>
+<div class="lbl2">Em vez de &quot;faz um post&quot;</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva uma legenda de Instagram pra minha loja de roupas femininas anunciando a coleção de verão. Tom leve, até 5 linhas, com uma chamada pra comprar pelo link da bio. Me dê 3 opções.</div></div>
+<p>Bônus: mais 4 jeitos de economizar no Claude Code
+Esforço menor nas tarefas simples</p>
+<p>O /effort muda o quanto o Claude pensa antes de responder (de low a max). Pensar também gasta: use /effort low ou medium no que é simples.</p>
+<p>Desligue conectores que você não usa</p>
+<p>Digite /mcp e desligue os servidores parados. O /context mostra o que está ocupando espaço.</p>
+<p>Comece pelo plano</p>
+<p>Em tarefa grande, peça o plano antes (modo de planejamento). Refazer um caminho errado gasta muito mais do que planejar.</p>
+<p>Parou no caminho errado? Esc</p>
+<p>Aperte Esc pra parar na hora. O /rewind (ou Esc duas vezes) volta a conversa e os arquivos pra um ponto anterior.</p>
+<p>DICA DO GUTIN</p>
+<p>Se você só for fazer uma coisa hoje, faça esta: uma conversa por tarefa. Terminou, /clear no Claude Code ou conversa nova no chat. É o hábito que mais faz o limite durar, e não custa nada.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/11647753">Como funcionam os limites de uso Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9797557">Boas práticas pro limite de uso Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/costs">Gastar menos no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/commands">Lista de comandos do Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://claude.ai/settings/usage">Ver o seu uso Configurações do claude.ai</a><span>claude.ai</span></li><li><a href="https://www.instagram.com/p/DhFm3Jym0qF/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

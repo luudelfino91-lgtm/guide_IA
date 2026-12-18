@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t81 · 42 coisas pra instalar no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>42 coisas pra instalar no Claude</h1><p class="meta-line"><span class="id">t81</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t81/obrigado">ver original</a></p><div class="raw"><p>Pensa no Claude Code como você sendo o chefe de um time. Sozinho ele já faz muito, mas cada ferramenta que você instala é alguém novo no time: quem testa, quem cuida do design, quem pesquisa, quem responde e-mail. Aqui estão as 42 do carrossel, nas mesmas 5 áreas e na mesma ordem, com o que cada uma faz e como instalar.</p>
+<p>Do que você precisa: o Claude Code, que pede um plano pago do Claude a partir do Pro. Algumas ferramentas também pedem conta (e às vezes plano pago) no serviço delas. Isso está avisado em cada uma.</p>
+<p>Não instale as 42 de uma vez. Cada ferramenta ocupa um pouco da memória do Claude em toda conversa. Escolha as 3 ou 4 que resolvem o seu trabalho hoje e vá aumentando o time.</p>
+<p>O passo a passo</p>
+<h2>01 · Passo 1 · Os 3 jeitos de instalar</h2>
+<p>Plugin, skill e conector</p>
+<p>Plugin: um pacote pronto pro Claude Code. Os do marketplace oficial da Anthropic instalam com /plugin install nome@claude-plugins-official. Os de outros autores pedem antes o /plugin marketplace add dono/repositório. O Claude mostra o que vai instalar e você confirma.</p>
+<p>Skill: um manual de instruções que o Claude segue numa tarefa. Instala no Terminal com npx skills add dono/repositório.</p>
+<p>Conector (MCP): liga o Claude a um serviço, como Notion ou Metricool. No Claude Code, é o claude mcp add. No app do Claude, fica em Configurações → Conectores. Depois de adicionar, rode /mcp no Claude Code e entre com a sua conta do serviço.</p>
+<p>O jeito mais fácil: cole o link da ferramenta no Claude Code e peça &quot;instala isso e me guia passo a passo&quot;. Ele lê o manual e roda os comandos, pedindo a sua permissão antes.</p>
+<div class="lbl2">Os 3 formatos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Plugin (dentro do Claude Code)
+/plugin install superpowers@claude-plugins-official
+
+# Skill (no Terminal)
+npx skills add remotion-dev/skills
+
+# Conector (no Terminal)
+claude mcp add --transport http apify https://mcp.apify.com</div></div>
+<h2>02 · Passo 2 · Construir e testar (01 a 08)</h2>
+<p>Planeja, constrói e testa antes de te entregar</p>
+<p>01 · Superpowers (plugin oficial): faz o Claude planejar a ideia inteira, testar e revisar antes de mexer no código. github.com/obra/superpowers</p>
+<p>02 · gstack: o conjunto de skills do Garry Tan pro Claude Code, com papéis de CEO, designer, engenheiro e revisor, do começo ao fim do desenvolvimento. github.com/garrytan/gstack</p>
+<p>03 · graphify: transforma o seu projeto num mapa navegável, com o que se liga a quê. Pede Python. github.com/Graphify-Labs/graphify</p>
+<p>04 · GitHub CLI: o programa oficial do GitHub. Com ele, o Claude salva as versões do seu código e abre pedidos de revisão sozinho. cli.github.com</p>
+<p>05 · Vercel (plugin oficial): põe o seu app no ar e mostra os erros de publicação sem sair do Claude. Pede conta na Vercel.</p>
+<p>06 · Playwright (plugin oficial): abre um navegador de verdade, clica, preenche e testa o que o Claude fez.</p>
+<p>07 · Code Review (plugin oficial da Anthropic): vários agentes revisam o código e só apontam o que têm certeza. Use com /code-review. Na referência era o Codex, da OpenAI: trocamos pelo equivalente do próprio Claude.</p>
+<p>08 · Claude HUD: mostra na barra de status o que acontece em cada sessão: memória usada, ferramentas e agentes rodando. Depois de instalar, rode /hud. github.com/jarrodwatts/claude-hud</p>
+<div class="lbl2">Instalação · Construir e testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 01 Superpowers
+/plugin install superpowers@claude-plugins-official
+
+# 02 gstack (no Terminal)
+git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack
+cd ~/.claude/skills/gstack &amp;&amp; ./setup
+
+# 03 graphify (no Terminal)
+uv tool install graphifyy
+graphify install
+
+# 04 GitHub CLI (Mac, no Terminal)
+brew install gh
+
+# 05 Vercel
+/plugin install vercel@claude-plugins-official
+
+# 06 Playwright
+/plugin install playwright@claude-plugins-official
+
+# 07 Code Review
+/plugin install code-review@claude-plugins-official
+
+# 08 Claude HUD
+/plugin marketplace add jarrodwatts/claude-hud
+/plugin install claude-hud</div></div>
+<h2>03 · Passo 3 · Design e animação (09 a 17)</h2>
+<p>Design sem cara de IA, e vídeo com um prompt</p>
+<p>09 · Figma (plugin oficial): o Claude lê os seus arquivos do Figma, as cores e os componentes, e transforma o design em código. Pede conta no Figma.</p>
+<p>10 · ui-ux-pro-max (plugin): dá ao Claude regras de designer, como espaçamento, hierarquia e paleta. github.com/nextlevelbuilder/ui-ux-pro-max-skill</p>
+<p>11 · impeccable: o vocabulário de design pro Claude revisar, criticar e dar acabamento no visual. github.com/pbakaus/impeccable</p>
+<p>12 · taste-skill (plugin): tira a cara de genérico, de &quot;feito por IA&quot;, das suas telas. github.com/Leonxlnx/taste-skill</p>
+<p>13 · emil-design-eng (skill): os detalhes de animação e interface do designer Emil Kowalski, que fazem o produto parecer pronto. Vem no plugin emil. github.com/emilkowalski/skills</p>
+<p>14 · HyperFrames (plugin oficial, da HeyGen): o Claude monta uma página da web e transforma em vídeo animado, com legenda.</p>
+<p>15 · Remotion (skill oficial): ensina o Claude a fazer vídeos com código. github.com/remotion-dev/skills</p>
+<p>16 · ffmpeg: o programa que corta, junta e converte vídeo e áudio. O Claude Code usa ele pelo Terminal. ffmpeg.org</p>
+<p>17 · Higgsfield (conector): gera imagem e vídeo a partir de um prompt, com vários modelos num lugar só. Pede conta e créditos no Higgsfield.</p>
+<div class="lbl2">Instalação · Design e animação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 09 Figma
+/plugin install figma@claude-plugins-official
+
+# 10 ui-ux-pro-max
+/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill
+/plugin install ui-ux-pro-max@ui-ux-pro-max-skill
+
+# 11 impeccable (no Terminal)
+npx impeccable install
+
+# 12 taste-skill
+/plugin marketplace add Leonxlnx/taste-skill
+/plugin install taste-skill@taste-skill
+
+# 13 emil-design-eng
+/plugin marketplace add emilkowalski/skills
+/plugin install emil@emilkowalski
+
+# 14 HyperFrames
+/plugin install hyperframes@claude-plugins-official
+
+# 15 Remotion (no Terminal)
+npx skills add remotion-dev/skills
+
+# 16 ffmpeg (Mac, no Terminal)
+brew install ffmpeg
+
+# 17 Higgsfield (no Terminal)
+claude mcp add --transport http higgsfield https://mcp.higgsfield.ai/mcp</div></div>
+<h2>04 · Passo 4 · Pesquisar e vender (18 a 25)</h2>
+<p>Pesquisa na internet e escreve do seu jeito</p>
+<p>18 · Perplexity (conector oficial): busca na internet e devolve a resposta com as fontes. Pede uma chave da API da Perplexity, que é paga.</p>
+<p>19 · Claude in Chrome (oficial da Anthropic): o Claude navega, clica e preenche formulários no seu Chrome. Instale a extensão na Chrome Web Store e abra o Claude Code com claude --chrome. Pede plano pago do Claude.</p>
+<p>20 · Firecrawl (plugin oficial): transforma qualquer site em texto organizado pro Claude ler. Pede conta na Firecrawl.</p>
+<p>21 · Apify (conector oficial): puxa dados de sites, buscas, mapas e redes sociais. Pede conta na Apify.</p>
+<p>22 · last30days (plugin): pesquisa um assunto no Reddit, X, YouTube e na web e resume o que se falou nos últimos 30 dias. github.com/mvanhorn/last30days-skill</p>
+<p>23 · Gemini: o Claude não assiste vídeo, o Gemini sim. Com o Gemini CLI instalado, o Claude Code pode mandar um vídeo pra ele e trazer as conclusões. Pede conta Google.</p>
+<p>24 · Humanizer (plugin): tira dos seus textos as marcas de &quot;escrito por IA&quot;, pra soar mais natural. github.com/blader/humanizer</p>
+<p>25 · Metricool (conector oficial): agenda posts, lê as métricas e mostra os melhores horários das suas redes. Pede conta na Metricool.</p>
+<div class="lbl2">Instalação · Pesquisar e vender</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 18 Perplexity (troque pela sua chave)
+claude mcp add --transport http perplexity https://api.perplexity.ai/mcp --header &quot;Authorization: Bearer SUA_CHAVE&quot;
+
+# 19 Claude in Chrome (depois de instalar a extensão)
+claude --chrome
+
+# 20 Firecrawl
+/plugin install firecrawl@claude-plugins-official
+
+# 21 Apify
+claude mcp add --transport http apify https://mcp.apify.com
+
+# 22 last30days
+/plugin marketplace add mvanhorn/last30days-skill
+/plugin install last30days
+
+# 23 Gemini CLI (no Terminal)
+npm install -g @google/gemini-cli
+
+# 24 Humanizer
+/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer
+
+# 25 Metricool
+claude mcp add --transport http metricool https://ai.metricool.com/mcp</div></div>
+<h2>05 · Passo 5 · Criar conteúdo (26 a 33)</h2>
+<p>Imagem, voz e arquivos sem abrir outro app</p>
+<p>26 · GPT Image: o modelo de imagem da OpenAI, pra imagens realistas. O Claude não gera imagem: ele usa o GPT Image pelo conector do Higgsfield (item 17).</p>
+<p>27 · Nano Banana: o modelo de imagem do Google, ótimo pra editar uma foto com uma frase. Também está no conector do Higgsfield.</p>
+<p>28 · ElevenLabs (conector oficial): transforma o seu texto em voz natural. Pede conta na ElevenLabs.</p>
+<p>29 · Puppeteer: controla o Chrome por código. O Claude usa pra transformar uma página da web em imagem ou PDF pronto. pptr.dev</p>
+<p>30 · Google Drive (conector oficial do Claude): acha, lê e salva arquivos no seu Drive. Liga em Configurações → Conectores no app do Claude.</p>
+<p>31 · Granola (conector oficial): o Claude lê as notas das suas reuniões e transforma em tarefas. Na conta gratuita, só as notas dos últimos 30 dias, sem a transcrição.</p>
+<p>32 · Whisper: o transcritor gratuito e de código aberto da OpenAI. Roda no seu computador e passa qualquer áudio pra texto. github.com/openai/whisper</p>
+<p>33 · Python: a linguagem que o Claude Code usa pra analisar planilhas e dados e montar relatórios. python.org</p>
+<div class="lbl2">Instalação · Criar conteúdo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 26 e 27 GPT Image e Nano Banana: pelo conector do Higgsfield (item 17)
+
+# 28 ElevenLabs
+claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp
+
+# 29 Puppeteer (na pasta do projeto)
+npm i puppeteer
+
+# 30 Google Drive: app do Claude → Configurações → Conectores
+
+# 31 Granola
+claude mcp add granola --transport http https://mcp.granola.ai/mcp
+
+# 32 Whisper (no Terminal; pede o ffmpeg do item 16)
+pip install -U openai-whisper
+
+# 33 Python (Mac)
+brew install python</div></div>
+<h2>06 · Passo 6 · Cuidar do escritório (34 a 42)</h2>
+<p>O trabalho que ninguém quer fazer</p>
+<p>34 · Notion (plugin oficial): lê e atualiza as suas páginas, notas e bases do Notion.</p>
+<p>35 · Gmail (conector oficial do Claude): busca e-mails, escreve rascunhos e organiza as respostas.</p>
+<p>36 · Google Calendar (conector oficial do Claude): vê a sua agenda, marca reunião e ajuda a planejar a semana.</p>
+<p>37 · Slack (plugin oficial): procura mensagens, lê canais e avisa o time.</p>
+<p>38 · Zapier (plugin oficial): liga o Claude a milhares de apps pelas suas automações do Zapier. Pede conta no Zapier.</p>
+<p>39 · Caveman (plugin): o Claude responde curto e direto, e você gasta menos tokens. github.com/JuliusBrussee/caveman</p>
+<p>40 · find-skills (skill): quando você pede algo novo, o Claude procura se existe uma skill pronta pra isso. github.com/vercel-labs/skills</p>
+<p>41 · Node.js: o programa que roda os scripts que o Claude escreve, e que muitas destas ferramentas pedem. nodejs.org</p>
+<p>42 · Ollama: roda modelos de IA abertos no seu próprio computador, e dá pra usar o Claude Code com eles. ollama.com</p>
+<p>Gmail, Google Calendar e Google Drive valem pra todo mundo no app do Claude. Nos planos Team e Enterprise, o administrador precisa liberar antes.</p>
+<div class="lbl2">Instalação · Cuidar do escritório</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># 34 Notion
+/plugin install notion@claude-plugins-official
+
+# 35 e 36 Gmail e Google Calendar: app do Claude → Configurações → Conectores
+
+# 37 Slack
+/plugin install slack@claude-plugins-official
+
+# 38 Zapier
+/plugin install zapier@claude-plugins-official
+
+# 39 Caveman
+/plugin marketplace add JuliusBrussee/caveman
+/plugin install caveman@caveman
+
+# 40 find-skills (no Terminal)
+npx skills add vercel-labs/skills --skill find-skills
+
+# 41 Node.js (Mac)
+brew install node
+
+# 42 Ollama (depois de instalar pelo ollama.com)
+ollama launch claude</div></div>
+<p>Bônus: antes de instalar
+Comece por uma área</p>
+<p>Escolha a área em que você mais perde tempo e instale 3 ou 4 ferramentas dela. Use uma semana antes de chamar a próxima.</p>
+<p>Menos é mais</p>
+<p>Cada plugin e conector ocupa um pouco da memória do Claude em toda conversa. Desligue o que não usa no /plugin e no /mcp.</p>
+<p>Confira quem fez</p>
+<p>Os marcados como oficiais vêm da Anthropic ou da própria empresa. Os outros são de autores independentes: leia o que a ferramenta faz antes de aprovar os comandos.</p>
+<p>Conta e chave de API</p>
+<p>Higgsfield, Perplexity, Apify, Firecrawl, ElevenLabs, Metricool, Zapier e Vercel pedem conta no serviço, e alguns cobram pelo uso. Confira o preço no site de cada um.</p>
+<p>Sem Mac?</p>
+<p>Os comandos com brew são do Mac. No Windows ou no Linux, peça pro Claude Code: &quot;instala o ffmpeg pra mim&quot; e ele usa o jeito certo do seu sistema.</p>
+<p>DICA DO GUTIN</p>
+<p>Não decora comando nenhum: cola o link da ferramenta no Claude Code e pede &quot;instala isso e me explica o que ele faz&quot;. Se a explicação não te convencer, não instala.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/discover-plugins">Como instalar plugins Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Como adicionar conectores (MCP) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/chrome">Claude in Chrome Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">Conectores do Google Workspace Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://github.com/anthropics/claude-plugins-official">Marketplace oficial de plugins GitHub · Anthropic</a><span>github.com</span></li><li><a href="https://docs.ollama.com/integrations/claude-code">Claude Code com o Ollama Documentação do Ollama</a><span>docs.ollama.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

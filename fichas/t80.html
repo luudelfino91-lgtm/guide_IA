@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t80 · Agentes do Claude no seu Mac e um painel pra conferir todos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Agentes do Claude no seu Mac e um painel pra conferir todos</h1><p class="meta-line"><span class="id">t80</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t80/obrigado">ver original</a></p><div class="raw"><p>Um agente, aqui, é só o Claude fazendo uma tarefa num horário marcado: todo dia às 7:30 ele lê as suas anotações e escreve o resumo do dia, toda sexta ele monta o relatório da semana. Ninguém fica olhando enquanto ele trabalha.</p>
+<p>O problema aparece quando você tem vários: algum para no meio e você só descobre dias depois. A saída é uma página só, no seu computador, que mostra em 1 minuto quem rodou, quem parou e em qual etapa. É o painel do carrossel, e quem monta é o próprio Claude Code.</p>
+<p>O painel só mostra: ele não publica nada, não muda horário e não mexe nos agentes. Os números dos slides são um exemplo; o seu painel mostra os seus agentes.</p>
+<p>Do primeiro agente ao painel</p>
+<h2>01 · O que você precisa</h2>
+<p>App do Claude no computador e um plano pago</p>
+<p>App do Claude pra Mac ou Windows (link lá embaixo). As tarefas agendadas ficam na aba Code, que é o Claude Code dentro do app.</p>
+<p>Plano pago: o Claude Code está nos planos Pro, Max, Ultra, Team e Enterprise. No plano grátis ele não aparece.</p>
+<p>Computador ligado: a tarefa local só roda com o app aberto e o computador acordado. Se ele estiver dormindo no horário, a execução é pulada; quando ele acorda, o Claude roda uma vez a última que perdeu. Pra não dormir sozinho, ligue Keep computer awake em Settings &gt; Desktop app (fechar a tampa do notebook ainda faz ele dormir).</p>
+<h2>02 · Crie a pasta dos agentes</h2>
+<p>Um lugar só pra tudo</p>
+<p>Crie uma pasta chamada agentes dentro da sua pasta de usuário (no Mac, a da casinha no Finder). É nela que os agentes trabalham, guardam o que fazem e anotam o resultado pro painel.</p>
+<p>Abra o app do Claude, vá na aba Code, escolha essa pasta e comece uma conversa nova. É ali que você cola os prompts deste guia.</p>
+<h2>03 · Peça o painel pro Claude Code</h2>
+<p>O prompt principal</p>
+<p>Cole este prompt na conversa. Ele monta três arquivos: o registro (onde cada agente anota o que fez), a lista dos agentes e o painel, uma página que abre com dois cliques no navegador, sem internet e sem instalar nada.</p>
+<div class="lbl2">Cole no Claude Code, na pasta agentes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero um painel pra conferir os meus agentes (tarefas agendadas do Claude) em 1 minuto por dia. Monte nesta pasta:
+
+1. registro.js: cada agente, ao terminar, acrescenta UMA linha no fim dele, assim:
+registrar({&quot;agente&quot;:&quot;Resumo do dia&quot;,&quot;quando&quot;:&quot;2026-12-18T07:34&quot;,&quot;status&quot;:&quot;ok&quot;,&quot;etapas&quot;:[{&quot;nome&quot;:&quot;Lê a agenda&quot;,&quot;status&quot;:&quot;ok&quot;,&quot;nota&quot;:&quot;4 compromissos&quot;}]});
+O status pode ser &quot;ok&quot;, &quot;parou&quot; ou &quot;travou&quot;. Escreva no topo do arquivo, num comentário, as regras desse formato.
+
+2. agentes.js: a lista dos agentes, com o nome e o horário de cada um (ex.: &quot;Todo dia 7:30&quot;), que eu vou completando.
+
+3. painel.html: uma página só, que carrega agentes.js e registro.js e mostra:
+- no topo, numa linha: quantos agentes rodaram hoje, quantos pedem atenção e qual é o próximo;
+- aba Quadro: um cartão por agente, com o horário, o último resultado e quantas etapas deram certo (ex.: 4/5);
+- aba Mês: uma linha por agente e um quadradinho por dia (cinza = sem erro, amarelo = parou, vermelho = travou, ponto = não era dia);
+- ao clicar num agente: as etapas da última execução, em ordem, com a que deu problema em destaque, e a lista das últimas execuções;
+- um botão &quot;Copiar relatório do erro&quot; que copia um texto com o agente, a execução, a etapa que parou, o motivo e um pedido de correção.
+
+Regras: a página tem que funcionar abrindo o arquivo direto, com dois cliques, então use &lt;script src&gt; e não fetch. O botão de copiar precisa de um plano B se o navegador bloquear a área de transferência (mostrar o texto selecionado pra eu copiar). Visual limpo e claro, sem nada da internet.
+
+4. Ponha 3 agentes de exemplo e uns 10 dias de registros inventados, marcados como exemplo, pra eu ver o painel funcionando. No fim, me diga como apagar os exemplos.</div></div>
+<p>Abra o painel.html com dois cliques. Viu os exemplos? Peça pro Claude ajustar o que quiser (cores, ordem, tamanho) e depois apagar os exemplos.</p>
+<h2>04 · Crie o primeiro agente</h2>
+<p>Uma tarefa agendada no app do Claude</p>
+<p>Na aba Code, clique em Scheduled na barra lateral (em algumas versões o nome é Routines) e depois em New task.</p>
+<p>Name: o nome do agente, igual ao da lista do painel (o app transforma em resumo-do-dia).</p>
+<p>Instruções: o que ele faz, em português normal. Termine sempre com o bloco do registro, logo abaixo.</p>
+<p>Em Advanced settings, ligue Only on this computer e escolha a pasta agentes em Local folder. Assim ele roda no seu computador e enxerga os seus arquivos.</p>
+<p>Trigger: Hourly, Daily, Weekdays (dias úteis) ou Weekly. Na barra das instruções, escolha o modelo e o modo de permissão (Accept edits deixa ele salvar arquivos na pasta sem perguntar).</p>
+<p>Clique em Create e depois em Run now pra testar na hora. Se ele pedir permissão pra alguma coisa, responda always allow: as próximas execuções não travam esperando você.</p>
+<div class="lbl2">Cole no fim das instruções de todo agente</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">No fim, sempre, mesmo se der errado: acrescente uma linha no fim do arquivo registro.js desta pasta, no formato explicado no topo dele, com o nome deste agente (igual ao do agentes.js), a data e a hora, o status (ok, parou ou travou) e cada etapa com o resultado e uma nota curta. Se parou, escreva na nota o motivo. Nunca apague nem mude as linhas que já estão no arquivo.</div></div>
+<p>Prefere pedir em vez de preencher? Numa conversa da aba Code, escreva algo como crie uma tarefa agendada que roda todo dia às 7:30 com estas instruções e cole as instruções. O Claude cria a tarefa pra você.</p>
+<h2>05 · 4 agentes pra começar</h2>
+<p>Instruções prontas, só com arquivos do seu computador</p>
+<p>Todos trabalham dentro da pasta agentes. Copie, ajuste os nomes das pastas e não esqueça do bloco do registro no fim de cada um.</p>
+<p>Resumo do dia (Daily, 7:30): junta as suas anotações e diz o que é urgente.</p>
+<div class="lbl2">Instruções do Resumo do dia</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Etapa 1: leia os arquivos da pasta notas/ que mudaram desde ontem.
+Etapa 2: leia o arquivo tarefas.md.
+Etapa 3: escreva um resumo de 5 linhas, do mais urgente pro menos urgente.
+Etapa 4: salve em resumos/ com a data de hoje no nome (ex.: 2026-12-18.md).
+Se a pasta notas/ estiver vazia, não invente: escreva no resumo que não havia anotações e marque a etapa 1 como parou.</div></div>
+<p>Organizador de arquivos (Daily, 21:00): Etapa 1: liste os arquivos novos da pasta entrada/. Etapa 2: mova cada um pra pasta certa dentro de arquivos/ (pdf, planilhas, imagens, outros). Etapa 3: anote em arquivos/log.md o que mudou de lugar. Nunca apague nenhum arquivo.</p>
+<p>Relatório da semana (Weekly, sexta 17:00): Etapa 1: leia os resumos da semana em resumos/. Etapa 2: escreva o que andou, o que travou e o que fica pra semana que vem, em até 15 linhas. Etapa 3: salve em relatorios/ com a data no nome.</p>
+<p>Ideias de post (Weekly, segunda 10:00): Etapa 1: leia o arquivo temas.md. Etapa 2: escreva 5 ideias de post, cada uma com um gancho de uma linha. Etapa 3: salve em ideias/ com a data no nome. Não publique nada em lugar nenhum.</p>
+<p>Depois de criar cada um, acrescente o nome e o horário dele na lista do painel: peça pro Claude Code coloque o agente Relatório da semana, toda sexta 17:00, no agentes.js.</p>
+<h2>06 · O seu minuto por dia</h2>
+<p>Como ler o painel</p>
+<p>Abra o painel.html (deixe nos favoritos do navegador). A linha do topo já diz se está tudo bem: quantos rodaram, quantos pedem atenção e quem é o próximo.</p>
+<p>A aba Mês mostra os dias ruins de cara: um quadradinho amarelo ou vermelho repetido no mesmo agente quer dizer que o problema não foi azar.</p>
+<p>Clicou num agente, você vê cada etapa da última execução e onde ela parou.</p>
+<h2>07 · Quando um agente parar</h2>
+<p>O relatório do erro vai pro Claude</p>
+<p>Clique em Copiar relatório do erro no agente que parou. Abra uma conversa na aba Code, na pasta agentes, e cole o relatório junto com o pedido abaixo.</p>
+<p>As instruções de cada tarefa ficam num arquivo SKILL.md do seu computador, numa pasta com o nome da tarefa dentro de .claude/scheduled-tasks (o caminho completo está no pedido abaixo). O Claude lê, entende o erro e corrige ali mesmo. A mudança vale a partir da próxima execução.</p>
+<div class="lbl2">Cole depois do relatório</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Esse é o relatório do erro de um dos meus agentes. As instruções dele ficam em ~/.claude/scheduled-tasks/&lt;nome-da-tarefa&gt;/SKILL.md. Leia o arquivo e o registro.js, descubra por que ele parou e corrija as instruções pra isso não se repetir (por exemplo, avisar em vez de parar quando faltar um arquivo). Me mostre o que vai mudar antes de salvar.</div></div>
+<p>Depois de corrigir, volte em Scheduled, abra a tarefa e clique em Run now pra conferir que agora ela termina.</p>
+<p>Bônus: antes de deixar os agentes sozinhos
+Comece com um</p>
+<p>Crie um agente, deixe rodar uma semana olhando o painel e só depois crie o próximo. Doze de uma vez é doze lugares pra dar errado.</p>
+<p>Agente que só lê e escreve na pasta</p>
+<p>Os exemplos do guia não publicam, não enviam e não apagam nada. Se um agente for mandar algo pra fora, deixe ele salvar um rascunho e você aprova.</p>
+<p>Horário com folga</p>
+<p>Se o computador dormiu, o Claude roda a tarefa perdida quando ele acorda, mesmo fora do horário. Escreva na instrução o que fazer nesse caso (ex.: se já passou das 12h, só avise).</p>
+<p>Precisa rodar com o computador desligado?</p>
+<p>Aí é a tarefa na nuvem (Cloud), que roda nos servidores da Anthropic, mas sem acesso aos arquivos do seu computador. Pra conferir algo só enquanto você trabalha, o comando /loop repete um pedido dentro da conversa aberta.</p>
+<p>DICA DO GUTIN</p>
+<p>Peça pra cada agente escrever a nota da etapa como se fosse pra você ler daqui a um mês: parou porque a pasta notas/ estava vazia vale mais que erro. É essa nota que vira o relatório do erro, e é com ela que o Claude acerta o conserto de primeira.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Tarefas agendadas no app do Claude Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/routines">Tarefas agendadas na nuvem Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/scheduled-tasks">Repetir um pedido com /loop Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Primeiros passos na aba Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/download">Baixar o app do Claude Página oficial</a><span>claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Página oficial</a><span>claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
