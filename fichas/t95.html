@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t95 · 8 prompts pra criar seu app com o Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>8 prompts pra criar seu app com o Claude Code</h1><p class="meta-line"><span class="id">t95</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t95/obrigado">ver original</a></p><div class="raw"><p>Quem trava construindo app com IA quase nunca trava no código: trava no pedido. &quot;Faz um app de agendamento&quot; deixa o Claude adivinhar tudo, e ele adivinha diferente do que você queria.</p>
+<p>Estes 8 prompts cobrem as etapas da construção, na ordem: escrever o que o app faz, dar as regras do projeto, planejar antes de mexer, desenhar as telas, construir em etapas, guardar os dados, fechar as brechas de segurança e resolver os erros. Cada um diz ao Claude o que entregar e quando parar pra você conferir.</p>
+<p>Os prompts são pro Claude Code, o Claude que trabalha direto nos arquivos do seu projeto (no terminal, no VS Code, no app do Claude para computador ou no navegador). Abra o Claude Code na pasta do seu app, que pode estar vazia se o app ainda não existe. Copie o prompt da etapa, troque tudo que está entre [colchetes] pelos dados do seu app e mande.</p>
+<p>Uma etapa por conversa: quando terminar uma, o /clear começa uma conversa nova. O que importa fica salvo nos arquivos do projeto (o documento do app e o CLAUDE.md), e o Claude relê de lá.</p>
+<p>Os comandos e atalhos citados aqui (/init, /memory, /plan, /clear, /security-review e o Shift+Tab do modo de planejamento) foram conferidos na documentação oficial do Claude Code em 19 de dezembro de 2026.</p>
+<p>O passo a passo</p>
+<h2>01 · Prompt 01: Escreva o documento do app</h2>
+<p>Antes de construir, o Claude põe no papel o que o app faz, pra quem e o que fica pra depois.</p>
+<p>É o ponto de partida: um documento curto que todo prompt seguinte consulta. Troque o que está entre colchetes e mande. Se não souber com que ferramentas fazer, deixe o Claude escolher.</p>
+<div class="lbl2">Prompt 01 · Escreva o documento do app</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva o documento completo do app abaixo.
+
+App: [DESCREVA O APP]
+Quem vai usar: [PRA QUEM É]
+Ferramentas: [SE NÃO SOUBER, ESCOLHA VOCÊ]
+
+Inclua:
+
+* O problema que ele resolve e como medir se deu certo
+* O que cada tipo de usuário consegue fazer
+* O que entra na versão 1 e o que fica pra depois
+* Que dados o app precisa guardar
+* Casos difíceis e o que fazer quando algo falha
+* As dúvidas que eu preciso responder
+
+No máximo 2 páginas, direto ao ponto. Salve em docs/app-[NOME].md pra todo prompt seguinte poder consultar.</div></div>
+<h2>02 · Prompt 02: Crie o seu CLAUDE.md</h2>
+<p>É o arquivo de regras que o Claude lê no começo de toda conversa nesse projeto.</p>
+<p>O CLAUDE.md fica na pasta do projeto e o Claude Code lê no começo de cada conversa. O comando /init cria uma primeira versão sozinho; este prompt faz uma mais caprichada. Depois, o /memory abre o arquivo pra você ajustar.</p>
+<div class="lbl2">Prompt 02 · Crie o seu CLAUDE.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia o projeto inteiro e crie um CLAUDE.md.
+
+Inclua:
+
+* O que é o projeto, em 2 linhas
+* As ferramentas usadas e as versões que importam
+* Comandos: [RODAR / TESTAR / PUBLICAR]
+* Onde fica cada parte do app e por quê
+* Os padrões que você encontrar no código
+* Regras fixas: [O QUE NUNCA MUDA SEM ME PERGUNTAR]
+* As armadilhas em que alguém novo cairia
+
+Escreva as regras curtas, no imperativo. Nada genérico: só o que vale pra ESTE projeto. Se não tiver certeza de uma regra, me pergunte em vez de inventar.</div></div>
+<h2>03 · Prompt 03: Planeje antes de mexer</h2>
+<p>Aperte Shift+Tab até aparecer “plan mode on”: o Claude estuda e só te mostra o plano.</p>
+<p>No modo de planejamento, o Claude lê os arquivos e escreve um plano antes de mexer em qualquer coisa. No terminal, aperte Shift+Tab até aparecer ⏸ plan mode on embaixo da caixa de mensagem (ou comece a mensagem com /plan). No app do Claude para computador, escolha o modo no seletor. Quando o plano estiver bom, é só aprovar.</p>
+<div class="lbl2">Prompt 03 · Planeje antes de mexer</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Não escreva nenhum código ainda.
+
+Tarefa: [COLE A TAREFA]
+Limites: [PRAZO / FERRAMENTAS / O QUE NÃO MEXER]
+
+1. Leia cada arquivo que a tarefa envolve e diga em 1 linha o que cada um faz hoje
+2. Compare como funciona hoje e como deve ficar
+3. Proponha 2 ou 3 caminhos, com prós e contras
+4. Escolha um e justifique em 3 linhas
+5. Quebre em passos pequenos, cada um com um jeito de conferir
+6. Liste os riscos e como desfazer cada um
+7. Marque o que mexe em [LOGIN / PAGAMENTO / DADOS DE CLIENTE] pra eu aprovar antes
+
+Depois pare. Me mostre o plano e espere eu aprovar antes de mexer em qualquer arquivo.</div></div>
+<h2>04 · Prompt 04: Desenhe as telas</h2>
+<p>O Claude descreve cada tela: o caminho do usuário, as cores, as letras e cada botão.</p>
+<p>Antes de construir uma tela, peça o projeto visual dela. Com isso pronto, o Claude monta a tela seguindo o que foi decidido, em vez de improvisar o visual.</p>
+<div class="lbl2">Prompt 04 · Desenhe as telas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monte o projeto visual de: [TELA OU FLUXO]
+
+Pra quem: [SEUS USUÁRIOS]
+Marca: [CORES / FONTES / ESTILO]
+
+Entregue:
+
+* O caminho do usuário, passo a passo
+* Como organizar cada tela, no computador e no celular
+* Cada botão e bloco em todos os estados: normal, carregando, vazio e com erro
+* Letras e cores com os códigos exatos
+* Animações: o que mexe e quanto tempo dura
+* Cuidados de acessibilidade: contraste, tamanho de letra, leitor de tela
+
+Se inspire em [2 OU 3 APPS QUE VOCÊ ADMIRA] pra direção. Nunca copie.</div></div>
+<h2>05 · Prompt 05: Construa em etapas</h2>
+<p>O app sai aos pouquinhos, e cada etapa é conferida antes de começar a próxima.</p>
+<p>Com o documento do app (prompt 01) aprovado, este prompt vira a lista de construção. Você manda seguir um passo por vez e confere cada um antes do próximo.</p>
+<div class="lbl2">Prompt 05 · Construa em etapas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o plano de construção do app.
+Documento: docs/app-[NOME].md
+
+Regras:
+
+* Ordene os passos pra o app abrir e funcionar depois de CADA passo
+* Em cada passo: que arquivos mudam, o que muda e como eu confiro que deu certo
+* Avise os passos que mexem no banco de dados ou instalam algo novo
+* Comece pelo que tem mais risco de dar errado
+* Marque cada passo como pequeno, médio ou grande
+
+Me entregue uma lista numerada pra fazer um passo por vez. Espere eu dizer &quot;pode seguir&quot; entre um passo e outro.</div></div>
+<h2>06 · Prompt 06: Conecte o banco de dados</h2>
+<p>O banco de dados é onde o app guarda tudo: usuários, cadastros, pedidos.</p>
+<p>Quando o app precisa lembrar das coisas (contas, cadastros, pedidos), ele precisa de um banco de dados. O Supabase é uma opção comum, com plano grátis pra começar. O prompt também protege as suas senhas e chaves.</p>
+<div class="lbl2">Prompt 06 · Conecte o banco de dados</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Conecte este app ao [SUPABASE / SEU BANCO DE DADOS].
+
+* Escolha o jeito de conectar que combina com o projeto e justifique em 1 linha
+* Senhas e chaves num arquivo .env, fora do código, e nunca enviadas pro GitHub
+* Tabelas pra [O QUE O APP GUARDA], com o tipo de cada dado e as ligações entre elas
+* Crie as tabelas e me mostre como desfazer cada mudança
+* Regras de acesso pra cada usuário ver só os próprios dados [SE O APP TIVER LOGIN]
+* Uma função de leitura por tabela, sem consulta solta espalhada pelo app
+
+Depois prove: salve um registro de teste, leia de volta e me mostre o resultado.</div></div>
+<h2>07 · Prompt 07: Ache as brechas de segurança</h2>
+<p>O Claude olha o seu app como um invasor olharia e conserta o que achar.</p>
+<p>Rode antes de colocar o app no ar e sempre que mexer em login ou pagamento. O Claude Code também tem o comando /security-review, que revisa as mudanças do projeto atrás de falhas de segurança.</p>
+<div class="lbl2">Prompt 07 · Ache as brechas de segurança</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Revise este projeto atrás de falhas de segurança. Pense como alguém tentando invadir.
+
+Foco: [LOGIN / PAGAMENTOS / DADOS DE CLIENTE]
+
+Confira:
+
+* Senhas e chaves soltas no código ou no histórico
+* Campos que aceitam comando malicioso
+* Páginas que abrem sem login e sessões fracas
+* Se o usuário A consegue ver os dados do usuário B
+* Envio de arquivos e formulários sem checagem
+* Pacotes com falha conhecida (rode a auditoria)
+* Limite de uso em [AÇÕES CARAS, TIPO ENVIAR E-MAIL]
+* O que vaza nas mensagens de erro
+
+Ordene por gravidade, com arquivo e linha. Conserte as graves agora e liste o resto.</div></div>
+<h2>08 · Prompt 08: Resolva um erro sem chute</h2>
+<p>Ele acha a causa do erro, prova com um teste e conserta na raiz, não no sintoma.</p>
+<p>Deu erro? Copie a mensagem inteira (no terminal ou no navegador) e cole no lugar indicado. O prompt obriga o Claude a provar a causa antes de mexer e a criar um teste pro erro não voltar.</p>
+<div class="lbl2">Prompt 08 · Resolva um erro sem chute</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Resolva este erro. NÃO chute.
+
+Erro: [COLE A MENSAGEM DE ERRO INTEIRA]
+Quando acontece: [O PASSO A PASSO ATÉ O ERRO]
+
+1. Leia o erro e abra os arquivos envolvidos
+2. Diga em 1 linha o que devia acontecer e o que acontece
+3. Liste 3 causas possíveis, da mais provável pra menos
+4. Prove ou descarte cada uma com um teste pequeno: evidência, não palpite
+5. Conserte a causa, não o sintoma
+6. Procure o mesmo problema no resto do projeto
+7. Crie um teste que falha sem o conserto
+8. Me explique em 2 linhas por que quebrou e por que não volta a quebrar</div></div>
+<p>Bônus: pra tirar mais desses prompts
+Colchete é dado seu</p>
+<p>Tudo entre [colchetes] é o que só você sabe: o app, o público, as regras. Quanto mais concreto, menos o Claude inventa.</p>
+<p>Salve tudo em arquivo</p>
+<p>O documento do app, o CLAUDE.md e o plano ficam na pasta do projeto. Assim você pode começar uma conversa nova a cada etapa sem perder nada.</p>
+<p>Aprove antes de seguir</p>
+<p>Vários prompts mandam o Claude parar e esperar o seu &quot;pode seguir&quot;. Leia o que ele propôs antes de liberar: é aí que você pega o erro barato.</p>
+<p>Segurança antes de publicar</p>
+<p>Rode o prompt 07 antes de colocar o app no ar e sempre que mexer em login, pagamento ou dados de cliente.</p>
+<p>DICA DO GUTIN</p>
+<p>Não pule o prompt 01. Parece perda de tempo escrever o documento antes de ver o app, mas é ele que faz os outros sete funcionarem: o plano, as telas e as etapas saem todos dele. Dez minutos ali economizam horas de &quot;não era isso que eu queria&quot;.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/overview">Documentação do Claude Code Visão geral oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md e memória Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permission-modes">Modo de planejamento Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/commands">Lista de comandos Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://supabase.com/docs">Supabase Documentação do banco de dados</a><span>supabase.com</span></li><li><a href="https://www.instagram.com/p/DhJbiu7lidT/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

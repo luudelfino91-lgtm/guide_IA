@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>t96 · O dashboard ao vivo no Claude, passo a passo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O dashboard ao vivo no Claude, passo a passo</h1><p class="meta-line"><span class="id">t96</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/t96/obrigado">ver original</a></p><div class="raw"><p>O painel do carrossel é um artifact: uma página interativa que o Claude cria ali na conversa. Com o conector do Google Drive ligado, o painel lê a sua planilha toda vez que abre e ganha um botão Atualizar que busca os números de novo. Você monta uma vez e usa sempre.</p>
+<p>Pra o painel buscar os dados sozinho, você precisa de um plano pago do Claude (Pro, Max, Ultra, Team ou Enterprise): é neles que o artifact pode usar os apps conectados. No plano grátis o Claude também lê a planilha e monta o painel, mas ele fica com os números do momento em que foi feito.</p>
+<p>Os números do carrossel são de uma empresa inventada, o Ateliê Nuvem, só pra mostrar o resultado. O seu painel sai com os seus dados.</p>
+<p>Do zero ao painel</p>
+<h2>01 · Organize a planilha</h2>
+<p>Uma linha por lançamento</p>
+<p>O Claude calcula os indicadores a partir das colunas, então quanto mais simples a planilha, melhor o painel. Use uma linha pra cada venda ou gasto, um cabeçalho na primeira linha e nada de células mescladas ou totais no meio da tabela.</p>
+<p>Pode ser Google Sheets ou Excel, salvo no seu Google Drive. Um modelo de colunas que funciona bem:</p>
+<div class="lbl2">Cabeçalho pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Data | Tipo (Receita ou Despesa) | Categoria | Origem | Descrição | Valor</div></div>
+<h2>02 · Conecte o Google Drive</h2>
+<p>Uma vez só</p>
+<p>Abra claude.ai/customize/connectors, encontre o Google Drive e clique em conectar. Entre com a sua conta do Google e libere o acesso. Pronto: o Claude só enxerga os arquivos que essa conta pode abrir.</p>
+<p>No plano Team ou Enterprise, o Drive só aparece depois que o dono da organização adiciona o conector. Depois disso, cada pessoa conecta a própria conta.</p>
+<h2>03 · Ligue o Drive na conversa</h2>
+<p>No + da caixa de mensagem</p>
+<p>Abra uma conversa nova, clique no + no canto de baixo da caixa de mensagem, vá em Conectores (ou Connectors, com o app em inglês) e ative o Google Drive.</p>
+<h2>04 · Cole o prompt</h2>
+<p>Troque só o nome da planilha</p>
+<p>Troque o que está entre [colchetes] pelo nome do arquivo no seu Drive e mande.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um dashboard em artifact com os dados da planilha [NOME DA PLANILHA], que está no meu Google Drive. Ele deve ler a planilha pelo conector do Google Drive sempre que abrir e ter um botão Atualizar que lê tudo de novo. Faça o visual como um painel de Power BI caprichado, do jeito que um analista financeiro montaria.
+
+Calcule os indicadores a partir da planilha e escolha o gráfico certo para cada dado. Antes de publicar, confira se os totais batem com a planilha.</div></div>
+<p>A linha do visual é a que mais muda o resultado. Painel de Power BI caprichado dá aquele painel corporativo, com cartões de indicador e gráficos lado a lado. No bônus tem outros estilos pra testar.</p>
+<h2>05 · Aprove o acesso do painel</h2>
+<p>Só na primeira vez</p>
+<p>Na primeira vez que o painel precisa do Google Drive, o Claude pede pra você aprovar as ferramentas que ele vai usar. Aprove a leitura do Drive. Se você recusar, o painel abre sem as partes que dependem da planilha.</p>
+<h2>06 · Atualize num clique</h2>
+<p>Mudou a planilha? Clica em Atualizar</p>
+<p>Acrescente as vendas novas na planilha e salve. Depois é só abrir o painel e clicar em Atualizar: ele lê a planilha de novo e refaz os números, com o mesmo visual. Ele também busca os dados quando você abre o painel.</p>
+<p>Você encontra o painel depois em Artifacts, no menu da esquerda do Claude.</p>
+<h2>07 · Ajuste com pedidos</h2>
+<p>Sem mexer em código</p>
+<p>Quer mais um gráfico, um filtro ou outra cor? Peça na mesma conversa, com palavras normais. Alguns pedidos que funcionam:</p>
+<div class="lbl2">Pedidos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Adicione um gráfico de vendas por categoria, do maior para o menor.
+
+Coloque um filtro por mês no topo do painel.
+
+Mostre a comparação de cada mês com o mês anterior, em porcentagem.
+
+Troque as cores para [AS CORES DA SUA MARCA].</div></div>
+<p>Bônus: pra tirar mais do painel
+Troque o estilo</p>
+<p>No lugar de painel de Power BI caprichado, teste: relatório limpo em preto e branco, estilo revista; painel escuro com números grandes, pra deixar aberto numa TV; ou painel colorido e simples, pra mostrar pra equipe.</p>
+<p>Converse com os seus dados</p>
+<p>Na mesma conversa, pergunte o que quiser sobre a planilha: qual mês vendeu mais, qual foi o maior custo, quanto cada categoria cresceu.</p>
+<p>Antes de compartilhar</p>
+<p>Quem abre um painel compartilhado usa os próprios apps conectados. Se a pessoa não tiver acesso à planilha no Drive, a parte que depende dela aparece vazia ou com erro.</p>
+<p>Sem Google Drive?</p>
+<p>Anexe a planilha direto na conversa e mande o mesmo prompt. O painel sai com os números daquele arquivo. Pra atualizar, mande o arquivo novo e peça pra refazer com os dados novos.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece com uma planilha pequena, de um mês só, e confira os totais do painel com os da planilha. Bateu? Aí sim coloque o ano inteiro. O Claude capricha no visual, mas o número que vai pra reunião é responsabilidade sua.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them">O que são artifacts Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://claude.com/docs/connectors/google/drive">Conector do Google Drive Documentação do Claude</a><span>claude.com</span></li><li><a href="https://claude.com/docs/cowork/overview">Cowork e chat na mesma conversa Documentação do Claude</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DhJeXNYjSpP/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
