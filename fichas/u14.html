@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u14 · Como criar jogos com o Claude: 3 skills + todos os prompts</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como criar jogos com o Claude: 3 skills + todos os prompts</h1><p class="meta-line"><span class="id">u14</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u14/obrigado">ver original</a></p><div class="raw"><p>Skill é um pacote de instruções que ensina o Claude a fazer um tipo de trabalho do jeito certo. Com as 3 skills deste guia, o Claude Code vira uma pequena equipe de jogo: uma escreve o plano, outra monta os modelos 3D no Blender e a terceira transforma tudo num jogo que roda no navegador.</p>
+<p>As três são grátis e de código aberto. Os prompts abaixo são os mesmos dos slides, no exemplo do carrossel: um jogo de tática por turnos numa cidade neon chuvosa. Troque pelo seu jogo à vontade.</p>
+<p>Tudo foi conferido nos repositórios oficiais e na documentação do Claude Code em 19 de dezembro de 2026.</p>
+<p>O passo a passo</p>
+<h2>01 · O que você precisa antes</h2>
+<p>Uma vez só</p>
+<p>Claude Code, o Claude que trabalha direto nos arquivos do seu computador. Ele precisa de um plano pago do Claude (ou de uma conta da Anthropic Console).</p>
+<p>Node.js instalado, porque o comando npx da terceira skill vem com ele. Se não tiver, peça pro próprio Claude Code instalar.</p>
+<p>Blender 5.1 ou mais novo, grátis, só pro passo 4 (os modelos 3D). Se o seu jogo for 2D, pode pular o Blender.</p>
+<p>Crie uma pasta pro jogo (por exemplo, meu-jogo) e abra o Claude Code dentro dela.</p>
+<h2>02 · Passo 1: junte suas referências de visual</h2>
+<p>5 a 10 imagens</p>
+<p>Procure isometric cyberpunk environment (ou o estilo do seu jogo) no ArtStation ou no Pinterest e salve de 5 a 10 imagens que você curtir.</p>
+<p>Coloque tudo numa pasta refs dentro da pasta do jogo, com nomes simples: ref-01.png, ref-02.png e assim por diante. É assim que os prompts vão chamar cada imagem.</p>
+<p>As referências servem só pra mostrar o clima pro Claude. Não coloque arte de outra pessoa dentro do jogo.</p>
+<h2>03 · Passo 2: instala as 3 skills grátis</h2>
+<p>game-designer · blender-game-assets · game-creator</p>
+<p>game-designer (pacote gamedev-skills, da Setcode, licença MIT): transforma a sua ideia num plano de jogo, com conceito, mecânicas, fases e testes.</p>
+<p>blender-game-assets (mesmo pacote): pega imagens de referência ou modelos 3D gerados por IA e monta modelos leves, prontos pra jogo, dentro do Blender aberto.</p>
+<p>game-creator (da Playable Intelligence): um pacote de skills que monta jogos 2D e 3D que rodam no navegador. O comando principal é o /make-game.</p>
+<p>Cole a mensagem abaixo no Claude Code. Ele roda os 3 comandos pra você. Depois, feche e abra uma sessão nova: digite / e as skills aparecem na lista.</p>
+<div class="lbl2">Prompt · Instalar as 3 skills</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instala estas skills de jogo grátis pra mim:
+claude plugin marketplace add setcodes/gamedev-skills
+claude plugin install gamedev-skills@setcode-gamedev-skills
+npx skills add playableintelligence/game-creator -a claude-code</div></div>
+<h2>04 · Passo 3: transforma as refs num plano de jogo</h2>
+<p>Skill game-designer</p>
+<p>Cole este prompt no Claude Code. Ele lê as imagens da pasta refs e escreve o plano do jogo (história, jogabilidade, estilo de arte e cenas) num documento só, o docs/GDD.md.</p>
+<p>Leia o plano e peça mudanças antes de seguir. É bem mais fácil mudar o jogo no papel do que depois de pronto.</p>
+<div class="lbl2">Prompt · Plano do jogo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/gamedev-skills:game-designer Quero fazer um jogo de tática por turnos numa cidade neon chuvosa. Minhas imagens de referência estão em refs/. Escreve o conceito do jogo em 1 página: gênero, ciclo principal, direção de arte e as 3 primeiras cenas. Salva em docs/GDD.md</div></div>
+<h2>05 · Passo 4: liga o Claude ao Blender</h2>
+<p>Uma vez só</p>
+<p>A skill blender-game-assets controla um Blender aberto. Pra isso, o Blender precisa da extensão MCP do Blender Lab (Blender 5.1 ou mais novo), com a opção de iniciar sozinha ligada e o Allow Online Access ativado nas preferências do Blender.</p>
+<p>Do lado do Claude, a própria skill traz a ponte de conexão e o passo a passo. Com o Blender aberto, cole o prompt abaixo no Claude Code e ele faz a configuração. Depois, abra uma sessão nova.</p>
+<div class="lbl2">Prompt · Conectar ao Blender</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Configura a conexão do Claude Code com o Blender seguindo o references/connection.md da skill blender-game-assets. Me avisa se faltar instalar alguma coisa no Blender.</div></div>
+<h2>06 · Passo 4 (continuação): o Claude monta o mundo no Blender</h2>
+<p>Skill blender-game-assets</p>
+<p>Com o Blender aberto, cole este prompt. Ele monta o modelo 3D a partir da imagem de referência, leve o bastante pra rodar no jogo, e exporta o arquivo.</p>
+<p>Depois, diga o que ajustar, como um diretor de arte. Um pedido por vez funciona melhor.</p>
+<div class="lbl2">Prompt · Modelo 3D no Blender</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/gamedev-skills:blender-game-assets Monta a lojinha de lámen da refs/ref-03.png como modelo 3D low-poly pronto pra jogo. Exporta em assets/cena1.glb</div></div>
+<h2>07 · Exemplo de ajuste</h2>
+<p>Depois do modelo pronto</p>
+<p>Mande na mesma conversa, trocando pelo que você quer mudar.</p>
+<div class="lbl2">Prompt · Ajuste de arte</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Boa. Luz mais quente nas lanternas e o chão com cara de molhado</div></div>
+<h2>08 · Passo 5: deixa jogável</h2>
+<p>Skill game-creator</p>
+<p>Cole este prompt. O /make-game monta o projeto e vai construindo o jogo etapa por etapa, a partir do plano e do modelo que você já tem.</p>
+<p>No fim, ele te passa um link local (algo como http://localhost:3000). Abra no navegador e jogue.</p>
+<div class="lbl2">Prompt · Fase jogável</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/make-game Faz um jogo 3D de tática por turnos em Three.js a partir do docs/GDD.md. Usa o assets/cena1.glb como fase 1: movimento em grade, 2 membros do esquadrão, 3 inimigos e sistema de cobertura.</div></div>
+<h2>09 · Passo 6: completa o que falta</h2>
+<p>Imagem, som e modelos prontos</p>
+<p>O Claude não gera imagem. Pra placas, cartazes e texturas, use o ChatGPT (ou outro gerador de imagem) com um prompt como o de baixo e salve o PNG na pasta do jogo.</p>
+<p>Música e efeitos sonoros: o game-creator tem o comando /add-audio, que cria a trilha e os efeitos do jogo.</p>
+<p>Carros e pessoas: use modelos 3D prontos de bancos de modelos, sempre conferindo a licença de cada um.</p>
+<div class="lbl2">Prompt · Textura no ChatGPT</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma textura de jogo: um letreiro neon piscando escrito &quot;LÁMEN&quot; em rosa e ciano, estilo cyberpunk chuvoso, de frente, fundo transparente, PNG.</div></div>
+<h2>10 · Passo 7: testa e deixa a IA consertar</h2>
+<p>O caçador de bugs</p>
+<p>Peça pro Claude Code criar um caçador de bugs dentro do jogo. Cada problema que você marcar ganha um código.</p>
+<div class="lbl2">Prompt · Caçador de bugs</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um caçador de bugs: apertar F8 pausa o jogo, salva os últimos 30 segundos e me deixa clicar em qualquer ponto da tela pra deixar um comentário. Dá um código pra cada comentário, pra eu te mandar de volta.</div></div>
+<h2>11 · Passo 7 (continuação): manda o código de volta</h2>
+<p>Um bug por vez</p>
+<p>Jogue, marque o que estiver errado e mande o código do bug. O Claude lê o comentário salvo, acha a causa e corrige.</p>
+<div class="lbl2">Prompt · Corrigir um bug</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Corrige o bug #12</div></div>
+<p>Bônus: pra ir mais longe
+Comece com uma cena</p>
+<p>Uma fase pequena que funciona vale mais que dez pela metade. Termine a fase 1 antes de pedir a segunda.</p>
+<p>Prefere o Godot?</p>
+<p>O pacote gamedev-skills também tem a skill godot-gamedev, pra montar e corrigir jogos no Godot, que é grátis.</p>
+<p>Revisão e testes</p>
+<p>O game-creator tem o /review-game, que revisa o projeto, e o /qa-game, que cria testes no navegador pra pegar erro antes de você.</p>
+<p>Licença do som</p>
+<p>Pela README do game-creator, o jogo que usa a música gerada pelo /add-audio precisa de uma licença compatível com a AGPL-3.0. Leia antes de vender o jogo.</p>
+<p>DICA DO GUTIN</p>
+<p>Não pule o plano. O GDD é o que mantém o Claude no mesmo jogo do começo ao fim: toda vez que for pedir algo grande, cite o docs/GDD.md no prompt. E teste muito cedo: jogue a fase 1 assim que ela abrir, marque os bugs e só depois peça coisa nova.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/setcodes/gamedev-skills">gamedev-skills (game-designer e blender-game-assets) Repositório oficial no GitHub</a><span>github.com</span></li><li><a href="https://github.com/PlayableIntelligence/game-creator">game-creator Repositório oficial no GitHub</a><span>github.com</span></li><li><a href="https://www.blender.org/download/">Blender Download grátis</a><span>blender.org</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DhKfeuMmh3G/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

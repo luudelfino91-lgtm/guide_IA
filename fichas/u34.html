@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u34 · As 7 skills do Claude pra cada tipo de animação</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 7 skills do Claude pra cada tipo de animação</h1><p class="meta-line"><span class="id">u34</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u34/obrigado">ver original</a></p><div class="raw"><p>Uma skill é uma pastinha de instruções que ensina o Claude a fazer um trabalho específico. Estas 7 ensinam o Claude Code a fazer animação: você descreve o que quer, ele escreve a animação em código no seu computador e entrega um vídeo MP4 ou um GIF. Sem After Effects, sem linha do tempo.</p>
+<p>O Claude Code pede um plano pago do Claude (Pro ou acima). As skills são grátis e ficam no GitHub. Só a Slack GIF Creator é da Anthropic; as outras são de pessoas e empresas independentes, então leia o README de cada uma antes de instalar.</p>
+<p>O que você vai precisar. A maioria usa o Node.js (versão 22.20 ou mais nova pro instalador npx skills) e o FFmpeg, dois programas grátis. A Manim Video e a Slack GIF Creator usam Python. Se faltar alguma coisa, peça ao próprio Claude Code: &quot;confere se eu tenho Node.js, FFmpeg e Python e me ajuda a instalar o que faltar&quot;.</p>
+<p>Onde rodar os comandos. Os que começam com npx, git ou bash vão no Terminal (Mac) ou no PowerShell (Windows). Os que começam com /plugin vão dentro do Claude Code. Depois de instalar, abra uma sessão nova do Claude Code.</p>
+<p>As 7 skills, uma por uma</p>
+<h2>01 · 1. Remotion Best Practices</h2>
+<p>Vídeo de produto e Reels · github.com/remotion-dev/skills</p>
+<p>As skills oficiais do Remotion, a ferramenta que transforma código em vídeo. A remotion-best-practices é a porta de entrada: ela chama as outras (criar projeto, animar, legendas, mapas, gerar o MP4) e evita os truques de animação de site que não aparecem no vídeo final.</p>
+<p>Atenção à licença do Remotion: é grátis pra pessoa física, empresas com até 3 funcionários e organizações sem fins lucrativos. Empresa maior precisa da licença de empresa.</p>
+<div class="lbl2">Instalar (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add remotion-dev/skills</div></div>
+<p>Pedido pra testar (no Claude Code): Usa a skill remotion-best-practices e cria um vídeo vertical de 15 segundos anunciando a promoção de Natal da minha loja de roupas: título grande, 3 produtos aparecendo um de cada vez e um convite pra seguir no Instagram no final. Depois gera o MP4.</p>
+<h2>02 · 2. Manim Video</h2>
+<p>Explicativos técnicos e de matemática · github.com/affaan-m/ECC</p>
+<p>O Manim é o motor de animação criado pelo canal 3Blue1Brown. Esta skill faz parte do ECC, um pacote enorme de skills pro Claude Code, e monta explicativos animados de conceitos técnicos, gráficos, diagramas e produtos. Ela precisa do Python, do programa manim e do FFmpeg.</p>
+<p>Como o ECC traz centenas de outras coisas, o jeito mais leve é copiar só a pasta da Manim Video. Se quiser o pacote inteiro, use o plugin (fim do bloco).</p>
+<div class="lbl2">Instalar só a Manim Video (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/affaan-m/ECC.git
+mkdir -p ~/.claude/skills
+cp -R ECC/skills/manim-video ~/.claude/skills/
+
+# O programa Manim (veja também docs.manim.community):
+pip install manim
+
+# Ou o pacote ECC inteiro (dentro do Claude Code):
+/plugin marketplace add https://github.com/affaan-m/ECC
+/plugin install ecc@ecc</div></div>
+<h2>03 · 3. Motion Graphics Skill Pack</h2>
+<p>Lançamentos e gráficos animados · github.com/charlie947/motion-graphics-skills</p>
+<p>15 skills pra fazer motion graphics de lançamento: filmes de lançamento, gráficos animados, loops, revelações de marco e explicativos. Cada quadro é código. O autor recomenda começar pela brand-intake, que entrevista você sobre a sua marca antes de animar.</p>
+<p>Pra exportar em MP4, o README manda instalar também o HyperFrames (grátis e de código aberto).</p>
+<div class="lbl2">Instalar (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add charlie947/motion-graphics-skills
+
+# Pra exportar em MP4:
+npx skills add heygen-com/hyperframes</div></div>
+<p>Pedido pra testar (no Claude Code): Usa a skill brand-intake pra entender a minha marca. Depois faz um vídeo de lançamento de 15 segundos do meu novo curso, com um gráfico animado mostrando os 3 módulos.</p>
+<h2>04 · 4. GSAP Animation</h2>
+<p>Texto e SVG animados · github.com/notedit/happy-skills</p>
+<p>Junta o GSAP (biblioteca de animação muito usada em sites) com o Remotion: controle da linha do tempo, texto que se divide letra a letra, formas SVG que se transformam umas nas outras e movimento suave. Funciona dentro de um projeto do Remotion.</p>
+<p>O README do happy-skills é em chinês, mas a skill está em inglês e você pode pedir em português. O comando abaixo instala só a GSAP Animation.</p>
+<div class="lbl2">Instalar (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add notedit/happy-skills --skill gsap-animation</div></div>
+<p>Pedido pra testar (no Claude Code): Usa a skill gsap-animation e faz uma abertura de 5 segundos com o nome do meu canal surgindo letra por letra e um ícone de play que se transforma num coração.</p>
+<h2>05 · 5. Slack GIF Creator</h2>
+<p>GIFs pro time e emoji · github.com/anthropics/skills</p>
+<p>A skill oficial da Anthropic que faz GIFs animados no tamanho certo pro Slack (emoji em 128×128 e GIF de mensagem em 480×480), conferindo o limite de peso, com blocos prontos de animação. Usa Python.</p>
+<p>Ela faz parte do pacote de exemplos da Anthropic e, segundo o README, já vem no Claude.ai dos planos pagos. No Claude Code, instale pelo plugin.</p>
+<div class="lbl2">Instalar (dentro do Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills</div></div>
+<p>Pedido pra testar: Faz um GIF de emoji pro Slack de um foguete decolando com fumaça, em loop, no tamanho certo pra emoji.</p>
+<h2>06 · 6. Claude GIF Create</h2>
+<p>Carregamentos, logos e memes · github.com/AgriciDaniel/claude-gif</p>
+<p>Transforma sua ideia num componente React, gera os quadros com o Remotion e monta um GIF otimizado com o FFmpeg: carregamentos, revelação de logo, memes, contadores e texto digitando. Faz parte do claude-gif, que tem outros modos (converter vídeo em GIF, otimizar e editar).</p>
+<p>Precisa de FFmpeg 6+, Python 3.10+ e, pra esse modo, Node.js 18+. Depois de instalar, rode /gif setup no Claude Code: ele confere e instala o que faltar. O modo de vídeo com IA usa uma chave da API do Google (opcional).</p>
+<div class="lbl2">Instalar (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone --depth 1 https://github.com/AgriciDaniel/claude-gif.git
+bash claude-gif/install.sh
+
+# Depois, dentro do Claude Code:
+/gif setup</div></div>
+<p>Pedido pra testar (no Claude Code): /gif create &quot;carregamento com três bolinhas laranja pulando em loop, fundo transparente&quot;</p>
+<h2>07 · 7. Remotion Video</h2>
+<p>Anúncios e vídeos de divulgação · github.com/dgtldept/claude-marketing</p>
+<p>Feita pra vídeos de marketing com o Remotion: animações com efeito de mola em 4 jeitos (saltitante, suave, seca e em cascata), transições de cena, gráficos animados (barras crescendo, linha se desenhando, números contando) e áudio sincronizado.</p>
+<p>Faz parte do claude-marketing, um pacote de 57 skills pra marketing. O repositório mudou de dono: era thatrebeccarae/claude-marketing e hoje é dgtldept/claude-marketing. O comando abaixo instala só a Remotion Video.</p>
+<div class="lbl2">Instalar (no Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add dgtldept/claude-marketing --skill remotion-video</div></div>
+<p>Pedido pra testar (no Claude Code): Usa a skill remotion-video e faz um anúncio de 20 segundos pra minha clínica: 3 cenas com transição, um gráfico de barras crescendo com o número de clientes atendidos (deixa o número pra eu preencher) e o botão &quot;Agende agora&quot; no final.</p>
+<p>Bônus: como começar sem se perder
+Qual delas usar</p>
+<p>Vídeo de produto ou Reels: Remotion Best Practices. Explicativo técnico: Manim Video. Lançamento ou gráfico animado: Motion Graphics Skill Pack. Efeito de texto e SVG: GSAP Animation. GIF pro time: Slack GIF Creator. Carregamento, logo ou meme: Claude GIF Create. Anúncio: Remotion Video.</p>
+<p>Uma de cada vez</p>
+<p>Instale uma, teste, e só depois parta pra próxima. Várias skills parecidas ao mesmo tempo (as de Remotion, por exemplo) confundem o Claude na hora de escolher qual usar.</p>
+<p>Peça pelo nome</p>
+<p>Depois de instalada, a skill aparece quando você digita / no Claude Code. Você também pode só pedir em português citando o nome dela, como nos pedidos deste guia.</p>
+<p>Comece pequeno</p>
+<p>Peça primeiro um vídeo curto, de 5 a 10 segundos, e só depois aumente. Gerar vídeo leva tempo e pesa no computador, e é mais fácil acertar o estilo num teste rápido.</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de pedir a animação, mande pro Claude as cores, a fonte e o logo da sua marca, e peça pra ele guardar isso num arquivo do projeto. Assim todo vídeo que você pedir já sai com a sua cara, sem você repetir as instruções toda vez.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/remotion-dev/skills">Remotion Best Practices remotion-dev/skills</a><span>github.com</span></li><li><a href="https://github.com/affaan-m/ECC/tree/main/skills/manim-video">Manim Video affaan-m/ECC</a><span>github.com</span></li><li><a href="https://github.com/charlie947/motion-graphics-skills">Motion Graphics Skill Pack charlie947/motion-graphics-skills</a><span>github.com</span></li><li><a href="https://github.com/notedit/happy-skills/tree/main/skills/video/gsap-animation">GSAP Animation notedit/happy-skills</a><span>github.com</span></li><li><a href="https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator">Slack GIF Creator anthropics/skills (oficial)</a><span>github.com</span></li><li><a href="https://github.com/AgriciDaniel/claude-gif">Claude GIF Create AgriciDaniel/claude-gif</a><span>github.com</span></li><li><a href="https://github.com/dgtldept/claude-marketing/tree/main/skills/remotion-video">Remotion Video dgtldept/claude-marketing</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/remotion/blob/main/LICENSE.md">Licença do Remotion Quem pode usar de graça</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

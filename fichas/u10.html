@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u10 · O Stardive controla o iPhone pela sua voz</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Stardive controla o iPhone pela sua voz</h1><p class="meta-line"><span class="id">u10</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u10/obrigado">ver original</a></p><div class="raw"><p>O Stardive é um app grátis e de código aberto (licença Apache 2.0) que roda no seu iPhone. Você fala o que quer, e ele olha a tela, abre os aplicativos e toca, digita e desliza por você. O topo da tela (a ilha dinâmica) mostra o que ele ouviu, o que está fazendo e um botão de parar.</p>
+<p>Ele não é da OpenAI e não está na App Store: é um projeto independente no GitHub, marcado como experimental. O app não pede conta nem cobra nada; quem cobra é o site das IAs, pelo que você usar.</p>
+<p>Aviso honesto: instalar dá mais trabalho que baixar um app. Você vai precisar de um Mac, do iPhone no sistema mais novo e de um pouco de paciência.</p>
+<p>Passo a passo</p>
+<h2>01 · 1 · O que você precisa ter</h2>
+<p>Antes de começar</p>
+<p>Um Mac com o Xcode 27 (o programa grátis da Apple pra desenvolvedores, na Mac App Store). No Windows e no Linux ainda não foi testado.</p>
+<p>Um iPhone com o iOS 27 ou mais novo e um cabo pra ligar no Mac.</p>
+<p>A sua conta Apple (a grátis serve).</p>
+<p>Uma chave da OpenRouter, o site que junta várias IAs num lugar só. Crie a conta, ponha um pouco de crédito e gere a chave em openrouter.ai/settings/keys. Ela é cobrada pelo uso.</p>
+<h2>02 · 2 · Baixe os dois arquivos</h2>
+<p>Na última versão do GitHub</p>
+<p>Abra a página da última versão (link no fim do guia) e baixe os dois arquivos: o Stardive.ipa, que é o app de voz, e o iCTRLUITests-Runner.ipa, o ajudante que lê a tela e faz os toques. Baixe também o SHA256SUMS.</p>
+<p>Pra conferir que os arquivos vieram certos, rode no Terminal do Mac, dentro da pasta onde eles estão:</p>
+<div class="lbl2">Cole no Terminal do Mac</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">shasum -a 256 -c SHA256SUMS</div></div>
+<p>Os dois arquivos precisam aparecer com OK.</p>
+<h2>03 · 3 · Prepare o iPhone</h2>
+<p>Modo de Desenvolvedor</p>
+<p>Ligue o iPhone desbloqueado no Mac pelo cabo e toque em Confiar.</p>
+<p>No iPhone, vá em Ajustes → Privacidade e Segurança → Modo de Desenvolvedor, ligue e deixe ele reiniciar.</p>
+<p>No Mac, abra o Xcode → Window → Devices and Simulators e espere o iPhone aparecer pronto.</p>
+<h2>04 · 4 · Instale os dois apps com a sua conta</h2>
+<p>Os arquivos precisam ser assinados por você</p>
+<p>Os dois arquivos vêm sem assinatura: você assina com a sua própria conta Apple. O guia oficial cita o SideStore como uma opção: em My Apps, toque no + e escolha cada um dos dois arquivos.</p>
+<p>Se o iPhone disser que o desenvolvedor não é confiável, vá em Ajustes → Geral → VPN e Gerenciamento de Dispositivos e confie no seu perfil.</p>
+<p>Abra o iCTRLUITests-Runner no iPhone (ele não tem tela) e permita as notificações.</p>
+<p>Com a conta Apple grátis, esses apps usam as 3 vagas de apps instalados por fora e precisam ser renovados antes de 7 dias.</p>
+<p>O próprio guia oficial avisa que essa rota pelos arquivos prontos ainda não foi testada de ponta a ponta num aparelho. Se travar, a outra rota é compilar pelo código, com as instruções do README.</p>
+<h2>05 · 5 · Cole a sua chave e fale</h2>
+<p>Dentro do app Stardive</p>
+<p>Abra o Stardive → Settings (engrenagem) → OpenRouter. Cole a sua chave, toque em Test Connection e depois em Save Key. A chave fica guardada só no seu iPhone.</p>
+<p>Deixe Actions (a IA que decide os toques) e Voice input (a que entende a sua voz) no Automatic. No automático, ele usa o DeepSeek e, se falhar, um modelo da OpenAI.</p>
+<p>Toque em Talk, permita o microfone, segure a notificação de pareamento que aparecer e toque em Allow.</p>
+<p>Comece com um pedido inofensivo. O exemplo do guia oficial é abrir a Calculadora.</p>
+<p>Enquanto ele trabalha, o iPhone mostra a faixa Automation Running e escurece a tela: é normal.</p>
+<p>Se o iPhone reiniciar, ligue no Mac, abra o Xcode de novo e reabra o runner.</p>
+<p>Bônus: pedidos pra testar e cuidados
+Calculadora</p>
+<p>&quot;Abre a Calculadora e faz 5 vezes 5.&quot; É a primeira demo do próprio projeto.</p>
+<p>Tradutor</p>
+<p>&quot;Abre o Google Tradutor e traduz olá pro japonês.&quot;</p>
+<p>Contagem</p>
+<p>Antes de enviar, postar, pagar ou apagar, ele espera 3 segundos com um botão de cancelar. Vem ligada: não desligue.</p>
+<p>Nunca sozinho</p>
+<p>A IA pode errar e se confundir com o que está na tela. Acompanhe cada uso, de preferência num iPhone de teste, e use uma chave com pouco crédito.</p>
+<p>DICA DO GUTIN</p>
+<p>Tudo o que ele ouve vira ordem, então use num lugar quieto: alguém falando perto interrompe o que ele está fazendo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/DanielOu1208/stardive">Stardive no GitHub Projeto oficial (grátis, Apache 2.0)</a><span>github.com</span></li><li><a href="https://github.com/DanielOu1208/stardive/releases/latest">Última versão (os dois arquivos) Downloads do projeto</a><span>github.com</span></li><li><a href="https://github.com/DanielOu1208/stardive/releases/latest/download/INSTALL.md">Guia de instalação oficial INSTALL.md (em inglês)</a><span>github.com</span></li><li><a href="https://openrouter.ai/settings/keys">Chaves da OpenRouter Onde gerar a sua chave</a><span>openrouter.ai</span></li><li><a href="https://docs.sidestore.io/docs/installation/prerequisites">SideStore Uma opção pra instalar os arquivos</a><span>docs.sidestore.io</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

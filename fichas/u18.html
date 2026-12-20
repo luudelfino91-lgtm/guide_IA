@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u18 · As 10 skills do Claude pra criar conteúdo</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 10 skills do Claude pra criar conteúdo</h1><p class="meta-line"><span class="id">u18</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u18/obrigado">ver original</a></p><div class="raw"><p>Skill é um pacote de instruções que ensina o Claude a fazer uma tarefa do jeito certo, sempre igual. Você instala uma vez e chama quando quiser, digitando /nome-da-skill no começo do pedido. O Claude também usa sozinho quando o pedido combina com ela.</p>
+<p>Todas as 10 são gratuitas e de código aberto, e o guia usa o Claude Code, onde elas rodam com tudo: ele cria arquivos, roda programas e gera o vídeo ou o áudio no seu computador. Algumas dependem de um serviço de fora (ElevenLabs e Apify pedem uma conta, com plano grátis e pago), e isso está avisado em cada passo.</p>
+<p>Pra instalar, você usa um destes dois caminhos, conforme a página oficial de cada skill: o comando npx skills add … no terminal (precisa do Node.js instalado) ou o comando /plugin dentro do próprio Claude Code. Depois de instalar, feche e abra o Claude Code de novo.</p>
+<p>As 10 skills, uma por uma</p>
+<h2>01 · /text-to-speech (ElevenLabs)</h2>
+<p>Transforma o seu roteiro numa voz real</p>
+<p>A skill oficial da ElevenLabs ensina o Claude a gerar áudio a partir do texto, em mais de 90 idiomas com o modelo mais novo. Serve pra narração de Reels, vídeo sem rosto e versão em outro idioma. Precisa de uma conta na ElevenLabs e da chave dela (ELEVENLABS_API_KEY).</p>
+<div class="lbl2">Instalar (no terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add elevenlabs/skills --skill text-to-speech</div></div>
+<p>Pra testar: transforma este roteiro em voz, em português, e salva como voz-reel.mp3. O mesmo repositório tem outras skills da ElevenLabs, como efeitos sonoros, música, dublagem e transcrição: tire o --skill text-to-speech do comando se quiser escolher na lista.</p>
+<h2>02 · /apify-ultimate-scraper (Apify)</h2>
+<p>Puxa os vídeos mais vistos da concorrência</p>
+<p>Busca dados públicos de redes como Instagram, TikTok e YouTube pelos robôs prontos da Apify. Você passa as contas, o Claude traz os posts mais vistos e aponta o que eles têm em comum. Precisa de uma conta na Apify (tem plano grátis) e do Node.js 20.6 ou mais novo.</p>
+<div class="lbl2">Instalar (no terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add https://github.com/apify/agent-skills --skill apify-ultimate-scraper</div></div>
+<p>Pra testar: me traz os 10 Reels mais vistos destas 5 contas do Instagram e me diz o padrão dos ganchos. Use só pra estudar formato e tema, nunca pra copiar o conteúdo dos outros.</p>
+<h2>03 · /remotion (Remotion)</h2>
+<p>Edita vídeo escrevendo código</p>
+<p>As skills oficiais do Remotion ensinam o Claude a montar vídeo em código: legenda que aparece palavra por palavra, zoom, gráfico animado. Você pede em palavras e ele ajusta. O vídeo sai em MP4.</p>
+<div class="lbl2">Instalar (no terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add remotion-dev/skills</div></div>
+<p>Pra testar: cria um projeto Remotion de um Reel vertical com este vídeo e legenda amarela, 3 palavras por vez.</p>
+<h2>04 · /hyperframes (HyperFrames, da HeyGen)</h2>
+<p>O editor de vídeo de código aberto da HeyGen</p>
+<p>Transforma uma página HTML (texto, imagem, animação e áudio) num vídeo MP4, sempre igual. Faz vídeo de lançamento, explicativo e legenda animada, e você pede as mudanças em palavras. Licença Apache 2.0.</p>
+<div class="lbl2">Instalar (no terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add heygen-com/hyperframes</div></div>
+<p>Na instalação, escolha Core Skills. Pra testar: faz um vídeo vertical de 20 segundos com o gancho “Ninguém te conta isso” e a minha voz.mp3.</p>
+<h2>05 · /stop-slop</h2>
+<p>Tira os vícios de texto de IA e dá uma nota</p>
+<p>Ensina o Claude a cortar as frases prontas, as estruturas repetidas e o ritmo de robô. Dá nota de 1 a 10 em cinco pontos (direto, ritmo, confiança, autenticidade e enxugamento). Abaixo de 35 de 50, ele reescreve.</p>
+<div class="lbl2">Instalar (no terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/hardikpandya/stop-slop ~/.claude/skills/stop-slop</div></div>
+<p>Pra testar: /stop-slop revisa esta legenda e me dá a nota antes e depois.</p>
+<h2>06 · /humanizer</h2>
+<p>Faz o texto da IA soar como gente</p>
+<p>Confere 26 padrões de texto de IA, tirados do guia da Wikipédia sobre sinais de escrita por IA, e reescreve sem mudar o que você quis dizer. Também pode só apontar os problemas, sem reescrever.</p>
+<div class="lbl2">Instalar (dentro do Claude Code, uma linha de cada vez)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer</div></div>
+<p>Pede Claude Code 2.1.142 ou mais novo. Pra testar: revisa este roteiro procurando sinais de texto de IA, sem reescrever.</p>
+<h2>07 · /brag</h2>
+<p>Vídeo de lançamento do seu projeto com um comando</p>
+<p>Pega o que você acabou de criar (site, app, ferramenta) e faz um vídeo curto pra divulgar, com música, movimento e o texto pra postar. Usa o HyperFrames por baixo.</p>
+<div class="lbl2">Instalar (dentro do Claude Code, uma linha de cada vez)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add latent-spaces/brag
+/plugin install brag@brag</div></div>
+<p>Pra testar, dentro da pasta do projeto: let&#x27;s /brag. Pra mudar o tom, escreva depois o estilo que quiser.</p>
+<h2>08 · /frontend-slides</h2>
+<p>Apresentações em HTML, com o estilo que você escolhe</p>
+<p>O Claude gera 3 prévias de estilo pra você escolher e monta a apresentação inteira no estilo escolhido. Tem 12 estilos prontos (Bold Signal, Vintage Editorial, Neon Cyber, Swiss Modern e outros) e converte arquivo de PowerPoint.</p>
+<div class="lbl2">Instalar (dentro do Claude Code, uma linha de cada vez)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add https://github.com/zarazhangrui/frontend-slides
+/plugin install frontend-slides@frontend-slides</div></div>
+<p>Instalado assim, o comando fica /frontend-slides:frontend-slides. Pra testar: monta a apresentação do meu webinar sobre [TEMA], 10 slides.</p>
+<h2>09 · /copywriting (pacote marketingskills)</h2>
+<p>53 skills de marketing num pacote só</p>
+<p>O pacote de Corey Haines dá ao Claude 53 skills de marketing: copywriting, estratégia de conteúdo, redes sociais, vídeo, isca digital, e-mail, SEO e mais. A skill product-marketing é a base: preencha ela primeiro com o seu produto e o seu público, porque as outras consultam ela antes de escrever.</p>
+<div class="lbl2">Instalar (no terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add coreyhaines31/marketingskills</div></div>
+<p>Pra testar: /copywriting escreve 3 versões do texto da minha página de vendas.</p>
+<h2>10 · /skill-creator (Anthropic)</h2>
+<p>O Claude cria skills novas pra você</p>
+<p>A skill oficial da Anthropic que ensina o Claude a escrever, testar e melhorar uma skill nova. Você explica o que repete toda semana (por exemplo, roteiro de Reels no seu jeito de falar) e ele monta o arquivo SKILL.md.</p>
+<div class="lbl2">Instalar (dentro do Claude Code, uma linha de cada vez)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills</div></div>
+<p>O pacote example-skills traz a skill-creator e outras skills oficiais. Pra testar: usa a skill-creator pra criar uma skill que escreve roteiros de Reels no meu jeito de falar.</p>
+<p>Bônus: pra tirar o melhor das skills
+Monte a sua equipe na ordem</p>
+<p>Pesquisa (Apify) → roteiro (marketingskills) → revisão (stop-slop e humanizer) → voz (ElevenLabs) → vídeo (Remotion ou HyperFrames). Um pedido de cada vez, conferindo cada etapa.</p>
+<p>Instale só o que vai usar</p>
+<p>Cada skill ocupa um pouco da atenção do Claude. Comece com 2 ou 3 e acrescente conforme a necessidade.</p>
+<p>Chame pelo nome quando precisar</p>
+<p>O Claude usa a skill sozinho quando o pedido combina, mas começar com /nome-da-skill garante que ele use a certa.</p>
+<p>Leia antes de instalar</p>
+<p>Skill é instrução que o Claude segue. Instale só de fonte conhecida, como as 10 daqui, todas com página oficial e código aberto.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela stop-slop ou pela humanizer: elas melhoram tudo o que você já escreve com IA, sem precisar de conta nem chave. Depois, use a skill-creator pra transformar o seu processo de roteiro numa skill sua. É aí que o Claude vira equipe de verdade.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/elevenlabs/skills">ElevenLabs skills GitHub oficial</a><span>github.com</span></li><li><a href="https://github.com/apify/agent-skills">Apify agent skills GitHub oficial</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/skills">Remotion skills GitHub oficial</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames GitHub da HeyGen</a><span>github.com</span></li><li><a href="https://github.com/hardikpandya/stop-slop">stop-slop GitHub</a><span>github.com</span></li><li><a href="https://github.com/blader/humanizer">humanizer GitHub</a><span>github.com</span></li><li><a href="https://github.com/latent-spaces/brag">brag GitHub</a><span>github.com</span></li><li><a href="https://github.com/zarazhangrui/frontend-slides">frontend-slides GitHub</a><span>github.com</span></li><li><a href="https://github.com/coreyhaines31/marketingskills">marketingskills GitHub</a><span>github.com</span></li><li><a href="https://github.com/anthropics/skills">Skills oficiais da Anthropic GitHub oficial</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Como funcionam as skills Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DhK0r3-DRko/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

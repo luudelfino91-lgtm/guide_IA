@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u25 · As 7 ferramentas pra instalar no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 7 ferramentas pra instalar no Claude</h1><p class="meta-line"><span class="id">u25</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u25/obrigado">ver original</a></p><div class="raw"><p>O Claude sozinho já é muito bom. Mas ele fica muito mais útil quando consegue usar outras ferramentas: buscar dados, mexer nos seus apps, postar nas redes, lembrar do que vocês fizeram ontem e até editar vídeo.</p>
+<p>Este guia tem os comandos de instalação das 7 ferramentas do carrossel, na ordem, e o primeiro prompt pra testar cada uma. A maioria é um comando só. Elas funcionam no Claude Code, o Claude que trabalha direto no seu computador. Várias também entram no app do Claude como conector, sem terminal: em cada passo eu aviso.</p>
+<p>Onde está escrito terminal, é o app Terminal do Mac (ou o PowerShell do Windows). Onde está escrito dentro do Claude Code, é pra digitar na conversa com ele, depois de abrir com o comando claude.</p>
+<p>Os comandos, na ordem</p>
+<h2>01 · Antes de tudo: o Claude Code</h2>
+<p>Pule se você já usa</p>
+<p>Abra o terminal, cole o comando abaixo e aperte Enter. Ele instala o Claude Code. Depois, digite claude pra abrir e entre com a sua conta do Claude.</p>
+<p>No Windows, o comando é outro: irm https://claude.ai/install.ps1 | iex, no PowerShell.</p>
+<div class="lbl2">Terminal (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>Dica: abra o Claude Code dentro de uma pasta de projeto (cd nome-da-pasta e depois claude). Algumas ferramentas abaixo ficam ligadas só naquele projeto.</p>
+<h2>02 · treg: +4.300 ferramentas num login só</h2>
+<p>Dados de contatos, SEO, sites e redes sociais, pagando só pelo que usar</p>
+<p>O treg junta milhares de serviços de dados num lugar só. O Claude chama o que precisar e você paga por uso, sem assinar cada serviço e sem colar chave de API em lugar nenhum. A conta nova verificada ganha US$ 1 de crédito pra testar.</p>
+<p>No terminal, rode os três comandos abaixo, um de cada vez. O primeiro instala, o segundo abre o navegador pra você entrar (ele mostra um código curto pra digitar na página) e o terceiro confere se deu certo.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://treg.to/install.sh | sh
+treg login
+treg</div></div>
+<p>Sem terminal: no app do Claude, adicione um conector personalizado com o endereço https://treg.to/mcp/ e autorize.</p>
+<p>Primeiro prompt: &quot;Puxa o volume de busca mensal de &#x27;curso de Claude&#x27; e de 10 termos parecidos e monta uma planilha.&quot;</p>
+<p>Cada chamada custa o preço do serviço usado. Confira o saldo antes de pedir tarefas grandes.</p>
+<h2>03 · Composio: o Claude dentro dos seus apps</h2>
+<p>Gmail, Slack, HubSpot, Notion e mais de 2.000 apps</p>
+<p>O Composio liga o Claude aos apps que você já usa, com o login de cada um resolvido. Quando o app ainda não está conectado, o Claude te manda um link pra autorizar e segue de onde parou.</p>
+<p>No terminal, rode os três comandos abaixo, um de cada vez: instala, entra na sua conta e liga no Claude Code.</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://composio.dev/install | sh
+composio login
+composio setup --target claude</div></div>
+<p>Sem terminal: no app do Claude, clique no + da caixa de mensagem, Conectores, Adicionar conector personalizado, dê o nome Composio, cole https://connect.composio.dev/mcp e autorize no navegador.</p>
+<p>Primeiro prompt: &quot;Acha os e-mails de clientes sem resposta desta semana, lista no Notion e manda um resumo no Slack.&quot;</p>
+<h2>04 · Context7: chega de código desatualizado</h2>
+<p>O manual atualizado de cada ferramenta, antes do Claude programar</p>
+<p>Quando o Claude escreve código, ele pode usar um jeito antigo de uma ferramenta que já mudou. O Context7 busca a documentação atual e entrega pro Claude antes de ele escrever.</p>
+<p>Precisa do Node.js 22.13 ou mais novo no computador (baixe em nodejs.org). Depois, no terminal:</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx ctx7 setup --claude</div></div>
+<p>Ele abre o navegador pra você entrar e instala sozinho. Você escolhe entre o modo com comandos e habilidade (sem MCP) ou o modo MCP: os dois funcionam.</p>
+<p>Sem terminal: o Context7 está no diretório de conectores do Claude; procure por Context7 e adicione.</p>
+<p>Primeiro prompt: &quot;Usa o context7. Cria o login do meu site com a versão mais nova do Supabase.&quot;</p>
+<h2>05 · Zernio: o Claude cuida das suas redes</h2>
+<p>Posta, agenda e lê comentários e mensagens</p>
+<p>O Zernio conecta o Claude às suas redes sociais: ele posta, agenda e lê comentários e mensagens, tudo de uma conversa. No terminal, rode:</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http zernio https://mcp.zernio.com/v2/mcp</div></div>
+<p>Depois, abra o Claude Code, digite /mcp, escolha zernio e aprove na janela do navegador que abrir. Conecte as suas contas no painel do Zernio.</p>
+<p>Primeiro prompt: &quot;Agenda este Reel no Instagram, no TikTok e no YouTube Shorts pra amanhã às 18h.&quot;</p>
+<p>Peça sempre a prévia antes de publicar: &quot;me mostra como vai ficar antes de agendar&quot;.</p>
+<h2>06 · Claude-Mem: o Claude para de esquecer</h2>
+<p>Memória de uma sessão pra outra</p>
+<p>Toda conversa nova do Claude Code começa do zero. O Claude-Mem anota o que acontece em cada sessão e traz o que importa pra próxima. É de código aberto e tem mais de 123 mil estrelas no GitHub.</p>
+<p>Dentro do Claude Code, digite os dois comandos abaixo, um de cada vez:</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add thedotmack/claude-mem
+/plugin install claude-mem</div></div>
+<p>Ou pelo terminal: npx claude-mem install (ele acha os programas instalados e pergunta quais configurar).</p>
+<p>A memória fica no seu computador, na pasta ~/.claude-mem. As estatísticas de uso anônimas vêm ligadas: pra desligar, npx claude-mem telemetry disable.</p>
+<p>Primeiro prompt: &quot;Continua de onde a gente parou na página de preços.&quot;</p>
+<h2>07 · Remotion: o Claude edita vídeo</h2>
+<p>Vídeos feitos em código, com legenda e animação, em MP4</p>
+<p>O Remotion cria vídeos a partir de código. Com as habilidades oficiais dele instaladas, o Claude sabe montar legendas, animações e exportar o arquivo final.</p>
+<p>Pra começar um projeto de vídeo novo, já com as habilidades, rode no terminal:</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx create-video@latest --skills</div></div>
+<p>Já tem um projeto Remotion? Dentro da pasta dele, rode npx remotion skills add.</p>
+<p>Primeiro prompt: &quot;Faz um vídeo vertical de 30 segundos com este roteiro e legendas animadas.&quot;</p>
+<p>Licença: o Remotion é grátis pra pessoas, empresas com até 3 funcionários e organizações sem fins lucrativos, até pra uso comercial. Empresa maior precisa da licença paga.</p>
+<h2>08 · O kit de quem constrói: Vercel, GitHub, Supabase e Railway</h2>
+<p>Publica, guarda, armazena e roda</p>
+<p>A Vercel coloca o site no ar, o GitHub guarda o código e as versões, o Supabase é o banco de dados e o login dos usuários, e o Railway roda servidores e serviços. Cada um entra no Claude Code com um comando no terminal:</p>
+<div class="lbl2">Terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http vercel https://mcp.vercel.com
+
+claude mcp add --scope project --transport http supabase &quot;https://mcp.supabase.com/mcp&quot;
+
+claude mcp add-json github &#x27;{&quot;type&quot;:&quot;http&quot;,&quot;url&quot;:&quot;https://api.githubcopilot.com/mcp&quot;,&quot;headers&quot;:{&quot;Authorization&quot;:&quot;Bearer SEU_TOKEN_DO_GITHUB&quot;}}&#x27;
+
+curl -fsSL agents.railway.com | sh
+railway login</div></div>
+<p>Vercel e Supabase: depois de adicionar, abra o Claude Code, digite /mcp, escolha o nome e autorize no navegador. O do Supabase fica ligado só no projeto (pasta) em que você rodou o comando.</p>
+<p>GitHub: troque SEU_TOKEN_DO_GITHUB por um token pessoal criado em github.com, em Settings, Developer settings, Personal access tokens. Nunca mostre esse token pra ninguém.</p>
+<p>Railway: o primeiro comando instala o programa do Railway e já configura o Claude Code; o segundo entra na sua conta.</p>
+<p>Primeiro prompt: &quot;Por que a última publicação do site deu erro? Corrige e publica.&quot;</p>
+<p>Bônus: pra não se enrolar
+Confira o que está ligado</p>
+<p>No terminal, claude mcp list mostra todas as conexões. Dentro do Claude Code, /mcp mostra quais estão autorizadas e deixa reconectar.</p>
+<p>Instale uma de cada vez</p>
+<p>Instalou, testou com o primeiro prompt, funcionou? Aí passa pra próxima. Se algo der errado, você sabe exatamente qual foi.</p>
+<p>Comece pelas que você vai usar</p>
+<p>Não precisa das 7. Quem só cria conteúdo começa por Zernio, Remotion e Claude-Mem. Quem faz site começa pelo Context7 e pelo kit.</p>
+<p>Peça confirmação antes de ações sérias</p>
+<p>Postar, mandar e-mail, publicar site e gastar crédito são ações de verdade. Peça pro Claude mostrar o que vai fazer antes de fazer.</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale as 7 de uma vez. Escolha uma que resolve um problema seu hoje, instale, rode o primeiro prompt e use a semana inteira. Quando ela virar hábito, instale a próxima.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://treg.to">treg Site oficial</a><span>treg.to</span></li><li><a href="https://docs.composio.dev/docs/agent-plugins">Composio no Claude Code Documentação do Composio</a><span>docs.composio.dev</span></li><li><a href="https://github.com/upstash/context7">Context7 GitHub (upstash/context7)</a><span>github.com</span></li><li><a href="https://docs.zernio.com/mcp/setup">Zernio no Claude Code Documentação do Zernio</a><span>docs.zernio.com</span></li><li><a href="https://github.com/thedotmack/claude-mem">Claude-Mem GitHub (thedotmack/claude-mem)</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/skills">Habilidades do Remotion GitHub (remotion-dev/skills)</a><span>github.com</span></li><li><a href="https://vercel.com/docs/agent-resources/vercel-mcp">Vercel MCP Documentação da Vercel</a><span>vercel.com</span></li><li><a href="https://supabase.com/docs/guides/getting-started/mcp">Supabase MCP Documentação do Supabase</a><span>supabase.com</span></li><li><a href="https://github.com/github/github-mcp-server/blob/main/docs/installation-guides/install-claude.md">GitHub MCP no Claude GitHub (github/github-mcp-server)</a><span>github.com</span></li><li><a href="https://docs.railway.com/agents">Railway para agentes Documentação do Railway</a><span>docs.railway.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u33 · O prompt e os 5 passos pra o Claude deixar o seu Wi-Fi mais rápido</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O prompt e os 5 passos pra o Claude deixar o seu Wi-Fi mais rápido</h1><p class="meta-line"><span class="id">u33</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u33/obrigado">ver original</a></p><div class="raw"><p>Muita internet lenta em casa não é culpa do plano: é o Wi-Fi brigando com o do vizinho no mesmo canal, numa configuração que ninguém nunca mexeu. Quem resolve isso costuma ser um técnico que entra no roteador e testa ajustes.</p>
+<p>Aqui quem faz esse trabalho é o Claude Code ligado ao seu Chrome: ele mede a velocidade, entra na página do roteador com você, lê tudo antes de mexer e testa uma mudança por vez. Cada ação passa por você, e só fica o que melhorar de verdade.</p>
+<p>Sem promessa de número: se o gargalo for o plano contratado ou a operadora, nenhuma configuração resolve. Mas aí você vai saber disso com os testes na mão, antes de ligar pro suporte.</p>
+<p>As regras, os 5 passos e o prompt</p>
+<h2>01 · Antes de começar: as regras de segurança</h2>
+<p>Leia antes de deixar o Claude entrar no roteador</p>
+<p>Só no seu roteador. Faça isso só no equipamento da sua casa ou num que você tem autorização pra configurar. Nada de roteador do trabalho, do condomínio ou de outra pessoa.</p>
+<p>Anote a configuração antiga. Antes de qualquer mudança, tire um print de cada tela de Wi-Fi do roteador. O prompt também pede pro Claude anotar os valores num arquivo. Com isso, dá pra voltar tudo do jeito que estava.</p>
+<p>Não mexa no que você não entende. Se o Claude propuser algo que você não entendeu, peça pra ele explicar em palavras simples. Se continuar sem entender, responda Não. Ficam de fora: senha do Wi-Fi, tipo de segurança (WPA), atualização do sistema do roteador (firmware), reset de fábrica, controle dos pais e redirecionamento de portas.</p>
+<p>Tenha um plano B. Se a internet cair depois de uma mudança, o Wi-Fi pode sumir até você desfazer. Deixe o celular com dados móveis à mão, ou um cabo ligado do roteador ao computador. O reset de fábrica (o botãozinho atrás do roteador) é o último recurso: ele apaga todas as configurações, inclusive o nome e a senha do Wi-Fi.</p>
+<h2>02 · O que você precisa ter</h2>
+<p>Plano pago do Claude, o Claude Code e a extensão do Chrome</p>
+<p>Você precisa de um plano pago do Claude (Pro, Max, Ultra, Team ou Enterprise), do Claude Code instalado e da extensão Claude in Chrome no Google Chrome (também funciona no Edge e em outros navegadores baseados no Chrome).</p>
+<p>Pra instalar o Claude Code, abra o Terminal e cole o comando do seu sistema. No Mac (e no Linux):</p>
+<div class="lbl2">Instalar no Mac</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>03 · Passo 1: configura o Claude Code e o Chrome</h2>
+<p>No modo manual, pra você aprovar cada ação</p>
+<p>No Windows, o comando de instalação é irm https://claude.ai/install.ps1 | iex, no PowerShell. Depois, abra uma janela nova do terminal e entre com a sua conta (o Claude Code pede o login na primeira vez).</p>
+<p>Agora abra o Claude Code com o Chrome ligado e no modo manual. O --chrome deixa o Claude usar o seu navegador; o --permission-mode manual faz ele pedir a sua permissão antes de cada ação. Na primeira vez, ele ajuda a instalar a extensão.</p>
+<p>Quando aparecer a pergunta Claude in Chrome wants to…, aprove uma ação por vez. Não escolha a opção de liberar todas as ações no site: é ela que garante que nada muda no roteador sem o seu ok.</p>
+<div class="lbl2">Comando pra abrir</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --chrome --permission-mode manual</div></div>
+<h2>04 · Passo 2: cria o seu medidor de velocidade</h2>
+<p>Sem o número de antes, não dá pra saber se melhorou</p>
+<p>O Claude cria um medidor que roda o teste de velocidade e anota cada resultado numa planilha (testes.csv), com data, hora, download, upload e qual mudança estava valendo.</p>
+<p>No Mac, ele usa o teste que já vem no sistema (networkQuality). No Windows, ele pode usar o Speedtest CLI, o teste oficial da Ookla pra terminal (link no fim do guia).</p>
+<p>Faça os testes sempre do mesmo lugar da casa, com o computador no Wi-Fi (não no cabo) e sem ninguém baixando nada pesado. O prompt pede 3 testes por rodada e usa a média, porque um teste sozinho varia muito.</p>
+<h2>05 · Passo 3: identifica e anota o roteador</h2>
+<p>Você faz o login; o Claude anota cada ajuste</p>
+<p>Tire uma foto da etiqueta do roteador (embaixo ou atrás dele) e tape as senhas antes de mandar. Arraste a foto pra janela do Claude Code: ele descobre o modelo e o endereço da página de configuração.</p>
+<p>Ele abre essa página no Chrome. Na tela de login, o Claude pausa e você digita a senha do roteador. Não mande a senha na conversa.</p>
+<p>Logo depois do login, o Claude anota o valor atual de cada configuração de Wi-Fi num arquivo (roteador_antes.txt). Junto com os seus prints, é esse arquivo que permite desfazer qualquer mudança.</p>
+<h2>06 · Passo 4: o Claude lê tudo antes de mexer</h2>
+<p>Só leitura: nada muda nessa etapa</p>
+<p>O Claude lê cinco coisas e explica cada uma em português simples:</p>
+<p>Banda: a faixa do Wi-Fi. A de 2,4 GHz alcança mais longe, mas é mais lenta e mais disputada; a de 5 GHz é mais rápida, mas alcança menos. Canal: a &quot;pista&quot; que o seu Wi-Fi usa; se o vizinho está na mesma, os dois ficam lentos. Largura do canal: o tamanho dessa pista. Modo de rádio: a geração do Wi-Fi que o roteador aceita. Potência de transmissão: o volume do sinal.</p>
+<p>No fim, ele lista as mudanças que podem ajudar, da mais segura pra menos segura. Ainda não aplica nenhuma.</p>
+<h2>07 · Passo 5: uma mudança por vez</h2>
+<p>Testa, mantém o que melhora e desfaz o resto</p>
+<p>O Claude propõe uma mudança (por exemplo, trocar o canal 6 pelo 11), espera o seu Sim, aplica, roda o medidor de novo e compara com o número de antes.</p>
+<p>Melhorou: a mudança fica e vai pra planilha. Piorou ou ficou igual: ele volta pro valor anterior. Aí passa pra próxima.</p>
+<p>Mudar duas coisas ao mesmo tempo é o erro mais comum: se melhorar ou piorar, você não sabe qual das duas foi. Alguns roteadores reiniciam o Wi-Fi depois de salvar; espere ele voltar antes de medir.</p>
+<h2>08 · O prompt completo</h2>
+<p>Cole no Claude Code, aberto com o comando do passo 1</p>
+<p>Ele junta as regras de segurança e os 5 passos. O Claude vai parar e pedir a sua aprovação em cada ação.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero deixar o Wi-Fi da minha casa mais rápido, com segurança e um passo de cada vez. O roteador é meu e eu vou aprovar cada ação.
+
+Regras:
+- Nunca mude nada sem me explicar antes, em português simples, e sem o meu ok.
+- Uma mudança por vez. Depois de cada uma, meça a velocidade de novo.
+- Se não melhorar, volte pro valor anterior.
+- Não mexa em: senha do Wi-Fi, tipo de segurança (WPA), atualização de firmware, reset de fábrica, controle dos pais e redirecionamento de portas.
+- Na tela de login do roteador, pause e me deixe digitar a senha. Nunca me peça a senha na conversa.
+
+Passo 1 (medidor): crie um medidor de velocidade da internet que rode 3 testes seguidos e anote a média numa planilha testes.csv (data, hora, download, upload, mudança). No Mac, use o teste que já vem no sistema (networkQuality). Rode agora e guarde como &quot;antes&quot;.
+
+Passo 2 (roteador): vou te mandar uma foto da etiqueta do roteador, com as senhas tapadas. Me diga o modelo e o endereço da página de configuração e abra essa página no Chrome.
+
+Passo 3 (anotação): depois que eu fizer o login, anote num arquivo roteador_antes.txt o valor atual de cada configuração de Wi-Fi, pra gente poder voltar tudo.
+
+Passo 4 (leitura): só leia, sem mudar nada: banda (2,4 GHz e 5 GHz), canal, largura do canal, modo de rádio e potência de transmissão. Explique o que cada um está fazendo e liste as mudanças que podem ajudar, da mais segura pra menos segura.
+
+Passo 5 (testes): proponha a primeira mudança, espere o meu ok, aplique, meça de novo e compare com o &quot;antes&quot;. Melhorou: mantenha e anote. Piorou ou ficou igual: volte pro valor anterior. Repita com a próxima.
+
+No fim, me mostre uma tabela com cada mudança, a velocidade antes e depois e o que ficou.</div></div>
+<h2>09 · Pra cada rodada nova</h2>
+<p>Se você voltar outro dia ou quiser testar mais</p>
+<p>Abra o Claude Code na mesma pasta (ele encontra a planilha e o arquivo de anotação) e mande:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia o testes.csv e o roteador_antes.txt. Rode o medidor agora (3 testes, média) pra ver se a velocidade continua igual à do último teste. Depois, proponha só a próxima mudança da lista, explique o que ela faz e espere o meu ok. Siga as mesmas regras de antes: uma mudança por vez, e se não melhorar, volte pro valor anterior.</div></div>
+<p>Bônus: o que ajuda antes de mexer em qualquer configuração
+Lugar do roteador</p>
+<p>No alto, no meio da casa e longe de micro-ondas, espelho e aquário. Roteador dentro de armário ou atrás da TV perde muito sinal.</p>
+<p>Cabo onde dá</p>
+<p>TV, videogame e computador parados perto do roteador ficam melhores no cabo. Sobra mais Wi-Fi pro resto da casa.</p>
+<p>Compare com o plano</p>
+<p>Se o teste no cabo já dá bem menos que o plano contratado, o problema não é o Wi-Fi: leve a planilha de testes pra operadora.</p>
+<p>Desfazer é parte do processo</p>
+<p>Mudança que não melhorou volta pro valor anterior. Não tem problema terminar o dia com poucas mudanças: o objetivo é ficar só com o que funciona.</p>
+<p>DICA DO GUTIN</p>
+<p>O segredo aqui não é o Claude saber mais de roteador que você: é o método. Medir antes, mudar uma coisa só, medir depois e desfazer o que não ajudou. Esse mesmo jeito de trabalhar serve pra qualquer coisa que você vá automatizar com IA: o Claude faz o trabalho chato, e você aprova cada passo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/chrome">Use Claude Code with Chrome Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permission-modes">Modos de permissão (modo manual) Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn">Extensão Claude in Chrome Chrome Web Store</a><span>chromewebstore.google.com</span></li><li><a href="https://www.speedtest.net/apps/cli">Speedtest CLI (Windows, Mac e Linux) Ookla (site oficial)</a><span>speedtest.net</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

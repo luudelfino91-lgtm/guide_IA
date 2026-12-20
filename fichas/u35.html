@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u35 · 10 skills pro Claude, da mais simples à mais poderosa</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>10 skills pro Claude, da mais simples à mais poderosa</h1><p class="meta-line"><span class="id">u35</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u35/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um manual que o Claude lê antes de trabalhar: uma pasta com um arquivo SKILL.md com as instruções de uma tarefa. Quando o pedido combina com a skill, o Claude usa sozinho, ou você pede pelo nome.</p>
+<p>No Claude pelo site ou app: skills funcionam em todos os planos, inclusive no grátis. Antes de tudo, abra Configurações → Capacidades e ligue Execução de código e criação de arquivos (no layout novo: Criar e editar arquivos). As 4 skills da Anthropic (3, 4, 7 e 10) você liga na sua lista de skills. As outras você sobe como ZIP: clique em Plugins na barra lateral (ou abra claude.ai/plugins), depois em Add → Upload plugin. Se a sua barra lateral ainda mostra Customize, o caminho é Customize → Skills → + → Create skill → Upload a skill.</p>
+<p>No Claude Code: cada skill tem um comando. Os que começam com /plugin você digita dentro do Claude Code. Os que começam com claude, npx ou git você roda no terminal. Depois de instalar, feche e abra o Claude Code de novo.</p>
+<p>As skills 6, 8 e 9 foram feitas pro Claude Code: dependem de recursos que só existem nele, como rodar programas no seu computador ou guardar arquivos na pasta do projeto.</p>
+<p>As 10 skills, uma por uma</p>
+<h2>01 · 1 · i-have-adhd</h2>
+<p>Respostas direto ao ponto (de ayghri, licença MIT)</p>
+<p>Faz o Claude começar pela próxima ação, numerar os passos e terminar com um próximo passo concreto. Sem introdução, sem resumo no fim e sem “espero ter ajudado”. São 10 regras curtas.</p>
+<p>No site ou app: baixe o arquivo SKILL.md do repositório (pasta skills/i-have-adhd), coloque numa pasta chamada i-have-adhd, compacte essa pasta em ZIP e suba como explicado na introdução. Depois, ligue a skill na sua lista.</p>
+<div class="lbl2">No Claude Code (no terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add ayghri/i-have-adhd
+claude plugin install i-have-adhd@i-have-adhd</div></div>
+<p>Pra conferir: peça uma explicação qualquer e veja se a resposta começa pela ação e vem com os passos numerados. Pra voltar ao normal na conversa, diga normal mode.</p>
+<h2>02 · 2 · prompt-master</h2>
+<p>Escreve o prompt certo pra outras IAs (de nidhinjs, licença MIT)</p>
+<p>Você diz o que quer e ele monta o prompt pronto pra ferramenta que você vai usar: IA de imagem, de vídeo, de código ou outro chat. Tem perfis de mais de 30 ferramentas e, pra uma que ele não conhece, faz 4 perguntas antes de escrever.</p>
+<p>No site ou app (o caminho que o autor recomenda): no GitHub, clique em Code → Download ZIP e suba o ZIP.</p>
+<div class="lbl2">No Claude Code (no terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">mkdir -p ~/.claude/skills
+git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master</div></div>
+<p>Pra testar: use o prompt-master e escreve um prompt pra uma IA de imagem criar a capa do meu vídeo sobre [tema].</p>
+<h2>03 · 3 · doc-coauthoring</h2>
+<p>Documentos longos em três etapas (da Anthropic, já vem no Claude)</p>
+<p>Escreve com você guias, propostas e documentos de decisão em três etapas: contexto (ele pergunta o que precisa saber), estrutura (monta e refina seção por seção) e teste do leitor (confere se alguém sem o seu contexto entende o texto).</p>
+<p>No site ou app: já vem no Claude. Abra a sua lista de skills e ligue a doc-coauthoring.</p>
+<div class="lbl2">No Claude Code: instala as 4 da Anthropic de uma vez (3, 4, 7 e 10)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add anthropics/skills
+/plugin install example-skills@anthropic-agent-skills</div></div>
+<p>Pra testar: vamos escrever juntos uma proposta pro meu cliente usando a doc-coauthoring.</p>
+<h2>04 · 4 · canvas-design</h2>
+<p>Pôsteres e peças visuais (da Anthropic, já vem no Claude)</p>
+<p>Cria pôsteres, capas e peças estáticas com um conceito visual por trás, e entrega em PNG ou PDF, sem abrir outro programa. A própria skill manda criar arte original, sem copiar o trabalho de outros artistas.</p>
+<p>No site ou app: ligue a canvas-design na sua lista de skills. No Claude Code: vem junto no plugin do passo 3.</p>
+<div class="lbl2">Pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a skill canvas-design e crie um pôster vertical em PDF pra minha aula ao vivo de quinta às 20h, sobre [tema]. Visual escuro, com destaque em amarelo.</div></div>
+<h2>05 · 5 · copywriting</h2>
+<p>Texto pra página de vendas (de coreyhaines31, licença MIT)</p>
+<p>Escreve ou reescreve o texto de páginas: início, página de vendas, preços e funcionalidades. Ajuda a escolher o título, a promessa e o texto do botão, e pede que toda afirmação tenha como ser comprovada.</p>
+<p>Ela faz parte do pacote marketingskills, que tem outras skills de marketing. No site ou app: baixe o ZIP do repositório (Code → Download ZIP), descompacte, pegue só a pasta skills/copywriting, compacte essa pasta em ZIP e suba.</p>
+<div class="lbl2">No Claude Code (no terminal, precisa do Node.js)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add coreyhaines31/marketingskills --skill copywriting</div></div>
+<p>Quer o pacote inteiro de marketing? Troque --skill copywriting por --all e ele instala todas as skills do pacote.</p>
+<h2>06 · 6 · brag</h2>
+<p>Vídeo curto de lançamento do seu projeto (de latent-spaces, licença MIT, só no Claude Code)</p>
+<p>Olha o projeto que você criou e monta um vídeo curto de lançamento, com música, movimento e o texto pra postar. Tudo sai numa pasta brag-output/, com o vídeo brag.mp4.</p>
+<p>Precisa de três programas no computador: Node.js 22 ou mais novo, FFmpeg e o Hyperframes (o npx hyperframes doctor confere se está tudo certo).</p>
+<div class="lbl2">No Claude Code (dentro dele)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add latent-spaces/brag
+/plugin install brag@brag</div></div>
+<p>Depois, dentro da pasta do projeto, peça: let&#x27;s /brag. O narrador vem desligado; pra ligar, use /brag --voice.</p>
+<h2>07 · 7 · frontend-design</h2>
+<p>Páginas e apps que não parecem modelo pronto (da Anthropic, já vem no Claude)</p>
+<p>Guia o Claude nas escolhas de visual quando ele cria uma página, um app ou uma tela: direção de estilo, tipografia e detalhes que fogem do padrão genérico de IA.</p>
+<p>No site ou app: ligue a frontend-design na sua lista de skills. No Claude Code: vem junto no plugin do passo 3.</p>
+<div class="lbl2">Pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a skill frontend-design e crie a página de inscrição do meu webinar sobre [tema], com título, 3 benefícios e um botão &quot;Reservar minha vaga&quot;. Nada com cara de modelo pronto.</div></div>
+<h2>08 · 8 · planning-with-files</h2>
+<p>Projetos de vários dias sem perder o fio (de OthmanAdi, licença MIT)</p>
+<p>Guarda o trabalho em três arquivos na pasta do projeto: task_plan.md (o plano e o próximo passo), findings.md (o que foi descoberto e decidido) e progress.md (o que já rodou e o resultado). Quando a conversa fica longa ou você volta outro dia, o Claude retoma por eles.</p>
+<div class="lbl2">No Claude Code (dentro dele)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add OthmanAdi/planning-with-files
+/plugin install planning-with-files@planning-with-files</div></div>
+<p>Pra começar ou retomar um plano: /planning-with-files:plan. Pra ver o andamento: /planning-with-files:status.</p>
+<h2>09 · 9 · claude-mem</h2>
+<p>Memória entre sessões (de thedotmack, licença Apache 2.0)</p>
+<p>Registra o que acontece em cada sessão e traz esse contexto pras próximas: você abre uma conversa nova e o Claude já sabe onde vocês pararam.</p>
+<p>A memória fica no seu computador, na pasta ~/.claude-mem. A sincronização na nuvem só liga se você quiser. Ele manda dados anônimos de uso por padrão; pra desligar, rode npx claude-mem telemetry disable no terminal.</p>
+<div class="lbl2">No Claude Code (dentro dele)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add thedotmack/claude-mem
+/plugin install claude-mem</div></div>
+<p>Feche e abra o Claude Code de novo. O contexto das sessões anteriores aparece sozinho nas novas.</p>
+<h2>10 · 10 · skill-creator</h2>
+<p>Cria as suas próprias skills (da Anthropic, já vem no Claude)</p>
+<p>Você explica um processo que repete toda semana e ele transforma em uma skill nova, com o SKILL.md pronto. Também melhora skills que você já tem e testa se elas funcionam.</p>
+<p>No site ou app: ligue a skill-creator na sua lista de skills. No Claude Code: vem junto no plugin do passo 3.</p>
+<div class="lbl2">Pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a skill-creator pra transformar este processo numa skill: toda segunda eu [descreva o passo a passo, o que entra e o que tem que sair no fim]. Me faça as perguntas que faltarem antes de criar.</div></div>
+<p>Leia o SKILL.md que ele criar e peça ajustes até ficar do seu jeito. Depois é só usar a skill nova pelo nome.</p>
+<p>Pra tirar o máximo
+Não ligue tudo de uma vez</p>
+<p>Comece pelas 4 que já vêm e por uma de fora. Com poucas skills ligadas, fica mais fácil perceber o que cada uma muda.</p>
+<p>Chame pelo nome</p>
+<p>O Claude escolhe a skill sozinho quando o pedido combina, mas escrever use a skill X no começo garante que ela entra.</p>
+<p>Só instale de quem você confia</p>
+<p>Uma skill é um conjunto de instruções que o Claude segue. Prefira as do repositório oficial do autor, como os links abaixo, e dê uma olhada no SKILL.md antes de subir.</p>
+<p>DICA DO GUTIN</p>
+<p>A skill que mais muda o jogo é a skill-creator, e ela já está no seu Claude. Pegue a tarefa que você mais repete na semana, explique como você faz e peça pra ele virar uma skill. Na próxima vez, o Claude já faz do seu jeito.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://github.com/ayghri/i-have-adhd">1 · i-have-adhd GitHub (ayghri)</a><span>github.com</span></li><li><a href="https://github.com/nidhinjs/prompt-master">2 · prompt-master GitHub (nidhinjs)</a><span>github.com</span></li><li><a href="https://github.com/anthropics/skills">3, 4, 7 e 10 · skills da Anthropic GitHub (anthropics/skills)</a><span>github.com</span></li><li><a href="https://github.com/coreyhaines31/marketingskills">5 · copywriting GitHub (coreyhaines31/marketingskills)</a><span>github.com</span></li><li><a href="https://github.com/latent-spaces/brag">6 · brag GitHub (latent-spaces)</a><span>github.com</span></li><li><a href="https://github.com/OthmanAdi/planning-with-files">8 · planning-with-files GitHub (OthmanAdi)</a><span>github.com</span></li><li><a href="https://github.com/thedotmack/claude-mem">9 · claude-mem GitHub (thedotmack)</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
