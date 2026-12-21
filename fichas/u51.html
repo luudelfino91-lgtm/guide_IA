@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u51 · O seu time de conteúdo com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O seu time de conteúdo com o Claude</h1><p class="meta-line"><span class="id">u51</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u51/obrigado">ver original</a></p><div class="raw"><p>A ideia: em vez de começar cada post do zero, você monta um time de 7 agentes no Claude, cada um com uma função. Um acha os Reels que explodiram no seu nicho, outro guarda como eles começam, outro escolhe o tema, o Claude escreve o roteiro, monta os slides e revisa. No fim, você aprova. Depois de publicado, um agente lê os números e anota a lição pro próximo.</p>
+<p>Onde roda: no Claude Code, que vem nos planos pagos do Claude (a partir do Pro). Cada agente é um arquivo de texto numa pasta, o que a Anthropic chama de subagente. A pesquisa usa o Apify, um serviço que busca os dados públicos dos Reels (o plano grátis dá US$ 5 de uso por mês).</p>
+<p>O que o sistema não faz: não posta, não comenta e não mexe na sua conta. Ele pesquisa e cria. Quem aprova e publica é você.</p>
+<p>O passo a passo</p>
+<h2>01 · 1. Crie a pasta do sistema</h2>
+<p>Tudo num lugar só</p>
+<p>Instale o Claude Code (o passo a passo oficial está nos links do fim), crie uma pasta chamada conteudo no seu computador e abra o Claude Code nela. A estrutura final fica assim:</p>
+<div class="lbl2">A pasta do sistema</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">conteudo/
+├── CLAUDE.md
+├── perfis.txt
+├── referencias/virais.md
+├── ganchos.md
+├── calendario.md
+├── roteiros/
+├── pecas/
+├── metricas/
+├── licoes.md
+└── .claude/agents/</div></div>
+<p>O CLAUDE.md diz quem você é, seu público, seu tom e suas cores. O perfis.txt tem os perfis que você quer estudar. Os outros arquivos são preenchidos pelos agentes: os virais, o banco de ganchos, o calendário, os roteiros, os slides prontos (pecas/), os seus números (metricas/) e as lições (licoes.md). Os 7 agentes ficam em .claude/agents/.</p>
+<p>Não precisa criar na mão: o pedido do próximo passo monta tudo e te entrevista pra escrever o CLAUDE.md.</p>
+<h2>02 · 2. Monte a base com um pedido</h2>
+<p>Pedido 1 · preparar</p>
+<p>Cole no Claude Code, dentro da pasta conteudo:</p>
+<div class="lbl2">Pedido 1 · preparar a pasta</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria nesta pasta a estrutura do meu sistema de conteúdo:
+- CLAUDE.md, perfis.txt, referencias/virais.md, ganchos.md, calendario.md, licoes.md;
+- as pastas roteiros/, pecas/ e metricas/;
+- a pasta .claude/agents/.
+
+Depois me faz 8 perguntas, uma de cada vez, pra preencher o CLAUDE.md: o que eu faço, quem é o meu público, o que ele quer resolver, o meu tom de voz, palavras que eu uso e que eu não uso, as cores e a fonte da minha marca, o meu @ e os formatos que eu publico.</div></div>
+<p>Depois, escreva no perfis.txt de 5 a 10 perfis do seu nicho, um @ por linha: gente que fala com o mesmo público que você.</p>
+<h2>03 · 3. Ligue o Apify</h2>
+<p>A ponte dos dados públicos</p>
+<p>Crie uma conta grátis em apify.com. No Claude Code, digite /plugin install apify e confirme a instalação pra você (user scope).</p>
+<p>Depois digite /mcp, abra o item plugin:apify:apify, escolha Enable, abra de novo e escolha Authenticate. Entre na sua conta do Apify e clique em Allow access. A tela avisa que o app não foi verificado: segundo a documentação do próprio Apify, isso é esperado.</p>
+<p>Custo: o coletor de Reels cobra uns US$ 0,0026 por Reel no plano grátis (valor de dezembro de 2026). Com 8 perfis e 12 Reels cada, são 96 Reels por rodada, uns 25 centavos de dólar.</p>
+<h2>04 · 4. Crie o agente de pesquisa</h2>
+<p>Agente 1 · acha os virais</p>
+<p>Cada agente é um arquivo .md dentro de .claude/agents/. Crie .claude/agents/pesquisa.md com o texto abaixo (ou peça: &quot;cria este agente&quot; e cole). O Claude Code percebe o arquivo novo sozinho, sem reiniciar.</p>
+<p>O &quot;normal&quot; é a mediana das views do próprio perfil: um Reel com 50 mil views numa conta que costuma fazer 5 mil vale mais que um de 200 mil numa conta que faz 300 mil.</p>
+<div class="lbl2">.claude/agents/pesquisa.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: pesquisa
+description: Acha os Reels que foram muito acima do normal nos perfis de perfis.txt. Use quando eu pedir pesquisa, virais ou referências.
+---
+
+Você é o agente de pesquisa do meu time de conteúdo.
+
+1. Lê os perfis de perfis.txt.
+2. Usa o Apify (o coletor &quot;Instagram Reel Scraper&quot;) pra pegar os últimos 12 Reels de cada perfil, com views, data, legenda e transcrição.
+3. Calcula o normal de cada perfil: a mediana das views desses 12 Reels.
+4. Marca como viral o Reel dos últimos 14 dias que passou de 3 vezes o normal do próprio perfil.
+5. Escreve em referencias/virais.md, do maior pro menor: perfil, link, views, quantas vezes passou do normal, o tema em poucas palavras e a primeira frase do vídeo.
+
+Regras: só dados públicos; nunca baixa nem guarda o vídeo; se um perfil não vier, pula e avisa no fim; nunca inventa número.</div></div>
+<h2>05 · 5. O agente de ganchos</h2>
+<p>Agente 2 · o banco de ganchos</p>
+<p>Guarda como cada viral começa. É ele que faz o roteiro nunca começar do zero.</p>
+<div class="lbl2">.claude/agents/ganchos.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: ganchos
+description: Guarda no banco de ganchos como cada viral começa. Use depois da pesquisa.
+---
+
+Você é o agente de ganchos.
+
+1. Lê referencias/virais.md.
+2. Pra cada viral, anota em ganchos.md: a primeira frase (o gancho), o tipo (lista, novidade, opinião, antes e depois, erro comum, pergunta) e por que ele prende, em uma frase.
+3. Não repete gancho que já está no banco.
+
+Regra: o banco serve pra estudar a estrutura. Os roteiros nunca copiam a frase de ninguém.</div></div>
+<h2>06 · 6. O agente de estratégia</h2>
+<p>Agente 3 · o próximo tema</p>
+<p>Cruza o que deu certo lá fora com o que você ainda não fez e monta a semana.</p>
+<div class="lbl2">.claude/agents/estrategia.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: estrategia
+description: Escolhe o próximo tema do calendário com base nos virais e no que eu ainda não fiz. Use quando eu pedir o próximo tema ou a semana.
+---
+
+Você é o agente de estratégia.
+
+1. Lê referencias/virais.md, ganchos.md, calendario.md, licoes.md e o CLAUDE.md.
+2. Propõe 5 temas pra semana: o que deu certo lá fora, combina com o meu público e eu ainda não fiz.
+3. Pra cada tema: o formato (carrossel ou Reel), o gancho de referência do banco e por que agora.
+4. Nada que esteja na lista de evitar do licoes.md.
+5. Escreve em calendario.md (Seg a Sex) com a etiqueta IDEIA e me pergunta qual vira o PRÓXIMO.</div></div>
+<h2>07 · 7. O agente de roteiro</h2>
+<p>Agente 4 · escreve e checa</p>
+<p>Escreve com um gancho que já funcionou, nas suas palavras, e tira todo dado sem fonte.</p>
+<div class="lbl2">.claude/agents/roteiro.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: roteiro
+description: Escreve o roteiro do tema marcado como PRÓXIMO, com um gancho que já deu certo. Use quando eu pedir o roteiro.
+---
+
+Você é o agente de roteiro.
+
+1. Lê o tema PRÓXIMO em calendario.md, o gancho de referência em ganchos.md e o meu tom no CLAUDE.md.
+2. Escreve um gancho novo, com as minhas palavras, na mesma estrutura do gancho que deu certo.
+3. Carrossel: até 10 slides, um título curto e uma frase por slide, e o último com o meu pedido de comentário. Reel: até 1 minuto e meio de fala, em blocos (gancho, contexto, passo a passo, pedido).
+4. Checagem: lista cada número, data, nome de recurso ou afirmação do roteiro e diz de onde veio. O que não tiver fonte sai ou é reescrito sem o dado.
+5. Salva em roteiros/ com a data e o tema no nome.</div></div>
+<h2>08 · 8. O agente de montagem</h2>
+<p>Agente 5 · os slides</p>
+<p>Monta o carrossel no estilo da sua marca. Na primeira vez, o Claude Code pode pedir pra instalar uma ferramenta que transforma a página em imagem: leia o que ele vai instalar e aprove.</p>
+<p>Reel com você na câmera: ele entrega o roteiro em tópicos pra você gravar.</p>
+<div class="lbl2">.claude/agents/montagem.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: montagem
+description: Monta os slides do carrossel a partir do roteiro aprovado, no estilo da minha marca. Use quando eu pedir pra montar.
+---
+
+Você é o agente de montagem.
+
+1. Lê o roteiro e as cores, a fonte e o @ do CLAUDE.md.
+2. Monta cada slide como uma página HTML de 1080x1350, todos com o mesmo estilo: mesma fonte, mesmas cores, mesmas margens, o meu @ no rodapé.
+3. Gera uma imagem PNG de cada slide em pecas/&lt;data-tema&gt;/ (instala o que precisar pra gerar as imagens e me avisa o que instalou).
+4. Se o formato for Reel com câmera, não monta nada: entrega o roteiro em tópicos curtos pra eu gravar.</div></div>
+<h2>09 · 9. O agente de revisão</h2>
+<p>Agente 6 · refaz o que quebrou</p>
+<p>Olha slide por slide, manda refazer o que saiu da margem e só então escreve a legenda.</p>
+<div class="lbl2">.claude/agents/revisao.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: revisao
+description: Revisa cada slide montado e refaz o que quebrou. Use depois da montagem.
+---
+
+Você é o agente de revisão.
+
+1. Abre cada imagem de pecas/&lt;data-tema&gt;/.
+2. Confere: texto saindo da margem ou cortado, acento errado, palavra quebrada no meio, letra pequena demais pra ler no celular, slide diferente do resto.
+3. O que quebrou volta pra montagem e é gerado de novo. Repete até passar.
+4. Só então escolhe a capa mais forte e escreve a legenda: gancho, resumo em 2 frases e o pedido de comentário.
+5. Me entrega a lista do que corrigiu e para. Nada é publicado.</div></div>
+<h2>10 · 10. Rode o time e aprove</h2>
+<p>Você diz que sim</p>
+<p>Com os agentes criados, cole o pedido abaixo. Ele chama um agente de cada vez e para na sua aprovação. Gostou? Você mesmo posta no Instagram, no Facebook e no TikTok.</p>
+<div class="lbl2">Pedido 2 · rodar o time</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Roda o meu time de conteúdo, um agente de cada vez, e para quando chegar na minha aprovação:
+
+1. pesquisa → 2. ganchos → 3. estrategia (me pergunta o tema PRÓXIMO) → 4. roteiro → 5. montagem → 6. revisao.
+
+No fim, me mostra os slides, a legenda e a lista do que foi corrigido, e pergunta: &quot;Aprovado ou editar?&quot;. Se eu disser editar, volta pro agente certo. Você nunca publica nada: quem posta sou eu.</div></div>
+<h2>11 · 11. Guarde os números da semana</h2>
+<p>Pro agente de análise</p>
+<p>Uma vez por semana, copie os números dos seus posts do painel do Instagram (Insights) pra um arquivo em metricas/, assim:</p>
+<div class="lbl2">metricas/semana.csv</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">data,link,formato,tema,views,curtidas,comentarios,salvamentos,compartilhamentos
+2026-12-15,https://www.instagram.com/p/...,carrossel,Novidades da Anthropic,,,,,</div></div>
+<p>Pode colar só os posts da semana. Quanto mais semanas no arquivo, melhores as lições.</p>
+<h2>12 · 12. O agente de análise</h2>
+<p>Agente 7 · aprende com os números</p>
+<p>Crie .claude/agents/analise.md com o texto abaixo. Depois peça: &quot;roda a análise da semana&quot;. O licoes.md atualizado entra na próxima rodada da estratégia.</p>
+<div class="lbl2">.claude/agents/analise.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: analise
+description: Lê os números dos meus posts, aprende o que funcionou e atualiza o licoes.md. Use quando eu pedir a análise da semana.
+---
+
+Você é o agente de análise.
+
+1. Lê os arquivos de metricas/ (os números que eu colei do painel do Instagram) e o calendario.md.
+2. Cruza cada post com o tema, o formato e o tipo de gancho.
+3. Compara com a mediana dos meus próprios posts: o que ficou bem acima e o que ficou bem abaixo.
+4. Atualiza o licoes.md em duas listas: FUNCIONOU (fica) e EVITAR (fora), cada item com o post de exemplo.
+5. Nunca tira conclusão de um post só: escreve &quot;hipótese&quot; quando tiver menos de 3 exemplos.</div></div>
+<p>Bônus: pra render mais
+Estudar, não copiar</p>
+<p>O banco de ganchos guarda a estrutura (lista, novidade, opinião). O roteiro sempre reescreve com as suas palavras e a sua experiência. Nunca baixe nem reposte vídeo de ninguém.</p>
+<p>Comece com um agente</p>
+<p>Não precisa montar os 7 no primeiro dia. Comece pela pesquisa e pelos ganchos: só o banco de ganchos já muda a forma como você começa um post.</p>
+<p>O seu perfil na lista</p>
+<p>Ponha o seu @ no perfis.txt. Assim a pesquisa também mostra quais Reels seus passaram do seu próprio normal.</p>
+<p>DICA DO GUTIN</p>
+<p>O segredo não está no agente de pesquisa, está no licoes.md. Toda semana ele fica um pouco mais esperto: o que funcionou volta pra estratégia, e o que não funcionou nunca mais entra no calendário. Em um mês, o seu time conhece o seu público melhor que qualquer achismo. E a última palavra é sempre sua.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes do Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude claude.com</a><span>claude.com</span></li><li><a href="https://docs.apify.com/integrations/claude-code-cli">Apify no Claude Code Documentação do Apify</a><span>docs.apify.com</span></li><li><a href="https://apify.com/apify/instagram-reel-scraper">Instagram Reel Scraper Apify Store</a><span>apify.com</span></li><li><a href="https://apify.com/pricing">Planos do Apify apify.com</a><span>apify.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

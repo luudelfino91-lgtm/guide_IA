@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u49 · O mapa de instalação do Claude Code pra 2027</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O mapa de instalação do Claude Code pra 2027</h1><p class="meta-line"><span class="id">u49</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u49/obrigado">ver original</a></p><div class="raw"><p>O Claude Code fica muito melhor quando você instala as peças certas. São três tipos, e vale entender antes de sair instalando:</p>
+<p>Plugin é um pacote: junta skills, agentes, automações e conexões, e instala tudo de uma vez. Ele é instalado de dentro do Claude Code, com o comando /plugin, a partir de um marketplace (um catálogo de plugins).</p>
+<p>Skill é um arquivo chamado SKILL.md com instruções e passos que o Claude usa quando a tarefa pede. É como uma receita que ele guarda e reusa.</p>
+<p>MCP server é uma conexão: liga o Claude a um app ou a uma fonte de dados, como um navegador, o n8n ou uma planilha. Você adiciona com claude mcp add no terminal.</p>
+<p>Todas as ferramentas abaixo são grátis e de código aberto. O uso do Claude e os serviços que você conectar (como o n8n na nuvem) podem ter custo à parte. Os comandos com / você digita dentro do Claude Code; os outros, no terminal. Leia o README de cada projeto antes e teste numa pasta de exemplo antes de conectar contas de verdade.</p>
+<p>Os 11 times, um por um</p>
+<h2>01 · Memória: Claude-Mem</h2>
+<p>Leva as decisões da semana passada pra próxima sessão</p>
+<p>Grava o que o Claude fez em cada sessão, resume e traz esse contexto de volta quando você abre o projeto de novo. Assim ele não começa do zero toda vez. A memória fica no seu computador, na pasta ~/.claude-mem.</p>
+<p>Atenção: as estatísticas anônimas de uso vêm ligadas. Pra desligar, rode npx claude-mem telemetry disable no terminal.</p>
+<div class="lbl2">Dentro do Claude Code (2 comandos)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add thedotmack/claude-mem
+/plugin install claude-mem</div></div>
+<p>Outra forma, pelo terminal: npx claude-mem install. Link: github.com/thedotmack/claude-mem</p>
+<h2>02 · Pesquisa: Playwright MCP</h2>
+<p>Abre o site de verdade e confere docs, preços e páginas ao vivo</p>
+<p>Dá ao Claude um navegador de verdade: ele abre páginas, clica, preenche e lê o que está no ar agora, em vez de chutar com base no que lembra. É da Microsoft.</p>
+<p>Depois de instalar, peça algo como: abre a página de preços do site X e me diz o valor de cada plano hoje.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add playwright -- npx @playwright/mcp@latest</div></div>
+<p>Também está no marketplace oficial do Claude Code, com o nome playwright. Link: github.com/microsoft/playwright-mcp</p>
+<h2>03 · Construção: Superpowers</h2>
+<p>Planeja antes de o Claude escrever o código</p>
+<p>Um conjunto de skills que muda o jeito de trabalhar: antes de construir, o Claude faz perguntas pra entender o que você quer, escreve um plano e só depois parte pro código, testando cada parte.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install superpowers@claude-plugins-official</div></div>
+<p>Link: github.com/obra/superpowers</p>
+<h2>04 · Agentes: Agency Agents</h2>
+<p>Especialistas prontos, cada um com uma função</p>
+<p>Uma coleção de agentes especialistas (design, marketing, vendas, suporte, programação...). Exemplo do carrossel: o Brand Guardian revisa se o seu texto está no tom e na identidade da sua marca.</p>
+<p>Depois de instalar, é só pedir: use o Brand Guardian pra revisar o tom e a clareza deste texto.</p>
+<div class="lbl2">No terminal (baixa e instala no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/msitarzewski/agency-agents.git
+cd agency-agents
+./scripts/install.sh --tool claude-code</div></div>
+<p>Prefere não usar terminal? O projeto tem um app de computador que instala com um clique (agencyagents.app). Link: github.com/msitarzewski/agency-agents</p>
+<h2>05 · Automação: n8n-MCP</h2>
+<p>Monta e testa fluxos do n8n conversando com o Claude</p>
+<p>Conecta o Claude ao n8n, a ferramenta de automação. Ele consulta como cada bloco funciona, monta o fluxo, valida e testa. Exemplo do carrossel: um fluxo que manda os leads novos pro Slack.</p>
+<p>A configuração abaixo dá acesso à documentação dos blocos. Pra ele criar e editar fluxos na sua conta, acrescente o endereço e a chave da API do seu n8n (o passo a passo está no link). Tenha cópia dos fluxos importantes e não edite um fluxo no n8n enquanto o Claude mexe nele.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add n8n-mcp -e MCP_MODE=stdio -e LOG_LEVEL=error -e DISABLE_CONSOLE_OUTPUT=true -- npx n8n-mcp</div></div>
+<p>Passo a passo oficial pro Claude Code: github.com/czlonkowski/n8n-mcp, no arquivo docs/CLAUDE_CODE_SETUP.md</p>
+<h2>06 · Vídeo: HyperFrames</h2>
+<p>Corta vídeo curto e põe legenda animada</p>
+<p>Editor de vídeo de código aberto da HeyGen. Pelo Claude Code, você pede o vídeo, solta a sua gravação e ajusta por conversa: título maior, corte mais rápido, legenda nova.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add heygen-com/hyperframes</div></div>
+<p>Na lista que aparece, escolha Core Skills. Também está no marketplace oficial do Claude Code, com o nome hyperframes. Link: github.com/heygen-com/hyperframes</p>
+<h2>07 · Marketing: Marketing Skills</h2>
+<p>SEO, textos que vendem e conversão</p>
+<p>Dezenas de skills de marketing: auditoria de SEO, texto de página, e-mail, anúncios, conversão. Exemplo do carrossel: auditar a SEO de uma landing page e reescrever o título.</p>
+<div class="lbl2">Dentro do Claude Code (2 comandos)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add coreyhaines31/marketingskills
+/plugin install marketing-skills</div></div>
+<p>Também dá pra instalar pelo terminal, com o npx skills (comando completo no link). Link: github.com/coreyhaines31/marketingskills</p>
+<h2>08 · Escritório: document-skills</h2>
+<p>Word, planilhas, apresentações e PDFs</p>
+<p>As skills oficiais da Anthropic pra criar e editar arquivos do Word (.docx), planilhas (.xlsx), apresentações (.pptx) e PDFs.</p>
+<p>Depois de instalar, peça: use a skill de PDF pra extrair os campos deste formulário.</p>
+<div class="lbl2">Dentro do Claude Code (2 comandos)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills</div></div>
+<p>Link: github.com/anthropics/skills</p>
+<h2>09 · Design de telas: Impeccable</h2>
+<p>Sites e landing pages caprichados que funcionam no celular</p>
+<p>Ensina o Claude a desenhar telas com cara profissional e traz comandos de revisão: o critique dá nota pro design e diz o que corrigir primeiro, e o audit confere acessibilidade, velocidade e se a página se adapta ao celular.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx impeccable install</div></div>
+<p>Também dá pra instalar como plugin, dentro do Claude Code (passo a passo no link). Link: github.com/pbakaus/impeccable</p>
+<h2>10 · Usuário avançado: ccusage</h2>
+<p>Quanto você gasta de tokens, por dia</p>
+<p>Lê os registros que o Claude Code guarda no seu computador e mostra relatórios por dia, semana, mês e sessão, com os tokens usados e uma estimativa de custo.</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx ccusage@latest claude daily</div></div>
+<p>Link: github.com/ccusage/ccusage</p>
+<h2>11 · Segurança: skill-creator</h2>
+<p>Testa uma skill e mostra onde ela erra</p>
+<p>A skill oficial da Anthropic pra criar e melhorar skills. Ela roda testes com tarefas de exemplo e compara os resultados, pra você ver onde a skill acerta e onde erra antes de confiar nela.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install skill-creator@claude-plugins-official</div></div>
+<p>Link: github.com/anthropics/skills (pasta skills/skill-creator)</p>
+<p>Bônus: comece com 2 times
+Dono ou gestor: Memória + Automação</p>
+<p>Claude-Mem + n8n-MCP. Exemplo: mandar os leads do CRM pro Slack, separados por região.</p>
+<p>Criador: Memória + Vídeo</p>
+<p>Claude-Mem + HyperFrames. Exemplo: manter a voz da sua marca numa série de Reels.</p>
+<p>Quem cria com IA: Construção + Pesquisa</p>
+<p>Superpowers + Playwright MCP. Exemplo: conferir a documentação antes de planejar uma função.</p>
+<p>Crescimento: Pesquisa + Marketing</p>
+<p>Playwright MCP + Marketing Skills. Exemplo: conferir uma página no ar e testar um título novo.</p>
+<p>Revisão humana sempre</p>
+<p>Plugin e skill rodam no seu computador. Instale só de quem você confia, confira os fatos e as permissões e teste antes de qualquer coisa ir pro ar.</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale os 11 de uma vez. Cada plugin ligado ocupa um pouco do contexto do Claude em toda conversa, mesmo quando você não usa. Escolha o seu par, use por uma semana e só depois acrescente o próximo time. Pra ver o que está instalado, digite /plugin dentro do Claude Code.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/plugins/overview">O que é um plugin Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/plugins/install">Instalar e gerenciar plugins Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar MCP servers Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://github.com/thedotmack/claude-mem">Claude-Mem GitHub</a><span>github.com</span></li><li><a href="https://github.com/microsoft/playwright-mcp">Playwright MCP GitHub</a><span>github.com</span></li><li><a href="https://github.com/obra/superpowers">Superpowers GitHub</a><span>github.com</span></li><li><a href="https://github.com/msitarzewski/agency-agents">Agency Agents GitHub</a><span>github.com</span></li><li><a href="https://github.com/czlonkowski/n8n-mcp">n8n-MCP GitHub</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames GitHub</a><span>github.com</span></li><li><a href="https://github.com/coreyhaines31/marketingskills">Marketing Skills GitHub</a><span>github.com</span></li><li><a href="https://github.com/anthropics/skills">document-skills e skill-creator GitHub da Anthropic</a><span>github.com</span></li><li><a href="https://github.com/pbakaus/impeccable">Impeccable GitHub</a><span>github.com</span></li><li><a href="https://github.com/ccusage/ccusage">ccusage GitHub</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

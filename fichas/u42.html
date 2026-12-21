@@ -1,0 +1,193 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u42 · O canal no YouTube sem aparecer com 7 agentes de IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O canal no YouTube sem aparecer com 7 agentes de IA</h1><p class="meta-line"><span class="id">u42</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u42/obrigado">ver original</a></p><div class="raw"><p>A ideia: uma ideia entra e um vídeo completo sai. Sete agentes trabalham em linha, cada um com uma tarefa só: o Pesquisador acha os temas, o Roteirista escreve, o agente de Visuais prepara as cenas, o de Voz cria a narração, o de Edição monta o vídeo, o de Miniatura cria a capa e o de Publicação prepara o envio.</p>
+<p>Como funciona por dentro: tudo roda no seu computador, dentro do Claude Code. Cada agente é um subagente: um arquivo de texto com as instruções dele, que o Claude Code chama na hora certa. O vídeo é montado pelo ffmpeg e a legenda sai do faster-whisper, dois programas gratuitos.</p>
+<p>A verdade antes de começar: o Claude pesquisa, escreve, organiza e monta, mas não gera imagem nem voz. As imagens saem de um gerador de imagem e a voz da ElevenLabs. Nada vai pro ar sem você aprovar. E ninguém garante views nem dinheiro: o YouTube não paga conteúdo feito em massa e repetitivo, então o que faz o canal crescer continua sendo ideia boa, informação certa e constância.</p>
+<p>Montando o canal</p>
+<h2>01 · O que você precisa</h2>
+<p>Antes de começar</p>
+<p>Claude Code: é ele que monta e toca os 7 agentes. Precisa de uma assinatura do Claude (os planos estão em claude.com/pricing). No Mac ou no Linux, instale colando no Terminal o comando abaixo; no Windows, o comando está na página de instalação, nos links do fim do guia.</p>
+<p>Homebrew (no Mac), o instalador de programas que o Claude Code usa pra baixar o ffmpeg, o programa gratuito que monta o vídeo. Se você não tem, o Claude Code te mostra como instalar.</p>
+<p>Um gerador de imagem (Nano Banana no Gemini, ou o ChatGPT) e, se quiser voz automática, uma conta na ElevenLabs. O Claude escreve, organiza e monta; imagem e voz saem dessas ferramentas.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · Monte a pasta do canal</h2>
+<p>Uma mensagem só</p>
+<p>Crie uma pasta vazia chamada canal-sem-aparecer, abra o Claude Code dentro dela (no Terminal: cd canal-sem-aparecer e depois claude) e cole a mensagem abaixo.</p>
+<p>Ele te faz umas perguntas sobre o canal, instala as ferramentas, cria os dois programinhas (legenda e miniatura) e escreve a regra que chama os 7 agentes na ordem.</p>
+<div class="lbl2">Cole no Claude Code, dentro da pasta canal-sem-aparecer</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vamos montar nesta pasta um canal no YouTube sem aparecer, tocado por 7 agentes. Eu não programo: explique cada passo em português simples e peça minha confirmação antes de instalar qualquer coisa.
+
+1. Crie as pastas: ideias, videos, musica, ferramentas.
+
+2. Crie o arquivo canal.txt e me ajude a preencher, me fazendo uma pergunta de cada vez:
+NICHO= (o assunto do canal)
+PUBLICO= (pra quem é)
+TOM= (ex.: curioso, calmo, direto)
+DURACAO= (minutos por vídeo, ex.: 8)
+CANAIS_DE_REFERENCIA= (2 ou 3 canais do nicho que eu gosto)
+ESTILO_VISUAL= (ex.: fotografia realista, ilustração 3D)
+
+3. Instale o ffmpeg pelo Homebrew (brew install ffmpeg). É ele que monta o vídeo.
+
+4. Crie um ambiente Python na pasta (.venv) e instale nele o faster-whisper e o pillow.
+
+5. Escreva ferramentas/legendar.py: ele recebe um arquivo de áudio, transcreve em português com o WhisperModel(&quot;small&quot;, device=&quot;cpu&quot;, compute_type=&quot;int8&quot;) e salva um arquivo .srt (legenda com os tempos) ao lado do áudio, com frases curtas de no máximo 42 caracteres por linha.
+
+6. Escreva ferramentas/miniatura.py: ele recebe uma imagem, um texto de até 4 palavras e a palavra de destaque, e salva uma miniatura 1280x720 em JPG: imagem recortada pra preencher, um escurecido de um lado, o texto grande em branco com contorno preto e a palavra de destaque numa faixa vermelha. Use uma fonte grossa que exista no computador.
+
+7. Crie o arquivo .env com as linhas ELEVENLABS_API_KEY= e ELEVENLABS_VOICE_ID= (vazias; eu preencho se quiser a voz automática) e garanta que o .env nunca seja mostrado na tela.
+
+8. Crie o CLAUDE.md com esta regra: quando eu escrever &quot;faz um vídeo&quot;, chame os subagentes nesta ordem, um por vez: pesquisador, roteirista, visuais, voz, editor, miniatura, publicador. Pare e espere por mim em três momentos: depois do pesquisador (eu escolho a ideia), depois do visuais (eu gero as imagens) e no fim (eu aprovo). Se algo falhar, me explique o erro em português simples e diga como resolver.
+
+9. Teste o legendar.py com qualquer áudio curto que eu soltar na pasta e me mostre as 5 primeiras legendas.</div></div>
+<h2>03 · Agente 1: Pesquisador</h2>
+<p>Acha ideias de vídeo</p>
+<p>Ele lê o canal.txt, pesquisa na internet o que está em alta no seu nicho, olha o que os canais de referência já fizeram e procura lacunas: perguntas que muita gente faz e ninguém respondeu bem.</p>
+<p>Cole no Claude Code a mensagem abaixo, inteira. Ela cria o arquivo do agente na pasta .claude/agents/. Faça o mesmo com os próximos seis.</p>
+<div class="lbl2">Cole no Claude Code: cria o agente</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/pesquisador.md com exatamente este conteúdo:
+
+---
+name: pesquisador
+description: Pesquisa ideias de vídeo pro canal: assuntos em alta, o que os canais do nicho já fizeram e lacunas de conteúdo. É o primeiro passo.
+tools: WebSearch, WebFetch, Read, Write
+---
+Você é o Pesquisador do canal.
+
+1. Leia o canal.txt (nicho, público, tom e canais de referência).
+2. Pesquise na internet: o que está sendo muito buscado e comentado no nicho agora, os vídeos recentes dos canais de referência e as perguntas que o público faz em fóruns e comentários.
+3. Monte 10 ideias de vídeo. Pra cada uma: título provisório, por que ela faz sentido agora, o que os canais do nicho já fizeram sobre isso, a lacuna (o que ainda falta) e os links de onde você tirou a informação.
+4. Salve em ideias/&lt;data de hoje&gt;.md e me mostre as 10 numeradas, com a sua recomendação das 3 melhores.
+5. Nunca invente número, data ou fato. Se não achou a fonte, não escreva.
+6. Pare e espere eu escolher uma ideia.</div></div>
+<h2>04 · Agente 2: Roteirista</h2>
+<p>Escreve o roteiro</p>
+<p>Ele transforma a ideia escolhida num roteiro em 4 partes: gancho (prende a atenção nos primeiros segundos), história (a ordem em que a ideia é explicada), narração (o texto que vai ser falado) e cenas (o que aparece na tela em cada trecho).</p>
+<div class="lbl2">Cole no Claude Code: cria o agente</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/roteirista.md com exatamente este conteúdo:
+
+---
+name: roteirista
+description: Transforma a ideia escolhida em roteiro completo: gancho, história, narração e cenas. Vem depois do pesquisador.
+tools: WebSearch, WebFetch, Read, Write
+---
+Você é o Roteirista do canal.
+
+1. Crie a pasta videos/&lt;nome-curto-da-ideia&gt;/ e escreva nela o roteiro.md com 4 partes:
+   GANCHO: as 2 ou 3 primeiras frases, que prendem a atenção sem mentir nem exagerar.
+   HISTÓRIA: a ordem dos blocos do vídeo, em tópicos.
+   NARRAÇÃO: o texto completo que vai ser falado, no tom do canal.txt, com umas 150 palavras por minuto da DURACAO. Frases curtas, fáceis de falar em voz alta, sem siglas difíceis.
+   CENAS: a narração dividida em cenas numeradas (cena 01, cena 02...), de 1 a 3 frases cada. Pra cada cena: o trecho exato da narração e a descrição do que aparece na tela.
+2. Todo fato, número ou data da narração tem que ter fonte. Liste as fontes no fim, com link. O que você não confirmar, tire.
+3. Me mostre o gancho e o número de cenas.</div></div>
+<h2>05 · Agente 3: Visuais</h2>
+<p>Prepara as cenas</p>
+<p>A verdade: o Claude não gera imagem. Esse agente escreve o pedido de imagem de cada cena, todos no mesmo estilo, e você gera as imagens num gerador de imagem, como o Nano Banana (no Gemini) ou o ChatGPT. Depois é só salvar com o número da cena.</p>
+<p>Se você já tem fotos ou vídeos próprios, pode salvar na mesma pasta com o mesmo nome e pular o gerador.</p>
+<div class="lbl2">Cole no Claude Code: cria o agente</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/visuais.md com exatamente este conteúdo:
+
+---
+name: visuais
+description: Escreve os pedidos de imagem de cada cena do roteiro e confere se todas as imagens foram salvas. Vem depois do roteirista.
+tools: Read, Write, Bash
+---
+Você é o agente de Visuais do canal.
+
+1. Leia o roteiro.md e o ESTILO_VISUAL do canal.txt.
+2. Crie a pasta cenas/ dentro da pasta do vídeo e escreva cenas/pedidos.md com um pedido de imagem por cena: formato horizontal 16:9, o que aparece, ângulo, luz e o mesmo estilo em todas. Termine cada pedido com: sem texto, sem letras, sem logos.
+3. Me explique: gere cada imagem no gerador que eu preferir e salve como cenas/cena01.png, cena02.png... (o número da cena).
+4. Pare e espere. Quando eu disser que terminei, confira se existe uma imagem pra cada cena e me diga quais faltam.</div></div>
+<h2>06 · Agente 4: Voz</h2>
+<p>Cria a narração</p>
+<p>A verdade: o Claude também não fala. A voz sai da ElevenLabs, um site de vozes com IA. Se você puser a sua chave da ElevenLabs e o código da voz no arquivo .env, o agente gera o áudio sozinho. Sem chave, ele prepara o texto e você cola no site da ElevenLabs e baixa o MP3.</p>
+<p>Os planos e os limites da ElevenLabs estão no site dela, nos links do fim do guia.</p>
+<div class="lbl2">Cole no Claude Code: cria o agente</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/voz.md com exatamente este conteúdo:
+
+---
+name: voz
+description: Prepara o texto da narração e gera o áudio pela ElevenLabs, quando houver chave no .env. Vem depois do visuais.
+tools: Bash, Read, Write
+---
+Você é o agente de Voz do canal.
+
+1. Copie só o texto da NARRAÇÃO do roteiro.md pra narracao.txt, na pasta do vídeo, sem títulos nem números de cena.
+2. Se o .env tiver ELEVENLABS_API_KEY e ELEVENLABS_VOICE_ID preenchidos: gere o áudio com uma chamada POST pra https://api.elevenlabs.io/v1/text-to-speech/&lt;ELEVENLABS_VOICE_ID&gt;, com o cabeçalho xi-api-key, o corpo em JSON com o texto e &quot;model_id&quot;: &quot;eleven_multilingual_v2&quot; (monte o JSON com python3 pra não quebrar nas aspas) e salve como narracao.mp3. Nunca mostre a chave na tela.
+3. Sem chave: me diga pra colar o narracao.txt na ElevenLabs, baixar o MP3 e salvar como narracao.mp3 na pasta do vídeo.
+4. No fim, confira a duração do narracao.mp3 com o ffprobe e me mostre.</div></div>
+<h2>07 · Agente 5: Edição</h2>
+<p>Monta o vídeo</p>
+<p>Ele junta tudo com o ffmpeg: cada imagem fica na tela o tempo do trecho dela, com um zoom lento pra dar movimento, a narração por cima e, se você quiser, uma música de fundo baixinha. Depois ele cria a legenda com os tempos da fala.</p>
+<p>Música: use só faixa que você tem direito de usar. A biblioteca de áudio do YouTube Studio tem músicas liberadas pra vídeos do YouTube. Salve na pasta musica/.</p>
+<div class="lbl2">Cole no Claude Code: cria o agente</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/editor.md com exatamente este conteúdo:
+
+---
+name: editor
+description: Monta o vídeo com as imagens das cenas, a narração e a música, e cria a legenda. Vem depois da voz.
+tools: Bash, Read, Write
+---
+Você é o Editor do canal.
+
+1. Na pasta do vídeo, leia o roteiro.md, as imagens de cenas/ e o narracao.mp3.
+2. Meça a duração da narração com o ffprobe. Divida o tempo entre as cenas na proporção do número de palavras do trecho de cada uma.
+3. Com o ffmpeg, faça um vídeo 1920x1080, 30 quadros por segundo: cada imagem no tempo dela, com um zoom lento e suave, na ordem das cenas, e a narração por cima.
+4. Se houver um arquivo em musica/, ponha por baixo bem baixinho (a voz sempre na frente), com o volume sumindo nos últimos 3 segundos.
+5. Salve como video.mp4 e confira com o ffprobe se a duração bate com a da narração.
+6. Rode .venv/bin/python ferramentas/legendar.py narracao.mp3 e renomeie o resultado pra legendas.srt.
+7. Me mostre a duração e o tamanho do vídeo.</div></div>
+<h2>08 · Agente 6: Miniatura</h2>
+<p>Cria a capa</p>
+<p>Ele escolhe as 3 cenas mais fortes, escreve 3 textos curtos de capa e monta 3 opções de miniatura em 1280x720, com o programa que o passo de montagem criou. Você escolhe a melhor.</p>
+<div class="lbl2">Cole no Claude Code: cria o agente</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/miniatura.md com exatamente este conteúdo:
+
+---
+name: miniatura
+description: Cria 3 opções de miniatura do vídeo a partir das cenas. Vem depois do editor.
+tools: Bash, Read, Write
+---
+Você é o agente de Miniatura do canal.
+
+1. Leia o roteiro.md e olhe as imagens de cenas/.
+2. Escolha as 3 imagens mais fortes pra capa: um elemento principal claro e espaço livre pro texto.
+3. Escreva 3 textos de capa de até 4 palavras, que despertem curiosidade sem prometer o que o vídeo não entrega, e marque a palavra de destaque de cada um.
+4. Rode .venv/bin/python ferramentas/miniatura.py pra cada opção e salve em miniaturas/opcao1.jpg, opcao2.jpg e opcao3.jpg.
+5. Me mostre as 3 e diga qual você escolheria e por quê.</div></div>
+<h2>09 · Agente 7: Publicação</h2>
+<p>Prepara o envio</p>
+<p>O último agente não posta nada sozinho. Ele junta tudo numa pasta pacote/: vídeo, miniatura, título, descrição e legenda, com um checklist e uma sugestão de dias no calendário (segunda, quarta e sexta, por exemplo).</p>
+<p>Você confere, sobe no YouTube Studio e agenda lá mesmo. No envio, o YouTube pede pra marcar quando o vídeo tem conteúdo realista feito ou alterado com IA: se as suas cenas parecem reais, marque.</p>
+<div class="lbl2">Cole no Claude Code: cria o agente</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/agents/publicador.md com exatamente este conteúdo:
+
+---
+name: publicador
+description: Junta vídeo, miniatura, título, descrição e legenda num pacote pronto pra aprovação, com checklist e calendário. É o último passo e nunca publica sozinho.
+tools: Read, Write, Bash
+---
+Você é o Publicador do canal. Você nunca publica nada: só prepara o pacote pra eu aprovar.
+
+1. Crie a pasta pacote/ dentro da pasta do vídeo e copie pra ela o video.mp4, a legendas.srt e a miniatura que eu escolher (se eu não escolhi, pergunte).
+2. Escreva titulo.txt com 3 opções de título de até 70 caracteres (o YouTube aceita até 100), sem exagero e sem prometer o que o vídeo não entrega.
+3. Escreva descricao.txt: 2 ou 3 frases sobre o vídeo, os capítulos com os tempos de cada bloco da história e as fontes do roteiro.
+4. Escreva checklist.md: assistir o vídeo inteiro; conferir os fatos com as fontes; conferir se a música tem licença; marcar no envio o aviso de conteúdo realista feito com IA, se as cenas parecerem reais; subir a legendas.srt como legenda; escolher a miniatura.
+5. Escreva calendario.md com a sugestão de dia e horário de publicação, seguindo a frequência que eu te passar (ex.: segunda, quarta e sexta).
+6. Me mostre o resumo do pacote e espere a minha aprovação.</div></div>
+<h2>10 · Faça um vídeo</h2>
+<p>Do começo ao fim</p>
+<p>Com os 7 agentes criados, escreva a frase abaixo. O Claude Code chama um agente de cada vez e para em três momentos: pra você escolher a ideia, pra você gerar as imagens e pra você aprovar o pacote.</p>
+<p>Não gostou de alguma parte? Peça a mudança em português: refaz o gancho mais curto, troca a imagem da cena 04, deixa a música mais baixa. Só o agente daquela parte roda de novo.</p>
+<div class="lbl2">Escreva no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">faz um vídeo</div></div>
+<p>Bônus: deixando o canal melhor
+Comece curto</p>
+<p>Faça o primeiro vídeo com 2 ou 3 minutos. Você vê o caminho inteiro funcionando antes de investir em vídeos longos.</p>
+<p>Mesmo estilo sempre</p>
+<p>Guarde no canal.txt o pedido de imagem que deu certo e peça pro agente de Visuais usar ele como base. O canal fica com cara de canal.</p>
+<p>Ensine o seu gosto</p>
+<p>Depois de uns vídeos, conte pro Claude Code quais ideias, ganchos e miniaturas você aprovou, e peça pra ele ajustar as instruções dos agentes.</p>
+<p>Você aprova</p>
+<p>Os agentes pesquisam, escrevem e montam. O que vai pro ar, quando e com qual título continua sendo decisão sua.</p>
+<p>DICA DO GUTIN</p>
+<p>O agente que mais faz diferença é o primeiro. Gaste tempo no canal.txt e na escolha da ideia: um tema que o público procura, contado com informação certa, vale mais que qualquer edição bonita. Os outros seis agentes te poupam as horas de trabalho repetido; a escolha do que vale virar vídeo é sua.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes do Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Página oficial</a><span>claude.com</span></li><li><a href="https://brew.sh">Homebrew Página oficial</a><span>brew.sh</span></li><li><a href="https://ffmpeg.org">ffmpeg Página oficial</a><span>ffmpeg.org</span></li><li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper GitHub</a><span>github.com</span></li><li><a href="https://elevenlabs.io/docs/api-reference/text-to-speech/convert">ElevenLabs: voz pela API Documentação da ElevenLabs</a><span>elevenlabs.io</span></li><li><a href="https://elevenlabs.io/pricing">Planos da ElevenLabs Página oficial</a><span>elevenlabs.io</span></li><li><a href="https://gemini.google.com">Gemini (Nano Banana) Página oficial</a><span>gemini.google.com</span></li><li><a href="https://support.google.com/youtube/answer/14328491">Aviso de conteúdo feito com IA Ajuda do YouTube</a><span>support.google.com</span></li><li><a href="https://support.google.com/youtube/answer/1311392">Regras de monetização Ajuda do YouTube</a><span>support.google.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

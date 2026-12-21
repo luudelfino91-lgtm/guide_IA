@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u47 · A ordem pra aprender o Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A ordem pra aprender o Claude Code</h1><p class="meta-line"><span class="id">u47</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u47/obrigado">ver original</a></p><div class="raw"><p>Você não precisa decorar o Claude Code inteiro. Precisa de uma ordem. Esta é a rota do carrossel, em 5 etapas: cada uma se apoia na anterior. Faça uma por semana, sem pressa, e só passe pra próxima quando a de agora virar hábito.</p>
+<p>O Claude Code é o Claude trabalhando direto nos arquivos do seu computador: ele lê, cria, edita e roda comandos, sempre pedindo licença antes do que for arriscado. Ele funciona no terminal, no aplicativo de desktop (aba Code), no VS Code e no navegador. Pra usar, você precisa de uma assinatura do Claude (Pro, Max, Ultra, Team ou Enterprise) ou de uma conta do Claude Console.</p>
+<p>Todos os comandos abaixo foram conferidos na documentação oficial em 21/12/2026. Onde aparece &gt; no começo, é pra digitar dentro do Claude Code. Onde aparece $, é no terminal, fora dele (sem digitar o $).</p>
+<p>A rota, etapa por etapa</p>
+<h2>01 · Etapa 1: instale e abra a primeira sessão</h2>
+<p>O básico, com material oficial e grátis</p>
+<p>Instale pelo terminal. No Mac ou no Linux, cole o comando abaixo. No Windows (PowerShell), o comando é irm https://claude.ai/install.ps1 | iex.</p>
+<div class="lbl2">Instalar (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>Depois, entre na pasta do seu projeto e digite claude. Na primeira vez ele pede login no navegador. Cada vez que você abre o claude é uma sessão: uma conversa com memória própria, de preferência pra uma tarefa só.</p>
+<p>Pra estudar, comece pelo Claude Code 101, curso grátis da Anthropic Academy: vai da instalação até subagentes, MCP e hooks. Deixe aberto também o Início rápido da documentação oficial, que tem versão em português e mostra, passo a passo, como fazer a primeira pergunta e a primeira alteração.</p>
+<h2>02 · Etapa 1 (parte 2): o modo plano</h2>
+<p>O primeiro hábito: plano antes de mexer em arquivo</p>
+<p>Antes de uma tarefa importante, aperte Shift+Tab até aparecer o modo plano. Nele, o Claude analisa e escreve um plano, sem mexer em nenhum arquivo. Você lê, pede ajustes e só então aprova. O atalho alterna entre os modos: manual, aceitar edições e plano. Também dá pra pedir direto com /plan ou já abrir no modo plano:</p>
+<div class="lbl2">Abrir já no modo plano</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude --permission-mode plan</div></div>
+<p>Combine com a skill /grill-me (do pacote de skills do Matt Pocock, etapa 4): ela te faz perguntas sobre o plano, uma atrás da outra, até não sobrar nada vago.</p>
+<h2>03 · Etapa 2: cuide do contexto</h2>
+<p>A memória de trabalho do Claude</p>
+<p>Tudo o que entra no chat (suas mensagens, os arquivos que ele leu, os logs que você colou) fica na memória de trabalho do Claude, a janela de contexto, e é relido a cada mensagem. Chat cheio de assunto velho gasta mais e tira o foco da tarefa nova. Os comandos que resolvem isso:</p>
+<div class="lbl2">Comandos do contexto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/context   → mostra numa grade colorida o que está ocupando espaço
+/clear     → começa uma conversa nova, do zero
+/compact   → resume a conversa e libera espaço sem perder o fio
+/compact mantenha as decisões da API, tire os logs
+/resume    → volta a uma conversa anterior</div></div>
+<p>Errou o caminho? Com a caixa de texto vazia, aperte Esc duas vezes: abre o menu pra voltar a um ponto anterior da conversa e do código (o mesmo que /rewind). Recomeçar limpo quase sempre é melhor que discutir com ele.</p>
+<p>Fale em vez de digitar: digite /voice e segure a barra de espaço pra falar. A fala vira texto na hora, e fica fácil explicar o que você quer e por quê. Precisa estar logado com uma conta do Claude.ai. Pra qualquer coisa visual, cole um print com Ctrl+V (no iTerm2 do Mac, Cmd+V).</p>
+<p>Chat longo demais? Use a skill /handoff (instalação na etapa 4): ela escreve um resumo da sessão pra um chat novo continuar exatamente de onde você parou.</p>
+<h2>04 · Etapa 3: escreva o seu CLAUDE.md</h2>
+<p>As regras do projeto, lidas em toda sessão</p>
+<p>O CLAUDE.md é um arquivo de texto que o Claude lê no começo de toda sessão. Ele guarda como o projeto funciona, que comandos rodar e o que nunca fazer. Não precisa escrever do zero: o /init analisa a pasta e escreve a primeira versão.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/init</div></div>
+<p>Deixe curto: a documentação recomenda menos de 200 linhas por arquivo, porque arquivo longo ocupa contexto e o Claude segue pior. Guarde só as regras que ele entenderia errado sem o arquivo. O comando /memory abre o CLAUDE.md pra editar.</p>
+<p>Um erro, uma linha: quando o Claude repetir o mesmo erro duas vezes, acrescente uma linha. Por exemplo:</p>
+<h2>05 · Etapa 3 (parte 2): regra nova em uma linha</h2>
+<p>E o plugin oficial que mantém tudo atualizado</p>
+<p>O primeiro comando, no terminal e dentro da pasta do projeto, acrescenta a regra no fim do arquivo. O segundo, dentro do Claude Code, instala o plugin oficial que cuida do CLAUDE.md:</p>
+<div class="lbl2">Copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># no terminal: regra nova no fim do CLAUDE.md
+echo &quot;- Rode npm test antes de dizer que terminou.&quot; &gt;&gt; CLAUDE.md
+
+# dentro do Claude Code: o plugin oficial
+/plugin install claude-md-management@claude-plugins-official</div></div>
+<p>Com o plugin oficial da Anthropic claude-md-management instalado, você não precisa lembrar de tudo. No fim de cada sessão, rode /revise-claude-md: ele revê o que aconteceu e acrescenta no CLAUDE.md o que o Claude aprendeu no caminho. O plugin traz também uma skill que confere se o CLAUDE.md ainda bate com o projeto (peça: audite meu CLAUDE.md).</p>
+<h2>06 · Etapa 4: dê skills ao Claude</h2>
+<p>Pastas de instruções que ele carrega quando precisa</p>
+<p>Uma skill é uma pasta com um arquivo de instruções (SKILL.md). O Claude só carrega quando a tarefa pede, ou quando você chama pelo nome, com /nome-da-skill. O comando /skills mostra as que você tem. O repositório oficial da Anthropic (github.com/anthropics/skills, 210 mil estrelas) tem as oficiais, como a frontend-design. Escolha as que combinam com o que você faz:</p>
+<div class="lbl2">Instalar, dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># /humanizer (83 mil estrelas): tira a cara de IA dos seus textos
+/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer
+
+# pacote do Matt Pocock (354 mil estrelas): /teach, /handoff, /grill-me e outras
+/plugin install mattpocock-skills@claude-plugins-official</div></div>
+<p>/humanizer: cole um rascunho de post, e-mail ou documento e peça pra humanizar. Ela corta os vícios de texto de IA (exageros, frases de efeito, travessão em tudo). Com uma amostra do seu texto, escreve no seu tom (humanize isso no meu jeito de escrever). Ela pode acrescentar detalhes: confira antes de publicar.</p>
+<p>/teach: digite /teach e o assunto (por exemplo, planilhas). Ela transforma a pasta numa sala de aula: um arquivo com o seu objetivo (MISSION.md), aulas curtas em HTML na pasta lessons/, revisão do que você já sabe e um registro que continua de uma sessão pra outra.</p>
+<h2>07 · Etapa 4 (parte 2): conecte os seus apps pelo MCP</h2>
+<p>O Claude lendo o Notion, o GitHub, o Slack…</p>
+<p>O MCP é a tomada que liga o Claude aos seus aplicativos. No terminal, um comando conecta o app. O exemplo da documentação oficial é o Notion:</p>
+<div class="lbl2">No terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http notion https://mcp.notion.com/mcp
+
+# outros com endereço oficial:
+claude mcp add --transport http github https://api.githubcopilot.com/mcp/
+claude mcp add --transport http supabase https://mcp.supabase.com/mcp
+claude mcp add --transport http slack https://mcp.slack.com/mcp
+claude mcp add --transport http posthog https://mcp.posthog.com/mcp</div></div>
+<p>Depois, dentro do Claude Code, digite /mcp e faça login no app escolhido. Pronto: ele lê issues do GitHub, páginas do Notion, tabelas do Supabase, mensagens do Slack e, com o PostHog, como as pessoas usam o que você criou. Conecte só o que você usa de verdade.</p>
+<h2>08 · Etapa 5: agentes em paralelo</h2>
+<p>Subagentes e worktrees</p>
+<p>Subagentes são ajudantes que o Claude manda cuidar de uma parte do trabalho, cada um com o próprio contexto. Assim o seu chat principal fica limpo. Não precisa de comando: peça em português. Por exemplo:</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria 3 subagentes: um pra pesquisar os preços da concorrência, um pra montar a página de preços e um pra revisar nossas margens. Cada um me entrega um resumo curto no final.</div></div>
+<p>Worktrees deixam você rodar várias sessões ao mesmo tempo, cada uma na sua própria cópia do código, sem uma atrapalhar a outra. Precisa de um projeto com git. No terminal: claude --worktree auth abre uma sessão isolada chamada auth (ou claude -w auth).</p>
+<h2>09 · Etapa 5 (parte 2): hooks e o Claude sem chat</h2>
+<p>Regras que rodam sozinhas</p>
+<p>Hooks são comandos seus que rodam sozinhos em momentos certos, por exemplo toda vez que o Claude edita um arquivo. Diferente do CLAUDE.md, que é um pedido, o hook sempre roda. O jeito mais fácil de criar: peça ao Claude.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um hook neste projeto que rode npm test toda vez que você editar ou criar um arquivo. Me mostra a configuração antes de salvar.</div></div>
+<p>Um ótimo primeiro exemplo é a skill git-guardrails-claude-code (repositório mattpocock/skills, pasta skills/misc): ela monta um hook que bloqueia comandos perigosos do git, como git push e git reset --hard, antes de rodarem. Ela não vem no pacote do plugin: peça ao Claude instala a skill git-guardrails-claude-code de github.com/mattpocock/skills em ~/.claude/skills e roda ela. O comando /hooks mostra os hooks ativos.</p>
+<p>Sem chat aberto: claude -p &quot;sua pergunta&quot; roda o Claude direto de um comando e devolve a resposta. E pelo GitHub Actions ele revisa pull requests e responde quando alguém escreve @claude: dentro do Claude Code, rode /install-github-app (só repositórios do github.com).</p>
+<p>Bônus: pra rota funcionar
+Uma etapa por semana</p>
+<p>Não tente tudo de uma vez. O modo plano e o /clear sozinhos já mudam o resultado. Só avance quando a etapa de agora virar hábito.</p>
+<p>Uma tarefa por sessão</p>
+<p>Terminou um assunto? /clear e comece outro. Precisa continuar depois? /handoff antes de fechar.</p>
+<p>CLAUDE.md nasce dos erros</p>
+<p>Não escreva regra pra tudo no primeiro dia. Acrescente uma linha cada vez que o mesmo erro aparecer duas vezes.</p>
+<p>Pergunte ao próprio Claude</p>
+<p>Dúvida sobre um comando? Pergunte dentro do Claude Code: ele explica os próprios recursos usando o seu projeto como exemplo.</p>
+<p>DICA DO GUTIN</p>
+<p>Faça só a etapa 1 esta semana: instale, abra uma sessão e use o modo plano antes de cada tarefa. Quando isso ficar automático, o resto da rota fica muito mais fácil, porque tudo no Claude Code se apoia nessas primeiras ideias.</p></div><h2>Links</h2><ul class="links"><li><a href="https://anthropic.skilljar.com/claude-code-101">Claude Code 101 (curso grátis) Anthropic Academy</a><span>anthropic.skilljar.com</span></li><li><a href="https://anthropic.skilljar.com/claude-code-in-action">Claude Code in Action (curso grátis) Anthropic Academy</a><span>anthropic.skilljar.com</span></li><li><a href="https://code.claude.com/docs/pt/quickstart">Início rápido do Claude Code Documentação oficial, em português</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/pt/context-window">Explore a janela de contexto Documentação oficial, em português</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/pt/memory">Como o Claude lembra do seu projeto (CLAUDE.md) Documentação oficial, em português</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/pt/hooks-guide">Automatizar ações com hooks Documentação oficial, em português</a><span>code.claude.com</span></li><li><a href="https://github.com/anthropics/skills">Skills oficiais da Anthropic GitHub</a><span>github.com</span></li><li><a href="https://github.com/blader/humanizer">Skill /humanizer GitHub</a><span>github.com</span></li><li><a href="https://github.com/mattpocock/skills">Skills do Matt Pocock (/teach, /handoff, /grill-me) GitHub</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

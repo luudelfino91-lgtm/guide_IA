@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u50 · 7 manias do Claude e o plugin que corrige cada uma</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>7 manias do Claude e o plugin que corrige cada uma</h1><p class="meta-line"><span class="id">u50</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u50/obrigado">ver original</a></p><div class="raw"><p>O Claude tem umas manias que fazem você perder tempo: sai construindo antes de entender o que você quer, faz todo site com a mesma cara, escreve com cara de IA, usa documentação velha, esquece o que você ensinou, se enrola em alguns sites e te faz explicar a mesma tarefa toda vez.</p>
+<p>Cada mania tem um plugin que corrige. Plugin é um pacote que você instala no Claude Code (o Claude que trabalha direto no seu computador) e que ensina um jeito novo de trabalhar. Este guia tem a linha de instalação dos 7, na ordem do carrossel, e um pedido pra testar cada um.</p>
+<p>Os comandos que começam com / são digitados dentro do Claude Code, na conversa, depois de abrir com o comando claude no terminal. Seis dos sete vêm do marketplace oficial da Anthropic, que o Claude Code já traz pronto.</p>
+<p>Os 7 plugins, na ordem</p>
+<h2>01 · Antes de tudo: o Claude Code</h2>
+<p>Pule se você já usa</p>
+<p>Abra o terminal (app Terminal no Mac), cole o comando abaixo e aperte Enter. Depois digite claude pra abrir e entre com a sua conta do Claude.</p>
+<p>No Windows, o comando é outro: irm https://claude.ai/install.ps1 | iex, no PowerShell.</p>
+<div class="lbl2">Terminal (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>Depois de instalar um plugin, se ele não aparecer na hora, digite /reload-plugins ou abra uma conversa nova.</p>
+<p>Prefere clicar? Digite só /plugin, na aba Discover digite o nome do plugin e aperte Enter pra ver os detalhes e instalar.</p>
+<h2>02 · 1. Superpowers</h2>
+<p>Mania: o Claude sai construindo antes de perguntar</p>
+<p>Com o Superpowers, quando o Claude percebe que você quer construir alguma coisa, ele para e pergunta o que você quer de verdade. Mostra o plano em partes curtas pra você aprovar e só depois começa a fazer, revisando o próprio trabalho no caminho.</p>
+<p>Você não precisa chamar nada: ele entra sozinho quando você pede pra construir algo.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install superpowers@claude-plugins-official</div></div>
+<p>Pedido pra testar: &quot;Quero um site simples pra minha confeitaria receber encomendas.&quot; Repare que ele faz perguntas antes de escrever qualquer coisa.</p>
+<h2>03 · 2. Frontend Design</h2>
+<p>Mania: todo site do Claude tem a mesma cara</p>
+<p>Plugin oficial da Anthropic. Quando você pede uma página ou uma tela, o Claude escolhe uma direção visual clara (fonte, cores, animações) antes de escrever o código, em vez de cair naquele visual genérico de IA.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install frontend-design@claude-plugins-official</div></div>
+<p>Pedido pra testar: &quot;Cria uma página de apresentação pro meu estúdio de fotografia, com um visual que ninguém confunda com outro site.&quot;</p>
+<h2>04 · 3. Humanizer</h2>
+<p>Mania: o Claude escreve igual a toda IA</p>
+<p>O Humanizer reescreve o texto pra ele soar como gente: corta enrolação, exagero e os vícios típicos de texto de IA (ele confere 26 padrões). Quando o texto já está bom, ele deixa como está.</p>
+<p>Atenção: ele foi feito pra texto em inglês. É de um desenvolvedor independente (blader/humanizer, licença MIT), então primeiro você adiciona a loja dele e depois instala.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer</div></div>
+<p>Precisa do Claude Code 2.1.142 ou mais novo. Se der erro, atualize rodando claude update no terminal e tente de novo.</p>
+<p>Sem terminal: baixe o ZIP do repositório (github.com/blader/humanizer, botão Code → Download ZIP) e envie como skill nas configurações do app do Claude.</p>
+<p>Pedido pra testar: &quot;Humanize this:&quot; e cole embaixo um texto em inglês, como um e-mail ou um post.</p>
+<h2>05 · 4. Context7</h2>
+<p>Mania: o Claude escreve código com documentação velha</p>
+<p>As ferramentas de programação mudam o tempo todo, e o Claude pode usar um jeito antigo que já não funciona. O Context7 busca a documentação atual de cada ferramenta e entrega pro Claude antes de ele escrever. Funciona sem conta; uma chave grátis do Context7 só aumenta o limite de uso.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install context7@claude-plugins-official</div></div>
+<p>Sem terminal: o Context7 também está no diretório de conectores do app do Claude.</p>
+<p>Pedido pra testar: &quot;Monta o login do meu site com a versão mais nova do Supabase. use context7&quot;</p>
+<h2>06 · 5. CLAUDE.md Management</h2>
+<p>Mania: o Claude esquece o que você ensinou</p>
+<p>O CLAUDE.md é o arquivo de memória do projeto: tudo que está nele o Claude lê no começo de cada conversa. Este plugin oficial da Anthropic anota no CLAUDE.md o que você ensinou na sessão e confere se o arquivo ainda bate com o projeto.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install claude-md-management@claude-plugins-official</div></div>
+<p>No fim de uma sessão em que você explicou coisas importantes, digite /revise-claude-md: ele guarda o que aprendeu.</p>
+<p>Pedido pra testar: &quot;Confere se o meu CLAUDE.md está atualizado com o projeto.&quot;</p>
+<h2>07 · 6. Firecrawl</h2>
+<p>Mania: o Claude se enrola pra ler alguns sites</p>
+<p>Página pesada, cheia de menu e propaganda, às vezes chega quebrada pro Claude. Com o Firecrawl, ele pesquisa na web e lê as páginas como texto limpo, citando de onde tirou cada informação.</p>
+<p>Precisa de uma conta no Firecrawl. O plano grátis dá 1.000 créditos por mês (umas 1.000 páginas lidas ou 500 buscas). Depois de instalar, digite /mcp pra conectar a sua conta.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install firecrawl@claude-plugins-official</div></div>
+<p>Ele traz atalhos como /firecrawl:search (pesquisa e cita os resultados) e /firecrawl:scrape (lê uma página).</p>
+<p>Pedido pra testar: &quot;Lê a página de preços do Firecrawl e me resume o que vem no plano grátis.&quot;</p>
+<p>Use pra ler páginas públicas. Respeite os termos de uso de cada site.</p>
+<h2>08 · 7. Skill Creator</h2>
+<p>Mania: você explica a mesma tarefa toda vez</p>
+<p>Skill é uma receita que o Claude guarda e usa sempre que a tarefa aparece. O Skill Creator, plugin oficial da Anthropic, transforma uma tarefa que você repete numa skill sua, e ainda testa e melhora a skill depois.</p>
+<div class="lbl2">Dentro do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin install skill-creator@claude-plugins-official</div></div>
+<p>Pedido pra testar: &quot;Cria uma skill que transforma as anotações da minha reunião num resumo com decisões, responsáveis e prazos.&quot;</p>
+<p>Bônus: pra não se enrolar
+Instale um de cada vez</p>
+<p>Instalou, testou com o pedido, funcionou? Aí passa pro próximo. Se algo der errado, você sabe exatamente qual foi.</p>
+<p>Veja o que está instalado</p>
+<p>Digite /plugin dentro do Claude Code e aperte Tab até a aba Installed: ela lista os seus plugins e deixa desligar, atualizar ou remover cada um.</p>
+<p>Comece pela sua maior dor</p>
+<p>Faz site? Superpowers e Frontend Design. Escreve em inglês? Humanizer. Repete tarefa? Skill Creator. Não precisa dos 7.</p>
+<p>Plugin de terceiro: olhe antes</p>
+<p>Os do marketplace oficial passam pela curadoria da Anthropic. O Humanizer vem direto do GitHub do autor: dá uma olhada no repositório antes de instalar.</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de instalar, pense qual dessas manias mais te irrita hoje. Instala só esse plugin, usa a semana inteira e repara na diferença. Plugin demais ligado ao mesmo tempo também pesa: fica com os que você usa de verdade.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Como instalar plugins Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://github.com/anthropics/claude-plugins-official">Marketplace oficial de plugins GitHub (anthropics/claude-plugins-official)</a><span>github.com</span></li><li><a href="https://github.com/obra/superpowers">Superpowers GitHub (obra/superpowers)</a><span>github.com</span></li><li><a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design">Frontend Design Plugin oficial da Anthropic</a><span>github.com</span></li><li><a href="https://github.com/blader/humanizer">Humanizer GitHub (blader/humanizer)</a><span>github.com</span></li><li><a href="https://github.com/upstash/context7">Context7 GitHub (upstash/context7)</a><span>github.com</span></li><li><a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management">CLAUDE.md Management Plugin oficial da Anthropic</a><span>github.com</span></li><li><a href="https://github.com/firecrawl/firecrawl-claude-plugin">Firecrawl para o Claude GitHub (firecrawl/firecrawl-claude-plugin)</a><span>github.com</span></li><li><a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator">Skill Creator Plugin oficial da Anthropic</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
