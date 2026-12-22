@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u71 · O Opus 5.6 e o Sonnet 5.6 na prática</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O Opus 5.6 e o Sonnet 5.6 na prática</h1><p class="meta-line"><span class="id">u71</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u71/obrigado">ver original</a></p><div class="raw"><p>Em 21 de dezembro de 2026, a Anthropic lançou o Claude Opus 5.6 e o Claude Sonnet 5.6, dois modelos muito mais inteligentes pra código, análise e design. Os dois já estão no app do Claude, no Claude Code e na API.</p>
+<p>O Opus 5.6 é o mais forte: ele lê as fontes com mais cuidado, confere mais o próprio trabalho e ficou bem melhor em tudo que é visual (simulações, sites, gráficos, modelos 3D). O Sonnet 5.6 é o do dia a dia: mais confiável em trabalho repetitivo e com respostas mais claras de ler.</p>
+<p>Abaixo está o que mudou, qual usar, como trocar o modelo e 6 prompts pra você testar hoje.</p>
+<p>Passo a passo</p>
+<h2>01 · O que chegou</h2>
+<p>Quem pode usar e quanto custa</p>
+<p>No app do Claude: os dois modelos estão em todos os planos pagos. No plano grátis, o Sonnet 5.6 virou o modelo padrão.</p>
+<p>Na API: o preço não mudou. O Opus 5.6 custa US$ 4 por milhão de tokens de entrada e US$ 20 por milhão de saída. O Sonnet 5.6 custa US$ 2 e US$ 10, ou seja, metade.</p>
+<p>Limite em dobro nas festas: de 21 de dezembro até 3 de janeiro, os planos pagos elegíveis (Pro, Max, Ultra, Team e Enterprise por assento) têm até o dobro do uso. Contas criadas antes de 21/12 recebem isso sozinhas.</p>
+<p>Proteções: em alguns assuntos de alto risco (biologia, criptografia e pesquisa de pré-treino de IA), o Claude pode passar o pedido pra um modelo anterior e te avisar. No uso do dia a dia, você não vai notar.</p>
+<h2>02 · Os números que importam</h2>
+<p>Da tabela oficial da Anthropic</p>
+<p>10 de 11: o Opus 5.6 ficou em primeiro em 10 dos 11 testes da comparação da Anthropic, contra o GPT-6.3 Astra, o Gemini 4 Neon e o Gemini Helium. O único em que ele perdeu foi fluxos de negócio (AutomationBench), onde o Gemini 4 Neon fez 71% contra 63%.</p>
+<p>Código: 57,6% no FrontierCode 2.0 e 73,0% no Terminal-Bench 4.1. Mesmo no nível de esforço mais baixo (56,2%), ele passa todos os concorrentes testados, que chegaram no máximo a 46,2%.</p>
+<p>Inteligência geral: 65 pontos no índice da Artificial Analysis, o 1º lugar, custando menos da metade por tarefa que o Fable 5.2 (62 pontos).</p>
+<p>Sonnet 5.6: passa o GPT-6.3 Astra nos dois testes de código agêntico (52,1% contra 44,1% e 67,9% contra 67,3%).</p>
+<p>Esses números são da própria Anthropic, em testes dela e no nível de esforço mais alto de cada modelo. Servem de referência: o que vale mesmo é testar no seu trabalho.</p>
+<h2>03 · Opus ou Sonnet: qual usar</h2>
+<p>Regra simples pra não gastar à toa</p>
+<p>Use o Opus 5.6 pra trabalho difícil e longo: um projeto de código inteiro, uma análise com muitos documentos, um site ou uma visualização caprichada, um relatório que precisa estar certo.</p>
+<p>Use o Sonnet 5.6 pro dia a dia: responder e-mail, resumir, revisar planilha, conferir documento, tarefas repetitivas. Na API ele custa metade do Opus por token.</p>
+<p>Na dúvida, comece pelo Sonnet. Se a resposta não ficar boa, troque pro Opus na mesma conversa.</p>
+<h2>04 · Trocar o modelo no app</h2>
+<p>No computador e no celular</p>
+<p>No computador (site ou app): o modelo e o nível de esforço aparecem ao lado do botão de enviar. Clique no nome do modelo e escolha Opus 5.6 ou Sonnet 5.6. Se não aparecer, clique em Mais modelos (More models).</p>
+<p>No celular: toque no nome do modelo dentro da caixa de mensagem (se não aparecer, toque na caixa primeiro) e escolha o modelo.</p>
+<p>Dá pra trocar no meio da conversa: a mudança vale a partir da próxima resposta.</p>
+<h2>05 · Trocar o modelo no Claude Code</h2>
+<p>Um comando no terminal</p>
+<p>Primeiro atualize: o Opus 5.6 e o Sonnet 5.6 pedem o Claude Code na versão 2.1.354 ou mais nova. Depois, dentro da sessão, use o /model. Os apelidos opus e sonnet já apontam pros modelos 5.6.</p>
+<div class="lbl2">Comandos pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude update
+
+/model opus
+/model sonnet
+/model
+/status
+
+claude --model opus</div></div>
+<p>claude update atualiza o programa. /model opus troca pro Opus 5.6 e /model sonnet pro Sonnet 5.6. /model sozinho abre o menu pra escolher (Enter salva como padrão; a tecla s troca só nesta sessão). /status mostra qual modelo você está usando. claude --model opus já abre uma sessão no Opus.</p>
+<h2>06 · Escolha o nível de esforço</h2>
+<p>Quanto o Claude pensa antes de responder</p>
+<p>Os dois modelos têm 5 níveis: Baixo, Médio, Alto, Extra alto e Máximo. Quanto mais alto, mais caprichada a resposta, mas ela demora mais e gasta mais do seu limite.</p>
+<p>No app: clique no nome do modelo, depois em Esforço (Effort), e escolha o nível. O recomendado de cada modelo aparece marcado como padrão.</p>
+<p>No Claude Code: digite /effort e escolha no menu, ou já diga o nível, como /effort high. No Opus 5.6 e no Sonnet 5.6, o padrão do Claude Code é o médio.</p>
+<p>Quando subir: Baixo e Médio pro dia a dia, Alto quando precisa conferir bem (um erro pra corrigir, um documento importante), Extra alto pra tarefa longa de código, Máximo só pro problema bem difícil que você quer deixar ele resolvendo sozinho.</p>
+<h2>07 · 6 prompts pra testar hoje</h2>
+<p>Troque o que está entre [colchetes]</p>
+<p>Os 3 primeiros mostram o que o Opus 5.6 ficou bom em fazer (visual e site). Os 3 últimos são trabalho de dia a dia, bons pro Sonnet 5.6. Cole um numa conversa nova e ajuste.</p>
+<div class="lbl2">6 prompts</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">1. Zoom do macro ao micro (Opus)
+Cria uma página interativa que faça um zoom contínuo de [uma floresta] até [os átomos de uma folha], com uma régua mostrando a escala em cada momento e uma frase curta explicando o que aparece.
+
+2. Site com 5 caras (Opus)
+Cria o site de [uma padaria de bairro] com o cardápio e um jeito de fazer pedido. Faz 5 estilos de design diferentes e um botão pra eu alternar entre eles.
+
+3. Planejador visual (Opus)
+Monta um planejador do meu [jardim] semana a semana: quando eu escolher a semana, mostra como ele deve estar e o que eu preciso fazer.
+
+4. Revisor de documento (Sonnet)
+Revisa o documento em anexo e lista todos os erros que achar (números que não batem, datas, nomes e contradições), com a página e a correção sugerida.
+
+5. Conferência de planilha (Sonnet)
+Confere a planilha em anexo: aponta linhas duplicadas, valores fora do padrão e fórmulas com erro, e me devolve uma tabela com o que corrigir.
+
+6. Resumo do que importa (Sonnet)
+Resume os textos em anexo em 5 tópicos, com o que eu preciso decidir, até quando e o que acontece se eu não fizer nada.</div></div>
+<p>No 1, 2 e 3 o Claude cria uma página que você vê e mexe ali mesmo, na conversa. Se algo não sair como você quer, é só pedir o ajuste na mesma conversa.</p>
+<p>Bônus: o que mais veio no lançamento
+Visual e computador</p>
+<p>O Opus 5.6 melhorou muito em visão e noção de espaço. Num teste da Anthropic, ele montou um quebra-cabeça usando mouse e teclado em todas as 5 tentativas, e o Opus 5.5 não terminou nenhuma.</p>
+<p>Ele não gera imagem direto</p>
+<p>O Opus 5.6 não é um gerador de imagem: quando ele faz imagem ou vídeo, é escrevendo código que desenha a cena. Por isso ele brilha em simulação, gráfico e página interativa.</p>
+<p>Sonnet mais atento</p>
+<p>Num teste externo, o Sonnet 5.6 achou 94% dos erros plantados em 540 páginas de documentos, contra 65% do Sonnet 5.5.</p>
+<p>Claude 3D Builds</p>
+<p>Um tipo novo de artifact: você descreve um objeto, o Claude monta o modelo 3D, e dá pra ajustar e exportar pra imprimir.</p>
+<p>DICA DO GUTIN</p>
+<p>Não deixe tudo no modelo mais forte nem no esforço máximo: isso só come o seu limite. Use o Sonnet no médio pro dia a dia e guarde o Opus pro que é difícil de verdade. E aproveite o limite em dobro até 3 de janeiro pra testar os prompts pesados agora.</p></div><h2>Links</h2><ul class="links"><li><a href="https://www.anthropic.com/news/claude-opus-5-6">Anúncio do Opus 5.6 e do Sonnet 5.6 Anthropic, 21/12/2026</a><span>anthropic.com</span></li><li><a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">Trocar modelo, esforço e raciocínio Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/model-config">Modelos no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://artificialanalysis.ai/models/claude-opus-5-6">Claude Opus 5.6 na Artificial Analysis Índice de inteligência</a><span>artificialanalysis.ai</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
