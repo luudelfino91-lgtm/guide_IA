@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u87 · As 5 skills do Claude, do jeito de instalar</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>As 5 skills do Claude, do jeito de instalar</h1><p class="meta-line"><span class="id">u87</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u87/obrigado">ver original</a></p><div class="raw"><p>Skill é um pacote de instruções que ensina o Claude a fazer uma tarefa sempre do mesmo jeito. Você instala uma vez e depois chama pelo nome.</p>
+<p>Se você usa o Claude Code (o Claude que trabalha nos arquivos do seu computador): os comandos deste guia vão no Terminal. Depois de instalar, abra uma conversa nova ou digite /reload-plugins.</p>
+<p>Se você usa o Claude no navegador ou no app: ligue a opção Code execution and file creation em Settings › Capabilities. Pra enviar uma skill, clique em Plugins na barra lateral, depois em Add e Upload plugin, e mande o arquivo ZIP. Se a sua tela ainda mostra Customize, o caminho é Customize › Skills › + › Create skill › Upload a skill. Cada passo diz se esse caminho serve.</p>
+<p>As cinco são gratuitas. A MCP-Builder é da Anthropic, a empresa do Claude; as outras quatro são de criadores independentes. As estrelas são do GitHub em dezembro de 2026.</p>
+<p>As 5 skills, uma por uma</p>
+<h2>01 · Grill-Me</h2>
+<p>O Claude te entrevista antes de começar · pacote com +355 mil estrelas</p>
+<p>Você chega com uma ideia solta e o Claude faz perguntas em rodadas, já com uma resposta recomendada em cada uma. Ele só segue quando você confirma que os dois entenderam a mesma coisa. O número de perguntas muda com o tamanho da ideia. Serve pra negócio, texto e projeto, não só pra programação.</p>
+<p>Ela vem no pacote de skills do Matt Pocock: github.com/mattpocock/skills (licença MIT). No Terminal:</p>
+<div class="lbl2">Instalar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin install mattpocock-skills@claude-plugins-official</div></div>
+<p>Primeiro teste: numa conversa nova, digite /grill-me e escreva: quero lançar um curso online de confeitaria e não sei por onde começar.</p>
+<p>No navegador: o pacote é grande, então o mais simples é abrir o arquivo da skill grilling (link no fim do guia), copiar o texto, colar no chat e escrever a sua ideia embaixo.</p>
+<p>Dica: discorde quando precisar. Se você responder &quot;concordo&quot; pra tudo, o plano sai do Claude, não seu.</p>
+<h2>02 · Humanizer</h2>
+<p>Tira a cara de IA do texto · +83 mil estrelas</p>
+<p>Reescreve o texto cortando o que denuncia a IA: travessão em toda frase, palavra batida, frase de efeito e enrolação. Ela confere 26 padrões e pode imitar o seu jeito se você colar um exemplo seu.</p>
+<p>Atenção: ela foi escrita pra textos em inglês. Pra português, tem uma skill no mesmo estilo, a Humanizer PT-BR, menor e de outro criador.</p>
+<p>Repositório: github.com/blader/humanizer (MIT). No Terminal, as duas primeiras linhas instalam a original e as duas últimas, a versão em português. Dá pra instalar só uma:</p>
+<div class="lbl2">Instalar (inglês e português)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add blader/humanizer
+claude plugin install humanizer@humanizer
+mkdir -p ~/.claude/skills
+git clone https://github.com/mackswendhell/humanizer-pt-br.git ~/.claude/skills/humanizer-pt-br</div></div>
+<p>Primeiro teste: Use a skill humanizer-pt-br pra humanizar este texto, usando só os fatos que estão nele: e cole o texto.</p>
+<p>No navegador: na página da que você escolher (links no fim do guia), clique em Code › Download ZIP e envie o arquivo pro Claude.</p>
+<p>Releia antes de publicar: o próprio autor avisa que a Humanizer pode acrescentar detalhes que não estavam no original.</p>
+<h2>03 · Fact-Checker</h2>
+<p>Confere cada afirmação antes de você publicar · pacote com +1,5 mil estrelas</p>
+<p>Lista as afirmações do texto que dá pra conferir (número, data, preço, versão), procura cada uma em fonte oficial e devolve um relatório: certo, errado, desatualizado ou sem confirmação. Ela só corrige o texto depois que você aprova.</p>
+<p>Existem várias skills com esse nome. A deste guia é a do pacote github.com/daymade/claude-code-skills (MIT). No Terminal:</p>
+<div class="lbl2">Instalar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add daymade/claude-code-skills
+claude plugin install fact-checker@daymade-skills</div></div>
+<p>Primeiro teste: Confere os fatos deste texto com a skill fact-checker e me mostra a fonte de cada um: e cole o texto.</p>
+<p>No navegador: abra o arquivo da skill (link no fim do guia), copie o texto e cole no chat junto com o que você quer conferir. Deixe a busca na web ligada.</p>
+<p>Ela não julga opinião nem entra em site pago. Abra você mesmo a fonte do que for mais importante.</p>
+<h2>04 · MCP-Builder</h2>
+<p>Conecta o Claude com uma ferramenta nova · repositório oficial com +210 mil estrelas</p>
+<p>MCP é o padrão que liga o Claude a outros programas. Quando a ferramenta que você usa ainda não tem conector, esta skill orienta o Claude a construir um, do planejamento aos testes.</p>
+<p>O que precisa: a ferramenta tem que oferecer uma API, que é a porta de entrada pra outros programas. Procure por &quot;API&quot; na página de ajuda dela. É a mais técnica das cinco, então deixe por último.</p>
+<p>Repositório: github.com/anthropics/skills, da própria Anthropic. No Terminal:</p>
+<div class="lbl2">Instalar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add anthropics/skills
+claude plugin install example-skills@anthropic-agent-skills</div></div>
+<p>No navegador: segundo a Anthropic, as skills de exemplo já estão disponíveis nos planos pagos do Claude. Procure a mcp-builder na sua lista de skills e ligue.</p>
+<p>Primeiro teste: Usa a skill mcp-builder. Quero ligar o Claude ao [nome da ferramenta]. Lê a documentação da API dela [link] e me diz, em português simples, o que dá pra fazer e o que você precisa de mim. Começa só com leitura, sem alterar nada.</p>
+<p>Antes de construir, veja se o conector já existe na lista de conectores do Claude. E nunca cole senha ou chave de acesso num chat que você vai compartilhar.</p>
+<h2>05 · Prompt-Master</h2>
+<p>Da ideia bagunçada ao prompt pronto · +17 mil estrelas</p>
+<p>Você despeja a ideia do jeito que vier, diz em qual IA vai usar e ela devolve um prompt pronto pra copiar. Se faltar informação, faz no máximo 3 perguntas.</p>
+<p>Repositório: github.com/nidhinjs/prompt-master (MIT). O autor recomenda usar no navegador: em Code › Download ZIP, baixe o arquivo e envie pro Claude pelo caminho do começo do guia. Se preferir o Claude Code, rode no Terminal:</p>
+<div class="lbl2">Instalar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">mkdir -p ~/.claude/skills
+git clone https://github.com/nidhinjs/prompt-master.git ~/.claude/skills/prompt-master</div></div>
+<p>Primeiro teste: Usa a prompt-master e escreve um prompt pro Claude: preciso responder cliente reclamando de atraso, sem parecer robô, curto, e oferecer uma solução.</p>
+<p>Ela só entra em ação quando você pede um prompt. No resto da conversa, o Claude segue normal.</p>
+<p>Bônus: o plano de 1 semana
+Dia 1: Prompt-Master</p>
+<p>Pegue 3 pedidos que você faz sempre e transforme em prompts prontos. Guarde os três.</p>
+<p>Dia 2: Grill-Me</p>
+<p>Escolha uma ideia parada e responda à entrevista até o fim.</p>
+<p>Dia 3: Humanizer</p>
+<p>Passe um texto que a IA escreveu e compare o antes e o depois.</p>
+<p>Dia 4: Fact-Checker</p>
+<p>Confira um texto com números antes de publicar e abra as fontes.</p>
+<p>Dias 5 e 6: MCP-Builder</p>
+<p>Escolha uma ferramenta, veja se já existe conector e, se não existir, peça o plano antes de construir.</p>
+<p>Dia 7: junte tudo</p>
+<p>Numa tarefa real: entrevista, rascunho, conferência dos fatos e, no fim, o texto com a sua voz.</p>
+<p>Antes de instalar qualquer skill</p>
+<p>Skill pode rodar comandos no seu computador. Leia a página do projeto e instale só o que você vai usar.</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale as cinco de uma vez. Comece pela Prompt-Master ou pela Grill-Me, use numa tarefa de verdade e só depois passe pra próxima. As duas atacam o mesmo problema: pedido vago gera resposta vaga.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/mattpocock/skills">Grill-Me (pacote do Matt Pocock) GitHub</a><span>github.com</span></li><li><a href="https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md">Texto da skill grilling Pra copiar no chat</a><span>github.com</span></li><li><a href="https://github.com/blader/humanizer">Humanizer GitHub</a><span>github.com</span></li><li><a href="https://github.com/mackswendhell/humanizer-pt-br">Humanizer PT-BR GitHub</a><span>github.com</span></li><li><a href="https://github.com/daymade/claude-code-skills/blob/main/fact-checker/SKILL.md">Fact-Checker Texto da skill no GitHub</a><span>github.com</span></li><li><a href="https://github.com/anthropics/skills/tree/main/skills/mcp-builder">MCP-Builder GitHub da Anthropic</a><span>github.com</span></li><li><a href="https://github.com/nidhinjs/prompt-master">Prompt-Master GitHub</a><span>github.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Como usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DhSePGqlj_0/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

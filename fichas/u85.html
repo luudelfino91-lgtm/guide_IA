@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u85 · Os 7 truques pra gastar menos limite no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 7 truques pra gastar menos limite no Claude</h1><p class="meta-line"><span class="id">u85</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u85/obrigado">ver original</a></p><div class="raw"><p>Os planos pagos do Claude têm dois limites: uma janela de 5 horas, que começa na sua primeira mensagem e zera por completo 5 horas depois, e um limite semanal, que zera num dia e horário fixos da sua conta. Você acompanha os dois em Configurações &gt; Uso.</p>
+<p>O que enche essas barras é o tanto que o Claude precisa ler e escrever. Pela central de ajuda, pesam o tamanho das mensagens, dos arquivos e da conversa, o modelo, o nível de esforço e as ferramentas que ele usa. Cada truque abaixo mexe num desses pontos.</p>
+<p>Os 7 truques, um por um</p>
+<h2>01 · Modo “das cavernas”</h2>
+<p>Resposta curta gasta menos</p>
+<p>Muita resposta vem com introdução, repetição da sua pergunta e um resumo no final. Tudo isso conta no limite. O prompt abaixo pede só o que interessa.</p>
+<p>Cole no começo da conversa. Se quiser em todas, cole nas instruções pessoais do seu perfil, nas Configurações do Claude.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Responde sem enrolação. Sem introdução, sem repetir a minha pergunta, sem resumo no final. Frases de 3 a 6 palavras. Só a resposta. Exemplo: em vez de &quot;A solução seria usar uma tabela&quot;, diz &quot;Usa tabela&quot;.
+
+Números, nomes, links e códigos ficam completos e exatos. Se eu escrever &quot;explica&quot;, aí pode responder normal.</div></div>
+<p>Não use pra texto que você vai publicar, porque ele sai seco demais.</p>
+<p>Usa o Claude Code? Existe um projeto grátis com essa mesma ideia, o caveman. Ele instala com npx @caveman-ai/cli@latest no terminal e precisa do Node.js 22.13 ou mais novo.</p>
+<h2>02 · Code Review Graph</h2>
+<p>Só pra quem mexe com código</p>
+<p>Pra revisar uma mudança, o Claude Code costuma reler boa parte do projeto. O code-review-graph monta um mapa do seu código e mostra pro Claude só os arquivos que a mudança afeta.</p>
+<p>É grátis, de código aberto, e o mapa fica no seu computador. Precisa do Python 3.11 ou mais novo e do pipx, um instalador de programas em Python. Rode os comandos na pasta do projeto:</p>
+<div class="lbl2">Comandos no terminal</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pipx install code-review-graph
+code-review-graph install --platform claude-code
+code-review-graph build</div></div>
+<p>O primeiro comando instala, o segundo liga no Claude Code e o terceiro monta o mapa. Depois, abra o Claude Code de novo no projeto e peça: Revisa as minhas mudanças. Pra desfazer: code-review-graph uninstall.</p>
+<h2>03 · Não usa o Opus pra tudo</h2>
+<p>O modelo certo pra cada tarefa</p>
+<p>A própria Anthropic avisa que o Opus gasta bem mais do seu limite que o Sonnet, e o Sonnet, mais que o Haiku. Comece pelo mais leve que dá conta:</p>
+<p>Haiku: respostas rápidas, corrigir um texto, tarefas simples.</p>
+<p>Sonnet: textos, resumos, planilhas e as perguntas do dia a dia.</p>
+<p>Opus: decisões difíceis, análises longas e problemas complexos.</p>
+<p>Pra trocar, clique no nome do modelo, ao lado do botão de enviar. Dá pra mudar no meio da conversa: a troca vale a partir da próxima resposta. No Claude Code, o comando é /model.</p>
+<h2>04 · Não sobe o PDF direto</h2>
+<p>Transforma em texto no Google Docs</p>
+<p>Em PDF de até 100 páginas, o Claude lê o texto e a imagem de cada página. Só o texto costuma dar de 1.500 a 3.000 tokens por página (token é a medida do que ele lê e escreve). Num arquivo Markdown, que é texto puro, a parte da imagem some.</p>
+<p>1. Suba o PDF no Google Drive, clique nele com o botão direito e escolha Abrir com &gt; Google Docs.</p>
+<p>2. No documento, vá em Arquivo &gt; Fazer download &gt; Markdown (.md).</p>
+<p>3. Apague do arquivo as partes que não interessam. Quanto menor, melhor.</p>
+<p>4. Anexe o .md no Claude com o prompt abaixo.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Responde só com base neste arquivo. Vai direto ao ponto e me diz em que parte está cada resposta. Se faltar alguma coisa, avisa em vez de supor.
+
+O que eu quero saber: [ESCREVE AQUI]</div></div>
+<p>Confira se o texto saiu certo, porque PDF escaneado ou com muita tabela pode vir bagunçado. Se a resposta depende de um gráfico, foto ou desenho, mande o PDF mesmo, só com as páginas que importam.</p>
+<h2>05 · O truque do horário</h2>
+<p>Escolhe quando a janela zera</p>
+<p>A janela de 5 horas só começa na sua primeira mensagem. Se você começar a janela antes, ela zera antes. Exemplo pra quem trabalha a partir das 9h:</p>
+<p>6h: manda um &quot;oi&quot;. A janela começa.</p>
+<p>9h: começa o trabalho de verdade.</p>
+<p>11h: a janela zera, e você segue com o limite de 5 horas inteiro de novo.</p>
+<p>Só funciona se não tiver outra janela aberta. Confira o tempo que falta em Configurações &gt; Uso. E atenção: o truque não aumenta o limite semanal, só organiza melhor as janelas.</p>
+<h2>06 · A skill “Compacta”</h2>
+<p>Troca de chat sem perder o contexto</p>
+<p>Conversa longa gasta mais, porque o que já foi dito volta a contar nas mensagens seguintes. A saída é abrir um chat novo levando só o resumo. Skill é uma instrução que o Claude guarda e usa quando você chama.</p>
+<p>Ela funciona em todos os planos, inclusive no grátis, com a opção de criar e editar arquivos ligada em Configurações &gt; Capacidades. Cole este prompt num chat:</p>
+<div class="lbl2">Prompt pra criar a skill</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria uma skill: quando eu escrever COMPACTA, resume a nossa conversa inteira em 5 a 7 tópicos, com o contexto, as decisões e os dados importantes. Formata pra eu copiar e colar num chat novo.
+
+Usa este SKILL.md e me entrega a skill pronta pra eu salvar na minha conta:
+
+---
+name: compacta
+description: Use quando eu escrever COMPACTA. Resume a conversa atual pra eu colar num chat novo e continuar de onde parei.
+---
+
+Responde só com o resumo, em 5 a 7 tópicos, começando com &quot;Contexto da conversa anterior:&quot;.
+
+1. Objetivo: o que estou tentando fazer.
+2. Decisões: o que já ficou resolvido.
+3. Dados importantes: nomes, números, links e trechos, copiados exatos.
+4. Onde paramos: o último passo feito.
+5. Próximo passo: o que falta fazer.
+
+Não escreve nada antes nem depois do resumo.</div></div>
+<p>Salve a skill que ele entregar. Se vier em .zip, abra Plugins na barra lateral, clique em Add e em Upload plugin. Se a sua tela ainda mostra Customize, o caminho é Customize &gt; Skills &gt; + &gt; Create skill &gt; Upload a skill.</p>
+<p>Prefere montar à mão? Crie uma pasta compacta com um arquivo SKILL.md dentro, cole a parte do prompt que começa em ---, compacte a pasta em .zip e envie pelo mesmo caminho.</p>
+<p>No Claude Code já vem pronto: /compact resume e continua, e /clear limpa tudo pra uma tarefa nova.</p>
+<h2>07 · Baixa o nível de esforço</h2>
+<p>Nem toda pergunta precisa de esforço alto</p>
+<p>O esforço controla o quanto o Claude pensa antes de responder. Quanto mais alto, mais demorada a resposta e mais rápido o limite acaba.</p>
+<p>Baixo ou médio: tarefa de rotina, pergunta simples, texto do dia a dia.</p>
+<p>Alto: problema difícil, análise detalhada, conta complicada.</p>
+<p>Máximo: só quando um erro sai caro e vale esperar.</p>
+<p>Pra mudar, clique no nome do modelo, ao lado do botão de enviar, e depois em Esforço (Effort). No celular, toque no nome do modelo. Alguns modelos não têm essa opção.</p>
+<p>Bônus: 3 hábitos que fazem o limite render
+Junte as perguntas</p>
+<p>Mande tudo o que é do mesmo assunto numa mensagem só, já com o contexto. É dica oficial: menos idas e vindas, menos gasto.</p>
+<p>Documento fixo vai pro projeto</p>
+<p>O que você consulta sempre fica guardado no projeto e conta menos quando é usado de novo em seguida.</p>
+<p>Um assunto por chat</p>
+<p>Mudou de tarefa, abre um chat novo. Assim você não carrega uma conversa que não serve mais.</p>
+<p>DICA DO GUTIN</p>
+<p>Não precisa fazer os 7 hoje. Começa por dois: deixa o Sonnet como modelo do dia a dia e cola o prompt do modo das cavernas. Depois olha a barra em Configurações &gt; Uso por uns dias e vê a diferença no seu próprio uso.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">Como funcionam os limites de uso Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9797557-usage-limit-best-practices">Boas práticas pro limite de uso Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">Mudar o modelo e o esforço Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">Como o Claude lê PDF Documentação do Claude</a><span>platform.claude.com</span></li><li><a href="https://github.com/tirth8205/code-review-graph">code-review-graph GitHub · grátis, código aberto</a><span>github.com</span></li><li><a href="https://github.com/JuliusBrussee/caveman">caveman GitHub · grátis, código aberto</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DhSUAyJlvy0/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

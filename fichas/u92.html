@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u92 · Instala o MarkItDown e liga ele no seu Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Instala o MarkItDown e liga ele no seu Claude</h1><p class="meta-line"><span class="id">u92</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u92/obrigado">ver original</a></p><div class="raw"><p>Quando você manda um PDF, o Claude recebe o texto de cada página e mais uma imagem dela. Pela documentação oficial, só o texto costuma usar de 1.500 a 3.000 tokens por página, e a imagem conta à parte. Num documento de 20 páginas, são até 60 mil tokens de texto antes da sua primeira pergunta.</p>
+<p>O MarkItDown é uma ferramenta grátis e de código aberto da Microsoft que transforma PDF, Word, Excel e PowerPoint em Markdown, um texto limpo com títulos, listas e tabelas. Ele tem um servidor MCP, que é uma ponte: o Claude passa a usar o MarkItDown direto, sem você converter nada na mão. Ele é da Microsoft, não da Anthropic.</p>
+<p>O passo a passo</p>
+<h2>01 · Abre o Claude Code</h2>
+<p>Pelo app, sem terminal</p>
+<p>1. Baixe o app do Claude pro computador, entre com a sua conta e clique na aba Code. Ela precisa de um plano pago.</p>
+<p>2. Escolha uma pasta de trabalho, por exemplo documentos-claude, e ponha nela um PDF pra testar.</p>
+<p>3. Deixe no modo Manual: o Claude pede a sua aprovação antes de rodar cada comando.</p>
+<h2>02 · Instala e conecta com um prompt</h2>
+<p>O Claude faz a parte técnica</p>
+<p>Cole o prompt abaixo e vá aprovando os passos. O MarkItDown precisa do Python 3.10 ou mais novo, e o prompt já cuida disso.</p>
+<div class="lbl2">Prompt pra instalar e conectar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instala o servidor MCP do MarkItDown, da Microsoft, e conecta ele no meu Claude Code.
+
+Pacote oficial: markitdown-mcp
+Documentação: https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp
+
+- Ele precisa do Python 3.10 ou mais novo. Se eu não tiver, instala também, do jeito mais simples pro meu sistema.
+- Instala num ambiente separado, só pra ele, pra não bagunçar o meu computador.
+- Conecta com o nome markitdown no escopo de usuário, pra valer em todas as minhas pastas, usando o caminho completo do programa markitdown-mcp.
+- Se o comando claude não existir aqui, faz uma cópia de segurança do arquivo ~/.claude.json e adiciona o servidor nele, sem mexer no resto.
+- Antes de cada passo, me explica em uma frase o que vai fazer.
+- No fim, confere se ficou salvo e me avisa quando eu puder abrir uma conversa nova.</div></div>
+<h2>03 · Testa numa conversa nova</h2>
+<p>A conexão carrega quando a conversa começa</p>
+<p>Abra uma conversa nova na aba Code, na mesma pasta. Troque o nome do arquivo no prompt pelo do seu PDF.</p>
+<p>O detalhe que faz diferença: não anexe o arquivo. Deixe ele na pasta e escreva o nome. Se você anexar, o PDF vai cru pro Claude antes de ele poder converter.</p>
+<div class="lbl2">Prompt de teste</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa o markitdown pra converter o arquivo contrato.pdf, que está nesta pasta, e me resume em 5 pontos.
+
+No fim, me diz qual ferramenta você usou pra ler o arquivo.</div></div>
+<h2>04 · Deixa no automático</h2>
+<p>Uma regra anotada, pra não pedir toda vez</p>
+<p>O Claude Code lê um arquivo de instruções, o CLAUDE.md, no começo de cada conversa. É nele que a regra fica guardada. Cole o prompt e o Claude anota pra você.</p>
+<p>É uma instrução, não uma trava: se um dia ele esquecer, é só escrever &quot;usa o markitdown&quot;.</p>
+<div class="lbl2">Prompt da regra</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Adiciona esta regra no meu ~/.claude/CLAUDE.md, sem apagar nada do que já está lá:
+
+## Leitura de documentos
+- Quando eu citar um arquivo PDF, Word, Excel ou PowerPoint, converte primeiro com a ferramenta convert_to_markdown do servidor markitdown e trabalha com o texto.
+- Só abre o arquivo original se eu perguntar de gráfico, foto, assinatura ou layout, ou se a conversão vier vazia. Nesse caso, me avisa antes.
+- Nunca altera nem apaga o arquivo original.
+
+Depois me mostra como ficou.</div></div>
+<h2>05 · Usa o texto limpo no chat</h2>
+<p>Pra quem conversa pelo chat normal</p>
+<p>O jeito mais simples é converter na aba Code e anexar o resultado no chat. Se o app recusar o arquivo .md, troque o final do nome pra .txt: o conteúdo é o mesmo.</p>
+<p>Dá pra ligar o servidor também no chat do app pro computador, mas a Microsoft recomenda usar o Docker nesse caso. É mais técnico, e o passo a passo está no link oficial no fim deste guia.</p>
+<div class="lbl2">Prompt pra converter a pasta</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Converte pra Markdown, com o markitdown, todos os PDF, Word, Excel e PowerPoint desta pasta.
+
+- Salva numa pasta chamada texto-limpo, com o mesmo nome e a extensão .md.
+- Não mexe nos originais.
+- No fim, lista o que foi criado e me avisa se algum saiu vazio ou quase vazio.</div></div>
+<h2>06 · Sabe quando mandar o original</h2>
+<p>Texto limpo não resolve tudo</p>
+<p>A conversão guarda o texto e deixa o desenho de fora. Se a resposta depende de gráfico, foto, planta ou layout, mande o PDF original, de preferência só com as páginas que importam.</p>
+<p>Documento escaneado é foto de papel: não tem texto pra tirar, e a conversão sai vazia ou quase vazia. Aí também vai o PDF.</p>
+<p>Tabela complicada pode sair torta. Antes de confiar num número, confira no arquivo original.</p>
+<h2>07 · Prefere o terminal? São 3 comandos</h2>
+<p>Opcional, no lugar do passo 2</p>
+<p>Pra quem já usa o Claude Code no terminal e tem o Python 3.10 ou mais novo. O primeiro instala, o segundo conecta e o terceiro mostra se está conectado.</p>
+<div class="lbl2">Comandos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">pip install markitdown-mcp
+claude mcp add --scope user markitdown -- markitdown-mcp
+claude mcp get markitdown</div></div>
+<p>Bônus: pra ir além
+Vê o que está ocupando espaço</p>
+<p>Digite /context no Claude Code: ele mostra o que está ocupando a conversa. Faça uma vez com o PDF e outra com o texto limpo, em conversas separadas, e compare no seu próprio arquivo.</p>
+<p>Cuidado com arquivo de estranho</p>
+<p>O servidor roda no seu computador e consegue ler os arquivos que você consegue. Use só localmente, como a Microsoft orienta, e com documentos em que você confia.</p>
+<p>DICA DO GUTIN</p>
+<p>Começa pelo documento que você mais usa: contrato, apostila ou relatório. Converte uma vez, guarda o .md numa pasta e usa sempre ele. O original fica pra quando você precisar ver a imagem.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/microsoft/markitdown">MarkItDown GitHub · Microsoft · código aberto</a><span>github.com</span></li><li><a href="https://github.com/microsoft/markitdown/tree/main/packages/markitdown-mcp">Servidor MCP do MarkItDown GitHub · com o passo do Docker</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Servidores MCP no Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Claude Code no app (aba Code) Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/pdf-support">Como o Claude lê PDF Documentação do Claude</a><span>platform.claude.com</span></li><li><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude">Enviar arquivos ao Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.instagram.com/p/DhS4A_aFqx9/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

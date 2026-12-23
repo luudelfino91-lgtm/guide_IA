@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u94 · 8 prompts pra criar app com IA</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>8 prompts pra criar app com IA</h1><p class="meta-line"><span class="id">u94</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u94/obrigado">ver original</a></p><div class="raw"><p>Criar app conversando com a IA ganhou até nome: vibe coding. Você descreve em português, o Claude programa. O que separa o app que funciona do que trava no meio é o pedido: &quot;faz um app pra mim&quot; deixa tudo na mão do palpite.</p>
+<p>No carrossel estão as versões curtas. Aqui estão as completas: elas mandam o Claude perguntar antes, mostrar a prova, parar pra você aprovar e não mexer no que não foi pedido.</p>
+<p>Como usar: abra o Claude Code na pasta do seu app (pode ser uma pasta vazia). Ele funciona no app do Claude pra computador, no terminal, no VS Code e no navegador. Copie o prompt, troque o que está entre [colchetes] e mande.</p>
+<p>A ordem: 01 e 02 vêm antes de construir. O 04 é pra quando der erro. O 07, toda vez que uma parte ficar pronta. O 05, o 06 e o 03 entram antes de publicar. O 08, quando uma tarefa for se repetir.</p>
+<p>Em todos os exemplos o app é o mesmo, inventado pra este guia: o controle de encomendas de uma confeitaria pequena. Os comandos foram conferidos na documentação oficial em 23 de dezembro de 2026.</p>
+<p>Os 8 prompts</p>
+<h2>01 · Prompt 01: Escreva o PRD do app</h2>
+<p>PRD é o documento que diz o que o app faz, pra quem e o que fica de fora.</p>
+<p>É a planta da casa antes da obra. Sem ela, o Claude adivinha. Mande o prompt, responda às 5 perguntas do seu jeito e só depois leia o documento. Ele fica salvo num arquivo que os outros prompts consultam.</p>
+<p>Exemplo preenchido: A ideia: um app pra confeitaria pequena anotar encomendas de bolo. A dona cadastra o pedido, o sabor, a data de entrega e o sinal pago, e vê o que precisa produzir em cada dia.</p>
+<div class="lbl2">Prompt 01 · versão completa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Aja como um gerente de produto experiente. Vamos escrever o PRD do meu app: o documento que explica o que ele faz, pra quem e até onde ele vai.
+
+A ideia: [DESCREVA O APP EM 2 OU 3 FRASES]
+
+PARTE 1: PERGUNTAS
+Antes de escrever qualquer coisa, me faça 5 perguntas, uma de cada vez, sobre:
+1. Quem vai usar e em que momento do dia
+2. Como essa pessoa resolve o problema hoje, sem o app
+3. A única coisa que o app precisa fazer muito bem
+4. Meus limites: prazo, orçamento e o que eu sei fazer
+5. O que o app NÃO deve fazer
+Se a minha resposta for vaga, pergunte de novo com um exemplo.
+
+PARTE 2: DOCUMENTO
+Com as respostas, escreva o PRD com estas partes:
+- O problema, em até 3 linhas
+- Quem usa, com um exemplo de pessoa
+- O que cada pessoa consegue fazer, no formato &quot;Como [quem], eu quero [o quê], pra [por quê]&quot;
+- Versão 1: só o que o app precisa pra funcionar
+- Fica pra depois: tudo que é bom, mas não é essencial
+- Fora do escopo: o que não vamos fazer
+- Informações que o app guarda, marcando quais são pessoais
+- Casos difíceis: sem internet, campo vazio, pessoa que erra ou desiste no meio
+- Como eu vou saber que deu certo
+
+REGRAS
+- Escreva em português simples. Se usar um termo técnico, explique entre parênteses.
+- Não invente número, pesquisa nem concorrente. O que você supôs, marque com &quot;SUPOSIÇÃO&quot;.
+- Termine com a lista do que eu ainda preciso decidir.
+- Não escreva nenhum código agora.
+
+Salve em docs/prd.md e me mostre um resumo de 5 linhas.</div></div>
+<h2>02 · Prompt 02: Desenhe as telas antes do código</h2>
+<p>Um guia visual com todas as telas, as cores, as letras e o que acontece em cada situação.</p>
+<p>Designer chama isso de brief de design. Com ele pronto, o Claude monta todas as telas no mesmo estilo, em vez de improvisar uma por uma. Se você tem um print de um visual que gosta, mande junto como referência de estilo.</p>
+<p>Exemplo preenchido: O jeito do app: limpo, acolhedor, rápido. Cores que já uso: verde-escuro e creme. Onde vai ser mais usado: celular, na cozinha, com a mão ocupada.</p>
+<div class="lbl2">Prompt 02 · versão completa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Aja como um designer de produto experiente. Leia docs/prd.md e escreva o guia visual do app, pra que todas as telas sejam feitas no mesmo estilo.
+
+O jeito do app: [3 PALAVRAS, EX.: LIMPO, ACOLHEDOR, RÁPIDO]
+Cores que já uso: [CORES OU &quot;ESCOLHA VOCÊ&quot;]
+Onde vai ser mais usado: [CELULAR / COMPUTADOR]
+
+ENTREGUE
+1. O caminho da pessoa: da primeira vez que abre até fazer a ação principal, passo a passo
+2. A lista de telas, com o objetivo de cada uma em 1 linha
+3. O desenho de cada tela em texto: o que vem no topo, no meio e embaixo, e qual é o botão principal
+4. As peças que se repetem: botões, campos, cartões, menus e avisos
+5. As regras de estilo: cores com o código (#), tamanhos de letra e espaços
+6. As 4 situações de cada tela: vazia, carregando, com erro e quando deu certo. Escreva o texto exato que aparece em cada uma
+7. Leitura fácil: contraste bom, letra de pelo menos 16 px no celular e botão grande pro dedo
+
+REGRAS
+- Uma ação principal por tela. Se tiver duas, me pergunte qual importa mais.
+- Fuja do visual genérico: nada de degradê roxo, cartão em cima de cartão e ícone sem função.
+- Se uma tela não está no PRD, não crie. Me avise se achar que falta.
+- Textos dos botões com verbo claro: &quot;Salvar encomenda&quot;, não &quot;OK&quot;.
+
+Salve em docs/design.md. Depois monte só a tela principal, com dados de exemplo, e espere a minha aprovação antes das outras.</div></div>
+<h2>03 · Prompt 03: Ache as falhas de segurança</h2>
+<p>O Claude confere o seu próprio app e fecha o que estiver exposto.</p>
+<p>É pra usar no seu app, antes de colocar no ar e sempre que mexer em login, pagamento ou dado de cliente. O Claude Code também tem o /security-review, que revisa as mudanças do projeto (ele precisa que o projeto esteja ligado a um repositório, como o GitHub). App que guarda dado sensível merece também a revisão de um profissional.</p>
+<p>Exemplo preenchido: O que o app guarda de sensível: nome, telefone e endereço de entrega dos clientes. Quem pode ver o quê: só a dona e a ajudante, com login. O cliente não entra no app.</p>
+<div class="lbl2">Prompt 03 · versão completa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Aja como um engenheiro de segurança revisando o MEU app antes de publicar. O objetivo é achar e corrigir, sem mexer em nada fora deste projeto.
+
+O que o app guarda de sensível: [EX.: NOME, TELEFONE, PAGAMENTO]
+Quem pode ver o quê: [EX.: CADA CLIENTE SÓ VÊ OS PRÓPRIOS PEDIDOS]
+
+CONFIRA
+1. Login: senha guardada sem proteção, sessão que nunca vence, tentativas sem limite
+2. Segredos: senhas e chaves escritas no código ou no histórico do projeto
+3. Permissões: se uma pessoa consegue ver ou mudar dados de outra
+4. Páginas e endereços do app que respondem sem login
+5. Campos de texto e envio de arquivos que aceitam qualquer coisa
+6. Mensagens de erro que mostram informação interna
+7. Ações que custam dinheiro ou mandam mensagem, sem limite de uso
+8. Pacotes de terceiros com falha conhecida
+
+ME ENTREGUE UMA TABELA COM
+- Gravidade: crítica, alta, média ou baixa
+- Onde está: arquivo e linha
+- O que pode acontecer, em palavras simples
+- Como corrigir
+
+REGRAS
+- Só liste o que você confirmou no código. O que for suspeita, marque como &quot;A CONFIRMAR&quot;.
+- Se achar uma senha ou chave, não mostre o valor. Me diga onde está e como trocar.
+- Não apague dados nem mude o login sem me perguntar.
+- Corrija uma falha por vez, começando pelas críticas, e confira se o app continua funcionando.
+
+No fim, me diga o que ficou sem correção e por quê.</div></div>
+<h2>04 · Prompt 04: Resolva um erro rápido</h2>
+<p>O Claude descobre a causa antes de mexer, em vez de sair tentando.</p>
+<p>Copie a mensagem de erro inteira, mesmo sem entender, e conte o que você fez até ela aparecer. Um print da tela também ajuda. Se o conserto piorar as coisas, o /rewind volta a conversa e os arquivos que o Claude editou pra um ponto anterior.</p>
+<p>Exemplo preenchido: O que eu estava fazendo: abri uma encomenda, troquei a data e toquei em Salvar. O que eu esperava: voltar pra lista com a data nova. Quando começou: depois que pedi pra mudar o calendário.</p>
+<div class="lbl2">Prompt 04 · versão completa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Deu um erro no meu app. NÃO mude nenhum arquivo ainda: primeiro vamos descobrir a causa.
+
+O erro completo: [COLE A MENSAGEM INTEIRA]
+O que eu estava fazendo: [PASSO A PASSO ATÉ O ERRO]
+O que eu esperava: [O QUE DEVIA ACONTECER]
+Quando começou: [SEMPRE FOI ASSIM / DEPOIS DE QUAL MUDANÇA]
+
+ETAPA 1: ENTENDER
+- Traduza o erro pra português simples, em 2 linhas
+- Abra os arquivos envolvidos e siga o caminho até onde ele acontece
+- Tente repetir o erro. Se não conseguir, me diga o que falta
+
+ETAPA 2: DIAGNOSTICAR
+- Liste as 3 causas mais prováveis, da mais provável pra menos
+- Pra cada uma: o que aponta pra ela e que teste confirma ou descarta
+- Faça os testes sem alterar o funcionamento do app e me mostre o resultado
+
+ETAPA 3: CONSERTAR (só com a causa confirmada)
+- Faça a menor mudança que resolve a causa, não o sintoma
+- Repita o meu passo a passo e mostre que o erro sumiu
+- Procure o mesmo problema em outras partes do app
+- Crie um teste automático que avise se ele voltar
+
+REGRAS
+- Se a causa não se confirmar, volte pra etapa 2. Não empilhe tentativa em cima de tentativa.
+- Desfaça o que você mudou só pra testar.
+- Não esconda o erro só pra mensagem sumir.
+- Não aproveite pra reorganizar outras coisas.
+
+Termine explicando em 3 linhas: o que era, o que mudou e como evitar.</div></div>
+<h2>05 · Prompt 05: Teste o app de ponta a ponta</h2>
+<p>Um robô abre o navegador, clica e preenche como se fosse gente, e avisa o que quebrou.</p>
+<p>O Playwright é uma ferramenta gratuita e de código aberto da Microsoft. Ponta a ponta quer dizer testar o caminho inteiro, do login até sair. O Claude instala e escreve os testes; você só roda o comando npx playwright test depois de cada mudança. Serve pra app que abre no navegador.</p>
+<p>Exemplo preenchido: A função principal do app: cadastrar uma encomenda. O que não pode quebrar nunca: salvar a data de entrega, calcular quanto falta pagar e mostrar a lista do dia.</p>
+<div class="lbl2">Prompt 05 · versão completa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Configure o Playwright neste projeto e crie testes de ponta a ponta: testes que abrem o app no navegador e usam como uma pessoa usaria.
+
+A função principal do app: [EX.: CADASTRAR UMA ENCOMENDA]
+O que não pode quebrar nunca: [LISTE 2 OU 3 COISAS]
+
+ANTES DE ESCREVER
+- Veja como o app abre e se já existe algum teste
+- Me mostre a lista dos caminhos que você vai testar, em português, e espere o meu ok
+
+CAMINHOS
+1. Criar conta (se o app tiver)
+2. Entrar e sair
+3. Usar a função principal, do começo ao fim
+4. Pagamento, se existir, sempre no modo de teste, nunca com cobrança real
+
+EM CADA CAMINHO, TESTE
+- Quando dá tudo certo
+- Quando a pessoa erra: campo vazio, senha errada, data inválida
+- Se a informação continua lá depois de recarregar a página
+
+COMO FAZER
+- Ache os botões pelo que a pessoa vê (o nome do botão, o rótulo do campo). Use data-testid só quando não houver outro jeito
+- Faça o login uma vez e reaproveite nos outros testes
+- Cada teste funciona sozinho, em qualquer ordem
+- Use dados de mentira num banco separado. Nunca toque nos dados reais
+- Não use espera com tempo fixo
+
+NO FIM
+- Rode tudo e me mostre o resultado
+- Se um teste falhar, me diga se o problema é do app ou do teste. Não mude o teste só pra ele passar
+- Crie um comando único pra rodar tudo e anote no README como usar
+- Se o projeto estiver no GitHub, me explique como rodar a cada mudança e pergunte se eu quero ligar</div></div>
+<h2>06 · Prompt 06: Limpe o código morto</h2>
+<p>Tira do projeto o que não é usado, sem mudar nada do que a pessoa vê.</p>
+<p>Cada tentativa com IA deixa uma sobra: a tela antiga, o arquivo que ninguém chama. Rode este prompt quando terminar uma parte grande do app. Salve uma versão antes (prompt 07): assim, se algo sumir por engano, dá pra voltar. Programador chama essa arrumação de refatorar.</p>
+<p>Exemplo preenchido: Não mexer em: a pasta de fotos dos bolos e a parte de pagamentos, que ainda estou terminando.</p>
+<div class="lbl2">Prompt 06 · versão completa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faça uma limpeza neste projeto sem mudar nada do que o app faz.
+
+Não mexer em: [PASTAS OU PARTES QUE VOCÊ QUER PROTEGER, OU &quot;NADA&quot;]
+
+ANTES
+- Confira se tudo está salvo numa versão do Git. Se não estiver, pare e me avise
+- Rode os testes, ou abra o app, e anote como ele está funcionando agora
+
+ETAPA 1: PROCURAR
+Liste o que ninguém usa:
+- Arquivos, telas e imagens
+- Funções e trechos que nunca são chamados
+- Pacotes instalados sem uso
+- Configurações e variáveis esquecidas
+- Blocos de código desligados em comentário
+
+ETAPA 2: PROVAR
+Monte uma tabela com: o item, onde está, a prova de que ninguém usa e o risco de apagar (baixo, médio ou alto).
+Atenção ao que é chamado de um jeito indireto: pelo nome, por configuração ou por um serviço de fora. Na dúvida, marque como &quot;NÃO APAGAR&quot;.
+Pare aqui e espere eu aprovar a lista.
+
+ETAPA 3: APAGAR
+- Apague em grupos pequenos, começando pelo risco baixo
+- Depois de cada grupo, rode os testes e abra o app
+- Quebrou? Desfaça só aquele grupo e me conte
+
+ETAPA 4: JUNTAR O REPETIDO
+- Ache trechos iguais em 2 ou mais lugares e junte num só
+- Se são parecidos, mas fazem coisas diferentes, deixe separados
+
+REGRAS
+- O que a pessoa vê e faz no app continua idêntico
+- Não troque ferramenta, não atualize versão e não mude o visual
+- Nunca apague dados nem tabelas do banco
+
+No fim, me diga o que saiu, quantos arquivos a menos e o que você deixou por segurança.</div></div>
+<h2>07 · Prompt 07: Salve cada versão no Git</h2>
+<p>Guarda versões do app com nome claro, pra você voltar quando algo quebrar.</p>
+<p>Pense no Git como o histórico de versões de um documento, só que do app inteiro. É gratuito e roda no seu computador. O /rewind do Claude Code desfaz o que ele editou na conversa, mas a própria documentação diz que ele não substitui o Git, que é o histórico permanente. Faça um commit toda vez que uma parte ficar pronta.</p>
+<p>Exemplo preenchido: O que eu fiz nesta sessão: coloquei o campo de sinal pago na encomenda, mudei a cor do botão Salvar e consertei a data que aparecia errada.</p>
+<div class="lbl2">Prompt 07 · versão completa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Me ajude a salvar o que mudou neste projeto no Git, em pontos bem organizados (commits).
+
+O que eu fiz nesta sessão: [CONTE COM SUAS PALAVRAS]
+
+ANTES
+- Se o projeto ainda não usa Git, me explique em 3 linhas o que vai acontecer e pergunte se pode começar
+- Confira se existe um arquivo .gitignore, que diz o que NÃO entra no histórico
+
+ETAPA 1: REVISAR
+- Veja tudo que mudou desde o último ponto salvo
+- Me avise se achar senha, chave, arquivo .env, dado de cliente ou arquivo muito grande. Nada disso pode entrar
+- Aponte sobras de teste que eu devia tirar antes
+
+ETAPA 2: SEPARAR
+- Divida as mudanças por assunto: cada commit faz uma coisa só
+- O app precisa abrir em cada um deles
+- Se tudo for um assunto só, faça um commit só
+
+ETAPA 3: ESCREVER
+Pra cada commit:
+- Título curto, de até 60 letras, começando com o tipo:
+  feat (algo novo), fix (conserto), refactor (arrumação) ou chore (manutenção)
+- Embaixo, 1 a 3 linhas com o PORQUÊ da mudança. O que mudou o Git já mostra
+
+Exemplo:
+fix: corrige a data de entrega que voltava um dia
+O app salvava no horário de outro país, e a encomenda da noite aparecia no dia anterior.
+
+ETAPA 4: SALVAR
+- Me mostre os comandos na ordem, com 1 linha explicando cada um
+- Espere o meu ok antes de rodar
+
+REGRAS
+- Não envie nada pra internet sem eu pedir
+- Não apague nem reescreva o histórico que já existe
+
+No fim, me mostre a lista dos pontos salvos e como eu volto pra um deles sem perder o que tenho hoje.</div></div>
+<h2>08 · Prompt 08: Transforme uma tarefa em skill</h2>
+<p>O que você ensinou numa conversa vira um arquivo que o Claude usa nas próximas.</p>
+<p>Use no fim de uma conversa que deu certo, sem fechar. A skill é um arquivo de texto chamado SKILL.md. Se ficar em .claude/skills/ dentro do projeto, vale só pra ele; em ~/.claude/skills/, vale pra todos os seus projetos naquele computador. Depois é só pedir a tarefa, ou digitar / e o nome da skill.</p>
+<p>Exemplo preenchido: A tarefa: montar a lista de compras da semana a partir das encomendas, somando os ingredientes de cada bolo. Onde vale: só neste projeto.</p>
+<div class="lbl2">Prompt 08 · versão completa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Acabei de fazer uma tarefa com você nesta conversa e quero repetir sem explicar tudo de novo. Transforme em uma skill.
+
+A tarefa: [O QUE ACABAMOS DE FAZER]
+Onde vale: [SÓ NESTE PROJETO / EM TODOS OS MEUS PROJETOS]
+
+ANTES DE ESCREVER
+Releia a conversa e me diga em poucas linhas:
+- O passo a passo que funcionou, sem as tentativas que deram errado
+- As correções que eu fiz em você: elas viram regra
+- O que muda de uma vez pra outra (o que eu vou informar) e o que é sempre igual
+Pergunte o que faltar e espere a minha resposta.
+
+A SKILL PRECISA TER
+1. Nome curto, em minúsculas e com hífen
+2. Descrição: o que ela faz e quando usar, com as frases que eu diria pra pedir isso
+3. O que pedir pra mim antes de começar
+4. O passo a passo numerado, com cada decisão explicada
+5. Um exemplo bom do resultado final
+6. Os erros comuns e como evitar cada um
+7. A conferência final: como saber que ficou certo
+
+REGRAS
+- Escreva pra alguém que não viu esta conversa. Nada de &quot;como fizemos antes&quot;
+- Seja direto. Se o texto passar de umas 2 páginas, ponha os detalhes num arquivo separado
+- Nunca coloque senha, chave ou dado de cliente
+- Ações sem volta (apagar, pagar, publicar, enviar) sempre pedem a minha confirmação
+
+ONDE SALVAR
+- Só neste projeto: .claude/skills/[nome]/SKILL.md
+- Em todos os projetos: ~/.claude/skills/[nome]/SKILL.md
+
+Depois me dê uma frase de teste pra eu usar numa conversa nova e conferir se ela funciona.</div></div>
+<p>Bônus: 4 hábitos que evitam dor de cabeça
+Um pedido por vez</p>
+<p>Peça uma tela ou uma função, confira e só depois peça a próxima. Fica fácil saber o que quebrou.</p>
+<p>Conversa nova pra assunto novo</p>
+<p>O /clear começa uma conversa limpa. O PRD e o guia visual estão salvos em arquivo: peça pro Claude ler os dois.</p>
+<p>Peça o plano antes</p>
+<p>Em mudança grande, comece a mensagem com /plan: o Claude escreve o plano antes de começar o trabalho.</p>
+<p>Não entendeu? Pergunte</p>
+<p>&quot;Me explica como se eu nunca tivesse programado&quot; funciona em qualquer etapa. Só aprove o que você entendeu.</p>
+<p>DICA DO GUTIN</p>
+<p>Se for usar só um hoje, usa o 01. As 5 perguntas dele já mostram o que você ainda não decidiu sobre o app, e é bem mais fácil mudar uma linha do documento do que refazer uma tela pronta.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/overview">Claude Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/commands">Lista de comandos Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Como criar skills Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://playwright.dev/docs/intro">Playwright Ferramenta de testes, grátis</a><span>playwright.dev</span></li><li><a href="https://git-scm.com/downloads">Git Site oficial</a><span>git-scm.com</span></li><li><a href="https://www.conventionalcommits.org/pt-br/v1.0.0/">Commits convencionais O padrão feat, fix, chore, em português</a><span>conventionalcommits.org</span></li><li><a href="https://www.instagram.com/p/DhTCVxXlnKH/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

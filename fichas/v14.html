@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v14 · Monte o agente de IA do seu escritório de arquitetura</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Monte o agente de IA do seu escritório de arquitetura</h1><p class="meta-line"><span class="id">v14</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v14/obrigado">ver original</a></p><div class="raw"><p>Agente, aqui, é o Claude trabalhando dentro da pasta do seu projeto: ele abre os arquivos, procura a informação e responde com base no que está lá. O que transforma o Claude nesse agente são duas coisas: o acesso à pasta e um arquivo de instruções chamado CLAUDE.md.</p>
+<p>Você precisa de um plano pago do Claude (Pro, Max, Ultra, Team ou Enterprise) e do aplicativo do Claude no computador, porque é ele que alcança os seus arquivos. Deixe o aplicativo aberto enquanto a tarefa usa a pasta.</p>
+<p>Uma combinação importante: o agente consulta, compara e rascunha. A conferência de medida, a norma aplicável e a responsabilidade técnica continuam com você.</p>
+<p>O passo a passo</p>
+<h2>01 · Prepare a pasta</h2>
+<p>Comece com a cópia de um projeto já entregue</p>
+<p>Antes de conectar, veja o que tem dentro. Pasta de projeto costuma guardar contrato, documento de cliente e valores. Confira a regra do seu escritório e o que o contrato diz sobre confidencialidade. Pra testar, faça uma cópia de um projeto já entregue e tire o que for pessoal ou financeiro. As tarefas do Cowork rodam nos servidores da Anthropic: os arquivos que o Claude abrir saem do seu computador.</p>
+<p>Depois, organize a cópia em subpastas com nome claro. Quanto mais previsível a pasta, mais fácil pro Claude achar o arquivo certo:</p>
+<div class="lbl2">Estrutura sugerida</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Projeto Casa 01/
+  01_Pranchas/ (PDFs exportados)
+  02_Memoriais/
+  03_Normas/ (código de obras, zoneamento)
+  04_Compatibilizacao/
+  05_Reunioes/ (atas e decisões)
+  06_Entrega/
+  _Rascunhos/ (o que o Claude criar)</div></div>
+<p>O Claude lê bem PDF, Word, planilha e imagem. Arquivo de Revit, Rhino ou CAD: exporte as pranchas em PDF e as tabelas em planilha. Nos nomes, use data e revisão, como PlantaBaixa_R03_2026-12-10.pdf.</p>
+<h2>02 · Conecte a pasta no Claude</h2>
+<p>Leva poucos cliques</p>
+<p>1. Baixe o aplicativo em claude.com/download e entre na sua conta.</p>
+<p>2. Na caixa de mensagem, escolha Cowork. Não apareceu a opção Chat/Cowork? A sua conta já está na versão nova, que junta os dois: pule esse passo.</p>
+<p>3. Clique em Project or folder, abaixo da caixa de mensagem, e depois em Add folder. Escolha a pasta do projeto. Na versão nova, se o botão estiver em outro lugar, peça na conversa pra trabalhar numa pasta do seu computador.</p>
+<p>4. No seletor de permissão, deixe em Manual nas primeiras vezes. Assim ele pergunta antes de agir.</p>
+<p>O Claude só enxerga as pastas que você conectar. E ele pode editar o que está nelas, não só ler, então mantenha um backup.</p>
+<h2>03 · Peça o CLAUDE.md</h2>
+<p>O Claude lê a pasta e escreve a primeira versão</p>
+<p>O CLAUDE.md é um arquivo de texto simples que fica dentro da pasta. É onde você explica como o projeto está organizado e como quer as respostas. Com a pasta conectada, mande:</p>
+<div class="lbl2">Prompt pra criar o arquivo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Olhe os arquivos desta pasta e crie um CLAUDE.md na raiz dela, em português, com as instruções pra você trabalhar neste projeto de arquitetura.
+
+Inclua: resumo do projeto, o que tem em cada subpasta, como identificar a revisão mais recente de cada prancha, quais normas estão na pasta e como você deve responder.
+
+Regras:
+- Use só o que está nos arquivos. O que não encontrar, marque como [PREENCHER].
+- Não copie dados pessoais do cliente pro arquivo.
+- Não altere, mova nem apague nenhum outro arquivo.
+- No fim, me faça até 5 perguntas sobre o que ficou em dúvida.</div></div>
+<p>Abra o arquivo, leia e corrija. Essa revisão vale mais que qualquer prompt, porque o agente vai seguir o que estiver escrito ali.</p>
+<h2>04 · Ou use o modelo pronto</h2>
+<p>O CLAUDE.md de escritório pra copiar e adaptar</p>
+<p>Prefere partir de um modelo? Copie o bloco abaixo, troque o que está entre [colchetes] e salve na raiz da pasta com o nome exato CLAUDE.md. Também dá pra colar na conversa e pedir: salve isto como CLAUDE.md nesta pasta e preencha os colchetes com o que achar nos arquivos.</p>
+<div class="lbl2">Modelo de CLAUDE.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Projeto [NOME OU CÓDIGO]
+
+## Resumo
+- Tipo: [residencial / comercial / interiores / reforma]
+- Cidade e estado: [CIDADE/UF]
+- Área do terreno e área construída: [m² / m²]
+- Fase atual: [estudo preliminar / anteprojeto / projeto legal / executivo / obra]
+- Equipe: [FUNÇÕES, sem dado pessoal]
+
+## Onde está cada coisa
+- 01_Pranchas: PDFs das pranchas. Vale sempre a revisão mais alta (R03 vale mais que R02).
+- 02_Memoriais: memorial descritivo e especificações.
+- 03_Normas: código de obras, zoneamento e normas que se aplicam.
+- 04_Compatibilizacao: conflitos entre arquitetura, estrutura e instalações.
+- 05_Reunioes: atas. A decisão mais recente vale sobre a antiga.
+- 06_Entrega: o que já foi enviado. Nunca altere nada aqui.
+
+## Como responder
+- Em português, direto, começando pela resposta.
+- Cite sempre a fonte: nome do arquivo, página ou prancha, e revisão.
+- Se a informação não estiver na pasta, diga que não encontrou. Não complete de cabeça.
+- Se dois arquivos se contradizem, mostre os dois e pergunte qual vale.
+- Medida: só informe a que estiver escrita. Não calcule medida pela imagem do desenho.
+- Norma: cite o artigo ou item que está no arquivo e lembre de confirmar a versão em vigor.
+
+## Regras de segurança
+- Não apague, mova nem renomeie arquivos sem eu pedir.
+- Arquivo novo vai na pasta _Rascunhos, com data no nome.
+- Não envie nada pra fora (e-mail, mensagem, link) sem a minha aprovação.
+- Não use dados pessoais do cliente em textos e resumos.
+
+## Padrões do escritório
+- Unidades: [metro nas plantas, centímetro nos detalhes]
+- Nome de arquivo: [Assunto_R00_AAAA-MM-DD]
+- Tom dos textos pro cliente: [claro, sem termo técnico]
+
+## Decisões do projeto
+- [DATA]: [O QUE FOI DECIDIDO E POR QUÊ]</div></div>
+<h2>05 · Teste com uma pergunta que você já sabe</h2>
+<p>É assim que você descobre se ele entendeu</p>
+<p>Abra uma conversa nova com a mesma pasta e mande o teste. Compare com o que você sabe do projeto. Errou? Ajuste o CLAUDE.md e repita.</p>
+<div class="lbl2">Prompt 1: teste e resumo do projeto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Com base só nos arquivos desta pasta, me dê um resumo do projeto em 10 linhas: programa, áreas, fase atual, principais materiais e pendências. Depois de cada informação, escreva entre parênteses o arquivo e a página de onde ela saiu. No fim, liste o que você não encontrou.</div></div>
+<h2>06 · Compare documentos</h2>
+<p>Pra achar o que não bate entre memorial e prancha</p>
+<p>Bom pra uma primeira varredura antes da entrega. Ele aponta, você confere na prancha.</p>
+<div class="lbl2">Prompt 2: memorial x pranchas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Compare o memorial descritivo mais recente com as pranchas de revisão mais alta. Liste numa tabela o que não bate: item, o que diz o memorial, o que diz a prancha, arquivo e página de cada um. Inclua só diferenças que estejam escritas nos documentos. Não corrija nada, só aponte.</div></div>
+<h2>07 · Consulte a norma da pasta</h2>
+<p>Com o trecho exato, pra você conferir</p>
+<p>Funciona com o código de obras e a lei de zoneamento que você salvou em PDF. Baixe sempre do site oficial da prefeitura e confirme se é a versão em vigor.</p>
+<div class="lbl2">Prompt 3: conferência de norma</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Nos arquivos da pasta 03_Normas, ache o que se aplica a [recuo frontal / taxa de ocupação / ventilação de banheiro / vagas]. Pra cada regra, copie o trecho exato, diga o artigo e a página e compare com o que está escrito no projeto. Marque como: atende, não atende ou não dá pra saber pelos arquivos. Isto é uma triagem: eu faço a conferência final.</div></div>
+<h2>08 · Use no dia a dia</h2>
+<p>Reunião, pendência e instruções em dia</p>
+<p>Os três prompts abaixo cobrem a rotina. Copie um por vez.</p>
+<div class="lbl2">Prompts 4, 5 e 6</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">PROMPT 4: ATA DE REUNIÃO
+Transforme as anotações abaixo numa ata: decisões, responsáveis, prazos e dúvidas em aberto. Confira na pasta se alguma decisão contradiz o que já está no projeto e avise. Salve em _Rascunhos com a data de hoje no nome.
+[COLE AS ANOTAÇÕES]
+
+PROMPT 5: PENDÊNCIAS DA SEMANA
+Leia as atas da pasta 05_Reunioes e os arquivos de 04_Compatibilizacao. Liste as pendências ainda abertas, da mais urgente pra menos, com responsável, prazo e o arquivo de onde cada uma saiu. Onde não houver prazo escrito, diga &quot;sem prazo&quot;.
+
+PROMPT 6: ATUALIZAR AS INSTRUÇÕES
+Com base no que decidimos nesta conversa, proponha mudanças no CLAUDE.md. Me mostre antes o que entra, o que sai e o motivo. Só altere o arquivo depois do meu ok.</div></div>
+<p>O CLAUDE.md guarda instruções, não a lembrança das conversas. O que precisa valer amanhã tem que estar escrito nele.</p>
+<h2>09 · Ligue os outros programas</h2>
+<p>Quando a pasta já estiver funcionando</p>
+<p>Conector é a ponte entre o Claude e outro programa. Você liga em claude.ai/customize/connectors.</p>
+<p>E-mail e agenda: tem conector pro Google (Gmail, Agenda e Drive) e pro Microsoft 365. Com conta pessoal da Microsoft, ele alcança Outlook e OneDrive. SharePoint e Teams pedem conta de trabalho.</p>
+<p>SketchUp: o conector é da própria Trimble. Você descreve e o Claude monta um modelo 3D pra abrir e ajustar no SketchUp. Pede login.</p>
+<p>Revit e Rhino: existem conectores feitos fora da Anthropic, com instalação à parte. Veja quem faz, qual versão atende e se ele só lê ou também altera o modelo. Teste numa cópia. Enquanto isso, exportar em PDF resolve a consulta.</p>
+<p>Bônus: cuidados com dados de cliente
+Uma pasta só pro Claude</p>
+<p>A recomendação oficial é criar uma pasta de trabalho dedicada, em vez de liberar o computador todo, e evitar documento financeiro, senha e registro pessoal.</p>
+<p>Confira a privacidade da conta</p>
+<p>Nas contas pessoais, abra Settings &gt; Privacy e veja a opção de ajudar a melhorar os modelos. Desligada, as suas conversas não entram em treinamentos futuros.</p>
+<p>Escritório com equipe</p>
+<p>Os planos Team e Enterprise seguem termos comerciais, com regras próprias de dados. Combine com a equipe o que pode e o que não pode entrar na pasta.</p>
+<p>Deixe as regras curtas</p>
+<p>Instrução curta e específica funciona melhor que texto longo. Se uma regra não muda nada na resposta, tire do CLAUDE.md.</p>
+<p>Projeto novo, começo adiantado</p>
+<p>Copie o CLAUDE.md do último projeto, mantenha a parte do escritório e troque só o resumo e as decisões.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece com um projeto só, já entregue, e use o agente nele por uma semana. Toda vez que ele errar ou você repetir uma explicação, escreva a regra no CLAUDE.md. Quando parar de corrigir, leve o arquivo pro próximo projeto.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/download">Baixar o Claude no computador Página oficial</a><span>claude.com</span></li><li><a href="https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork">Começar no Cowork Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://claude.com/docs/cowork/get-started-legacy">Pasta e CLAUDE.md no Cowork Documentação oficial</a><span>claude.com</span></li><li><a href="https://support.claude.com/en/articles/13364135-use-claude-cowork-safely">Usar o Cowork com segurança Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://claude.com/connectors/sketchup">Conector do SketchUp Diretório de conectores</a><span>claude.com</span></li><li><a href="https://support.claude.com/en/articles/15183774-connect-to-microsoft-365">Conectar o Microsoft 365 Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">Configuração de privacidade Central de privacidade</a><span>privacy.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

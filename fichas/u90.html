@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>u90 · Os 10 níveis do Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 10 níveis do Claude Code</h1><p class="meta-line"><span class="id">u90</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/u90/obrigado">ver original</a></p><div class="raw"><p>O Claude Code é o Claude que trabalha dentro das pastas do seu computador: ele lê, cria e muda arquivos. Dá pra usar só o básico, mas cada nível deste guia tira mais um trabalho repetido das suas costas. Vá na ordem e só suba quando o nível de baixo já fizer parte da sua rotina.</p>
+<p>Onde colar cada coisa: o que começa com / e os pedidos em português vão dentro do Claude Code, na caixa de mensagem. O que começa com claude vai no terminal, aquela janela de texto que já vem no computador.</p>
+<p>O Claude Code vem nos planos pagos do Claude, e o plano grátis não inclui. Tudo foi conferido na documentação oficial (code.claude.com/docs) em 23 de dezembro de 2026. Os recursos mudam rápido: se algo estiver diferente, veja o link de cada nível no fim do guia.</p>
+<p>Os 10 níveis, um por um</p>
+<h2>01 · Nível 1 · Terminal</h2>
+<p>Abrir e pedir</p>
+<p>Você abre o Claude na pasta do seu projeto e pede em português. Ele trabalha nos arquivos que já estão ali, sem você ficar copiando e colando.</p>
+<p>O que fazer: no Mac ou no Linux, cole o comando abaixo no terminal pra instalar. No Windows, abra o PowerShell e cole irm https://claude.ai/install.ps1 | iex. Depois, entre na pasta do projeto, digite claude e faça login.</p>
+<div class="lbl2">Cole no terminal (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<p>Primeiro pedido pra testar: olhe os arquivos desta pasta e me explique o que tem aqui. Não mude nada ainda.</p>
+<p>Não gosta de terminal? O Claude Code também funciona no aplicativo do Claude pra computador.</p>
+<h2>02 · Nível 2 · CLAUDE.md</h2>
+<p>A memória do projeto</p>
+<p>O CLAUDE.md é um arquivo de texto que o Claude lê no começo de toda conversa. Tudo o que você vive repetindo mora ali: o que é o projeto, o seu tom, o que nunca fazer.</p>
+<p>O que fazer: rode o /init. O Claude olha a pasta e escreve a primeira versão. Se o arquivo já existir, ele sugere melhorias em vez de apagar o seu.</p>
+<div class="lbl2">Cole no Claude Code, dentro da pasta do projeto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/init</div></div>
+<p>Depois, abra com /memory e escreva as suas regras com frases curtas. A documentação recomenda menos de 200 linhas: arquivo comprido ocupa espaço e o Claude segue pior.</p>
+<h2>03 · Nível 3 · Comandos</h2>
+<p>Os atalhos que já vêm prontos</p>
+<p>Digite / e aparece a lista de atalhos. Três deles cuidam da conversa, que vai enchendo conforme você trabalha.</p>
+<p>O que fazer: mudou de assunto? /clear começa uma conversa nova. Quer seguir na mesma tarefa? /compact resume o que já foi dito e libera espaço. Quer saber o que está ocupando espaço? /context mostra.</p>
+<div class="lbl2">Cole no Claude Code, um de cada vez, quando precisar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/context
+/compact Guarde as decisões que tomamos e os arquivos que mudamos
+/clear</div></div>
+<p>A conversa que você limpou não some: /resume volta nela.</p>
+<h2>04 · Nível 4 · Seus comandos</h2>
+<p>Um pedido seu que vira atalho</p>
+<p>Sabe aquele pedido que você digita toda semana? Salve num arquivo dentro de .claude/commands/ e o nome do arquivo vira o comando. O arquivo legenda.md vira /legenda.</p>
+<p>O que fazer: peça pro próprio Claude criar. O $ARGUMENTS é o espaço onde entra o que você escrever depois do comando.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie o arquivo .claude/commands/legenda.md com este texto:
+
+Escreva 3 legendas curtas sobre $ARGUMENTS no meu tom, com uma pergunta no fim.</div></div>
+<p>Pra usar: /legenda bolo de Natal. Se o comando novo não aparecer, feche e abra o Claude Code.</p>
+<p>Hoje os comandos próprios fazem parte das skills, o próximo nível. Os arquivos desse formato continuam funcionando.</p>
+<h2>05 · Nível 5 · Skills</h2>
+<p>Um processo inteiro guardado</p>
+<p>Uma skill é uma pasta com um arquivo SKILL.md de instruções. A diferença pro comando de um arquivo só: ela também guarda modelos, exemplos e outros materiais. O Claude lê a descrição e puxa a skill sozinho quando a tarefa pede, ou você chama pelo nome.</p>
+<p>O que fazer: termine uma tarefa que você repete e, na mesma conversa, mande o pedido abaixo.</p>
+<div class="lbl2">Cole no Claude Code no fim da tarefa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Transforme em skill o que a gente acabou de fazer. Salve em .claude/skills/proposta/SKILL.md, com uma descrição clara de quando usar, o passo a passo e um exemplo do resultado pronto. Antes de salvar, me mostre o texto.</div></div>
+<p>Algumas já vêm prontas: /doctor confere a sua instalação, /verify abre o app e vê se funcionou, /code-review procura erros no que mudou e /loop repete um pedido de tempo em tempo com a conversa aberta. O /skills lista as que você tem.</p>
+<h2>06 · Nível 6 · MCP</h2>
+<p>O Claude ligado nos seus apps</p>
+<p>MCP é a tomada que liga o Claude a outros programas: e-mail, agenda, arquivos, tarefas. Em vez de você copiar o e-mail e colar, ele vai lá e lê.</p>
+<p>O que fazer: entre no claude.ai, abra os conectores e ligue os apps que você usa. Se você fez login no Claude Code com a mesma conta, eles aparecem sozinhos. O /mcp mostra o que está ligado e pede login quando precisa.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/mcp</div></div>
+<p>Teste com um pedido só de leitura: olhe a minha agenda de amanhã e me diga o que eu preciso preparar.</p>
+<p>Ligue só os apps que você usa de verdade e em que confia.</p>
+<h2>07 · Nível 7 · Subagentes</h2>
+<p>Ajudantes trabalhando ao mesmo tempo</p>
+<p>O Claude pode chamar ajudantes. Cada um tem a própria conversa, cuida de uma parte e devolve só o resumo, então a sua conversa principal não enche de detalhe.</p>
+<p>O que fazer: divida um trabalho em partes que não dependem uma da outra e peça um ajudante pra cada.</p>
+<div class="lbl2">Cole no Claude Code, trocando o que está entre colchetes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use um subagente pra cada parte, ao mesmo tempo:
+1. [ler as dúvidas dos alunos e listar as 10 mais comuns]
+2. [revisar a página do curso e apontar o que está confuso]
+3. [conferir se as datas e os links estão certos]
+No fim, junte tudo num resumo só.</div></div>
+<p>Gostou de um ajudante? Peça: crie um subagente revisor em .claude/agents/ que só lê e aponta erros, sem mudar nada. Ele fica salvo pro projeto.</p>
+<p>Cada ajudante gasta do limite do seu plano. Pra tarefa pequena, não precisa.</p>
+<h2>08 · Nível 8 · Hooks</h2>
+<p>Ações que rodam sozinhas</p>
+<p>Pedir no CLAUDE.md é um combinado, e o Claude pode esquecer. O hook é automático: uma ação que roda toda vez que certa coisa acontece, como quando a conversa começa, antes de o Claude usar uma ferramenta ou quando ele termina.</p>
+<p>O que fazer: comece pelo aviso na tela, pra não ficar olhando o Claude trabalhar. O próprio Claude escreve o hook pra você.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um hook de Notification em ~/.claude/settings.json que mostre um aviso na tela do meu computador quando você precisar de mim. Descubra qual é o meu sistema, me mostre o que vai mudar e só salve depois que eu aprovar.</div></div>
+<p>Confira em /hooks se ele apareceu. No Mac, se o aviso não chegar, libere as notificações do Editor de Scripts nos Ajustes do Sistema.</p>
+<p>Hook roda de verdade no seu computador. Nunca cole um que você não entendeu: peça pro Claude explicar antes.</p>
+<h2>09 · Nível 9 · Sem janela</h2>
+<p>Um pedido numa linha só</p>
+<p>Com o -p, o Claude recebe o pedido, responde e sai, sem abrir a conversa. Serve pra encaixar o Claude numa automação sua ou repetir a mesma tarefa em vários arquivos.</p>
+<p>O que fazer: entre na pasta onde está o arquivo e rode a linha abaixo. O &gt; resumo.txt salva a resposta num arquivo novo.</p>
+<div class="lbl2">Cole no terminal, fora do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude -p &quot;resuma o arquivo reuniao.txt em 5 tópicos&quot; &gt; resumo.txt</div></div>
+<p>Precisa que ele mude arquivos? Diga o que está liberado: --allowedTools &quot;Read,Edit&quot;.</p>
+<p>Use só em pastas suas ou de confiança: nesse modo, o Claude não mostra a pergunta se você confia na pasta.</p>
+<h2>10 · Nível 10 · Rotinas</h2>
+<p>O Claude com hora marcada</p>
+<p>Você escreve o pedido uma vez, marca o horário e ele roda na nuvem, mesmo com o computador fechado. O nome oficial hoje é tarefas agendadas (antes era routines). Está nos planos Pro, Max, Ultra, Team e Enterprise, ainda em fase de testes.</p>
+<p>O que fazer: cole o comando abaixo e responda às perguntas do Claude. Ele trabalha nos projetos que você tem no GitHub e nos apps que você ligou no nível 6.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/schedule todo dia às 8h07, resuma as novidades do meu projeto desde ontem</div></div>
+<p>Por que 8h07? Quem marca hora cheia pode esperar alguns minutos a mais, segundo a documentação. O intervalo mínimo é de 1 hora, e cada rodada gasta do limite do seu plano.</p>
+<p>Como ninguém está olhando, escreva o pedido completo: o que fazer, onde e como é um bom resultado. Pra ver, mudar ou pausar, abra claude.ai/code/routines.</p>
+<p>Bônus: em qual nível você está?
+O seu nível é o que você usa toda semana</p>
+<p>Testar uma vez não conta. Olhe a lista e pare no último que já virou costume.</p>
+<p>A regra pra subir</p>
+<p>Repetiu uma explicação? Nível 2. Repetiu um pedido? Nível 4. Repetiu um processo inteiro? Nível 5. Repetiu no mesmo horário? Nível 10.</p>
+<p>Não precisa chegar no 10</p>
+<p>Os níveis 1 a 5 já resolvem muita coisa pra quem não programa. Os outros entram quando aparecer a necessidade.</p>
+<p>Os links
+Instalar o Claude Code
+Nível 1 · Documentação oficial
+Memória do projeto (CLAUDE.md)
+Nível 2 · Documentação oficial
+Lista de comandos
+Nível 3 · Documentação oficial
+Skills e comandos próprios
+Níveis 4 e 5 · Documentação oficial
+Conectar apps com MCP
+Nível 6 · Documentação oficial
+Subagentes
+Nível 7 · Documentação oficial
+Hooks
+Nível 8 · Documentação oficial
+Modo sem janela (claude -p)
+Nível 9 · Documentação oficial
+Tarefas agendadas
+Nível 10 · Documentação oficial
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Se for fazer uma coisa só hoje, rode o /init e escreva no CLAUDE.md três coisas que você sempre repete pro Claude. É o nível mais fácil de subir, e todos os outros funcionam melhor depois dele.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Nível 1 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">Memória do projeto (CLAUDE.md) Nível 2 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/commands">Lista de comandos Nível 3 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills e comandos próprios Níveis 4 e 5 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar apps com MCP Nível 6 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes Nível 7 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/hooks-guide">Hooks Nível 8 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/headless">Modo sem janela (claude -p) Nível 9 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/routines">Tarefas agendadas Nível 10 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://www.instagram.com/p/DhStwF6FrgF/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

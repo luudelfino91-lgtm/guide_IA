@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v15 · 5 Claude Skills pra automatizar o trabalho</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>5 Claude Skills pra automatizar o trabalho</h1><p class="meta-line"><span class="id">v15</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v15/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um arquivo de instruções que o Claude lê sozinho quando o assunto combina. Você explica uma vez como quer o trabalho e não precisa repetir em toda conversa. Aqui estão as 5 do carrossel, cada uma com o arquivo inteiro.</p>
+<p>Onde tem [colchetes], troca pelos seus dados antes de instalar. E vale pra todas: o Claude prepara, você revisa. Nenhuma delas envia mensagem nem publica nada por conta própria.</p>
+<p>Instale e use</p>
+<h2>01 · Como instalar</h2>
+<p>Faz uma vez por skill</p>
+<p>Skills funcionam em todos os planos do Claude, inclusive o grátis. Antes, liga a execução de código e criação de arquivos nas configurações do Claude.</p>
+<p>Abre uma conversa nova, cola o pedido abaixo com o texto da skill embaixo e baixa o .zip que ele criar. Depois vai em Personalizar › Skills, clica no +, em Criar skill e em Enviar uma skill (em inglês: Customize › Skills › + › Create skill › Upload a skill) e escolhe o .zip.</p>
+<div class="lbl2">Pedido pra criar o arquivo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Transforma o texto abaixo numa skill. Cria uma pasta com o nome que está em &quot;name&quot;, salva o texto dentro dela como SKILL.md, sem mudar nada, e me dá a pasta compactada em .zip pra baixar.
+
+[COLE A SKILL AQUI]</div></div>
+<p>No Claude Code: salva cada texto em ~/.claude/skills/&lt;nome-da-skill&gt;/SKILL.md. Pra chamar direto, digita / e o nome da skill.</p>
+<h2>02 · 1. Criador de agentes no n8n</h2>
+<p>Você descreve o processo, o Claude monta o fluxo</p>
+<p>O n8n é uma ferramenta que liga um app no outro: chegou uma mensagem, ele faz uma sequência de tarefas. Esta skill escreve o fluxo inteiro num arquivo de texto (JSON). Você copia, clica na tela vazia do n8n e cola com Ctrl+V (ou Cmd+V).</p>
+<p>Depois você conecta as suas contas em cada bloco e testa. Atenção: se o fluxo usa o Claude dentro do n8n, ele precisa de uma chave da API do Claude, que é cobrada à parte da assinatura.</p>
+<div class="lbl2">criador-agentes-n8n/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: criador-agentes-n8n
+description: Monta fluxos e agentes de IA no n8n a partir de uma descrição em português. Use quando eu falar de n8n, automação entre apps, fluxo automático ou agente de IA no n8n.
+---
+
+# Criador de agentes no n8n
+
+## Antes de montar
+Pergunte só o que faltar, de uma vez:
+1. O que dispara o fluxo (mensagem, formulário, horário, linha nova na planilha)?
+2. O que precisa acontecer, passo a passo?
+3. Quais apps entram e onde o resultado deve chegar?
+4. A minha versão do n8n: na nuvem ou no meu servidor? Qual número?
+
+Depois, mostre o plano em uma lista curta e espere o meu ok.
+
+## Como montar
+- Prefira os blocos prontos do n8n. Só use bloco de código quando não houver outro jeito.
+- Só use agente de IA quando a tarefa exigir decisão ou texto. Para regra fixa, use condição simples.
+- Se houver agente: ligue o modelo, a memória (quando for conversa) e as ferramentas nos encaixes certos, e escreva as instruções do agente em português.
+- Dê a cada bloco um nome que explique o que ele faz.
+- Trate os erros: o que acontece se um app não responder?
+- Antes de qualquer envio para outra pessoa, coloque uma etapa de aprovação minha.
+
+## O que entregar
+1. O fluxo completo em JSON válido, num bloco único, pronto para colar na tela do n8n.
+2. Uma tabela: bloco, o que faz, qual conta eu preciso conectar.
+3. Um teste com dados fictícios e o resultado esperado.
+4. O que revisar antes de ativar.
+
+## Regras
+- Nunca coloque senha, chave ou token no JSON. As contas eu conecto no n8n.
+- Nunca invente bloco ou campo. Se tiver dúvida sobre a versão, consulte a documentação oficial (docs.n8n.io) ou avise.
+- Entregue com o fluxo desligado. Quem ativa sou eu, depois do teste.
+- Nada de disparo em massa.</div></div>
+<p>Pedido de teste: Monta um fluxo no n8n: quando alguém preencher o formulário do meu site, resume o pedido com IA, salva na planilha e me avisa por e-mail.</p>
+<p>Quer ir além? O projeto gratuito n8n-skills, de Romuald Członkowski, traz 14 skills em inglês só de n8n, que trabalham junto com o conector n8n-mcp. O link está no fim do guia.</p>
+<h2>03 · 2. Criador de miniaturas</h2>
+<p>3 ideias de capa pro YouTube, com o prompt pronto</p>
+<p>O Claude não gera foto. Ele pensa a capa: a ideia, o texto, as cores, a expressão e o lugar de cada coisa. No fim, escreve o prompt pra você colar no ChatGPT ou no Gemini, que criam a imagem. Pra sair com o seu rosto, anexa uma foto sua junto.</p>
+<div class="lbl2">criador-miniaturas/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: criador-miniaturas
+description: Cria ideias de miniatura para YouTube e escreve o prompt para gerar a imagem. Use quando eu pedir miniatura, capa de vídeo, thumbnail ou ideias de capa.
+---
+
+# Criador de miniaturas
+
+## Meu canal
+- Tema: [DO QUE VOCÊ FALA]
+- Público: [PARA QUEM]
+- Cores da marca: [CORES]
+
+## Antes de criar
+Peça o título ou o resumo do vídeo, se eu não tiver mandado. Descubra a promessa principal: o que a pessoa ganha assistindo?
+
+## Crie 3 ideias bem diferentes
+1. Resultado: mostra o que a pessoa vai conseguir.
+2. Contraste: antes e depois, certo e errado, simples e difícil.
+3. Curiosidade: um elemento que só o vídeo explica.
+
+Para cada ideia, entregue:
+- Texto da capa: até 4 palavras, sem repetir o título.
+- Expressão e pose da pessoa.
+- Um objeto principal, no máximo dois.
+- Cores: fundo, destaque e texto, com bom contraste.
+- Layout: o que fica à esquerda, no centro e à direita. Deixe livre o canto de baixo à direita, onde o YouTube mostra a duração.
+
+## Escolha e prompt
+- Diga qual das 3 você escolheria e por quê, em 2 frases.
+- Escreva o prompt completo da escolhida, em português, para um gerador de imagens: cena, pessoa, luz, cores, posição de cada elemento, o texto exato entre aspas e o formato horizontal 16:9.
+- Se eu for mandar a minha foto, inclua: &quot;mantenha o rosto da foto anexada, sem mudar os traços&quot;.
+
+## Teste antes de publicar
+Entregue esta lista:
+- Dá para ler o texto com a imagem pequena, do tamanho que aparece no celular?
+- Existe um só ponto de atenção?
+- A capa promete só o que o vídeo entrega?
+
+## Regras
+- Nada de famoso, personagem, marca ou logo de terceiros.
+- Nada de promessa falsa ou número inventado.</div></div>
+<p>Pedido de teste: Cria miniaturas pro vídeo: como organizo a minha semana inteira em 20 minutos.</p>
+<h2>04 · 3. Criador de sites premium</h2>
+<p>Uma página bonita, que funciona no celular</p>
+<p>A skill pergunta sobre o seu negócio, define um visual e entrega a página num arquivo só. No app do Claude ela já abre ao lado da conversa, pra você ver e pedir ajuste. Pra colocar no ar com o seu endereço, você ainda precisa de uma hospedagem.</p>
+<div class="lbl2">criador-sites-premium/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: criador-sites-premium
+description: Cria sites e páginas de apresentação com visual premium, texto claro e versão para celular. Use quando eu pedir site, landing page, página de vendas ou página do meu negócio.
+---
+
+# Criador de sites premium
+
+## 1. Entenda o negócio
+Pergunte só o que faltar:
+- O que eu vendo e para quem?
+- Qual a ação principal da página (chamar, comprar, agendar)?
+- Tenho logo, cores, fotos e depoimentos reais?
+- Um site que eu acho bonito, só como inspiração.
+
+## 2. Defina o visual antes do código
+Proponha e espere o meu ok:
+- Uma ideia central que combine com o negócio, em uma frase.
+- 1 cor de destaque e 2 ou 3 neutras.
+- 2 fontes: uma com personalidade para os títulos e uma fácil de ler para o texto.
+- Evite cara de modelo pronto: degradê roxo, tudo centralizado, cards iguais e ícones genéricos.
+
+## 3. Estrutura da página
+1. Abertura: o que é, para quem é e o botão principal.
+2. O problema que resolve.
+3. O que a pessoa recebe.
+4. Como funciona, em até 4 passos.
+5. Provas reais, só se eu mandar.
+6. Dúvidas comuns.
+7. Chamada final, com o mesmo botão.
+
+## 4. Construa
+- Um arquivo HTML único, com estilo e código dentro.
+- Primeiro no celular, depois no computador.
+- Letra a partir de 16 px, bom contraste e botões fáceis de tocar.
+- Animação leve, só onde ajuda. Respeite quem desliga animações no aparelho.
+- Imagens com descrição e tamanho definido.
+
+## 5. Revise antes de entregar
+- Todos os botões levam a algum lugar?
+- O texto cabe na tela do celular, sem rolagem para o lado?
+- Sobrou texto de exemplo? Liste tudo o que eu preciso trocar.
+
+## Regras
+- Nunca invente depoimento, número, selo ou nome de cliente. Use [TROCAR AQUI].
+- Não copie site de ninguém. Inspiração serve só para o clima.
+- Se tiver formulário, avise que falta conectar o envio e o aviso de privacidade.</div></div>
+<p>Pedido de teste: Cria um site premium pra minha marca de óculos artesanais. O botão principal é ver as armações.</p>
+<p>Quer ir além? A Anthropic, dona do Claude, publica a skill frontend-design, em inglês, feita pra fugir de visual de modelo pronto. O link está no fim do guia.</p>
+<h2>05 · 4. Sistema de novos clientes</h2>
+<p>Da primeira conversa até as boas-vindas</p>
+<p>Preenche o bloco Meu negócio antes de instalar: é dele que sai a qualidade. A skill escreve tudo o que você precisa em cada etapa, uma pessoa por vez, e quem envia é você.</p>
+<div class="lbl2">sistema-novos-clientes/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: sistema-novos-clientes
+description: Organiza a conquista de clientes, da primeira conversa às boas-vindas. Use quando eu pedir abordagem, retomada de conversa, funil, proposta comercial ou entrada de cliente novo.
+---
+
+# Sistema de novos clientes
+
+## Meu negócio
+- O que eu faço: [SERVIÇO OU PRODUTO]
+- Cliente ideal: [QUEM É E QUAL PROBLEMA TEM]
+- Resultado que entrego: [O QUE MUDA PARA O CLIENTE]
+- Preço ou faixa: [VALOR]
+- Provas reais: [CASOS, NÚMEROS, DEPOIMENTOS]
+- Meu jeito de falar: [EX.: SIMPLES E DIRETO]
+
+## Descubra a etapa
+Pergunte em que ponto eu estou e faça só aquela parte. Se eu pedir o sistema inteiro, entregue as 6 em ordem.
+
+### 1. Achar
+Descreva o cliente ideal, 3 sinais de que ele precisa de mim agora e 3 lugares onde encontrá-lo.
+
+### 2. Abordar
+Uma mensagem por pessoa, com até 70 palavras: algo verdadeiro sobre ela, o problema que eu resolvo e uma pergunta fácil de responder. Peça os detalhes da pessoa antes de escrever.
+
+### 3. Retomar
+Até 2 retomadas, com alguns dias entre elas. Cada uma traz algo útil, nunca só &quot;e aí, viu?&quot;. Se a pessoa disser não, agradeça e encerre.
+
+### 4. Fechar
+- Roteiro da conversa: 5 perguntas para entender o problema.
+- Proposta de 1 página: situação atual, o que vou fazer, prazo, valor, o que não está incluído e próximo passo.
+
+### 5. Receber
+Mensagem de boas-vindas, lista do que preciso do cliente e combinados dos primeiros 7 dias.
+
+### 6. Crescer
+Pergunta de satisfação e um pedido de indicação simples, depois de uma entrega boa.
+
+## Meu funil
+Mantenha uma tabela: cliente, etapa, último contato, próximo passo, data. No fim de cada conversa, mostre a tabela atualizada e o que vence hoje.
+
+## Regras
+- Escreva uma mensagem por vez. Nada de envio em massa nem de mensagem automática.
+- Nunca invente caso, número ou depoimento.
+- Sem pressão falsa e sem promessa de resultado garantido.
+- Quem revisa e envia sou eu.</div></div>
+<p>Pedido de teste: Me ajuda a retomar um cliente que pediu orçamento de fotos pro cardápio há uma semana e não respondeu.</p>
+<p>O Claude não lembra da tabela sozinho em toda conversa nova. Guarda ela num arquivo ou dentro de um Projeto do Claude e manda junto quando for usar.</p>
+<h2>06 · 5. Pesquisa de empresas</h2>
+<p>Uma lista curta e conferida, com a fonte de cada dado</p>
+<p>Liga a pesquisa na web do Claude antes de usar. A skill junta só informação pública das empresas, não de pessoas, e mostra o link de onde veio. Confere cada linha: a IA pode errar ou achar dado velho.</p>
+<div class="lbl2">pesquisa-empresas/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: pesquisa-empresas
+description: Pesquisa empresas que combinam com o meu serviço usando só informação pública e monta uma tabela com fontes. Use quando eu pedir lista de empresas, pesquisa de mercado local ou possíveis clientes empresariais.
+---
+
+# Pesquisa de empresas
+
+## Antes de pesquisar
+Pergunte só o que faltar:
+- Setor, cidade ou região e tamanho da empresa.
+- O que eu ofereço e qual sinal mostra que a empresa precisa disso.
+- Quantas empresas (o padrão é 10, o máximo é 20 por vez).
+
+## Onde pesquisar
+Site oficial da empresa, associações do setor, catálogos públicos, notícias e páginas públicas de mapas. Respeite as regras de cada site: não entre em área com senha, não burle bloqueio e não copie bases inteiras.
+
+## O que coletar
+- Nome da empresa, setor, cidade e site.
+- O que ela faz, em uma frase.
+- O sinal de que combina comigo, com a prova.
+- Canal comercial geral que a própria empresa publica no site (formulário, telefone geral).
+- Link da fonte e data da consulta.
+
+## O que nunca coletar
+- Nome, e-mail, telefone ou perfil de pessoas.
+- Dado de site que proíbe a coleta.
+- Dado sem fonte.
+
+## Entrega
+1. Tabela: empresa, setor, cidade, site, por que combina, nota de 1 a 5, fonte, data, revisado (sim ou não).
+2. As 3 melhores e o motivo.
+3. O que ficou em dúvida e eu preciso conferir.
+4. Um arquivo de planilha para baixar, se eu pedir.
+
+## Regras
+- Não achou? Escreva &quot;não encontrado&quot;. Nunca complete no chute.
+- Toda linha começa com &quot;revisado: não&quot;. Quem muda para &quot;sim&quot; sou eu.
+- Não escreva nem envie mensagem para a lista inteira. Se eu quiser falar com uma empresa, prepare uma mensagem de cada vez, depois da minha revisão.</div></div>
+<p>Pedido de teste: Pesquisa 10 padarias artesanais em Curitiba que têm site próprio e ainda não mostram cardápio online.</p>
+<p>Bônus: pra skill funcionar bem
+Use as 5 em sequência</p>
+<p>Pesquisa as empresas, escolhe uma, prepara a abordagem, faz o site da oferta e, por último, automatiza no n8n o que se repete.</p>
+<p>A skill não ligou sozinha?</p>
+<p>Chama pelo nome: usa a skill criador-miniaturas. Se acontecer sempre, põe na descrição as palavras que você costuma usar.</p>
+<p>Deixe com a sua cara</p>
+<p>Quando você corrigir o Claude duas vezes na mesma coisa, pede: atualiza a skill com essa regra e me dá o .zip novo.</p>
+<p>Skill de outra pessoa? Leia antes</p>
+<p>Skill pode trazer código junto. Só instala de fonte que você confia e dá uma lida no arquivo primeiro.</p>
+<p>DICA DO GUTIN</p>
+<p>Não instala as 5 no mesmo dia. Começa pela tarefa que mais toma o seu tempo, usa a skill por uma semana e ajusta o que incomodar. Uma skill com a sua cara vale mais do que cinco genéricas.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Como usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://docs.n8n.io/build/manage-workflows/export-and-import">Importar um fluxo no n8n Documentação oficial do n8n</a><span>docs.n8n.io</span></li><li><a href="https://github.com/czlonkowski/n8n-skills">n8n-skills Projeto gratuito no GitHub</a><span>github.com</span></li><li><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">frontend-design Skill de sites da Anthropic</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
