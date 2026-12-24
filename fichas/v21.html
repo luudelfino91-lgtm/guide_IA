@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v21 · 24 coisas pra instalar no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>24 coisas pra instalar no Claude</h1><p class="meta-line"><span class="id">v21</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v21/obrigado">ver original</a></p><div class="raw"><p>Skill é um conjunto de instruções que ensina o Claude a fazer uma tarefa de um jeito específico. Plugin é um pacote que pode juntar várias skills, comandos e conectores. Conector (ou MCP) é a ponte entre o Claude e uma ferramenta que você já usa, como Gmail ou Notion.</p>
+<p>Os plugins e as skills desta lista são de código aberto e gratuitos pra baixar. Alguns conectores dependem da conta ou do plano da outra ferramenta, e eu aviso em cada um. Tudo conferido em 24/12/2026.</p>
+<p>Não instale as 24 de uma vez. Leia o passo 1, escolha uma combinação do passo 9 e aumente aos poucos.</p>
+<p>Do zero às 24</p>
+<h2>01 · Onde instalar</h2>
+<p>Claude Code ou o app do Claude</p>
+<p>No Claude Code (a versão que trabalha no seu computador): as linhas que começam com /plugin vão na conversa do Claude Code aberto no terminal. A primeira linha avisa onde está o catálogo e a segunda instala. Cole uma linha de cada vez (as que começam com # são só o nome). Se ele pedir, rode /reload-plugins.</p>
+<p>As outras linhas, que começam com npx, npm, uv ou claude, rodam no terminal comum. As de npx e npm precisam do Node.js instalado; as de uv, do programa uv. Se travar, mostre o erro pro Claude Code e peça ajuda.</p>
+<p>No app do Claude ou no navegador: abra claude.ai/customize/plugins. Dá pra escolher um plugin da lista ou usar Add, Add marketplace e colar o endereço do repositório. Vale pros itens sem a etiqueta “no Claude Code” do carrossel.</p>
+<p>Antes de instalar, veja quem é o autor e o que o pacote faz. Plugin pode executar ações no seu computador, então só instale o que você confia.</p>
+<div class="lbl2">O formato dos comandos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/plugin marketplace add dono/repositorio
+/plugin install nome-do-plugin@nome-do-catalogo</div></div>
+<h2>02 · Plugins 1 a 3: pra quem cria sistemas</h2>
+<p>Os três rodam no Claude Code</p>
+<p>gstack: dá papéis ao Claude. Um questiona a sua ideia, outro revisa o código e outro testa no navegador. Precisa do Git e do Bun. Depois de instalar, rode a linha de setup.</p>
+<p>superpowers: um método de trabalho completo. O Claude pergunta o que você quer, monta o plano e só então começa a fazer.</p>
+<p>codex-plugin-cc: plugin oficial da OpenAI. Chama o Codex pra dar uma segunda opinião no código que o Claude fez. Precisa de uma conta do ChatGPT (serve a gratuita) ou de chave da API da OpenAI, e conta no seu limite de uso do Codex.</p>
+<div class="lbl2">Comandos (no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># gstack
+/plugin marketplace add garrytan/gstack
+/plugin install gstack@gstack
+/gstack:gstack-setup
+
+# superpowers (catálogo oficial da Anthropic)
+/plugin install superpowers@claude-plugins-official
+
+# codex-plugin-cc
+/plugin marketplace add openai/codex-plugin-cc
+/plugin install codex@openai-codex
+/reload-plugins
+/codex:setup</div></div>
+<h2>03 · Plugins 4 e 5: finanças e jurídico</h2>
+<p>Modelos da própria Anthropic</p>
+<p>financial-services: coleção de plugins pra equipes financeiras, com planilhas, relatórios e fechamento do mês. O básico é o financial-analysis. O material entregue é rascunho pra um profissional revisar, não é recomendação financeira.</p>
+<p>claude-for-legal: plugins por área do direito, como contratos, privacidade e trabalhista. Tudo sai como rascunho pra um advogado conferir. Atenção: o material foi feito em inglês e as fontes de pesquisa são principalmente dos Estados Unidos, então diga sempre que o caso é do Brasil e confira a lei.</p>
+<p>Depois de instalar um plugin jurídico, reinicie o Claude Code e rode a entrevista inicial: ela ensina ao plugin como você trabalha.</p>
+<div class="lbl2">Comandos (no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># financial-services
+/plugin marketplace add anthropics/financial-services
+/plugin install financial-analysis@claude-for-financial-services
+
+# claude-for-legal (exemplo: contratos)
+/plugin marketplace add anthropics/claude-for-legal
+/plugin install commercial-legal@claude-for-legal
+
+# depois de reiniciar
+/commercial-legal:cold-start-interview</div></div>
+<h2>04 · Plugins 6 a 8: marketing e escritório</h2>
+<p>Os mais úteis pra quem não programa</p>
+<p>claude-skills: mais de 400 skills separadas por profissão. Instale só o pacote da sua área. No comando está o de marketing; outros nomes são product-skills, finance-skills e business-growth-skills.</p>
+<p>marketingskills: 53 skills de marketing, como textos de página, SEO, anúncios e e-mails.</p>
+<p>knowledge-work-plugins: 11 plugins que a Anthropic abriu, por área de trabalho. No comando está o de vendas; troque sales por marketing, productivity, customer-support, finance, legal ou data.</p>
+<div class="lbl2">Comandos (no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># claude-skills (exemplo: marketing)
+/plugin marketplace add alirezarezvani/claude-skills
+/plugin install marketing-skills@claude-code-skills
+
+# marketingskills
+/plugin marketplace add coreyhaines31/marketingskills
+/plugin install marketing-skills@marketingskills
+
+# knowledge-work-plugins (exemplo: vendas)
+/plugin marketplace add anthropics/knowledge-work-plugins
+/plugin install sales@knowledge-work-plugins</div></div>
+<p>Os dois pacotes de marketing têm o mesmo nome e assuntos parecidos. Escolha um deles pra começar.</p>
+<h2>05 · Skills 1 a 4: criar e organizar</h2>
+<p>Páginas, vídeos, notas e pesquisa</p>
+<p>frontend-design: skill da Anthropic que tira a cara genérica de IA das páginas. As 211 mil estrelas são do repositório de skills inteiro da Anthropic, onde ela mora.</p>
+<p>hyperframes: cria e edita vídeo conversando com o Claude Code. É da HeyGen, tem código aberto e gera o arquivo MP4 no fim.</p>
+<p>claude-obsidian: vira um segundo cérebro. Você joga os materiais numa pasta, e ele lê, organiza e liga tudo em notas que abrem no Obsidian. Precisa do Python 3.11 ou mais novo.</p>
+<p>notebooklm-py: deixa o Claude consultar os seus cadernos do NotebookLM, que o Google agora chama de Gemini Notebook. É um projeto da comunidade, não é do Google, e pode parar de funcionar se o Google mudar algo. Ele pede login na sua conta, então prefira uma conta secundária.</p>
+<div class="lbl2">Comandos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># frontend-design (no Claude Code)
+/plugin install frontend-design@claude-plugins-official
+
+# hyperframes (no Claude Code)
+/plugin marketplace add heygen-com/hyperframes
+/plugin install hyperframes@hyperframes
+
+# claude-obsidian (no Claude Code)
+/plugin marketplace add AgriciDaniel/claude-obsidian
+/plugin install claude-obsidian@agricidaniel-claude-obsidian
+/claude-obsidian:wiki
+
+# notebooklm-py (no terminal)
+uv tool install &quot;notebooklm-py[browser]&quot;
+notebooklm login
+notebooklm skill install</div></div>
+<h2>06 · Skills 5 a 8: texto, site e código</h2>
+<p>Escrever melhor e gastar menos</p>
+<p>humanizer: reescreve texto em inglês pra tirar o jeito de IA. Foi feita pro inglês; pra português, use o pedido pronto logo abaixo dos comandos. Confira os fatos depois, porque ela pode acrescentar detalhes.</p>
+<p>claude-seo: analisa o seu site e mostra o que atrapalha no Google e nas respostas das IAs.</p>
+<p>antfu/skills: coleção do Anthony Fu pra quem programa com Vue e Vite. Se você não programa, pule esta.</p>
+<p>caveman: faz o Claude responder curto, sem enrolação. A economia varia com a tarefa. Pra voltar ao normal, escreva stop caveman.</p>
+<div class="lbl2">Comandos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># humanizer (no Claude Code)
+/plugin marketplace add blader/humanizer
+/plugin install humanizer@humanizer
+
+# claude-seo (no Claude Code)
+/plugin marketplace add AgriciDaniel/claude-seo
+/plugin install claude-seo@agricidaniel-claude-seo
+
+# caveman (no Claude Code)
+/plugin marketplace add JuliusBrussee/caveman
+/plugin install caveman@caveman
+
+# antfu/skills (no terminal)
+npx skills add antfu/skills</div></div>
+<p>Pedido pronto pra textos em português: Reescreva o texto abaixo em português do Brasil, do jeito que eu falaria. Corte frases de efeito, listas de três e palavras que não dizem nada. Não acrescente nenhum fato novo e me mostre no fim o que você mudou.</p>
+<h2>07 · Conectores 1 a 5: direto pelo Claude</h2>
+<p>Sem comando nenhum</p>
+<p>Abra claude.ai/customize/connectors, procure o nome, clique em Connect to Claude ou Add e entre na sua conta. Em plano Team ou Enterprise, o dono da organização precisa liberar antes.</p>
+<p>Granola: leva as notas das suas reuniões pro Claude. No plano grátis da Granola, só os últimos 30 dias e sem a transcrição.</p>
+<p>Slack: lê os canais e manda mensagens.</p>
+<p>Notion: lê e escreve nas suas páginas e bases.</p>
+<p>Gmail: acha e-mails, resume conversas, escreve rascunhos e também envia. Funciona em todos os planos do Claude.</p>
+<p>Zapier: liga o Claude a mais de 10 mil apps. Você escolhe quais ações liberar na sua conta do Zapier.</p>
+<p>Na conversa, clique no + e ligue o conector que você quer usar. Se você entra no Claude Code com a mesma conta, eles aparecem lá também: digite /mcp pra ver.</p>
+<div class="lbl2">Primeiro pedido pra testar o Gmail</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Procure no meu Gmail os e-mails dos últimos 7 dias que ainda esperam uma resposta minha. Liste quem mandou, o assunto e o que a pessoa quer. Depois escreva um rascunho de resposta pro mais urgente. Não envie nada.</div></div>
+<p>Deixe a permissão de enviar, apagar e editar em Needs approval, pra o Claude pedir o seu ok antes.</p>
+<h2>08 · Conectores 6 a 8: com endereço ou comando</h2>
+<p>Higgsfield, Perplexity e agent-browser</p>
+<p>Higgsfield: cria imagem e vídeo de dentro da conversa. Em claude.ai/customize/connectors, clique em Add, Add custom connector, dê o nome e cole o endereço do bloco abaixo. Entre com a sua conta da Higgsfield; as gerações gastam os créditos dela.</p>
+<p>Perplexity: pesquisa na web em tempo real. Rode o comando e entre pela opção de login em /mcp. Precisa de conta de API, e cada pesquisa é cobrada.</p>
+<p>agent-browser: abre sites, clica e preenche. Só no Claude Code: rode as três linhas no terminal. Não deixe ele digitar senha nem fechar compra sem você olhar.</p>
+<p>No plano grátis do Claude, dá pra adicionar um conector personalizado, desses por endereço.</p>
+<div class="lbl2">Endereço e comandos (no terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Higgsfield (endereço pra colar no Claude)
+https://mcp.higgsfield.ai/mcp
+
+# Perplexity
+claude mcp add --transport http perplexity https://api.perplexity.ai/mcp
+
+# agent-browser
+npm install -g agent-browser
+agent-browser install
+claude mcp add agent-browser -- agent-browser mcp</div></div>
+<h2>09 · Por onde começar</h2>
+<p>Três combinações pequenas</p>
+<p>Escritório: Gmail, Notion e o plugin productivity, do knowledge-work-plugins.</p>
+<p>Marketing: marketingskills, frontend-design e claude-seo.</p>
+<p>Criar sistemas: superpowers, frontend-design e agent-browser.</p>
+<p>Use a combinação por uma semana. Depois, peça pro Claude te ajudar a decidir o próximo passo.</p>
+<div class="lbl2">Pedido pra escolher o que instalar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Meu trabalho é [O QUE VOCÊ FAZ]. As tarefas que mais tomam meu tempo são [TAREFA 1], [TAREFA 2] e [TAREFA 3]. Já uso estas ferramentas: [FERRAMENTAS].
+
+Estou escolhendo o que instalar no Claude: plugins, skills ou conectores. Pra cada tarefa, diga qual dos três tipos resolve melhor e por quê, em uma frase. Escolha só um pra eu começar e monte um teste de 15 minutos pra eu saber se valeu a pena.</div></div>
+<p>Bônus: pra não ter dor de cabeça
+Como ver e remover</p>
+<p>No Claude Code, digite /plugin e abra a aba Installed. Lá você desliga ou remove o que não usa.</p>
+<p>Como chamar uma skill</p>
+<p>Peça normalmente ou diga o nome: use a skill frontend-design. Digitar / mostra a lista das que você tem.</p>
+<p>Estrela não é garantia</p>
+<p>As estrelas do GitHub mostram popularidade, não segurança. Olhe o autor e a data da última atualização.</p>
+<p>Menos é mais</p>
+<p>Skill e conector que você não usa ocupam espaço na conversa. Deixe ligado só o que a tarefa pede.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece por um conector, não por um plugin. Ligar o Gmail ou o Notion leva poucos cliques, e o Claude passa a trabalhar com as suas informações de verdade. Aí você descobre qual skill está faltando.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/garrytan/gstack">gstack Plugin · GitHub</a><span>github.com</span></li><li><a href="https://github.com/obra/superpowers">superpowers Plugin · GitHub</a><span>github.com</span></li><li><a href="https://github.com/openai/codex-plugin-cc">codex-plugin-cc Plugin · GitHub da OpenAI</a><span>github.com</span></li><li><a href="https://github.com/anthropics/financial-services">financial-services Plugin · GitHub da Anthropic</a><span>github.com</span></li><li><a href="https://github.com/anthropics/claude-for-legal">claude-for-legal Plugin · GitHub da Anthropic</a><span>github.com</span></li><li><a href="https://github.com/alirezarezvani/claude-skills">claude-skills Plugin · GitHub</a><span>github.com</span></li><li><a href="https://github.com/coreyhaines31/marketingskills">marketingskills Plugin · GitHub</a><span>github.com</span></li><li><a href="https://github.com/anthropics/knowledge-work-plugins">knowledge-work-plugins Plugin · GitHub da Anthropic</a><span>github.com</span></li><li><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design">frontend-design Skill · GitHub da Anthropic</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">hyperframes Skill · GitHub</a><span>github.com</span></li><li><a href="https://github.com/AgriciDaniel/claude-obsidian">claude-obsidian Skill · GitHub</a><span>github.com</span></li><li><a href="https://github.com/teng-lin/notebooklm-py">notebooklm-py Skill · GitHub</a><span>github.com</span></li><li><a href="https://github.com/blader/humanizer">humanizer Skill · GitHub</a><span>github.com</span></li><li><a href="https://github.com/AgriciDaniel/claude-seo">claude-seo Skill · GitHub</a><span>github.com</span></li><li><a href="https://github.com/antfu/skills">antfu/skills Skill · GitHub</a><span>github.com</span></li><li><a href="https://github.com/JuliusBrussee/caveman">caveman Skill · GitHub</a><span>github.com</span></li><li><a href="https://claude.ai/customize/connectors">Granola, Slack, Notion, Gmail e Zapier Conectores do Claude</a><span>claude.ai</span></li><li><a href="https://higgsfield.ai/mcp">Higgsfield Conector · site oficial</a><span>higgsfield.ai</span></li><li><a href="https://docs.perplexity.ai/docs/getting-started/integrations/mcp-server">Perplexity Conector · documentação oficial</a><span>docs.perplexity.ai</span></li><li><a href="https://github.com/vercel-labs/agent-browser">agent-browser Conector · GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/discover-plugins">Instalar plugins no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://claude.com/docs/connectors/getting-started">Primeiros passos com conectores Documentação oficial</a><span>claude.com</span></li><li><a href="https://www.instagram.com/p/DhU4tWAlqg3/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

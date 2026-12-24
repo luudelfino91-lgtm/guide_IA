@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v29 · 6 skills do Claude pra quem escreve e pesquisa</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>6 skills do Claude pra quem escreve e pesquisa</h1><p class="meta-line"><span class="id">v29</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v29/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um pacote de instruções que ensina o Claude a fazer uma tarefa de um jeito específico. Depois de instalada, ela entra quando o seu pedido combina com ela, ou quando você chama pelo nome.</p>
+<p>A ideia deste guia é simples: não peça tudo num prompt só. Primeiro organize a ideia, depois junte o material, depois escreva e só no fim revise. Tem uma skill pra cada parte.</p>
+<p>As 6 são grátis no GitHub. A Internal Comms é oficial da Anthropic; as outras são da comunidade. Os comandos são pro Claude Code, que vem nos planos pagos do Claude. Usa só o navegador? Veja o passo Sem terminal, mais abaixo.</p>
+<p>Instale e use</p>
+<h2>01 · Antes: deixe o computador pronto</h2>
+<p>Uma vez só</p>
+<p>Os comandos usam o npx, que vem junto com o Node.js. Baixe a versão LTS em nodejs.org e instale como qualquer programa. O instalador de skills pede o Node 22.20 ou mais novo.</p>
+<p>Crie uma pasta pro seu texto, abra o terminal nela e cole o comando da skill que você quer. O final -a claude-code já escolhe o Claude Code. Pra skill valer em todas as suas pastas, ponha -g no fim.</p>
+<p>Se o Claude Code já estava aberto, feche e abra de novo.</p>
+<h2>02 · 1. Content Research Writer</h2>
+<p>Pra escrever com pesquisa e fonte</p>
+<p>Funciona como um parceiro de escrita: pergunta o tema, o público e o objetivo, monta o roteiro, busca referências, sugere aberturas e comenta cada seção que você termina.</p>
+<p>Abra o link de cada fonte antes de publicar. A IA pode errar um número ou trocar o autor de uma frase, e quem assina o texto é você.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add ComposioHQ/awesome-claude-skills --skill content-research-writer -a claude-code</div></div>
+<p>Pra usar: Usa a skill content-research-writer. Quero escrever um artigo sobre [tema] pra [público]. Primeiro monta o roteiro comigo. Depois pesquisa e traz o link de cada fonte. O que você não conseguir confirmar, marca como “não confirmado”.</p>
+<h2>03 · 2. Article Extractor</h2>
+<p>Pra guardar o texto limpo de um artigo</p>
+<p>Você manda o link e ela salva só o texto num arquivo .txt, sem menu, anúncio ou janelinha de newsletter. Página que pede login ou assinatura não abre.</p>
+<p>Um cuidado: um dos programas que a skill manda instalar não existe no catálogo do Node, e o outro não tem nem descrição. Instale antes o readability-cli, que faz a mesma limpeza com a tecnologia do modo leitura do Firefox, e use o pedido abaixo.</p>
+<div class="lbl2">Comandos de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add michalparkola/tapestry-skills --skill article-extractor -a claude-code
+npm install -g readability-cli</div></div>
+<p>Pra usar: Usa a skill article-extractor pra salvar o texto limpo de [link]. No lugar do reader, usa o comando readable, que já está instalado. Não instala mais nada.</p>
+<h2>04 · 3. Avoid AI Writing</h2>
+<p>Pra tirar os vícios de IA antes de publicar</p>
+<p>Procura 78 tipos de vício no texto e reescreve mantendo os fatos. Também tem um modo que só aponta os trechos, sem mexer em nada. Ela é uma ajuda de escrita: não prova se um texto foi feito por IA.</p>
+<p>As regras foram calibradas pro inglês. Pra texto em português, use o pedido abaixo: ele aproveita o método da skill e troca a lista de palavras.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add conorbronsdon/avoid-ai-writing --skill avoid-ai-writing -a claude-code</div></div>
+<h2>05 · O pedido da revisão em português</h2>
+<p>Cole junto com o seu texto</p>
+<p>Ele pede a lista dos problemas primeiro. Assim você decide o que muda, e o texto continua seu.</p>
+<div class="lbl2">Prompt</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa a skill avoid-ai-writing no modo detect no texto abaixo. O texto está em português do Brasil: ignora as listas de palavras em inglês e procura estes vícios:
+
+- &quot;não é só X, é Y&quot; e variações
+- frases de efeito no fim de cada parágrafo
+- listas de três itens o tempo todo
+- &quot;além disso&quot;, &quot;no entanto&quot; e &quot;em resumo&quot; em sequência
+- palavras infladas: crucial, robusto, revolucionário, jornada, mergulhar, potencializar
+- travessão usado demais
+- afirmação vaga: &quot;especialistas dizem&quot;, &quot;estudos mostram&quot;, sem dizer quais
+
+Mostra uma tabela com o trecho, o problema e uma sugestão mais simples. Não reescreve ainda. Depois que eu escolher, muda só o que eu aprovar, sem inventar fato, número ou experiência minha.
+
+Texto:
+[cole aqui]</div></div>
+<h2>06 · 4. Brainstorming</h2>
+<p>Pra organizar a ideia antes de começar</p>
+<p>Faz uma pergunta de cada vez até entender o que você quer. Depois mostra 2 ou 3 caminhos, com o que você ganha e perde em cada um, e escreve o plano pra você aprovar.</p>
+<p>Ela faz parte do Superpowers, um conjunto criado pra programação, mas a própria skill diz que serve pra planejar outras coisas, como uma palestra. No fim, ela tenta chamar outra skill do conjunto. O pedido abaixo faz ela parar no plano.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add obra/superpowers --skill brainstorming -a claude-code</div></div>
+<p>Pra usar: Usa a skill brainstorming. Tenho uma ideia de [artigo, palestra, série de posts] sobre [tema]. Me faz uma pergunta por vez, mostra os caminhos possíveis e para quando eu aprovar o plano. Não é projeto de programação.</p>
+<h2>07 · 5. Internal Comms</h2>
+<p>A oficial da Anthropic, pra escrita do trabalho</p>
+<p>Vem com três roteiros prontos: o resumo da semana no formato 3P (progresso, planos e problemas), a newsletter da empresa e as perguntas frequentes. Pros outros textos, como um relatório de incidente, ela pergunta o público, o objetivo e o tom antes de escrever.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add anthropics/skills --skill internal-comms -a claude-code</div></div>
+<p>Pra usar: Usa a skill internal-comms e escreve o resumo da semana do meu time em português, no formato 3P. Progresso: [o que saiu]. Planos: [próxima semana]. Problemas: [o que está travando]. Tem que dar pra ler em menos de 1 minuto.</p>
+<h2>08 · 6. YouTube Transcript</h2>
+<p>Pra ler um vídeo em vez de assistir</p>
+<p>Baixa a legenda do vídeo e salva em texto. Se não houver legenda, ela pergunta antes de baixar o áudio pra transcrever. O resumo não faz parte da skill: você pede pro Claude em seguida.</p>
+<p>Ela usa um programa grátis chamado yt-dlp e se oferece pra instalar. O YouTube muda sempre, então versão velha falha: se der erro, peça pro Claude atualizar o yt-dlp. Se ainda assim não for, abra a descrição do vídeo no YouTube, clique em Mostrar transcrição e cole o texto na conversa.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add michalparkola/tapestry-skills --skill youtube-transcript -a claude-code</div></div>
+<p>Pra usar: Usa a skill youtube-transcript em [link], com a legenda no idioma original do vídeo, e guarda também o arquivo com os tempos. Depois me dá, em português, os 5 pontos principais, com o minuto de cada um, e diz o que é opinião e o que é dado.</p>
+<h2>09 · Sem terminal: no Claude do navegador</h2>
+<p>Funciona também no plano grátis</p>
+<p>Esse caminho é bom pras skills que só trabalham com texto: Content Research Writer, Avoid AI Writing, Brainstorming e Internal Comms. As de artigo e de YouTube precisam de programas e de acesso livre à internet, então use no Claude Code.</p>
+<p>Em Settings &gt; Capabilities, confira se Code execution and file creation está ligado (no layout novo, o nome é Create and edit files).</p>
+<p>No GitHub, abra o repositório da skill, clique em Code &gt; Download ZIP e descompacte. Ache a pasta com o nome da skill, a que tem o arquivo SKILL.md, e compacte só ela num .zip novo. Na Avoid AI Writing, use a pasta que fica dentro de skills.</p>
+<p>No Claude, abra Plugins na barra lateral, clique em Add e depois em Upload plugin, e envie o .zip. Se na sua conta ainda aparece Customize, o caminho é Customize &gt; Skills, botão +, Create skill e Upload a skill.</p>
+<p>A ordem pra usar no mesmo texto
+1. Ideia</p>
+<p>Brainstorming, até sair um plano que cabe em meia página: tema, público e o que a pessoa leva do texto.</p>
+<p>2. Material</p>
+<p>Article Extractor e YouTube Transcript salvam tudo na mesma pasta. Aí o Claude trabalha em cima do que você escolheu.</p>
+<p>3. Escrita</p>
+<p>Content Research Writer, uma seção por vez. Pra texto da empresa, troque pela Internal Comms.</p>
+<p>4. Revisão</p>
+<p>Avoid AI Writing com o pedido em português. Depois leia em voz alta: onde você tropeçar, reescreva.</p>
+<p>Olhe antes de instalar</p>
+<p>Skill é instrução que o Claude segue no seu computador. Abra o SKILL.md no GitHub, veja o que ela faz e instale só as que você vai usar.</p>
+<p>Dê o crédito</p>
+<p>Texto e vídeo salvos são material de consulta. Cite a fonte e escreva com as suas palavras, em vez de republicar o conteúdo dos outros.</p>
+<p>Todos os links
+Content Research Writer
+GitHub · ComposioHQ
+Article Extractor
+GitHub · michalparkola
+Avoid AI Writing
+GitHub · conorbronsdon
+Brainstorming
+GitHub · Superpowers
+Internal Comms
+GitHub · Anthropic
+YouTube Transcript
+GitHub · michalparkola
+ComposioHQ/awesome-claude-skills
+Achar mais · lista da comunidade
+BehiSecc/awesome-claude-skills
+Achar mais · lista da comunidade
+skills.sh
+Achar mais · catálogo com busca
+Usar skills no Claude
+Central de ajuda do Claude
+Node.js
+Necessário pro comando npx
+Carrossel original
+@gut1n no Instagram
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Deixe na pasta 2 ou 3 textos que você mesmo escreveu e peça pro Claude ler antes de começar. Com exemplos de verdade, ele tem de onde tirar o seu ritmo e o seu vocabulário, e a revisão no final fica bem menor.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/ComposioHQ/awesome-claude-skills/tree/master/content-research-writer">Content Research Writer GitHub · ComposioHQ</a><span>github.com</span></li><li><a href="https://github.com/michalparkola/tapestry-skills/tree/main/article-extractor">Article Extractor GitHub · michalparkola</a><span>github.com</span></li><li><a href="https://github.com/conorbronsdon/avoid-ai-writing">Avoid AI Writing GitHub · conorbronsdon</a><span>github.com</span></li><li><a href="https://github.com/obra/superpowers/tree/main/skills/brainstorming">Brainstorming GitHub · Superpowers</a><span>github.com</span></li><li><a href="https://github.com/anthropics/skills/tree/main/skills/internal-comms">Internal Comms GitHub · Anthropic</a><span>github.com</span></li><li><a href="https://github.com/michalparkola/tapestry-skills/tree/main/youtube-transcript">YouTube Transcript GitHub · michalparkola</a><span>github.com</span></li><li><a href="https://github.com/ComposioHQ/awesome-claude-skills">ComposioHQ/awesome-claude-skills Achar mais · lista da comunidade</a><span>github.com</span></li><li><a href="https://github.com/BehiSecc/awesome-claude-skills">BehiSecc/awesome-claude-skills Achar mais · lista da comunidade</a><span>github.com</span></li><li><a href="https://skills.sh">skills.sh Achar mais · catálogo com busca</a><span>skills.sh</span></li><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://nodejs.org">Node.js Necessário pro comando npx</a><span>nodejs.org</span></li><li><a href="https://www.instagram.com/p/DhVh9uXFuvT/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

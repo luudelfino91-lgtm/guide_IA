@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v37 · 9 skills do Claude que ajudam quem programa</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>9 skills do Claude que ajudam quem programa</h1><p class="meta-line"><span class="id">v37</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v37/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um pacote de instruções que ensina o Claude a fazer uma tarefa de um jeito específico. Depois de instalada, ela pode entrar sozinha quando o seu pedido combina com ela, ou você chama pelo nome, com uma barra na frente, tipo /the-fool.</p>
+<p>As 9 são gratuitas, têm licença MIT e vêm de quatro repositórios do GitHub. Seis são da coleção do Jeff Allan, e as outras são de AlmogBaku, TestDino e Superpowers. Nenhuma é oficial da Anthropic.</p>
+<p>Elas não substituem um desenvolvedor. Servem pra você, que programa ou cria sistemas com IA, pular menos etapas: planejar, testar, revisar e cuidar da segurança. Os comandos são pro Claude Code, que vem nos planos pagos do Claude.</p>
+<p>Instale e teste</p>
+<h2>01 · Antes: deixe o computador pronto</h2>
+<p>Uma vez só</p>
+<p>Os comandos usam o npx, que vem junto com o Node.js. Baixe a versão LTS em nodejs.org e instale como qualquer programa. O instalador de skills pede o Node 22.20 ou mais novo.</p>
+<p>Abra o terminal na pasta do seu projeto e cole o comando da skill que você quer. O final -a claude-code já escolhe o Claude Code. Pra skill valer em todos os seus projetos, ponha -g no fim.</p>
+<p>Se o Claude Code já estava aberto, feche e abra de novo.</p>
+<h2>02 · 1. Debugging Skill</h2>
+<p>Pra quando você travou num erro</p>
+<p>Dá ao Claude um depurador, a ferramenta que pausa o programa no meio e mostra o que está acontecendo. Ele escolhe onde parar (o breakpoint), avança linha por linha e olha o valor de cada variável, em vez de adivinhar.</p>
+<p>Funciona com Python, Go, JavaScript/TypeScript, Rust e C/C++. Ela precisa de um programa extra, o dap: na primeira vez, o Claude deve te avisar antes de instalar.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add AlmogBaku/debug-skill --skill debugging-code -a claude-code</div></div>
+<p>Pra testar: Usa a skill debugging-code. Quando eu [o que você faz], aparece [erro]. Pausa o programa perto do problema, mostra os valores e me explica a causa antes de corrigir.</p>
+<h2>03 · 2. Secure Code Guardian</h2>
+<p>Pra login, senha e formulário</p>
+<p>Faz o Claude pensar nos riscos antes de escrever: guardar a senha do jeito certo, conferir tudo o que a pessoa digita, limitar tentativas de login e testar se um usuário consegue ver o que é de outro. A base é o OWASP Top 10, a lista das falhas mais críticas em sites e sistemas.</p>
+<p>Ela reduz erros comuns, mas não garante que o sistema está seguro. Se você guarda dado de cliente, peça também a revisão de um profissional.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Jeffallan/claude-skills --skill secure-code-guardian -a claude-code</div></div>
+<p>Pra testar: Usa a skill secure-code-guardian no login de [pasta ou arquivo]. Lista os riscos do mais grave pro mais leve, corrige um por vez e mostra como testar cada correção.</p>
+<h2>04 · 3. Feature Forge</h2>
+<p>Antes de escrever a primeira linha</p>
+<p>Ela te entrevista com dois chapéus: o de gerente de produto (pra quem é, que valor tem) e o de dev (o que pode dar errado). No fim, entrega um documento com os requisitos, os critérios pra saber que ficou pronto e a lista de tarefas.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Jeffallan/claude-skills --skill feature-forge -a claude-code</div></div>
+<p>Pra testar: Usa a skill feature-forge. Quero criar [recurso] pra [quem vai usar]. Me entrevista antes e só depois escreve o plano. Não programa nada ainda.</p>
+<h2>05 · 4. Spec Miner</h2>
+<p>Pra código que chegou sem manual</p>
+<p>Lê o projeto, segue o caminho dos dados e escreve o que o sistema faz hoje: tecnologias, pastas, regras encontradas e o que ficou em dúvida. Ela foi feita pra ler e documentar, não pra mudar o código.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Jeffallan/claude-skills --skill spec-miner -a claude-code</div></div>
+<p>Pra testar: Usa a skill spec-miner neste projeto. Começa por [parte do sistema], documenta o que ela faz, de onde vêm os dados e o que você não conseguiu confirmar.</p>
+<h2>06 · 5. Code Reviewer</h2>
+<p>Antes de juntar o código ao projeto</p>
+<p>Entrega um relatório separado por gravidade: o que precisa corrigir já, o que vale melhorar e o que é detalhe. Também aponta o que ficou bom e termina com um veredito. Serve pra revisar um pull request (PR), que é o pedido pra juntar uma mudança ao projeto.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Jeffallan/claude-skills --skill code-reviewer -a claude-code</div></div>
+<p>Pra testar: Usa a skill code-reviewer nas mudanças que eu ainda não salvei no git. O objetivo delas é [objetivo]. Me dá o relatório por gravidade, com arquivo e linha.</p>
+<h2>07 · 6. The Fool</h2>
+<p>Antes de uma decisão grande</p>
+<p>O nome vem do bobo da corte, o único que podia falar a verdade pro rei. Ela questiona o seu plano de 5 jeitos: expõe o que você está supondo, defende o lado contrário, imagina como tudo deu errado, ataca como um adversário e cobra as provas. Você escolhe o jeito, ou deixa ela escolher.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Jeffallan/claude-skills --skill the-fool -a claude-code</div></div>
+<p>Pra testar: Usa a skill the-fool. Meu plano é [plano] e eu escolhi isso porque [motivos]. Imagina que deu errado daqui a 6 meses: quais foram as causas mais prováveis e como eu evito cada uma?</p>
+<h2>08 · 7. Playwright Skill</h2>
+<p>Pra testar o site como uma pessoa usaria</p>
+<p>O Playwright é uma ferramenta gratuita da Microsoft que abre o navegador, clica, preenche e confere se o site funcionou. A skill traz 79 guias pro Claude escrever esses testes, consertar os que falham às vezes e conferir visual e acessibilidade.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add testdino-hq/playwright-skill --skill playwright-skill -a claude-code</div></div>
+<p>Pra testar: Usa a skill playwright-skill. Cria um teste pro caminho [ex.: cadastro até a página de obrigado] do meu site, roda e me mostra o resultado. Se o Playwright não estiver instalado, me avisa antes de instalar.</p>
+<h2>09 · 8. RAG Architect</h2>
+<p>Pra uma IA que responde com os seus documentos</p>
+<p>RAG é a técnica em que a IA busca nos seus arquivos antes de responder. A skill planeja as partes: como dividir os textos, onde guardar, como buscar, como pôr os melhores trechos na frente e como medir se as respostas estão certas.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Jeffallan/claude-skills --skill rag-architect -a claude-code</div></div>
+<p>Pra testar: Usa a skill rag-architect. Tenho [quantidade e tipo de documentos] e quero que [quem] faça perguntas sobre eles. Desenha a solução mais simples que resolve, com o custo de cada parte, antes de programar.</p>
+<h2>10 · 9. Git Worktrees</h2>
+<p>Pra tocar duas tarefas sem misturar</p>
+<p>O worktree é um recurso do Git que abre uma segunda pasta de trabalho do mesmo projeto, cada uma na sua versão. A skill confere se você já está numa pasta separada, cria uma se precisar e prepara o projeto ali. O seu projeto precisa usar Git.</p>
+<p>Um cuidado: em alguns casos ela altera e salva o arquivo .gitignore sem perguntar, e por isso a análise da Snyk no skills.sh marca risco. O pedido abaixo já manda perguntar antes.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add obra/superpowers --skill using-git-worktrees -a claude-code</div></div>
+<p>Pra testar: Usa a skill using-git-worktrees e cria um espaço separado pra eu trabalhar em [tarefa]. Me pergunta antes de mudar o .gitignore ou salvar qualquer coisa no git.</p>
+<h2>11 · Atalho: as 6 do Jeff Allan de uma vez</h2>
+<p>Um comando no lugar de seis</p>
+<p>Instala a Secure Code Guardian, a Feature Forge, a Spec Miner, a Code Reviewer, a The Fool e a RAG Architect juntas.</p>
+<div class="lbl2">Comando de instalação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Jeffallan/claude-skills --skill secure-code-guardian feature-forge spec-miner code-reviewer the-fool rag-architect -a claude-code</div></div>
+<p>Qual usar em cada fase
+Antes de programar</p>
+<p>Feature Forge pra escrever o plano e The Fool pra achar os furos dele.</p>
+<p>Programando</p>
+<p>Git Worktrees pra separar a tarefa, Secure Code Guardian no que tem login ou dado de cliente e RAG Architect se a IA vai consultar documentos.</p>
+<p>Antes de publicar</p>
+<p>Playwright pra testar o caminho principal e Code Reviewer pra revisar as mudanças.</p>
+<p>Quando der problema</p>
+<p>Debugging Skill pro erro que você não entende e Spec Miner pro código que ninguém explicou.</p>
+<p>Olhe antes de instalar</p>
+<p>Skill é instrução que o Claude segue no seu computador. Abra o SKILL.md no GitHub, veja o que ela faz e instale só as que você vai usar.</p>
+<p>Todos os links
+Debugging Skill
+GitHub · AlmogBaku
+Secure Code Guardian
+GitHub · Jeff Allan
+Feature Forge
+GitHub · Jeff Allan
+Spec Miner
+GitHub · Jeff Allan
+Code Reviewer
+GitHub · Jeff Allan
+The Fool
+GitHub · Jeff Allan
+Playwright Skill
+GitHub · TestDino
+RAG Architect
+GitHub · Jeff Allan
+Git Worktrees
+GitHub · Superpowers
+awesome-claude-skills
+Achar mais · lista da comunidade
+Coleção do Jeff Allan
+Achar mais · guia das skills
+skills.sh
+Achar mais · catálogo com busca
+Skills no Claude Code
+Documentação oficial
+Node.js
+Necessário pro comando npx
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale as nove hoje. Escolha a que resolve o que mais te trava agora, use num projeto de verdade e só depois ponha a próxima. Se for pra começar por uma, vai de Feature Forge: um plano claro evita boa parte do retrabalho.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/AlmogBaku/debug-skill">Debugging Skill GitHub · AlmogBaku</a><span>github.com</span></li><li><a href="https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/secure-code-guardian">Secure Code Guardian GitHub · Jeff Allan</a><span>github.com</span></li><li><a href="https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/feature-forge">Feature Forge GitHub · Jeff Allan</a><span>github.com</span></li><li><a href="https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/spec-miner">Spec Miner GitHub · Jeff Allan</a><span>github.com</span></li><li><a href="https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/code-reviewer">Code Reviewer GitHub · Jeff Allan</a><span>github.com</span></li><li><a href="https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/the-fool">The Fool GitHub · Jeff Allan</a><span>github.com</span></li><li><a href="https://github.com/testdino-hq/playwright-skill">Playwright Skill GitHub · TestDino</a><span>github.com</span></li><li><a href="https://github.com/Jeffallan/claude-skills/tree/main/plugin/skills/rag-architect">RAG Architect GitHub · Jeff Allan</a><span>github.com</span></li><li><a href="https://github.com/obra/superpowers/tree/main/skills/using-git-worktrees">Git Worktrees GitHub · Superpowers</a><span>github.com</span></li><li><a href="https://github.com/BehiSecc/awesome-claude-skills">awesome-claude-skills Achar mais · lista da comunidade</a><span>github.com</span></li><li><a href="https://jeffallan.github.io/claude-skills/skills-guide/">Coleção do Jeff Allan Achar mais · guia das skills</a><span>jeffallan.github.io</span></li><li><a href="https://skills.sh">skills.sh Achar mais · catálogo com busca</a><span>skills.sh</span></li><li><a href="https://code.claude.com/docs/en/skills">Skills no Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://nodejs.org">Node.js Necessário pro comando npx</a><span>nodejs.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
