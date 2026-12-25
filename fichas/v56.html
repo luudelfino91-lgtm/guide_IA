@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v56 · 9 prompts do Claude pra pesquisa acadêmica</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>9 prompts do Claude pra pesquisa acadêmica</h1><p class="meta-line"><span class="id">v56</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v56/obrigado">ver original</a></p><div class="raw"><p>Ler muitos artigos e ligar os pontos entre eles é a parte mais lenta de uma revisão de literatura. O Claude ajuda nessa parte: ele olha o conjunto e mostra em que os autores concordam, onde brigam e o que ninguém respondeu.</p>
+<p>Usa os prompts na ordem e na mesma conversa. Cada um aproveita o que saiu dos anteriores, e o último depende de todos.</p>
+<p>Um aviso que vale pro guia inteiro: o Claude pode errar autor, ano e até o que o artigo diz. Trata cada resposta como pista, não como fonte. Antes de citar, abre o original.</p>
+<p>Passo a passo</p>
+<h2>01 · Antes de tudo: manda os artigos</h2>
+<p>Preparação</p>
+<p>Abre uma conversa no Claude e anexa os PDFs pelo botão +. Cabem até 20 arquivos por conversa. Em PDF de até 100 páginas ele lê o texto e também as figuras; de 101 a 1.000 páginas, só o texto.</p>
+<p>Tem mais de 20? Cria um projeto: Projects &gt; New Project, e sobe os PDFs no conhecimento do projeto. Projetos existem em todos os planos, até 5 no grátis. Com muito material, trabalha por grupos de artigos e confere se nenhum ficou de fora.</p>
+<p>Aí cola esta regra, antes do primeiro prompt:</p>
+<div class="lbl2">Regra pra colar primeiro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Regras pra esta conversa inteira:
+
+1. Usa só os artigos que eu anexei. Se a resposta não estiver neles, diz &quot;não está nos artigos&quot;.
+2. Em cada afirmação, mostra de onde veio: autor, ano e página ou seção. Quando for um ponto importante, copia o trecho original.
+3. Nunca inventa autor, ano, número, página ou citação. Se não conseguir ler alguma parte de um arquivo, me avisa.
+4. Separa o que o artigo diz do que é interpretação sua.
+
+Pra começar, lista todos os arquivos que você recebeu, com o título de cada um, pra eu conferir se não falta nenhum.</div></div>
+<h2>02 · Prompt 1: Organiza a pilha</h2>
+<p>Sempre o primeiro</p>
+<p>Coloca todos os artigos numa tabela, junta os parecidos e já mostra as primeiras brigas. Troca o que está entre colchetes.</p>
+<div class="lbl2">Prompt 1 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vou te mandar [NÚMERO] artigos sobre [TEMA]. Antes de qualquer pergunta minha, faz isto:
+
+1. Lista todos numa tabela com as colunas: autores | ano | ideia central (1 frase, até 20 palavras). Se a tese de um artigo não estiver clara, tira a ideia central das conclusões e me avisa que fez isso.
+
+2. Separa os artigos em 2 a 5 grupos que partem das mesmas ideias ou teorias. Dá um nome pra cada grupo e explica em 1 ou 2 frases o que une os artigos dele.
+
+3. Aponta as contradições diretas: quando dois ou mais autores dizem coisas sobre o mesmo assunto que não podem ser verdade juntas. Formato: artigo A x artigo B, e o ponto em disputa.
+
+Não resume artigo por artigo. Faz só essas três tarefas.</div></div>
+<h2>03 · Prompt 2: Caça-contradições</h2>
+<p>Onde os autores brigam</p>
+<p>Vai mais fundo nas contradições e tenta explicar por que cada uma existe. Às vezes os dois lados estão certos, só mediram coisas diferentes.</p>
+<div class="lbl2">Prompt 2 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Olhando todos os artigos anexados, acha os pontos mais importantes em que dois ou mais autores se contradizem de verdade.
+
+- Só entram contradições reais: afirmações sobre a mesma questão que não podem ser verdade juntas.
+- Deixa de fora diferença só de foco ou de alcance.
+
+Monta uma tabela com as colunas:
+Ponto em disputa | Lado A (autor, ano) | Lado B (autor, ano) | Causa da divergência
+
+Na causa, escolhe entre: método, base de dados, época, definição dos termos ou outra (explica qual).
+
+Lista de 5 a 10 contradições. Se existirem menos, lista todas as que achar e para aí.</div></div>
+<h2>04 · Prompt 3: História das ideias</h2>
+<p>Como cada conceito evoluiu</p>
+<p>Mostra o caminho dos conceitos principais dentro dos artigos que você mandou. A origem de verdade pode estar num texto mais antigo, fora da sua pilha: olha as referências do artigo apontado.</p>
+<div class="lbl2">Prompt 3 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Nos artigos anexados, acha os 3 conceitos que mais aparecem em vários deles (citados pelo nome, discutidos ou usados como base).
+
+Pra cada conceito, conta a história dele usando só o que está nos artigos anexados:
+
+- Origem: quem trouxe ou definiu primeiro, dentro deste conjunto?
+- Desafio: quais artigos questionaram o conceito, e como?
+- Ajuste: quais artigos mudaram ou ampliaram o conceito, e como?
+- Hoje: resolvido, em disputa ou ainda mudando, segundo estes artigos?
+
+Apresenta cada conceito em tópicos. Se faltar uma dessas etapas nos artigos, diz isso com clareza em vez de adivinhar.</div></div>
+<h2>05 · Prompt 4: Radar de lacunas</h2>
+<p>O que ninguém respondeu</p>
+<p>Bom pra achar tema de pesquisa. Só lembra: é uma lacuna nestes artigos. Antes de apostar nela, procura no Google Acadêmico se alguém já respondeu em outro lugar.</p>
+<div class="lbl2">Prompt 4 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Só com base nos artigos anexados, acha as 5 lacunas de pesquisa mais importantes: o que eles admitem, sugerem ou deixam sem resposta.
+
+Pra cada lacuna:
+
+- Lacuna: a pergunta sem resposta, em 1 ou 2 frases.
+- Por que existe: limite do método, falta de dados, tema muito de nicho, ideia aceita mas nunca testada, ou barreira ética ou prática. Explica rápido.
+- Quem chegou mais perto: qual artigo quase respondeu, e onde ele parou?
+- Como fechar: que método, dado ou recurso seria preciso?
+
+Ordena as 5 da mais pra menos importante e explica o critério que você usou (peso teórico, impacto prático ou facilidade de resolver).
+
+Se existirem menos de 5 lacunas reais, lista só as que achar e explica por que são poucas.</div></div>
+<h2>06 · Prompt 5: Raio-X dos métodos</h2>
+<p>Como cada estudo foi feito</p>
+<p>Compara o jeito que cada pesquisa foi feita. Confere na fonte o tamanho da amostra e os números da tabela, que são o tipo de detalhe fácil de sair errado.</p>
+<div class="lbl2">Prompt 5 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Compara os métodos de pesquisa usados em todos os artigos anexados.
+
+Passo 1: tabela
+- Colunas: artigo (autor, ano) | tipo de método | fonte dos dados | tamanho da amostra (se informado) | principal limite citado pelos próprios autores.
+- Usa o tipo que combina melhor com cada artigo. Sugestões: questionário, experimento controlado, quase-experimento, simulação, meta-análise, estudo de caso, computacional, revisão de literatura, etnografia, análise de dados que já existiam. Se nenhum servir, cria outro em vez de forçar.
+
+Passo 2: síntese
+- Qual tipo de método aparece mais? Explica por quê, com base nas razões que os artigos dão.
+- Qual quase não aparece, mesmo fazendo sentido pras perguntas de pesquisa?
+
+Passo 3: ponto fraco
+- Qual artigo tem o método mais fácil de criticar? Avalia o tamanho da amostra, o controle de outros fatores que podem atrapalhar o resultado, se dá pra repetir o estudo e a transparência do relato. Diz em qual critério ele mais falha.</div></div>
+<h2>07 · Prompt 6: Síntese geral</h2>
+<p>O conjunto em uma página</p>
+<p>A visão geral do tema em até 400 palavras. Usa como rascunho pra pensar, não como texto pronto: o texto da sua revisão é você que escreve.</p>
+<div class="lbl2">Prompt 6 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Usa só os artigos anexados e escreve uma síntese do conjunto. Não resume artigo por artigo: escreve olhando pra todos juntos.
+
+1. O que já é consenso (cerca de 100 palavras): em que o campo concorda? Cita pelo menos 2 artigos em cada afirmação.
+
+2. O que está em debate (cerca de 100 palavras): em que pontos importantes os pesquisadores discordam, e quem defende cada lado?
+
+3. A evidência mais forte (cerca de 100 palavras): quais afirmações têm o apoio mais consistente, repetido em mais de um estudo ou com método mais sólido?
+
+4. A grande pergunta aberta (cerca de 80 palavras): termina com a pergunta sem resposta mais importante, aquela que mais mudaria as outras se fosse respondida.
+
+Total: até 400 palavras. Escreve direto, sem enrolar. Se a evidência de um ponto for fraca, diz que é fraca. Se não houver consenso suficiente pra preencher uma parte, avisa.</div></div>
+<h2>08 · Prompt 7: Caça-suposições</h2>
+<p>O que todo mundo aceita sem testar</p>
+<p>O prompt mais crítico da lista. Ajuda a prever as perguntas difíceis da banca ou do orientador.</p>
+<div class="lbl2">Prompt 7 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Nos artigos anexados, acha de 5 a 8 suposições importantes que a maioria deles compartilha, mas nunca testa, justifica nem admite que é suposição.
+
+Foca nas suposições que:
+(a) sustentam as conclusões, e
+(b) podem ser falsas ou só valer em alguns casos.
+
+Pra cada suposição:
+
+- Suposição: escreve como uma afirmação, por exemplo &quot;X sempre causa Y&quot;.
+- Quem usa: os 2 ou 3 artigos que mais dependem dela.
+- Risco: baixo, médio ou alto, conforme quanto do conjunto cairia se ela fosse falsa.
+- Consequência: o que mudaria? Só um ajuste nas conclusões (baixo), achados importantes inválidos (médio) ou a base toda do tema em xeque (alto)?
+
+Ordena da mais grave pra menos grave.</div></div>
+<h2>09 · Prompt 8: Mapa do tema</h2>
+<p>Tudo numa tela só</p>
+<p>Vira um esquema pra você consultar enquanto escreve. Também serve pra explicar o tema pra quem está chegando agora.</p>
+<div class="lbl2">Prompt 8 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Só com base nos artigos anexados, monta um mapa do conhecimento deste tema. Apresenta em tópicos, sem parágrafos longos.
+
+MAPA DO CONHECIMENTO
+
+1. Ideia central: a afirmação que a maioria dos artigos tenta provar, contestar ou ajustar. Se não houver uma só, cita as 2 que competem.
+
+2. Pilares (3 a 5): pontos bem estabelecidos, com apoio forte em vários artigos. Formato: [ponto], apoiado por [artigo 1] e [artigo 2].
+
+3. Zonas de disputa (2 ou 3): pontos com discordância real e atual. Formato: [questão]: [lado A] x [lado B].
+
+4. Fronteira (1 ou 2): perguntas que estes artigos levantam, mas ainda não conseguem responder. Escreve em forma de pergunta.
+
+5. Por onde começar (3 artigos): [autor, ano] e por que quem é novo no tema deve ler este primeiro.
+
+Critério pra escolher os 3: o que é essencial pra entender o tema, não só o mais citado.</div></div>
+<h2>10 · Prompt 9: Próximos passos</h2>
+<p>Sempre o último</p>
+<p>Junta o que saiu nos outros prompts e transforma em ideias de pesquisa. Por isso, roda na mesma conversa: em conversa nova, ele não lembra das lacunas e contradições que achou.</p>
+<div class="lbl2">Prompt 9 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Com base nas lacunas, contradições e perguntas abertas que você achou nos artigos, propõe os próximos passos da pesquisa.
+
+1. As 3 melhores direções: os caminhos mais promissores e de maior impacto pra explorar agora.
+
+2. A pergunta: pra cada direção, uma pergunta de pesquisa específica e que dê pra testar.
+
+3. O caminho: um método ou desenho de estudo curto pra investigar (por exemplo, experimento, base de dados ou estudo de caso).
+
+4. O impacto: que descoberta, solução ou benefício real isso pode trazer?
+
+Objetivo: transformar esta leitura num próximo passo claro e possível de fazer. Diz de qual lacuna ou contradição cada direção saiu.</div></div>
+<p>Checklist: antes de citar
+O artigo existe e os dados batem</p>
+<p>Confere título, autores, ano e revista no próprio PDF ou no Google Acadêmico. Vale em dobro pra qualquer estudo que não estava na sua pilha.</p>
+<p>O trecho está lá</p>
+<p>Abre a página indicada e procura a frase. Se não achar, não cita. Pede pro Claude: &quot;copia o trecho exato e a página&quot;, e confere de novo.</p>
+<p>O artigo diz isso mesmo</p>
+<p>Lê o parágrafo inteiro, não só a frase. &quot;Pode estar ligado a&quot; é bem diferente de &quot;causa&quot;.</p>
+<p>Todo número foi conferido</p>
+<p>Amostra, porcentagem e resultado saem do original, nunca da resposta da IA.</p>
+<p>Você seguiu as regras do seu curso</p>
+<p>Vê o que a sua universidade ou a revista permite e declara o uso de IA do jeito que elas pedem.</p>
+<p>DICA DO GUTIN</p>
+<p>Testa primeiro com 3 artigos que você já leu bem. Como você sabe o que tem neles, dá pra ver na hora onde o Claude acerta e onde escorrega. Depois manda a pilha inteira.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/8241126-uploading-files-to-claude">Enviar arquivos pro Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects">Criar e gerenciar projetos Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://scholar.google.com/">Google Acadêmico Pra conferir artigos e autores</a><span>scholar.google.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

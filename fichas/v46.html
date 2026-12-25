@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v46 · O setup do Claude pra criar conteúdo em 2027</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O setup do Claude pra criar conteúdo em 2027</h1><p class="meta-line"><span class="id">v46</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v46/obrigado">ver original</a></p><div class="raw"><p>Esse setup é uma pasta no seu computador. Dentro dela ficam o cérebro (3 arquivos sobre você) e as skills, que são arquivos de texto ensinando o Claude a fazer um trabalho do seu jeito. Você abre o Claude Code nessa pasta, digita / e o nome da skill, e ele já sabe o que fazer.</p>
+<p>Do que você precisa: o Claude Code e uma conta paga do Claude (Pro ou Max, por exemplo). Se você não gosta de terminal, use a aba Code do aplicativo do Claude no computador e escolha a pasta por lá.</p>
+<p>O que é bom saber antes: o Claude não gera foto, então ele trabalha com as suas. Ele também não entra sozinho no seu Instagram: os números e os posts chegam por um conector, como o Metricool, ou por prints e textos que você cola. E nada aqui promete seguidor. O que o setup faz é tirar o trabalho repetido da sua frente.</p>
+<p>As 8 peças, na ordem</p>
+<h2>01 · Monta a pasta</h2>
+<p>Antes de tudo · 1 minuto</p>
+<p>Abre o Terminal (no Mac) e cola o comando. Ele cria a pasta setup-2027 com um lugar pra cada coisa e abre o Claude Code dentro dela.</p>
+<p>No Windows, ou se preferir, cria a pasta setup-2027 na mão, abre o Claude Code nela e pede: “cria aqui as pastas cerebro, fotos, videos, posts e .claude/skills”.</p>
+<div class="lbl2">Terminal · criar a pasta</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">mkdir -p setup-2027/cerebro setup-2027/fotos setup-2027/videos setup-2027/posts
+mkdir -p setup-2027/.claude/skills/{o-que-funciona,nicho,escritor,carrossel,postar,direct,painel}
+cd setup-2027
+claude</div></div>
+<h2>02 · O cérebro</h2>
+<p>Peça 1 · História, regras e números</p>
+<p>Em vez de preencher arquivo em branco, deixa o Claude te entrevistar. Cola o prompt abaixo e responde do jeito que você fala.</p>
+<p>No fim ele cria os 3 arquivos e o CLAUDE.md, que o Claude Code lê no começo de toda conversa nessa pasta. As linhas com @ puxam os 3 arquivos junto.</p>
+<div class="lbl2">Prompt · a entrevista do cérebro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Você vai montar o cérebro do meu perfil. Me entreviste, UMA pergunta por vez, e espere a minha resposta antes da próxima. No máximo 12 perguntas, nesta ordem:
+- história: quem eu sou, o que já vivi que tem a ver com o tema, com quem eu falo e que problema essa pessoa tem;
+- regras: como eu escrevo, palavras que uso, palavras que nunca uso, assuntos proibidos, como termino um post;
+- números: peça os dados dos meus últimos posts (print, planilha ou texto colado).
+
+Depois crie:
+1. cerebro/historia.md
+2. cerebro/regras.md, com 3 trechos meus de exemplo (peça que eu cole textos que escrevi)
+3. cerebro/numeros.md, uma tabela com data, tema, formato, gancho, alcance, salvamentos, envios e comentários. Deixe em branco o que eu não informar.
+4. CLAUDE.md na raiz, com exatamente isto:
+
+# Meu setup de conteúdo
+@cerebro/historia.md
+@cerebro/regras.md
+@cerebro/numeros.md
+
+## Regras que valem sempre
+- Nunca invente número, resultado, depoimento ou história minha. Se faltar, pergunte.
+- Cada post vai numa pasta: posts/AAAA-MM-DD-tema/.
+- Cada pasta de post tem um status.md com uma palavra: ideia, escrito, montado, aprovado ou agendado.
+- Só eu mudo o status para aprovado. Nada é agendado ou publicado sem isso.
+
+Não invente nenhuma resposta por mim.</div></div>
+<h2>03 · Acha o que funciona</h2>
+<p>Peça 2 · skill 1 · salva em .claude/skills/o-que-funciona/SKILL.md</p>
+<p>Essa lê os seus posts e separa em três: o que repetir, o que merece um gancho novo e o que largar. Ela também faz a auditoria do seu perfil e diz o que arrumar primeiro.</p>
+<p>Pra usar: /o-que-funciona. Manda junto um print do seu perfil e das capas.</p>
+<div class="lbl2">.claude/skills/o-que-funciona/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: o-que-funciona
+description: Analisa os posts e o perfil do próprio usuário e diz o que repetir, o que precisa de gancho novo, o que largar e o que arrumar primeiro. Use quando ele pedir análise, auditoria do perfil ou o que postar de novo.
+---
+
+Trabalhe só com a conta do usuário.
+
+1. Junte os dados: cerebro/numeros.md e, se o conector do Metricool estiver ligado, os posts do período disponível. Atualize o numeros.md. Se houver menos de 8 posts, avise que a conclusão é fraca.
+2. Calcule a mediana de alcance, salvamentos e envios. Mostre a conta.
+3. Classifique cada post:
+   - REPETE: salvamentos ou envios por pessoa alcançada acima da mediana. Sugira o mesmo tema com exemplo novo.
+   - TROCA O GANCHO: salvamentos ou envios bons para quem viu, mas alcance abaixo da mediana. Escreva 3 primeiras frases novas.
+   - LARGA: abaixo da mediana em tudo. Diga em 1 linha por quê.
+4. Audite o perfil pelos prints enviados, respondendo com o que está visível:
+   - bio: diz pra quem é e o que a pessoa ganha?
+   - capas: dá pra ler no celular?
+   - chamada final: cada post pede uma coisa só?
+   - fixados: mostram o melhor da conta?
+5. Termine com UMA coisa para arrumar primeiro e o texto pronto para colar.
+
+Separe o que é dado do que é palpite. Nunca invente métrica nem prometa crescimento.</div></div>
+<h2>04 · Vigia o seu nicho</h2>
+<p>Peça 3 · skill 2 · salva em .claude/skills/nicho/SKILL.md</p>
+<p>Você escolhe de 3 a 5 contas que admira. No Metricool, cadastra essas contas como concorrentes, e o Claude consegue ler os posts delas por lá. Se o seu plano não mostrar isso, tira print dos posts e cola na conversa: funciona igual.</p>
+<p>Pra usar: /nicho. O objetivo é entender a ideia por trás do post e fazer a sua, nunca copiar o texto.</p>
+<div class="lbl2">.claude/skills/nicho/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: nicho
+description: Analisa posts de contas de referência do nicho, encontra os que se destacaram e transforma a ideia em versões próprias. Use quando o usuário pedir ideias, tendências do nicho ou análise de referências.
+---
+
+1. Fontes, nesta ordem: concorrentes já cadastrados no Metricool (se o conector estiver ligado), prints e textos colados pelo usuário, busca na web. Diga de onde veio cada post.
+2. Destaque = post acima do normal DAQUELA conta, não o maior número de todos. Sem dados para comparar, diga que não dá para afirmar.
+3. Para cada destaque (até 5), entregue:
+   - gancho: a primeira frase ou a capa
+   - formato: lista, passo a passo, história, comparação, opinião
+   - ideia por trás: por que a pessoa para e lê
+   - minha versão: gancho novo, com o meu assunto e um exemplo do cerebro/historia.md
+4. Aponte 2 assuntos que o público pergunta e que essas contas ainda não cobriram.
+5. Para cada ideia que eu escolher, crie a pasta do post com status.md = ideia.
+
+Nunca copie frase, imagem ou roteiro de outra conta.</div></div>
+<h2>05 · Escreve as legendas</h2>
+<p>Peça 4 · skill 3 · salva em .claude/skills/escritor/SKILL.md</p>
+<p>Você dá a ideia numa frase. Ele devolve o gancho, os slides (ou a fala do vídeo) e a legenda, com as regras do seu cérebro.</p>
+<p>Pra usar: /escritor e a ideia, tipo “como guardar café sem perder o sabor”. Quando você corrigir uma palavra, diz “anota essa regra”: a próxima já sai certa.</p>
+<div class="lbl2">.claude/skills/escritor/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: escritor
+description: Escreve gancho, slides ou roteiro e legenda a partir de uma ideia, com a voz do usuário. Use quando ele der uma ideia de post ou pedir legenda.
+---
+
+Ideia: $ARGUMENTS
+
+1. Siga cerebro/regras.md à risca e releia os 3 trechos de exemplo antes de escrever.
+2. Se faltar um fato, um preço ou uma história, pergunte. Não preencha por conta própria.
+3. Escreva 5 ganchos com até 10 palavras, cada um por um caminho diferente. Recomende 1 e diga por quê.
+4. Pergunte o formato, se eu não disse:
+   - carrossel: capa + 5 a 8 slides, uma ideia por slide, até 25 palavras cada
+   - vídeo: fala de até 150 palavras, frases curtas, e o que mostrar na tela
+5. Legenda: a primeira linha se sustenta sozinha, 2 a 3 frases úteis e um pedido só.
+6. Releia em voz alta. Corte o que soar como propaganda ou robô.
+7. Salve em texto.md na pasta do post e mude o status para escrito.
+
+Se eu corrigir algo e disser &quot;anota essa regra&quot;, acrescente a regra em cerebro/regras.md.</div></div>
+<h2>06 · Monta os carrosséis</h2>
+<p>Peça 5 · skill 4 · salva em .claude/skills/carrossel/SKILL.md</p>
+<p>Coloca de 20 a 40 fotos suas na pasta fotos. Só o que você aceitaria ver publicado. Ele abre as imagens, escolhe a que combina com o tema e monta os slides no tamanho do Instagram.</p>
+<p>Pra virar imagem, ele usa o Google Chrome do seu computador. Se não tiver, ele te diz o que instalar. Pra usar: /carrossel e o nome da pasta do post.</p>
+<div class="lbl2">.claude/skills/carrossel/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: carrossel
+description: Escolhe a melhor foto da pasta fotos/ e monta os slides do carrossel em imagens de 1080x1350. Use quando o texto do post estiver pronto e o usuário pedir o carrossel.
+---
+
+Post: $ARGUMENTS
+
+1. Leia o texto.md do post. Se não existir, use a skill escritor primeiro.
+2. Na primeira vez, pergunte 2 cores, 1 fonte e peça um print de um post que eu gosto. Salve em cerebro/visual.md e use sempre.
+3. Veja as imagens de fotos/. Mostre as 3 que mais combinam com o tema, diga por quê e recomende 1. Não altere o meu rosto.
+4. Crie um arquivo HTML por slide, com 1080x1350 pixels:
+   - margem de 80 px; texto principal com 44 px ou mais
+   - capa com até 8 palavras, longe do rosto
+   - o mesmo título, a mesma margem e a mesma cor em todos
+5. Gere um PNG de 1080x1350 por slide com o Chrome em modo headless e salve em slides/01.png, 02.png...
+6. Abra cada PNG e confira: texto cortado, acento errado, letra pequena, foto esticada. Corrija antes de me mostrar.
+7. Mude o status para montado e me mostre todos os slides.</div></div>
+<h2>07 · Edita os vídeos</h2>
+<p>Peça 6 · A ferramenta pronta · video-use</p>
+<p>Aqui não precisa criar skill: já existe uma gratuita e de código aberto, a video-use. Ela corta pausas e erros, põe legenda, corrige a cor e cria animações. Antes de cortar, ela te mostra o plano e espera o seu ok.</p>
+<p>Ela transcreve o áudio pela ElevenLabs, então pede uma chave de lá, que você cria na sua conta. A transcrição gasta créditos da ElevenLabs. Cola o prompt abaixo uma vez só pra instalar.</p>
+<p>Depois, joga o vídeo bruto em videos e pede: “edita o vídeo da pasta videos pra virar um Reel, na vertical, com legenda curta”.</p>
+<div class="lbl2">Prompt · instalar o editor</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instale o https://github.com/browser-use/video-use pra mim.
+
+Leia primeiro o install.md do projeto. Me explique em português simples o que vai ser instalado e espere o meu ok. Depois instale, registre a skill no Claude Code e me peça a chave da ElevenLabs quando precisar.
+
+No fim, só me avise que está pronto. Não transcreva nem edite nada ainda.</div></div>
+<h2>08 · Posta em todo lugar</h2>
+<p>Peça 7 · Liga o Metricool ao Claude</p>
+<p>O Metricool é um agendador de posts que tem conector oficial pro Claude e funciona em qualquer plano dele, até no grátis. Pela página do Metricool, o plano grátis vê os dados dos últimos 30 dias e agenda até 20 posts.</p>
+<p>Primeiro cria a conta e liga lá o seu Instagram, TikTok e YouTube. Depois roda o comando no Terminal, abre o claude, digita /mcp, escolhe metricool, clica em Authenticate e autoriza no navegador.</p>
+<div class="lbl2">Terminal · conectar o Metricool</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http metricool https://ai.metricool.com/mcp</div></div>
+<h2>09 · A skill de postar</h2>
+<p>Ainda na peça 7 · skill 5 · salva em .claude/skills/postar/SKILL.md</p>
+<p>Com o Metricool ligado, uma frase resolve: /postar o vídeo novo amanhã às 18h. Ele escreve um texto pra cada rede, te mostra os três e só agenda depois do seu “pode agendar”.</p>
+<p>Se ele não conseguir enviar o arquivo do seu computador, sobe a imagem ou o vídeo direto no Metricool e pede pra ele cuidar do texto e do horário.</p>
+<div class="lbl2">.claude/skills/postar/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: postar
+description: Adapta o post para Instagram, TikTok e YouTube e agenda pelo Metricool depois da aprovação. Só use quando o usuário pedir para postar ou agendar.
+disable-model-invocation: true
+---
+
+Pedido: $ARGUMENTS
+
+1. Ache a pasta do post e confira se o arquivo final existe e abre.
+2. Escreva um texto para cada rede:
+   - Instagram: legenda completa, com uma pergunta ou um pedido no fim
+   - TikTok: texto curto, com o assunto nas primeiras palavras
+   - YouTube: título com o que a pessoa procuraria, e descrição de 2 linhas
+3. Mostre uma tabela com rede, arquivo, texto, dia, hora e fuso. Pergunte: &quot;Posso agendar os três?&quot;
+4. PARE e espere. Só um sim claro, nesta conversa, vale como aprovação.
+5. Depois do sim, mude o status para aprovado, agende pelo conector do Metricool e confira se o agendamento aparece lá.
+6. Mude o status para agendado e anote dia, hora e rede no status.md.
+
+Sem conector, salve os textos em agendar.md para eu colar. Nunca publique na hora se eu pedi para agendar.</div></div>
+<h2>10 · Comentário vira direct</h2>
+<p>Peça 8 · skill 6 · salva em .claude/skills/direct/SKILL.md</p>
+<p>Quem entrega a mensagem é o ManyChat, que se conecta ao Instagram com a sua autorização. O Claude escreve os textos. A mensagem vai só pra quem comentou a palavra. Nada de disparar direct pra quem não pediu.</p>
+<p>No ManyChat: cria uma automação nova, escolhe o gatilho de comentário em post ou Reel, põe a palavra, cola a resposta pública e a mensagem do direct com o link e ativa. Testa com um comentário de outra conta. Antes de escolher o plano, confere o limite do grátis na página de preços deles.</p>
+<p>Pra usar: /direct e o tema do post.</p>
+<div class="lbl2">.claude/skills/direct/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: direct
+description: Escreve a palavra-chave, as respostas públicas e a mensagem de direct para quem comenta num post, prontas para colar no ManyChat. Use quando o usuário quiser entregar um material por comentário.
+---
+
+Post: $ARGUMENTS
+
+1. Pergunte o que a pessoa vai receber e qual é o link. Confira se o link abre e entrega o prometido.
+2. Sugira 3 palavras curtas e fáceis de digitar, que não apareçam em comentário comum. Recomende 1.
+3. Escreva:
+   - a chamada para o fim do post: &quot;Comenta PALAVRA que eu te mando ...&quot;
+   - 3 respostas públicas curtas e diferentes
+   - a mensagem do direct: até 3 linhas, lembrando o que a pessoa pediu, e o texto do botão
+4. Salve em direct.md na pasta do post, separado por campo, para eu colar no ManyChat.
+
+Regras: só responde quem comentou a palavra. Sem disparo em massa, sem pressa falsa, sem pedir dado que não precisa.</div></div>
+<h2>11 · O painel que junta tudo</h2>
+<p>Skill 7 · salva em .claude/skills/painel/SKILL.md</p>
+<p>Digita /painel e ele cria uma página, a painel.html, que você abre no navegador com dois cliques. Lá estão as ideias, os posts em cada etapa e o que está esperando você aprovar.</p>
+<p>A página é uma foto do momento. Mudou alguma coisa, roda /painel de novo.</p>
+<div class="lbl2">.claude/skills/painel/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: painel
+description: Cria ou atualiza o painel.html com ideias, posts por etapa, o que espera aprovação e os números reais do usuário. Use quando ele pedir o painel ou quiser ver como está a semana.
+---
+
+1. Leia cerebro/numeros.md e o status.md e o texto.md de cada pasta em posts/.
+2. Crie ou atualize painel.html na raiz: um arquivo só, sem depender de internet, bonito no computador e no celular.
+3. Estrutura:
+   - menu lateral: cérebro, o que funciona, meu nicho, escritor, carrosséis, vídeos, posts, directs
+   - saudação com o meu nome e a data da atualização
+   - &quot;Falta você aprovar&quot;: posts com status montado, com a capa e o link da pasta
+   - &quot;Etapas&quot;: colunas ideia, escrito, montado, aprovado e agendado
+   - &quot;Melhores posts&quot;: os 3 com mais salvamentos em numeros.md
+4. Visual: fundo azul-céu em degradê, cartões translúcidos, letra branca, bastante espaço. Se existir cerebro/visual.md, use as minhas cores.
+5. Use só dado que está nos arquivos. Onde não houver, escreva &quot;sem dados ainda&quot;. Nunca ponha número de exemplo.
+6. Confira se todos os links abrem e me diga o caminho do arquivo.</div></div>
+<p>Bônus: a semana com o setup
+Deixa o Claude criar os arquivos</p>
+<p>Pra não salvar 7 arquivos na mão, cola cada skill na conversa com a frase “salva exatamente esse texto em” e o caminho que está no topo do bloco. Se a skill não aparecer quando você digitar /, fecha e abre o Claude Code.</p>
+<p>Segunda</p>
+<p>Roda /o-que-funciona e /nicho e escolhe 3 ideias. Só 3.</p>
+<p>Terça a quinta</p>
+<p>Um post por dia: /escritor, você corrige, /carrossel ou a edição do vídeo.</p>
+<p>Sexta</p>
+<p>/painel pra ver o que está pronto, aprova e agenda com /postar.</p>
+<p>Uma vez por mês</p>
+<p>Atualiza o cerebro/numeros.md e relê o cerebro/regras.md. Tira a regra que não faz mais sentido.</p>
+<p>DICA DO GUTIN</p>
+<p>Não liga as 8 peças no mesmo dia. Começa pelo cérebro e pelo escritor e faz 3 posts só com eles. Cada vez que você corrigir a mesma coisa duas vezes, transforma em regra. Quando o texto já sair com a sua cara, liga o carrossel, depois o vídeo e, por último, o agendamento. Se o cérebro estiver fraco, as outras peças só vão fazer coisa genérica mais rápido.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">Como funciona o CLAUDE.md Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Como funcionam as skills Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://github.com/browser-use/video-use">video-use Editor de vídeo de código aberto</a><span>github.com</span></li><li><a href="https://help.metricool.com/how-to-connect-metricools-mcp-with-claude-0l84v">Metricool no Claude Ajuda oficial do Metricool</a><span>help.metricool.com</span></li><li><a href="https://manychat.com/pricing">ManyChat Preços e limites</a><span>manychat.com</span></li><li><a href="https://www.instagram.com/p/DhXdl5uFirH/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

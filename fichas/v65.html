@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v65 · Monte seu editor de vídeo no Claude em 5 passos</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Monte seu editor de vídeo no Claude em 5 passos</h1><p class="meta-line"><span class="id">v65</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v65/obrigado">ver original</a></p><div class="raw"><p>Você grava, põe o arquivo numa pasta e conversa. O Claude tira pausas e erros, planeja as cenas, cria as animações e junta tudo. Você aprova cada etapa.</p>
+<p>Quem faz isso é o Claude Code, que trabalha dentro de uma pasta do seu computador. O jeito mais fácil de usar é pela aba Code do app de desktop. Ela pede um plano pago: Pro, Max, Ultra, Team ou Enterprise.</p>
+<p>As ferramentas rodam no seu computador. O Claude não assiste ao vídeo como a gente: ele lê a transcrição da fala e olha imagens tiradas do vídeo. Essas duas coisas vão pro Claude. Por isso, não use gravação com informação sigilosa.</p>
+<p>O passo a passo</p>
+<h2>01 · Antes de começar: abra a pasta certa</h2>
+<p>Leva um minuto</p>
+<p>Crie uma pasta chamada editor-claude. No app do Claude, abra a aba Code, escolha o ambiente Local e, em Open folder…, aponte pra ela.</p>
+<p>Separe também um clipe curto, de uns 20 segundos, com uma pausa e uma frase repetida. Ele serve de teste.</p>
+<p>Em todos os prompts abaixo, troque o que está entre [colchetes].</p>
+<h2>02 · Passo 1: instale 4 ferramentas e crie 3 pastas</h2>
+<p>Quem instala é o Claude</p>
+<p>HyperFrames faz as animações. faster-whisper escreve o que você falou e marca o tempo de cada palavra. FFmpeg corta e junta. Playwright abre a página e tira print, pro Claude conferir o visual. As quatro são grátis e de código aberto.</p>
+<p>As pastas são bruto (a gravação original), referencias (vídeos e imagens do estilo que você curte) e apoio (imagens, logo e telas pra usar no vídeo).</p>
+<div class="lbl2">Prompt 1: preparar o editor</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Prepare um projeto de edição de vídeo em [pasta editor-claude] no meu [Mac ou Windows].
+
+Regras:
+- Nunca altere, mova ou apague os meus arquivos originais. Trabalhe só em cópias.
+- Antes de instalar qualquer coisa, me diga o que já existe no computador e o que falta.
+
+Confira e instale o que faltar, seguindo a documentação oficial:
+1. HyperFrames (github.com/heygen-com/hyperframes), que precisa do Node.js 22.19 ou mais novo e do FFmpeg. Instale também as skills principais dele.
+2. faster-whisper (github.com/SYSTRAN/faster-whisper), que precisa do Python 3.9 ou mais novo.
+3. FFmpeg.
+4. Playwright, com o navegador Chromium.
+
+Crie as pastas bruto, referencias, apoio, trabalho e pronto.
+
+Teste tudo com [clipe curto]:
+- transcreva e mostre o tempo de cada palavra;
+- corte um trecho de uma cópia;
+- gere um título animado de 3 segundos no HyperFrames;
+- abra o título no navegador com o Playwright e tire um print.
+
+No fim, me mostre as pastas, o print e uma lista do que funcionou e do que falhou.</div></div>
+<p>O Claude pede permissão antes de rodar os comandos. Leia e aprove. As pastas trabalho e pronto são só dele: uma guarda os rascunhos e a outra, os vídeos finais.</p>
+<h2>03 · Passo 2: monte a tela do corte bruto</h2>
+<p>Ele tira as pausas e os erros. Você afina.</p>
+<p>Corte bruto é a primeira versão, só com os trechos bons. O Claude cria uma página que abre no seu navegador, com o vídeo, o desenho do som e as palavras embaixo. Nela você puxa a borda de um corte ou devolve uma pausa que fazia sentido.</p>
+<div class="lbl2">Prompt 2: tela do corte bruto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faça o corte bruto de [nome da gravação], que está na pasta bruto.
+
+1. Transcreva com o faster-whisper, em português, com o tempo de cada palavra.
+2. Fique com o gancho [frase de abertura que eu quero] e com a última versão completa de cada frase.
+3. Tire falsos começos, frases repetidas e silêncios. Mantenha as pausas de propósito, como as de suspense.
+4. Nunca corte no meio de uma palavra. Deixe uma folga pequena antes e depois de cada trecho.
+5. Marque os cortes em que você ficou na dúvida e diga por quê.
+
+Depois crie uma página local pra eu revisar, com:
+- o vídeo tocando já com os cortes;
+- o desenho do som, com as palavras embaixo no tempo certo;
+- bordas que eu arrasto pra aumentar ou diminuir cada trecho;
+- botões pra dividir, desfazer, recuperar uma palavra ou pausa e aprovar.
+
+Salve a lista de cortes num arquivo separado, em trabalho, sem mexer no original. Confira o som em cada emenda. Abra a página e espere o meu ok antes de seguir.</div></div>
+<p>Assista uma vez de olho fechado: corte ruim aparece primeiro no som. Se algo ficou seco demais, devolva a pausa.</p>
+<h2>04 · Passo 3: planeje as cenas enquanto revisa</h2>
+<p>Primeiro parado, depois animado</p>
+<p>Abra outra conversa na mesma pasta e mande este prompt enquanto você mexe no corte. O Claude divide a fala em cenas e mostra uma imagem parada de cada uma. É bem mais rápido trocar uma ideia nessa fase do que depois de animar.</p>
+<p>O detalhe importante: cada cena fica presa às primeiras palavras dela, e não ao segundo do vídeo. Assim, se você cortar algo antes, ela continua no lugar certo.</p>
+<div class="lbl2">Prompt 3: roteiro visual</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Enquanto eu reviso o corte bruto, monte o roteiro visual de [vídeo]. Use [arquivo da pasta referencias] só como guia de ritmo e estilo, sem copiar.
+
+1. Divida a transcrição em cenas, uma por ideia.
+2. Pra cada cena, mostre: a frase falada, uma imagem parada da ideia, o que vai se mexer e quando.
+3. Prenda cada cena às primeiras palavras dela, e não ao segundo do vídeo, pra ela acompanhar os meus cortes.
+4. Diga em quais trechos é melhor eu aparecer sozinho, sem nada na tela.
+5. Liste as imagens que faltam na pasta apoio. Não invente dados, números, telas nem depoimentos.
+
+Mostre tudo numa página só, com as cenas em ordem. Quando eu aprovar o corte, atualize o roteiro com ele.
+
+Não anime nada antes do meu ok.</div></div>
+<h2>05 · Passo 4: gere cada cena separada</h2>
+<p>Mudou uma? Ele refaz só aquela</p>
+<p>Se o vídeo for uma peça única, trocar uma cor obriga a gerar tudo outra vez. Com um clipe por cena, o Claude refaz só o que mudou e aproveita o resto.</p>
+<p>Pra Reels, o tamanho é 1080×1920, com 30 quadros por segundo. Pra vídeo deitado, 1920×1080.</p>
+<div class="lbl2">Prompt 4: gerar as cenas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o corte e o roteiro visual aprovados pra montar [vídeo] no HyperFrames, em [1080x1920, 30 quadros por segundo].
+
+1. Gere cada cena como um clipe separado, com um nome fixo (cena-01, cena-02...), e guarde em trabalho/cenas.
+2. Antes de gerar, tire um print do meio de cada cena com o Playwright. Corrija texto cortado, letra pequena e elemento em cima do meu rosto.
+3. Junte as cenas e o corte com o FFmpeg, com a minha voz do começo ao fim.
+4. Ponha as legendas por último, por cima de tudo.
+5. Abra uma página de revisão com o vídeo, a linha do tempo com as cenas e um campo de nota ligado ao segundo em que eu pausei.
+
+Quando eu deixar uma nota (exemplo: cena-02, deixa verde), refaça só a cena afetada, aproveite as outras do jeito que estão e junte de novo.
+
+Confira o som e a imagem em cada emenda. Só salve em pronto depois do meu ok.</div></div>
+<p>Deixe notas específicas. Troca o fundo da cena 2 pra verde funciona melhor do que deixa mais bonito.</p>
+<h2>06 · Passo 5: salve como /editar-video</h2>
+<p>O próximo vídeo começa daqui</p>
+<p>Skill é uma receita que o Claude guarda e segue quando você chama. Depois que um vídeo deu certo, mande o prompt abaixo na mesma conversa. Assim ele reaproveita os scripts que já funcionaram no seu computador.</p>
+<div class="lbl2">Prompt 5: salvar como skill</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Transforme esse processo numa skill deste projeto chamada [editar-video].
+
+1. Crie .claude/skills/editar-video/SKILL.md com: quando usar, o que eu preciso informar e o passo a passo.
+2. Guarde na mesma pasta os scripts que funcionaram e explique no SKILL.md quando rodar cada um. Não reescreva do zero o que já funciona.
+3. Mantenha as três pausas pra eu aprovar: corte bruto, roteiro visual e vídeo final.
+4. Salve letras, cores, legendas e movimento deste vídeo em .claude/skills/editar-video/estilos/[nome do estilo].md.
+5. Separe os arquivos e as notas de cada vídeo numa pasta própria dentro de trabalho.
+
+Teste a skill com [clipe novo] e me mostre o corte bruto.</div></div>
+<h2>07 · A skill /editar-video completa</h2>
+<p>Pra quem quer já começar com ela</p>
+<p>Prefere partir de uma base pronta? Faça o passo 1 e depois salve o texto abaixo em .claude/skills/editar-video/SKILL.md, dentro da pasta editor-claude. Também dá pra colar no Claude Code e pedir: salva isso como uma skill deste projeto.</p>
+<p>Ela é um ponto de partida: os scripts, quem cria é o Claude, na primeira vez que ela roda.</p>
+<div class="lbl2">SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: editar-video
+description: Edita um vídeo falado do bruto ao final. Use quando a pessoa pedir pra editar, cortar, legendar ou animar uma gravação da pasta bruto.
+argument-hint: &quot;[arquivo] [estilo]&quot;
+disable-model-invocation: true
+---
+
+# Editar vídeo
+
+Pedido: $ARGUMENTS
+
+## Antes de começar
+- Se faltar o arquivo, use a gravação mais nova da pasta bruto e confirme com a pessoa.
+- Se faltar o estilo, mostre os que existem em estilos/ e pergunte qual usar.
+- Pergunte o formato: em pé (1080x1920) ou deitado (1920x1080).
+- Crie trabalho/&lt;nome-do-video&gt;/ e salve tudo ali.
+
+## Regras
+- Nunca altere nada em bruto. Trabalhe em cópias.
+- Nunca corte no meio de uma palavra.
+- Nunca invente dados, números, telas ou depoimentos.
+- Reaproveite os scripts desta pasta. Se faltar um, crie, teste e guarde aqui.
+- Pare nas três aprovações. Silêncio não é aprovação.
+
+## 1. Corte bruto
+1. Transcreva com o faster-whisper, com o tempo de cada palavra. Se já existir transcrição desse arquivo, use a que existe.
+2. Fique com a última versão completa de cada frase. Tire falsos começos, repetições e silêncios. Preserve pausas de propósito.
+3. Salve a lista em cortes.json.
+4. Abra a página de revisão com vídeo, desenho do som, palavras e bordas que arrastam.
+5. Confira cada emenda e aponte os cortes duvidosos.
+
+APROVAÇÃO 1: espere a pessoa aprovar o corte.
+
+## 2. Roteiro visual
+1. Pode adiantar enquanto a pessoa revisa o corte.
+2. Divida a fala em cenas. Prenda cada uma às primeiras palavras dela.
+3. Mostre a frase, uma imagem parada e o que vai se mexer.
+4. Siga o arquivo de estilo escolhido.
+5. Avise o que falta na pasta apoio.
+
+APROVAÇÃO 2: espere a pessoa aprovar as cenas.
+
+## 3. Cenas e montagem
+1. Gere cada cena no HyperFrames como clipe separado: cena-01, cena-02...
+2. Confira um print de cada uma com o Playwright.
+3. Junte com o FFmpeg. As legendas entram por último.
+4. Abra a página de revisão com notas por tempo.
+5. A cada nota, refaça só a cena afetada e junte de novo.
+6. Confira duração, som e imagem em todas as emendas.
+
+APROVAÇÃO 3: espere a pessoa aprovar o vídeo.
+
+## 4. Entrega
+- Salve em pronto/&lt;nome-do-video&gt;.mp4.
+- Anote em trabalho/&lt;nome-do-video&gt;/notas.md o que a pessoa pediu pra mudar.
+- Se um pedido valer pra todos os vídeos, pergunte se deve atualizar o estilo ou esta skill.</div></div>
+<p>Pra usar, ponha a gravação em bruto e digite /editar-video na conversa. Com a linha disable-model-invocation: true, ela só roda quando você chama.</p>
+<h2>08 · O modelo de estilo</h2>
+<p>Letras, cores, legendas e movimento</p>
+<p>Salve como .claude/skills/editar-video/estilos/meu-estilo.md e troque os campos. Quer outro visual? Copie o arquivo com outro nome. Não sabe o que preencher? Ponha uma referência na pasta e peça: preenche este modelo olhando essa imagem.</p>
+<div class="lbl2">meu-estilo.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Estilo: [nome]
+
+## Letras
+- Títulos: [fonte], [peso], [tudo em maiúsculas ou não]
+- Textos: [fonte], [peso]
+- Nunca usar: [fontes ou efeitos que você não gosta]
+
+## Cores
+- Fundo: [código da cor]
+- Texto: [código da cor]
+- Destaque: [código da cor], só na palavra mais importante
+
+## Legendas
+- [2 a 4] palavras por vez
+- Posição: [altura na tela], longe dos botões do Instagram
+- Cor: [cor], com contorno [sim ou não]
+
+## Movimento
+- Entrada: [sobe de leve, aparece, desliza]
+- Ritmo: [calmo, médio, rápido]
+- Um elemento novo por vez
+- Evitar: [giros, tremidas, brilhos]
+
+## Meu rosto
+- Aparece sozinho em: [gancho, opinião, final]
+- Nada em cima do rosto
+
+## Som
+- Voz sempre mais alta que a música
+- Efeitos: [nenhum, poucos, só nas trocas]</div></div>
+<h2>09 · Uma gravação, cinco ganchos</h2>
+<p>Teste aberturas sem editar cinco vezes</p>
+<p>Na mesma gravação, diga cinco começos diferentes e depois o resto do vídeo uma vez. Edite e aprove a primeira versão. Só então mande este prompt.</p>
+<div class="lbl2">Prompt extra: 5 versões</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">A versão 1 de [vídeo] está aprovada. Crie mais quatro, uma pra cada gancho que gravei:
+
+2. [começo do gancho 2], estilo [nome]
+3. [começo do gancho 3], estilo [nome]
+4. [começo do gancho 4], estilo [nome]
+5. [começo do gancho 5], estilo [nome]
+
+Mantenha o corte do resto do vídeo igual ao aprovado. Se o estilo for o mesmo, refaça só a cena do gancho. Se o estilo mudar, refaça só o visual das cenas, sem mexer no corte.
+
+Confira a emenda entre o gancho e o resto em cada versão. Me mostre as cinco antes de salvar em pronto.</div></div>
+<p>Se algo travar
+A transcrição demora</p>
+<p>Peça um modelo menor do faster-whisper. Ele fica mais rápido e erra um pouco mais, então confira nomes próprios.</p>
+<p>O corte come o final da palavra</p>
+<p>Peça mais folga no fim dos trechos e uma nova conferência do som em cada emenda.</p>
+<p>O vídeo saiu sem a letra certa</p>
+<p>Ponha o arquivo da fonte na pasta apoio e peça pra usar aquele arquivo, e não o nome da fonte.</p>
+<p>A conversa ficou longa</p>
+<p>Comece uma nova pra cada vídeo. O que importa já está salvo na skill, no estilo e nas notas.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente montar tudo com o seu vídeo mais importante. Faça o caminho inteiro com um clipe de 20 segundos, corrija o que incomodar e só então salve a skill. Ela guarda o processo do jeito que ele está, com os acertos e com os erros.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/download">Baixar o app do Claude Site oficial</a><span>claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Primeiros passos na aba Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Como funcionam as skills Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames Animações · código aberto</a><span>github.com</span></li><li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper Transcrição · código aberto</a><span>github.com</span></li><li><a href="https://ffmpeg.org/download.html">FFmpeg Corte e montagem · código aberto</a><span>ffmpeg.org</span></li><li><a href="https://playwright.dev">Playwright Prints e conferência · código aberto</a><span>playwright.dev</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

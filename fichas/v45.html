@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v45 · Desenhe o estudo da sua casa com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Desenhe o estudo da sua casa com o Claude</h1><p class="meta-line"><span class="id">v45</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v45/obrigado">ver original</a></p><div class="raw"><p>O Claude não gera foto da casa. Ele escreve um programa que traça cada parede, porta e janela com a medida certa e salva num arquivo que abre em programa de CAD. As imagens do carrossel saíram assim: um sobrado de exemplo de 9 x 11 m que o Claude Opus 5.6 desenhou em código, com planta, fachada, corte e o modelo em 3D.</p>
+<p>São 7 prompts, um depois do outro. Cada um usa os números do anterior, e por isso o primeiro é o mais importante.</p>
+<p>Importante: o resultado é um estudo conceitual, pra organizar as ideias e conversar melhor com o profissional. Ele não serve pra obra nem pra aprovação na prefeitura. Quem revisa, faz o projeto e assina é um arquiteto com registro no CAU ou um engenheiro com registro no CREA.</p>
+<p>O passo a passo</p>
+<h2>01 · Deixe o Claude pronto</h2>
+<p>Dois ajustes antes do primeiro prompt</p>
+<p>1. Abra o Claude no navegador ou no computador e vá em Settings &gt; Capabilities. Veja se Code execution and file creation está ligado. Na versão nova ele se chama Create and edit files. É isso que deixa o Claude rodar o código e te entregar o arquivo.</p>
+<p>2. Escolha o modelo. O Opus 5.6 está nos planos pagos. No plano gratuito, o padrão é o Sonnet 5.6, que também cria arquivos: espere mais idas e vindas.</p>
+<p>Faça tudo na mesma conversa e mande um prompt por vez. Criar arquivo gasta mais do seu limite que uma conversa normal.</p>
+<h2>02 · Escolhe a casa e fecha as medidas</h2>
+<p>Tamanho, cômodos e estilo antes de qualquer desenho.</p>
+<p>O prompt monta o combinado da casa. Troque a área, o terreno e a quantidade de quartos pelos seus. Terreno: use a medida da matrícula ou meça no local.</p>
+<div class="lbl2">Prompt 1 de 7</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Aja como arquiteto de casas no Brasil. Quero o estudo conceitual de um sobrado de uns 190 m² num terreno de 12 x 25 m, com 3 quartos (1 suíte), lavabo, 2 vagas cobertas, sala e cozinha integradas e fachada contemporânea. Escreva um resumo de uma página: recuos, lista de cômodos com as medidas em metros, pé-direito e materiais da fachada. Depois numere 10 regras de desenho, como corredor de 1 m, porta de 80 cm e degrau de até 18 cm. Vamos usar esses números em todas as etapas, então mantenha tudo exato.</div></div>
+<p>Leia o resumo antes de seguir. Mudar uma medida agora leva um minuto. Depois da planta pronta, mexe em tudo.</p>
+<h2>03 · Desenha as plantas em código</h2>
+<p>O Claude escreve o programa que traça paredes e portas.</p>
+<p>DXF é um formato aberto de desenho técnico, que os programas de CAD abrem. O ezdxf é a biblioteca gratuita que o Claude usa pra escrever esse arquivo.</p>
+<div class="lbl2">Prompt 2 de 7</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o resumo e as 10 regras. Escreva um script em Python com a biblioteca ezdxf que desenhe o térreo e o superior, lado a lado, num arquivo DXF em metros. Use as camadas PAREDES, PORTAS, JANELAS, ESCADA, NOMES e COTAS. Parede externa de 20 cm e interna de 15 cm, arco de abertura em toda porta, nome e área no meio de cada cômodo e cotas nos quatro lados. Rode o código, salve como casa.dxf e me mostre uma imagem PNG dos dois andares pra eu conferir antes de continuar.</div></div>
+<p>Olhe a imagem com calma: dá pra ir da entrada a todos os cômodos? Alguma porta bate na outra? Peça o ajuste com medida, tipo aumente a cozinha em 50 cm pro lado da sala.</p>
+<h2>04 · Faz as quatro fachadas</h2>
+<p>Frente, fundos e laterais, com as medidas da planta.</p>
+<p>Fachada é o desenho da casa vista de fora, sem perspectiva. O segredo do prompt é mandar pegar as posições da planta.</p>
+<div class="lbl2">Prompt 3 de 7</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Continue o script e desenhe as quatro fachadas: frente, fundos, esquerda e direita. Pegue da planta a posição de cada porta e janela, sem adivinhar nada de novo. Mostre a linha do terreno, o portão da garagem, a varanda com guarda-corpo e a platibanda, que é a mureta que esconde o telhado. Escreva a altura de cada piso e a altura total em metros. Ponha cada fachada numa camada própria. Rode, atualize o DXF e mande um PNG com as quatro lado a lado. Avise se alguma janela não bater com a planta.</div></div>
+<p>Se a frente não agradou, descreva o que mudar em uma frase e peça duas opções antes de seguir.</p>
+<h2>05 · Corta a casa ao meio</h2>
+<p>O corte mostra a casa por dentro, como um bolo fatiado.</p>
+<p>O corte mostra pé-direito, laje e escada. É onde aparece o erro que a planta esconde.</p>
+<div class="lbl2">Prompt 4 de 7</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora faça dois cortes: um passando pela escada e pela sala, outro passando pela garagem. Mostre o piso do térreo, a laje, o pé-direito de 2,80 m nos dois andares, a cobertura e a escada com o número certo de degraus das regras. Ponha na lateral a cota de cada nível. Use a camada CORTES, com linha grossa no que foi cortado e linha fina no que aparece atrás. Rode o código, atualize o DXF e me mostre a imagem. No fim, liste tudo o que, nas plantas, contradiz as 10 regras.</div></div>
+<p>Confira a escada com a conta: altura entre os andares dividida pelo número de degraus. Com 3,00 m e 17 degraus, dá uns 17,6 cm em cada um.</p>
+<h2>06 · Monta a tabela de portas e janelas</h2>
+<p>É a lista que ajuda na hora de pedir orçamento.</p>
+<p>Aqui os desenhos viram folhas organizadas, com a lista de portas e janelas.</p>
+<div class="lbl2">Prompt 5 de 7</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Leia todas as portas e janelas do DXF e monte duas tabelas numa folha nova. Portas: código, largura, altura, tipo e cômodo. Janelas: código, largura, altura, altura do peitoril, tipo e cômodo. Escreva o mesmo código ao lado de cada porta e janela na planta. Depois organize tudo em 6 folhas A2: implantação, térreo, superior, fachadas, cortes e tabelas. Cada folha leva nome do projeto, número, escala, data e o aviso “estudo conceitual”. Salve como casa-folhas.dxf e em PDF e liste o que tem em cada folha.</div></div>
+<p>Use a tabela pra pedir uma estimativa. A medida final da compra sai do projeto executivo e da obra.</p>
+<h2>07 · Roda 50 conferências</h2>
+<p>Pra achar o erro antes de mostrar pra alguém.</p>
+<p>Este é o prompt que mais melhora o resultado. O Claude mede o próprio desenho e corrige o que falhou.</p>
+<div class="lbl2">Prompt 6 de 7</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Escreva um script que confira os desenhos e gere um relatório com “passou” ou “falhou” em cada item. Confira pelo menos 50 coisas, como: todo cômodo tem porta, todo quarto tem janela, corredor com 1 m ou mais, degrau de até 18 cm, porta igual à da tabela, cota encostando na parede certa e nenhuma parede sobreposta. Rode. Pra cada falha, corrija o desenho, rode de novo e me mostre a contagem de antes e de depois. Escreva em todas as folhas: “Estudo conceitual. Não serve para obra nem para prefeitura”.</div></div>
+<p>Passar nas conferências mostra que o desenho está coerente com as regras que você escreveu. Não quer dizer que a casa está liberada pra construir.</p>
+<h2>08 · Prepara a conversa com o arquiteto</h2>
+<p>Quem revisa e assina é arquiteto (CAU) ou engenheiro (CREA).</p>
+<p>Ligue a busca na web antes. Troque [sua cidade] pela sua.</p>
+<div class="lbl2">Prompt 7 de 7</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monte uma página pra eu levar a um arquiteto ou engenheiro com registro: o que eu quero na casa, as medidas do terreno, a lista das 6 folhas e as decisões que já tomei. Separe o que o desenho não resolve: solo, fundação, estrutura, elétrica, hidráulica e aprovação na prefeitura. Busque na web o código de obras e o zoneamento de [sua cidade] no site oficial da prefeitura e mande os links. Se não achar, diga. Não invente regra. No fim, escreva 10 perguntas pra eu fazer na primeira conversa.</div></div>
+<p>Leve a página, o PDF e o DXF. O profissional parte do que você já decidiu, revisa e faz o projeto que pode ser assinado.</p>
+<h2>09 · As 50 conferências</h2>
+<p>A lista completa pra colar junto com o prompt 6</p>
+<p>Cole depois do prompt 6. Item que não existe na sua casa, como escada em casa térrea, o Claude marca como não dá pra conferir.</p>
+<div class="lbl2">Lista das 50 conferências</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Confira os desenhos item por item e responda com passou, falhou ou não dá pra conferir. Mostre a medida encontrada. Não marque passou sem medir no arquivo.
+
+MEDIDAS GERAIS
+1. A casa cabe no terreno
+2. Recuo da frente igual ao do resumo
+3. Recuo dos fundos igual ao do resumo
+4. Recuos laterais iguais aos do resumo
+5. Largura e comprimento externos iguais nos dois andares ou diferença explicada
+6. Parede externa com 20 cm
+7. Parede interna com 15 cm
+8. Soma das áreas igual à área total do resumo
+
+CÔMODOS
+9. Todos os cômodos do resumo aparecem na planta
+10. Todo cômodo tem nome
+11. Todo cômodo tem área escrita
+12. A área escrita bate com a medida desenhada
+13. Todo cômodo tem porta ou passagem
+14. Todo quarto tem janela ou porta pra fora
+15. Sala e cozinha têm janela ou porta pra fora
+16. Banheiro sem janela tem exaustão indicada
+17. Nenhum quarto é passagem pra outro cômodo
+18. As 2 vagas da garagem cabem com espaço pra abrir a porta do carro
+
+PAREDES E CIRCULAÇÃO
+19. Nenhuma parede sobreposta
+20. Nenhuma ponta de parede solta
+21. Nenhum vão entre paredes que deviam se encontrar
+22. Paredes do superior têm apoio indicado ou aviso pro engenheiro
+23. Corredor com 1 m ou mais
+24. Dá pra ir da entrada a todos os cômodos
+25. Nenhum móvel fica em cima de parede
+
+PORTAS E JANELAS
+26. Toda porta está dentro de uma parede
+27. Toda janela está dentro de uma parede
+28. Toda porta tem arco de abertura
+29. Nenhuma porta bate em outra ao abrir
+30. Nenhuma porta abre em cima da escada
+31. Largura da porta igual à da tabela
+32. Medida da janela igual à da tabela
+33. Todo código da planta existe na tabela
+34. Todo código da tabela existe na planta
+
+ESCADA
+35. Degrau com até 18 cm de altura
+36. Todos os degraus com a mesma altura
+37. Piso do degrau igual ao das regras
+38. Altura do degrau x número de degraus = altura entre os andares
+39. A escada começa e termina no mesmo lugar nos dois andares
+40. Altura livre pra cabeça em todo o percurso
+
+FACHADAS E CORTES
+41. Cada janela da fachada bate com a planta
+42. Cada porta da fachada bate com a planta
+43. Pé-direito do corte igual ao do resumo
+44. Altura total igual nas quatro fachadas e nos cortes
+45. A escada do corte tem o mesmo número de degraus da planta
+
+FOLHAS E COTAS
+46. Toda cota encosta na parede certa
+47. A soma das cotas parciais dá a cota total
+48. Nenhum texto em cima de outro
+49. As 6 folhas têm nome, número, escala e data
+50. Todas as folhas têm o aviso de estudo conceitual</div></div>
+<h2>10 · Adapte pra sua casa</h2>
+<p>Mande junto com o prompt 1</p>
+<p>Escolha o que combina com o seu caso e cole no fim do prompt 1.</p>
+<div class="lbl2">Ajustes prontos</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">CASA TÉRREA
+A casa é térrea. Tire a escada e o segundo andar de todas as etapas e use 5 folhas em vez de 6.
+
+TERRENO ESTREITO
+O terreno tem [largura] x [comprimento] m. Antes de desenhar, me mostre 3 distribuições possíveis em texto, com o ponto forte e o ponto fraco de cada uma.
+
+TERRENO INCLINADO
+O terreno [sobe / desce] [altura] m da frente pros fundos. Mostre a inclinação nas fachadas e nos cortes e liste o que precisa de levantamento no local.
+
+REFORMA
+A casa já existe. Vou mandar as medidas de cada cômodo. Desenhe primeiro como ela está hoje e só depois a proposta. Não sugira tirar parede sem avisar que um engenheiro precisa conferir a estrutura.
+
+ACESSIBILIDADE
+Uma pessoa usa cadeira de rodas. Ponha um quarto e um banheiro completo no térreo e separe numa lista as medidas que o profissional precisa conferir na norma de acessibilidade.</div></div>
+<h2>11 · Abra o arquivo</h2>
+<p>Onde ver o DXF</p>
+<p>Só pra olhar: use o PNG e o PDF que o Claude gerou. Abrem em qualquer celular.</p>
+<p>Pra abrir o DXF: o LibreCAD é gratuito e de código aberto. O Autodesk Viewer abre no navegador, com conta.</p>
+<p>O desenho abriu gigante ou minúsculo? Confira se o programa está lendo o arquivo em metros.</p>
+<p>Bônus: quando o desenho sai errado
+Apareceu um cômodo torto ou sobreposto</p>
+<p>Peça: “liste os cantos de cada cômodo em metros e ache a sobreposição antes de redesenhar”. Corrigir pelos números funciona melhor que pedir pra tentar de novo.</p>
+<p>A janela da fachada não bate com a planta</p>
+<p>Peça: “guarde portas e janelas numa lista só e use essa lista em todos os desenhos”. Assim a mudança vale pra tudo.</p>
+<p>A conversa ficou longa</p>
+<p>Baixe o script e o DXF, peça um resumo das regras e continue numa conversa nova com os três.</p>
+<p>O Claude disse que está tudo certo</p>
+<p>Meça você também três coisas: a largura de um quarto, a altura do degrau e a largura total da casa.</p>
+<p>Quer ver em 3D</p>
+<p>Com a planta aprovada, peça: “crie uma página HTML com three.js que levante as paredes desta planta em 3D, sem telhado, com botão de girar”.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece com a casa mais simples possível e só depois peça os detalhes. Planta aprovada primeiro, fachada depois. Se você mudar um cômodo no fim, peça pra rodar as 50 conferências de novo.</p></div><h2>Links</h2><ul class="links"><li><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude">Criar arquivos com o Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://www.anthropic.com/news/claude-opus-5-6">Anúncio do Claude Opus 5.6 Anthropic</a><span>anthropic.com</span></li><li><a href="https://ezdxf.readthedocs.io">ezdxf A biblioteca que escreve o DXF</a><span>ezdxf.readthedocs.io</span></li><li><a href="https://librecad.org">LibreCAD Programa de CAD gratuito</a><span>librecad.org</span></li><li><a href="https://viewer.autodesk.com">Autodesk Viewer Abre o desenho no navegador</a><span>viewer.autodesk.com</span></li><li><a href="https://www.caubr.gov.br">CAU/BR Conselho de Arquitetura e Urbanismo</a><span>caubr.gov.br</span></li><li><a href="https://www.instagram.com/p/DhXYZxSFkwI/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

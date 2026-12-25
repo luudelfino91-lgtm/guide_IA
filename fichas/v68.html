@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v68 · Como criar um site em 3D com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Como criar um site em 3D com o Claude</h1><p class="meta-line"><span class="id">v68</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v68/obrigado">ver original</a></p><div class="raw"><p>Site em 3D é aquele em que o produto não é uma foto: você gira, entra nele e desmonta enquanto rola a página. A parte difícil nunca foi o site. Era ter o modelo 3D, o objeto de verdade, com cada peça separada.</p>
+<p>Em 21/12/2026 a Anthropic lançou o Claude 3D Builds, que cria objetos 3D na conversa. Ele está em beta nos planos Pro, Max e Ultra. Você descreve o objeto, ajusta e baixa o arquivo. Depois, o Claude Code monta a página com o three.js, a biblioteca grátis que mostra 3D no navegador.</p>
+<p>O relógio do carrossel é uma demonstração com 259 peças. O Claude escreveu ele direto em código, com three.js, sem passar pelo 3D Builds. É o caminho de quem não tem plano pago, e ele também está aqui, no bônus.</p>
+<p>Troque o que está entre colchetes pelos dados do seu objeto e siga a ordem. Comece por algo simples, com umas 10 ou 20 peças. Os 5 passos do carrossel viraram 7 etapas aqui, porque a lista ganhou um modelo pronto e os dois caminhos pro site ficaram separados.</p>
+<p>Passo a passo</p>
+<h2>01 · Gere as imagens de referência</h2>
+<p>Prompt 1 · frente, lado, costas e desmontado</p>
+<p>O Claude não gera foto. Use o ChatGPT ou o Gemini pra essa parte. Primeiro peça algumas ideias do objeto e escolha uma. Depois, com a imagem escolhida anexada, peça as vistas uma por vez: frente, lado, costas e a vista desmontada.</p>
+<p>Elas precisam ser sem graça de propósito: luz reta, fundo cinza e nenhuma sombra forte. Assim o Claude enxerga cada borda.</p>
+<div class="lbl2">Prompt 1 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a imagem anexada como referência. Mantenha o desenho idêntico: mesmas peças, mesmas proporções, mesmas cores.
+
+Faça UMA vista só, grande e centralizada: [exatamente de frente / exatamente de lado / exatamente de costas].
+
+Fundo cinza claro e liso. Luz de estúdio reta e uniforme, sem sombra forte e sem reflexo estourado. Sem perspectiva, como num desenho técnico. Todas as bordas, parafusos e encaixes nítidos. Sem texto, sem logo e sem pessoas.
+
+---
+Pra vista desmontada, troque o segundo parágrafo por:
+
+Faça a vista desmontada: todas as peças separadas e alinhadas no mesmo eixo, na ordem em que encaixam, com espaço entre elas. Nenhuma peça cobre a outra.</div></div>
+<p>Só tem um rabisco? Também serve. O 3D Builds aceita foto e desenho como ponto de partida.</p>
+<h2>02 · Escreva a lista de peças</h2>
+<p>Prompt 2 · o passo que quase todo mundo pula</p>
+<p>Imagem gerada por IA se contradiz: numa vista o objeto tem 2 botões, na outra tem 3. Se você modelar assim, o erro aparece no fim. A lista resolve antes, num arquivo de texto chamado pecas.json.</p>
+<p>Anexe as imagens numa conversa com o Claude e cole:</p>
+<div class="lbl2">Prompt 2 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Olhe as imagens anexadas de [objeto] e escreva a lista de peças ANTES de modelar qualquer coisa.
+
+O objeto inteiro mede [largura x altura x profundidade] em milímetros. Use isso pra calcular o resto.
+
+Pra cada peça, diga:
+- id: um nome curto, sem espaço e sem acento
+- quantidade
+- tamanho: largura, altura e profundidade em mm
+- posicao: onde fica o centro dela
+- encaixa_em: a peça que segura ela
+- movimento: fixa, gira, desliza ou dobra, com o limite
+- material e cor
+- ordem_desmontar: 1 pra que sai primeiro, e assim por diante
+
+Onde as imagens discordarem, escolha uma opção e me avise qual foi e por quê. Confira a conta: nenhuma peça pode ser maior que o espaço onde ela encaixa.
+
+Entregue como um arquivo pecas.json e, embaixo, um resumo em português simples.</div></div>
+<p>Leia o resumo com calma. Mudar um número aqui leva segundos. Mudar depois do modelo pronto dá muito mais trabalho.</p>
+<h2>03 · Use este modelo de lista</h2>
+<p>O pecas.json pra você preencher</p>
+<p>Se preferir começar com algo na mão, copie esta estrutura e mande junto com o prompt 2. São peças do relógio do carrossel. Troque pelas suas:</p>
+<div class="lbl2">Modelo pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;objeto&quot;: &quot;orbita_v1&quot;,
+  &quot;unidade&quot;: &quot;mm&quot;,
+  &quot;pecas&quot;: [
+    {
+      &quot;id&quot;: &quot;balanco&quot;,
+      &quot;quantidade&quot;: 1,
+      &quot;tamanho&quot;: [10.4, 10.4, 0.7],
+      &quot;encaixa_em&quot;: &quot;platina&quot;,
+      &quot;movimento&quot;: &quot;vai e volta&quot;,
+      &quot;material&quot;: &quot;latao&quot;,
+      &quot;ordem_desmontar&quot;: 4
+    },
+    {
+      &quot;id&quot;: &quot;ponteiro_min&quot;,
+      &quot;quantidade&quot;: 1,
+      &quot;tamanho&quot;: [1.6, 15, 0.3],
+      &quot;encaixa_em&quot;: &quot;roda_horas&quot;,
+      &quot;movimento&quot;: &quot;gira&quot;,
+      &quot;material&quot;: &quot;aco&quot;,
+      &quot;ordem_desmontar&quot;: 2
+    },
+    {
+      &quot;id&quot;: &quot;marcador_hora&quot;,
+      &quot;quantidade&quot;: 13,
+      &quot;tamanho&quot;: [1.1, 2.9, 0.6],
+      &quot;encaixa_em&quot;: &quot;anel_mostrador&quot;,
+      &quot;movimento&quot;: &quot;fixa&quot;,
+      &quot;material&quot;: &quot;aco&quot;,
+      &quot;ordem_desmontar&quot;: 3
+    }
+  ]
+}</div></div>
+<p>Essa lista vale por três: o Claude modela por ela, confere por ela, e o site mostra os dados dela quando alguém clica na peça.</p>
+<h2>04 · Modele no 3D Builds, uma parte por vez</h2>
+<p>Prompt 3 · no Claude, planos Pro, Max e Ultra</p>
+<p>Antes, confira em Settings &gt; Capabilities se a opção de executar código e criar arquivos está ligada. Depois abra uma conversa e peça pra usar o 3D Builds, ou clique em + na barra lateral e escolha 3D Builds. A primeira versão costuma levar alguns minutos.</p>
+<p>Anexe as imagens e o pecas.json. Divida o objeto em partes, como corpo, mecanismo e tampa, e peça uma de cada vez.</p>
+<div class="lbl2">Prompt 3 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o 3D Builds. Siga o pecas.json e as imagens anexadas. A lista manda: se a imagem discordar dela, vale a lista.
+
+Nesta etapa, faça só esta parte: [mecanismo: tambor, engrenagens e balanço].
+
+- Cada peça separada e com o mesmo nome da lista.
+- Medidas exatas em milímetros.
+- Uma cor diferente por peça, pra eu conferir.
+- Mova cada peça móvel do começo ao fim do movimento e confira que ela não bate em nenhuma outra.
+
+No fim, me diga o que você conferiu, o que ficou diferente da lista e por quê. Pare e me mostre antes de passar pra próxima parte.</div></div>
+<p>Os botões ficam em inglês, mas você conversa em português. Explode separa as peças, Section mostra por dentro, Measure mede uma distância, Parts ajusta um tamanho exato e Try it testa o objeto com física simulada. Pra mudar algo, clique no ponto e escreva o que quer.</p>
+<p>Pra baixar, clique em Share e depois em Export. Pro site, baixe o 3MF, que guarda a forma e as cores. O STL guarda só a forma. O STEP serve pra abrir em outro programa CAD.</p>
+<h2>05 · Leve o modelo pro site: caminho A</h2>
+<p>Prompt 4A · direto pro three.js, o melhor pra maioria</p>
+<p>O arquivo traz a forma. O metal, o vidro, o desgaste e a luz entram agora, escritos em código. Crie uma pasta, ponha nela o arquivo exportado e o pecas.json, abra o Claude Code ali dentro e cole:</p>
+<div class="lbl2">Prompt 4A pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monte o modelo desta pasta numa página com three.js, sem usar o Blender. Use o arquivo [modelo.3mf] pra forma e o pecas.json pros nomes, materiais e movimentos.
+
+Regras:
+- Não mude nem acrescente nada na forma.
+- Mantenha cada peça separada e com o nome da lista. Se o arquivo juntou peças, me avise antes de continuar.
+- Escreva os materiais em código: [metal preto escovado, latão, vidro, detalhes em amarelo]. Desgaste leve nas bordas.
+- Luz de estúdio com reflexos suaves, sombra e fundo escuro.
+- Converta o modelo pra .glb comprimido, pra página abrir rápido.
+
+Abra a página, tire um print de frente, um de lado e um de perto, compare com as imagens de referência e corrija o que estiver diferente. Depois me mostre os prints.</div></div>
+<h2>06 · Ou passe pelo Blender: caminho B</h2>
+<p>Prompt 4B · só se você quer filme ou cenário</p>
+<p>O Blender é um programa 3D grátis. Vale quando você quer luz de cinema, um cenário inteiro ou um filme da peça. Pra maioria dos sites, pule esta etapa.</p>
+<p>O autor do carrossel que inspirou este guia publicou duas skills grátis pra isso, o blender-to-web. Elas pedem o Claude Code, o Blender 5, o Python 3.10 com o Pillow e o Node 20. O próprio Claude Code instala as skills, na primeira linha do prompt.</p>
+<p>Baixe o modelo em STL pra abrir no Blender. Como o STL guarda só a forma, o prompt pede pra separar e nomear as peças pela lista.</p>
+<div class="lbl2">Prompt 4B pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Instale as skills de https://github.com/cth9191/blender-to-web seguindo o README e me avise se faltar algum programa. Depois, use a skill blender-to-web.
+
+Modelo: [modelo.stl], na pasta deste projeto. Lista de peças: pecas.json.
+Página: [apresentar o produto; quem visita pode girar e desmontar].
+
+Abra o modelo no Blender, separe e nomeie as peças pelo pecas.json e mantenha a forma e todas as peças móveis funcionando. Ponha materiais realistas, com desgaste, e uma luz de estúdio. Grave os materiais na textura e exporte pro three.js com uma peça nomeada por parte.
+
+Antes de criar a página, me mostre o modelo do Blender e a versão da web lado a lado, na mesma câmera e na mesma luz, e me diga o que se perdeu. Não gaste com nada pago sem eu aprovar. Não publique nada.</div></div>
+<h2>07 · Crie a página que conta uma história</h2>
+<p>Prompt 5 · dorme, acorda, abre e mostra a ficha</p>
+<p>Um objeto só girando cansa rápido. Dê um começo, um meio e um fim pra página: ela começa no escuro, o visitante acorda a máquina, entra nela e desmonta. No Claude Code, na mesma pasta:</p>
+<div class="lbl2">Prompt 5 pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma página de rolagem em volta deste modelo 3D. O modelo fica fixo na tela e a rolagem comanda a câmera.
+
+1. Começo: tudo escuro, só os detalhes luminosos aparecem. Título [Conheça o Órbita.] e um botão [Acordar]. O clique acende a luz devagar e liga o movimento das peças.
+2. Meio: ao rolar, a câmera chega perto do [miolo]. Frase curta: [Olha por dentro.]
+3. Fim: ao rolar mais, o objeto se desmonta no eixo dele, seguindo a ordem_desmontar do pecas.json. Rolar pra cima monta de novo.
+4. Ao clicar numa peça, traga ela pra frente e mostre nome, tamanho, material e onde encaixa, lidos do pecas.json. Nada de dado inventado.
+
+Cuidados:
+- Movimento suave, sem pulo entre uma etapa e outra.
+- No celular, reduza sombras e resolução pra rolagem ficar lisa.
+- Se a pessoa pediu menos movimento no aparelho, mostre as etapas paradas.
+- Texto sempre legível por cima do 3D e botão fácil de tocar.
+- Uma imagem parada pra quando o 3D não carregar.
+
+Teste em tela de computador e de celular, tire prints das 3 etapas e corrija antes de me entregar.</div></div>
+<p>Peça os ajustes um por vez: “acende mais devagar”, “afasta mais as peças”, “chega mais perto do miolo”.</p>
+<p>Bônus: checklist e atalhos
+Sem plano pago? Peça direto em código</p>
+<p>Foi por esse caminho que o relógio do carrossel nasceu. Cole no Claude: “Crie [objeto] em 3D com three.js, tudo em código, sem baixar modelo pronto. Cada peça separada, com nome e medida em mm, e um botão que desmonta. Entregue num arquivo HTML só.” Funciona melhor com objeto de formas simples.</p>
+<p>Teste num celular de verdade</p>
+<p>Role a página inteira no aparelho, ida e volta. Se travar, peça pro Claude reduzir sombras, resolução e detalhe das peças pequenas.</p>
+<p>Confira o peso e a primeira tela</p>
+<p>Abra com a internet do celular. O título e o botão têm que aparecer antes de o modelo terminar de carregar.</p>
+<p>Clique em umas 5 peças</p>
+<p>O nome e o tamanho da ficha precisam bater com o pecas.json. Depois role pra cima e veja se tudo volta pro lugar.</p>
+<p>Fique de olho no limite</p>
+<p>O 3D Builds conta no limite do seu plano e usa mais que uma conversa comum. Fechar a lista de peças antes evita refazer o modelo.</p>
+<p>O que o 3D Builds recusa</p>
+<p>Armas e personagens com direitos autorais ficam de fora. E o teste de resistência dele é só uma estimativa: peça que segura peso tem que ser testada na vida real.</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pelo site. Comece pela lista de peças de um objeto pequeno, tipo uma lanterna ou uma caneca com tampa. Quando a lista está certa, o Claude acerta o modelo com muito menos ida e volta, e a página vira a parte fácil.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/blog/claude-3d-builds">Claude 3D Builds Anúncio oficial, em inglês</a><span>claude.com</span></li><li><a href="https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds">Como usar o 3D Builds Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://code.claude.com/docs/en/overview">Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://threejs.org/manual/">three.js Manual oficial</a><span>threejs.org</span></li><li><a href="https://github.com/cth9191/blender-to-web">blender-to-web Skills grátis no GitHub (cth9191)</a><span>github.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

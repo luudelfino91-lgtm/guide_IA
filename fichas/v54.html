@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v54 · O prompt da Anthropic pra vídeos 3D com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O prompt da Anthropic pra vídeos 3D com o Claude</h1><p class="meta-line"><span class="id">v54</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v54/obrigado">ver original</a></p><div class="raw"><p>A Anthropic publicou um guia do Opus 5.6 e mostrou uma versão resumida do prompt que o Alex Albert, do time dela, usa pra gerar cenas 3D. O segredo é simples: avisar o Claude que a primeira versão é só um rascunho.</p>
+<p>A verdade sobre o Claude: ele não é um gerador de vídeo. Ele escreve o código que monta a cena, e um programa como o Blender transforma esse código em imagem ou vídeo. A parte boa é que dá pra mudar uma cor ou a câmera e gerar de novo.</p>
+<p>Todas as cenas 3D do carrossel (os lápis, a rosquinha, o dinossauro, o copo e o aviãozinho) foram feitas assim, em código, pelo Claude no Blender. São imagens paradas. Vídeo usa o mesmo caminho, mas demora bem mais.</p>
+<p>Vai com calma no limite: as cenas do Alex levaram de 5 a 13 horas. Aqui embaixo você vê como começar pequeno.</p>
+<p>O passo a passo</p>
+<h2>01 · Instala o Claude Code e o Blender</h2>
+<p>Uma vez só</p>
+<p>O Claude Code é o Claude que trabalha nos arquivos do seu computador. Precisa de um plano pago (Pro, Max, Ultra, Team ou Enterprise) ou de uma conta da API. O comando abaixo instala no Mac e no Linux. No Windows, abre o PowerShell e roda irm https://claude.ai/install.ps1 | iex.</p>
+<p>O Blender é o programa grátis de 3D que vai gerar as imagens. Baixa em blender.org e instala normal.</p>
+<p>Depois, abre o terminal numa pasta vazia, digita claude e escolhe o Opus 5.6 com /model. Se ele não aparecer, roda claude update.</p>
+<div class="lbl2">Instalar o Claude Code (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -fsSL https://claude.ai/install.sh | bash</div></div>
+<h2>02 · Liga o Claude no Blender</h2>
+<p>Opcional, mas dá pra ver a cena nascendo</p>
+<p>O Claude já consegue escrever um script e mandar o Blender rodar sozinho, sem nada extra. Se você quer ver a cena sendo montada na sua tela, usa o MCP for Blender, um conector grátis que deixa o Claude mexer no Blender aberto.</p>
+<p>O comando abaixo configura o conector e instala o complemento no Blender. Ele precisa do uv, um instalador de programas em Python (o link está no fim).</p>
+<p>Depois, fecha e abre o Claude de novo, abre o Blender e pede uma cena simples pra testar.</p>
+<p>Bom saber: é um projeto da comunidade, não é da Blender Foundation nem da Anthropic. Ele roda código dentro do Blender, então salva o seu arquivo antes.</p>
+<div class="lbl2">Configurar o MCP for Blender</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">uvx mcp-for-blender setup</div></div>
+<h2>03 · O prompt completo, em português</h2>
+<p>Cola logo depois da descrição da sua cena</p>
+<p>Esta é a versão longa, que o Alex Albert compartilhou no X, traduzida. Primeiro você descreve a cena em uma ou duas frases. Depois cola este bloco.</p>
+<p>Subagente é uma segunda IA que o próprio Claude chama. Como ela não participou do trabalho, enxerga os defeitos com olho novo.</p>
+<div class="lbl2">Prompt completo (tradução)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero isso num nível de qualidade que impressione alguém que trabalha com isso. Você tem quantas horas precisar e eu gostaria que você fosse com calma. Não vou estar por perto pra responder perguntas, então tome você mesmo as decisões criativas.
+
+Comece estudando referências da coisa real e faça uma versão bruta funcionar do começo ao fim. Depois, gaste a maior parte do tempo olhando o que você fez e melhorando. Renderize, dê zoom e compare com as suas referências. Confira quadros seguidos, procurando tremulação e movimento estranho. Se for interativo, use como eu usaria. Corrija o que estiver pior e olhe de novo.
+
+Eu vou notar detalhes pequenos, como uma árvore ou a água do fundo parecendo falsa. Se alguma coisa ainda estiver estranha depois de alguns ajustes, pode jogar fora e refazer.
+
+Quando achar que terminou, trate isso como o seu primeiro rascunho. Peça pra um subagente novo criticar os quadros como um especialista exigente criticaria e depois faça mais uma rodada completa.
+
+Use prévias rápidas enquanto trabalha e reserve tempo suficiente pra uma renderização final bem nítida. Olhe essa versão final também e me diga o que ainda está fraco ou o que você não conseguiu conferir.</div></div>
+<h2>04 · O mesmo prompt, no original</h2>
+<p>Em inglês, sem mudar nada</p>
+<p>O Claude entende bem os dois. Use o original se quiser o texto exato.</p>
+<div class="lbl2">Prompt completo (original em inglês)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">I want this to be at the level of quality where someone who does this for a living would be impressed. You have as many hours as you need and I&#x27;d like you to take your time. I won&#x27;t be around to answer questions so make the creative calls yourself.
+
+Start by studying references of the real thing and get a rough version working end to end. Then spend most of your time looking at what you made and improving it. Render it, zoom in, and compare it to your references. Check back-to-back frames for flicker and strange motion. If it&#x27;s interactive, play with it like I would. Fix whatever looks worst and then look again.
+
+I&#x27;ll notice small details like if one tree or the water in the background looks fake. If something still looks off after a few tweaks, it&#x27;s fine to throw it out and rebuild it.
+
+When you think you&#x27;re done, treat that as your first draft. Have a fresh subagent critique the frames like a picky expert would and then take another full pass.
+
+Use quick previews while you work and leave enough time for a really sharp final render. Look over that final version too and tell me what&#x27;s still weak or what you couldn&#x27;t check.</div></div>
+<h2>05 · A versão curta, do guia oficial</h2>
+<p>É a que aparece no carrossel</p>
+<p>Serve pra qualquer coisa que alguém vai olhar: uma página, um gráfico, uma apresentação.</p>
+<div class="lbl2">Prompt curto (tradução do guia da Anthropic)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Faça uma versão bruta funcionar do começo ao fim. Depois, gaste a maior parte do tempo olhando o que você fez e melhorando. Renderize, dê zoom e corrija o que estiver pior. Se for interativo, use como eu usaria.
+
+Quando achar que terminou, trate isso como o seu primeiro rascunho. Peça pra um subagente novo criticar como um especialista exigente e faça mais uma rodada completa. No fim, me diga o que ainda está fraco ou o que você não conseguiu conferir.</div></div>
+<h2>06 · Começa com uma imagem só</h2>
+<p>Um pedido pequeno, com teto de rodadas</p>
+<p>Antes de pedir um vídeo, pede uma imagem parada. Se a imagem não convence, o vídeo também não vai convencer.</p>
+<p>O guia da Anthropic recomenda pôr um limite de rodadas nas tarefas menores, como &quot;no máximo duas&quot;. É isso que segura o gasto.</p>
+<p>Troca o que está entre colchetes e manda.</p>
+<div class="lbl2">Modelo de pedido: uma imagem</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma cena 3D no Blender, só com código, sem foto e sem modelo pronto: [uma tigela de macarrão em que cada fio é um lápis de cor, com hashis levantando alguns].
+
+Luz: [janela lateral, fim de tarde]. Câmera: [perto, com o fundo desfocado]. Formato: [1080 x 1350].
+
+Faça primeiro uma prévia rápida em baixa resolução e olhe o resultado. Liste os 3 pontos que mais parecem falsos, corrija e renderize de novo. No máximo duas rodadas. Só então gere a imagem final e me diga o que ainda está fraco. Salve o script pra eu poder mudar depois.</div></div>
+<h2>07 · Transforma a imagem em vídeo</h2>
+<p>Só depois que a imagem ficou boa</p>
+<p>Vídeo é um monte de imagens em sequência: 5 segundos a 24 quadros por segundo são 120 imagens. Por isso demora.</p>
+<p>Pede um vídeo curto, confere a prévia e só depois libera a versão final. O guia da Anthropic sugere deixar esse processo rodando de madrugada. Deixa o computador na tomada e sem entrar em repouso.</p>
+<div class="lbl2">Modelo de pedido: o vídeo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Pegue a cena que ficou boa e faça um vídeo de [5 segundos], a 24 quadros por segundo: [os hashis sobem devagar e os lápis balançam]. A câmera [chega um pouco mais perto].
+
+Primeiro gere uma prévia em baixa resolução. Confira quadros seguidos, procurando tremulação, objeto atravessando outro e movimento estranho. Antes da versão final, me diga quanto tempo ela deve levar neste computador e espere o meu ok. Junte os quadros num MP4 com o FFmpeg.</div></div>
+<h2>08 · As 12 ferramentas grátis de 3D e vídeo</h2>
+<p>O Claude escreve, elas mostram</p>
+<p>1. Blender: o programa completo de 3D. Faz modelo, luz, simulação e vídeo. É o melhor caminho pra imagem realista. Livre (GPL).</p>
+<p>2. MCP for Blender: o conector que deixa o Claude mexer no Blender aberto. Livre (GPL).</p>
+<p>3. Three.js: 3D que roda dentro do navegador. Bom pra site e cena interativa. Livre (MIT).</p>
+<p>4. Babylon.js: outra opção de 3D no navegador, com cara de motor de jogo. Livre (Apache 2.0).</p>
+<p>5. Godot: pra criar jogos 2D e 3D. Livre (MIT).</p>
+<p>6. Remotion: transforma código em vídeo, ótimo pra texto animado. Grátis pra pessoa física e empresa pequena; empresa maior paga licença.</p>
+<p>7. HyperFrames: vídeo feito a partir de páginas da web, pensado pra trabalhar com o Claude Code. Livre (Apache 2.0).</p>
+<p>8. Manim: animação de matemática, gráfico e explicação. Livre (MIT).</p>
+<p>9. Motion Canvas: animação explicativa com prévia ao vivo. Livre (MIT).</p>
+<p>10. FFmpeg: junta as imagens num vídeo, corta, converte e põe som. Livre (LGPL, com partes em GPL).</p>
+<p>11. Poly Haven: texturas, luzes e modelos 3D prontos. Domínio público (CC0), pode usar até em trabalho pago.</p>
+<p>12. ambientCG: texturas de madeira, metal, pedra e tecido. Domínio público (CC0).</p>
+<p>Não sabe qual usar? Pergunta pro Claude com o texto abaixo.</p>
+<div class="lbl2">Escolher a ferramenta certa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero criar [descreva o vídeo ou a cena] pra usar em [Instagram, site, aula]. Compare Blender, Three.js, Remotion, HyperFrames, Manim e Motion Canvas pra esse caso, em linguagem simples. Me indique uma só, diga por quê, quanto deve demorar neste computador e o que eu preciso instalar.</div></div>
+<p>Antes da versão final: confere em 1 minuto
+Dá zoom nas bordas</p>
+<p>Olha onde um objeto encosta no outro. Coisa flutuando ou atravessando é o que mais entrega.</p>
+<p>Olha a luz</p>
+<p>Pergunta de onde ela vem. Se não dá pra dizer, pede uma luz principal só, com sombra clara.</p>
+<p>Fala o defeito, não o gosto</p>
+<p>Em vez de &quot;melhora&quot;, diz &quot;o fundo está preto, põe uma cozinha desfocada&quot;. O Claude acerta mais rápido.</p>
+<p>Guarda o código</p>
+<p>Com o script salvo, trocar a cor, o objeto ou a câmera vira um pedido de uma linha.</p>
+<p>DICA DO GUTIN</p>
+<p>Começa por um objeto só em cima de uma mesa: uma caneca, uma fruta, um brinquedo. Cena pequena sai rápido e já mostra se a luz convence. Quando ficar boa, pede pro Claude guardar a luz e a câmera como modelo e troca só o objeto.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/">Guia do Opus 5.6 (em inglês) Blog oficial da Anthropic, com o prompt curto</a><span>claude.dev</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Claude Code Como instalar</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.blender.org/download/">Blender Programa de 3D</a><span>blender.org</span></li><li><a href="https://github.com/ahujasid/mcp-for-blender">MCP for Blender Conector da comunidade</a><span>github.com</span></li><li><a href="https://docs.astral.sh/uv/">uv Instalador usado pelo conector</a><span>docs.astral.sh</span></li><li><a href="https://threejs.org">Three.js 3D no navegador</a><span>threejs.org</span></li><li><a href="https://www.babylonjs.com">Babylon.js 3D no navegador</a><span>babylonjs.com</span></li><li><a href="https://godotengine.org">Godot Jogos 2D e 3D</a><span>godotengine.org</span></li><li><a href="https://www.remotion.dev">Remotion Vídeo por código</a><span>remotion.dev</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames Vídeo por código</a><span>github.com</span></li><li><a href="https://www.manim.community">Manim Animação de explicação</a><span>manim.community</span></li><li><a href="https://motioncanvas.io">Motion Canvas Animação de explicação</a><span>motioncanvas.io</span></li><li><a href="https://ffmpeg.org">FFmpeg Junta e converte vídeo</a><span>ffmpeg.org</span></li><li><a href="https://polyhaven.com">Poly Haven Texturas, luzes e modelos</a><span>polyhaven.com</span></li><li><a href="https://ambientcg.com">ambientCG Texturas</a><span>ambientcg.com</span></li><li><a href="https://www.instagram.com/p/DhYGxLOljhv/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

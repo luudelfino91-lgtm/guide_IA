@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v57 · O guia pra colocar o Claude pra trabalhar em equipe</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O guia pra colocar o Claude pra trabalhar em equipe</h1><p class="meta-line"><span class="id">v57</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v57/obrigado">ver original</a></p><div class="raw"><p>Em vez de um Claude fazendo tudo em fila, você pode ter vários trabalhando ao mesmo tempo: um pesquisa, um escreve e um revisa. Cada um desses ajudantes é um agente: um Claude com uma tarefa só dele.</p>
+<p>Tudo aqui acontece no Claude Code, o Claude que trabalha com os arquivos do seu computador. Ele vem nos planos Pro, Max, Ultra, Team e Enterprise (ou com uma conta da Console). O plano grátis não inclui.</p>
+<p>Um aviso honesto antes de começar: mais agentes gastam mais do limite do seu plano, não menos. Use um time quando a tarefa se divide bem em partes. Pra coisa simples, um Claude só resolve.</p>
+<p>O passo a passo</p>
+<h2>01 · Instale o Claude Code</h2>
+<p>Pule se você já usa</p>
+<p>Abra o Terminal (no Windows, o PowerShell) e cole o comando do seu sistema. Depois, abra uma janela nova, entre na pasta do seu trabalho, digite claude e faça o login no navegador.</p>
+<div class="lbl2">Instalar e abrir</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Mac ou Linux
+curl -fsSL https://claude.ai/install.sh | bash
+
+# Windows (PowerShell)
+irm https://claude.ai/install.ps1 | iex
+
+# Depois, pra abrir
+claude</div></div>
+<h2>02 · Conte quem você é: o CLAUDE.md</h2>
+<p>Primeiro contexto, depois ferramentas</p>
+<p>O CLAUDE.md é um arquivo de texto que o Claude lê no começo de toda conversa: quem você é, o que vende, o seu tom e as suas regras. Sem ele, um time inteiro trabalha sem conhecer o seu negócio.</p>
+<p>Não precisa escrever do zero: peça pro Claude te entrevistar. Além dele, o Claude tem a memória automática: ele anota sozinho o que você corrige e prefere. Digite /memory pra ver, editar ou desligar.</p>
+<div class="lbl2">Pedido: criar o meu CLAUDE.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero criar o CLAUDE.md desta pasta. Me entreviste, uma pergunta por vez, sobre:
+1. quem eu sou e o que o meu negócio vende
+2. quem é o meu cliente
+3. o meu tom de voz, com 2 exemplos de texto meu
+4. o que você nunca deve fazer
+5. como eu gosto de receber o trabalho pronto
+
+No fim, escreva o arquivo em português, curto e direto, só com o que vale pra toda conversa. Me mostre antes de salvar.</div></div>
+<h2>03 · Jeito 1: subagentes</h2>
+<p>Ajudantes que respondem pro Claude principal</p>
+<p>Um subagente faz uma tarefa à parte e devolve só o resumo pra conversa principal. É o jeito mais simples e mais barato de dividir trabalho. Bom pra pesquisar, ler muita coisa ou revisar.</p>
+<p>Já vem ligado: é só pedir. E você pode criar um ajudante fixo, que fica salvo e serve pra todos os seus projetos. Se o Claude não achar o ajudante novo, feche e abra o Claude Code.</p>
+<div class="lbl2">Pedidos: usar e criar um subagente</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Usar na hora
+Use subagentes em paralelo pra pesquisar estes 3 temas: [tema 1], [tema 2], [tema 3]. Cada um traz 5 pontos com o link da fonte. Depois junte tudo num resumo só.
+
+# Criar um revisor fixo
+Crie um subagente pessoal chamado revisor-de-texto em ~/.claude/agents/. Ele lê um texto meu e aponta erros de português, frases confusas e promessas sem prova. Ele só lê e sugere, nunca altera o arquivo.
+
+# Usar o revisor
+Use o revisor-de-texto pra revisar o arquivo [nome do arquivo]</div></div>
+<h2>04 · Jeito 2: Agent Teams</h2>
+<p>Um time que conversa entre si</p>
+<p>Aqui um Claude vira o líder, divide o trabalho e chama os colegas. A diferença pro subagente é que os colegas trocam mensagens entre eles, discordam e se ajudam. Vale pra projeto grande.</p>
+<p>É um recurso experimental e vem desligado. Pra ligar, abra o arquivo ~/.claude/settings.json (as configurações do Claude Code) e ponha o trecho abaixo. Se o arquivo já tiver outras coisas, não apague: peça pro próprio Claude Code incluir, com o pedido do próximo passo. Salvou, já está valendo.</p>
+<p>A Anthropic recomenda começar com 3 a 5 colegas e com tarefas de pesquisa ou revisão. Dê a cada um os seus próprios arquivos: dois mexendo no mesmo arquivo se atrapalham. E o gasto cresce com o número de colegas.</p>
+<div class="lbl2">Ativar o Agent Teams</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;env&quot;: {
+    &quot;CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS&quot;: &quot;1&quot;
+  }
+}</div></div>
+<h2>05 · Peça o seu primeiro time</h2>
+<p>Do jeito que você pediria a uma pessoa</p>
+<p>Diga a tarefa, quem são os colegas e o que cada um entrega. Peça &quot;agent team&quot; com todas as letras, porque às vezes o Claude escolhe usar subagentes no lugar.</p>
+<p>Os colegas aparecem numa lista embaixo da caixa de texto. Use as setas pra escolher um e Enter pra abrir a conversa dele e falar direto com ele.</p>
+<div class="lbl2">Pedidos: ligar e montar o time</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Pra ele mesmo ligar o recurso
+Inclua CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS com o valor &quot;1&quot; no bloco env do meu ~/.claude/settings.json, sem mexer no resto. Me mostre a mudança antes de salvar.
+
+# Pra montar o time
+Monte um agent team com 3 colegas pra criar [o que você quer, ex.: a página de vendas do meu curso].
+- Pesquisador: levanta as dúvidas e objeções do meu público e salva em pesquisa.md
+- Redator: escreve o texto a partir da pesquisa e salva em texto.md
+- Revisor: confere fatos, tom e português, e manda os ajustes direto pro redator
+Use o CLAUDE.md como guia de tom. Espere todos terminarem e me entregue a versão final com uma lista do que mudou.</div></div>
+<h2>06 · Jeito 3: tarefas na nuvem</h2>
+<p>Continuam com o computador fechado</p>
+<p>Uma tarefa na nuvem roda nos computadores da Anthropic, não no seu. Você pode soltar várias ao mesmo tempo, fechar o notebook e olhar o resultado depois, até pelo celular. Ela usa o limite do seu plano, sem cobrança extra pela máquina.</p>
+<p>Entre em claude.ai/code, conecte a sua conta do GitHub (o site onde os projetos ficam guardados), escolha o projeto e mande a tarefa. Cada tarefa trabalha numa cópia separada, e você revisa antes de aceitar. Ela só enxerga o que está no projeto conectado, não os outros arquivos do seu computador.</p>
+<p>Quer que ela se repita sozinha, tipo toda segunda? Isso é uma tarefa agendada: crie em claude.ai/code/routines ou digite /schedule. Esse recurso ainda está em fase de testes.</p>
+<div class="lbl2">Pedidos: na nuvem</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Uma tarefa solta (em claude.ai/code)
+Leia todos os textos da pasta [pasta], corrija o português sem mudar o sentido e me liste cada mudança num arquivo revisao.md.
+
+# Uma tarefa que se repete (no Claude Code)
+/schedule toda segunda às 8h, leia os arquivos novos da pasta [pasta] e escreva um resumo de 10 linhas em resumo-da-semana.md</div></div>
+<h2>07 · Jeito 4: Projetos</h2>
+<p>Um coordenador pra um trabalho de semanas</p>
+<p>Um Projeto é uma conversa contínua em que o Claude vira coordenador: você joga as tarefas ali e ele abre uma frente de trabalho pra cada uma, em paralelo, na nuvem. Todas recebem as mesmas instruções, e uma tela mostra o que terminou e o que espera por você.</p>
+<p>Serve também pra trabalho sem código: dá pra subir documentos e pastas no lugar de um projeto do GitHub.</p>
+<p>Está em beta e chegando aos poucos nos planos Pro, Max e Ultra. Procure Projects na barra lateral de claude.ai/code (ou no menu More). Se não aparecer, entre na lista de espera oficial.</p>
+<div class="lbl2">Pedido: começar um Projeto</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Este projeto cuida de [ex.: todo o conteúdo do meu curso]. Subi os documentos no contexto.
+Abra uma frente de trabalho pra cada tarefa:
+1. liste as 10 dúvidas que mais se repetem nos documentos
+2. escreva uma resposta clara pra cada dúvida
+3. aponte o que está desatualizado
+Me avise só quando uma frente terminar ou precisar de uma decisão minha.</div></div>
+<h2>08 · Instale as skills oficiais</h2>
+<p>Os repositórios da Anthropic</p>
+<p>Uma skill é uma receita: uma pasta com instruções que ensinam o Claude a fazer uma tarefa sempre do mesmo jeito. A Anthropic tem um repositório oficial cheio delas, o anthropics/skills. O primeiro comando adiciona a loja, e os outros instalam os pacotes.</p>
+<p>O document-skills cuida de Excel, Word, PowerPoint e PDF. O example-skills traz 12 exemplos, e um deles é o skill-creator, que te ajuda a criar a sua. A própria Anthropic avisa que são exemplos: teste antes de usar em algo importante.</p>
+<p>O segundo repositório oficial é o anthropics/claude-plugins-official, o catálogo de plugins do Claude Code. Pra ver o que tem lá, digite /plugin.</p>
+<div class="lbl2">Instalar as skills e criar a sua</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Dentro do Claude Code, um de cada vez
+/plugin marketplace add anthropics/skills
+/plugin install document-skills@anthropic-agent-skills
+/plugin install example-skills@anthropic-agent-skills
+
+# Depois, adapte ao seu negócio
+Use a skill skill-creator pra criar uma skill que [ex.: transforma as minhas anotações de reunião numa proposta]. Me pergunte o que faltar e teste com este exemplo: [cole um exemplo real]</div></div>
+<p>Bônus: como gastar menos
+De onde vem o número de 98%</p>
+<p>É de um artigo de engenharia da Anthropic, de novembro de 2025. No exemplo deles, um agente ligado a muitas ferramentas lia o manual de todas antes de começar: 150 mil tokens. Abrindo só os manuais necessários, caiu pra 2 mil. É o exemplo do artigo, não uma economia garantida no seu uso.</p>
+<p>Parte disso já vem ligada</p>
+<p>O Claude Code já faz algo parecido sozinho: ele guarda só o nome das ferramentas conectadas e abre os detalhes quando precisa. Você não precisa configurar nada.</p>
+<p>Não traga a planilha inteira pra conversa</p>
+<p>Peça assim: &quot;Escreva um pequeno programa que leia esta planilha e me mostre só os pedidos pendentes&quot;. O programa lê tudo, e o Claude só recebe o resultado.</p>
+<p>Guarde o que deu certo</p>
+<p>Terminou uma tarefa que vai se repetir? Peça: &quot;Transforme o que fizemos numa skill, pra eu não explicar de novo&quot;.</p>
+<p>Precisa que eles conversem?</p>
+<p>Se sim, Agent Teams. Se cada um só entrega um resultado, subagentes: gastam menos.</p>
+<p>DICA DO GUTIN</p>
+<p>Não comece pelo time grande. Faça o CLAUDE.md hoje, use um subagente revisor por alguns dias e só depois ligue o Agent Teams numa tarefa que se divide bem. Time sem contexto só erra mais rápido.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/anthropics/skills">anthropics/skills Repositório oficial no GitHub</a><span>github.com</span></li><li><a href="https://github.com/anthropics/claude-plugins-official">anthropics/claude-plugins-official Repositório oficial no GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/agents">Os jeitos de rodar agentes em paralelo Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/agent-teams">Agent Teams Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/web-quickstart">Claude Code na nuvem Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/claude-projects">Projetos Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://www.anthropic.com/engineering/code-execution-with-mcp">O artigo dos 98% Engenharia da Anthropic</a><span>anthropic.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

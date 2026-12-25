@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v51 · Edite vídeo de imóvel com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Edite vídeo de imóvel com o Claude</h1><p class="meta-line"><span class="id">v51</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v51/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um conjunto de instruções que o Claude guarda e segue sempre que você pede aquela tarefa. A deste guia se chama editor-de-imovel: ela vê e ouve o seu vídeo, mostra um plano, espera o seu ok e monta um vídeo vertical com cortes, título atrás de você, nome dos cômodos, legenda, luz e som.</p>
+<p>Ela funciona no computador, na aba Code do app do Claude, que faz parte dos planos pagos. No celular não é o caminho: a lista de arquivos aceitos no chat, na ajuda do Claude, tem foto e documento, mas não tem vídeo. Os programas de edição que a skill usa são gratuitos e rodam no seu computador.</p>
+<p>A cena do carrossel é um teste: a imagem do apartamento foi criada com IA, e a edição em cima dela foi feita com o script desta skill. Com o seu vídeo, o resultado depende da gravação. Por isso tem um roteiro no passo 3.</p>
+<p>Do vídeo cru ao vídeo pronto</p>
+<h2>01 · Abre o Claude no computador</h2>
+<p>Na aba Code</p>
+<p>Baixe o app em claude.com/download e entre na sua conta. Crie uma pasta só pra esse vídeo, por exemplo video-do-ape.</p>
+<p>No app, clique em Code, no topo da barra lateral. Embaixo da caixa de mensagem, deixe o ambiente em Local e escolha a pasta em Open folder…. Local quer dizer que o Claude trabalha nos arquivos do seu computador.</p>
+<h2>02 · Adiciona a skill</h2>
+<p>Um texto só pra copiar e colar</p>
+<p>Copie o bloco inteiro e cole na conversa. Ele é comprido porque leva as duas partes da skill: as regras da edição e o script que corta e monta o vídeo. Você não precisa entender o código. Use o botão Copiar desta página no computador: copiado do PDF, o texto pode sair com as linhas quebradas.</p>
+<p>O Claude vai pedir permissão pra criar os arquivos e instalar o que faltar. Leia cada pedido antes de aceitar.</p>
+<div class="lbl2">Skill editor-de-imovel completa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma skill pessoal chamada editor-de-imovel, na pasta .claude/skills/editor-de-imovel da minha pasta de usuário, com os dois arquivos abaixo. Copie os textos exatamente como estão, sem resumir.
+
+Depois, faça o preparo que está no SKILL.md: confira o FFmpeg e o Python, me explique o que falta e peça a minha permissão antes de instalar. No fim, rode o script sem nenhum argumento, só pra ver se ele responde, e me diga se está tudo pronto.
+
+===== ARQUIVO 1: SKILL.md =====
+---
+name: editor-de-imovel
+description: Edita vídeo de imóvel gravado no celular e entrega um vídeo vertical pronto, com cortes, título atrás da pessoa, nome dos cômodos, legenda, luz e som. Use quando eu pedir para editar vídeo de casa, apartamento, tour ou visita.
+---
+
+# Editor de vídeo de imóvel
+
+Você edita o vídeo da pasta atual com o script `scripts/editar.py` desta skill. Fale comigo em português simples, sem termo técnico.
+
+## Preparo (só na primeira vez)
+1. Confira se o computador tem FFmpeg e Python 3. Se faltar, explique o que é e peça a minha permissão antes de instalar.
+2. Crie um ambiente Python na pasta desta skill (`.venv`) e instale nele: pillow, numpy, faster-whisper, rembg, onnxruntime.
+3. Use sempre o Python desse ambiente. Na primeira edição ele baixa o modelo de transcrição e o de recorte.
+
+## Passo 1: ver e ouvir
+Rode `editar.py analisar` com todos os vídeos da pasta. Abra a imagem `edicao/NOME_folha.jpg` de cada um e leia `edicao/NOME_fala.json`, que tem o tempo de cada palavra.
+
+## Passo 2: mostrar o plano e esperar
+Me mostre, em até 12 linhas:
+- os trechos que ficam, na ordem, e o que sai;
+- o título em duas linhas curtas;
+- o nome de cada cômodo;
+- a luz escolhida, olhando os quadros: natural, clara ou quente. Imagem que já está boa fica em natural;
+- a duração final.
+Só continue depois do meu ok.
+
+Regras dos trechos:
+- Frase repetida: fique com a melhor tentativa, em geral a última.
+- Tire silêncio longo, tropeço e câmera balançando.
+- Nunca corte no meio de uma palavra: comece 0,1 s antes da primeira e termine 0,2 s depois da última.
+- O primeiro trecho precisa ter pelo menos 3 segundos, porque o título fica em cima dele.
+
+## Passo 3: cortar
+Grave `plano.json` neste formato e rode `editar.py cortar plano.json`:
+
+{&quot;luz&quot;: &quot;clara&quot;, &quot;cor&quot;: &quot;#E60F0F&quot;,
+ &quot;titulo&quot;: {&quot;linha1&quot;: &quot;CONHEÇA O&quot;, &quot;linha2&quot;: &quot;APÊ NOVO&quot;, &quot;segundos&quot;: 3, &quot;y&quot;: 330, &quot;atras&quot;: true, &quot;planta&quot;: true},
+ &quot;legenda&quot;: true, &quot;musica&quot;: null,
+ &quot;trechos&quot;: [{&quot;video&quot;: &quot;sala.mp4&quot;, &quot;inicio&quot;: 0.0, &quot;fim&quot;: 7.2, &quot;comodo&quot;: &quot;Sala integrada&quot;}]}
+
+- `y` é a altura do título (0 é o topo, 1920 é o pé). O pé do título deve encostar só no cabelo, nunca cobrir a testa.
+- `atras`: true só se eu apareço em pé no primeiro trecho. Sem pessoa, ou se o recorte ficar ruim, use false, com `planta` também em false e o título mais alto.
+- `planta`: linhas de planta baixa ao fundo. São enfeite, não a planta do imóvel. Se eu não gostar, false.
+- `musica`: o nome do arquivo que eu deixei na pasta, ou null.
+
+## Passo 4: revisar a legenda
+Leia `edicao/legendas.json` e corrija nome de rua, bairro, condomínio, número e acento. Na dúvida, me pergunte. Não mude os tempos.
+
+## Passo 5: montar e conferir
+Rode `editar.py montar plano.json`. Depois tire quadros do `reel-final.mp4` (no começo, no meio de cada trecho e no fim) e olhe um por um: rosto livre, recorte do cabelo limpo, texto sem erro, nada cortado. Se algo estiver ruim, ajuste e monte de novo, no máximo 3 vezes. No fim, diga o que você conferiu e o que eu preciso olhar.
+
+## Limites
+- Não invente preço, metragem, vaga, vista nem acabamento. Só entra o que eu falei ou escrevi.
+- Não esconda defeito do imóvel e não troque nada dentro da imagem.
+- Nunca altere nem apague o vídeo original.
+- Não publique nada. Você entrega o arquivo, e quem posta sou eu.
+
+===== ARQUIVO 2: scripts/editar.py =====
+&quot;&quot;&quot;Editor de vídeo de imóvel. Usa FFmpeg, Pillow, faster-whisper e rembg.
+  python editar.py analisar VIDEO...      folha de quadros + transcrição de cada vídeo
+  python editar.py cortar plano.json      junta os trechos e cria legendas.json para revisar
+  python editar.py montar plano.json      aplica título, cômodos, legenda e som: reel-final.mp4&quot;&quot;&quot;
+import json, os, subprocess, sys
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+L, A, FPS, OUT = 1080, 1920, 30, &quot;edicao&quot;
+LUZ = {&quot;natural&quot;: &quot;eq=contrast=1.03:saturation=1.08&quot;,
+       &quot;clara&quot;: &quot;eq=contrast=1.18:brightness=0.03:gamma=1.22:saturation=1.45&quot;,
+       &quot;quente&quot;: &quot;eq=contrast=1.25:brightness=0.05:gamma=1.25:saturation=1.6,colortemperature=temperature=5900:pl=1&quot;}
+FONTES = [&quot;/System/Library/Fonts/Supplemental/DIN Condensed Bold.ttf&quot;, &quot;C:/Windows/Fonts/impact.ttf&quot;,
+          &quot;/System/Library/Fonts/Supplemental/Impact.ttf&quot;, &quot;/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf&quot;]
+arq = lambda n: os.path.join(OUT, n)
+
+def ff(*a, **k):
+    return subprocess.run([&quot;ffmpeg&quot;, &quot;-v&quot;, &quot;error&quot;, &quot;-y&quot;, *map(str, a)], check=True, **k)
+
+def info(v):
+    r = subprocess.run([&quot;ffprobe&quot;, &quot;-v&quot;, &quot;error&quot;, &quot;-show_streams&quot;, &quot;-show_format&quot;, &quot;-of&quot;, &quot;json&quot;, v],
+                       check=True, capture_output=True, text=True, encoding=&quot;utf-8&quot;)
+    d = json.loads(r.stdout)
+    if any(s.get(&quot;color_transfer&quot;) in (&quot;arib-std-b67&quot;, &quot;smpte2084&quot;) for s in d[&quot;streams&quot;]):
+        print(&quot;AVISO:&quot;, v, &quot;está em HDR e a cor pode sair lavada. Grave com o HDR desligado.&quot;)
+    return float(d[&quot;format&quot;][&quot;duration&quot;]), any(s[&quot;codec_type&quot;] == &quot;audio&quot; for s in d[&quot;streams&quot;])
+
+def fonte(t):
+    for f in FONTES:
+        if os.path.exists(f):
+            return ImageFont.truetype(f, t)
+    sys.exit(&quot;Nenhuma fonte encontrada: ponha o caminho de uma fonte .ttf na lista FONTES.&quot;)
+
+def cabe(texto, maximo, largura):
+    t = maximo
+    while fonte(t).getlength(texto) &gt; largura and t &gt; 20:
+        t -= 4
+    return fonte(t)
+
+def transcrever(v):
+    from faster_whisper import WhisperModel
+    partes, _ = WhisperModel(&quot;small&quot;, compute_type=&quot;int8&quot;).transcribe(
+        v, language=&quot;pt&quot;, word_timestamps=True, vad_filter=True)
+    return [{&quot;ini&quot;: round(p.start, 2), &quot;fim&quot;: round(p.end, 2), &quot;texto&quot;: p.word.strip()}
+            for s in partes for p in s.words]
+
+def salvar(nome, dado):
+    with open(arq(nome), &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        json.dump(dado, f, ensure_ascii=False, indent=1)
+
+def analisar(videos):
+    for v in videos:
+        dur, som = info(v)
+        nome, passo, folha = os.path.splitext(os.path.basename(v))[0], max(1, dur / 24), []
+        t = 0.0
+        while t &lt; dur - 0.1:
+            ff(&quot;-ss&quot;, t, &quot;-i&quot;, v, &quot;-frames:v&quot;, 1, &quot;-vf&quot;, &quot;scale=-2:420&quot;, arq(&quot;q.png&quot;))
+            q = Image.open(arq(&quot;q.png&quot;)).convert(&quot;RGB&quot;)
+            ImageDraw.Draw(q).text((8, 4), f&quot;{t:.1f}s&quot;, font=fonte(44), fill=&quot;yellow&quot;, stroke_width=3, stroke_fill=&quot;black&quot;)
+            folha.append(q); t += passo
+        w = folha[0].width
+        img = Image.new(&quot;RGB&quot;, (w * 6, 420 * ((len(folha) + 5) // 6)))
+        for i, q in enumerate(folha):
+            img.paste(q, (i % 6 * w, i // 6 * 420))
+        img.save(arq(nome + &quot;_folha.jpg&quot;))
+        salvar(nome + &quot;_fala.json&quot;, transcrever(v) if som else [])
+        print(f&quot;{v}: {dur:.1f}s, {&#x27;com&#x27; if som else &#x27;sem&#x27;} som&quot;)
+
+def cortar(p):
+    lista = []
+    for i, t in enumerate(p[&quot;trechos&quot;]):
+        dur, som = info(t[&quot;video&quot;])
+        n = round((min(t[&quot;fim&quot;], dur) - t[&quot;inicio&quot;]) * FPS)
+        d, s = n / FPS, arq(f&quot;trecho{i:02d}.mov&quot;)
+        entrada = [&quot;-ss&quot;, t[&quot;inicio&quot;], &quot;-i&quot;, t[&quot;video&quot;]]
+        if not som:
+            entrada += [&quot;-f&quot;, &quot;lavfi&quot;, &quot;-i&quot;, &quot;anullsrc=r=48000:cl=stereo&quot;]
+        ff(*entrada, &quot;-map&quot;, &quot;0:v:0&quot;, &quot;-map&quot;, &quot;0:a:0&quot; if som else &quot;1:a:0&quot;, &quot;-vf&quot;,
+           f&quot;fps={FPS},scale={L}:{A}:force_original_aspect_ratio=increase:out_color_matrix=bt709:out_range=tv,crop={L}:{A},&quot;
+           f&quot;setsar=1,{LUZ[p.get(&#x27;luz&#x27;, &#x27;natural&#x27;)]},format=yuv420p,&quot;
+           &quot;setparams=range=tv:color_primaries=bt709:color_trc=bt709:colorspace=bt709&quot;, &quot;-af&quot;,
+           f&quot;aresample=48000,apad,atrim=0:{d:.4f},afade=t=in:d=0.03,afade=t=out:st={d - .03:.4f}:d=0.03&quot;,
+           &quot;-frames:v&quot;, n, &quot;-c:v&quot;, &quot;libx264&quot;, &quot;-crf&quot;, 16, &quot;-preset&quot;, &quot;fast&quot;, &quot;-c:a&quot;, &quot;pcm_s16le&quot;, &quot;-ac&quot;, 2, s)
+        lista.append(s); t[&quot;dur&quot;] = d
+    with open(arq(&quot;lista.txt&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.writelines(f&quot;file &#x27;{os.path.basename(s)}&#x27;\n&quot; for s in lista)
+    ff(&quot;-f&quot;, &quot;concat&quot;, &quot;-i&quot;, arq(&quot;lista.txt&quot;), &quot;-c&quot;, &quot;copy&quot;, arq(&quot;base.mov&quot;))
+    salvar(&quot;duracoes.json&quot;, [t[&quot;dur&quot;] for t in p[&quot;trechos&quot;]])
+    leg = []
+    for w in transcrever(arq(&quot;base.mov&quot;)) if p.get(&quot;legenda&quot;, True) else []:
+        u = leg[-1] if leg else None
+        if u and len(u[&quot;texto&quot;].split()) &lt; 4 and w[&quot;ini&quot;] - u[&quot;fim&quot;] &lt; .4 and u[&quot;texto&quot;][-1] not in &quot;.,!?&quot;:
+            u[&quot;texto&quot;] += &quot; &quot; + w[&quot;texto&quot;]; u[&quot;fim&quot;] = w[&quot;fim&quot;]
+        else:
+            leg.append(dict(w))
+    salvar(&quot;legendas.json&quot;, leg)
+    print(&quot;Pronto: revise&quot;, arq(&quot;legendas.json&quot;), &quot;antes de montar.&quot;)
+
+def titulo(t, cor):
+    im = Image.new(&quot;RGBA&quot;, (L, A)); d = ImageDraw.Draw(im)
+    y = t.get(&quot;y&quot;, 250)
+    f1, f2 = cabe(t[&quot;linha1&quot;], 110, 860), cabe(t[&quot;linha2&quot;], 380, 860)
+    a1, a2 = d.textbbox((0, 0), t[&quot;linha1&quot;], font=f1), d.textbbox((0, 0), t[&quot;linha2&quot;], font=f2)
+    d.text(((L - a1[2]) / 2, y - a1[1]), t[&quot;linha1&quot;], font=f1, fill=&quot;white&quot;)
+    y2 = y + a1[3] - a1[1] + 26
+    if t.get(&quot;planta&quot;, True):  # linhas de planta baixa, só enfeite
+        b = y2 + a2[3] - a2[1] + 50
+        for r in [(-20, b, 1100, b + 14), (60, b + 90, 400, b + 420), (60, b + 420, 270, b + 700),
+                  (700, b + 90, 1020, b + 330), (820, b + 330, 1020, b + 700)]:
+            d.rectangle(r, outline=&quot;white&quot;, width=4)
+        d.arc((190, b + 340, 350, b + 500), 90, 180, fill=&quot;white&quot;, width=4)
+    d.text(((L - a2[2]) / 2, y2 - a2[1]), t[&quot;linha2&quot;], font=f2, fill=cor)
+    sombra = Image.new(&quot;RGBA&quot;, (L, A))
+    sombra.putalpha(im.getchannel(&quot;A&quot;).filter(ImageFilter.GaussianBlur(14)).point(lambda v: v * 0.45))
+    Image.alpha_composite(sombra, im).save(arq(&quot;titulo.png&quot;))
+
+def recortar(seg):
+    from rembg import new_session, remove
+    s, n = new_session(&quot;u2net_human_seg&quot;), round(seg * FPS)
+    ler = subprocess.Popen([&quot;ffmpeg&quot;, &quot;-v&quot;, &quot;error&quot;, &quot;-i&quot;, arq(&quot;base.mov&quot;), &quot;-frames:v&quot;, str(n), &quot;-f&quot;, &quot;rawvideo&quot;,
+                            &quot;-pix_fmt&quot;, &quot;rgb24&quot;, &quot;-&quot;], stdout=subprocess.PIPE)
+    gravar = subprocess.Popen([&quot;ffmpeg&quot;, &quot;-v&quot;, &quot;error&quot;, &quot;-y&quot;, &quot;-f&quot;, &quot;rawvideo&quot;, &quot;-pix_fmt&quot;, &quot;rgba&quot;, &quot;-s&quot;, f&quot;{L}x{A}&quot;,
+                               &quot;-r&quot;, str(FPS), &quot;-i&quot;, &quot;-&quot;, &quot;-c:v&quot;, &quot;qtrle&quot;, arq(&quot;pessoa.mov&quot;)], stdin=subprocess.PIPE)
+    for _ in range(n):
+        b = ler.stdout.read(L * A * 3)
+        if len(b) &lt; L * A * 3:
+            break
+        q = Image.frombytes(&quot;RGB&quot;, (L, A), b)
+        q.putalpha(remove(q, session=s, only_mask=True))
+        gravar.stdin.write(q.tobytes())
+    ler.stdout.close(); gravar.stdin.close(); gravar.wait()
+
+def camada(leg, comodo, cor):
+    im = Image.new(&quot;RGBA&quot;, (L, A)); d = ImageDraw.Draw(im)
+    if comodo:
+        f = fonte(64); w = f.getlength(comodo)
+        d.rounded_rectangle((60, 1290, 60 + w + 60, 1390), 22, fill=cor)
+        d.text((90, 1345), comodo, font=f, fill=&quot;white&quot;, anchor=&quot;lm&quot;)
+    if leg:
+        f = cabe(leg.upper(), 92, 900)
+        d.text((L / 2, 1480), leg.upper(), font=f, fill=&quot;white&quot;, anchor=&quot;mm&quot;, stroke_width=6, stroke_fill=&quot;black&quot;)
+    return im
+
+def montar(p):
+    with open(arq(&quot;duracoes.json&quot;)) as f: durs = json.load(f)
+    with open(arq(&quot;legendas.json&quot;), encoding=&quot;utf-8&quot;) as f: legs = json.load(f)
+    total, cor, t = sum(durs), p.get(&quot;cor&quot;, &quot;#E11D2A&quot;), p.get(&quot;titulo&quot;)
+    seg = min(t.get(&quot;segundos&quot;, 3), durs[0]) if t else 0
+    com, x = [], 0
+    for tr, d in zip(p[&quot;trechos&quot;], durs):
+        com.append((max(x, seg), x + d, tr.get(&quot;comodo&quot;, &quot;&quot;))); x += d
+    marcas = sorted({0, total, *(v for a, b, _ in com for v in (a, b)), *(min(g[k], total) for g in legs for k in (&quot;ini&quot;, &quot;fim&quot;))})
+    with open(arq(&quot;camadas.txt&quot;), &quot;w&quot;, encoding=&quot;utf-8&quot;) as f:
+        for i, (a, b) in enumerate(zip(marcas, marcas[1:])):
+            m = (a + b) / 2
+            camada(next((g[&quot;texto&quot;] for g in legs if g[&quot;ini&quot;] &lt;= m &lt; g[&quot;fim&quot;]), &quot;&quot;),
+                   next((c for u, v, c in com if u &lt;= m &lt; v), &quot;&quot;), cor).save(arq(f&quot;c{i:03d}.png&quot;))
+            f.write(f&quot;file &#x27;c{i:03d}.png&#x27;\nduration {b - a:.4f}\n&quot;)
+        f.write(f&quot;file &#x27;c{i:03d}.png&#x27;\n&quot;)
+    ent = [&quot;-i&quot;, arq(&quot;base.mov&quot;), &quot;-f&quot;, &quot;concat&quot;, &quot;-i&quot;, arq(&quot;camadas.txt&quot;)]
+    fil, v, n = &quot;&quot;, &quot;[0:v]&quot;, 2
+    if t:
+        titulo(t, cor)
+        ent += [&quot;-loop&quot;, 1, &quot;-framerate&quot;, FPS, &quot;-t&quot;, seg, &quot;-i&quot;, arq(&quot;titulo.png&quot;)]
+        fil += f&quot;[2:v]format=rgba,fade=t=out:st={seg - .3:.2f}:d=0.3:alpha=1[t];{v}[t]overlay=eof_action=pass[v1];&quot;
+        v, n = &quot;[v1]&quot;, 3
+        if t.get(&quot;atras&quot;, True):
+            recortar(seg)
+            ent += [&quot;-i&quot;, arq(&quot;pessoa.mov&quot;)]
+            fil += f&quot;{v}[3:v]overlay=eof_action=pass[v2];&quot;; v, n = &quot;[v2]&quot;, 4
+    fil += f&quot;[1:v]fps={FPS},format=rgba[c];{v}[c]overlay=eof_action=repeat,format=yuv420p[v];&quot;
+    if p.get(&quot;musica&quot;):
+        ent += [&quot;-stream_loop&quot;, -1, &quot;-i&quot;, p[&quot;musica&quot;]]
+        fil += (f&quot;[0:a]asplit[a][k];[{n}:a]aresample=48000,volume=0.25,afade=t=out:st={total - 1:.2f}:d=1[m];&quot;
+                &quot;[m][k]sidechaincompress=threshold=0.03:ratio=8:release=400[b];[a][b]amix=normalize=0:duration=first,&quot;)
+    else:
+        fil += &quot;[0:a]&quot;
+    fil += &quot;loudnorm=I=-14:TP=-1.5,aresample=48000[a1]&quot;
+    ff(*ent, &quot;-filter_complex&quot;, fil, &quot;-map&quot;, &quot;[v]&quot;, &quot;-map&quot;, &quot;[a1]&quot;, &quot;-t&quot;, f&quot;{total:.4f}&quot;, &quot;-c:v&quot;, &quot;libx264&quot;, &quot;-crf&quot;, 19,
+       &quot;-maxrate&quot;, &quot;8M&quot;, &quot;-bufsize&quot;, &quot;16M&quot;, &quot;-c:a&quot;, &quot;aac&quot;, &quot;-b:a&quot;, &quot;192k&quot;, &quot;-movflags&quot;, &quot;+faststart&quot;, &quot;reel-final.mp4&quot;)
+    print(f&quot;reel-final.mp4 pronto: {total:.1f}s, {L}x{A}&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    if len(sys.argv) &lt; 3 or sys.argv[1] not in (&quot;analisar&quot;, &quot;cortar&quot;, &quot;montar&quot;):
+        sys.exit(__doc__)
+    os.makedirs(OUT, exist_ok=True)
+    if sys.argv[1] == &quot;analisar&quot;:
+        analisar(sys.argv[2:])
+    else:
+        with open(sys.argv[2], encoding=&quot;utf-8&quot;) as f:
+            plano = json.load(f)
+        (cortar if sys.argv[1] == &quot;cortar&quot; else montar)(plano)</div></div>
+<p>O que ele instala: o FFmpeg, que corta e junta vídeo; o faster-whisper, que transcreve a sua fala; o rembg, que recorta você do fundo; e o Pillow, que desenha os textos. Na primeira edição também são baixados os modelos de transcrição e de recorte, então ela demora mais. Só o de recorte tem uns 176 MB.</p>
+<h2>03 · Grava pensando na edição</h2>
+<p>Roteiro pra copiar</p>
+<p>Celular em pé, na altura do peito, com apoio. Abra as cortinas e fique de frente pra janela, não de costas. Deixe um espaço vazio em cima da sua cabeça: é ali que entra o título. No iPhone, desligue o HDR em Ajustes &gt; Câmera &gt; Gravar Vídeo, senão a cor pode sair lavada.</p>
+<p>Errou? Respire e repita a frase inteira. A skill fica com a melhor tentativa.</p>
+<div class="lbl2">Roteiro do vídeo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">CENA 1 – Você, em pé na sala (5 a 8 segundos)
+&quot;Olha esse [apartamento/casa] em [bairro].&quot;
+
+CENA 2 – Sala (5 segundos, andando devagar)
+&quot;A sala é [o que ela tem de verdade: integrada, com varanda...].&quot;
+
+CENA 3 – Cozinha (5 segundos)
+&quot;A cozinha [um detalhe que dá pra ver na imagem].&quot;
+
+CENA 4 – Quarto principal (5 segundos)
+&quot;O quarto [um detalhe que dá pra ver na imagem].&quot;
+
+CENA 5 – O melhor do imóvel (5 segundos)
+&quot;E o que eu mais gosto aqui é [varanda, vista, quintal...].&quot;
+
+CENA 6 – Você de novo (4 segundos)
+&quot;Quer visitar? Me chama no direct.&quot;</div></div>
+<h2>04 · Manda o vídeo cru</h2>
+<p>E confere o plano</p>
+<p>Passe os vídeos pro computador e ponha todos na pasta que você escolheu. Dê nomes simples, como sala.mp4 e cozinha.mp4. Se quiser música, ponha o arquivo na mesma pasta, de uma música que você tem direito de usar.</p>
+<p>Na conversa, mande o pedido abaixo. Troque o que está entre colchetes.</p>
+<div class="lbl2">Pedido da edição</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/editor-de-imovel edita o meu vídeo
+
+Imóvel: [apartamento de 2 quartos em Pinheiros]
+Título: [CONHEÇA O / APÊ NOVO]
+Ordem dos cômodos: [sala, cozinha, quarto, varanda]
+Cor da minha marca: [vermelho]
+Música: [nome do arquivo, ou sem música]
+Duração: [até 40 segundos]
+Nomes que não podem sair errados: [bairro, rua, condomínio]</div></div>
+<p>O Claude mostra o plano antes de mexer: trechos, título, cômodos e luz. Leia e responda com o que mudar, ou só &quot;Pode montar&quot;.</p>
+<h2>05 · Olha o resultado</h2>
+<p>O arquivo reel-final.mp4</p>
+<p>O vídeo pronto aparece na sua pasta com o nome reel-final.mp4, na vertical (1080 × 1920). O original continua lá, sem mudança.</p>
+<p>Assista inteiro, com som, e confira: 1. a legenda, principalmente nomes e números; 2. o contorno do seu cabelo no título; 3. se o cômodo escrito é o que aparece; 4. se nada foi prometido que o imóvel não tem.</p>
+<h2>06 · Pede os ajustes</h2>
+<p>Pedidos prontos, um de cada vez</p>
+<p>Não gostou de alguma coisa? Mande só o ajuste. O resto fica como está.</p>
+<div class="lbl2">Pedidos de ajuste</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">CORTE
+Tira o trecho em que eu falo &quot;[frase]&quot; e monta de novo.
+
+TÍTULO
+Troca o título para [LINHA 1 / LINHA 2] e sobe um pouco: ele está cobrindo a minha testa.
+
+TÍTULO SEM RECORTE
+O contorno do meu cabelo ficou ruim. Deixa o título na frente, mais pra cima, sem recortar.
+
+SEM AS LINHAS
+Tira as linhas de planta baixa do fundo.
+
+LUZ
+A imagem ficou clara demais. Usa a luz natural.
+
+LEGENDA
+Corrige &quot;[como saiu]&quot; para &quot;[como é]&quot; e monta de novo.
+
+MÚSICA
+Usa o arquivo [nome.mp3] de fundo, sem atrapalhar a minha voz.</div></div>
+<p>Bônus: se alguma coisa travar
+A skill não aparece quando digito /</p>
+<p>Pergunte: &quot;Confere se a skill editor-de-imovel está na pasta certa e com o SKILL.md completo.&quot; Se estiver tudo certo, abra uma conversa nova na aba Code.</p>
+<p>A cor saiu lavada</p>
+<p>O vídeo deve estar em HDR. O script avisa quando encontra. Desligue o HDR no celular e grave de novo, ou peça ao Claude pra converter o arquivo antes.</p>
+<p>O recorte demorou</p>
+<p>Recortar você do fundo é a parte mais pesada, porque é feita quadro por quadro. Ela só acontece nos segundos do título. Peça um título de 2 segundos ou sem recorte.</p>
+<p>Vídeo sem ninguém falando</p>
+<p>Funciona também. Peça sem legenda, diga o nome de cada cômodo e ponha uma música na pasta.</p>
+<p>Do segundo imóvel em diante</p>
+<p>A skill já está instalada. É só criar outra pasta, abrir na aba Code e mandar o pedido do passo 4.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece com um vídeo curto, de um cômodo só. Você aprende como o Claude mostra o plano, acerta a cor e o título do seu jeito, e depois pede: &quot;guarda essas escolhas na skill&quot;. Do próximo imóvel em diante, ela já começa com a sua cara.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/download">Baixar o app do Claude Site oficial</a><span>claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Primeiros passos na aba Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Como funcionam as skills Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://support.claude.com/en/articles/8241126">Arquivos aceitos no chat Ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://ffmpeg.org">FFmpeg Corta e junta o vídeo</a><span>ffmpeg.org</span></li><li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper Transcreve a fala</a><span>github.com</span></li><li><a href="https://github.com/danielgatis/rembg">rembg Recorta a pessoa do fundo</a><span>github.com</span></li><li><a href="https://www.instagram.com/p/DhX3PwJFj6v/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

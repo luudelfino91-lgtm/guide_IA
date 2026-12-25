@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v60 · 5 skills que fazem o Claude escrever bem</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>5 skills que fazem o Claude escrever bem</h1><p class="meta-line"><span class="id">v60</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v60/obrigado">ver original</a></p><div class="raw"><p>Uma skill é um arquivo de instruções que o Claude lê quando o seu pedido combina com ela. Em vez de explicar toda vez como você quer o texto, você explica uma vez.</p>
+<p>Cada skill daqui resolve um defeito: texto difícil, sem história, sem gancho, com cara de robô e sem a sua voz.</p>
+<p>A ideia e os nomes vêm do content-skills, um projeto gratuito e de código aberto de Artem Novitckii, feito em inglês. Os arquivos deste guia são versões nossas, escritas em português, porque vício de texto de IA em português é diferente. O link do original está no fim.</p>
+<p>Copia, instala e usa</p>
+<h2>01 · Testa sem instalar nada</h2>
+<p>Funciona em qualquer plano</p>
+<p>Copie uma das skills abaixo e cole numa conversa do Claude com este pedido. É o jeito mais rápido de ver se você gosta do resultado.</p>
+<div class="lbl2">Pedido pra testar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use as instruções abaixo pra revisar o meu texto. Mostre o que mudou e por quê e, no fim, me dê a versão pronta.
+
+INSTRUÇÕES:
+[COLE A SKILL AQUI]
+
+MEU TEXTO:
+[COLE O SEU TEXTO AQUI]</div></div>
+<h2>02 · Instala de vez</h2>
+<p>Uma vez por skill, inclusive no plano grátis</p>
+<p>Primeiro, em Settings › Capabilities (Configurações › Capacidades), ligue Code execution and file creation. No layout novo, o nome é Create and edit files.</p>
+<p>Depois, cole a skill numa conversa com o pedido abaixo e baixe o ZIP. Clique em Plugins na barra lateral (ou abra claude.ai/plugins), em Add e em Upload plugin, e escolha o arquivo. Se a sua barra ainda mostra Customize, o caminho é Customize › Skills › + › Create skill › Upload a skill.</p>
+<div class="lbl2">Pedido pro Claude montar o ZIP</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie um arquivo ZIP com esta skill pra eu instalar no Claude. Dentro do ZIP tem que ter uma pasta com o mesmo nome que está no campo &quot;name&quot;, e dentro dela um arquivo SKILL.md com o texto abaixo, sem mudar nada. Depois me dê o ZIP pra baixar.
+
+[COLE AQUI O TEXTO DA SKILL]</div></div>
+<p>No Claude Code, basta pôr a pasta em ~/.claude/skills/. Lá você também chama pelo nome com a barra, como /dumbify. No site e no app, é só pedir: usa a skill dumbify nesse texto.</p>
+<h2>03 · Skill 01 · dumbify</h2>
+<p>Deixa o difícil simples</p>
+<p>Troca jargão por palavra comum, quebra frase comprida e põe exemplo onde tinha definição. Preencha o seu público no começo: é ele que diz o que pode ficar.</p>
+<div class="lbl2">SKILL.md · dumbify</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: dumbify
+description: Reescreve um texto pra ficar fácil de entender na primeira leitura, sem empobrecer a ideia. Troca jargão por palavra comum, quebra frase comprida e põe exemplo no lugar de definição. Use quando o usuário pedir pra simplificar, descomplicar ou explicar algo, ou quando um roteiro, legenda ou carrossel estiver difícil de acompanhar.
+---
+
+# Dumbify: o difícil em português simples
+
+Ninguém abandona um texto por ser fácil demais. Abandona quando cansa. O trabalho aqui é tirar o esforço de quem lê.
+
+A ideia pode ser sofisticada. As palavras, não. Meta: uma pessoa de 13 anos esperta entende na primeira leitura, e um adulto que conhece o assunto não se sente tratado como bobo.
+
+## Meu público (preencha)
+- Quem lê: [ex.: dona de loja que nunca usou IA]
+- Termos que essa pessoa já conhece e podem ficar: [lista]
+- Termos que eu quero sempre explicados: [lista]
+
+## O que fazer
+1. Jargão: troque pela palavra que eu usaria com um amigo de outra área. Se o termo precisar ficar, explique em até 8 palavras na primeira vez.
+2. Uma ideia por frase. Frase com mais de 25 palavras vira duas.
+3. Palavra comum no lugar da chique: &quot;usar&quot; e não &quot;utilizar&quot;, &quot;ajudar&quot; e não &quot;viabilizar&quot;, &quot;mostrar&quot; e não &quot;evidenciar&quot;.
+4. Coisa concreta no lugar de abstração: &quot;o botão de exportar&quot; e não &quot;o recurso em questão&quot;.
+5. Diga quem faz a ação: &quot;o Claude escolhe a próxima palavra&quot; e não &quot;a próxima palavra é escolhida&quot;.
+6. Corte o que não muda o sentido: &quot;basicamente&quot;, &quot;na verdade&quot;, &quot;o fato de que&quot;, &quot;a nível de&quot;.
+7. Prefira um exemplo a uma definição.
+
+## O que não fazer
+- Não deixe todas as frases curtas. Varie: uma frase longa feita de palavras simples continua fácil.
+- Não use tom infantil nem comparação boba.
+- Não tire número, condição ou ressalva que muda o sentido.
+- Não apague as minhas gírias. Simplifique em volta delas.
+- Não invente exemplo com dado que eu não dei. Faltou um dado? Escreva [CONFIRMAR].
+
+## Se eu pedir pra escrever do zero
+Escreva normalmente. Depois ache as 3 frases mais pesadas e deixe cada uma mais leve.
+
+## Se eu mandar um texto pronto
+### O que estava pesado
+Tabela: Trecho exato | Por que cansa | Versão simples
+
+### Texto final
+A versão completa, pronta pra usar, com o mesmo sentido e o meu tom.
+
+Se eu tiver a skill voice-dna, siga o perfil dela.</div></div>
+<p>Pra usar: simplifica essa explicação pra quem nunca ouviu falar do assunto.</p>
+<h2>04 · Skill 02 · storytelling</h2>
+<p>Segura a pessoa até o fim</p>
+<p>Monta o roteiro com tensão, virada e final. Ela pergunta o que falta em vez de inventar a sua história, então responda com detalhes de verdade.</p>
+<div class="lbl2">SKILL.md · storytelling</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: storytelling
+description: Organiza um roteiro ou texto como história, com tensão, virada e um final forte, pra segurar a pessoa depois do gancho. Use quando o usuário pedir roteiro de vídeo falado, história pessoal, post com narrativa, ou quando um texto parecer uma lista de fatos sem graça.
+---
+
+# Storytelling: segurar até o fim
+
+O gancho faz a pessoa parar. A história faz ela ficar.
+
+## Antes de escrever
+Use só fatos que eu contei. Se faltar uma peça, pergunte (até 3 perguntas de uma vez):
+- O que você queria e o que atrapalhou?
+- Em que momento as coisas mudaram?
+- O que você faz diferente hoje?
+
+Nunca invente acontecimento, número, diálogo ou sentimento meu.
+
+## Os 5 passos
+1. Ângulo. Liste os 2 jeitos óbvios de contar o assunto e descarte. Procure o menos óbvio: quem era o verdadeiro problema? O que parecia defeito e virou vantagem? Que consequência ninguém percebeu?
+2. Final primeiro. Escreva a última frase antes de tudo. Ela tem que funcionar sozinha, a ponto de alguém mandar só ela pra um amigo.
+3. Tensão. Monte o meio ligando as partes com &quot;mas&quot; ou &quot;por isso&quot;. Se entre duas partes só cabe &quot;e depois&quot;, não tem tensão: corte uma ou ache o conflito.
+4. Ritmo. Ponha uma frase por linha. Se todas terminarem na mesma altura, está monótono. Misture curta com longa.
+5. Conversa. Escreva pra uma pessoa só, como num áudio pra um amigo. O que soar como discurso, refaça.
+
+## Exemplo da diferença
+Sem tensão: &quot;Eu abri a loja e depois as vendas caíram e depois eu mudei o cardápio e depois melhorou.&quot;
+Com tensão: &quot;A loja abriu cheia. Mas no segundo mês, sumiu todo mundo. Por isso eu fiz o que mais tinha medo: cortei metade do cardápio.&quot;
+
+## Formato da entrega
+### Ângulo escolhido
+Uma frase, com o motivo.
+
+### Roteiro
+Uma frase por linha. Marque ao lado: (gancho), (tensão), (clímax) ou (final).
+
+### Tempo
+Conte as palavras e divida por 2,5 pra estimar os segundos. Se passar do tempo que eu pedi, corte uma parte do meio, nunca o final.
+
+## Se eu mandar um roteiro pronto
+Aponte, com o trecho exato: onde só tem &quot;e depois&quot;, onde o ritmo fica igual, onde vira discurso e se o final é forte. Depois entregue a versão corrigida.
+
+Pra abertura, use a skill viral-hooks se ela estiver instalada. Pro jeito de falar, a voice-dna.</div></div>
+<p>Pra usar: transforma isso num roteiro de 60 segundos com história.</p>
+<h2>05 · Skill 03 · viral-hooks</h2>
+<p>Conserta a primeira frase</p>
+<p>Testa a sua abertura contra 4 erros comuns e devolve 3 versões. O nome é ambicioso: um gancho melhor ajuda, mas ninguém garante que um post vai viralizar.</p>
+<div class="lbl2">SKILL.md · viral-hooks</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: viral-hooks
+description: Escreve e corrige a abertura de vídeos, carrosséis, legendas e e-mails. Testa o gancho contra os 4 erros que fazem a pessoa passar direto e entrega 3 versões. Use quando o usuário pedir gancho, abertura, primeira frase, capa ou título, ou quando o começo de um texto estiver fraco.
+---
+
+# Viral hooks: a primeira frase
+
+O gancho tem um trabalho só: ajudar a pessoa certa a decidir ficar. Pra isso ela precisa entender o assunto na hora e sentir que falta uma peça.
+
+## Meus ganchos (preencha)
+Cole de 3 a 10 aberturas suas que foram bem:
+- [gancho 1]
+- [gancho 2]
+- [gancho 3]
+
+Se eu não preencher, siga assim mesmo e avise que não comparou com a minha voz.
+
+## Os 4 erros
+1. Demora. O assunto chega tarde. Corte tudo que vem antes dele: &quot;oi gente&quot;, &quot;hoje eu vou falar&quot;, &quot;deixa eu te explicar&quot;.
+2. Confusão. Precisa ler duas vezes. Use menos palavras, palavras simples, uma ideia por frase.
+3. Distância. A pessoa entende, mas não se enxerga. Troque &quot;eu&quot; por &quot;você&quot; e parta de um incômodo que ela já sente. História pessoal pode começar com &quot;eu&quot;, se o problema for claramente dela também.
+4. Falta de contraste. Está claro, mas não abre pergunta nenhuma. Ponha lado a lado o que ela acredita e o que você vai mostrar.
+
+## Onde o gancho mora
+- Vídeo curto: os primeiros segundos, na fala e na imagem.
+- Vídeo longo: título e capa primeiro, depois a abertura.
+- Carrossel: o texto da capa, com até 9 palavras.
+- Legenda: a primeira linha, antes do &quot;mais&quot;.
+- E-mail: o assunto. Depois, a primeira linha.
+
+## Não use
+- &quot;Você não vai acreditar&quot;, &quot;espera até ver isso&quot;, &quot;ninguém fala sobre isso&quot;.
+- Pedido de comentário ou de seguir logo na abertura.
+- Promessa que o conteúdo não cumpre.
+- Número que eu não informei.
+
+## Formato da entrega
+### Teste do gancho
+Pra cada um dos 4 erros: passou, ou errou com o trecho exato entre aspas.
+
+### 3 versões
+Cada uma por um caminho diferente (por exemplo: incômodo, contraste, história). Diga o caminho ao lado. Até 3 frases curtas cada.
+
+### A minha escolha
+Qual das 3 usar e por quê, em uma frase.
+
+### O conteúdo precisa cumprir
+O que o vídeo ou post tem que mostrar pra esse gancho não virar propaganda enganosa.
+
+Se eu tiver a skill voice-dna, siga o perfil dela nas 3 versões.</div></div>
+<p>Pra usar: testa esse gancho e me dá 3 opções pra vídeo curto.</p>
+<h2>06 · Skill 04 · anti-ai-writing</h2>
+<p>Tira a cara de robô</p>
+<p>É a revisão final. A lista foi pensada pro português e conversa com a página da Wikipédia em inglês que reúne sinais de texto de IA (o link está no fim).</p>
+<div class="lbl2">SKILL.md · anti-ai-writing</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: anti-ai-writing
+description: Revisão final que tira do texto os vícios de escrita de IA em português e põe no lugar exemplo concreto, ritmo e opinião. Use antes de publicar qualquer legenda, carrossel, e-mail, artigo ou página, ou quando o usuário disser que o texto está genérico, robótico ou com cara de IA.
+---
+
+# Anti-AI writing: tirar a cara de robô
+
+O objetivo não é enganar detector. É o texto parecer escrito por uma pessoa específica, que pensou no assunto e tem algo a dizer.
+
+Se duas regras brigarem, a ordem é: verdadeiro, claro, específico, com a minha voz e, por último, bonito.
+
+## O que caçar
+1. Falso contraste: &quot;não é só X, é Y&quot;, &quot;não é sobre X, é sobre Y&quot;, &quot;menos X, mais Y&quot;. Apague a metade negada e diga o que é. Só mantenha se a segunda metade for concreta e o texto provar.
+2. Vagueza: &quot;enfrentou desafios&quot;, &quot;teve ótimos resultados&quot;. Troque por um fato que eu dei. Se eu não dei, pergunte ou escreva [CONFIRMAR].
+3. Importância inflada: &quot;marco&quot;, &quot;divisor de águas&quot;, &quot;papel fundamental&quot;, &quot;transformador&quot;. Diga o fato e pare.
+4. Em cima do muro: &quot;pode-se dizer que&quot;, &quot;é possível que&quot;, &quot;vale ressaltar&quot;. Tome posição ou corte. Mantenha a dúvida quando ela for real.
+5. Trio automático: três adjetivos, três exemplos, três itens sempre. Use a quantidade que existe de verdade.
+6. Final de enfeite: &quot;garantindo assim&quot;, &quot;destacando a importância de&quot;, &quot;abrindo caminho para&quot;. Corte.
+7. Abertura morta: &quot;no mundo de hoje&quot;, &quot;em um cenário cada vez mais&quot;, &quot;vamos mergulhar&quot;, &quot;neste post&quot;.
+8. Ligação de redação escolar: &quot;além disso&quot;, &quot;ademais&quot;, &quot;portanto&quot;, &quot;em suma&quot;, no começo de toda frase.
+9. Palavra de propaganda: &quot;potencialize&quot;, &quot;desbloqueie&quot;, &quot;revolucione&quot;, &quot;eleve&quot;, &quot;robusto&quot;, &quot;jornada&quot;, &quot;ecossistema&quot;, &quot;sinergia&quot;.
+10. Frase de efeito sozinha: &quot;Deixa a ficha cair.&quot;, &quot;E isso muda tudo.&quot;
+11. Enfeite visual: travessão em toda frase, emoji em toda linha, negrito em tudo, lista onde cabia um parágrafo.
+12. Ritmo reto: todas as frases do mesmo tamanho.
+
+## Escada do exemplo
+- Vago: &quot;O café é incrível.&quot;
+- Específico: &quot;O café é forte.&quot;
+- Concreto: &quot;Café forte, coado na hora que você pede.&quot;
+Pare no concreto, no mínimo.
+
+## Intensidade
+- Texto pra ler (legenda, carrossel, e-mail): passe a lista toda.
+- Texto pra falar (roteiro): foque nos itens 1, 2, 3, 4 e 7. Fala aceita repetição e frase quebrada.
+
+## Formato da entrega
+### O que eu achei
+Tabela: Trecho exato | Vício | Troca
+
+### Texto final
+Limpo e pronto. Não acrescente erro de português de propósito.
+
+### Falta você
+Até 3 lugares em que um exemplo, uma opinião ou uma lembrança minha deixaria o texto melhor.
+
+Uma dessas marcas sozinha não prova nada: gente também escreve assim. Não acuse o autor de ter usado IA.
+
+Se eu tiver a skill voice-dna, o perfil dela vence esta lista.</div></div>
+<p>Pra usar: passa o anti-ai-writing nessa legenda antes de eu postar.</p>
+<h2>07 · Skill 05 · voice-dna, parte 1</h2>
+<p>Descobre como você fala</p>
+<p>Esta é a única que você precisa montar, porque é feita dos seus textos. Junte de 10 a 20 legendas, e-mails ou, melhor ainda, transcrições de vídeos em que você fala. Mande com o prompt abaixo.</p>
+<div class="lbl2">Prompt do perfil de voz</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero que você monte o meu perfil de voz: um retrato de como eu escrevo e falo, pra você escrever do meu jeito depois.
+
+Embaixo estão de 10 a 20 textos ou transcrições meus. Leia todos antes de começar. Não resuma os assuntos. Analise COMO eu me expresso.
+
+Devolva em markdown, com estas partes:
+
+## Como eu soo
+De 3 a 5 frases sobre o meu tom, a minha energia e o meu ritmo.
+
+## Como eu monto frases
+Tamanho, pontuação, como eu ligo uma ideia na outra. Cite 4 frases minhas.
+
+## Expressões e manias
+Palavras, gírias e ligações que se repetem, do jeito exato que eu uso.
+
+## Como eu começo
+O padrão das minhas aberturas. Cite as 5 mais fortes.
+
+## Como eu termino
+O padrão dos meus finais e do meu convite pra pessoa agir.
+
+## O que eu nunca diria
+Palavras e jeitos que soariam falsos na minha boca.
+
+## Fala e escrita
+O que muda entre quando eu falo e quando eu escrevo.
+
+Regras:
+- Toda afirmação vem com uma frase minha entre aspas como prova.
+- Se só apareceu uma vez, escreva &quot;apareceu uma vez&quot;. Não trate como padrão.
+- Nada de adjetivo genérico, tipo &quot;autêntico&quot; ou &quot;envolvente&quot;.
+- Se tiver menos de 10 textos, avise que o perfil está fraco.
+- Tire do perfil nome de cliente, telefone e qualquer dado pessoal.
+
+Meus textos:
+[COLE AQUI]</div></div>
+<p>Leia o resultado com calma. Se alguma parte não parece você, corrija ali mesmo antes de seguir.</p>
+<h2>08 · Skill 05 · voice-dna, parte 2</h2>
+<p>Vira skill</p>
+<p>Cole o perfil no lugar indicado e instale igual às outras. As outras 4 já têm o aviso pra seguir esse perfil quando ele existir.</p>
+<div class="lbl2">SKILL.md · voice-dna</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: voice-dna
+description: Perfil de voz do usuário. Leia antes de escrever qualquer texto em nome dele (legenda, roteiro, carrossel, e-mail) e siga o ritmo, as expressões, as aberturas e os finais descritos aqui. Use sempre que o usuário pedir pra escrever do jeito dele ou com a voz dele.
+---
+
+# A minha voz
+
+## Como usar
+1. Leia o perfil inteiro antes de escrever.
+2. Imite o jeito, nunca copie as frases dos exemplos.
+3. Não force: no máximo uma ou duas expressões minhas por texto curto.
+4. Se o pedido for falado, siga a parte de fala. Se for escrito, a de escrita.
+5. Antes de entregar, releia &quot;O que eu nunca diria&quot; e corte o que aparecer.
+6. Não invente opinião, história nem experiência minha. Pergunte.
+7. Se outra skill de escrita discordar deste perfil, o perfil vence. A verdade dos fatos vence os dois.
+
+## Perfil
+[COLE AQUI O PERFIL QUE O CLAUDE DEVOLVEU]
+
+## Ajustes que eu fui fazendo
+- [ex.: &quot;não uso &#x27;galera&#x27;, uso &#x27;gente&#x27;&quot;]</div></div>
+<p>Use só textos seus. O perfil é pra você soar como você, não como outra pessoa.</p>
+<h2>09 · Usa as 5 juntas</h2>
+<p>Na ordem que uma não estraga a outra</p>
+<p>História e gancho mexem na estrutura, então vêm primeiro. Depois você simplifica e, por último, limpa. A voz vale do começo ao fim.</p>
+<div class="lbl2">Pedido que passa pelas 5</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vou te mandar um rascunho. Trabalhe nesta ordem, usando as minhas skills:
+1. voice-dna: leia o meu perfil e siga até o fim.
+2. storytelling: organize a estrutura.
+3. viral-hooks: me dê 3 aberturas e use a melhor.
+4. dumbify: deixe leve o que estiver pesado.
+5. anti-ai-writing: faça a revisão final.
+
+Não invente nada. O que faltar, marque com [CONFIRMAR]. No fim, me entregue só o texto pronto e uma lista curta do que você mudou.
+
+Formato: [vídeo de 60 segundos, legenda, carrossel...]
+
+Rascunho:
+[COLE AQUI]</div></div>
+<p>Bônus: qual usar em cada caso
+O texto está certo, mas ninguém entende</p>
+<p>Só dumbify. Não precisa mexer no resto.</p>
+<p>O vídeo começa bem e a pessoa sai no meio</p>
+<p>Storytelling. O problema costuma ser uma sequência de fatos sem nenhum “mas”.</p>
+<p>O conteúdo é bom e quase ninguém para pra ver</p>
+<p>Viral-hooks. Antes de refazer tudo, troque só a primeira frase.</p>
+<p>Está correto, mas parece de qualquer um</p>
+<p>Anti-ai-writing e voice-dna. E responda à parte “Falta você”: é o seu exemplo que resolve.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela voice-dna, mesmo ela sendo a mais trabalhosa. As outras quatro melhoram qualquer texto, mas é ela que faz o texto parecer seu. E instale uma versão só de cada: ou a daqui ou a original em inglês. Com duas de mesmo nome, uma atrapalha a outra.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/artemnovitckii/content-skills">content-skills, o projeto original GitHub · em inglês, licença MIT</a><span>github.com</span></li><li><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Usar skills no Claude Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/12512198-how-to-create-custom-skills">Como criar uma skill Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing">Signs of AI writing Wikipédia em inglês</a><span>en.wikipedia.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
