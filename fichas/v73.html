@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v73 · Os 7 prompts pra criar um anúncio animado no Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 7 prompts pra criar um anúncio animado no Claude</h1><p class="meta-line"><span class="id">v73</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v73/obrigado">ver original</a></p><div class="raw"><p>O Claude não é um gerador de vídeo. Ele escreve um código que desenha a animação na tela, e é assim que a própria Anthropic explica no anúncio do Opus 5.6. Pra você muda pouco: a animação abre do lado da conversa, e as mudanças você pede em português.</p>
+<p>Isso funciona muito bem pra texto, formas, cartões, telas de app e números se mexendo. Cena realista, com gente ou comida, dá bem mais trabalho. O fundo metálico da capa do carrossel também é código: o pedido está no fim da página.</p>
+<p>A primeira versão sai em minutos. O capricho vem depois, nos prompts 4 e 5. No teste deste guia, o Opus 5.6 montou o anúncio de uma barbearia inventada, e a primeira versão saiu com uma frase em cima da outra. O erro só apareceu olhando a tela parada, segundo por segundo, que é o que o prompt 4 manda fazer.</p>
+<p>Do zero ao anúncio pronto</p>
+<h2>01 · Antes de começar</h2>
+<p>Cinco minutos de preparo</p>
+<p>1. Qualquer plano serve. O Claude cria a animação num artifact, a página que abre do lado da conversa, e isso existe até no plano grátis. O Opus 5.6 está nos planos pagos. No grátis, o modelo é o Sonnet 5.6, e os prompts são os mesmos.</p>
+<p>2. Ligue a criação de arquivos. Em Configurações &gt; Funcionalidades, deixe ligado Execução de código e criação de arquivos (no visual novo, o nome é Criar e editar arquivos). Sem isso, o Claude não cria o artifact na conversa.</p>
+<p>3. Use uma conversa só pros 7 prompts, na ordem. Cada um aproveita o que o anterior fez.</p>
+<p>4. Preencha a ficha e mande primeiro. É ela que impede o Claude de inventar preço, endereço ou promessa.</p>
+<div class="lbl2">Ficha do anúncio</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Vou te pedir um anúncio animado de 12 segundos, em etapas. Estes são os fatos do meu negócio. Use só eles e não invente nada.
+
+Nome da marca:
+O que vende:
+Pra quem é:
+O que este anúncio divulga (um produto ou serviço só):
+O principal motivo pra escolher a gente:
+Preço ou condição, se for aparecer:
+O que a pessoa deve fazer no final (ex.: agendar pelo link da bio):
+Cores da marca, se tiver:
+Jeito de falar (ex.: direto, divertido, elegante):
+
+Se algum campo estiver vazio, me pergunte antes. Não crie nada ainda.</div></div>
+<p>Tem logo ou foto do produto? Anexe o arquivo na conversa e escreva embuta esta imagem na página. Imagem puxada por link não carrega dentro do artifact.</p>
+<h2>02 · Prompt 1: O roteiro</h2>
+<p>12 segundos, 5 cenas</p>
+<p>O roteiro vem antes do desenho. Mudar uma frase numa tabela leva segundos. Mudar a mesma frase na animação pronta mexe no tempo de tudo.</p>
+<div class="lbl2">Prompt 1</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Aja como diretor de arte de vídeos curtos. Eu tenho [tipo de negócio] e quero um anúncio animado de 12 segundos pro Instagram. Com os fatos da ficha, escreva o roteiro em 5 cenas.
+
+Monte uma tabela com uma linha por cena e estas colunas:
+- de que segundo a que segundo;
+- o texto exato na tela, com no máximo 6 palavras;
+- o que aparece e o que se mexe;
+- o que a pessoa tem que sentir ou entender.
+
+Regras:
+- a cena 1 prende em menos de 2 segundos: comece por um problema, uma pergunta ou o resultado, nunca pelo nome da marca;
+- uma ideia por cena;
+- a última cena faz um pedido só: [ação];
+- os tempos somam 12 segundos;
+- use apenas os fatos que eu te passei. Se faltar algum, pergunte antes.
+
+No fim, me dê 3 opções de texto pra cena 1.</div></div>
+<p>O que esperar: uma tabela de 5 linhas e 3 aberturas pra escolher. Leia os textos em voz alta: onde você tropeça, quem assiste também tropeça.</p>
+<p>Se vier genérico, responda: Troque toda frase que serviria pra qualquer concorrente por uma que só serve pro meu negócio.</p>
+<h2>03 · Prompt 2: O estilo</h2>
+<p>Uma página com valores exatos</p>
+<p>&quot;Moderno e elegante&quot; não diz nada pro Claude. Cor, tamanho e tempo em número dizem. Este guia também serve pros próximos anúncios da marca.</p>
+<div class="lbl2">Prompt 2</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Com o roteiro aprovado, crie o guia de estilo do anúncio da [nome da marca], em uma página. Quero valores exatos, nada de &quot;moderno&quot; ou &quot;elegante&quot;.
+
+Visual:
+- 3 cores em código hex (fundo, texto e destaque) e onde usar cada uma. Confira se dá pra ler o texto no celular, na rua, com sol;
+- 2 fontes do Google Fonts, uma pros títulos e outra pro resto, com os tamanhos em pixels pra uma tela de 1080 por 1350;
+- o arredondamento dos cartões e botões e o tipo de sombra;
+- a margem mínima até as bordas.
+
+Movimento:
+- quanto tempo cada elemento leva pra entrar e pra sair, em milissegundos;
+- como ele acelera e freia, em cubic-bezier, com uma frase explicando;
+- o intervalo entre um elemento e o outro;
+- 3 coisas proibidas neste anúncio, como quicar, girar ou piscar.
+
+Escreva pronto pra eu colar no próximo pedido.</div></div>
+<p>O que esperar: uma lista cheia de números. Você não precisa entender todos: quem usa é o próprio Claude, no prompt 3.</p>
+<p>Não sabe as cores da marca? Anexe o logo e peça: tire as cores deste logo e use no guia.</p>
+<h2>04 · Prompt 3: A montagem</h2>
+<p>A animação inteira de uma vez</p>
+<p>Cole o roteiro e o guia de estilo no fim do pedido, mesmo que eles já estejam na conversa: assim nada se perde. O detalhe que mais ajuda é pedir um relógio só pra animação toda. É ele que deixa o Claude pular pra qualquer segundo na revisão e gerar o vídeo depois.</p>
+<div class="lbl2">Prompt 3</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie meu anúncio animado num artifact, seguindo o roteiro e o guia de estilo que estão no fim deste pedido.
+
+Como fazer:
+- uma página HTML só, com CSS e JavaScript puros, sem biblioteca de fora (as fontes do Google Fonts podem);
+- a tela do anúncio tem 1080 por 1350 pixels e diminui inteira pra caber na janela, sem cortar nada;
+- dura 12 segundos exatos, toca uma vez sozinha e para na última cena;
+- cada cena entra no segundo marcado no roteiro;
+- todo texto fica parado por 1,5 segundo no mínimo, depois de entrar;
+- um botão de rever fora da tela do anúncio;
+- a tecla G liga o modo gravação: some o botão, o fundo em volta fica preto e a animação recomeça depois de 2 segundos.
+
+Controle tudo por um relógio só, com uma função que mostra a tela em qualquer segundo que eu pedir.
+
+Confira cena por cena antes de me entregar: texto igual ao do roteiro, nada cortado, nada encostado nas bordas.
+
+ROTEIRO:
+[cole aqui]
+
+GUIA DE ESTILO:
+[cole aqui]</div></div>
+<p>O que esperar: a animação abre do lado da conversa e toca sozinha. A ideia já está lá, mas o acabamento ainda está cru.</p>
+<p>Se der erro na tela, clique em Try fixing with Claude, o botão que aparece junto do aviso, e mande a mensagem.</p>
+<h2>05 · Prompt 4: O acabamento</h2>
+<p>Rode duas vezes</p>
+<p>É o prompt que mais muda o resultado. O segredo é mandar olhar a tela parada, em segundos marcados: em movimento, os defeitos passam batido.</p>
+<div class="lbl2">Prompt 4</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Revise a animação que você acabou de fazer como um diretor de criação exigente.
+
+1. Olhe a tela parada nos segundos 0, 2, 4, 6, 8, 10 e 12.
+2. Liste os 8 pontos que mais dão cara de amador. Procure por: texto que some antes de dar pra ler, texto em cima de texto, coisas encostadas ou desalinhadas, movimento sem motivo, duas coisas importantes entrando juntas, ritmo quebrado, cor ou fonte fora do guia, tela vazia por mais de meio segundo.
+3. Em cada ponto, diga o segundo, o problema e o conserto, em uma linha.
+4. Aplique os 8 consertos e me entregue a versão nova inteira.
+
+Não tire nenhuma cena, não mude os textos e não acrescente efeito novo.</div></div>
+<p>O que esperar: uma lista de 8 linhas e a animação refeita. Mande o mesmo prompt de novo na versão nova.</p>
+<p>Pra pedir um ajuste seu, diga onde, o que está errado e como deveria ser. Exemplo: No segundo 4, o preço entra junto com o título. Faça o preço entrar meio segundo depois.</p>
+<h2>06 · Prompt 5: O produto</h2>
+<p>Uma cena de 3 segundos com ele em uso</p>
+<p>Funciona pra tudo que tem tela: página de agendamento, loja, cardápio, app. Se você tiver um print, anexe junto.</p>
+<div class="lbl2">Prompt 5</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Ponha uma cena nova no segundo 5, com 3 segundos, mostrando [minha página de agendamento, loja ou app] em uso.
+
+- Desenhe uma versão simples da tela, com as cores e as fontes do guia. Se eu anexar um print, siga o print.
+- A tela do produto ocupa pelo menos 70% da largura, pra dar pra ler no celular.
+- Use exemplos curtos e possíveis pro meu negócio. Nada de avaliação, depoimento ou número de clientes inventado.
+- Um cursor entra, vai até o botão principal e clica. O botão afunda um pouco.
+- Aparece a confirmação, com um sinal de certo que se desenha na tela.
+
+O anúncio continua com 12 segundos: encurte as outras cenas e me mostre a nova divisão do tempo numa tabela. Todo texto ainda precisa ficar parado por 1,5 segundo. Se não couber, me diga qual cena você tiraria e espere a minha resposta.</div></div>
+<p>O que esperar: a cena nova no meio do anúncio e a tabela com os tempos refeitos. Confira se o clique acontece em cima do botão.</p>
+<p>Vende produto físico? Anexe uma foto com fundo liso e troque a primeira frase por: Ponha uma cena nova no segundo 5, com 3 segundos, com a foto do meu produto entrando, parando no centro e recebendo 3 etiquetas curtas: [detalhe 1], [detalhe 2] e [detalhe 3].</p>
+<h2>07 · Prompt 6: O arquivo de vídeo</h2>
+<p>Do artifact pro MP4</p>
+<p>Primeiro peça o arquivo pronto. O Claude roda programas e cria arquivos na própria conversa, em todos os planos, com limite de 30 MB por arquivo. Se não der certo, o prompt já pede o plano B.</p>
+<div class="lbl2">Prompt 6</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero esta animação em vídeo pra postar no Instagram: MP4 em H.264, 1080 por 1350, 12 segundos, 30 quadros por segundo, sem o botão e sem nada em volta.
+
+Primeiro, tente gerar o arquivo aqui na conversa: abra a página num navegador sem janela, avance quadro por quadro pelo relógio da animação, tire uma imagem de cada um e junte tudo com o ffmpeg. Depois confira a duração, o tamanho e 6 quadros espalhados, e me mande o arquivo pra baixar.
+
+Se não der pra gerar aqui, me ensine a gravar a tela no meu [Mac ou Windows] só com o que já vem nele, um passo de cada vez, esperando eu responder &quot;feito&quot;.
+
+No fim, me mostre como conferir se algum texto ficou cortado nas bordas e indique 3 lugares com música liberada pra anúncio, com o link da licença de cada um.</div></div>
+<p>O que esperar: alguns minutos de trabalho e um arquivo pra baixar. São 360 imagens juntadas num vídeo só. O caminho funcionou no teste deste guia, num computador com o Chrome e o ffmpeg.</p>
+<p>Se ele disser que não consegue, não insista: grave a tela. O passo a passo está logo abaixo.</p>
+<h2>08 · Prompt 7: Os formatos</h2>
+<p>Stories, feed e capa</p>
+<p>As margens deste prompt são as que a Meta recomenda no guia de anúncios pra Stories e Reels. Na altura, sobram 51% da tela pro que importa. Por isso não dá pra só esticar.</p>
+<div class="lbl2">Prompt 7</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Adapte o anúncio pra 3 formatos, sem mudar os textos, as cores, as fontes nem os tempos:
+1. Stories e Reels: animado, 1080 por 1920.
+2. Feed: animado, 1080 por 1350, o que já temos.
+3. Capa: imagem parada, 1080 por 1920, com o título grande no centro.
+
+Regras:
+- não estique nem corte nada: reorganize os elementos em cada tamanho;
+- no vertical, deixe sem texto, logo ou botão os 14% de cima, os 35% de baixo e 6% de cada lado, porque os botões do app cobrem essas partes;
+- na capa, tudo o que é importante fica no miolo da imagem, porque a grade do perfil corta em cima e embaixo;
+- o texto precisa dar pra ler no celular.
+
+Me mostre os 3 lado a lado e diga o que mudou de lugar em cada um. Quando eu aprovar, gere os arquivos: 2 vídeos e 1 imagem.</div></div>
+<p>O que esperar: os três na mesma página, pra comparar. Olhe primeiro o vertical: é nele que o texto costuma cair embaixo dos botões.</p>
+<h2>09 · Como virar vídeo de graça</h2>
+<p>Três caminhos, sem programa pago</p>
+<p>Caminho 1: o Claude gera o MP4. É o prompt 6. Tente este primeiro, porque o arquivo sai no tamanho certo e sem perder nitidez.</p>
+<p>Caminho 2: gravar a tela no Mac</p>
+<p>• No menu do título do artifact, escolha Exportar (Export, se o seu Claude estiver em inglês) e depois HTML. Abra o arquivo no navegador, com a janela bem grande.</p>
+<p>• Aperte Shift + Command + 5, escolha Gravar Parte Selecionada e ajuste a moldura em volta do anúncio.</p>
+<p>• Se aparecer a escolha entre SDR e HDR nas Opções, use SDR (Mais Compatível).</p>
+<p>• Clique em Gravar, clique na página e aperte a tecla G. Quando a animação acabar, pare no botão da barra de menus.</p>
+<p>• O vídeo vai pra área de trabalho, em formato .mov, que o Instagram também aceita. Pra tirar as sobras, abra no QuickTime e vá em Editar &gt; Recortar.</p>
+<p>Caminho 3: gravar a tela no Windows 11</p>
+<p>• Exporte em HTML e abra no navegador, do mesmo jeito.</p>
+<p>• Aperte Windows + Shift + R, selecione a área do anúncio e comece a gravar. Clique na página e aperte a tecla G.</p>
+<p>• O vídeo fica na pasta Gravações de tela. Em Editar no Clipchamp você tira as sobras e põe a música.</p>
+<p>Sua empresa tem o plano Team ou Enterprise? O Claude Motion faz animação e exporta em MP4 ou GIF: escolha Output na caixa de mensagem e depois Motion. Pra baixar, vá em Compartilhar &gt; Exportar.</p>
+<p>A gravação de tela sai do tamanho que o anúncio aparece no seu monitor. Quanto maior a janela, mais nítido o vídeo.</p>
+<h2>10 · Música liberada pra anúncio</h2>
+<p>Três lugares, com a regra de cada um</p>
+<p>Música famosa não entra: o guia da Meta diz que anúncio em Reels não pode ter música licenciada e indica a biblioteca dela.</p>
+<p>Meta Sound Collection: grátis, com uso comercial liberado, mas só dentro dos apps da Meta, como Instagram e Facebook.</p>
+<p>Pixabay: pode usar em vídeo comercial e não exige crédito. Alguns artistas registram a faixa, e aí a plataforma pode acusar a música por engano. Guarde o link da licença.</p>
+<p>Biblioteca de Áudio do YouTube: fica dentro do YouTube Studio e é a escolha pra vídeo que vai pro YouTube. Use o filtro Atribuição não é necessária pra não precisar dar crédito.</p>
+<h2>11 · Extra: o fundo da capa</h2>
+<p>A fita metálica do primeiro slide, em código</p>
+<p>Aquele fundo não é foto nem veio de gerador de imagem. O Opus 5.6 calculou a forma e a luz em código. Este é o pedido que descreve a cena. O seu resultado vai sair diferente.</p>
+<div class="lbl2">Prompt extra</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Desenhe em código, com WebGL e sem imagem nem modelo 3D de fora, uma fita metálica larga que se retorce pela tela, vista bem de perto.
+
+- Forma: um tubo achatado, com umas 200 nervuras arredondadas, como uma mola. Ele faz uma volta e sai pelas bordas da tela.
+- Material: metal polido, com reflexos brancos e compridos. Nas curvas, a cor passa do ciano pro lilás.
+- Vales entre as nervuras quase pretos, pra dar profundidade.
+- Luz: luzes grandes de estúdio, branca em cima, ciano dos lados e lilás embaixo.
+- Fundo: violeta liso.
+- Enquadramento: 1080 por 1350, com a fita nos dois terços de cima. O terço de baixo escurece até o preto, pra receber o título.
+
+Comece com a imagem parada e me mostre 4 enquadramentos. Depois que eu escolher, anime: a fita gira devagar, sem parar.</div></div>
+<p>Bônus: pra ir mais rápido no próximo
+Guarde o guia de estilo</p>
+<p>Salve a resposta do prompt 2. No próximo anúncio, cole ela e pule direto pro roteiro.</p>
+<p>Três aberturas</p>
+<p>Peça o mesmo anúncio com as 3 opções de cena 1. Poste em dias diferentes e compare.</p>
+<p>Duplique antes de mexer</p>
+<p>Mudança grande? No menu do título do artifact, escolha Duplicar (Duplicate, em inglês). A versão boa continua lá.</p>
+<p>Conversa comprida demais?</p>
+<p>Abra uma nova, anexe o HTML exportado e siga do prompt em que você parou.</p>
+<p>DICA DO GUTIN</p>
+<p>Antes de postar, assista uma vez no mudo e uma vez no celular. Se você entendeu tudo sem som e leu tudo sem apertar os olhos, está pronto. Se não, volta pro prompt 4.</p></div><h2>Links</h2><ul class="links"><li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">Anúncio do Opus 5.6 e do Sonnet 5.6 Anthropic</a><span>anthropic.com</span></li><li><a href="https://support.claude.com/en/articles/9487310">O que são artifacts e em quais planos Central de ajuda do Claude</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/pt/articles/12111783-criar-e-editar-arquivos-com-claude">Criar e editar arquivos com o Claude Central de ajuda do Claude, em português</a><span>support.claude.com</span></li><li><a href="https://academy.claude.com/tutorials/build-custom-artifacts-with-claude">Exportar um artifact em HTML Tutorial oficial do Claude</a><span>academy.claude.com</span></li><li><a href="https://support.claude.com/pt/articles/17454997-comece-com-claude-motion">Comece com o Claude Motion Central de ajuda do Claude, em português</a><span>support.claude.com</span></li><li><a href="https://support.apple.com/pt-br/102618">Como gravar a tela no Mac Suporte da Apple</a><span>support.apple.com</span></li><li><a href="https://support.microsoft.com/pt-br/windows/apps/use-snipping-tool-to-capture-screenshots">Gravar a tela no Windows Suporte da Microsoft</a><span>support.microsoft.com</span></li><li><a href="https://www.facebook.com/business/ads-guide/update/video/instagram-reels">Margens de Stories e Reels Guia de anúncios da Meta</a><span>facebook.com</span></li><li><a href="https://www.facebook.com/sound/collection/terms">Meta Sound Collection Músicas e termos de uso</a><span>facebook.com</span></li><li><a href="https://pixabay.com/service/faq/">Músicas do Pixabay Regras de uso</a><span>pixabay.com</span></li><li><a href="https://support.google.com/youtube/answer/3376882?hl=pt-BR">Biblioteca de Áudio do YouTube Ajuda do YouTube</a><span>support.google.com</span></li><li><a href="https://fonts.google.com/">Google Fonts Fontes grátis</a><span>fonts.google.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

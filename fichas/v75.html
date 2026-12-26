@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v75 · A sua loja em 3D, pra testar antes de mexer</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A sua loja em 3D, pra testar antes de mexer</h1><p class="meta-line"><span class="id">v75</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v75/obrigado">ver original</a></p><div class="raw"><p>Gêmeo digital é um nome difícil pra uma coisa simples: uma cópia em 3D de um lugar que existe, com as medidas dele. Você abre no navegador, gira com o mouse e testa a mudança ali, antes de arrastar um móvel de verdade.</p>
+<p>O Claude Opus 5.6 saiu em 21 de dezembro de 2026. Segundo a Anthropic, ele melhorou em visão e noção de espaço, o que ajuda a montar simulações e modelos 3D. O Opus está nos planos pagos. No grátis, o modelo padrão é o Sonnet 5.6, lançado no mesmo dia: os prompts são os mesmos, só que o limite de uso é menor.</p>
+<p>As medidas saem aproximadas. Servem pra testar ideia e conversar com a equipe. Não servem pra obra, gás, elétrica nem projeto de segurança: isso é com um profissional, medindo no lugar.</p>
+<p>Do celular à loja em 3D, na ordem</p>
+<h2>01 · Antes de tudo: a lista de fotos e medidas</h2>
+<p>Copia pro bloco de notas do celular e vai marcando na loja.</p>
+<p>Fotografe com a loja vazia: sem cliente, sem funcionário, sem documento no balcão e sem tela de computador aparecendo. Você vai mandar essas fotos pra uma IA, então mostre só o lugar.</p>
+<p>Se for medir só uma coisa com capricho, que seja uma parede inteira. É por ela que o Claude acerta a escala do resto.</p>
+<div class="lbl2">Lista: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">FOTOS (celular deitado, loja vazia, luz acesa)
+1. As quatro paredes, uma foto de cada, de canto a canto
+2. Os quatro cantos, com o braço esticado pra cima
+3. O piso, de perto
+4. O teto, com as lâmpadas
+5. Cada equipamento grande, de frente e de lado
+6. A porta de entrada, por dentro
+7. As janelas e a vitrine
+8. O corredor principal, de ponta a ponta
+
+MEDIDAS (com a trena, em metros)
+9. Uma parede inteira: ____
+10. A parede do lado: ____
+11. Altura do chão ao teto: ____
+12. Largura do corredor mais apertado: ____
+
+SE DER TEMPO
+- Largura e altura da porta: ____
+- Largura, profundidade e altura do balcão: ____
+- Distância de cada equipamento até a parede mais perto: ____</div></div>
+<h2>02 · Prompt 1/7: Junta as fotos e as medidas</h2>
+<p>O nome difícil é gêmeo digital: uma cópia em 3D do lugar, pra testar mudança sem arrastar móvel.</p>
+<p>Abra uma conversa nova no Claude e troque o que está entre [colchetes] pelo seu negócio.</p>
+<p>Já quer sair fotografando? Use a lista pronta do primeiro passo e responda às perguntas dele na sequência.</p>
+<div class="lbl2">Prompt 1: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero fazer uma cópia em 3D da minha [padaria, oficina ou academia] pra testar mudanças antes de mexer nela. Me diz exatamente o que fotografar e o que medir. Faz uma lista de 12 itens, com as quatro paredes, o piso, cada equipamento grande, as portas, as janelas, o corredor principal e o comprimento de uma parede em metros. Depois pergunta o que ainda faltar, uma pergunta por vez, e espera a minha resposta. No fim, escreve um resumo curto da loja pra eu usar nos próximos prompts.</div></div>
+<h2>03 · Prompt 2/7: Transforma as fotos em planta</h2>
+<p>JSON é só a loja escrita em texto. A medida sai aproximada: serve pra testar, não pra obra.</p>
+<p>Anexe as fotos pelo + embaixo da caixa de mensagem. Ele aceita até 20 arquivos por conversa, em JPEG, PNG, GIF ou WebP, e a ajuda oficial recomenda imagem de 1000 por 1000 pixels ou mais. Tirou mais de 20 fotos? Mande as mais abertas, que mostram mais coisa. Se tiver a planta antiga da loja, ela vale uma dessas vagas.</p>
+<p>x é a distância da parede esquerda e y, a da parede do fundo. Pegue a trena, meça de novo os 5 itens da lista e troque os números no próprio texto. O que estiver errado aqui sai errado no 3D.</p>
+<div class="lbl2">Prompt 2: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Anexei as fotos e as medidas da minha [padaria]. Lê tudo e escreve a planta em JSON, com a largura e o comprimento da sala em metros, a posição de cada porta e janela e todos os equipamentos, com nome, tamanho, cor e posição (x a partir da parede esquerda, y a partir da parede do fundo). O que não der pra ver, estima e marca com a palavra chute. Depois do JSON, lista os 5 itens em que você tem menos certeza, pra eu medir de novo. Não monta nada ainda: eu confiro os números primeiro e te devolvo o JSON corrigido.</div></div>
+<h2>04 · Prompt 3/7: Monta a loja em 3D num arquivo só</h2>
+<p>Vira uma página que abre no navegador. Antes, confere as medidas do prompt 2.</p>
+<p>three.js é uma biblioteca grátis que desenha em 3D no navegador, e link de CDN quer dizer que a página busca essa biblioteca na internet. Por isso, abra o arquivo com a internet ligada.</p>
+<p>O Claude precisa da opção de criar e editar arquivos ligada (Create and edit files, em Settings &gt; Capabilities; em algumas contas o nome ainda é Cloud code execution and file creation). Baixe o arquivo .html que ele entregar e abra no Chrome.</p>
+<p>A primeira versão sai simples, com cara de maquete. O acabamento vem no prompt 6.</p>
+<div class="lbl2">Prompt 3: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Com o JSON corrigido, monta a loja em 3D numa página HTML única, com three.js carregado por link de CDN. Faz cada equipamento com formas simples, cores e materiais que convençam. Põe sombra suave, luz do dia entrando pelas janelas e luz no teto. Quero girar a câmera, dar zoom e clicar num equipamento pra ver o nome e o tamanho. Não usa modelo 3D pronto, foto nem fonte de outro site. Começa com a vista da porta de entrada. Me entrega o arquivo completo e explica em 3 linhas como abrir no computador.</div></div>
+<h2>05 · Prompt 4/7: Coloca a loja pra funcionar</h2>
+<p>É essa parte que deixa a cópia útil: dá pra ver o trabalho acontecendo.</p>
+<p>Os minutos são seus: marque no relógio um dia de trabalho normal. Se você deixar o Claude inventar os tempos, o resultado também vira invenção.</p>
+<p>Não tem 8 etapas? Troque o número. O exemplo da padaria, no fim do guia, já vem com 8 etapas e minutos de teste.</p>
+<div class="lbl2">Prompt 4: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora põe a loja pra funcionar. O trabalho é [assar uma fornada de pão] e tem estas 8 etapas, com os minutos de cada uma: [lista]. Em cada etapa, mostra o nome embaixo na tela, anima o equipamento ou a pessoa que faz e conta o tempo. Põe botão de play, botão de pausa e controle de velocidade. No fim, abre um quadro com o tempo total, o tempo parado de cada equipamento e a etapa mais demorada. Não mexe no resto e me devolve o arquivo completo.</div></div>
+<h2>06 · Prompt 5/7: Descobre onde você perde tempo</h2>
+<p>Agora a cópia responde pergunta. A conta é estimada: confere com o relógio na mão.</p>
+<p>Leia a conta de cada item, não só o resultado. Se ele escreveu que alguém anda 40 vezes por dia até o forno e na vida real são 15, corrija e peça pra refazer.</p>
+<p>Comece pela solução que não custa nada, como trocar a ordem de duas etapas ou aproximar uma bancada.</p>
+<div class="lbl2">Prompt 5: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Olha a simulação que você montou e pensa como consultor de operação. Acha os 5 pontos onde mais se perde tempo, como equipamento esperando, caminhada longa entre um lugar e outro ou etapa na ordem errada. Pra cada um, me diz os minutos perdidos por dia, a conta que você fez, como resolver e quanto custa testar. Depois aplica a melhor ideia numa cópia da planta e põe um botão que troca entre a loja de hoje e a nova. Fecha com uma tabela simples de antes e depois.</div></div>
+<h2>07 · Prompt 6/7: Conserta o que parece falso</h2>
+<p>Manda esse duas vezes. Na segunda, ele costuma achar mais coisa.</p>
+<p>Tire um print da loja em 3D e mande junto com esse prompt. O Claude compara melhor quando vê as duas imagens: a foto de verdade e a cópia.</p>
+<p>Parou de melhorar? Pare também. A cópia precisa servir pra decidir, não precisa enganar ninguém.</p>
+<div class="lbl2">Prompt 6: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Olha a loja em 3D como um artista visual bem exigente. Lista as 8 coisas que mais deixam ela com cara de falsa, como material de plástico, piso limpo demais, equipamento sem detalhe, luz sem sombra ou câmera rápida demais. Compara com as minhas fotos e diz o que vai mudar em cada uma. Depois me devolve o arquivo completo com as 8 correções. Não tira nenhuma função, não usa outra biblioteca e mantém o play e o botão de trocar a planta. No fim, diz qual mudança eu confiro primeiro.</div></div>
+<h2>08 · Prompt 7/7: Testa três layouts e escolhe um</h2>
+<p>Muda no 3D primeiro. O móvel pesado só sai do lugar quando você decidir.</p>
+<p>Layout é o jeito de arrumar os móveis. Troque [90 cm] pela passagem que a sua loja precisa ter. A exigência muda com a cidade e o tipo de negócio, então confirme com quem cuida do seu alvará.</p>
+<p>Mostre os três pra quem trabalha na loja antes de escolher. Quem anda ali o dia inteiro enxerga problema que nem você nem o Claude viram.</p>
+<div class="lbl2">Prompt 7: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria três layouts pra minha loja: um pra atender mais rápido, um pra caber mais gente sentada e um pra equipe andar menos. Não mexe em parede, porta, janela nem no que depende de água, gás ou tomada. Deixa pelo menos [90 cm] livres pra passar. Põe três botões pra eu trocar entre eles e uma tabela com metros andados, lugares sentados e largura do corredor. No fim, diz qual você escolheria, por quê, e o que eu preciso medir de novo antes de arrastar qualquer coisa.</div></div>
+<h2>09 · Pra testar hoje: a padaria de exemplo</h2>
+<p>Ainda não tem foto nem medida? Começa por esta loja pronta, que é a da imagem do carrossel.</p>
+<p>Abra uma conversa nova, cole o texto abaixo e, na mesma mensagem, cole o prompt 3. Depois mande o prompt 4 escrevendo: o trabalho é assar uma fornada de pão, com as 8 etapas que estão no JSON. Aí siga pro 5, 6 e 7. No 6, apague Compara com as minhas fotos, porque aqui não tem foto.</p>
+<p>A padaria é fictícia, e os minutos são só pra teste. Repare no fim do texto: a lista chutes mostra o que ainda precisaria de trena, igual o prompt 2 pede.</p>
+<div class="lbl2">loja.json: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;loja&quot;: &quot;Padaria de exemplo&quot;,
+  &quot;unidade&quot;: &quot;metros&quot;,
+  &quot;como_ler&quot;: &quot;x é a distância da parede esquerda e y é a distância da parede do fundo, sempre até o canto mais próximo do móvel&quot;,
+  &quot;sala&quot;: { &quot;largura&quot;: 8, &quot;comprimento&quot;: 6.4, &quot;altura&quot;: 3, &quot;piso&quot;: &quot;madeira clara&quot;, &quot;paredes&quot;: &quot;creme, com azulejo branco no fundo&quot; },
+  &quot;porta&quot;: { &quot;parede&quot;: &quot;esquerda&quot;, &quot;y&quot;: 5, &quot;largura&quot;: 1.1, &quot;altura&quot;: 2.2 },
+  &quot;janela&quot;: { &quot;parede&quot;: &quot;esquerda&quot;, &quot;y&quot;: 2.3, &quot;largura&quot;: 2.3, &quot;altura&quot;: 1.7, &quot;do_chao&quot;: 0.8 },
+  &quot;equipamentos&quot;: [
+    { &quot;nome&quot;: &quot;Forno&quot;, &quot;x&quot;: 0.5, &quot;y&quot;: 0.1, &quot;largura&quot;: 1.5, &quot;profundidade&quot;: 1, &quot;altura&quot;: 1.9, &quot;cor&quot;: &quot;inox&quot; },
+    { &quot;nome&quot;: &quot;Batedeira&quot;, &quot;x&quot;: 2.3, &quot;y&quot;: 0.2, &quot;largura&quot;: 0.6, &quot;profundidade&quot;: 0.8, &quot;altura&quot;: 1.3, &quot;cor&quot;: &quot;vermelha&quot; },
+    { &quot;nome&quot;: &quot;Pia&quot;, &quot;x&quot;: 3.2, &quot;y&quot;: 0.1, &quot;largura&quot;: 2.2, &quot;profundidade&quot;: 0.65, &quot;altura&quot;: 0.9, &quot;cor&quot;: &quot;verde-escura, tampo de inox&quot; },
+    { &quot;nome&quot;: &quot;Carrinho de pães&quot;, &quot;x&quot;: 5.7, &quot;y&quot;: 0.2, &quot;largura&quot;: 0.7, &quot;profundidade&quot;: 0.8, &quot;altura&quot;: 1.8, &quot;cor&quot;: &quot;inox&quot; },
+    { &quot;nome&quot;: &quot;Geladeira&quot;, &quot;x&quot;: 6.8, &quot;y&quot;: 0.1, &quot;largura&quot;: 1, &quot;profundidade&quot;: 0.8, &quot;altura&quot;: 2, &quot;cor&quot;: &quot;preta, porta de vidro&quot; },
+    { &quot;nome&quot;: &quot;Bancada&quot;, &quot;x&quot;: 2.5, &quot;y&quot;: 1.5, &quot;largura&quot;: 2.6, &quot;profundidade&quot;: 0.8, &quot;altura&quot;: 0.9, &quot;cor&quot;: &quot;madeira&quot; },
+    { &quot;nome&quot;: &quot;Vitrine&quot;, &quot;x&quot;: 2, &quot;y&quot;: 3.2, &quot;largura&quot;: 2.6, &quot;profundidade&quot;: 0.8, &quot;altura&quot;: 1.3, &quot;cor&quot;: &quot;verde-escura, tampo de madeira e vidro&quot; },
+    { &quot;nome&quot;: &quot;Caixa&quot;, &quot;x&quot;: 4.6, &quot;y&quot;: 3.2, &quot;largura&quot;: 1.4, &quot;profundidade&quot;: 0.8, &quot;altura&quot;: 1.05, &quot;cor&quot;: &quot;verde-escuro, tampo de madeira&quot; },
+    { &quot;nome&quot;: &quot;Mesa 1&quot;, &quot;x&quot;: 1.7, &quot;y&quot;: 4.9, &quot;largura&quot;: 0.7, &quot;profundidade&quot;: 0.7, &quot;altura&quot;: 0.75, &quot;cor&quot;: &quot;mármore&quot;, &quot;cadeiras&quot;: 2 },
+    { &quot;nome&quot;: &quot;Mesa 2&quot;, &quot;x&quot;: 4, &quot;y&quot;: 5.1, &quot;largura&quot;: 0.7, &quot;profundidade&quot;: 0.7, &quot;altura&quot;: 0.75, &quot;cor&quot;: &quot;mármore&quot;, &quot;cadeiras&quot;: 2 },
+    { &quot;nome&quot;: &quot;Mesa 3&quot;, &quot;x&quot;: 6.2, &quot;y&quot;: 4.6, &quot;largura&quot;: 0.7, &quot;profundidade&quot;: 0.7, &quot;altura&quot;: 0.75, &quot;cor&quot;: &quot;mármore&quot;, &quot;cadeiras&quot;: 2 }
+  ],
+  &quot;trabalho&quot;: [
+    { &quot;etapa&quot;: &quot;Pesar&quot;, &quot;onde&quot;: &quot;Bancada&quot;, &quot;minutos&quot;: 10 },
+    { &quot;etapa&quot;: &quot;Bater&quot;, &quot;onde&quot;: &quot;Batedeira&quot;, &quot;minutos&quot;: 15 },
+    { &quot;etapa&quot;: &quot;Modelar&quot;, &quot;onde&quot;: &quot;Bancada&quot;, &quot;minutos&quot;: 25 },
+    { &quot;etapa&quot;: &quot;Crescer&quot;, &quot;onde&quot;: &quot;Carrinho de pães&quot;, &quot;minutos&quot;: 90 },
+    { &quot;etapa&quot;: &quot;Assar&quot;, &quot;onde&quot;: &quot;Forno&quot;, &quot;minutos&quot;: 20 },
+    { &quot;etapa&quot;: &quot;Esfriar&quot;, &quot;onde&quot;: &quot;Carrinho de pães&quot;, &quot;minutos&quot;: 30 },
+    { &quot;etapa&quot;: &quot;Expor&quot;, &quot;onde&quot;: &quot;Vitrine&quot;, &quot;minutos&quot;: 10 },
+    { &quot;etapa&quot;: &quot;Vender&quot;, &quot;onde&quot;: &quot;Caixa&quot;, &quot;minutos&quot;: 60 }
+  ],
+  &quot;chutes&quot;: [&quot;altura do forno&quot;, &quot;altura da geladeira&quot;, &quot;profundidade da pia&quot;, &quot;minutos de cada etapa&quot;, &quot;distância entre as mesas&quot;]
+}</div></div>
+<p>O seu resultado não vai sair igual ao da imagem. A nossa cena passou por várias rodadas de acerto de luz, material e câmera, que é o que o prompt 6 faz com você.</p>
+<p>Quando der errado
+A página abriu em branco</p>
+<p>Primeiro, baixe o arquivo e abra no Chrome, fora do Claude. Continuou em branco? Mande: a página abriu em branco no Chrome. Mostra os erros na própria tela, em português, e corrige. Aí dá pra copiar o erro e devolver pro Claude.</p>
+<p>A sala saiu do tamanho errado</p>
+<p>Mande uma medida certa e peça o resto por ela: a parede do fundo tem 8 metros. Ajusta o JSON inteiro por essa medida e monta de novo.</p>
+<p>A foto não sobe</p>
+<p>O iPhone pode salvar em HEIC, que não está na lista de formatos da ajuda do Claude. Tire um print da foto e mande o print.</p>
+<p>Ficou lento pra girar</p>
+<p>Mande: a página está pesada. Deixa as sombras e os objetos mais leves, sem mudar nenhuma medida.</p>
+<p>A conversa ficou longa demais</p>
+<p>Cada prompt devolve o arquivo inteiro, então a conversa cresce rápido. Abra uma nova, anexe o último .html e o JSON corrigido e continue do prompt em que você parou.</p>
+<p>Esqueci de medir um móvel</p>
+<p>Encoste uma folha A4 nele, tire a foto de frente e escreva: a folha tem 21 por 29,7 centímetros, estima o móvel por ela. É chute, então confira com a trena depois.</p>
+<p>Quero mostrar pra equipe</p>
+<p>Mande o arquivo .html: ele abre no navegador, com internet. Se a equipe for ver no celular, peça antes: faz a página funcionar com o dedo, na tela do celular.</p>
+<p>E o 3D Builds do Claude?</p>
+<p>É outra coisa: serve pra desenhar objetos, com arquivo pra impressão 3D. Está em beta nos planos Pro, Max e Ultra. É bom pra um suporte ou uma prateleira sob medida. Pra loja inteira, use os prompts daqui.</p>
+<p>DICA DO GUTIN</p>
+<p>Achou uma medida errada no 3D? Corrija no JSON, não no desenho, e peça pra montar de novo. Se você só pedir empurra o balcão um pouco, a próxima versão pode voltar com o balcão no lugar antigo. O texto é a planta da sua loja: guarde a última versão certa dele.</p></div><h2>Links</h2><ul class="links"><li><a href="https://www.anthropic.com/news/claude-opus-5-6">Claude Opus 5.6 e Sonnet 5.6 Anúncio oficial da Anthropic, em inglês</a><span>anthropic.com</span></li><li><a href="https://support.claude.com/en/articles/8241126-uploading-files-to-claude">Como mandar fotos e arquivos Ajuda oficial: formatos e limites</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">O que são artifacts Ajuda oficial: as páginas que o Claude cria</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/19151300-get-started-with-claude-3d-builds">Claude 3D Builds Ajuda oficial: pra objetos e impressão 3D</a><span>support.claude.com</span></li><li><a href="https://threejs.org/">three.js Biblioteca 3D grátis pro navegador</a><span>threejs.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
