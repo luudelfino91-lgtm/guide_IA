@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v87 · O efeito de vidro estilo Apple, feito com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>O efeito de vidro estilo Apple, feito com o Claude</h1><p class="meta-line"><span class="id">v87</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v87/obrigado">ver original</a></p><div class="raw"><p>Sabe aquele cartão fosco, que deixa a foto de trás aparecer embaçada? Dá pra fazer isso numa página sua, com os seus números, só conversando com o Claude.</p>
+<p>O efeito tem 4 camadas empilhadas. Aqui você entende cada uma, copia o prompt completo, pega o código pronto e aprende a conferir se o texto dá pra ler, que é onde a maioria erra.</p>
+<p>O passo a passo</p>
+<h2>01 · Entenda as 4 camadas</h2>
+<p>É só isso que faz o vidro parecer vidro</p>
+<p>1. Uma foto real. O vidro só aparece quando tem alguma coisa atrás dele. Escolha uma foto nítida, com um assunto claro: montanha, mar, a sua loja.</p>
+<p>2. Um véu escuro. Uma camada quase preta por cima da foto inteira, a 45%. É ela que faz o texto ganhar da foto.</p>
+<p>3. Um cartão fosco. Três coisas juntas: o desfoque (20px), um tom escuro (50%) e uma borda branca bem fina, mais clara em cima, como luz batendo.</p>
+<p>4. Texto branco. Mais uma cor de destaque só, usada no que importa.</p>
+<h2>02 · Separe a foto e os números</h2>
+<p>Escolha um painel pra começar</p>
+<p>Comece com três cartões. Algumas ideias: vendas, agenda, tarefas, estoque, conteúdo da semana, projetos, estudos ou uma viagem.</p>
+<p>Os números podem ir numa planilha, num print ou digitados mesmo. Os do carrossel são dados de exemplo.</p>
+<p>Pra criar e editar esse tipo de página na conversa, o Claude precisa da opção de criar e editar arquivos ligada em Settings › Capabilities. Funciona em todos os planos, inclusive no grátis.</p>
+<h2>03 · Cole o prompt completo</h2>
+<p>Numa conversa nova, com a foto e os números anexados</p>
+<p>Troque o que está entre [colchetes] e mande. É a versão completa do prompt que aparece no carrossel.</p>
+<div class="lbl2">Prompt do painel de vidro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Monte o meu painel numa página HTML só, com a foto e os números que eu anexei. O visual é de vidro fosco, no estilo da Apple.
+
+CARTÕES
+- Um cartão pra cada assunto: [vendas], [agenda] e [tarefas].
+- No topo da página, uma frase curta com o mais importante do dia, tipo &quot;Meta do dia em 82%.&quot;.
+- Cada cartão tem um título curto e um número grande, ou uma lista de até 4 itens.
+
+FUNDO
+- A minha foto na tela toda, parada enquanto a página rola.
+- Por cima dela, um véu escuro: rgba(10,14,20,.45).
+- Embuta a foto dentro do arquivo. Se não der, use o nome &quot;foto.jpg&quot; e me avise pra deixar a foto na mesma pasta.
+
+VIDRO (igual em todos os cartões)
+- Fundo rgba(20,23,26,.50).
+- backdrop-filter: blur(20px) saturate(160%), com a versão -webkit- junto, pra funcionar em Safari antigo.
+- Cantos de 28px, borda branca de 1px a 18%, e a borda de cima mais clara, a 45%.
+- Nunca ponha vidro sobre vidro: dentro do cartão, só texto, linhas e barras.
+
+TEXTO
+- Branco. O texto de apoio, branco a 85%.
+- Uma cor de destaque só, #9DB8FF, usada em um lugar por cartão, no máximo.
+- Contraste de 4,5:1 ou mais em todo texto, medido no ponto mais claro da foto atrás do cartão.
+
+TOQUE
+- Cada cartão chega crescendo de leve (de 96% a 100%), um logo depois do outro.
+- Ele encolhe um pouquinho na hora em que eu aperto.
+- Quem reduz movimento no aparelho não vê animação. Quem reduz transparência vê cartões sólidos.
+
+DADOS
+- Use só os números que eu mandei. Não invente nada: se faltar um dado, tire o cartão e me diga o que faltou.
+- Deixe todos os números juntos, num bloco só no fim do arquivo, com um comentário &quot;TROQUE AQUI&quot;.
+
+A página precisa ficar boa no celular e no computador. No fim, me diga o menor contraste que você calculou e em qual cartão.
+
+Meus números:
+[cole aqui, ou anexe a planilha]</div></div>
+<p>Quando ficar pronto, baixe o arquivo e abra no navegador. Se a foto não aparecer, salve ela com o nome foto.jpg na mesma pasta.</p>
+<h2>04 · Ou use o código pronto</h2>
+<p>Uma página inteira, já testada</p>
+<p>Quer começar de algo que já funciona? Copie o código abaixo pra um arquivo chamado painel.html, ponha a sua foto do lado com o nome foto.jpg e abra com dois cliques. Depois troque os números no bloco TROQUE AQUI, no fim do arquivo.</p>
+<p>Prefere que o Claude mexa? Cole o código na conversa e peça: troque os cartões por estes aqui.</p>
+<div class="lbl2">painel.html</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Meu painel&lt;/title&gt;
+&lt;style&gt;
+  :root {
+    --veu: rgba(10, 14, 20, .45);     /* camada 2: mais escuro = mais fácil de ler */
+    --vidro: rgba(20, 23, 26, .50);   /* camada 3: a cor do cartão */
+    --destaque: #9DB8FF;              /* camada 4: a única cor além do branco */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; padding: 48px 24px; color: #fff;
+    font: 500 17px/1.4 -apple-system, &quot;Inter&quot;, &quot;Segoe UI&quot;, sans-serif;
+  }
+  /* camada 1: a foto · camada 2: o véu escuro por cima dela */
+  body::before {
+    content: &quot;&quot;; position: fixed; inset: 0; z-index: -1;
+    background: linear-gradient(var(--veu), var(--veu)), url(&quot;foto.jpg&quot;) center / cover, #1b2430;
+  }
+  main { max-width: 1040px; margin: auto; }
+  h1 { font-size: 40px; line-height: 1.15; letter-spacing: -.02em; margin-bottom: 28px; }
+  .grade { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+  /* camada 3: o cartão fosco */
+  .cartao {
+    padding: 26px; border-radius: 28px;
+    background: var(--vidro);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-top-color: rgba(255, 255, 255, .45);   /* luz batendo em cima */
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .25);
+    transition: transform .15s ease-out;
+    animation: chegar .5s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  .cartao:active { transform: scale(.98); }
+  @keyframes chegar { from { opacity: 0; transform: scale(.96); } }
+
+  /* camada 4: texto branco e uma cor só */
+  .cartao h2 { font-size: 17px; font-weight: 600; }
+  .numero { font-size: 60px; font-weight: 400; line-height: 1.1; letter-spacing: -.03em; }
+  .detalhe { color: rgba(255, 255, 255, .85); }
+  .barra { height: 8px; margin-top: 16px; border-radius: 9px; background: rgba(255, 255, 255, .22); }
+  .barra i { display: block; height: 100%; border-radius: 9px; background: var(--destaque); }
+  ul { list-style: none; padding: 0; margin-top: 10px; }
+  li { padding: 9px 0; border-top: 1px solid rgba(255, 255, 255, .15); }
+  li:first-child { border: 0; }
+
+  /* quem desliga transparência ou movimento no aparelho recebe uma versão sólida e parada */
+  @media (prefers-reduced-transparency: reduce) {
+    .cartao { background: #1d2126; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .cartao { animation: none; transition: none; } }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;main&gt;
+  &lt;h1 id=&quot;titulo&quot;&gt;&lt;/h1&gt;
+  &lt;section class=&quot;grade&quot; id=&quot;grade&quot;&gt;&lt;/section&gt;
+&lt;/main&gt;
+&lt;script&gt;
+  // TROQUE AQUI pelos seus números. Estes são de exemplo.
+  const dados = {
+    titulo: &quot;Meta do dia em 82%.&quot;,
+    cartoes: [
+      { nome: &quot;Pedidos hoje&quot;, numero: &quot;59&quot;, detalhe: &quot;de 72 da meta&quot;, progresso: 82 },
+      { nome: &quot;Agenda&quot;, lista: [&quot;10h · Reunião com fornecedor&quot;, &quot;14h · Entrega do pedido 41&quot;, &quot;16h · Fechar o caixa&quot;] },
+      { nome: &quot;Tarefas&quot;, lista: [&quot;Responder 3 orçamentos&quot;, &quot;Repor o estoque de café&quot;, &quot;Postar o cardápio&quot;] },
+    ],
+  };
+  const criar = (tag, classe, texto) =&gt; {
+    const el = document.createElement(tag);
+    if (classe) el.className = classe;
+    if (texto) el.textContent = texto;
+    return el;
+  };
+  document.getElementById(&quot;titulo&quot;).textContent = dados.titulo;
+  dados.cartoes.forEach((c, i) =&gt; {
+    const cartao = criar(&quot;article&quot;, &quot;cartao&quot;);
+    cartao.style.animationDelay = i * 70 + &quot;ms&quot;;
+    cartao.append(criar(&quot;h2&quot;, &quot;&quot;, c.nome));
+    if (c.numero) cartao.append(criar(&quot;p&quot;, &quot;numero&quot;, c.numero));
+    if (c.detalhe) cartao.append(criar(&quot;p&quot;, &quot;detalhe&quot;, c.detalhe));
+    if (c.progresso) {
+      const barra = criar(&quot;div&quot;, &quot;barra&quot;), cheio = criar(&quot;i&quot;);
+      cheio.style.width = c.progresso + &quot;%&quot;;
+      barra.append(cheio); cartao.append(barra);
+    }
+    if (c.lista) {
+      const lista = criar(&quot;ul&quot;);
+      c.lista.forEach((t) =&gt; lista.append(criar(&quot;li&quot;, &quot;&quot;, t)));
+      cartao.append(lista);
+    }
+    document.getElementById(&quot;grade&quot;).append(cartao);
+  });
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div></div>
+<p>Pra mudar o visual, mexa só nas três linhas do começo: --veu, --vidro e --destaque.</p>
+<h2>05 · Conserte conversando</h2>
+<p>A primeira versão não sai perfeita</p>
+<p>Olhe a página e diga o que você vê. Copie a frase que combina com o seu caso:</p>
+<div class="lbl2">Frases pra consertar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">NÃO DÁ PRA LER
+Escureça o véu e confira o contraste de cada cartão.
+
+FICOU EMBAÇADO
+Troque por esta foto. (anexe uma mais nítida, com um assunto claro)
+
+FICOU SEM GRAÇA
+Clareie um pouco a borda e dê mais espaço entre os cartões.
+
+MUITA INFORMAÇÃO
+Deixe tudo branco e o destaque só na meta do dia.
+
+A FOTO NÃO APARECEU
+A foto não carregou. Embuta ela dentro do arquivo HTML.</div></div>
+<h2>06 · Confira se dá pra ler</h2>
+<p>A checagem que quase ninguém faz</p>
+<p>Contraste é a diferença entre a cor do texto e a cor de trás. O mínimo pra texto pequeno é 4,5:1, o valor que a Apple usa como guia. Com foto no fundo, o que vale é o ponto mais claro atrás do cartão.</p>
+<p>O código deste guia foi medido assim: o texto branco deu 8,5:1 sobre a foto da montanha e 7,5:1 sobre uma foto toda branca, que é o pior caso. Mudou o véu ou o vidro? Meça de novo com este prompt:</p>
+<div class="lbl2">Prompt da checagem</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Confira a leitura do meu painel antes de eu usar.
+
+1. Pra cada cartão, ache o ponto mais claro da foto que fica atrás dele. Some o véu e o tom do vidro e calcule o contraste do texto branco e do texto de apoio com a cor que sobra.
+2. Me mostre uma tabela: cartão, texto, contraste, passou ou não. O mínimo é 4,5:1.
+3. Refaça a conta com o pior caso possível: uma foto toda branca.
+4. Se algum texto não passar, escureça primeiro o véu, de 5 em 5 pontos. Se ele chegar a 65% e ainda não passar, escureça o cartão.
+5. Me devolva a página corrigida e diga o que mudou.</div></div>
+<p>Depois, o teste de verdade: abra no celular, na rua, no sol. Se der pra ler lá, tá pronto.</p>
+<p>Os 4 erros e as regras
+Erro 1: nada atrás do vidro</p>
+<p>Com fundo liso, o desfoque não tem o que desfocar, e o cartão vira uma caixa cinza. Ponha uma foto ou, no mínimo, um degradê com cores diferentes.</p>
+<p>Erro 2: vidro sobre vidro</p>
+<p>Um cartão de vidro dentro do outro embaça tudo e some com a borda. Fique numa camada fosca só. Dentro dela, separe com linhas finas.</p>
+<p>Erro 3: texto cinza apagado</p>
+<p>Cinza claro em cima de foto some. Use branco, e branco a 85% no texto de apoio. Quer dar menos destaque? Diminua o tamanho, não a cor.</p>
+<p>Erro 4: cor em todo lugar</p>
+<p>Verde, rosa e amarelo no mesmo cartão brigam com a foto. Branco primeiro, uma cor de destaque só.</p>
+<p>O que a Apple recomenda</p>
+<p>Está no guia de design dela: usar o vidro líquido com moderação; deixar ele pra botões, menus e barras, com o conteúdo em materiais mais foscos; pensar numa camada escura de 35% atrás do vidro transparente quando a foto é clara; e usar material mais grosso quando o texto precisa de contraste. O nosso cartão segue a ideia do material fosco. É um efeito parecido, feito em página da web, não o vidro oficial dos aparelhos dela.</p>
+<p>O vidro sumiu?</p>
+<p>Veja se o elemento em volta do cartão tem opacity menor que 1, filter ou outro backdrop-filter. Qualquer um deles corta a foto de trás, e o cartão fica sem nada pra desfocar. Diga isso ao Claude, que ele acha.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece pela foto, não pelos cartões. Foto com um assunto só e pouca bagunça deixa qualquer painel bonito. E quando estiver na dúvida entre mais transparente e mais fácil de ler, escolha o mais fácil de ler: painel é pra bater o olho e entender.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.ai">Claude Site oficial</a><span>claude.ai</span></li><li><a href="https://developer.apple.com/design/human-interface-guidelines/materials">Materiais e vidro, nas regras da Apple Human Interface Guidelines, em inglês</a><span>developer.apple.com</span></li><li><a href="https://developer.apple.com/design/human-interface-guidelines/accessibility">Contraste e leitura, nas regras da Apple Human Interface Guidelines, em inglês</a><span>developer.apple.com</span></li><li><a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/backdrop-filter">Como funciona o desfoque (backdrop-filter) Documentação da MDN, em inglês</a><span>developer.mozilla.org</span></li><li><a href="https://webaim.org/resources/contrastchecker/">Calculadora de contraste WebAIM, grátis, em inglês</a><span>webaim.org</span></li><li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">O que são artefatos Central de ajuda do Claude</a><span>support.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

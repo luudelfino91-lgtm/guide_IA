@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>v81 · Monte o seu personal trainer com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Monte o seu personal trainer com o Claude</h1><p class="meta-line"><span class="id">v81</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/v81/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: você descreve o app, o Claude escreve o código e no fim sobra um arquivo que abre no navegador. Nele você escolhe o exercício, põe a sua altura, solta o vídeo da série e vê o esqueleto desenhado em cima de você, com uma nota de 0 a 100 pra cada repetição.</p>
+<p>Quem faz o quê: não é o Claude que assiste ao seu vídeo. Ele monta o app. Quem acha o corpo na imagem é o MediaPipe Pose Landmarker, uma ferramenta gratuita do Google que marca 33 pontos do corpo em cada quadro. O resto é conta: ângulo, tempo e distância.</p>
+<p>O vídeo não sai do seu aparelho. A análise roda dentro do navegador. Só o programa do Google é baixado da internet quando você abre o app.</p>
+<p>Um aviso importante: as medidas são aproximadas. Uma câmera só não vê profundidade, e roupa larga ou parte do corpo fora do quadro atrapalham. O app não sabe quanto peso você pegou nem se você tem alguma lesão. Isto não é orientação de saúde e não substitui um profissional de educação física. Sentiu dor, pare e procure um.</p>
+<p>Passo a passo</p>
+<h2>01 · Abra o Claude Code numa pasta vazia</h2>
+<p>É a parte do Claude que cria arquivos no seu computador</p>
+<p>Baixe o app do Claude para computador, entre na sua conta e clique na aba Code. Crie uma pasta nova, por exemplo meu-treino, e escolha essa pasta antes de mandar a primeira mensagem, com a opção de rodar no seu computador (Local).</p>
+<p>O Claude Code vem nos planos pagos do Claude. O plano grátis não inclui.</p>
+<h2>02 · Cole o prompt completo</h2>
+<p>Copie inteiro, não precisa mudar nada</p>
+<p>Ele parece longo porque já responde o que o Claude teria que adivinhar: como contar a repetição, como transformar pixel em centímetro e o que vale ponto na nota.</p>
+<div class="lbl2">Prompt pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cria um app de análise de treino num arquivo só, index.html, em português, que eu abro com dois cliques no Chrome. Não tem servidor e o vídeo nunca sai do meu aparelho.
+
+TELA
+1. Exercício (botões): agachamento, levantamento terra, supino, desenvolvimento, flexão, rosca direta e remada (filmar de lado) e barra fixa (filmar de costas). Ao escolher, mostra como posicionar o celular.
+2. Minha altura em cm.
+3. Área pra soltar ou escolher um vídeo de até 60 segundos, e o botão Analisar com barra de progresso.
+Visual escuro, letras grandes, bom de usar no celular também.
+
+COMO ANALISAR
+- Usa o MediaPipe Pose Landmarker pra web (pacote @mediapipe/tasks-vision, versão fixa, pelo CDN jsdelivr; modelo &quot;full&quot; do Google; runningMode VIDEO; uma pessoa). Se a placa de vídeo falhar, tenta com delegate CPU.
+- Percorre o vídeo a 30 quadros por segundo: avança o currentTime, espera o evento seeked, desenha no canvas e pede os 33 pontos. O tempo enviado ao modelo tem que ser sempre crescente, inclusive no segundo vídeo.
+- Usa o lado do corpo mais visível. Suaviza os pontos com média móvel de 5 quadros.
+- Se o corpo não aparecer em pelo menos 80% dos quadros, avisa e não dá nota.
+
+PIXEL EM CENTÍMETRO
+- Soma, em pixels, tronco (ombro ao quadril) + coxa (quadril ao joelho) + canela (joelho ao tornozelo) e usa a mediana dos quadros. Essa soma é mais ou menos 78% da altura da pessoa. Daí sai quantos centímetros vale cada pixel.
+- Se as pernas não aparecerem, mostra só ângulos e tempos, sem centímetros.
+- Escreve na tela que as medidas são aproximadas.
+
+COMO CONTAR AS REPETIÇÕES
+- Ângulo principal: joelho no agachamento; quadril (ombro, quadril e joelho) no levantamento terra; cotovelo nos outros.
+- Transforma esse ângulo numa curva de 0 (posição inicial) a 1 (fim da primeira fase), usando os percentis 5 e 95. Atenção: no desenvolvimento e no terra, a posição inicial é com a articulação dobrada; nos outros, esticada.
+- Conta uma repetição quando a curva passa de 0,7 e depois volta abaixo de 0,3.
+- Mede três tempos: subida, pausa e descida. Cada fase vai até onde a velocidade da curva cai abaixo de 10% do pico dela. No agachamento, no supino e na flexão a descida vem primeiro; nos outros, a subida.
+- Se o ângulo variar menos de 35 graus no vídeo todo, avisa que não achou repetição.
+
+NOTA DE 0 A 100 POR REPETIÇÃO
+- 30 pontos: amplitude, comparada com a maior amplitude desta série.
+- 30 pontos: descida controlada. Cheio a partir de 1,5 segundo, zero em 0,5 segundo.
+- 40 pontos: postura, com a regra certa pra cada exercício. Na rosca, tronco parado e cotovelo colado no corpo. Na remada, tronco parado. Na barra fixa, corpo sem balanço e os dois lados subindo juntos. No agachamento e no terra o tronco se inclina de propósito, então não desconta a inclinação: compara com as outras repetições. Nos demais, propõe a regra e me explica.
+- Deixa todos os limites juntos no começo do código, com comentário, pra eu mudar fácil. São pontos de partida, não verdade absoluta.
+
+RESULTADO
+- O vídeo com o esqueleto desenhado por cima, com play, pausa e câmera lenta.
+- O gráfico da curva ao longo do tempo, com cada repetição marcada.
+- Uma tabela: repetição, subida, pausa, descida, nota e onde perdeu ponto.
+- Uma frase só com a principal coisa pra corrigir, em linguagem simples.
+- No rodapé: &quot;Medidas aproximadas. Não é orientação de saúde e não substitui um profissional de educação física.&quot;
+
+ANTES DE ME ENTREGAR
+- Testa a contagem e os tempos com uma curva inventada de 3 repetições com tempos conhecidos, nos 8 exercícios, e me mostra o que deu.
+- Depois me pede um vídeo meu de teste e a minha altura.
+- Se algo não der pra medir com confiança, fala na tela em vez de chutar.</div></div>
+<p>O Claude pede permissão antes de criar arquivos e rodar comandos. Leia e aprove. Quando terminar, abra o index.html com dois cliques. Precisa de internet, porque o programa do Google é baixado na hora.</p>
+<h2>03 · Filme uma série curta</h2>
+<p>É daqui que sai metade da qualidade</p>
+<p>De lado: agachamento, terra, supino, desenvolvimento, flexão, rosca e remada. De costas: barra fixa.</p>
+<p>Celular parado, apoiado na altura do quadril, na vertical ou na horizontal, o que couber o corpo todo. Da cabeça aos pés no quadro, do começo ao fim.</p>
+<p>Só você na imagem. Se alguém passar na frente, o programa pode pular pra outra pessoa. Boa luz e roupa que contraste com o fundo ajudam bastante.</p>
+<p>De 3 a 8 repetições já bastam. Comece e termine com um segundo parado na posição inicial.</p>
+<h2>04 · Confira antes de confiar</h2>
+<p>Três testes de um minuto</p>
+<p>O esqueleto gruda em você? Veja em câmera lenta. Se os pontos pulam, o problema é o vídeo: luz, ângulo ou alguma parte escondida.</p>
+<p>A contagem bate? Conte as repetições você mesmo e compare.</p>
+<p>O tempo bate? Cronometre uma descida no próprio vídeo. Uma diferença de um ou dois décimos é normal. Se vier muito mais que isso, use o prompt de conserto do passo seguinte.</p>
+<h2>05 · Ajuste com estes prompts</h2>
+<p>Mande na mesma conversa em que o app foi criado</p>
+<p>Troque o que está entre [colchetes].</p>
+<div class="lbl2">Prompts pra mandar depois</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">CONTAGEM ERRADA
+O app contou [5] repetições e eu fiz [6]. Mostra a curva com os pontos em que cada repetição começou e terminou, me diz qual ficou de fora e por quê, e corrige sem quebrar os outros exercícios. Roda de novo o teste com a curva inventada.
+
+EXERCÍCIO NOVO
+Adiciona o exercício [elevação lateral], filmado [de frente]. Antes de escrever o código, me diz qual ângulo você vai usar, qual é a posição inicial, o que vem primeiro (subida ou descida) e quais regras de postura entram na nota.
+
+HISTÓRICO
+Guarda cada análise no próprio navegador (data, exercício, notas e tempos, sem o vídeo) e cria uma tela de histórico por exercício, com botão pra apagar tudo e pra baixar em CSV.
+
+NOTA MAIS EXIGENTE
+Meu treinador pediu descida de [3] segundos em [rosca direta]. Muda o limite só desse exercício e me mostra a linha que você mudou.</div></div>
+<h2>06 · Leia o resultado do jeito certo</h2>
+<p>Um exemplo inventado, pra você entender a tabela</p>
+<p>Imagine uma rosca direta com 3 repetições. Na primeira a descida durou 1,8 segundo, na segunda 0,6 e na terceira 1,1. Com a amplitude e a postura iguais, as notas saem 100, 73 e 88. O que derrubou a segunda foi só a pressa na descida.</p>
+<p>É isso que vale olhar: qual fase perdeu ponto e se ela se repete em outros exercícios. O número sozinho diz pouco. Se tiver um treinador, mostre a tabela e o vídeo pra ele e ajuste os limites com o que ele falar.</p>
+<p>Se algo der errado
+O app abre, mas não analisa</p>
+<p>Confira a internet e tente no Chrome atualizado. Se continuar, copie a mensagem de erro inteira e cole pro Claude.</p>
+<p>O vídeo do iPhone não abre</p>
+<p>Alguns vídeos vêm num formato que o navegador não lê. Peça: converte este vídeo da pasta pra MP4 H.264 sem mudar a duração.</p>
+<p>Está muito lento</p>
+<p>Corte o vídeo pra deixar só a série ou peça uma opção mais rápido, com 15 quadros por segundo. A medida do tempo fica menos fina.</p>
+<p>Quer usar no celular</p>
+<p>O app é um arquivo do computador. O caminho mais simples é filmar no celular, passar o vídeo pro computador e analisar lá.</p>
+<p>DICA DO GUTIN</p>
+<p>Não peça pro Claude melhorar o app de forma vaga. Mande o que você viu e o que esperava: contou 5, eu fiz 6. Com um exemplo concreto, ele acha o erro muito mais rápido.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/desktop-quickstart">App do Claude: aba Code Documentação oficial do Claude Code</a><span>code.claude.com</span></li><li><a href="https://claude.com/pricing">Planos do Claude Onde o Claude Code está incluído</a><span>claude.com</span></li><li><a href="https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker">MediaPipe Pose Landmarker A ferramenta gratuita do Google que acha os 33 pontos</a><span>developers.google.com</span></li><li><a href="https://www.instagram.com/p/DhdR01Fm-wy/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
