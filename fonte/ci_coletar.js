@@ -16,6 +16,17 @@ const fs = require('fs'), path = require('path');
   await page.evaluate(`window.__CI = true; window.__DESDE = ${JSON.stringify(ultimo)};`);
   await page.evaluate(script);
   const res = await page.evaluate('window.__RESULT');
+  // Buracos na sequência: IDs que davam 404 quando a coleta passou e podem ter sido publicados depois.
+  const reg = JSON.parse(fs.readFileSync(path.join(__dirname, 'registry.json'), 'utf8'));
+  const buracos = [];
+  for (let id = 'a10'; id !== ultimo; id = +id.slice(1) >= 99 ? String.fromCharCode(id.charCodeAt(0) + 1) + '10' : id[0] + (+id.slice(1) + 1)) if (!reg[id]) buracos.push(id);
+  if (res && buracos.length) {
+    await page.evaluate(`window.__TESTE_IDS = ${JSON.stringify(buracos)};`);
+    await page.evaluate(script);
+    const achados = (await page.evaluate('window.__COLETA')).filter((g) => g && !g.erro && g.texto && g.titulo);
+    res.guias.push(...achados);
+    console.log(`Buracos testados: ${buracos.join(', ')} | recuperados: ${achados.map((g) => g.id).join(', ') || 'nenhum'}`);
+  }
   await browser.close();
   if (!res) { console.error('ERRO: coleta não devolveu resultado'); process.exit(3); }
   fs.writeFileSync(saida, JSON.stringify(res));

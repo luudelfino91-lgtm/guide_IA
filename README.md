@@ -29,7 +29,7 @@ Os IDs seguem uma sequência: `a10 … a99, b10 … b99, …`. Cada letra vai de
 O fluxo `.github/workflows/atualizar.yml` é agendado para 06:17 e 18:17 (Brasília; o GitHub pode atrasar algumas horas), ou na hora em *Actions → Atualizar guias → Run workflow*:
 
 1. Descobre o maior ID arquivado (`python3 fonte/arquivar.py --ultimo`).
-2. Abre um Chrome sem tela, roda `fonte/coletar.js` e coleta **só os IDs seguintes**. Nada do que já existe é reprocessado.
+2. Abre um Chrome sem tela, roda `fonte/coletar.js` e coleta **só os IDs seguintes**. Nada do que já existe é reprocessado. IDs que faltam no meio da sequência são testados de novo, caso tenham sido publicados depois.
 3. Se houver guias novos: gera as fichas, atualiza o índice, os temas e as páginas de apresentação, roda a verificação e faz o commit.
 4. Se não houver, termina sem alterar nada.
 
