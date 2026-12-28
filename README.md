@@ -16,17 +16,17 @@ Créditos: Avora AI / @gut1n. Arquivo pessoal para estudo; os PDFs originais nã
 | Caminho | Conteúdo |
 |---|---|
 | `index.html` | Portfólio com busca, filtros por tema e visualizador das fichas. Abre direto no navegador. |
-| `fichas/<id>.html` | Uma ficha por guia (texto integral, prompts, links). Hoje: de `a10` até `o43` (1.294 guias). |
+| `fichas/<id>.html` | Uma ficha por guia (texto integral, prompts, links). Hoje: de `a10` até <!--ULTIMO-->`v96`<!--/ULTIMO--> (<!--TOTAL-->1.976<!--/TOTAL--> guias). |
 | `paginas-de-apresentacao.md` | Texto da página pública de cada guia (a "promessa" e o que ele contém). |
 | `assets/` | Design system (`theme.css`) e fontes locais. Ver `DESIGN-SYSTEM.md`. |
 | `fonte/` | Dados e scripts que geram tudo acima. |
 | `ATUALIZAR.md` | Passo a passo da atualização manual. |
 
-Os IDs seguem uma sequência: `a10 … a99, b10 … b99, …, o43`. Cada letra vai de 10 a 99 e o próximo ID depois de `x99` é `y10`.
+Os IDs seguem uma sequência: `a10 … a99, b10 … b99, …`. Cada letra vai de 10 a 99 e o próximo ID depois de `x99` é `y10`.
 
-## Atualização automática (todo dia)
+## Atualização automática (duas vezes por dia)
 
-O fluxo `.github/workflows/atualizar.yml` roda todos os dias às 06:17 (Brasília), ou na hora em *Actions → Atualizar guias → Run workflow*:
+O fluxo `.github/workflows/atualizar.yml` é agendado para 06:17 e 18:17 (Brasília; o GitHub pode atrasar algumas horas), ou na hora em *Actions → Atualizar guias → Run workflow*:
 
 1. Descobre o maior ID arquivado (`python3 fonte/arquivar.py --ultimo`).
 2. Abre um Chrome sem tela, roda `fonte/coletar.js` e coleta **só os IDs seguintes**. Nada do que já existe é reprocessado.

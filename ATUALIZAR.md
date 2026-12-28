@@ -6,7 +6,7 @@ Os guias novos da Avora AI saem em sequência (…, j99, **k10**, k11, …). O a
 e o `index.html` é o portfólio com busca. Atualizar = coletar o que saiu depois do último ID e regerar. São 4 passos.
 
 <!--ESTADO-->
-> **Estado em 27/12/2026:** o arquivo tem **1976 guias; o maior ID é `v96`**. A próxima coleta parte de `v96` (já gravado em `coletar.js`).
+> **Estado em 28/12/2026:** o arquivo tem **1976 guias; o maior ID é `v96`**. A próxima coleta parte de `v96` (já gravado em `coletar.js`).
 <!--/ESTADO-->
 
 ## O que você precisa
@@ -26,7 +26,7 @@ O `coletar.js` já descobre sozinho o fim da série. Se quiser conferir à mão,
 
 **Você não precisa informar de onde partir:** o `ULTIMO_ARQUIVADO` do `coletar.js` é reescrito automaticamente pelo `arquivar.py --importar` com o maior ID arquivado (confira com `python3 -I arquivar.py --ultimo`). Para forçar outro ponto, defina `window.__DESDE = 'k50'` no Console antes de colar o script.
 
-O script testa o ID seguinte ao último arquivado (hoje k74), depois k75… e passa sozinho para a letra seguinte (k10…); para quando encontra 3 IDs seguidos inexistentes.
+O script testa o ID seguinte ao último arquivado (o `ESTADO` acima mostra qual é), depois o próximo, e passa sozinho para a letra seguinte (`x99` → `y10`); para quando encontra 3 IDs seguidos inexistentes.
 Ele extrai o texto exatamente como aparece na tela, com o CSS do site (foi validado contra o `raw_j13.json` existente: texto, links, `ig` e `utm` idênticos).
 
 ## Passo 3 — importar no repositório
@@ -48,7 +48,7 @@ e ajuste à mão o que ficar torto; depois rode `python3 -I gerar_indice.py` par
 ```
 python3 -I arquivar.py --teste        # tem que terminar com "diferentes: 0"
 cd .. && git status                    # fichas/ novas, index.html, registry.json, temas.json, data/raw_*.json
-git add -A && git commit -m "Adiciona j14-k73" && git push
+git add -A && git commit -m "Adiciona novos guias" && git push
 ```
 Abra `index.html` no navegador e busque por um guia novo (ex.: `GTA 6`, `k44`). Se o site estiver no GitHub Pages, a atualização aparece em 1–2 minutos.
 

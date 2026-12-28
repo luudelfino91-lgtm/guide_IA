@@ -139,7 +139,7 @@ def maior_id(reg):
     return max(reg, key=lambda k: (k[0], int(k[1:])))
 
 def atualizar_ponteiros(reg):
-    """Grava o maior ID arquivado em coletar.js e ATUALIZAR.md: a próxima coleta parte dele, sem refazer nada."""
+    """Grava o maior ID arquivado em coletar.js, ATUALIZAR.md e README.md: a próxima coleta parte dele, sem refazer nada."""
     ult = maior_id(reg); data = datetime.date.today().strftime('%d/%m/%Y')
     p = os.path.join(AQUI, 'coletar.js'); t = open(p).read()
     t = re.sub(r"(const ULTIMO_ARQUIVADO = (?:window\.__DESDE \|\| )?)'[a-z]\d+'", lambda m: m.group(1) + "'%s'" % ult, t)
@@ -149,6 +149,11 @@ def atualizar_ponteiros(reg):
         t = open(p).read()
         t = re.sub(r"<!--ESTADO-->[\s\S]*?<!--/ESTADO-->", "<!--ESTADO-->\n> **Estado em %s:** o arquivo tem **%d guias; o maior ID é `%s`**. A próxima coleta parte de `%s` (já gravado em `coletar.js`).\n<!--/ESTADO-->" % (data, len(reg), ult, ult), t)
         t = re.sub(r"\(hoje `[a-z]\d+`\)", "(hoje `%s`)" % ult, t); open(p, 'w').write(t)
+    p = os.path.join(RAIZ, 'README.md')
+    if os.path.exists(p):
+        t = open(p).read()
+        t = re.sub(r"<!--ULTIMO-->.*?<!--/ULTIMO-->", "<!--ULTIMO-->`%s`<!--/ULTIMO-->" % ult, t)
+        t = re.sub(r"<!--TOTAL-->.*?<!--/TOTAL-->", "<!--TOTAL-->%s<!--/TOTAL-->" % format(len(reg), ',').replace(',', '.'), t); open(p, 'w').write(t)
     return ult
 
 def importar(caminho):
