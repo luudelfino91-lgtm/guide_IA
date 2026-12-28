@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>w23 · Edição de vídeo no automático com o Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Edição de vídeo no automático com o Claude Code</h1><p class="meta-line"><span class="id">w23</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/w23/obrigado">ver original</a></p><div class="raw"><p>Este guia te leva do zero ao primeiro vídeo editado pelo Claude Code: ele separa a melhor versão de cada frase, corta, põe legenda no tempo da fala, anima os textos e exporta o MP4.</p>
+<p>Como funciona de verdade: o Claude não assiste ao vídeo como a gente. Ele lê a transcrição da sua fala, olha imagens tiradas do vídeo e comanda programas gratuitos no seu computador. O FFmpeg corta e exporta. O Whisper transcreve. O HyperFrames cria as legendas e as animações.</p>
+<p>A parte chata é a instalação, e ela é uma vez só. Depois disso, cada vídeo novo é soltar o arquivo na pasta e mandar os pedidos. O automático é o trabalho braçal: quem aprova os cortes e o resultado é você.</p>
+<p>Passo a passo</p>
+<h2>01 · Instale o app do Claude e abra a aba Code</h2>
+<p>Mac ou Windows</p>
+<p>Baixe o app no site oficial (link no fim do guia), entre na sua conta e clique em Code, no alto da barra lateral. O Claude Code já vem junto.</p>
+<p>A aba Code pede um plano pago: Pro, Max, Ultra, Team ou Enterprise.</p>
+<h2>02 · Monte a pasta do projeto</h2>
+<p>Um lugar pra cada coisa</p>
+<p>Crie uma pasta chamada Editor de vídeo e, dentro dela, outras três: Bruto (os vídeos originais), Referências (3 Reels que você gosta) e Exportados (os vídeos prontos).</p>
+<p>Na aba Code, clique no seletor de ambiente, embaixo da caixa de mensagem, e escolha a opção do grupo Local. Ao lado, clique em Open folder… e selecione a pasta Editor de vídeo.</p>
+<h2>03 · Instale o Node.js e o FFmpeg no Mac</h2>
+<p>Usa Windows? Pule pro próximo passo</p>
+<p>O Node.js é o programa que faz o HyperFrames rodar. Baixe o instalador em nodejs.org e siga as telas. O npm vem junto. Precisa ser a versão 22.19 ou mais nova.</p>
+<p>Pro FFmpeg, o caminho mais simples é o Homebrew, um instalador gratuito de programas pro Mac (link no fim). Com ele instalado, abra o Terminal e rode o primeiro comando. Os outros três só mostram as versões, pra você confirmar que deu certo.</p>
+<div class="lbl2">Terminal do Mac</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">brew install ffmpeg
+node -v
+npm -v
+ffmpeg -version</div></div>
+<h2>04 · Instale o Node.js e o FFmpeg no Windows</h2>
+<p>Usa Mac? Pule pro próximo passo</p>
+<p>Abra o PowerShell (procure por ele no menu Iniciar) e rode os dois comandos, um de cada vez. O winget é o instalador de programas da Microsoft.</p>
+<p>Quando terminar, feche o PowerShell e abra de novo. Aí confira com node -v, npm -v e ffmpeg -version: cada um tem que mostrar um número de versão, e o do Node.js precisa ser 22.19 ou maior.</p>
+<div class="lbl2">PowerShell</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">winget install OpenJS.NodeJS.LTS
+winget install Gyan.FFmpeg</div></div>
+<h2>05 · Instale o HyperFrames</h2>
+<p>Uma vez só, dentro da pasta</p>
+<p>Feche o app do Claude por completo e abra de novo, pra ele enxergar os programas que você instalou. Abra a sessão na pasta Editor de vídeo e aperte Ctrl junto com a tecla do acento grave (a crase). Abre um terminal já dentro da pasta certa.</p>
+<p>Rode o primeiro comando. Ele mostra uma lista: marque Core Skills e, quando perguntar o programa, Claude Code. A barra de espaço marca e o Enter confirma.</p>
+<p>O segundo comando confere se está tudo no lugar. Se aparecer algum problema, copie o texto inteiro e peça pro Claude resolver. No fim, abra uma sessão nova na mesma pasta.</p>
+<div class="lbl2">Terminal, dentro da pasta</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add heygen-com/hyperframes
+npx hyperframes doctor</div></div>
+<h2>06 · Faça um teste de 5 segundos</h2>
+<p>Antes de mexer no seu vídeo</p>
+<p>Este pedido cria um vídeo curtinho só pra provar que a instalação funciona. Se o arquivo aparecer na pasta Exportados, está tudo pronto.</p>
+<div class="lbl2">Pedido 1: teste</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use /hyperframes e crie um vídeo vertical de 5 segundos (1080×1920) com o texto &quot;Meu primeiro vídeo&quot; entrando no centro da tela, fundo escuro e letra grande. Confira se não tem erro e exporte como teste.mp4 na pasta Exportados.</div></div>
+<h2>07 · Ensine o seu estilo</h2>
+<p>Com os 3 Reels da pasta Referências</p>
+<p>Vale usar Reels seus que deram certo ou de quem você admira. A ideia é aprender ritmo, tamanho de letra e jeito de cortar, não copiar o vídeo de ninguém.</p>
+<div class="lbl2">Pedido 2: estilo</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Analise os 3 vídeos da pasta Referências. Use o FFmpeg pra tirar imagens ao longo de cada um e medir os cortes.
+
+Compare os cortes, as legendas e as cores:
+- de quanto em quanto tempo a imagem muda
+- onde fica a legenda, quantas palavras por vez, tamanho, cor e destaque
+- as cores e o tipo de letra dos títulos
+- como o vídeo abre nos 3 primeiros segundos
+
+Salve as regras que se repetem no arquivo estilo.md, em frases curtas. O que aparecer em só um vídeo, deixe de fora. Não copie texto, logo nem imagem das referências.</div></div>
+<h2>08 · Peça a lista de cortes</h2>
+<p>Nada é cortado ainda</p>
+<p>Coloque o seu vídeo na pasta Bruto com o nome video.mp4 (se for .mov, troque no pedido). Comece com um vídeo curto, de até 2 minutos.</p>
+<p>O detalhe que mais dá problema: sem aviso, o HyperFrames transcreve com um modelo que só entende inglês. Por isso o pedido fala do idioma e do modelo.</p>
+<div class="lbl2">Pedido 3: lista de cortes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Transcreva o vídeo Bruto/video.mp4 em português, com o tempo de cada palavra. Use o comando de transcrição do HyperFrames com --language pt e --model medium. Se faltar o Whisper, instale e me avise.
+
+Depois encontre as frases que eu repeti, os começos errados e as pausas maiores que meio segundo. Fique com a melhor versão de cada frase.
+
+Me mostre os cortes antes de mudar qualquer coisa, numa tabela com: início, fim, o que eu falo e se fica ou sai. Não mexa no arquivo original.</div></div>
+<h2>09 · Aprove e mande cortar</h2>
+<p>Você decide o que fica</p>
+<p>Leia a tabela e corrija em português mesmo, tipo a frase 4 fica ou tira a segunda versão da frase 7. Quando estiver do seu jeito, mande este pedido:</p>
+<div class="lbl2">Pedido 4: corte</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Cortes aprovados. Corte o vídeo com o FFmpeg e salve como corte.mp4 na pasta principal, em 1080×1920.
+
+Regras:
+- nunca corte no meio de uma palavra: deixe uma folga curtinha antes e depois
+- suavize o som em cada emenda, pra não dar estalo
+- mantenha a imagem e a voz sincronizadas
+
+No fim, transcreva o corte.mp4 de novo e confira se nenhuma frase aprovada sumiu.</div></div>
+<h2>10 · Ponha as legendas e o movimento</h2>
+<p>Sempre depois do corte</p>
+<p>A legenda é marcada no tempo do vídeo. Se você legendar antes e cortar depois, ela sai do lugar. Por isso a ordem é esta.</p>
+<div class="lbl2">Pedido 5: legendas e animação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use /hyperframes no corte.mp4, seguindo o estilo.md.
+
+Legendas: 3 a 5 palavras por vez, com destaque na palavra falada, sincronizadas com a transcrição do vídeo já cortado. Revise os nomes e os acentos. Deixe a legenda longe do rosto e da parte de baixo da tela, onde ficam os botões do Instagram.
+
+Movimento: um título nos 3 primeiros segundos e, no máximo, 3 textos curtos nos pontos mais importantes. Sem efeito em cima do meu rosto.
+
+Não mude os cortes nem o áudio. Me mostre a prévia antes de exportar.</div></div>
+<h2>11 · Veja 10 segundos no celular</h2>
+<p>Antes de exportar tudo</p>
+<p>Mande os 10 segundos pro celular e assista com som. Confira três coisas: a abertura prende, as legendas dão pra ler e o áudio está no tempo da boca.</p>
+<p>Pra corrigir, peça uma mudança por vez e diga o valor exato: legenda 20% maior funciona melhor que legenda melhor.</p>
+<div class="lbl2">Pedido 6: prévia</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Exporte só os 10 primeiros segundos, em qualidade de rascunho, como previa.mp4 na pasta Exportados.</div></div>
+<h2>12 · Exporte o vídeo final</h2>
+<p>Pronto pra postar</p>
+<p>Gostou da prévia? Então falta só um pedido:</p>
+<div class="lbl2">Pedido 7: exportação</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Exporte o vídeo completo em MP4, 9:16, 1080×1920, na melhor qualidade, como video_final.mp4 na pasta Exportados. Depois confira: duração, som do começo ao fim, nenhuma tela preta e legenda batendo com a fala. Me conte o que conferiu.</div></div>
+<p>Erros comuns e como resolver
+&quot;npx&quot; ou &quot;ffmpeg&quot; não encontrado</p>
+<p>O programa não foi instalado ou o app abriu antes dele. Feche o Claude por completo, abra de novo e rode npx hyperframes doctor no terminal.</p>
+<p>O /hyperframes não aparece</p>
+<p>Abra uma sessão nova na mesma pasta em que você instalou. Se continuar, rode npx hyperframes skills check no terminal.</p>
+<p>A legenda saiu em inglês ou sem sentido</p>
+<p>Faltou o idioma. Peça: transcreva de novo com --language pt e --model medium.</p>
+<p>A legenda está fora do tempo</p>
+<p>Ela foi feita em cima do vídeo bruto. Peça pra transcrever o corte.mp4 e refazer a sincronia.</p>
+<p>A exportação falhou ou está lenta</p>
+<p>Rode npx hyperframes doctor e mande o texto do erro pro Claude. Pra testar mais rápido, peça qualidade de rascunho.</p>
+<p>E se eu preferir o Remotion?</p>
+<p>Ele também funciona com o Claude Code e monta os vídeos em React, um jeito de programar páginas. É grátis pra pessoa física e pra empresa de até 3 pessoas; acima disso, pede licença paga. O HyperFrames é aberto (licença Apache 2.0) e libera o uso comercial.</p>
+<p>DICA DO GUTIN</p>
+<p>No primeiro vídeo, vá pedido por pedido. Quando o resultado ficar do seu jeito, peça: salve este processo como uma skill chamada editar-video. No próximo, você solta o arquivo na pasta Bruto, chama a skill e só aprova os cortes.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/download">Baixar o app do Claude Site oficial</a><span>claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Primeiros passos na aba Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://nodejs.org/en/download">Node.js Site oficial</a><span>nodejs.org</span></li><li><a href="https://brew.sh">Homebrew Instalador de programas pro Mac</a><span>brew.sh</span></li><li><a href="https://hyperframes.heygen.com/guides/with-claude-code">HyperFrames com o Claude Code Documentação oficial</a><span>hyperframes.heygen.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames Projeto aberto no GitHub</a><span>github.com</span></li><li><a href="https://www.remotion.dev/docs/ai/skills">Remotion: skills Documentação oficial</a><span>remotion.dev</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

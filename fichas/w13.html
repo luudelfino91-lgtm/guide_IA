@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>w13 · 8 skills grátis pra ensinar o Claude a animar</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>8 skills grátis pra ensinar o Claude a animar</h1><p class="meta-line"><span class="id">w13</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/w13/obrigado">ver original</a></p><div class="raw"><p>Skill é um pacote de instruções que o Claude lê antes de trabalhar. Com a skill certa, ele já sabe quais regras seguir pra fazer vídeo, site com movimento ou cena 3D, e você não precisa explicar tudo no pedido.</p>
+<p>Aqui estão os 8 comandos do carrossel e um primeiro pedido pra cada um. Não instale as oito de uma vez: escolha pela lista abaixo e comece com uma.</p>
+<p>Quero um vídeo: HyperFrames (1) ou Remotion (4). Quero um site que se mexe: GSAP (2), Transitions.dev (6) ou Genjutsu (7). Quero 3D: three.js (3). Já tenho a animação e ela está sem graça: Motion Design (5). Quero acertar o visual antes: Design DNA (8).</p>
+<p>Custos: as 8 skills são grátis. O Claude Code pede um plano pago do Claude ou créditos de API. O Remotion tem uma regra pra empresas, explicada no item 4.</p>
+<p>Prepare e escolha a sua</p>
+<h2>01 · Antes de começar</h2>
+<p>Uma vez só, uns minutos</p>
+<p>Você precisa do Claude Code e do Node, um programa grátis (versão 22.20 ou mais nova). O link dos dois está no fim do guia.</p>
+<p>Crie uma pasta pro projeto e abra o Terminal nela. Cole o comando da skill e aperte Enter. Se ele perguntar pra qual ferramenta instalar, marque Claude Code. Se perguntar onde, Project vale só pra essa pasta e Global vale pra todas.</p>
+<p>Depois, digite claude na mesma pasta e cole o pedido. Pra conferir se a skill entrou, digite / e procure o nome dela na lista.</p>
+<div class="lbl2">Pra ver as skills instaladas</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills list</div></div>
+<h2>02 · 1. HyperFrames: o comando</h2>
+<p>Transforma código em vídeo MP4 · da HeyGen, licença Apache 2.0</p>
+<p>O Claude escreve cada cena como se fosse uma página de site, e o HyperFrames grava essa página em vídeo. Boa pra anúncio curto, vídeo explicativo e gráfico animado.</p>
+<p>Também precisa do FFmpeg, outro programa grátis. Na primeira vez, a skill avisa que manda um registro de uso pra HeyGen: responda não se preferir não mandar.</p>
+<div class="lbl2">Instala</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add heygen-com/hyperframes</div></div>
+<h2>03 · 1. HyperFrames: primeiro pedido</h2>
+<p>Troque o que está entre [colchetes] e cole. O primeiro vídeo sai simples: peça uma mudança por vez até ficar do seu jeito.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a skill hyperframes. Faça um vídeo vertical de 10 segundos (1080×1920) que anuncia [O QUE VOCÊ QUER ANUNCIAR].
+
+Cena 1 (0 a 3 s): a frase [GANCHO CURTO] entra grande, uma palavra por vez.
+Cena 2 (3 a 7 s): três motivos, um embaixo do outro: [MOTIVO 1], [MOTIVO 2], [MOTIVO 3].
+Cena 3 (7 a 10 s): a chamada [O QUE A PESSOA DEVE FAZER], parada na tela por pelo menos 2 segundos.
+
+Cores: [COR DE FUNDO] e [COR DE DESTAQUE]. Letra grossa, fácil de ler no celular. Texto longe das bordas.
+
+Antes de gerar, confira se tenho o Node e o FFmpeg e me diga como instalar o que faltar. Me mostre a prévia, espere o meu ok e só então gere o MP4.</div></div>
+<h2>04 · 2. GSAP: o comando</h2>
+<p>Site com movimento · skill oficial, licença MIT</p>
+<p>GSAP é uma das ferramentas mais usadas pra animar sites. A skill é da própria equipe dela e ensina o Claude a fazer texto que se revela, elemento que acompanha a rolagem e sequência de movimentos.</p>
+<p>O GSAP é grátis, inclusive pra uso comercial e com todos os extras.</p>
+<div class="lbl2">Instala</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add greensock/gsap-skills</div></div>
+<h2>05 · 2. GSAP: primeiro pedido</h2>
+<p>Sem site ainda? Este pedido cria a página do zero. Se já tem, troque a primeira linha por: anime a página que está nesta pasta.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use as skills do GSAP. Crie uma página única em HTML pra [SEU NEGÓCIO OU PROJETO], com 4 partes: abertura, o que é, como funciona e contato. Textos: [COLE OS SEUS TEXTOS].
+
+Movimento:
+- na abertura, o título aparece linha por linha, de baixo pra cima;
+- cada parte entra quando a pessoa chega nela rolando a página, uma vez só;
+- em &quot;como funciona&quot;, a tela fica parada enquanto os 3 passos trocam conforme a rolagem.
+
+Movimento curto e suave, sem atrapalhar a leitura. Quem tem &quot;reduzir movimento&quot; ligado no aparelho vê a página sem animação. Precisa funcionar bem no celular.
+
+Abra no navegador quando terminar e me diga o que você animou em cada parte.</div></div>
+<h2>06 · 3. three.js: o comando</h2>
+<p>Cena 3D que abre no navegador · do CloudAI-X, licença MIT</p>
+<p>three.js é a ferramenta que põe 3D dentro de um site. Ela muda bastante de uma versão pra outra, e o Claude às vezes escreve do jeito antigo. Essa skill traz o jeito atual (versão r188).</p>
+<p>A skill é da comunidade, não da equipe do three.js. A cena roxa do carrossel foi feita só com código, em three.js.</p>
+<div class="lbl2">Instala</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add cloudai-x/threejs-skills</div></div>
+<h2>07 · 3. three.js: primeiro pedido</h2>
+<p>Comece com um objeto simples, feito de poucas formas. Quanto mais detalhe, mais rodadas de ajuste.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use as skills de three.js. Crie uma página com uma cena 3D de [OBJETO, ex.: uma xícara de café] em cima de um palco redondo de três degraus.
+
+Visual: formas simples e arredondadas, cara de brinquedo, luz quente vindo de cima e sombra macia. Fundo [COR]. Em volta, 6 formas pequenas flutuando devagar.
+
+Movimento: o objeto sobe e desce de leve, e a câmera dá uma volta lenta. A pessoa pode girar a cena com o dedo ou com o mouse.
+
+Monte tudo com formas do próprio three.js, sem baixar modelo pronto. Precisa abrir rápido no celular. Quando terminar, rode a página, confira se não aparece erro e me passe o endereço pra eu abrir.</div></div>
+<h2>08 · 4. Remotion: o comando</h2>
+<p>Vídeo que você edita depois · skill oficial</p>
+<p>Aqui o vídeo também nasce de código, mas abre num editor com linha do tempo. Quer mudar uma frase ou uma cor? Muda e gera de novo, sem refazer do zero.</p>
+<p>Licença: é grátis pra pessoas, organizações sem fins lucrativos e empresas de até 3 funcionários, inclusive pra uso comercial. Empresa maior precisa da licença paga.</p>
+<div class="lbl2">Instala</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add remotion-dev/skills</div></div>
+<h2>09 · 4. Remotion: primeiro pedido</h2>
+<p>O começo com /remotion-create chama a parte da skill que cria um vídeo novo.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/remotion-create Faça um vídeo vertical de 12 segundos (1080×1920, 30 quadros por segundo) sobre [SUA LOJA OU PROJETO].
+
+- 0 a 3 s: [FRASE DE ABERTURA] em letra grande.
+- 3 a 9 s: três cartões, um de cada vez, com [ITEM 1], [ITEM 2] e [ITEM 3]. Se eu puser fotos na pasta public, use uma em cada cartão.
+- 9 a 12 s: [CHAMADA FINAL] com o meu @: [SEU @].
+
+Cores: [COR 1] e [COR 2]. Deixe os textos, as cores e as fotos fáceis de trocar no editor, pra eu fazer outras versões.
+
+Abra o editor pra eu ver. Só gere o MP4 depois que eu aprovar.</div></div>
+<h2>10 · 5. Motion Design: o comando</h2>
+<p>Pensa como um diretor de animação · da LottieFiles, licença MIT</p>
+<p>Essa não é um programa de animar: é o bom gosto. Ela faz o Claude decidir o ritmo, a emoção e a ordem dos movimentos antes de escrever o código, com quatro personalidades: divertida, elegante, corporativa e enérgica.</p>
+<p>Combina com qualquer outra da lista.</p>
+<div class="lbl2">Instala</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add LottieFiles/motion-design-skill</div></div>
+<h2>11 · 5. Motion Design: primeiro pedido</h2>
+<p>Use em algo que já se mexe, feito com qualquer skill desta lista.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a skill motion-design. Olhe a animação que está em [ARQUIVO OU PASTA] e me responda, sem mexer em nada ainda:
+
+1. Qual é a personalidade dela hoje: divertida, elegante, corporativa ou enérgica? Combina com [SUA MARCA E SEU PÚBLICO]?
+2. O que está rápido demais, lento demais ou se mexendo sem motivo?
+3. Pra onde o olho vai primeiro, e pra onde deveria ir?
+
+Depois, liste no máximo 5 mudanças, da mais importante pra menos importante, em palavras simples. Quando eu aprovar, aplique uma de cada vez e me mostre o antes e o depois.</div></div>
+<h2>12 · 6. Transitions.dev: o comando</h2>
+<p>Transições prontas pra menu, janela e aviso</p>
+<p>São 51 transições grátis: menu que abre suave, janela que aparece, aviso que chega, número que troca, página que desliza. O Claude escolhe a que serve e encaixa no seu projeto.</p>
+<p>A biblioteca inteira tem 66, e 15 delas são da versão paga. Pela licença, você pode usar as transições em quantos projetos quiser, inclusive comerciais. Só não pode revender a biblioteca.</p>
+<div class="lbl2">Instala</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add Jakubantalik/transitions.dev</div></div>
+<h2>13 · 6. Transitions.dev: primeiro pedido</h2>
+<p>Abra o Claude Code na pasta do seu site antes de colar.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a skill transitions-dev. Olhe o site que está nesta pasta e encontre tudo o que aparece, some ou troca de repente: menu, janela, aviso, botão, troca de página.
+
+Monte uma lista com 3 colunas: o que é, como está hoje e qual transição grátis da skill você usaria.
+
+Espere eu escolher. Depois, aplique só as que eu aprovar, todas com o mesmo ritmo, sem mudar cor, texto nem posição de nada. No fim, me diga onde clicar pra ver cada uma.</div></div>
+<h2>14 · 7. Genjutsu: o comando</h2>
+<p>Dá vida pra uma tela que já existe · licença MIT</p>
+<p>Antes de escrever qualquer coisa, ela abre uma página com a ideia do movimento funcionando. Você compara as opções, escolhe e só então o Claude aplica.</p>
+<p>Use o endereço do site, como está abaixo: pelo repositório do GitHub, a instalação vem incompleta. O -g no fim deixa a skill disponível em todas as suas pastas.</p>
+<div class="lbl2">Instala</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add https://genjutsu.athevon.dev -g</div></div>
+<h2>15 · 7. Genjutsu: primeiro pedido</h2>
+<p>Aplique numa parte da página de cada vez. Se tudo se mexe, nada chama atenção.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a skill genjutsu, no modo cast. A página em [ARQUIVO OU ENDEREÇO LOCAL] está parada demais. Dê vida pra [PARTE DA PÁGINA, ex.: a lista de produtos].
+
+A sensação que eu quero: [ex.: calma e caprichada, como folhear uma revista]. O que não pode: distrair da compra, demorar pra aparecer ou travar no celular.
+
+Mostre 3 ideias diferentes funcionando, lado a lado, e explique cada uma em uma frase simples. Espere eu escolher antes de mexer no código da página.</div></div>
+<h2>16 · 8. Design DNA: o comando</h2>
+<p>Transforma uma referência em guia de estilo · licença MIT</p>
+<p>Você manda prints ou o endereço de páginas que acha bonitas. O Claude anota cores, letras, espaços, formas e efeitos num arquivo, que serve de guia pro seu projeto.</p>
+<p>Use pra entender o que funciona, com a sua marca e o seu conteúdo. Copiar a página, o logo ou as fotos dos outros não vale.</p>
+<div class="lbl2">Instala</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">npx skills add zanwei/design-dna</div></div>
+<h2>17 · 8. Design DNA: primeiro pedido</h2>
+<p>Dois ou três prints do mesmo estilo funcionam melhor do que dez diferentes.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use a skill design-dna. Vou te mandar [2 OU 3] prints de páginas que eu gosto: [ARRASTE OS PRINTS PRA CÁ].
+
+Analise o que elas têm em comum: cores, letras, espaços, formas, clima e efeitos de movimento. Salve o resultado em estilo.json e me explique em 10 linhas, sem termo técnico.
+
+Depois, use esse guia como ponto de partida pra criar uma página de abertura pra [MEU PROJETO], com as minhas cores [CORES], os meus textos [TEXTOS] e imagens próprias. Não use logo, texto, foto nem a mesma montagem das referências.</div></div>
+<p>Pra dar certo de primeira
+Duas que combinam</p>
+<p>Design DNA pra acertar o visual e GSAP pra dar movimento. Ou Motion Design pra decidir o ritmo e Remotion pra gerar o vídeo. Instale a segunda só quando a primeira já estiver funcionando.</p>
+<p>O Claude ignorou a skill</p>
+<p>Diga o nome dela no pedido, como nos exemplos: use a skill motion-design. Se ela não aparecer quando você digita /, feche o Claude Code e abra de novo na pasta em que instalou.</p>
+<p>Ficou exagerado</p>
+<p>Peça: tira metade dos movimentos e deixa só os que ajudam a entender. Quase sempre melhora.</p>
+<p>Pra remover</p>
+<p>Digite npx skills remove no Terminal e escolha a que você quer tirar.</p>
+<p>Cuidado com skill de estranho</p>
+<p>Skill é instrução que o Claude segue no seu computador. Antes de instalar outra, abra a página dela no GitHub, veja quem fez e peça pro Claude explicar o que ela manda fazer.</p>
+<p>DICA DO GUTIN</p>
+<p>Descreva a sensação antes do efeito. Calmo, como folhear uma revista ajuda mais o Claude do que põe um efeito legal. E peça sempre pra ver antes de aplicar: corrigir uma ideia é mais rápido do que refazer a animação pronta.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames Vídeo a partir de código, no GitHub</a><span>github.com</span></li><li><a href="https://github.com/greensock/gsap-skills">GSAP Skills Skill oficial, no GitHub</a><span>github.com</span></li><li><a href="https://github.com/CloudAI-X/threejs-skills">three.js Skills Cenas 3D, no GitHub</a><span>github.com</span></li><li><a href="https://github.com/remotion-dev/skills">Remotion Skills Skill oficial, no GitHub</a><span>github.com</span></li><li><a href="https://www.remotion.dev/docs/license">Licença do Remotion Quem usa de graça e quem paga</a><span>remotion.dev</span></li><li><a href="https://github.com/LottieFiles/motion-design-skill">Motion Design Skill Da LottieFiles, no GitHub</a><span>github.com</span></li><li><a href="https://transitions.dev/library.html">Transitions.dev Veja as transições funcionando</a><span>transitions.dev</span></li><li><a href="https://genjutsu.athevon.dev">Genjutsu Exemplos e documentação</a><span>genjutsu.athevon.dev</span></li><li><a href="https://github.com/zanwei/design-dna">Design DNA No GitHub</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/quickstart">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://nodejs.org/en/download">Node Programa grátis</a><span>nodejs.org</span></li><li><a href="https://ffmpeg.org/download.html">FFmpeg Programa grátis</a><span>ffmpeg.org</span></li><li><a href="https://www.instagram.com/p/DhgEnmMlvnm/">Carrossel original @gut1n no Instagram</a><span>instagram.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>w21 · A sua máquina de garra, do produto ao site</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>A sua máquina de garra, do produto ao site</h1><p class="meta-line"><span class="id">w21</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/w21/obrigado">ver original</a></p><div class="raw"><p>A ideia é simples: em vez de rolar uma vitrine, a pessoa mexe uma garra, pega um produto e abre a página dele. É uma brincadeira de descobrir, e a garra sempre pega.</p>
+<p>Quem faz o quê: as fotos saem da sua câmera ou de um gerador de imagem. O Claude enxerga as fotos e escreve o código: a máquina em 3D, as câmeras, a garra e a ficha do produto.</p>
+<p>Dá pra seguir os prompts do zero ou pular pro atalho, no fim, que parte do jogo pronto.</p>
+<p>Do produto ao jogo, na ordem</p>
+<h2>01 · Separe as fotos dos produtos</h2>
+<p>Três produtos já bastam pra primeira versão.</p>
+<p>Fotografe cada produto de frente e de lado, com fundo liso, luz de janela e o rótulo legível. O Claude enxerga essas fotos e usa a forma, a cor e o material pra desenhar uma versão simples do produto em 3D. Mande em JPEG, PNG, GIF ou WebP.</p>
+<p>Junto das fotos, preencha a ficha abaixo. É ela que vira o cartão que abre quando a garra solta o produto.</p>
+<p>O Claude não gera foto. Se faltar uma imagem bonita, use a câmera ou um gerador de imagem, como o ChatGPT ou o Gemini. As fotos bege do carrossel saíram de um gerador. A máquina dos passos 3, 4 e 5 é código.</p>
+<div class="lbl2">Ficha dos produtos: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">MINHA MARCA
+Nome que vai na máquina:
+Cores (códigos, se souber):
+Site:
+
+PRODUTO 1
+Nome:
+O que ele tem de especial, em uma frase:
+Link da página dele:
+
+PRODUTO 2
+Nome:
+O que ele tem de especial, em uma frase:
+Link da página dele:
+
+PRODUTO 3
+Nome:
+O que ele tem de especial, em uma frase:
+Link da página dele:</div></div>
+<h2>02 · Prompt 1: defina o visual</h2>
+<p>Antes do jogo, o Claude escreve as regras de cor, luz e material.</p>
+<p>Abra uma conversa nova no Claude, anexe as fotos pelo + e cole a ficha preenchida junto com o prompt. Se você tem a foto de uma máquina de garra que acha bonita, mande também, só como referência de formato.</p>
+<p>Leia a resposta com calma e corrija as cores aqui. Mudar agora é uma linha de texto; depois é refazer a cena.</p>
+<div class="lbl2">Prompt 1: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero criar um jogo de máquina de garra em 3D com os produtos da minha marca, pra rodar no navegador. Anexei as fotos dos produtos e a ficha com nomes, textos e links.
+
+Ainda não escreve código. Primeiro, me entrega a direção visual:
+1. A paleta: cor da máquina, do fundo, dos produtos e do letreiro, com os códigos.
+2. A luz: de onde vem, se é quente ou fria e onde aparece brilho.
+3. Os materiais: máquina, vidro, metal da garra e cada produto.
+4. A forma de cada produto, descrita com peças simples (caixa arredondada, cilindro, cápsula), com as proporções que você viu nas fotos.
+
+Se alguma foto não mostrar bem o produto, me diz qual e o que falta. Espera o meu ok antes de seguir.</div></div>
+<h2>03 · Prompt 2: monte a máquina</h2>
+<p>O Claude escreve a cena em 3D numa página só.</p>
+<p>three.js é a biblioteca grátis que desenha em 3D no navegador. cannon-es é a que faz os produtos caírem e se amontoarem de verdade. As duas vêm da internet, então abra o arquivo com a internet ligada.</p>
+<p>Baixe o arquivo .html que ele entregar e abra no Chrome. Confira se o monte deixa espaço livre em cima: sem isso, a garra bate nos produtos antes de começar.</p>
+<div class="lbl2">Prompt 2: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Aprovado. Agora monta a máquina numa página HTML única, com three.js e cannon-es carregados do jsdelivr, com a versão fixa no endereço.
+
+- Máquina em pé: base fechada, vidro na frente e dos lados, painel de cima com o nome da marca, alavanca, botão e uma abertura na frente, embaixo, à esquerda, por onde o produto sai.
+- Dentro: dois trilhos de metal, o carrinho, uma mola e a garra com três dedos curvos.
+- Encha com uns 40 produtos, repetindo os meus. Cada um com a forma, a cor e o rótulo das fotos. Deixa eles caírem e se acomodarem antes de mostrar a cena.
+- Deixa um canto livre, com uma parede transparente baixa, que é o buraco da saída.
+- O monte vai até a metade do vidro. O resto é espaço pra garra andar.
+- Luz principal quente vindo da esquerda, uma luz dentro da máquina e sombra suave.
+- No começo do código, separa a marca, as cores e a lista de produtos num bloco com o aviso TROQUE AQUI.
+
+Por enquanto a garra fica parada. Me entrega o arquivo completo.</div></div>
+<h2>04 · Prompt 3: crie três câmeras</h2>
+<p>De perto, inteira e de lado, com um botão pra trocar.</p>
+<p>A câmera de perto é a que dá graça, porque acompanha a garra. A inteira é a melhor pra começar no celular.</p>
+<div class="lbl2">Prompt 3: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora cria três câmeras e um botão &quot;Câmera&quot; que troca entre elas, com a passagem suave:
+1. Inteira: de frente, com a máquina toda na tela.
+2. De perto: segue a garra e mostra o topo do monte.
+3. De lado: três quartos, mostrando a frente e a lateral do vidro.
+
+No celular em pé, afasta a câmera o quanto precisar pra máquina caber na largura. Não muda a luz, as cores nem os produtos entre uma vista e outra. Me devolve o arquivo completo.</div></div>
+<h2>05 · Prompt 4: anime a garra</h2>
+<p>Aqui vira jogo: andar, descer, pegar, soltar e abrir a ficha.</p>
+<p>Repare na regra sempre pega. O objetivo é a pessoa descobrir um produto, não testar a sorte. Deixe assim: sem dinheiro, sem ficha paga e sem prêmio por sorteio. Promoção com sorteio tem regra própria no Brasil e pode precisar de autorização.</p>
+<div class="lbl2">Prompt 4: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Agora faz a garra funcionar.
+
+Controles: setas do teclado e barra de espaço no computador; botões grandes de seta e &quot;PEGAR&quot; no celular.
+
+Quando a pessoa apertar PEGAR, nesta ordem:
+1. A garra anda até o produto mais perto que estiver no alto do monte. Ela sempre pega: não depende de sorte.
+2. Abre os dedos, desce, fecha e segura o produto.
+3. Sobe com ele. O produto endireita na garra, sem tremer, e os outros se acomodam.
+4. Vai até o canto da saída, abre os dedos e solta.
+5. O produto aparece na abertura de baixo.
+6. Abre uma ficha com o nome, a frase e um botão &quot;Ver o produto&quot;, com o link dele. E um botão &quot;De novo&quot;, que devolve o produto pro monte.
+
+Movimento que começa e termina devagar, nunca em velocidade constante. Trava os botões enquanto a garra trabalha. Me devolve o arquivo completo.</div></div>
+<h2>06 · Prompt 5: ponha no seu site</h2>
+<p>O jogo é um arquivo só, então entra em qualquer site que aceite HTML.</p>
+<p>Troque os links de exemplo pelos das páginas de verdade e teste cada um. Jogue no seu celular e num celular mais simples antes de publicar.</p>
+<p>Pra pôr no ar, o arquivo precisa de um endereço. Pode ser a hospedagem do seu site ou um serviço de hospedagem de páginas. Outra pessoa cuida do seu site? Mande o arquivo e o código do iframe pra ela.</p>
+<div class="lbl2">Prompt 5: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">O jogo está pronto. Agora prepara ele pro meu site, que é feito em [nome da plataforma]:
+1. Mostra um aviso de &quot;carregando&quot; até os produtos se acomodarem.
+2. Se o celular for lento, baixa a qualidade da sombra e a quantidade de produtos.
+3. Se a pessoa não puder ver 3D no navegador, mostra a lista dos produtos com os links.
+4. Me dá o código do iframe pra eu colar na página, com altura boa no computador e no celular.
+5. Explica passo a passo onde colar isso na minha plataforma.
+
+Não muda o visual nem a regra do jogo. Me devolve o arquivo completo.</div></div>
+<h2>07 · Atalho: comece pelo jogo pronto</h2>
+<p>Não quer sair do zero? Use a máquina do carrossel e troque só os produtos.</p>
+<p>O código completo está no próximo passo. Copie, cole num arquivo de texto, salve como maquina.html e abra no Chrome: já dá pra jogar.</p>
+<p>Depois, anexe esse arquivo e as fotos numa conversa nova do Claude e mande o prompt abaixo.</p>
+<div class="lbl2">Prompt do atalho: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Anexei o arquivo maquina.html, um jogo de máquina de garra que já funciona, e as fotos dos meus produtos. A ficha com nomes, frases e links está abaixo.
+
+1. Troca a marca, as cores e a lista de produtos no bloco TROQUE AQUI.
+2. Na parte FORMAS, redesenha cada produto com peças simples, seguindo as fotos. Ajusta também o corpo que bate nos outros, pra ficar do mesmo tamanho do desenho.
+3. Não mexe na garra, nas câmeras nem nos controles.
+4. Me diz o que ficou diferente da foto e me devolve o arquivo completo.
+
+[cole a ficha aqui]</div></div>
+<h2>08 · O código do jogo</h2>
+<p>É a mesma máquina que aparece nos passos 3, 4 e 5 do carrossel.</p>
+<p>O Claude escreveu este código, e a gente testou no Chrome: garra, três câmeras, botões, teclado, ficha e o botão De novo. Os produtos são fictícios, e os links são de exemplo. O seu vai sair com outra cara, principalmente se você seguir os prompts do zero.</p>
+<p>Melhor copiar pelo computador: é um texto comprido. Depois dele vêm os consertos e os links.</p>
+<div class="lbl2">maquina.html: pra copiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">&lt;!doctype html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Máquina de garra&lt;/title&gt;
+&lt;style&gt;
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;overflow:hidden;background:#2b0713;font:500 16px system-ui,sans-serif;color:#33201d;touch-action:none;user-select:none}
+canvas{display:block}
+button,a.bt{font:inherit;font-weight:700;border:0;border-radius:99px;background:#fff;color:#33201d;height:52px;min-width:52px;padding:0 20px;cursor:pointer;text-decoration:none;display:inline-grid;place-items:center}
+#botoes{position:fixed;left:0;right:0;bottom:18px;display:flex;gap:8px;justify-content:center}
+#botoes button{padding:0 14px}
+#pegar{background:#a97c5f;color:#fff}
+#camera{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);height:42px}
+#ficha{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);width:min(360px,92vw);background:#f3eee6;border-radius:24px;padding:22px;text-align:center;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+#ficha.abre{transform:translate(-50%,0)}
+#ficha h2{margin:4px 0 6px;font-size:26px}
+#ficha p{margin:0 0 16px;line-height:1.35}
+#ficha a.bt{background:#5e0f28;color:#fff}
+&lt;/style&gt;
+&lt;script type=&quot;importmap&quot;&gt;{&quot;imports&quot;:{
+&quot;three&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js&quot;,
+&quot;three/addons/&quot;:&quot;https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/&quot;,
+&quot;cannon&quot;:&quot;https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js&quot;}}&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;button id=&quot;camera&quot;&gt;Câmera&lt;/button&gt;
+&lt;div id=&quot;botoes&quot;&gt;&lt;button data-x=&quot;-1&quot;&gt;◀&lt;/button&gt;&lt;button data-z=&quot;-1&quot;&gt;▲&lt;/button&gt;&lt;button data-z=&quot;1&quot;&gt;▼&lt;/button&gt;&lt;button data-x=&quot;1&quot;&gt;▶&lt;/button&gt;&lt;button id=&quot;pegar&quot;&gt;PEGAR&lt;/button&gt;&lt;/div&gt;
+&lt;div id=&quot;ficha&quot;&gt;&lt;small&gt;Você pegou&lt;/small&gt;&lt;h2&gt;&lt;/h2&gt;&lt;p&gt;&lt;/p&gt;&lt;a class=&quot;bt&quot; target=&quot;_blank&quot;&gt;Ver o produto&lt;/a&gt; &lt;button id=&quot;denovo&quot;&gt;De novo&lt;/button&gt;&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+import * as T from &quot;three&quot;;
+import { RoundedBoxGeometry } from &quot;three/addons/geometries/RoundedBoxGeometry.js&quot;;
+import { RoomEnvironment } from &quot;three/addons/environments/RoomEnvironment.js&quot;;
+import * as C from &quot;cannon&quot;;
+
+// ===== TROQUE AQUI: a sua marca, as suas cores e os seus produtos =====
+const MARCA = &quot;SUA MARCA&quot;;
+const COR = { maquina: &quot;#5e0f28&quot;, fundo: &quot;#5a0a26&quot;, produto: &quot;#d9cbb9&quot;, texto: &quot;#5e0f28&quot;, letreiro: &quot;#f3e9dc&quot; };
+const PRODUTOS = [ // forma: &quot;frasco&quot;, &quot;bastao&quot; ou &quot;pote&quot;
+  { forma: &quot;frasco&quot;, nome: &quot;Perfume&quot;, texto: &quot;Escreva aqui o que esse produto tem de especial.&quot;, link: &quot;https://seusite.com/perfume&quot; },
+  { forma: &quot;bastao&quot;, nome: &quot;Desodorante&quot;, texto: &quot;Escreva aqui o que esse produto tem de especial.&quot;, link: &quot;https://seusite.com/desodorante&quot; },
+  { forma: &quot;pote&quot;, nome: &quot;Pomada&quot;, texto: &quot;Escreva aqui o que esse produto tem de especial.&quot;, link: &quot;https://seusite.com/pomada&quot; },
+];
+const QUANTIDADE = 39;
+// ======================================================================
+
+const $ = (s) =&gt; document.querySelector(s);
+let semente = 11;
+const sorte = () =&gt; { semente = (semente * 16807) % 2147483647; return semente / 2147483647; };
+const entre = (a, b) =&gt; a + sorte() * (b - a);
+
+// Cena, câmera e luz
+const tela = new T.WebGLRenderer({ antialias: true });
+tela.setPixelRatio(Math.min(devicePixelRatio, 2));
+tela.shadowMap.enabled = true;
+tela.toneMapping = T.ACESFilmicToneMapping;
+document.body.prepend(tela.domElement);
+const cena = new T.Scene();
+cena.background = new T.Color(COR.fundo);
+cena.environment = new T.PMREMGenerator(tela).fromScene(new RoomEnvironment(), 0.03).texture;
+cena.environmentIntensity = 0.22; cena.environmentRotation.y = 0.9;
+const camera = new T.PerspectiveCamera(26, 1, 0.1, 80);
+const luz = new T.SpotLight(&quot;#ffeeda&quot;, 330, 40, 0.3, 0.9);
+luz.position.set(-6.5, 8, 9); luz.target.position.set(0, 2.6, 0);
+const interna = new T.SpotLight(&quot;#ffe9d2&quot;, 17, 6, 1.05, 0.7);
+interna.position.set(0, 4.86, 0.25); interna.target.position.set(0, 2, 0);
+for (const l of [luz, interna]) { l.castShadow = true; l.shadow.mapSize.set(2048, 2048); l.shadow.bias = -0.0004; l.shadow.normalBias = 0.02; l.shadow.radius = 5; cena.add(l, l.target); }
+const contra = new T.PointLight(&quot;#ff5f85&quot;, 9, 12); contra.position.set(3.6, 3.4, -1.6); cena.add(contra, new T.HemisphereLight(&quot;#ffd9d9&quot;, &quot;#5a0a26&quot;, 0.55));
+
+// Materiais e peças
+const laca = new T.MeshPhysicalMaterial({ color: COR.maquina, roughness: 0.42, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 0.8 });
+const escuro = new T.MeshStandardMaterial({ color: &quot;#1b040b&quot;, roughness: 0.8 });
+const metal = new T.MeshStandardMaterial({ color: &quot;#d9d6d2&quot;, metalness: 1, roughness: 0.2, envMapIntensity: 4 });
+const vidro = new T.MeshPhysicalMaterial({ color: &quot;#fff&quot;, transparent: true, opacity: 0.05, roughness: 0.02, envMapIntensity: 1.2, side: T.DoubleSide, depthWrite: false });
+const creme = new T.MeshPhysicalMaterial({ color: COR.produto, roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.25 });
+const liquido = new T.MeshPhysicalMaterial({ color: &quot;#c4ad92&quot;, roughness: 0.08, clearcoat: 1 });
+const tampa = new T.MeshPhysicalMaterial({ color: &quot;#e6dccd&quot;, roughness: 0.28, clearcoat: 0.6 });
+const peca = (pai, geo, mat, x = 0, y = 0, z = 0) =&gt; { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = mat !== vidro; m.receiveShadow = mat !== vidro; pai.add(m); return m; };
+const caixa = (l, a, p, r = 0.04) =&gt; new RoundedBoxGeometry(l, a, p, 5, r);
+const cilindro = (r, a, r2 = r) =&gt; new T.CylinderGeometry(r2, r, a, 48);
+function letreiro(linhas, cor, larg, espaco) {
+  const c = document.createElement(&quot;canvas&quot;); c.width = 1024; c.height = 512; const g = c.getContext(&quot;2d&quot;);
+  g.fillStyle = cor; g.textAlign = &quot;center&quot;; g.textBaseline = &quot;middle&quot;; g.letterSpacing = espaco + &quot;px&quot;;
+  const corpo = linhas.length &gt; 1 ? 190 : 120; g.font = `600 ${corpo}px &quot;Helvetica Neue&quot;,Arial,sans-serif`;
+  linhas.forEach((t, i) =&gt; g.fillText(t, 512 + espaco / 2, 256 + (i - (linhas.length - 1) / 2) * corpo * 1.08, 1000));
+  const tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 8;
+  return new T.Mesh(new T.PlaneGeometry(larg, larg / 2), new T.MeshStandardMaterial({ map: tx, transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -2 }));
+}
+
+// Sala
+const sala = new T.MeshStandardMaterial({ color: COR.fundo, roughness: 0.75 });
+const piso = peca(cena, new T.PlaneGeometry(60, 60), sala); piso.rotation.x = -Math.PI / 2;
+peca(cena, new T.PlaneGeometry(60, 30), sala, 0, 15, -3.6);
+
+// Máquina: 2,4 de largura, 2,2 de fundo e 5,7 de altura
+const CHAO = 2.25, TETO = 4.92, SAIDA = { x: -0.72, z: 0.66 };
+const maquina = new T.Group(); cena.add(maquina);
+peca(maquina, caixa(2.4, 2.2, 1.7), laca, 0, 1.12, -0.25);
+const frente = new T.Shape(); frente.moveTo(-1.2, 0.02); frente.lineTo(1.2, 0.02); frente.lineTo(1.2, 2.22); frente.lineTo(-1.2, 2.22);
+const boca = new T.Path(); boca.moveTo(-1, 0.42); boca.lineTo(-0.2, 0.42); boca.lineTo(-0.2, 1.17); boca.lineTo(-1, 1.17); frente.holes.push(boca);
+peca(maquina, new T.ExtrudeGeometry(frente, { depth: 0.46, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 4 }), laca, 0, 0, 0.62);
+peca(maquina, new T.PlaneGeometry(0.84, 0.8), escuro, -0.6, 0.8, 0.606);
+peca(maquina, caixa(2.46, 0.13, 0.46), laca, 0, 2.06, 1.2);
+peca(maquina, cilindro(0.022, 0.24), metal, 0.42, 2.24, 1.26);
+peca(maquina, new T.SphereGeometry(0.075, 32, 24), laca, 0.42, 2.38, 1.26);
+peca(maquina, cilindro(0.09, 0.05), metal, 0.82, 2.14, 1.26); peca(maquina, cilindro(0.065, 0.08), tampa, 0.82, 2.16, 1.26);
+peca(maquina, caixa(2.4, 0.78, 2.2, 0.06), laca, 0, 5.31, 0);
+const nome = letreiro([MARCA], COR.letreiro, 2.2, 26); nome.position.set(0, 5.31, 1.106); maquina.add(nome);
+for (const x of [-1.14, 1.14]) for (const z of [-1.04, 1.04]) peca(maquina, caixa(0.12, TETO - 2.2, 0.12, 0.025), laca, x, (TETO + 2.2) / 2, z);
+peca(maquina, caixa(2.3, TETO - 2.2, 0.05, 0.01), laca, 0, 3.56, -1.06);
+peca(maquina, caixa(2.24, 0.06, 2.1, 0.01), escuro, 0, CHAO - 0.03, 0);
+peca(maquina, new T.PlaneGeometry(2.16, 2.68), vidro, 0, 3.56, 1.08);
+for (const x of [-1.17, 1.17]) peca(maquina, new T.PlaneGeometry(1.96, 2.68), vidro, x, 3.56, 0).rotation.y = Math.PI / 2;
+const parede = new T.MeshPhysicalMaterial({ color: &quot;#fff&quot;, transparent: true, opacity: 0.16, roughness: 0.05, side: T.DoubleSide, depthWrite: false });
+peca(maquina, new T.PlaneGeometry(0.72, 0.62), parede, SAIDA.x, CHAO + 0.31, 0.3).castShadow = false;
+const p2 = peca(maquina, new T.PlaneGeometry(0.72, 0.62), parede, -0.36, CHAO + 0.31, 0.66); p2.rotation.y = Math.PI / 2; p2.castShadow = false;
+for (const z of [-0.94, 0.94]) peca(maquina, cilindro(0.028, 2.2), metal, 0, 4.72, z).rotation.z = Math.PI / 2;
+
+// Garra: trilho, carrinho, mola e três dedos
+const trilho = new T.Group(); maquina.add(trilho);
+for (const x of [-0.09, 0.09]) peca(trilho, cilindro(0.02, 1.9), metal, x, 4.72, 0).rotation.x = Math.PI / 2;
+const carrinho = new T.Group(); maquina.add(carrinho);
+peca(carrinho, caixa(0.36, 0.16, 0.3, 0.03), metal, 0, 4.7, 0); peca(carrinho, cilindro(0.06, 0.12), metal, 0, 4.58, 0);
+class Helice extends T.Curve { getPoint(t, p = new T.Vector3()) { const a = t * Math.PI * 2 * 16; return p.set(Math.cos(a) * 0.035, -t, Math.sin(a) * 0.035); } }
+const mola = peca(maquina, new T.TubeGeometry(new Helice(), 500, 0.011, 6), metal);
+const garra = new T.Group(); maquina.add(garra);
+peca(garra, cilindro(0.075, 0.16, 0.05), metal, 0, 0.1, 0); peca(garra, cilindro(0.11, 0.06), metal, 0, 0, 0);
+const arco = new T.CatmullRomCurve3([[0.09, 0], [0.24, -0.06], [0.34, -0.26], [0.33, -0.5], [0.22, -0.7], [0.13, -0.76]].map(([x, y]) =&gt; new T.Vector3(x, y, 0)));
+const dedos = [0.5, 2.6, 4.7].map((a) =&gt; { const base = new T.Group(); base.rotation.y = a; garra.add(base); const d = new T.Group(); base.add(d);
+  peca(d, new T.TubeGeometry(arco, 40, 0.021, 10), metal); peca(d, new T.SphereGeometry(0.034, 20, 16), metal, 0.13, -0.76, 0); peca(d, new T.SphereGeometry(0.036, 20, 16), metal, 0.09, 0, 0); return d; });
+const abrir = (v) =&gt; dedos.forEach((d) =&gt; { d.rotation.z = v * 0.42; });
+const pos = { x: 0.1, y: 4.16, z: 0.1 };
+
+// Produtos: o desenho e o corpo que bate nos outros
+const mundo = new C.World({ gravity: new C.Vec3(0, -9.8, 0) });
+mundo.allowSleep = true; mundo.solver.iterations = 14; mundo.defaultContactMaterial.friction = 0.35; mundo.defaultContactMaterial.restitution = 0.05;
+const fixo = (l, a, p, x, y, z) =&gt; { const b = new C.Body({ mass: 0, shape: new C.Box(new C.Vec3(l / 2, a / 2, p / 2)) }); b.position.set(x, y, z); mundo.addBody(b); };
+fixo(4, 1, 4, 0, CHAO - 0.5, 0); fixo(1, 9, 4, 1.6, 5, 0); fixo(1, 9, 4, -1.6, 5, 0); fixo(4, 9, 1, 0, 5, 1.53); fixo(4, 9, 1, 0, 5, -1.52);
+fixo(0.76, 9, 0.76, SAIDA.x - 0.02, 5, SAIDA.z + 0.02);
+const FORMAS = {
+  frasco(g, b) { peca(g, caixa(0.42, 0.46, 0.24, 0.05), creme); peca(g, caixa(0.36, 0.05, 0.19, 0.02), liquido, 0, 0.235, 0); peca(g, cilindro(0.065, 0.06), metal, 0, 0.27, 0); peca(g, caixa(0.2, 0.17, 0.2, 0.07), tampa, 0, 0.37, 0);
+    b.addShape(new C.Box(new C.Vec3(0.21, 0.23, 0.12))); b.addShape(new C.Box(new C.Vec3(0.09, 0.1, 0.09)), new C.Vec3(0, 0.35, 0)); return [0.36, 0.122]; },
+  bastao(g, b) { peca(g, new T.CapsuleGeometry(0.12, 0.46, 12, 40), creme); peca(g, cilindro(0.1215, 0.012), metal, 0, 0.09, 0);
+    for (const y of [-0.23, -0.08, 0.08, 0.23]) b.addShape(new C.Sphere(0.12), new C.Vec3(0, y, 0)); return [0.2, 0.1225]; },
+  pote(g, b) { peca(g, new T.LatheGeometry([[0, -0.17], [0.19, -0.17], [0.235, -0.13], [0.245, 0], [0.235, 0.05], [0, 0.05]].map(([x, y]) =&gt; new T.Vector2(x, y)), 56), creme);
+    peca(g, new T.LatheGeometry([[0.225, 0.055], [0.25, 0.07], [0.25, 0.16], [0.235, 0.18], [0, 0.185]].map(([x, y]) =&gt; new T.Vector2(x, y)), 56), tampa);
+    b.addShape(new C.Box(new C.Vec3(0.21, 0.17, 0.21))); return [0.32, 0.247]; },
+};
+const produtos = [];
+function largar(p) { p.corpo.position.set(entre(-0.75, 0.8), 4.3, entre(-0.75, 0.75)); if (p.corpo.position.x &lt; 0 &amp;&amp; p.corpo.position.z &gt; 0) p.corpo.position.x += 0.75; p.corpo.quaternion.setFromEuler(entre(-0.9, 0.9), entre(-0.7, 0.7), entre(-1.6, 1.6)); p.corpo.velocity.setZero(); p.corpo.angularVelocity.setZero(); p.corpo.wakeUp(); }
+for (let i = 0; i &lt; QUANTIDADE; i++) {
+  const info = PRODUTOS[i % PRODUTOS.length], g = new T.Group(), corpo = new C.Body({ mass: 1, linearDamping: 0.12, angularDamping: 0.3, sleepSpeedLimit: 0.12, sleepTimeLimit: 0.4 });
+  const [larg, z] = FORMAS[info.forma](g, corpo), rotulo = letreiro(MARCA.split(&quot; &quot;), COR.texto, larg, 14);
+  rotulo.position.set(0, info.forma === &quot;frasco&quot; ? 0 : -0.05, z + 0.002); g.add(rotulo); cena.add(g);
+  const p = { info, g, corpo }; produtos.push(p); mundo.addBody(corpo); largar(p);
+  for (let k = 0; k &lt; 14; k++) mundo.step(1 / 60);
+}
+for (let k = 0; k &lt; 240; k++) mundo.step(1 / 60);
+
+// Animações: cada uma dura alguns segundos e avisa quando acaba
+const anims = [], suave = (t) =&gt; (t &lt; 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2);
+const animar = (seg, fn) =&gt; new Promise((fim) =&gt; anims.push({ t: 0, seg, fn, fim }));
+const levar = (seg, alvo) =&gt; { const de = { ...pos }; return animar(seg, (k) =&gt; { for (const e in alvo) pos[e] = de[e] + (alvo[e] - de[e]) * k; }); };
+let ocupado = false, preso = null; const tecla = { x: 0, z: 0 }, limite = { x: 0.8, z: 0.68 };
+async function pegar() {
+  if (ocupado) return; ocupado = true;
+  // Sempre pega o produto mais perto: a graça é descobrir, não depende de sorte
+  const nota = (p) =&gt; Math.hypot(p.g.position.x - pos.x, p.g.position.z - pos.z) - p.g.position.y * 0.8;
+  const p = produtos.reduce((a, b) =&gt; (nota(b) &lt; nota(a) ? b : a));
+  const lim = (v, m) =&gt; Math.max(-m, Math.min(m, v)), alvo = p.g.position;
+  await levar(0.5, { x: lim(alvo.x, limite.x), z: lim(alvo.z, limite.z) });
+  animar(0.4, (k) =&gt; abrir(k)); await levar(1.5, { y: alvo.y + 0.46 }); await animar(0.45, (k) =&gt; abrir(1 - k));
+  mundo.removeBody(p.corpo); const dp = p.g.position.clone(), dq = p.g.quaternion.clone(), reto = new T.Quaternion(), centro = new T.Vector3();
+  preso = { p, k: 0, por: () =&gt; { centro.set(pos.x, pos.y - 0.5, pos.z); p.g.position.lerpVectors(dp, centro, preso.k); p.g.quaternion.slerpQuaternions(dq, reto, preso.k); } };
+  animar(0.9, (k) =&gt; { preso.k = k; }); await levar(1.6, { y: 4.16 });
+  produtos.forEach((o) =&gt; o !== p &amp;&amp; o.corpo.wakeUp());
+  await levar(1.3, { x: SAIDA.x, z: SAIDA.z }); preso = null;
+  animar(0.35, (k) =&gt; abrir(k)); const y0 = p.g.position.y;
+  await animar(0.75, (k) =&gt; { p.g.position.y = y0 - (y0 - 1.6) * k; }); p.g.position.set(-0.6, 1.5, 0.86);
+  await animar(0.45, (k) =&gt; { p.g.position.y = 1.5 - 0.83 * k; }); abrir(0);
+  $(&quot;#ficha h2&quot;).textContent = p.info.nome; $(&quot;#ficha p&quot;).textContent = p.info.texto; $(&quot;#ficha a&quot;).href = p.info.link; $(&quot;#ficha&quot;).classList.add(&quot;abre&quot;);
+  $(&quot;#denovo&quot;).onclick = async () =&gt; { $(&quot;#ficha&quot;).classList.remove(&quot;abre&quot;); mundo.addBody(p.corpo); largar(p); await levar(0.9, { x: 0.1, z: 0.1 }); ocupado = false; };
+}
+
+// Controles: dedo, mouse ou teclado
+document.querySelectorAll(&quot;#botoes button:not(#pegar)&quot;).forEach((b) =&gt; { const e = b.dataset.x ? &quot;x&quot; : &quot;z&quot;; b.onpointerdown = () =&gt; { tecla[e] = +b.dataset[e]; }; b.onpointerup = b.onpointerleave = () =&gt; { tecla[e] = 0; }; });
+const TECLAS = { ArrowLeft: [&quot;x&quot;, -1], ArrowRight: [&quot;x&quot;, 1], ArrowUp: [&quot;z&quot;, -1], ArrowDown: [&quot;z&quot;, 1] };
+onkeydown = (e) =&gt; { if (e.code === &quot;Space&quot;) { e.preventDefault(); pegar(); } const t = TECLAS[e.key]; if (t) tecla[t[0]] = t[1]; };
+onkeyup = (e) =&gt; { const t = TECLAS[e.key]; if (t) tecla[t[0]] = 0; };
+$(&quot;#pegar&quot;).onclick = pegar;
+
+// Três câmeras: inteira, de perto (segue a garra) e de lado
+const VISTAS = [&quot;inteira&quot;, &quot;perto&quot;, &quot;lado&quot;]; let vista = &quot;inteira&quot;;
+$(&quot;#camera&quot;).onclick = () =&gt; { vista = VISTAS[(VISTAS.indexOf(vista) + 1) % 3]; };
+const olho = new T.Vector3(), mira = new T.Vector3(), olhoAlvo = new T.Vector3(), miraAlvo = new T.Vector3();
+function enquadrar(vel) {
+  const afasta = Math.max(1, 0.48 / camera.aspect), desce = $(&quot;#ficha&quot;).classList.contains(&quot;abre&quot;) ? 1.7 : 0;
+  if (vista === &quot;perto&quot;) { miraAlvo.set(pos.x * 0.8, pos.y - 0.42, pos.z * 0.5); olhoAlvo.set(pos.x * 0.8 + 0.5, pos.y + 0.1, 5.2 * afasta); }
+  else if (vista === &quot;lado&quot;) { miraAlvo.set(0.1, 3.3, 0); olhoAlvo.set(8.2 * afasta, 4.9, 10.8 * afasta); }
+  else { miraAlvo.set(0, 2.72 - desce, 0); olhoAlvo.set(0, 3.5 - desce, 15.2 * afasta); }
+  olho.lerp(olhoAlvo, vel); mira.lerp(miraAlvo, vel); camera.position.copy(olho); camera.lookAt(mira);
+}
+(onresize = () =&gt; { tela.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); })();
+enquadrar(1);
+
+let antes = performance.now();
+function quadro(agora) {
+  const dt = Math.min((agora - antes) / 1000, 0.05); antes = agora;
+  if (!ocupado) for (const e of [&quot;x&quot;, &quot;z&quot;]) pos[e] = Math.max(-limite[e], Math.min(limite[e], pos[e] + tecla[e] * dt * 0.9));
+  for (const a of [...anims]) { a.t = Math.min(1, a.t + dt / a.seg); a.fn(suave(a.t)); if (a.t === 1) { anims.splice(anims.indexOf(a), 1); a.fim(); } }
+  mundo.step(1 / 60, dt, 3);
+  for (const p of produtos) if (p.corpo.world) { p.g.position.copy(p.corpo.position); p.g.quaternion.copy(p.corpo.quaternion); }
+  preso?.por();
+  trilho.position.x = pos.x; carrinho.position.set(pos.x, 0, pos.z); garra.position.set(pos.x, pos.y, pos.z);
+  mola.position.set(pos.x, 4.54, pos.z); mola.scale.y = 4.54 - pos.y - 0.16;
+  enquadrar(1 - Math.exp(-dt * 4)); tela.render(cena, camera); requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+window.maquina = { cena, camera, pos, produtos, pegar, enquadrar, ver: (v) =&gt; { vista = v; }, estado: () =&gt; ({ ocupado, preso: !!preso }) };
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div></div>
+<p>Quando der errado
+A página abriu em branco</p>
+<p>Abra no Chrome, com internet, fora da conversa do Claude. Continuou? Mande: a página abriu em branco. Mostra o erro na própria tela, em português, e corrige.</p>
+<p>O produto não parece o meu</p>
+<p>Mande a foto de frente de novo e fale de uma coisa por vez: a tampa é mais baixa e mais larga que a do desenho. Ajusta só a tampa.</p>
+<p>Os produtos se atravessam</p>
+<p>O corpo invisível, que bate nos outros, está menor que o desenho. Mande: ajusta o corpo de cada produto pro tamanho do desenho e aumenta as repetições do cálculo de colisão.</p>
+<p>A garra não alcança ou bate no monte</p>
+<p>O monte está alto demais. Baixe o número em QUANTIDADE, no começo do código. O jogo pronto usa 39.</p>
+<p>Ficou lento no celular</p>
+<p>Baixe a QUANTIDADE pra 24 e mande: deixa a sombra mais leve no celular, sem mudar as cores.</p>
+<p>A resposta parou no meio</p>
+<p>O arquivo é comprido. Mande: continua de onde parou. Se vier quebrado, peça só o trecho que mudou e onde ele entra.</p>
+<p>DICA DO GUTIN</p>
+<p>Comece com três produtos, não com o catálogo inteiro. Com poucos, o monte fica bonito, a pessoa reconhece cada um e você acerta o desenho mais rápido. Funcionou? Aí troca os três a cada campanha.</p></div><h2>Links</h2><ul class="links"><li><a href="https://threejs.org/">three.js Biblioteca 3D grátis pro navegador</a><span>threejs.org</span></li><li><a href="https://github.com/pmndrs/cannon-es">cannon-es Biblioteca grátis que faz os produtos caírem</a><span>github.com</span></li><li><a href="https://support.claude.com/en/articles/8241126-uploading-files-to-claude">Como mandar fotos e arquivos Ajuda oficial do Claude: formatos e limites</a><span>support.claude.com</span></li><li><a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">O que são artifacts Ajuda oficial: as páginas que o Claude cria</a><span>support.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

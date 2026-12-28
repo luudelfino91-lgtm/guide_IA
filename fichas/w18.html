@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>w18 · 14 repositórios que dão ao seu Claude um estúdio de games</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>14 repositórios que dão ao seu Claude um estúdio de games</h1><p class="meta-line"><span class="id">w18</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/w18/obrigado">ver original</a></p><div class="raw"><p>Um repositório é uma pasta pública no GitHub, com o programa e as instruções de uso. Esses 14 cobrem as funções de um estúdio de games, e todos têm o código disponível pra baixar. Nunca programou? Leia primeiro o passo 15, com o plano pra começar.</p>
+<p>Eles não funcionam todos do mesmo jeito. Os números 1 a 6 trabalham junto com o Claude, e o 10 também pode ligar nele. Os outros são ferramentas separadas: você cria a peça lá (um boneco, uma música, uma voz) e entrega o arquivo pro Claude colocar no jogo.</p>
+<p>E um aviso sincero: nenhum deles faz um jogo bom sozinho. A ideia, o gosto e o teste continuam sendo seus. Estrelas, comandos e requisitos foram conferidos nas páginas oficiais em 28 de dezembro de 2026.</p>
+<p>Os 14, por função, e por onde começar</p>
+<h2>01 · Claude Code Game Studios: o diretor de jogo</h2>
+<p>github.com/Donchitos/Claude-Code-Game-Studios · 44.852 estrelas</p>
+<p>Você descreve o jogo, o Claude faz algumas perguntas, escreve um resumo de uma página e monta uma primeira versão que abre no navegador. Depois você muda o que quiser conversando. Vem com 49 agentes (cada um com uma função, como arte, som e teste) e 75 skills.</p>
+<p>Precisa de: Git, Python 3, Claude Code e um navegador como o Chrome. O próprio projeto avisa que o caminho com Godot, Unity e Unreal ainda foi pouco testado: comece pelo navegador.</p>
+<p>Pra instalar: rode as linhas abaixo no Terminal. A última abre o Claude.</p>
+<div class="lbl2">Instalar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">git clone https://github.com/Donchitos/Claude-Code-Game-Studios.git meu-jogo
+cd meu-jogo
+claude</div></div>
+<p>Primeiro pedido: /prototype um jogo de pesca em que o peixe raro só aparece no fim da tarde. Responda em português.</p>
+<h2>02 · GameDev Agent Skills: o game designer</h2>
+<p>github.com/gamedev-skills/awesome-gamedev-agent-skills · 18.824 estrelas</p>
+<p>São 82 skills (receitas que o Claude lê antes de trabalhar) pra 12 motores de jogo, como Godot, Unity, Unreal e Roblox. Um “roteador” escolhe a receita certa pro seu pedido. O modo Game Loop pega uma ideia solta, monta o jogo e vai ajustando com testes.</p>
+<p>Pra instalar no Claude Code: rode o comando abaixo no Terminal e abra o Claude na pasta do seu jogo.</p>
+<div class="lbl2">Instalar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin install gamedev --marketplace gamedev-skills/awesome-gamedev-agent-skills</div></div>
+<p>Primeiro pedido: “O pulo do meu personagem está bom na subida. Quero uma queda mais rápida e uma poeirinha quando ele pousa.”</p>
+<h2>03 · Unity MCP: o programador Unity</h2>
+<p>github.com/CoplayDev/unity-mcp · 17.107 estrelas</p>
+<p>Liga o Claude ao editor do Unity, um dos programas mais usados pra criar jogos. Ele cria cenas e objetos, escreve o código, organiza os arquivos e roda testes. É um projeto da comunidade, sem ligação com a Unity.</p>
+<p>Precisa de: Unity 2021.3 ou mais novo e Python 3.10 ou mais novo (pelo programa uv).</p>
+<p>Pra instalar: no Unity, abra o Package Manager, escolha Add from git URL e cole o endereço abaixo. Depois vá em Window → MCP for Unity → Configure All Detected Clients.</p>
+<div class="lbl2">Endereço pra colar no Unity</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main</div></div>
+<p>Primeiro pedido: “Crie um cubo no centro da cena e faça ele cair com gravidade.” Se o cubo aparecer, está ligado.</p>
+<h2>04 · EngineWire (Unreal_mcp): o programador Unreal</h2>
+<p>github.com/ChiR24/Unreal_mcp · 1.182 estrelas</p>
+<p>Faz o mesmo no Unreal Engine, das versões 5.0 a 5.9: cenários, materiais, luz, animação e som. O projeto mudou de nome pra EngineWire, mas o link do GitHub continua o mesmo.</p>
+<p>Pra instalar: (1) pegue o EngineWire na loja Fab e instale pelo Epic Games Launcher; (2) no Unreal, ative em Edit → Plugins e reinicie; (3) o plugin cria uma chave na pasta do projeto, em Saved/MCP/capability-token. Copie a chave, troque no comando abaixo e rode na pasta do jogo.</p>
+<p>Cuidado: trate essa chave como senha. Se embaixo aparecer MCP off, ligue Enable Native MCP Server nas configurações do projeto.</p>
+<div class="lbl2">Ligar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add -t http unreal-engine http://127.0.0.1:3000/mcp -H &quot;X-MCP-Capability-Token: SUA_CHAVE&quot;</div></div>
+<p>Primeiro pedido: “Faça uma floresta de pinheiros na beira do lago, com neve no topo das montanhas.”</p>
+<h2>05 · Genex: o produtor</h2>
+<p>github.com/genex-games/genex-desktop · 1.021 estrelas</p>
+<p>Um aplicativo que junta a IA e o motor do jogo na mesma janela. Funciona com Unreal, Unity, Godot, Roblox Studio e Three.js, e aceita o Claude Code.</p>
+<p>Pra instalar: baixe na página oficial. Tem pra Mac com chip Apple, Windows e Linux. No Windows ele ainda não é assinado, então o sistema mostra um aviso: baixe só pelo link oficial.</p>
+<p>Fique de olho: o projeto começou em outubro de 2026 e avisa que tem arestas. O app é aberto, mas as ferramentas extras de imagem, 3D e som usam créditos.</p>
+<h2>06 · MCP for Blender: o modelador 3D</h2>
+<p>github.com/ahujasid/mcp-for-blender · 42.075 estrelas</p>
+<p>Liga o Claude ao Blender, o programa grátis de 3D. Você descreve o objeto e ele modela, pinta, ilumina e confere o próprio trabalho. É da comunidade, não é um produto oficial do Blender.</p>
+<p>Pra instalar: com o Blender já instalado, rode o comando abaixo (Mac ou Linux). Ele acha o Claude no seu computador e instala o complemento. Depois feche e abra o Claude, e abra o Blender. No Windows, use o comando que está na página oficial.</p>
+<div class="lbl2">Instalar (Mac e Linux)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">curl -LsSf https://www.mcp-for-blender.com/install.sh | sh</div></div>
+<p>Primeiro pedido: “Crie um baú de madeira com cantos de metal, estilo desenho, e uma luz quente do lado.”</p>
+<h2>07 · TRELLIS: o escultor 3D</h2>
+<p>github.com/microsoft/TRELLIS · 14.733 estrelas</p>
+<p>Projeto aberto da Microsoft: você manda a imagem de um objeto ou personagem e recebe o modelo em 3D.</p>
+<p>O jeito fácil: teste na demo da comunidade no navegador (link no fim do guia).</p>
+<p>No seu computador: só com placa de vídeo NVIDIA de 16 GB ou mais. Foi testado no Linux, e a instalação é longa. Se não for o seu caso, fique na demo.</p>
+<p>Dica: use uma imagem com um objeto só, inteiro e em fundo liso.</p>
+<h2>08 · UniRig: o montador de esqueleto</h2>
+<p>github.com/VAST-AI-Research/UniRig · 2.964 estrelas</p>
+<p>Um boneco 3D só se mexe se tiver um esqueleto por dentro. O UniRig coloca os ossos e liga cada um ao corpo, em gente, bicho e objeto.</p>
+<p>É o mais técnico da lista: precisa de placa de vídeo NVIDIA, Python 3.11 e uso pelo Terminal. O comando abaixo é o exemplo oficial, que põe esqueleto numa girafa.</p>
+<p>Os mesmos autores lançaram um sucessor, o SkinTokens, que eles dizem acertar mais. Se você for instalar do zero, olhe os dois.</p>
+<div class="lbl2">Exemplo oficial (depois de instalado)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">bash launch/inference/generate_skeleton.sh --input examples/giraffe.glb --output results/giraffe_skeleton.fbx</div></div>
+<h2>09 · HY-Motion 1.0: o animador 3D</h2>
+<p>github.com/Tencent-Hunyuan/HY-Motion-1.0 · 2.906 estrelas</p>
+<p>Você escreve o movimento e ele gera a animação de um personagem 3D. É da Tencent e só faz movimento de gente.</p>
+<p>O jeito fácil: a demo oficial no navegador (link no fim do guia). No seu computador, a versão leve pede 24 GB de memória de vídeo.</p>
+<p>Licença: é própria da Tencent, não é uma licença livre comum, e não vale na União Europeia, no Reino Unido e na Coreia do Sul. Leia antes de usar num jogo à venda.</p>
+<div class="lbl2">Frases pra testar (em inglês, curtas)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">A person performs a taekwondo kick, extending their leg forcefully.
+A person walks like a zombie, dragging their feet forward.
+A person walks on a tightrope.</div></div>
+<h2>10 · Rigby2D: o animador 2D</h2>
+<p>github.com/jaisurya-dev-art/rigby2d · 791 estrelas</p>
+<p>Anima desenho: você importa a arte separada em camadas, ele monta o esqueleto e você faz o personagem andar, piscar e falar com a boca acompanhando o áudio. Exporta pra Godot, Unity e outros.</p>
+<p>Pra usar: abra o editor completo no navegador, sem instalar nada, ou baixe pra Windows, Mac ou Linux.</p>
+<p>Com o Claude (opcional): baixe o arquivo Rigby2D-AI.mcpb na página oficial e arraste pra janela do Claude Desktop.</p>
+<h2>11 · Material Maker: o artista de textura</h2>
+<p>github.com/RodZill4/material-maker · 6.818 estrelas</p>
+<p>Textura é a “pele” do objeto 3D: madeira, metal, pedra, tijolo. Aqui você liga bloquinhos numa tela e vê o resultado na hora numa bola 3D. Também dá pra pintar direto no modelo.</p>
+<p>Pra instalar: baixe no itch.io (link no fim do guia). No Mac com Homebrew, use o comando abaixo.</p>
+<p>Comece assim: abra um dos materiais prontos, mude as cores e o tamanho, e só depois monte um do zero.</p>
+<div class="lbl2">Instalar no Mac</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">brew install material-maker</div></div>
+<h2>12 · ACE-Step 1.5: o compositor</h2>
+<p>github.com/ACE-Music/ACE-Step-1.5 · 16.839 estrelas</p>
+<p>Você descreve a música e ele compõe, de 10 segundos a 10 minutos, com ou sem letra.</p>
+<p>O jeito fácil: o site oficial acemusic.ai, grátis, sem precisar de placa de vídeo. Pra rodar no seu computador, tem um pacote pronto pra Windows e Mac na página do projeto.</p>
+<p>Peça uma música pra cada momento do jogo e diga que é instrumental.</p>
+<div class="lbl2">Pedidos prontos de trilha</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Fase: calm adventure game music, acoustic guitar, flute, light percussion, instrumental, loop
+Chefão: epic boss battle music, heavy drums, choir, fast strings, 150 bpm, instrumental
+Menu: soft retro synth, dreamy, slow, main menu theme, instrumental, loop</div></div>
+<h2>13 · jsfxr: o sonoplasta</h2>
+<p>github.com/chr15m/jsfxr · 584 estrelas</p>
+<p>Sons de videogame clássico no navegador. Abra o sfxr.me e clique: moeda (Pickup/coin), tiro (Laser/shoot), explosão (Explosion), pulo (Jump). Cada clique cria um som diferente. Gostou, salve o arquivo.</p>
+<p>Dica: use o Mutate pra fazer variações do mesmo som. Três versões do pulo cansam menos que uma.</p>
+<h2>14 · Kokoro: o dublador</h2>
+<p>github.com/hexgrad/kokoro · 11.139 estrelas</p>
+<p>Transforma texto em voz. É leve e tem vozes em português do Brasil. Boa pra diálogo de personagem, narração e aviso de missão.</p>
+<p>Pra ouvir a qualidade: a demo oficial no navegador (link no fim do guia), que só tem as vozes em inglês.</p>
+<p>Pra falar português sem instalar nada: abra o Google Colab (link no fim do guia), que roda programas pelo navegador, crie um notebook novo, cole o código abaixo e aperte o play. Troque a frase pela sua. O áudio aparece na tela com um botão de baixar. As vozes brasileiras são pf_dora (feminina), pm_alex e pm_santa (masculinas).</p>
+<div class="lbl2">Voz em português no Google Colab</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">!pip install -q &quot;kokoro&gt;=0.9.4&quot; soundfile
+!apt-get -qq -y install espeak-ng &gt; /dev/null 2&gt;&amp;1
+from kokoro import KPipeline
+from IPython.display import display, Audio
+
+fala = &quot;A ponte caiu. Vai pela mina!&quot;
+voz = KPipeline(lang_code=&quot;p&quot;)
+for _, _, audio in voz(fala, voice=&quot;pm_alex&quot;):
+    display(Audio(data=audio, rate=24000))</div></div>
+<p>Pedido pro Claude escrever as falas: “Escreva 10 falas curtas pro ferreiro da vila do meu jogo. Ele é ranzinza, mas de bom coração, e sabe que a ponte caiu e que dá pra passar pela mina. Máximo de 12 palavras por fala, em português do Brasil, boas de ouvir em voz alta.”</p>
+<h2>15 · Nunca programou? Comece por aqui</h2>
+<p>4 passos, na ordem</p>
+<p>1. Instale o Claude Code, o Claude que trabalha nos arquivos do seu computador (precisa de um plano pago). O link do passo a passo oficial está no fim do guia.</p>
+<p>2. Instale só o número 1 da lista, o Game Studios, e peça um jogo pequeno que rode no navegador. Você não precisa de Unity nem de Unreal agora.</p>
+<p>3. Faça os efeitos de som no jsfxr (número 13) e as falas no Kokoro (número 14). Os dois dão pra usar pelo navegador.</p>
+<p>4. Jogue, anote 3 coisas que incomodam e peça pra corrigir. Só depois pense em 3D.</p>
+<p>Travou em alguma instalação? Cole o pedido abaixo no Claude.</p>
+<div class="lbl2">Pedido pro Claude te guiar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero instalar este projeto: [cole o link do GitHub].
+Meu computador é [Mac / Windows / Linux] e eu não sou programador.
+
+1. Leia a página do projeto e me diga se o meu computador aguenta.
+2. Me guie um passo por vez e espere eu dizer &quot;feito&quot;.
+3. Antes de cada comando, explique em uma frase o que ele faz.
+4. Me avise antes de qualquer coisa que custe dinheiro ou peça senha.
+5. No fim, faça um teste simples pra eu ver que funcionou.</div></div>
+<p>Bônus: qual usar em cada caso
+Quero um jogo simples ainda hoje</p>
+<p>Use o 1 pra criar, o 13 pros sons e o 14 pras vozes.</p>
+<p>Quero um jogo 2D com personagem desenhado</p>
+<p>Use o 2 pro jogo, o 10 pra animar o desenho e o 12 pra trilha.</p>
+<p>Quero um jogo 3D</p>
+<p>Escolha um motor só: o 3 pro Unity ou o 4 pro Unreal. Faça os objetos no 6 e as texturas no 11.</p>
+<p>Meu computador é simples</p>
+<p>Fique no navegador: 7, 9, 10, 12, 13 e 14 têm versão ou demo online.</p>
+<p>Quero vender o jogo</p>
+<p>Antes, leia a licença de cada ferramenta que você usou. A que mais pede atenção é a do 9.</p>
+<p>DICA DO GUTIN</p>
+<p>Não instale os 14. Escolha uma ideia que caiba numa frase, faça a primeira versão com o número 1 e jogue. O próximo repositório entra só quando você sentir falta dele: faltou som, abre o jsfxr; faltou voz, abre o Kokoro.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/Donchitos/Claude-Code-Game-Studios">1. Claude Code Game Studios GitHub</a><span>github.com</span></li><li><a href="https://github.com/gamedev-skills/awesome-gamedev-agent-skills">2. GameDev Agent Skills GitHub</a><span>github.com</span></li><li><a href="https://github.com/CoplayDev/unity-mcp">3. Unity MCP GitHub</a><span>github.com</span></li><li><a href="https://github.com/ChiR24/Unreal_mcp">4. EngineWire (Unreal_mcp) GitHub</a><span>github.com</span></li><li><a href="https://github.com/genex-games/genex-desktop">5. Genex GitHub</a><span>github.com</span></li><li><a href="https://github.com/ahujasid/mcp-for-blender">6. MCP for Blender GitHub</a><span>github.com</span></li><li><a href="https://github.com/microsoft/TRELLIS">7. TRELLIS GitHub</a><span>github.com</span></li><li><a href="https://huggingface.co/spaces/trellis-community/TRELLIS">Demo do TRELLIS Demo da comunidade</a><span>huggingface.co</span></li><li><a href="https://github.com/VAST-AI-Research/UniRig">8. UniRig GitHub</a><span>github.com</span></li><li><a href="https://github.com/VAST-AI-Research/SkinTokens">SkinTokens (sucessor do UniRig) GitHub</a><span>github.com</span></li><li><a href="https://github.com/Tencent-Hunyuan/HY-Motion-1.0">9. HY-Motion 1.0 GitHub</a><span>github.com</span></li><li><a href="https://huggingface.co/spaces/tencent/HY-Motion-1.0">Demo do HY-Motion Demo oficial</a><span>huggingface.co</span></li><li><a href="https://github.com/jaisurya-dev-art/rigby2d">10. Rigby2D GitHub</a><span>github.com</span></li><li><a href="https://rigby2d.com/editor/">Editor do Rigby2D Abre no navegador</a><span>rigby2d.com</span></li><li><a href="https://github.com/RodZill4/material-maker">11. Material Maker GitHub</a><span>github.com</span></li><li><a href="https://rodzilla.itch.io/material-maker">Baixar o Material Maker itch.io</a><span>rodzilla.itch.io</span></li><li><a href="https://github.com/ACE-Music/ACE-Step-1.5">12. ACE-Step 1.5 GitHub</a><span>github.com</span></li><li><a href="https://acemusic.ai">ACE Music Abre no navegador</a><span>acemusic.ai</span></li><li><a href="https://github.com/chr15m/jsfxr">13. jsfxr GitHub</a><span>github.com</span></li><li><a href="https://sfxr.me">sfxr.me Abre no navegador</a><span>sfxr.me</span></li><li><a href="https://github.com/hexgrad/kokoro">14. Kokoro GitHub</a><span>github.com</span></li><li><a href="https://huggingface.co/spaces/hexgrad/Kokoro-TTS">Demo do Kokoro Demo oficial, em inglês</a><span>huggingface.co</span></li><li><a href="https://colab.research.google.com/">Google Colab Abre no navegador</a><span>colab.research.google.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

@@ -2,11 +2,20 @@
 
 Gerado automaticamente. Nota = dinheiro (0-45) + aplicabilidade (0-35) + novidade (0-20). 💰 = tem potencial de renda · ⚡ = tem prompts prontos para copiar.
 
-## 28/12/2026 · 1 guias novos
+## 28/12/2026 · 19 guias novos
 
 | Nota | | Guia |
 |---:|---|---|
-| 52 | ⚡ | [t15 · As 7 skills de direção de arte pro Claude](fichas/t15.html) |
+| 66 | ⚡ | [w20 · 9 apps de trabalho pra criar com o Claude](fichas/w20.html) |
+| 64 | ⚡ | [w19 · Você está pedindo pouco pra IA](fichas/w19.html) |
+| 61 | ⚡ | [w11 · Uma semana de carrosséis num pedido só](fichas/w11.html) |
+| 61 | ⚡ | [w22 · 7 prompts pra adaptar seu currículo a cada vaga](fichas/w22.html) |
+| 59 | ⚡ | [w10 · 5 tarefas do Canva pra pedir pro Claude](fichas/w10.html) |
+| 59 | ⚡ | [w13 · 8 skills grátis pra ensinar o Claude a animar](fichas/w13.html) |
+| 58 | ⚡ | [w15 · 8 apps do dia a dia pra criar com o Claude](fichas/w15.html) |
+| 56 | ⚡ | [w16 · As 44 skills de design pro Claude](fichas/w16.html) |
+| 56 | ⚡ | [w24 · Os 10 recursos do Claude Code](fichas/w24.html) |
+| 55 | ⚡ | [v99 · Viaje com tudo pronto](fichas/v99.html) |
 
 ## 27/12/2026 · 17 guias novos
 

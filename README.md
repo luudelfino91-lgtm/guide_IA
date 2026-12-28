@@ -16,7 +16,7 @@ Créditos: Avora AI / @gut1n. Arquivo pessoal para estudo; os PDFs originais nã
 | Caminho | Conteúdo |
 |---|---|
 | `index.html` | Portfólio com busca, filtros por tema e visualizador das fichas. Abre direto no navegador. |
-| `fichas/<id>.html` | Uma ficha por guia (texto integral, prompts, links). Hoje: de `a10` até <!--ULTIMO-->`v96`<!--/ULTIMO--> (<!--TOTAL-->1.977<!--/TOTAL--> guias). |
+| `fichas/<id>.html` | Uma ficha por guia (texto integral, prompts, links). Hoje: de `a10` até <!--ULTIMO-->`w24`<!--/ULTIMO--> (<!--TOTAL-->1.995<!--/TOTAL--> guias). |
 | `paginas-de-apresentacao.md` | Texto da página pública de cada guia (a "promessa" e o que ele contém). |
 | `assets/` | Design system (`theme.css`) e fontes locais. Ver `DESIGN-SYSTEM.md`. |
 | `fonte/` | Dados e scripts que geram tudo acima. |

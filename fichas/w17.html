@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>w17 · Ensine o Claude a editar vídeo do seu jeito</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Ensine o Claude a editar vídeo do seu jeito</h1><p class="meta-line"><span class="id">w17</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/w17/obrigado">ver original</a></p><div class="raw"><p>O Claude consegue cortar, legendar e montar um vídeo com as ferramentas certas. O que ele não sabe é o seu gosto. Sem essa informação, ele escolhe por você.</p>
+<p>O livro de estilo resolve isso: um arquivo de texto com as suas preferências. A skill faz o Claude ler esse arquivo antes de cada edição. E cada ajuste que você pede entra no livro.</p>
+<p>Os vídeos ficam no seu computador, mas a transcrição e as imagens que o Claude olha vão pra ele. Não use gravação com informação sigilosa.</p>
+<p>Os 7 passos</p>
+<h2>01 · Passo 1: abra o Claude no computador</h2>
+<p>Aba Code, ambiente Local</p>
+<p>Baixe o app do Claude, entre na sua conta e abra a aba Code. É nela que o Claude trabalha com os arquivos de uma pasta sua. Ela pede um plano pago: Pro, Max, Ultra, Team ou Enterprise.</p>
+<p>Escolha o ambiente Local e, em Open folder…, aponte pra uma pasta chamada meu-video.</p>
+<p>Depois mande o pedido abaixo. Ele instala o FFmpeg Skill, que é grátis, de código aberto e roda no seu computador. É ele que corta, junta, põe legenda e confere o arquivo.</p>
+<div class="lbl2">Pedido 1: preparar o computador</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Prepare este computador pra editar vídeo. Antes de instalar qualquer coisa, me diga o que já existe e o que falta.
+
+1. Confira se tenho o Node.js. Se não tiver, me explique como instalar pelo site oficial.
+2. Instale o FFmpeg Skill (github.com/kajisho5/ffmpeg-skill), seguindo o README dele:
+   npx ffmpeg-skill setup
+3. Instale o que ele usa pra ouvir a fala, uns 250 MB:
+   npx ffmpeg-skill setup speech
+4. Confira se o FFmpeg instalado consegue gravar legenda com fonte própria (filtro ass ou subtitles). Se não conseguir, me explique a opção mais simples.
+5. Teste numa cópia de [clipe-curto.mp4]: corte 5 segundos, ponha legenda e confira o resultado.
+
+Nunca altere os meus arquivos originais. No fim, liste o que funcionou e o que falhou.</div></div>
+<p>O Claude pede permissão antes de rodar comandos, dependendo do modo escolhido. Leia antes de aprovar.</p>
+<h2>02 · Passo 2: preencha o seu livro de estilo</h2>
+<p>A parte que faz o vídeo ter a sua cara</p>
+<p>Salve o modelo abaixo como livro-de-estilo.md dentro da pasta. Troque o que está entre [colchetes] e apague o que não fizer sentido pra você.</p>
+<p>Seja específico. Legenda bonita não ajuda. Três palavras por vez, embaixo do rosto ajuda.</p>
+<div class="lbl2">livro-de-estilo.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># Livro de estilo de [seu nome]
+
+Última atualização: [data]
+
+## O vídeo em uma frase
+- Falo com: [quem assiste]
+- A sensação que eu quero: [calma, energia, conversa de amigo]
+- Formato: [em pé, 1080x1920 / deitado, 1920x1080]
+- Duração: [até quantos segundos]
+
+## Corte
+- Tirar: [silêncio longo, frase repetida, começo errado, &quot;ééé&quot;]
+- Se eu repetir uma frase, usar: [a última versão completa]
+- Nunca cortar: [no meio da palavra, a risada, a pausa antes da frase forte]
+
+## Ritmo
+- [rápido / médio / calmo]
+- Respiro entre as frases: [curto / natural]
+- Primeiros 3 segundos: [já começa falando, sem vinheta]
+
+## Legenda
+- Palavras por vez: [2 a 4]
+- Posição: [embaixo do rosto, longe da borda]
+- Tamanho: [grande, dá pra ler sem esforço no celular]
+- Palavra importante: [muda de cor / fica igual]
+- Palavras que ele costuma errar: [nomes, marcas, termos]
+
+## Letra e cor
+- Fonte: [nome da fonte] (arquivo: [fonte.ttf])
+- Cor da letra: [código da cor]
+- Cor de destaque: [código da cor]
+- Não usar: [efeitos, contornos e cores que eu não gosto]
+
+## Imagens e vídeos de apoio
+- Entram quando: [eu cito a coisa que aparece na imagem]
+- Ficam na tela por: [2 a 4 segundos]
+- Nunca cobrir: [meu rosto no gancho e no final]
+- Logo: [só no final, canto de cima]
+
+## Música e sons
+- Música: [baixinha, a minha voz sempre na frente]
+- Efeitos: [poucos, só em troca de assunto]
+
+## Jeito de terminar
+- Última cena: [eu chamando pra seguir, sem corte seco]
+
+## Ajustes que eu já pedi
+- [data]: [o que mudou e por quê]</div></div>
+<h2>03 · Sem tempo de escrever? Use um vídeo seu</h2>
+<p>O Claude preenche e você corrige</p>
+<p>Ponha na pasta um vídeo seu que ficou do jeito que você gosta e mande este pedido. O Claude não assiste ao vídeo como a gente: ele olha imagens tiradas dele e lê a fala transcrita. Por isso, confira o que ele escreveu.</p>
+<p>Também dá pra usar o vídeo de outra pessoa como referência de ritmo e de legenda. Só não copie marca, imagem, música ou texto dela.</p>
+<div class="lbl2">Pedido 2: preencher o livro</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero montar o meu livro de estilo de edição. O modelo está em livro-de-estilo.md, nesta pasta.
+
+Olhe o vídeo [nome-do-video.mp4], que é meu e ficou do jeito que eu gosto:
+1. Tire imagens de vários momentos dele e veja legenda, letra, cores, enquadramento e imagens de apoio.
+2. Ouça a fala e meça as pausas entre as frases, pra descrever o ritmo.
+3. Veja se tem música e o quanto ela fica abaixo da voz.
+
+Preencha o modelo com o que você viu. Onde não der pra ter certeza, escreva [confirmar] e não invente. Se não souber o nome da fonte, descreva a letra e sugira uma parecida e gratuita.
+
+No fim, me faça até 5 perguntas sobre o que ficou em [confirmar]. Não edite nenhum vídeo ainda.</div></div>
+<h2>04 · Passo 3: crie a skill que segue o livro</h2>
+<p>Uma receita que ele repete toda vez</p>
+<p>Skill é um arquivo de instruções que o Claude segue quando você pede aquele tipo de tarefa. Esta lê o seu livro antes de cortar, mostra o plano e espera o seu ok.</p>
+<p>O arquivo se chama SKILL.md e fica dentro da sua pasta, em .claude/skills/ + editar-do-meu-jeito/. Copie o texto completo:</p>
+<div class="lbl2">SKILL.md completa</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: editar-do-meu-jeito
+description: Edita um vídeo seguindo o livro de estilo da pessoa. Use quando ela pedir pra editar, cortar, legendar ou ajustar um vídeo desta pasta, ou falar em livro de estilo.
+argument-hint: &quot;[arquivo do vídeo]&quot;
+---
+
+# Editar do meu jeito
+
+Pedido: $ARGUMENTS
+
+## Regras que valem sempre
+- Leia livro-de-estilo.md inteiro antes de qualquer corte. Ele manda mais que o seu gosto.
+- Se o livro não existir ou tiver campo vazio importante, pergunte antes de editar.
+- Nunca altere, mova ou apague os arquivos originais. Rascunho vai em trabalho/, vídeo pronto vai em pronto/.
+- Nunca corte no meio de uma palavra.
+- Não invente dado, número, depoimento nem imagem que não esteja na pasta.
+- Use só música e imagem que a pessoa colocou na pasta.
+- Se o comando ffmpeg-skill não for encontrado, use npx -y ffmpeg-skill no lugar.
+
+## 1. Conhecer o material
+1. Liste os arquivos da pasta e diga pra que serve cada um.
+2. Se houver mais de uma gravação e a pessoa não disse qual usar, pergunte.
+3. Veja a gravação com: ffmpeg-skill look [video] --strip
+4. Escreva a fala com o tempo: ffmpeg-skill edit [video] -o trabalho/fala.srt
+5. Corrija os nomes e termos que estão no livro de estilo.
+
+## 2. Mostrar o plano
+Antes de cortar, mostre uma lista curta com:
+- o que sai e por quê (pausa, repetição, começo errado);
+- qual versão fica quando a frase foi repetida;
+- onde entra cada imagem, som e música;
+- como ficam a legenda e a letra;
+- a duração estimada;
+- o que o livro pede e você não consegue fazer.
+
+PARE e espere o ok. Silêncio não é ok.
+
+## 3. Editar
+1. Faça primeiro os cortes, depois o formato, as imagens de apoio, a música e os sons.
+2. A legenda entra por último, por cima de tudo, no tempo do vídeo já cortado.
+3. Junte os pedidos simples numa chamada só do ffmpeg-skill edit.
+4. Pra fonte, cor e posição próprias, escreva a legenda num arquivo .ass e use o ffmpeg-skill caption (veja as opções com --help).
+5. Se nenhuma ferramenta pronta resolver, monte um comando do FFmpeg e confira antes com: ffmpeg-skill prove &quot;comando&quot;
+
+## 4. Conferir
+1. Rode ffmpeg-skill check no resultado e repasse qualquer aviso.
+2. Olhe imagens do começo, do fim e de cada corte: legenda cortada, letra pequena, algo em cima do rosto.
+3. Transcreva o resultado e compare com o plano, pra achar palavra comida.
+4. Compare com o livro de estilo, item por item. Corrija o que falhou.
+5. Entregue o arquivo e diga em até 5 linhas o que foi feito.
+
+## 5. Aprender
+Quando a pessoa pedir um ajuste:
+1. Refaça só o que mudou, em um arquivo novo.
+2. Pergunte se vale pra todos os vídeos ou só pra este.
+3. Se valer pra todos, atualize a regra no livro de estilo e anote a data em &quot;Ajustes que eu já pedi&quot;.
+4. Se a regra nova brigar com uma antiga, mostre as duas e pergunte qual fica.</div></div>
+<h2>05 · Como salvar a skill sem abrir arquivo nenhum</h2>
+<p>O Claude cria pra você</p>
+<p>Mande o pedido abaixo com a SKILL.md colada no final.</p>
+<div class="lbl2">Pedido 3: salvar a skill</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie uma skill deste projeto em .claude/skills/editar-do-meu-jeito/SKILL.md com o texto abaixo, sem resumir.
+
+Depois confira se o cabeçalho está certo e me diga como chamar a skill.
+
+[cole aqui a SKILL.md completa]</div></div>
+<p>Digite /editar-do-meu-jeito pra ver se ela aparece. Se não aparecer, abra uma sessão nova na mesma pasta.</p>
+<h2>06 · Passo 4: junte tudo numa pasta só</h2>
+<p>Gravação, imagens, música e sons</p>
+<p>Dê nomes que dizem o que é cada coisa: produto.jpg funciona melhor que IMG_4821.jpg. Use só música e imagem que você pode usar.</p>
+<p>A pasta fica assim. As duas últimas quem cria é o Claude.</p>
+<div class="lbl2">Exemplo de pasta</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">meu-video/
+- fala.mp4 (a gravação)
+- cidade.mp4 (apoio)
+- tela.mp4 (apoio)
+- logo.png
+- produto.jpg
+- musica.mp3
+- clique.wav
+- livro-de-estilo.md
+- trabalho/ (rascunhos)
+- pronto/ (vídeos finais)</div></div>
+<p>Do segundo vídeo em diante, crie uma subpasta pra cada um e deixe o livro de estilo e a skill na pasta principal.</p>
+<h2>07 · Passo 5: entregue a pasta de uma vez</h2>
+<p>Sem anexar arquivo por arquivo</p>
+<p>Abra uma sessão nova na aba Code, com a pasta meu-video selecionada. O Claude já enxerga tudo o que está nela. Antes de editar, confira se ele entendeu o material.</p>
+<div class="lbl2">Pedido 4: conferir a pasta</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Olhe esta pasta e me diga, sem editar nada:
+1. qual arquivo é a gravação principal;
+2. pra que serve cada um dos outros;
+3. o que o livro de estilo pede e está faltando na pasta.</div></div>
+<h2>08 · Passo 6: peça em uma frase</h2>
+<p>Ele mostra o plano antes de cortar</p>
+<p>Com o livro e a skill prontos, o pedido é curto. As duas formas abaixo funcionam: a primeira chama a skill pelo nome e a segunda é a frase do carrossel.</p>
+<div class="lbl2">Pedido 5: editar</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/editar-do-meu-jeito fala.mp4
+
+ou
+
+Edite o fala.mp4 seguindo o meu livro de estilo.</div></div>
+<p>Leia o plano com calma. Mudar uma linha do plano é mais rápido do que refazer o vídeo pronto.</p>
+<h2>09 · Passo 7: peça os ajustes e anote no livro</h2>
+<p>12 pedidos prontos</p>
+<p>Diga o tempo e o problema. Em 0:12 o corte comeu a palavra funciona melhor que não gostei. Copie só a linha de que precisar.</p>
+<p>O pedido 12 é o mais importante: ele leva os ajustes pro livro, pro próximo vídeo já começar com eles.</p>
+<div class="lbl2">12 pedidos de ajuste</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">LEGENDA
+1. A legenda tá pequena. Aumenta até dar pra ler sem esforço no celular.
+2. A legenda tá em cima do meu [rosto/produto]. Desce um pouco e mantém longe da borda.
+3. Você escreveu [errado] e o certo é [certo]. Corrige e guarda na lista de palavras.
+
+CORTE E RITMO
+4. Em [0:12] o corte comeu o final da palavra. Devolve um pouquinho de som.
+5. Ficou corrido entre [0:20] e [0:30]. Devolve os respiros naturais.
+6. Tá arrastado no começo. Tira as pausas dos primeiros [10] segundos.
+7. Em [0:08], usa a outra tentativa dessa frase.
+
+IMAGEM
+8. A imagem de [0:15] entrou cedo. Põe quando eu falo [palavra].
+9. Tem coisa demais na tela em [0:25]. Deixa só [o que fica].
+
+SOM
+10. A música tá brigando com a minha voz. Abaixa a música, sem mexer na voz.
+11. Tira o efeito sonoro de [0:18]. Deixa só nas trocas de assunto.
+
+PRA GUARDAR
+12. Gostei assim. Compara o que eu pedi hoje com o livro de estilo, me mostra o que mudaria nele e só grava depois do meu ok.</div></div>
+<p>Se algo travar
+A legenda saiu com outra letra</p>
+<p>Ponha o arquivo da fonte na pasta, escreva o nome dele no livro e peça pro Claude conferir se o FFmpeg instalado aceita fonte própria.</p>
+<p>Ele ignorou uma regra do livro</p>
+<p>Peça: compare o vídeo com o livro, item por item, e diga o que não foi seguido. Regra vaga é a causa mais comum. Troque por uma que dê pra medir.</p>
+<p>O livro ficou enorme</p>
+<p>Peça pra juntar regras repetidas e apontar as que brigam entre si. Um livro curto e claro funciona melhor.</p>
+<p>Quer começar com estilos prontos?</p>
+<p>O Ghost Editor é outra skill grátis e de código aberto, com 21 estilos pra vídeo falado. Ela foi feita pra Mac com chip da Apple.</p>
+<p>DICA DO GUTIN</p>
+<p>Não tente escrever o livro perfeito no primeiro dia. Preencha só corte, legenda e ritmo, edite um vídeo curto e deixe os ajustes completarem o resto.</p></div><h2>Links</h2><ul class="links"><li><a href="https://claude.com/download">Baixar o app do Claude Site oficial</a><span>claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-quickstart">Primeiros passos na aba Code Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Como funcionam as skills Documentação do Claude Code</a><span>code.claude.com</span></li><li><a href="https://github.com/kajisho5/ffmpeg-skill">FFmpeg Skill Corte e legenda · código aberto</a><span>github.com</span></li><li><a href="https://github.com/kurbaitaev/ghost-editor">Ghost Editor Estilos prontos · código aberto</a><span>github.com</span></li><li><a href="https://nodejs.org">Node.js Necessário pro FFmpeg Skill</a><span>nodejs.org</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>

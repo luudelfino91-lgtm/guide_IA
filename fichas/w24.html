@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>w24 · Os 10 recursos do Claude Code</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 10 recursos do Claude Code</h1><p class="meta-line"><span class="id">w24</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/w24/obrigado">ver original</a></p><div class="raw"><p>Muita gente abre o Claude Code e só conversa. Funciona, mas toda conversa começa do zero e você explica tudo de novo. Estes 10 recursos vão tirando esse trabalho de você, do mais simples ao mais avançado.</p>
+<p>Onde colar: o que começa com / e os pedidos em português vão dentro do Claude Code, na caixa de mensagem. O que começa com claude vai no terminal, a janela de texto que já vem no computador.</p>
+<p>O Claude Code vem nos planos pagos do Claude; o plano grátis não inclui. Tudo foi conferido na documentação oficial em 28 de dezembro de 2026. Se algum botão mudar de nome, o link de cada recurso está no fim.</p>
+<p>Os 10 recursos, um por um</p>
+<h2>01 · 1 · CLAUDE.md</h2>
+<p>As regras que ele lê em toda conversa</p>
+<p>É um arquivo de texto na pasta do seu projeto. O Claude lê no começo de toda conversa, então o que está ali você não precisa repetir.</p>
+<p>Como fazer: abra o Claude Code na pasta do projeto e rode /init. Ele olha os arquivos e escreve a primeira versão. Depois, complete com o modelo abaixo, trocando o que está entre colchetes.</p>
+<div class="lbl2">Modelo de CLAUDE.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code"># [Nome do projeto]
+
+## O que é
+[Uma frase: o que é, pra quem é e o que você quer com ele.]
+
+## Como falar comigo
+- Responda sempre em português do Brasil.
+- Use palavras simples e explique qualquer termo técnico.
+- Se faltar informação, pergunte antes de supor.
+
+## Como trabalhar
+- Antes de uma mudança grande, mostre o plano e espere o meu ok.
+- Mude só o que eu pedi. Se vir outro problema, me avise.
+- No fim, diga o que mudou e como eu confiro.
+
+## Onde ficam as coisas
+- [pasta/]: [o que tem nela]
+- [pasta/]: [o que tem nela]
+
+## Nunca
+- Apagar arquivo sem me perguntar.
+- Inventar número, preço, prazo ou depoimento.
+- [A sua regra mais importante]</div></div>
+<p>Pra abrir e mudar o arquivo depois, use /memory. A documentação recomenda menos de 200 linhas: quanto mais comprido, pior ele segue.</p>
+<h2>02 · 2 · Modo plano</h2>
+<p>Primeiro o plano, depois o trabalho</p>
+<p>O Claude lê os arquivos, monta um plano e só começa a editar depois que você aprova. É mais fácil corrigir um plano do que um trabalho pronto.</p>
+<p>Como fazer: aperte Shift + Tab até aparecer o modo plano embaixo da caixa de mensagem. No aplicativo do computador, escolha o modo no seletor perto da caixa. Aí mande o pedido.</p>
+<div class="lbl2">Pedido pra usar no modo plano</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero [o resultado que você quer].
+
+Antes de fazer, leia os arquivos que têm a ver e me mostre um plano com:
+1. o que você vai criar ou mudar, arquivo por arquivo;
+2. o que pode dar errado;
+3. as dúvidas que você precisa que eu responda.</div></div>
+<p>No fim ele pergunta como seguir. Dá pra aprovar, aprovar conferindo cada edição ou continuar planejando e dizer o que mudar.</p>
+<p>Pra sair do modo, Shift + Tab de novo.</p>
+<h2>03 · 3 · Voltar atrás</h2>
+<p>Desfazer sem pânico</p>
+<p>O Claude Code guarda um ponto de retorno a cada pedido seu. Se o resultado ficou ruim, você volta pra antes dele.</p>
+<p>Como fazer: com a caixa de mensagem vazia, aperte Esc duas vezes, ou rode o comando abaixo. Escolha o pedido e depois o que voltar: a conversa, os arquivos ou os dois.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/rewind</div></div>
+<p>O que ele não desfaz: arquivo que só foi mudado por comando do terminal (por exemplo, apagado por um comando). Pra trabalho importante, guarde uma cópia da pasta antes.</p>
+<p>Se tiver texto escrito na caixa, o Esc duas vezes só limpa o texto. Aperte de novo com ela vazia.</p>
+<h2>04 · 4 · Comandos</h2>
+<p>O pedido repetido vira atalho</p>
+<p>Cada arquivo de texto dentro de .claude/commands/ vira um atalho com o nome dele: resumir.md vira /resumir. O $ARGUMENTS é o lugar onde entra o que você escrever depois do atalho.</p>
+<p>Como fazer: cole o pedido abaixo. Ele cria os 5 comandos de uma vez.</p>
+<div class="lbl2">5 comandos prontos · cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Crie estes 5 arquivos na pasta .claude/commands/, exatamente com estes textos:
+
+resumir.md
+Leia $ARGUMENTS e resuma em até 5 pontos, em português simples. No fim, liste o que exige uma decisão minha. Não mude nenhum arquivo.
+
+revisar.md
+Revise $ARGUMENTS. Procure erro de português, frase confusa, informação que se contradiz e promessa sem prova. Mostre uma lista com o trecho, o problema e a sugestão. Só corrija depois do meu ok.
+
+explicar.md
+Explique $ARGUMENTS pra quem nunca viu o assunto. Comece com uma frase, depois dê um exemplo do dia a dia. Evite termo técnico.
+
+organizar.md
+Olhe os arquivos da pasta $ARGUMENTS e proponha uma organização: pastas, nomes e o que parece repetido. Mostre a proposta numa lista. Não mova, não renomeie e não apague nada sem o meu ok.
+
+encerrar.md
+Vamos encerrar por hoje. Escreva no arquivo ANOTACOES.md, com a data: o que fizemos, o que decidimos, o que falta e qual é o próximo passo. Se o arquivo já existir, acrescente no fim.</div></div>
+<p>Pra usar: /resumir contrato.pdf, /organizar documentos ou só /encerrar. Se os comandos não aparecerem ao digitar /, feche e abra o Claude Code.</p>
+<p>Quer os comandos em todos os seus projetos? Peça pra salvar em ~/.claude/commands/. Hoje os comandos fazem parte das skills, o próximo recurso, mas esse formato continua funcionando.</p>
+<h2>05 · 5 · Skills</h2>
+<p>Um trabalho inteiro ensinado uma vez</p>
+<p>A skill é uma pasta com um arquivo SKILL.md: quando usar e como fazer. O Claude lê a descrição e puxa a skill sozinho quando a tarefa combina. Você também pode chamar pelo nome.</p>
+<p>Como fazer: crie o arquivo .claude/skills/ata-de-reuniao/SKILL.md com o texto abaixo, ou cole tudo no Claude Code e peça pra ele salvar nesse lugar.</p>
+<div class="lbl2">Skill completa · .claude/skills/ata-de-reuniao/SKILL.md</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">---
+name: ata-de-reuniao
+description: Transforma a transcrição ou as anotações de uma reunião em ata com decisões, tarefas e pendências. Use quando a pessoa colar uma transcrição ou pedir ata ou resumo de reunião.
+---
+
+# Ata de reunião
+
+## Passo a passo
+1. Leia a transcrição inteira antes de escrever.
+2. Separe o que foi decidido do que só foi comentado.
+3. Pra cada tarefa, anote quem faz, o que faz e até quando.
+4. Se faltar o nome ou o prazo, escreva &quot;não definido&quot;. Nunca complete por conta própria.
+5. Entregue a ata no formato abaixo.
+
+## Formato
+**Assunto e data**
+**Resumo:** até 3 frases.
+**Decisões:** lista.
+**Tarefas:** tabela com quem, o quê e prazo.
+**Pendências:** o que ficou sem resposta.
+
+## Antes de entregar
+- Confira nomes, números e datas com a transcrição.
+- Corte conversa paralela.
+- Se um trecho estiver confuso, diga qual é e pergunte.</div></div>
+<p>Pra testar: cole uma transcrição e diga faz a ata dessa reunião. Ou chame direto com /ata-de-reuniao.</p>
+<p>Pra criar a sua, faça uma tarefa com o Claude até ficar boa e peça: transforme em skill o que a gente acabou de fazer.</p>
+<h2>06 · 6 · Ajudantes</h2>
+<p>Subagentes: cada um cuida de uma parte</p>
+<p>O Claude pode chamar ajudantes. Cada um trabalha numa conversa separada e devolve só o resumo, então a sua conversa não enche de detalhe.</p>
+<p>Como fazer: é só pedir. Funciona melhor quando uma parte não depende da outra.</p>
+<div class="lbl2">Cole no Claude Code, trocando o que está entre colchetes</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use 3 subagentes ao mesmo tempo pra revisar [o site, a apostila, a proposta]. Nenhum deles pode mudar arquivos.
+
+1. Textos: erro de português e frase confusa.
+2. Informações: datas, preços e links que não batem entre si.
+3. Leitor: leia como quem está vendo pela primeira vez e diga onde travou.
+
+No fim, junte tudo numa lista só, do mais urgente pro menos urgente.</div></div>
+<p>Gostou de um deles? Peça: crie um subagente revisor em .claude/agents/ que só lê e aponta erros. Ele fica salvo.</p>
+<p>Cada ajudante gasta do limite do seu plano. Pra tarefa pequena, não vale.</p>
+<h2>07 · 7 · Hooks</h2>
+<p>O que acontece sozinho, toda vez</p>
+<p>O CLAUDE.md é um combinado, e o Claude pode esquecer. O hook é uma ação automática do programa: sempre que tal coisa acontece, ele roda.</p>
+<p>Os 3 deste arquivo: um aviso na tela quando o Claude precisa de você; o Mac falando “pronto” quando ele termina de responder; e uma trava que barra a edição da pasta originais e dos arquivos .env, onde costumam ficar as senhas.</p>
+<p>Como fazer: os três são pro Mac. Se você ainda não tem o arquivo ~/.claude/settings.json, crie com o texto abaixo. Se já tem, não cole por cima: peça pro Claude juntar.</p>
+<div class="lbl2">3 hooks prontos (Mac) · ~/.claude/settings.json</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">{
+  &quot;hooks&quot;: {
+    &quot;Notification&quot;: [
+      {
+        &quot;matcher&quot;: &quot;&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;osascript -e &#x27;display notification \&quot;O Claude precisa de você\&quot; with title \&quot;Claude Code\&quot;&#x27;&quot;
+          }
+        ]
+      }
+    ],
+    &quot;Stop&quot;: [
+      {
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;say pronto&quot;
+          }
+        ]
+      }
+    ],
+    &quot;PreToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;if jq -e &#x27;.tool_input.file_path // \&quot;\&quot; | test(\&quot;/originais/|[.]env\&quot;)&#x27; &gt;/dev/null; then echo &#x27;Arquivo protegido: pergunte antes de mexer.&#x27; &gt;&amp;2; exit 2; fi&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</div></div>
+<p>Rode /hooks pra ver se os três aparecem. A trava usa o jq, um programinha que lê o pedido do Claude. Pra saber se você tem, digite jq --version no terminal; se não tiver, instale com brew install jq.</p>
+<p>O aviso não apareceu? Nos Ajustes do Sistema, em Notificações, libere o Editor de Script.</p>
+<p>No Windows ou no Linux, cole o arquivo no Claude Code e peça: adapte estes 3 hooks pro meu sistema, explique cada um e só salve depois do meu ok.</p>
+<p>A trava vale pras ferramentas de edição do Claude. Um comando do terminal ainda consegue mexer nesses arquivos, então mantenha uma cópia do que é importante.</p>
+<h2>08 · 8 · Seus apps</h2>
+<p>MCP: o Claude ligado nas suas ferramentas</p>
+<p>MCP é a tomada que liga o Claude a outros programas. Em vez de copiar e colar, ele vai buscar a informação lá.</p>
+<p>Jeito mais fácil: ligue os apps nos conectores do claude.ai e entre no Claude Code com a mesma conta. Jeito pelo terminal: cole a linha abaixo, que liga o Notion.</p>
+<div class="lbl2">Cole no terminal, fora do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http notion https://mcp.notion.com/mcp</div></div>
+<p>Depois, abra o Claude Code, rode /mcp, escolha o Notion e faça o login.</p>
+<p>Primeiro teste, só de leitura: procure no Notion as anotações de reunião desta semana e me faça um resumo. Não mude nada lá.</p>
+<p>Ligue só o que você usa e em que confia: o app ligado mostra as suas informações pro Claude.</p>
+<h2>09 · 9 · Hora marcada</h2>
+<p>Tarefas agendadas</p>
+<p>Você escreve o pedido uma vez e escolhe o horário. Existem dois tipos: na nuvem, que roda com o computador desligado, e no seu computador, que mexe nos seus arquivos, mas só roda com o aplicativo aberto e a máquina acordada.</p>
+<p>Como fazer na nuvem: cole o comando abaixo e responda às perguntas. Ela trabalha com projetos que estão no GitHub, o site onde ficam os arquivos do projeto, e com os apps que você ligou. Ainda está em fase de testes e aceita no mínimo 1 hora entre uma rodada e outra.</p>
+<div class="lbl2">Cole no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">/schedule todo dia às 8h07, veja o que mudou no projeto desde ontem e me faça um resumo em até 5 pontos. Se nada mudou, diga só isso. Não altere nenhum arquivo.</div></div>
+<p>Pra usar os arquivos do seu computador: no aplicativo do Claude, abra a aba Code, clique em Scheduled (em algumas versões ainda aparece Routines) e crie uma tarefa local.</p>
+<p>Pra ver, mudar ou pausar as da nuvem: claude.ai/code/routines. Cada rodada gasta do limite do seu plano.</p>
+<h2>10 · 10 · Quatro de uma vez</h2>
+<p>Várias conversas trabalhando juntas</p>
+<p>No recurso 6, os ajudantes trabalham dentro de uma conversa. Aqui são conversas separadas, uma pra cada tarefa, e uma tela só pra acompanhar: quem está trabalhando, quem terminou e quem precisa de você.</p>
+<p>Como fazer: rode o comando abaixo no terminal, dentro da pasta do projeto. Escreva uma tarefa e aperte Enter; escreva a próxima e aperte Enter de novo. Cada uma vira uma conversa.</p>
+<div class="lbl2">Cole no terminal, fora do Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude agents</div></div>
+<p>Na lista, Espaço mostra as últimas novidades de uma conversa, Enter abre ela inteira e Esc sai da tela. Elas continuam trabalhando.</p>
+<p>Sem terminal: no aplicativo do Claude, aba Code, clique em New session pra cada tarefa.</p>
+<p>Dê tarefas que não mexem nos mesmos arquivos. Comece com duas: quatro conversas gastam o seu plano bem mais rápido. Essa tela ainda está em fase de testes e pode mudar.</p>
+<p>Bônus: por onde começar
+Hoje: 1, 2 e 3</p>
+<p>Crie o CLAUDE.md, peça o plano antes de qualquer trabalho grande e teste o voltar atrás uma vez, sem pressa.</p>
+<p>Nesta semana: 4 e 5</p>
+<p>Repetiu um pedido duas vezes? Vira comando. Repetiu um trabalho inteiro? Vira skill.</p>
+<p>Quando sentir falta: 6 a 10</p>
+<p>Só vale ligar quando resolve um problema seu. Hook, app ligado e hora marcada sem motivo viram bagunça.</p>
+<p>Os links
+Instalar o Claude Code
+Documentação oficial
+CLAUDE.md
+Recurso 1 · Documentação oficial
+Modo plano
+Recurso 2 · Documentação oficial
+Voltar atrás
+Recurso 3 · Documentação oficial
+Comandos e skills
+Recursos 4 e 5 · Documentação oficial
+Subagentes
+Recurso 6 · Documentação oficial
+Hooks
+Recurso 7 · Documentação oficial
+Conectar apps (MCP)
+Recurso 8 · Documentação oficial
+Tarefas agendadas na nuvem
+Recurso 9 · Documentação oficial
+Tarefas agendadas no computador
+Recurso 9 · Documentação oficial
+Várias conversas numa tela
+Recurso 10 · Documentação oficial
+Claude Academy
+O curso completo</p>
+<p>DICA DO GUTIN</p>
+<p>Toda vez que você corrigir o Claude pela segunda vez na mesma coisa, pare e peça: anote essa regra no CLAUDE.md. O arquivo melhora sozinho com o uso, e você para de repetir.</p></div><h2>Links</h2><ul class="links"><li><a href="https://code.claude.com/docs/en/setup">Instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/memory">CLAUDE.md Recurso 1 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/permission-modes">Modo plano Recurso 2 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/checkpointing">Voltar atrás Recurso 3 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/skills">Comandos e skills Recursos 4 e 5 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/sub-agents">Subagentes Recurso 6 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/hooks-guide">Hooks Recurso 7 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/mcp">Conectar apps (MCP) Recurso 8 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/routines">Tarefas agendadas na nuvem Recurso 9 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/desktop-scheduled-tasks">Tarefas agendadas no computador Recurso 9 · Documentação oficial</a><span>code.claude.com</span></li><li><a href="https://code.claude.com/docs/en/agent-view">Várias conversas numa tela Recurso 10 · Documentação oficial</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
