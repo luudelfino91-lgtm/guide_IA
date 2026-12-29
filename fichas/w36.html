@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>w36 · Os 7 projetos grátis pra editar vídeo com o Claude</title><link rel="stylesheet" href="../assets/theme.css"></head><body><div class="wrap"><header class="top"><span><b>Biblioteca de IA</b></span><a class="badge" href="../index.html" target="_top">← Biblioteca</a></header><h1>Os 7 projetos grátis pra editar vídeo com o Claude</h1><p class="meta-line"><span class="id">w36</span> · Avora AI / @gut1n · <a href="https://guias.avoraai.io/w36/obrigado">ver original</a></p><div class="raw"><p>São 7 projetos de código aberto, com o código público no GitHub. Cada um cuida de uma parte cansativa da edição: tirar silêncio, separar os trechos bons, gravar locução, animar, legendar.</p>
+<p>5 deles o Claude opera pra você: Auto-Editor, video-use, Voicebox, HyperFrames e Whisper. Você pede em português e ele roda. 2 são programas à parte, que você abre e usa na mão: LosslessCut e OpenCut.</p>
+<p>Pra pedir pro Claude mexer nos seus vídeos, você precisa do Claude Code, a versão que trabalha nos arquivos do seu computador. O app do Claude pra Mac e Windows já traz o Claude Code, sem precisar do Terminal. Ele pede uma conta paga do Claude ou uma conta de uso por consumo.</p>
+<p>Prepare o computador e instale os 7</p>
+<h2>01 · Antes de tudo: a base</h2>
+<p>Uma vez só, serve pra quase todos</p>
+<p>Quase todos usam o FFmpeg, um programa grátis que lê e grava vídeo. O HyperFrames também usa o Node.js, e o Whisper usa o Python. No Mac, os comandos usam o Homebrew, o instalador de programas do brew.sh.</p>
+<p>Não quer digitar comando? Cole o pedido abaixo no Claude Code, que ele confere o que falta e instala com a sua permissão.</p>
+<div class="lbl2">Pedido pra colar no Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Quero preparar este computador pra editar vídeo com você. Confira se eu já tenho o FFmpeg, o Node.js 22.19 ou mais novo e o Python 3. O que faltar, instale pelo jeito oficial do meu sistema (Mac ou Windows), me explicando cada passo em português simples e pedindo minha permissão antes. No fim, teste cada um e me diga o que está pronto.</div></div>
+<p>Na mão, no Mac: brew install ffmpeg node python</p>
+<p>Na mão, no Windows: winget install Gyan.FFmpeg, depois winget install OpenJS.NodeJS.LTS e winget install Python.Python.3.12. Feche e abra o terminal no fim.</p>
+<h2>02 · 1. Auto-Editor: o corte bruto</h2>
+<p>Tira o silêncio do vídeo · o Claude opera</p>
+<p>Ele mede o volume do áudio e corta as partes paradas. O seu arquivo original continua intacto: o resultado sai num arquivo novo, com _ALTERED no nome.</p>
+<p>Mac: brew install auto-editor</p>
+<p>Windows: baixe o arquivo auto-editor-windows-x86_64.exe na página de versões do GitHub, mude o nome pra auto-editor.exe e deixe na pasta dos seus vídeos. O Windows pode avisar que o autor é desconhecido, porque o arquivo não tem assinatura. Baixe só da página oficial.</p>
+<p>Pro Claude aprender a usar: npx skills add WyattBlue/auto-editor</p>
+<div class="lbl2">Primeiro pedido pro Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o auto-editor no vídeo [NOME DO ARQUIVO] desta pasta. Primeiro me mostre quanto tempo vai sair, sem gerar o vídeo. Depois corte os silêncios deixando 0,2 segundo de respiro antes e depois de cada fala, pra não comer o começo nem o fim das palavras. Salve num arquivo novo e me diga a duração antes e depois.</div></div>
+<p>Já edita no Premiere, no DaVinci Resolve ou no Final Cut? Peça pra ele exportar a linha do tempo pro seu programa, em vez do vídeo pronto.</p>
+<p>Link: github.com/WyattBlue/auto-editor</p>
+<h2>03 · 2. video-use: a edição pela conversa</h2>
+<p>O Claude corta o material bruto · o Claude opera</p>
+<p>Você joga as gravações numa pasta e conversa. O Claude lê a transcrição, escolhe as melhores falas, tira os erros e os ééé, ajusta a cor, põe legenda e entrega um final.mp4. Ele mostra o plano e espera o seu OK antes de cortar.</p>
+<p>O que ele pede: uma chave da ElevenLabs, que faz a transcrição. A ElevenLabs tem um plano grátis com 10 mil créditos por mês, que inclui transcrição. Passou disso, é pago. A licença pra uso comercial só entra nos planos pagos.</p>
+<p>Mac: cole o pedido abaixo no Claude Code. Windows: o instalador oficial só traz os comandos de Mac e Linux. O mesmo pedido já avisa o Claude pra adaptar, mas pode dar mais trabalho.</p>
+<div class="lbl2">Pedido que instala (cole no Claude Code)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Configure o https://github.com/browser-use/video-use pra mim. Leia primeiro o install.md e siga os passos: baixar o projeto, conferir o FFmpeg, registrar a skill no Claude Code e configurar a chave da ElevenLabs. Me peça a chave só na hora em que precisar. Se eu estiver no Windows, adapte os comandos e me avise do que mudou. Não transcreva nada ainda: só me diga quando estiver pronto.</div></div>
+<p>Primeiro pedido, com o Claude Code aberto na pasta das gravações: Edite estas gravações num vídeo só, vertical, de até 60 segundos. Tire as pausas e os erros, mantenha a melhor versão de cada frase e ponha legenda. Me mostre o plano antes de cortar.</p>
+<p>Link: github.com/browser-use/video-use</p>
+<h2>04 · 3. LosslessCut: os recortes sem perder qualidade</h2>
+<p>Separa os trechos bons do arquivo gigante · programa à parte</p>
+<p>Gravou uma hora e só 5 minutos prestam? Ele tira esses 5 minutos em segundos, sem reprocessar a imagem. Por isso é rápido e não perde qualidade. O vídeo original não é alterado.</p>
+<p>Mac: baixe o DMG no GitHub (Apple Silicon pros Macs com chip M, Intel pros antigos). Windows: baixe o arquivo .7z, extraia e abra o LosslessCut. As versões da Mac App Store e da Microsoft Store são pagas e ajudam o criador; a do GitHub é grátis.</p>
+<p>Primeiro uso: arraste o vídeo pra janela. Vá até o começo do trecho e aperte I. Vá até o fim e aperte O. Pra marcar outro trecho, aperte +. No fim, clique em Export. Pra juntar tudo num arquivo só, troque Separate files por Merge cuts.</p>
+<p>Pode acontecer de o trecho começar uns segundos antes do ponto marcado. É o preço de cortar sem reprocessar. Deixe a precisão pro editor.</p>
+<p>Link: github.com/mifi/lossless-cut</p>
+<h2>05 · 4. Voicebox: a locução com a sua voz</h2>
+<p>Roda no seu computador · o Claude opera com o app aberto</p>
+<p>Você grava de 10 a 30 segundos da sua voz e ele lê os seus textos com ela. Também tem vozes prontas. Tudo roda no seu computador, e o português está entre os idiomas.</p>
+<p>Mac e Windows: baixe o instalador em voicebox.sh e abra. Na primeira vez, ele baixa um modelo de voz do tamanho que o seu computador aguenta. Sem placa de vídeo funciona, só que mais devagar.</p>
+<p>Crie a sua voz: aba Voices, botão New Voice, idioma português, grave num lugar silencioso e salve. Pro português, escolha o Qwen3-TTS ou o Chatterbox Multilingual.</p>
+<p>Só use a sua voz ou a de quem autorizou por escrito. E avise quando a locução for feita com IA.</p>
+<div class="lbl2">Comando que conecta o Voicebox ao Claude Code</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude mcp add --transport http voicebox http://127.0.0.1:17493/mcp --header &quot;X-Voicebox-Client-Id: claude-code&quot;</div></div>
+<p>Primeiro pedido, com o Voicebox aberto: Veja quais vozes eu tenho no Voicebox. Escreva uma locução de 20 segundos sobre [TEMA], em português falado, me mostre o texto e, depois do meu OK, leia com a voz [NOME DA SUA VOZ]. O áudio fica no histórico do app, e de lá você exporta.</p>
+<p>Link: github.com/jamiepine/voicebox</p>
+<h2>06 · 5. OpenCut: a linha do tempo no navegador</h2>
+<p>O acabamento na mão · programa à parte</p>
+<p>Um editor de vídeo que abre no navegador, com linha do tempo, texto, figurinhas, efeitos e transições. O projeto diz que os vídeos ficam no seu aparelho.</p>
+<p>Mac e Windows: não instala nada. Abra opencut.app, clique em Projects e em New project.</p>
+<p>Primeiro uso: clique em Import, escolha o vídeo, passe o mouse sobre ele e clique no + pra mandar pra linha do tempo. Ajuste e clique em Export.</p>
+<p>Bom saber: o OpenCut está sendo refeito do zero. O site ainda roda a versão clássica, que não recebe mais atualização. Serve pra ajuste simples, e vale guardar uma cópia do seu trabalho. A versão nova promete conexão com IA, mas ainda não saiu.</p>
+<p>Link: github.com/OpenCut-app/OpenCut</p>
+<h2>07 · 6. HyperFrames: as animações</h2>
+<p>Letreiro, gráfico e abertura a partir de um pedido · o Claude opera</p>
+<p>Você descreve a animação e o Claude monta, abre uma prévia no navegador e gera o MP4 no seu computador. Não é IA que inventa imagem: é desenho feito por código, então o texto sai nítido e dá pra corrigir uma palavra só.</p>
+<p>Mac e Windows: precisa do Node.js 22.19 ou mais novo e do FFmpeg, os dois do primeiro passo. Depois, rode os comandos abaixo no terminal e abra uma conversa nova no Claude Code.</p>
+<div class="lbl2">Comandos que instalam (Terminal)</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes</div></div>
+<p>Primeiro pedido: Usando /hyperframes:hyperframes, crie uma abertura vertical de 5 segundos com a frase &quot;[SUA FRASE]&quot;. Fundo escuro, letra grande, uma palavra entrando por vez e a última em laranja. Abra a prévia antes de gerar o vídeo.</p>
+<p>Sem o Claude Code, dá pra usar o HyperFrames Studio, no navegador ou no app pra Mac e Windows. Tem plano grátis com limite de créditos.</p>
+<p>Link: github.com/heygen-com/hyperframes</p>
+<h2>08 · 7. Whisper: as legendas</h2>
+<p>Transcreve o que você fala · o Claude opera</p>
+<p>O modelo de transcrição da OpenAI, que roda no seu computador. Ele ouve o vídeo e entrega o texto e o arquivo de legenda (.srt), que você importa no seu editor.</p>
+<p>Mac: brew install openai-whisper</p>
+<p>Windows: com o Python e o FFmpeg instalados, rode pip install -U openai-whisper</p>
+<p>Na primeira vez, ele baixa o modelo. O padrão, o turbo, pede uns 6 GB de memória de vídeo. Computador mais simples: use o small, que pede uns 2 GB.</p>
+<div class="lbl2">Primeiro pedido pro Claude</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Use o Whisper instalado neste computador pra transcrever o vídeo [NOME DO ARQUIVO], em português, e gerar a legenda em .srt. Use no máximo 4 palavras por linha. Depois leia a legenda inteira, corrija nomes próprios e erros de português sem mudar os tempos, e me mostre a lista do que você corrigiu.</div></div>
+<p>Na mão: whisper video.mp4 --language pt. Ele gera o texto e a legenda na mesma pasta.</p>
+<p>Link: github.com/openai/whisper</p>
+<h2>09 · A ordem de uso num vídeo</h2>
+<p>Você não precisa dos 7 em todo vídeo</p>
+<p>1. LosslessCut: separe só os trechos bons do arquivo grande.</p>
+<p>2. Auto-Editor ou video-use: escolha um. O Auto-Editor quando é só tirar silêncio. O video-use quando tem frase repetida, erro e várias gravações pra escolher.</p>
+<p>3. Voicebox: só se faltou uma frase ou se o vídeo não tem gravação.</p>
+<p>4. HyperFrames: a abertura, o letreiro e os gráficos.</p>
+<p>5. Whisper: a legenda, sempre depois do corte. Se cortar de novo, os tempos mudam. Usou o video-use? Ele já põe a legenda, então pode pular.</p>
+<p>6. OpenCut: junte tudo, faça o ajuste final e exporte.</p>
+<div class="lbl2">Pedido que organiza tudo pra você</div>
+<div class="codewrap"><button type="button" class="cp">Copiar</button><div class="code">Tenho um vídeo bruto nesta pasta: [NOME DO ARQUIVO]. Quero um vídeo vertical de até [DURAÇÃO] sobre [TEMA].
+
+Veja quais destas ferramentas estão instaladas: auto-editor, video-use, hyperframes, whisper e voicebox. Depois:
+1. Me diga quais você vai usar neste vídeo, em que ordem e por quê. Não use as que não fazem falta.
+2. Espere o meu OK.
+3. Faça uma etapa por vez, salvando cada resultado num arquivo novo, sem mexer no original.
+4. A legenda vem por último, depois de todos os cortes.
+5. No fim, me diga o que ficou pronto e o que eu preciso ajustar na mão.</div></div>
+<p>Bônus: pra não perder tempo
+Comece por dois</p>
+<p>Auto-Editor e Whisper já tiram o silêncio e fazem a legenda. Instale o resto quando sentir falta.</p>
+<p>Teste com 1 minuto</p>
+<p>Antes de rodar num vídeo longo, teste num trecho curto. Você acerta o ajuste sem esperar à toa.</p>
+<p>Guarde o original</p>
+<p>Deixe a gravação numa pasta separada. Os cortes devem sair sempre em arquivos novos.</p>
+<p>Assista até o fim</p>
+<p>Corte automático às vezes come uma sílaba, e legenda erra nome. Confira antes de postar.</p>
+<p>DICA DO GUTIN</p>
+<p>Pegue um vídeo que está parado no seu celular, passe no Auto-Editor e depois no Whisper. Quando você vir o silêncio sumir e a legenda pronta, vai entender qual dos outros faz falta pra você.</p></div><h2>Links</h2><ul class="links"><li><a href="https://github.com/WyattBlue/auto-editor">Auto-Editor GitHub</a><span>github.com</span></li><li><a href="https://github.com/WyattBlue/auto-editor/releases/latest">Auto-Editor: arquivos pra baixar Página de versões</a><span>github.com</span></li><li><a href="https://github.com/browser-use/video-use">video-use GitHub (Browser Use)</a><span>github.com</span></li><li><a href="https://github.com/mifi/lossless-cut#download">LosslessCut GitHub</a><span>github.com</span></li><li><a href="https://github.com/jamiepine/voicebox">Voicebox GitHub</a><span>github.com</span></li><li><a href="https://opencut.app">OpenCut Editor no navegador</a><span>opencut.app</span></li><li><a href="https://github.com/OpenCut-app/OpenCut">OpenCut GitHub</a><span>github.com</span></li><li><a href="https://github.com/heygen-com/hyperframes">HyperFrames GitHub (HeyGen)</a><span>github.com</span></li><li><a href="https://github.com/openai/whisper">Whisper GitHub (OpenAI)</a><span>github.com</span></li><li><a href="https://code.claude.com/docs/en/setup">Como instalar o Claude Code Documentação oficial</a><span>code.claude.com</span></li></ul><footer>Avora AI / @gut1n · arquivo pessoal para consulta offline</footer></div><script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var t=b.parentNode.querySelector('.code').textContent;function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar'},1500)}function fb(){var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(x){}a.remove()}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,fb)}else{fb()}});</script></body></html>
